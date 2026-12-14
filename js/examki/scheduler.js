@@ -11,6 +11,10 @@ export const SCHEDULER_VERSION = `ts-fsrs@5.2.3/${FSRSVersion}`;
 export const DEFAULT_RETENTION = 75;
 export const MIN_RETENTION = 60;
 export const MAX_RETENTION = 90;
+// No question waits longer than this, so each one comes back at least twice a year before
+// GCSE or A-level exams. Without it four Goods in a row reach about 21 years (ts-fsrs default
+// maximum_interval is 36,500 days). See docs/ALGORITHM.md section 5.
+export const MAX_INTERVAL_DAYS = 180;
 
 const schedulerStates = [State.New, State.Learning, State.Review, State.Relearning];
 
@@ -61,6 +65,7 @@ export function rateExamkiCard({ state, marksAwarded, maxMarks, unaided, reviewe
   const scheduler = fsrs(generatorParameters({
     request_retention: validateExamkiRetention(retention) / 100,
     enable_fuzz: false,
+    maximum_interval: MAX_INTERVAL_DAYS,
     learning_steps: [...LEARNING_STEPS],
     relearning_steps: [...RELEARNING_STEPS],
   }));

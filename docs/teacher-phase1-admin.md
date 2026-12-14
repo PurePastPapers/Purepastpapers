@@ -37,6 +37,17 @@ insert into ppp_teacher_private.schools (id, name, domain) values ('<school-id>'
 
 Only site owners make someone SLT (senior leadership), through `public.owner_set_staff_role(user_id, 'slt')`, and `'teacher'` changes them back. Removing a teacher's staff row also removes their SLT role.
 
+## Adding a new school (since `20261214120000_school_onboarding.sql`)
+
+Two pipelines, kept apart:
+
+1. **School asks.** The landing page's **For schools → Get in touch** and the sign-up form's **Ask us to add your school** send an enquiry. It is stored in `site_feedback` with `page = 'school-enquiry'`, so the feedback email alerts fire.
+2. **A site owner adds the school** on `#/teacher-requests` → **Schools** → name and staff email domain (`public.owner_add_school`). Personal email providers (Gmail, Outlook and so on) and a domain another school already uses are refused. The school then appears on the teacher sign-up form at once (`public.partner_schools`). No deploy or SQL is needed. A new school has no exam boards chosen, so every board is open until its SLT choose.
+3. **The school's first senior leader** signs up with their school email and asks. Site owners get the bell, and the request has **Approve as senior leader**. Approve only this one person per school.
+4. **From then on, the school runs itself.** New requests from that school ring its SLT's bell, not the site owners'. They are listed on `#/teacher-requests` under *Answered by the school's senior leaders*, where an owner can still step in if asked. SLT approve or decline on `#/teacher/school/progress?tab=staff`, and on the same tab use **Make SLT / Make teacher** (`public.slt_set_staff_role`) and **Remove access** (`public.slt_remove_teacher`). SLT can only act on staff at their own school, never on themselves and never on a site owner. Removal works like `owner_remove_teacher`: classes and homework are kept but closed.
+
+Rollback: `docs/school-onboarding-rollback.md`.
+
 SLT choose their school's exam boards (`#/teacher/school`) and see whole-school progress (`#/teacher/school/progress`): every pupil linked to the school who has agreed to the 3 December 2026 privacy policy, with homework and practice marks in every subject, grouped by department, by pupil and by spec point. Marks only, never answers. Site owners can open any school from the same page. Pupils who have not yet agreed are counted but not shown; they appear once they next sign in and agree. See `docs/slt-school-progress-rollback.md`.
 
 Since the school isolation migration (`20261203130000_school_isolation.sql`), a teacher only works with classes at their own school, and a pupil belongs to the school of the first class they join. Joining a class at another school is refused. Site owners work across all schools. To move a pupil to another school, take them out of their old school's classes, then change their school:

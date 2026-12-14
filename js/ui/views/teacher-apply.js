@@ -6,6 +6,7 @@ import * as api from '../../data/api.js';
 import { $, html, on, raw, setHtml } from '../../core/dom.js';
 import { pageHead, toast } from '../ui.js';
 import { links } from '../../core/links.js';
+import { schoolEnquiryButton, wireSchoolEnquiry } from '../school-enquiry.js';
 
 /** True when the address is on a partner school's staff domain. */
 export function isSchoolEmail(email = '') {
@@ -37,12 +38,26 @@ function whyCard() {
       <li><b>Review and feedback.</b> Check pupils’ marks and leave a comment on each answer.</li>
     </ul>
     <h3 class="tapply__sub">Why we check</h3>
-    <p class="small">Teachers can see pupils’ names and homework, so a person from PurePastPapers looks at every request. You ask from your school email account, so we know you work there. It usually takes a day.</p>
+    <p class="small">Teachers can see pupils’ names and homework, so a person checks every request: your school’s senior leaders, or PurePastPapers if your school is new here. You ask from your school email account, so we know you work there. It usually takes a day.</p>
   </aside>`;
 }
 
-/** Partner schools. Only teachers at these schools can get the Teacher terminal; everyone else gets the preview. */
+/** Partner schools. Only teachers at these schools can get the Teacher terminal; everyone else gets the preview.
+ * Filled from the database (public.partner_schools) by loadPartnerSchools(), so a school a site owner
+ * adds appears without a deploy. Reach stays as the fallback when the list cannot be loaded. */
 export const PARTNER_SCHOOLS = [{ id: 'reach', name: 'Reach Free School', domain: 'reachfree.co.uk' }];
+let schoolsLoading = null;
+export function loadPartnerSchools({ fresh = false } = {}) {
+  if (!schoolsLoading || fresh) {
+    // An open tab may still have an older api.js without partnerSchools: keep the fallback list.
+    schoolsLoading = (typeof api.partnerSchools === 'function' ? api.partnerSchools() : Promise.resolve(null)).then((list) => {
+      const valid = (list || []).filter(s => s && typeof s.id === 'string' && typeof s.name === 'string' && typeof s.domain === 'string');
+      if (valid.length) PARTNER_SCHOOLS.splice(0, PARTNER_SCHOOLS.length, ...valid);
+      return PARTNER_SCHOOLS;
+    }).catch(() => PARTNER_SCHOOLS);
+  }
+  return schoolsLoading;
+}
 const LEVELS = ['GCSE', 'A-level', 'Level 3 vocational'];
 export const teachingLabel = teaching => (teaching || []).map(t => t.subjects ? `${t.level}: ${t.subjects}` : t.level).join(' · ');
 
@@ -64,8 +79,8 @@ function formView(user, draft = {}) {
             <label class="tapply__school${other ? ' is-on' : ''}"><input type="radio" name="school" value="other" ${other ? 'checked' : ''} />
               <span><b>My school isn’t listed</b></span></label>
             ${other ? html`<div class="auth-notice tapply__preview" role="status"><span>${raw(INFO)}</span><div><b>Your school doesn’t have access to teacher features yet</b>
-              Only our partner schools can make classes and set homework. You can still look around a preview of the Teacher terminal, with an example class and pretend pupils.
-              <div class="auth-notice__actions"><a class="btn btn--primary" href="#/teacher-preview">Open the preview</a></div></div></div>` : ''}
+              Only our partner schools can make classes and set homework. Ask us to set your school up, or look around a preview of the Teacher terminal with an example class and pretend pupils.
+              <div class="auth-notice__actions">${schoolEnquiryButton({ label: 'Ask us to add your school', className: 'btn btn--primary' })}<a class="btn" href="#/teacher-preview">Open the preview</a></div></div></div>` : ''}
           </fieldset>
           ${other ? '' : html`
           <label class="field"><span class="field__label">Your name, as pupils know you</span>
@@ -158,6 +173,7 @@ function declinedView(app) {
 export async function mount(element, context) {
   context.setTitle('Teacher sign-up');
   const user = api.currentUser();
+  await loadPartnerSchools();
   let app = await api.teacherApplicationStatus().catch(() => null);
   if (!app && await api.isTeacher().catch(() => false)) app = { status: 'approved', decided_at: new Date().toISOString() };
   const draw = (draft) => {
@@ -200,6 +216,7 @@ export async function mount(element, context) {
       button.disabled = false;
     }
   });
+  wireSchoolEnquiry(element);
   on(element, 'click', '[data-switch]', () => api.signOut());
   on(element, 'click', '[data-again]', () => draw({}));
   on(element, 'click', '[data-withdraw]', async () => { await api.teacherWithdrawApplication(); app = null; draw(); toast('Request cancelled.'); });

@@ -8,7 +8,7 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=examki-nav-2';
+import * as shell from './ui/shell.js?v=school-onboarding-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
@@ -26,7 +26,7 @@ import { links } from './core/links.js';
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
 const terminalView = () => import('./ui/views/teacher-terminal.js?v=marks-retry-1');
-const pupilClassesView = () => import('./ui/views/pupil-classes.js?v=homework-retry-1');
+const pupilClassesView = () => import('./ui/views/pupil-classes.js?v=school-onboarding-1');
 const joinView = () => import('./ui/views/join-class.js?v=school-progress-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=mistakes-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=mistakes-1'))[name] });
@@ -56,7 +56,7 @@ function flashcardsView() {
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=examki-nav-2') : import('./ui/views/landing.js?v=paper-story-1')) },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=examki-nav-2') : import('./ui/views/landing.js?v=school-onboarding-1')) },
   { path: '/login', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'login' } },
   { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
@@ -75,8 +75,8 @@ const ROUTES = [
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
   { path: '/complete', load: () => import('./ui/views/complete.js?v=examki-nav-2'), auth: true },
-  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-1-league-1-mistakes-1'), auth: true },
-  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-1-league-1-mistakes-1'), auth: true, layout: 'focus', options: { mode: 'study' } },
+  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-4-league-1-mistakes-1'), auth: true },
+  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-4-league-1-mistakes-1'), auth: true, layout: 'focus', options: { mode: 'study' } },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
@@ -88,7 +88,7 @@ const ROUTES = [
   { path: '/teacher/class/:classId/pupil/:studentId', load: () => import('./ui/views/teacher-pupil.js?v=pupil-progress-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/settings', load: terminalView, auth: true, staff: true },
   { path: '/teacher/school', load: () => import('./ui/views/school-boards.js?v=schools-5'), auth: true, staff: true },
-  { path: '/teacher/school/progress', load: () => import('./ui/views/school-progress.js?v=slt-tools-1'), auth: true, staff: true },
+  { path: '/teacher/school/progress', load: () => import('./ui/views/school-progress.js?v=school-onboarding-1'), auth: true, staff: true },
   { path: '/teacher/school/pupil/:studentId', load: () => import('./ui/views/school-pupil.js?v=slt-tools-1'), auth: true, staff: true },
   { path: '/teacher/set-homework', load: () => import('./ui/views/set-homework-from.js?v=set-from-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/homework', load: () => import('./ui/views/set-homework.js?v=homework-manage-1'), auth: true, staff: true },
@@ -106,9 +106,9 @@ const ROUTES = [
   { path: '/classes/:classId', load: pupilClassesView, auth: true },
   { path: '/join', load: joinView },
   { path: '/join/:code', load: joinView },
-  { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=teacher-signup-1'), auth: true },
+  { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=school-onboarding-1'), auth: true },
   { path: '/teacher-preview', load: () => import('./teacher/preview.js?v=teacher-signup-1'), auth: true },
-  { path: '/teacher-requests', load: () => import('./ui/views/teacher-requests.js?v=schools-3'), auth: true },
+  { path: '/teacher-requests', load: () => import('./ui/views/teacher-requests.js?v=school-onboarding-1'), auth: true },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
   const keys = [];

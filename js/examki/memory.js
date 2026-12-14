@@ -61,10 +61,14 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
   if (!Number.isFinite(at)) throw new TypeError('Examki memory requires a valid timestamp.');
   const deck = latestCards(cards).filter((card) => card.subject_id === subjectId);
   const reviewed = deck.filter((card) => modelled(card, at));
+  const histories = reviewed.map((card) => ({ card, history: replayHistory(card, reviews) }));
+  // A question whose latest review was a miss is not remembered yet: 0 until full marks without help.
+  const missed = new Set(histories.filter(({ history }) => history.steps.at(-1)?.rating === 'Again').map(({ card }) => card.question_id));
+  const recallOf = (card, day) => (missed.has(card.question_id) ? 0 : recallAt(card, at, day));
 
   const curve = reviewed.length ? Array.from({ length: days + 1 }, (_, day) => ({
     day,
-    recall: reviewed.reduce((total, card) => total + recallAt(card, at, day), 0) / reviewed.length,
+    recall: reviewed.reduce((total, card) => total + recallOf(card, day), 0) / reviewed.length,
   })) : [];
 
   const bands = STABILITY_BANDS.map((band) => ({ ...band, count: 0 }));
@@ -92,9 +96,20 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
     end.setDate(end.getDate() + 7);
     return end.getTime();
   });
-  for (const review of Array.isArray(reviews) ? reviews : []) {
-    const time = instant(review?.reviewed_at);
-    if (!inSubject.has(review?.question_id) || !Number.isFinite(time) || time > at || time < start.getTime()) continue;
+  // Only the first review of each question per local day counts. The 1- and 5-minute retries
+  // come straight after reading the mark scheme and are nearly always passed, so counting them
+  // would inflate the pass rate (the same rule as the daily goal in quota.js).
+  const counted = new Set();
+  const inWindow = (Array.isArray(reviews) ? reviews : [])
+    .map((review) => ({ review, time: instant(review?.reviewed_at) }))
+    .filter(({ review, time }) => inSubject.has(review?.question_id) && Number.isFinite(time) && time <= at && time >= start.getTime())
+    .sort((a, b) => a.time - b.time);
+  for (const { review, time } of inWindow) {
+    const day = new Date(time);
+    day.setHours(0, 0, 0, 0);
+    const key = `${review.question_id}|${day.getTime()}`;
+    if (counted.has(key)) continue;
+    counted.add(key);
     const week = weekly[ends.findIndex((end) => time < end)];
     if (!week) continue;
     if (review.rating === 'Good') week.good += 1;
@@ -102,7 +117,6 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
   }
 
   // Review history for the sawtooth: from the first review in view (at most `historyDays` back) to `days` ahead.
-  const histories = reviewed.map((card) => ({ card, history: replayHistory(card, reviews) }));
   const earliest = Math.min(...histories.flatMap(({ history }) => history.steps.map((step) => step.at)));
   const from = Number.isFinite(earliest) ? Math.max(earliest - 0.5 * DAY_MS, at - historyDays * DAY_MS) : at;
   const span = { from: Math.min(from, at - DAY_MS), to: at + days * DAY_MS, now: at };
@@ -189,13 +203,18 @@ export function replayHistory(card, reviews = []) {
       return { complete: true, steps };
     }
   }
-  // Fall back to the stored state alone: one segment from the last review.
+  // Fall back to the stored state alone: one segment from the last review. With one learning
+  // and one relearning step, a card still in Learning or Relearning was last rated Again.
+  const rating = card?.phase === 'Learning' || card?.phase === 'Relearning' ? 'Again' : null;
   return modelled(card, Infinity)
-    ? { complete: false, steps: [{ at: instant(card.last_review), rating: null, stability: stored }] }
+    ? { complete: false, steps: [{ at: instant(card.last_review), rating, stability: stored }] }
     : { complete: false, steps: [] };
 }
 
-/** One marker per local day: the day's last result, and whether the day held the first review. */
+/**
+ * One marker per local day: the day's first result (a miss stays a miss even if a retry minutes
+ * later passed, matching the weekly pass count), and whether the day held the first review.
+ */
 function byDay(reviews) {
   const days = new Map();
   for (const review of reviews) {
@@ -203,12 +222,18 @@ function byDay(reviews) {
     day.setHours(0, 0, 0, 0);
     const key = day.getTime();
     const previous = days.get(key);
-    days.set(key, { t: previous ? previous.t : review.t, rating: review.rating, first: Boolean(previous?.first || review.first), count: (previous?.count ?? 0) + 1 });
+    days.set(key, { t: previous ? previous.t : review.t, rating: previous ? previous.rating : review.rating, first: Boolean(previous?.first || review.first), count: (previous?.count ?? 0) + 1 });
   }
   return [...days.values()];
 }
 
-const recallSince = (step, time) => forgetting_curve(FSRS_WEIGHTS, Math.max(0, (time - step.at) / DAY_MS), step.stability);
+/**
+ * Predicted recall at `time` from one review. After a miss the line is 0 until the next review:
+ * FSRS puts R back to 1 straight after any review (the pupil has just read the scheme), which on
+ * a chart of "chance of full marks" would make a miss look like it helped.
+ */
+const recallSince = (step, time) => (step.rating === 'Again' ? 0
+  : forgetting_curve(FSRS_WEIGHTS, Math.max(0, (time - step.at) / DAY_MS), step.stability));
 
 /**
  * One question's sawtooth, from `from` to `to` (ms), sampled every `sampleHours`.
@@ -234,7 +259,7 @@ export function questionSawtooth(history, { from, to, now, floor = 0.5, sampleHo
     if (end > from) solid.push(sample(step, Math.max(step.at, from), end));
     // Retries a few minutes apart are drawn at day scale: no grey line for a curve that lasted under 12 hours.
     if (next) {
-      jumps.push({ t: next.at, from: recallSince(step, next.at), to: 1, rating: next.rating });
+      jumps.push({ t: next.at, from: recallSince(step, next.at), to: recallSince(next, next.at), rating: next.rating });
       // Where the old curve would have gone with no review: until it falls below the floor.
       const stop = Math.min(to, next.at + 400 * DAY_MS);
       const ghost = [];
