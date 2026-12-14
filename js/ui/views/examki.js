@@ -13,11 +13,11 @@ import * as examki from '../../data/examki.js';
 import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
-import { daysUntilExam, localDateString, MAX_EXAM_HORIZON_DAYS, validExamChoice } from '../../examki/exam.js?v=exam-1';
+import { EXAM_KINDS, examListProblem, localDateString, MAX_DATES_PER_SUBJECT, MAX_EXAM_HORIZON_DAYS, nextExam } from '../../examki/exam.js?v=exam-2';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5-exam-1';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5-exam-2';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -175,7 +175,7 @@ export async function mount(element, context) {
     const subjects = [...bundles].filter(([, bundle]) => bundle?.subject)
       .sort(([, a], [, b]) => subjectName(a.subject).localeCompare(subjectName(b.subject)));
     const examSupported = queue?.exam_dates != null && typeof queue.exam_dates === 'object' && !Array.isArray(queue.exam_dates);
-    const examDates = examSupported ? queue.exam_dates : {};
+    const examDates = examSupported ? Object.fromEntries(Object.entries(queue.exam_dates).filter(([, list]) => Array.isArray(list))) : {};
     const memory = memoryModel({
       subjects: subjects.map(([subjectId, bundle]) => ({ subjectId, bundle })),
       cards,
@@ -266,8 +266,7 @@ export async function mount(element, context) {
         due: dueEntries.length,
         scheduled: scheduledEntries.length,
         nextDue: nextDueTime,
-        examOn: examDates[id] || null,
-        examDays: examDates[id] ? daysUntilExam(examDates[id], now) : null,
+        exam: nextExam(examDates[id], now),
         recallPct: recall == null ? null : Math.round(recall * 100),
         choice,
         specPointIds,
@@ -338,19 +337,35 @@ export async function mount(element, context) {
     </details>`;
   }
 
+  // A subject's dates still to come, soonest first. Past dates are dropped, so saving tidies them away.
+  const upcomingDates = (id) => (model.examDates[id] || [])
+    .filter(entry => nextExam([entry], model.now))
+    .map(({ exam_on, kind }) => ({ exam_on, kind: EXAM_KINDS[kind] ? kind : 'exam' }))
+    .sort((a, b) => a.exam_on.localeCompare(b.exam_on));
+
   function examDatesCard() {
     if (!model?.examSupported || !model.subjects.length) return '';
     const min = localDateString(model.now);
     const max = localDateString(model.now + MAX_EXAM_HORIZON_DAYS * 86_400_000);
-    const set = model.subjectSummaries.filter(item => item.examDays != null && item.examDays >= 0).length;
+    const total = model.subjects.reduce((sum, [id]) => sum + upcomingDates(id).length, 0);
+    const row = (id, entry, index) => html`<div class="examki__date-row">
+      <input class="input" type="date" value="${entry.exam_on}" min="${min}" max="${max}" data-exam-date="${id}" aria-label="${subjectName(model.bundles.get(id).subject)} date ${index + 1}" />
+      <select class="select" data-exam-kind="${id}" aria-label="What date ${index + 1} is for">
+        ${Object.entries(EXAM_KINDS).map(([kind, { label }]) => html`<option value="${kind}" ${kind === entry.kind ? 'selected' : ''}>${label}</option>`)}
+      </select>
+    </div>`;
     return html`<details class="examki__settings card" data-exam-settings>
-      <summary><strong>Exam dates</strong><span class="muted">${set ? plural(set, 'date') + ' set' : 'none set'}</span></summary>
+      <summary><strong>Test and exam dates</strong><span class="muted">${total ? plural(total, 'date') + ' set' : 'none set'}</span></summary>
       <form data-exam-form class="stack stack--sm">
-        <p class="small muted">Add the date of your first exam in each subject. Examki then brings questions back before that day instead of after it, and sees them more often as it gets closer.</p>
-        ${model.subjects.map(([id, bundle]) => html`<label class="field"><span class="field__label">${subjectName(bundle.subject)}</span>
-          <input class="input" type="date" name="${id}" value="${model.examDates[id] || ''}" min="${min}" max="${max}" data-exam-date="${id}" />
-        </label>`)}
-        <p class="small muted">Clear a box and save to remove its date. Questions already brought forward stay as they are.</p>
+        <p class="small muted">Add your topic tests, mocks and exams. Examki brings questions back before the next one that is close, and sees them more often as it gets nearer. A topic test counts from two weeks before, a mock from six, an exam always.</p>
+        ${model.subjects.map(([id, bundle]) => {
+          const dates = upcomingDates(id);
+          const rows = dates.length < MAX_DATES_PER_SUBJECT ? [...dates, { exam_on: '', kind: 'exam' }] : dates;
+          return html`<fieldset class="examki__dates"><legend class="field__label">${subjectName(bundle.subject)}</legend>
+            ${rows.map((entry, index) => row(id, entry, index))}
+          </fieldset>`;
+        })}
+        <p class="small muted">A topic test brings forward every question in the subject, not only that topic. Clear a date and save to remove it. Questions already brought forward stay as they are.</p>
         <div class="row"><button type="submit" class="btn btn--sm">Save dates</button><span class="small" role="status" data-exam-status></span></div>
       </form>
     </details>`;
@@ -846,24 +861,26 @@ export async function mount(element, context) {
       if (settingBusy || !current() || !model) return;
       const status = $('[data-exam-status]', form);
       const changes = [];
-      for (const input of $$('[data-exam-date]', form)) {
-        const id = input.dataset.examDate;
-        const value = input.value || null;
-        if (value === (model.examDates[id] || null)) continue;
-        if (value !== null && !validExamChoice(value, model.now)) {
-          status.textContent = 'Choose a date from today onwards.';
-          input.focus();
+      for (const [id] of model.subjects) {
+        const dates = $$('[data-exam-date]', form).filter(input => input.dataset.examDate === id).map(input => ({
+          exam_on: input.value,
+          kind: $$('[data-exam-kind]', form).find(select => select.closest('.examki__date-row') === input.closest('.examki__date-row'))?.value,
+        })).filter(entry => entry.exam_on).sort((a, b) => a.exam_on.localeCompare(b.exam_on));
+        if (JSON.stringify(dates) === JSON.stringify(upcomingDates(id))) continue;
+        const problem = examListProblem(dates, model.now);
+        if (problem) {
+          status.textContent = `${subjectName(model.bundles.get(id).subject)}: ${problem}`;
           return;
         }
-        changes.push([id, value]);
+        changes.push([id, dates]);
       }
       if (!changes.length) { status.textContent = 'Nothing to save.'; return; }
       settingBusy = true;
       try {
-        for (const [id, value] of changes) await examki.setExamDate(id, value, owner);
+        for (const [id, dates] of changes) await examki.setExamDates(id, dates, owner);
         if (!current()) return;
         settingBusy = false;
-        // Saving a date brings forward questions that were due after it, so reload the queue.
+        // Saving dates brings forward questions that were due after them, so reload the queue.
         await next(false);
         const reopened = $('[data-exam-settings]', element);
         if (reopened) {

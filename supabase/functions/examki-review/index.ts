@@ -136,7 +136,7 @@ export async function handleExamkiReview(
       unaided: action.unaided,
       reviewedAt: prepared.reviewed_at,
       retention: prepared.retention,
-      examOn: prepared.exam_on ?? null,
+      exams: Array.isArray(prepared.exams) ? prepared.exams : [],
     });
     if (log.rating !== prepared.rating) throw new Error('Scheduler grade differs from the prepared attempt');
     const saved = await rpc('examki_commit_review', {

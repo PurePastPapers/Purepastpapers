@@ -1,32 +1,37 @@
 -- Examki exam dates (docs/EXAMKI.md, "Exam dates").
 --
--- A pupil can give each subject the date of their first exam. The Edge Function pulls every new
--- due date in so questions come back before that day (js/examki/exam.js). This migration adds:
---   * ppp_examki_private.exam_date, one row per pupil and subject (private, no policies);
---   * examki_set_exam_date(subject, date), which saves or clears a date and pulls in the due
---     time of that subject's existing cards, using the same two rules as exam.js;
---   * exam_dates in examki_queue(), and exam_on in prepare_review, so the page and the Edge
---     Function see the date;
---   * a server check in commit_review: when a date is set, a review cannot be scheduled later
---     than 12 hours before the exam day.
+-- A pupil can give each subject several dates: a topic test, a mock or the real exam. For each
+-- review the Edge Function aims at the next date that counts and pulls the due time in so the
+-- question comes back before it (js/examki/exam.js). This migration adds:
+--   * ppp_examki_private.exam_date, one row per pupil, subject and date (private, no policies);
+--   * examki_set_exam_dates(subject, dates), which replaces a subject's dates and pulls in the
+--     due time of that subject's existing cards, using the same rules as exam.js;
+--   * exam_dates in examki_queue(), and exams in prepare_review, so the page and the Edge
+--     Function see the dates;
+--   * a server check in commit_review: while a date counts for a review, nothing may be
+--     scheduled later than 12 hours before that day starts.
+--
+-- Kinds and how far ahead each starts to count (the same numbers as EXAM_KINDS in exam.js):
+-- 'test' 14 days, 'mock' 42 days, 'exam' always.
 --
 -- Access is unchanged: only enabled pilot members, only their own rows. Deploying this
--- activates nobody. The page tolerates a server without it (no exam_dates, no date form).
+-- activates nobody. The page tolerates a server without it (no exam_dates, no dates form).
 -- Rollback: re-run account_queue (20261212140000), prepare_review and commit_review
--- (20261210230023), then drop the table and the two set_exam_date functions. Dues already
--- pulled in stay earlier; they are ordinary due times.
+-- (20261210230023), then drop the table and the functions added here. Dues already pulled in
+-- stay earlier; they are ordinary due times.
 
 create table ppp_examki_private.exam_date (
   user_id uuid not null references ppp_examki_private.member(user_id) on delete cascade,
   subject_id text not null check (length(subject_id) between 1 and 100),
   exam_on date not null,
-  primary key (user_id, subject_id)
+  kind text not null check (kind in ('test', 'mock', 'exam')),
+  primary key (user_id, subject_id, exam_on)
 );
 alter table ppp_examki_private.exam_date enable row level security;
 revoke all on ppp_examki_private.exam_date from public, anon, authenticated, service_role;
 
--- The same arithmetic as shapeDueForExam in js/examki/exam.js. Used only to pull in cards that
--- already exist when a date is saved; every later review is shaped by the JavaScript.
+-- The same arithmetic as shapeDueForExam in js/examki/exam.js, for one date. Used only to pull in
+-- cards that already exist when dates are saved; every later review is shaped by the JavaScript.
 create function ppp_examki_private.exam_shaped_due(p_due timestamptz, p_reviewed timestamptz, p_exam_on date)
 returns timestamptz language sql immutable set search_path = '' as $$
   with t as (
@@ -48,11 +53,31 @@ returns timestamptz language sql immutable set search_path = '' as $$
   from s
 $$;
 
-create function ppp_examki_private.set_exam_date(p_subject_id text, p_exam_on date) returns jsonb
+-- The same choice as examTarget in exam.js: the earliest date that still has room for a review
+-- and is inside its lead window.
+create function ppp_examki_private.exam_target(p_user_id uuid, p_subject_id text, p_reviewed timestamptz)
+returns date language sql stable set search_path = '' as $$
+  select e.exam_on
+  from ppp_examki_private.exam_date e
+  where e.user_id = p_user_id and e.subject_id = p_subject_id
+    and p_reviewed < (e.exam_on::timestamp at time zone 'UTC') - interval '12 hours'
+    and ((e.exam_on::timestamp at time zone 'UTC') - p_reviewed <= case e.kind
+      when 'test' then interval '14 days'
+      when 'mock' then interval '42 days'
+      else interval '100 years' end)
+  order by e.exam_on
+  limit 1
+$$;
+
+create function ppp_examki_private.set_exam_dates(p_subject_id text, p_dates jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   v_user uuid := auth.uid();
   v_today date := (statement_timestamp() at time zone 'UTC')::date;
+  v_item jsonb;
+  v_on text;
+  v_kind text;
+  v_seen text[] := '{}';
   v_reshaped integer := 0;
 begin
   perform set_config('response.headers', '[{"Cache-Control":"private, no-store"}]', true);
@@ -62,28 +87,40 @@ begin
   if p_subject_id is null or length(p_subject_id) not between 1 and 100 then
     raise sqlstate 'PT400' using message = 'Choose a subject';
   end if;
-  -- Serialise with reviews so a review cannot commit a due time this change is replacing.
+  if jsonb_typeof(p_dates) is distinct from 'array' or jsonb_array_length(p_dates) > 10 then
+    raise sqlstate 'PT400' using message = 'Send up to 10 dates';
+  end if;
+
+  for v_item in select * from jsonb_array_elements(p_dates) loop
+    v_on := case when jsonb_typeof(v_item->'exam_on') = 'string' then v_item->>'exam_on' end;
+    v_kind := case when jsonb_typeof(v_item->'kind') = 'string' then v_item->>'kind' end;
+    if v_on is null or v_on !~ '^\d{4}-\d{2}-\d{2}$' or not pg_input_is_valid(v_on, 'date')
+      or v_on::date < v_today or v_on::date > v_today + 1100
+      or v_kind is null or v_kind not in ('test', 'mock', 'exam')
+      or v_on = any(v_seen) then
+      raise sqlstate 'PT400' using message = 'Check the dates and try again';
+    end if;
+    v_seen := v_seen || v_on;
+  end loop;
+
+  -- Serialise with reviews so a review cannot commit a due time these changes are replacing.
   perform 1 from ppp_examki_private.member where user_id = v_user for no key update;
-
-  if p_exam_on is null then
-    delete from ppp_examki_private.exam_date where user_id = v_user and subject_id = p_subject_id;
-    return jsonb_build_object('subject_id', p_subject_id, 'exam_on', null, 'reshaped', 0);
-  end if;
-  if p_exam_on < v_today or p_exam_on > v_today + 1100 then
-    raise sqlstate 'PT400' using message = 'Choose a date from today to three years ahead';
-  end if;
-  if not exists (select 1 from ppp_examki_private.exam_date where user_id = v_user and subject_id = p_subject_id)
-    and (select count(*) from ppp_examki_private.exam_date where user_id = v_user) >= 40 then
-    raise sqlstate 'PT400' using message = 'Too many exam dates';
+  if (select count(*) from ppp_examki_private.exam_date where user_id = v_user and subject_id <> p_subject_id)
+    + jsonb_array_length(p_dates) > 60 then
+    raise sqlstate 'PT400' using message = 'Too many dates';
   end if;
 
-  insert into ppp_examki_private.exam_date (user_id, subject_id, exam_on)
-  values (v_user, p_subject_id, p_exam_on)
-  on conflict (user_id, subject_id) do update set exam_on = excluded.exam_on;
+  delete from ppp_examki_private.exam_date where user_id = v_user and subject_id = p_subject_id;
+  insert into ppp_examki_private.exam_date (user_id, subject_id, exam_on, kind)
+  select v_user, p_subject_id, (d->>'exam_on')::date, d->>'kind' from jsonb_array_elements(p_dates) d;
 
   with shaped as (
     select c.question_id,
-      ppp_examki_private.exam_shaped_due(c.due_at, ppp_examki_private.mark_time(c.state->>'last_review'), p_exam_on) as new_due
+      ppp_examki_private.exam_shaped_due(
+        c.due_at,
+        ppp_examki_private.mark_time(c.state->>'last_review'),
+        ppp_examki_private.exam_target(v_user, p_subject_id, ppp_examki_private.mark_time(c.state->>'last_review'))
+      ) as new_due
     from ppp_examki_private.card c
     where c.user_id = v_user and c.subject_id = p_subject_id
       and c.state is not null and ppp_examki_private.mark_time(c.state->>'last_review') is not null
@@ -97,7 +134,7 @@ begin
     returning 1
   )
   select count(*) into v_reshaped from moved;
-  return jsonb_build_object('subject_id', p_subject_id, 'exam_on', p_exam_on, 'reshaped', v_reshaped);
+  return jsonb_build_object('subject_id', p_subject_id, 'dates', p_dates, 'reshaped', v_reshaped);
 end
 $$;
 
@@ -114,8 +151,13 @@ begin
     'retention', (select retention from ppp_examki_private.member where user_id = v_user),
     'as_of', statement_timestamp(),
     'exam_dates', coalesce((
-      select jsonb_object_agg(e.subject_id, e.exam_on)
-      from ppp_examki_private.exam_date e where e.user_id = v_user
+      select jsonb_object_agg(g.subject_id, g.dates)
+      from (
+        select e.subject_id,
+          jsonb_agg(jsonb_build_object('exam_on', e.exam_on, 'kind', e.kind) order by e.exam_on) as dates
+        from ppp_examki_private.exam_date e where e.user_id = v_user
+        group by e.subject_id
+      ) g
     ), '{}'::jsonb),
     'cards', coalesce((
       select jsonb_agg(jsonb_build_object(
@@ -148,8 +190,8 @@ begin
 end
 $$;
 
--- prepare_review and commit_review are the 20261210230023 definitions with the exam date added
--- (marked "exam date" below).
+-- prepare_review and commit_review are the 20261210230023 definitions with the exam dates added
+-- (marked "exam dates" below).
 create or replace function ppp_examki_private.prepare_review(
   p_user_id uuid, p_question_id text, p_request_id uuid, p_expected_revision integer,
   p_marks integer, p_unaided boolean
@@ -193,9 +235,10 @@ begin
     'rating', case when p_marks = v_card.max_marks and p_unaided then 'Good' else 'Again' end,
     'max_marks', v_card.max_marks,
     'state', v_card.state,
-    -- exam date: the subject's exam day (YYYY-MM-DD) or null
-    'exam_on', (select to_jsonb(e.exam_on) from ppp_examki_private.exam_date e
-      where e.user_id = p_user_id and e.subject_id = v_card.subject_id)
+    -- exam dates: this subject's dates, soonest first, as [{exam_on, kind}]
+    'exams', coalesce((select jsonb_agg(jsonb_build_object('exam_on', e.exam_on, 'kind', e.kind) order by e.exam_on)
+      from ppp_examki_private.exam_date e
+      where e.user_id = p_user_id and e.subject_id = v_card.subject_id), '[]'::jsonb)
   );
 end
 $$;
@@ -210,7 +253,7 @@ declare
   v_prepared jsonb;
   v_due timestamptz;
   v_result jsonb;
-  v_latest timestamptz;
+  v_target date;
 begin
   perform 1 from ppp_examki_private.member where user_id = p_user_id for no key update;
   v_prepared := ppp_examki_private.prepare_review(
@@ -236,14 +279,15 @@ begin
     raise sqlstate 'PT400' using message = 'Invalid review schedule';
   end if;
 
-  -- exam date: while the exam is still ahead, nothing may be scheduled later than 12 hours
-  -- before the exam day starts (UTC). The Edge Function already shapes the due time; this
-  -- refuses a state that was not shaped.
-  if v_prepared->>'exam_on' is not null then
-    v_latest := ((v_prepared->>'exam_on')::date::timestamp at time zone 'UTC') - interval '12 hours';
-    if p_reviewed_at < v_latest and v_due > v_latest then
-      raise sqlstate 'PT400' using message = 'Invalid review schedule';
-    end if;
+  -- exam dates: while a date counts for this review, nothing may be scheduled later than 12 hours
+  -- before that day starts (UTC). The Edge Function already shapes the due time; this refuses a
+  -- state that was not shaped.
+  v_target := ppp_examki_private.exam_target(p_user_id,
+    (select c.subject_id from ppp_examki_private.card c where c.user_id = p_user_id and c.question_id = p_question_id),
+    p_reviewed_at);
+  if v_target is not null
+    and v_due > (v_target::timestamp at time zone 'UTC') - interval '12 hours' then
+    raise sqlstate 'PT400' using message = 'Invalid review schedule';
   end if;
 
   update ppp_examki_private.card
@@ -263,12 +307,13 @@ begin
 end
 $$;
 
-create function public.examki_set_exam_date(p_subject_id text, p_exam_on date) returns jsonb
-language sql set search_path = '' as $$ select ppp_examki_private.set_exam_date(p_subject_id, p_exam_on) $$;
+create function public.examki_set_exam_dates(p_subject_id text, p_dates jsonb) returns jsonb
+language sql set search_path = '' as $$ select ppp_examki_private.set_exam_dates(p_subject_id, p_dates) $$;
 
 -- create or replace keeps existing grants; the new functions get the same lockdown as the rest.
 revoke all on function ppp_examki_private.exam_shaped_due(timestamptz, timestamptz, date),
-  ppp_examki_private.set_exam_date(text, date), public.examki_set_exam_date(text, date)
+  ppp_examki_private.exam_target(uuid, text, timestamptz),
+  ppp_examki_private.set_exam_dates(text, jsonb), public.examki_set_exam_dates(text, jsonb)
 from public, anon, authenticated, service_role;
-grant execute on function ppp_examki_private.set_exam_date(text, date), public.examki_set_exam_date(text, date)
+grant execute on function ppp_examki_private.set_exam_dates(text, jsonb), public.examki_set_exam_dates(text, jsonb)
   to authenticated;

@@ -22,7 +22,7 @@ function request(overrides = {}, headers = {}) {
   });
 }
 
-test('the Edge endpoint shapes the due time with the exam date the database reports, not one the browser sends', async () => {
+test('the Edge endpoint shapes the due time with the dates the database reports, not one the browser sends', async () => {
   const bodies = [];
   const response = await handleExamkiReview(request({ examOn: '2030-01-01', marks: 4 }), name => env[name], async (url, options) => {
     const route = new URL(url).pathname.split('/').at(-1);
@@ -31,7 +31,8 @@ test('the Edge endpoint shapes the due time with the exam date the database repo
     bodies.push(body);
     if (route === 'examki_prepare_review') {
       return Response.json({
-        status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 4, rating: 'Good', exam_on: '2026-12-10',
+        status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 4, rating: 'Good',
+        exams: [{ exam_on: '2027-06-01', kind: 'exam' }, { exam_on: '2026-12-10', kind: 'mock' }],
         state: {
           due: reviewedAt, stability: 400, difficulty: 5, elapsed_days: 0, scheduled_days: 0, reps: 5, lapses: 0,
           learning_steps: 0, state: 'Review', last_review: '2026-11-01T12:00:00.000Z',
@@ -43,7 +44,7 @@ test('the Edge endpoint shapes the due time with the exam date the database repo
   assert.equal(response.status, 200);
   const state = bodies.at(-1).p_state;
   const days = (Date.parse(state.due) - Date.parse(reviewedAt)) / 86_400_000;
-  assert.ok(days > 0 && days <= 4.5, `due ${days} days after the review, before the 10 Dec exam`);
+  assert.ok(days > 0 && days <= 4.5, `due ${days} days after the review, before the 10 Dec mock`);
   assert.ok(Date.parse(state.due) <= Date.parse('2026-12-10T00:00:00Z') - 12 * 3_600_000);
 });
 

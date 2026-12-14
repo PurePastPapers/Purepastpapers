@@ -453,3 +453,6 @@ html.ek-focus .ek-study { padding-top: 28px; }
 /* Exam date line on a subject tile and subject header */
 .ek-exam { margin: 0; color: var(--ink); }
 .examki__settings input[type='date'] { min-height: 40px; max-width: 100%; }
+.examki__dates { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.examki__date-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9rem); gap: 8px; }
+.examki__date-row .select, .examki__date-row .input { min-height: 40px; min-width: 0; }

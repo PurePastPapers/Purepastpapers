@@ -61,7 +61,7 @@ function restoreCard(state, reviewedAt) {
 
 /** Applies a single graded review. Use the trusted persisted preferences and review time. */
 export function rateExamkiCard({
-  state, marksAwarded, maxMarks, unaided, reviewedAt, retention = DEFAULT_RETENTION, examOn = null,
+  state, marksAwarded, maxMarks, unaided, reviewedAt, retention = DEFAULT_RETENTION, exams = [],
 }) {
   const grade = gradeFromMarks({ marksAwarded, maxMarks, unaided });
   const review = timestamp(reviewedAt);
@@ -73,8 +73,8 @@ export function rateExamkiCard({
     relearning_steps: [...RELEARNING_STEPS],
   }));
   const { card } = scheduler.next(restoreCard(state, review), review, grade);
-  // An exam date only ever pulls the due time in (js/examki/exam.js). Memory state is untouched.
-  const due = shapeDueForExam({ due: card.due, reviewedAt: review, examOn });
+  // Exam dates only ever pull the due time in (js/examki/exam.js). Memory state is untouched.
+  const due = shapeDueForExam({ due: card.due, reviewedAt: review, exams });
   const shaped = due.getTime() !== card.due.getTime();
   return {
     card: {

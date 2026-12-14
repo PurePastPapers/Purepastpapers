@@ -4,6 +4,7 @@
 import { html, raw } from '../../core/dom.js';
 import { links } from '../../core/links.js';
 import { plural } from '../../core/utils.js';
+import { EXAM_KINDS } from '../../examki/exam.js?v=exam-2';
 import { QUOTA } from '../../examki/quota.js?v=examki-quota-1';
 import { icon } from '../icons.js';
 import { pppMark } from '../logo.js';
@@ -15,11 +16,12 @@ const stamp = html`<span class="ek-stamp" aria-hidden="true">${pppMark()}</span>
 const pattern = (subject) => patternMark(subject, 'ek-pat');
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
-/** "Exam in 62 days" for a subject with an exam date; nothing once the day has gone. */
-export function examLine(days) {
-  if (days == null || days < 0) return '';
-  if (days === 0) return 'Exam today';
-  return days === 1 ? 'Exam tomorrow' : `Exam in ${n(days)} days`;
+/** "Mock in 12 days" for the next date still to come; nothing when there is none. */
+export function examLine(exam) {
+  if (!exam || exam.days < 0) return '';
+  const label = EXAM_KINDS[exam.kind]?.label || EXAM_KINDS.exam.label;
+  if (exam.days === 0) return `${label} today`;
+  return exam.days === 1 ? `${label} tomorrow` : `${label} in ${n(exam.days)} days`;
 }
 
 export function dueMessage(value) {
@@ -64,7 +66,7 @@ function subjectTile(item, index, quotaMet) {
     <header class="ek-tile__band">${pattern(subject)}<h3>${name}</h3>${stamp}</header>
     <div class="ek-tile__body">
       <p class="small muted">${meta ? `${meta} · ` : ''}${filterNote(item)}</p>
-      ${examLine(item.examDays) ? html`<p class="small ek-exam"><b>${examLine(item.examDays)}</b></p>` : ''}
+      ${examLine(item.exam) ? html`<p class="small ek-exam"><b>${examLine(item.exam)}</b></p>` : ''}
       ${active > 0 ? progressBar(scheduled, due) : ''}
       ${total > 0 ? html`<div class="ek-counts" aria-label="Question counts">
         <span><b>${n(due)}</b> due now</span>
@@ -212,7 +214,7 @@ export function examkiSubjectScreen({
         <div>
           <h1 class="ek-sethead__title" tabindex="-1">${name}</h1>
           <p class="small muted">Past-paper questions where you dropped marks, brought back when you are about to forget them.</p>
-          ${examLine(item.examDays) ? html`<p class="small ek-exam"><b>${examLine(item.examDays)}</b></p>` : ''}
+          ${examLine(item.exam) ? html`<p class="small ek-exam"><b>${examLine(item.exam)}</b></p>` : ''}
           <div class="ek-stats">
             <span><b>${n(due)}</b>due now</span>
             <span><b>${n(scheduled)}</b>scheduled</span>

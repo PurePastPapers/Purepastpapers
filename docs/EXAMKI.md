@@ -21,7 +21,7 @@ gets "Page not found". Deploying any of this activates nobody.
 | Question scheduler (FSRS, one card per missed question) | `js/examki/scheduler.js`, `tests/examki-domain.test.mjs` |
 | Queue order and which questions can be shown | `js/examki/queue.js` (`orderExamkiQueue`, `selectExamkiQuestion`) |
 | Page | `js/ui/views/examki.js`, `css/examki.css`, `tests/examki-browser.test.mjs`, `tests/examki-plan-browser.test.mjs` |
-| Exam dates (pure, tested; the server and the page share it) | `js/examki/exam.js`, `tests/examki-exam.test.mjs` |
+| Test and exam dates (pure, tested; the server and the page share it) | `js/examki/exam.js`, `tests/examki-exam.test.mjs` |
 | Daily goal (pure, tested) | `js/examki/quota.js`, `tests/examki-quota.test.mjs` |
 | AI marking help on a review | `js/ui/examki-ai.js` |
 | Memory charts ("How well you remember it", feedback only) | `js/examki/memory.js`, `js/ui/examki-memory.js`, `js/ui/charts.js` (`sawtoothChart`), `tests/examki-memory.test.mjs`, `tests/examki-memory-browser.test.mjs` |
@@ -89,45 +89,54 @@ stored on the server per pupil.
   then the 180-day cap (`MAX_INTERVAL_DAYS`; ts-fsrs may make it 181). Without the cap it was
   1,294 days, then about 21 years.
 
-## Exam dates
+## Test and exam dates
 
 Plain FSRS knows nothing about a deadline: a question answered well a few times is pushed months
-out, past the exam. A pupil can give each subject the date of their first exam under Exam dates on
-the home screen. From then on:
+out, past the exam. A pupil can add several dates for each subject under Test and exam dates on
+the home screen, each marked **Topic test**, **Mock** or **Exam** (up to 10 a subject, 60 in all).
 
-- A due time is never later than **half the time left to the exam**, so a question that keeps
+**Which date a review aims at.** The earliest date that still has room for a review and is close
+enough to count. A topic test counts from 14 days before, a mock from 42 days, an exam always.
+When a date has gone, the next one takes over. Cards belong to a subject, not a topic, so a topic
+test brings forward every question in the subject; the 14-day window is what stops that
+distorting the schedule weeks early.
+
+**What it does to the schedule:**
+
+- A due time is never later than **half the time left to that date**, so a question that keeps
   going well is seen at about half, a quarter, an eighth of the time left. Reviews are not
   pulled closer together than 2 days.
-- The last review is never later than **12 hours before the exam day starts** (00:00 UTC on the
+- The last review is never later than **12 hours before the day starts** (00:00 UTC on the
   date). If another normal step would leave less than 2 days before that last slot, the question
   goes straight to it.
 - FSRS still decides everything shorter than that: a miss still returns in minutes, a new
-  question in a day. The date only ever shortens a due time. It never changes a question's
+  question in a day. A date only ever shortens a due time. It never changes a question's
   memory state, its grade or the charts.
-- Once the exam day starts, or the exam is under 12 hours away, the date stops applying and the
-  180-day cap is all that is left.
+- Once a date's day is within 12 hours, it stops applying and the next date (or just the 180-day
+  cap) takes over.
 
-Measured (always Good, exam 60 days after the first miss): reviews land at about days 1, 12, 36,
-48, 54, 57 and 59. With the exam 200 days away: 1, 12, 89, 144, 172, 186, 193, 196 and 199.
-Without a date: 1, 12, 89, 270, 451.
+Measured (always Good, one exam 60 days after the first miss): reviews land at about days 1, 12,
+36, 48, 54, 57 and 59. With the exam 200 days away: 1, 12, 89, 144, 172, 186, 193, 196 and 199.
+Without a date: 1, 12, 89, 270, 451. With a mock 100 days before the exam, reviews aim at the
+mock once it is inside six weeks, then carry on towards the exam.
 
-**Saving a date** also pulls in the due time of that subject's existing cards, in the database
-(`examki_set_exam_date`, using the same two rules), so a question already scheduled after the
-exam comes back before it. Each moved card gets a new revision. Clearing a date removes it for
-future reviews but does not move cards back. The date is private to the pupil (`ppp_examki_private.exam_date`,
-no policies, reached only through RPCs). The Edge Function reads the date from the database; the
-browser never sends one. `commit_review` also refuses a due time later than the last slot while
-the exam is ahead.
+**Saving dates** replaces that subject's list, and also pulls in the due time of its existing
+cards, in the database (`examki_set_exam_dates`, same rules), so a question already scheduled
+after a test comes back before it. Each moved card gets a new revision. Removing a date takes it
+out for future reviews but does not move cards back. Past dates are dropped on the next save.
+Dates are private to the pupil (`ppp_examki_private.exam_date`, no policies, reached only through
+RPCs). The Edge Function reads them from the database; the browser never sends one.
+`commit_review` also refuses a due time later than the last slot while a date counts.
 
-**Workload.** Reviews bunch up as the exam nears: a question that always goes well is seen about
-7 times in the last 60 days. The daily goal (5 to 10) is not raised for this, so a large deck
-close to an exam will back up. Raising the goal is the pupil's call.
+**Workload.** Reviews bunch up as a date nears: a question that always goes well is seen about 7
+times in the last 60 days before an exam, and a topic test adds a burst in its last two weeks.
+The daily goal (5 to 10) is not raised for this, so a large deck close to a date will back up.
 
 ## What the page shows
 
 - **Home:** the subject tabs, today's goal (for example "3 of 5 questions"), the due reviews
-  count and Start reviews (or "Daily goal done" with "Do 5 more"), Daily goal, Exam dates and
-  review settings, "Exam in 40 days" on a subject with a date, and "How it works".
+  count and Start reviews (or "Daily goal done" with "Do 5 more"), Daily goal, Test and exam dates
+  and review settings, "Mock in 12 days" on a subject (its next date), and "How it works".
 - **Study screen** (focus layout): Exit, subject, reviews due, and dots for this session's
   results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
   report, award marks per part, tick "without help", save. The result shows Good or Again and
@@ -149,7 +158,7 @@ Merge to main; Cloudflare Workers Builds deploys the page. Redeploy the `examki-
 Function whenever `js/examki/scheduler.js` changes, because the server imports it to compute due
 times (the 180-day cap and exam dates only take effect once it is redeployed). Apply
 `20261214120000_examki_exam_dates.sql` before or with the page: without it the page hides the
-Exam dates form (the queue has no `exam_dates`) and the Edge Function sees no date. `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
+dates form (the queue has no `exam_dates`) and the Edge Function sees no dates. `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
 goal uses to count today's questions on every device. Without it, the goal counts this device's
 reviews only.
 
@@ -164,7 +173,8 @@ Checks: `npm test`; the SQL tests against a disposable database
   good as the marks.
 - **Same-session retries test memory of the scheme.** A 1-minute retry comes right after the
   pupil has read the mark scheme.
-- **Exam dates are one per subject.** Use the first exam. Papers later in the series get no
-  separate date, and a resit is a new date. Clearing a date does not push cards back out.
+- **Dates are per subject, not per topic.** A topic test brings forward the whole subject. Examki
+  cannot aim at one topic because the server does not know which topic a card is in.
+- **Removing a date does not push cards back out.**
 - **No topic filters.** Topics excluded on the 100% page and covered-topic ticks do not filter
   the review queue, and the page does not check the pupil's tier or module route itself.

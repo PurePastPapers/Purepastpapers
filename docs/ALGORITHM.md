@@ -24,7 +24,7 @@ marking), `supabase/functions/examki-review/index.ts` (saves a review). Tests:
 | Review marks | the pupil's mark for the target part and the "without help" box | the rating |
 | Question bank | subject bundles from `loadStudent` | resolving and showing a card |
 | Subject filter | `?subject=` | limiting the queue to one subject |
-| Exam dates | `examki_queue().exam_dates` (subject id to YYYY-MM-DD); the Edge Function reads `exam_on` from `prepare_review` | shaping due times (5a) |
+| Test and exam dates | `examki_queue().exam_dates` (subject id to a list of `{exam_on, kind}`); the Edge Function reads `exams` from `prepare_review` | shaping due times (5a) |
 | Daily goal | `preferences.examki.dailyQuestions` (5 to 10, default 5); extra "Do more" questions in this device's storage for today | the daily goal (3a) |
 | Review history | `examki_queue().reviews`: `question_id`, `marks`, `max_marks`, `unaided`, `rating`, `reviewed_at`, last 120 days, newest 2,000 at most (`20261212140000_examki_planner_queue.sql`); else this device's log of today's reviews | counting the daily goal (today only) and the memory charts (6a) |
 
@@ -102,28 +102,32 @@ Tests: "no question waits much longer than 180 days, at any retention, however m
 learning states and day-scheduled review cards remain usable"; the Edge tests check the stored
 mark range and that a result is not committed twice.
 
-### 5a. Exam dates (`exam.js`, `shapeDueForExam`)
+### 5a. Test and exam dates (`exam.js`, `examTarget`, `shapeDueForExam`)
 
 Applied after FSRS has chosen a due time, inside `rateExamkiCard` (so the Edge Function does it
-on the server). With reviewed time R, exam deadline E (00:00 UTC on the exam date) and latest slot
-L = E minus 12 hours:
+on the server). With reviewed time R and a date D (00:00 UTC on the day), latest slot L = D minus
+12 hours:
 
-- If there is no date, or R is at or after L: unchanged.
-- Otherwise gap = max(2 days, (E - R) / 2); step = R + gap; if L - step is under 2 days, step = L.
-  Due = min(FSRS due, step, L).
+1. **Target.** Of the subject's dates, keep those with R < L and, for a `test`, D - R at most 14
+   days, for a `mock`, at most 42 days (an `exam` has no limit). The target is the earliest of
+   those. None: nothing changes.
+2. **Shape.** gap = max(2 days, (D - R) / 2); step = R + gap; if L - step is under 2 days,
+   step = L. Due = min(FSRS due, step, L).
 
 It never makes a due time later, never touches memory state, grade or log (only `due` and
 `scheduled_days`), and leaves a miss's 1 or 5 minutes alone. `scheduled_days` is rounded to the
-shaped interval when the date binds. The database repeats the same arithmetic in
-`ppp_examki_private.exam_shaped_due` to pull in existing cards when a date is saved, and
-`commit_review` refuses a due time later than L while R is before L. A date is valid from
-today (UTC) to 1,100 days ahead, 40 subjects per pupil.
+shaped interval when a date binds. The database repeats the same arithmetic in
+`ppp_examki_private.exam_shaped_due` and `exam_target` to pull in existing cards when dates are
+saved, and `commit_review` refuses a due time later than L while a date counts for R. A date is
+valid from today (UTC) to 1,100 days ahead; kinds are `test`, `mock`, `exam`; 10 dates a subject,
+60 in all.
 
-Tests: `tests/examki-exam.test.mjs` (the rule, its limits, expanding steps ending on the last
-slot, no effect on state or log, misses stay in minutes), "the Edge endpoint shapes the due time
-with the exam date the database reports, not one the browser sends", the browser test "Examki
-saves an exam date for a subject...", and `supabase/tests/examki_exam_dates.sql` (the SQL matches
-the JavaScript, saving reshapes existing cards, privacy, the server limit on commits).
+Tests: `tests/examki-exam.test.mjs` (the rule and its limits, the lead windows, earliest date
+wins and the next takes over, expanding steps ending on the last slot, a mock then an exam, no
+effect on state or log, misses stay in minutes), "the Edge endpoint shapes the due time with the
+dates the database reports, not one the browser sends", the browser test "Examki saves topic test,
+mock and exam dates...", and `supabase/tests/examki_exam_dates.sql` (the SQL matches the
+JavaScript, windows, saving reshapes existing cards, privacy, the server limit on commits).
 
 ## 6. Outputs shown to the pupil
 
@@ -177,17 +181,20 @@ PGHOST=<socket dir> PGPORT=<port> PGUSER=postgres node tools/flashcards/sql-test
 
 ## 8. Known judgement calls (challenge these)
 
-- **Half the time left, minimum 2 days, last review 12 hours before the exam.** All three are
+- **Half the time left, minimum 2 days, last review 12 hours before the day.** All three are
   judgement calls, not fitted to outcomes. They make a question that always goes well come back
   about 7 times in the last 60 days, which can overload the daily goal near an exam.
-- **One exam date per subject.** The first paper's date; later papers are not tracked.
+- **Lead windows of 14 days (topic test), 42 days (mock), none (exam).** Also guesses. They exist
+  because a card knows its subject but not its topic, so a topic test cannot be aimed at its topic.
+- **A mock or topic test shapes the whole subject**, so the real exam's revision can be pulled
+  forward by a nearer, lower-stakes date.
 
 - **Minute retries.** A retry 1 or 5 minutes after reading the scheme mostly tests memory of the
   scheme, not the skill.
 - **Near misses are Again.** One mark short resets the card like a blank answer.
 - **180-day cap.** Chosen for GCSE and A-level courses of one to two years, so every question
-  returns at least twice a year. Not fitted to outcomes; an exam-date-aware cap would be better
-  once the pupil's exam dates are known.
+  returns at least twice a year. Not fitted to outcomes. It is the only limit for a subject with no
+  dates, and after the last date has passed (see 5a).
 - **Default weights.** The FSRS-6 defaults were fitted to Anki flashcard reviews, not to
   multi-mark exam questions marked by the pupil, and are not optimised per pupil.
 - **Goal of 5 to 10 questions.** The range and the default of 5 are judgement calls, not tested

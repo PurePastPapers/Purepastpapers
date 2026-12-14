@@ -13,8 +13,8 @@ migrations. It is short on purpose; the detail lives in two documents:
 A mistakes-only review queue for an allowlisted pilot. A missed official past-paper question
 becomes one FSRS card (ts-fsrs 5.2.3, FSRS-6 default weights, fuzz off). Full marks without help
 is Good; anything else is Again. Steps are 1 minute (learning) and 5 minutes (relearning); the
-longest interval is 180 days (`MAX_INTERVAL_DAYS`). A subject's exam date (`js/examki/exam.js`)
-pulls due times in so reviews land before the exam. A daily goal counts questions (5 to 10,
+longest interval is 180 days (`MAX_INTERVAL_DAYS`). A subject's topic test, mock and exam dates
+(`js/examki/exam.js`) pull due times in so reviews land before the next one. A daily goal counts questions (5 to 10,
 default 5). The memory charts on Home are feedback only: nothing schedules from them.
 
 ## Rules the owner has set
@@ -45,11 +45,11 @@ default 5). The memory charts on Home are feedback only: nothing schedules from 
 - **Count first tries, not retries.** The daily goal and the weekly pass count use each
   question's first review per local day. The 1- and 5-minute retries come right after the pupil
   read the mark scheme.
-- **Exam shaping lives twice.** `shapeDueForExam` in `js/examki/exam.js` and
-  `ppp_examki_private.exam_shaped_due` in `20261214120000_examki_exam_dates.sql` must stay the
-  same arithmetic; `supabase/tests/examki_exam_dates.sql` and `tests/examki-exam.test.mjs` pin
-  the same cases. The date only shortens a due time. The browser never sends a date to the Edge
-  Function.
+- **Exam shaping lives twice.** `examTarget` and `shapeDueForExam` in `js/examki/exam.js` and
+  `exam_target` and `exam_shaped_due` in `20261214120000_examki_exam_dates.sql` must stay the same
+  arithmetic, including the lead windows (14 and 42 days); `supabase/tests/examki_exam_dates.sql`
+  and `tests/examki-exam.test.mjs` pin the same cases. A date only shortens a due time. The
+  browser never sends a date to the Edge Function.
 - **Local midnight** is the day boundary everywhere (`quota.js`, `memory.js`).
 
 ## Checks

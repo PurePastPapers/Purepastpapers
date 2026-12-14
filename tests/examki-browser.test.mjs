@@ -117,12 +117,11 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
       return pilot ? reply({ retention: state.retention, as_of: new Date(clock).toISOString(), exam_dates: state.examDates,
         cards: [...cards].sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at)) }) : reply({}, 404);
     }
-    if (path.endsWith('/examki_set_exam_date')) {
-      const { p_subject_id, p_exam_on } = req.postDataJSON();
-      state.examCalls.push({ p_subject_id, p_exam_on });
-      if (p_exam_on) state.examDates = { ...state.examDates, [p_subject_id]: p_exam_on };
-      else state.examDates = Object.fromEntries(Object.entries(state.examDates).filter(([id]) => id !== p_subject_id));
-      return reply({ subject_id: p_subject_id, exam_on: p_exam_on, reshaped: 0 });
+    if (path.endsWith('/examki_set_exam_dates')) {
+      const { p_subject_id, p_dates } = req.postDataJSON();
+      state.examCalls.push({ p_subject_id, p_dates });
+      state.examDates = { ...state.examDates, [p_subject_id]: p_dates };
+      return reply({ subject_id: p_subject_id, dates: p_dates, reshaped: 0 });
     }
     if (path.endsWith('/examki_set_retention')) {
       state.retention = req.postDataJSON().p_retention;
@@ -409,7 +408,7 @@ test('Examki opens the walkthrough once per pilot account and supports replay fr
   await secondUser.getByRole('dialog', { name: 'How Examki works' }).waitFor();
 });
 
-test('Examki saves an exam date for a subject, shows the days left and lets the pupil clear it', {
+test('Examki saves topic test, mock and exam dates for a subject, shows the next one and lets the pupil clear them', {
   skip: !playwright && 'Playwright is not installed', timeout: 45_000,
 }, async t => {
   const { server, base } = await startTestServer();
@@ -421,37 +420,59 @@ test('Examki saves an exam date for a subject, shows the days left and lets the 
   const page = await context.newPage();
   await page.goto(base + '/#/complete/examki');
   await page.getByRole('heading', { name: 'Today' }).waitFor();
-  assert.equal(await page.getByText(/^Exam (in|today|tomorrow)/).count(), 0, 'no date, no exam line');
+  assert.equal(await page.getByText(/^(Topic test|Mock|Exam) (in|today|tomorrow)/).count(), 0, 'no dates, no date line');
 
-  await page.getByText('Exam dates', { exact: true }).click();
-  const input = page.locator('[data-exam-date]');
-  assert.equal(await input.count(), 1);
+  await page.getByText('Test and exam dates', { exact: true }).click();
+  const dates = page.locator('[data-exam-date]');
+  assert.equal(await dates.count(), 1, 'one empty row to start');
   const local = (days) => {
     const date = new Date(Date.now() + days * 86_400_000);
     return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
   };
 
-  await input.fill(local(-3));
+  await dates.first().fill(local(-3));
   await page.getByRole('button', { name: 'Save dates' }).click();
-  assert.equal(await input.evaluate(element => element.validity.rangeUnderflow), true, 'the browser refuses a date in the past');
+  assert.equal(await dates.first().evaluate(element => element.validity.rangeUnderflow), true, 'the browser refuses a date in the past');
   assert.deepEqual(state.examCalls, [], 'a past date never reaches the server');
 
-  await input.fill(local(40));
+  await dates.first().fill(local(60));
+  await page.locator('[data-exam-kind]').first().selectOption('exam');
   await page.getByRole('button', { name: 'Save dates' }).click();
   await page.locator('[data-exam-status]', { hasText: 'Saved' }).waitFor();
-  assert.deepEqual(state.examCalls, [{ p_subject_id: subject, p_exam_on: local(40) }]);
-  await page.getByText('Exam in 40 days').waitFor();
-  assert.ok(await page.getByText('1 date set').isVisible());
+  assert.deepEqual(state.examCalls, [{ p_subject_id: subject, p_dates: [{ exam_on: local(60), kind: 'exam' }] }]);
+  await page.getByText('Exam in 60 days').waitFor();
+  assert.equal(await dates.count(), 2, 'a new empty row appears after a save');
+
+  await dates.nth(1).fill(local(20));
+  await page.locator('[data-exam-kind]').nth(1).selectOption('mock');
+  await page.getByRole('button', { name: 'Save dates' }).click();
+  await page.getByText('Mock in 20 days').waitFor();
+  assert.deepEqual(state.examCalls.at(-1).p_dates, [{ exam_on: local(20), kind: 'mock' }, { exam_on: local(60), kind: 'exam' }], 'soonest first');
+  assert.equal(await page.getByText('Exam in 60 days').count(), 0, 'the tile shows only the next date');
+  assert.ok(await page.getByText('2 dates set').isVisible());
+
+  await dates.nth(2).fill(local(5));
+  await page.locator('[data-exam-kind]').nth(2).selectOption('test');
+  await page.getByRole('button', { name: 'Save dates' }).click();
+  await page.getByText('Topic test in 5 days').waitFor();
+  assert.equal(state.examCalls.at(-1).p_dates.length, 3);
+
+  // The same date twice is refused before it reaches the server.
+  const calls = state.examCalls.length;
+  await dates.nth(3).fill(local(5));
+  await page.getByRole('button', { name: 'Save dates' }).click();
+  await page.getByText('only be added once', { exact: false }).waitFor();
+  assert.equal(state.examCalls.length, calls);
 
   await page.getByRole('button', { name: 'Save dates' }).click();
-  await page.getByText('Nothing to save.').waitFor();
-  assert.equal(state.examCalls.length, 1, 'saving an unchanged date makes no request');
+  assert.equal(state.examCalls.length, calls, 'nothing changed, nothing sent');
 
-  await input.fill('');
+  // Clearing every box removes the dates.
+  for (let index = 0; index < 4; index++) await dates.nth(index).fill('');
   await page.getByRole('button', { name: 'Save dates' }).click();
   await page.locator('[data-exam-status]', { hasText: 'Saved' }).waitFor();
-  assert.deepEqual(state.examCalls.at(-1), { p_subject_id: subject, p_exam_on: null });
-  assert.equal(await page.getByText(/^Exam in/).count(), 0);
+  assert.deepEqual(state.examCalls.at(-1).p_dates, []);
+  assert.equal(await page.getByText(/^(Topic test|Mock|Exam) in/).count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 });
 
