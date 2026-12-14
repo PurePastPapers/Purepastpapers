@@ -929,8 +929,7 @@ export function mount(element, context) {
   }
 
   // More info: a button under the answer that opens a note explaining the card's terms.
-  // Closed until asked for; the open/closed choice carries on to the next card.
-  let moreInfoOpen = false;
+  // Every card starts with its note closed, even if the last card's note was open.
   async function attachMoreInfo(answer, card) {
     const deckId = activeDeck()?.catalogue_id;
     const entries = await moreInfoFor(deckId, card);
@@ -943,7 +942,7 @@ export function mount(element, context) {
         <dl>${entries.map(([term, text]) => html`<div><dt>${term}</dt><dd>${text}</dd></div>`)}</dl>
         <p class="fc-mi__note">Extra context to help the card make sense. You don't need to learn it for this card.</p>
       </aside></div>`));
-    setMoreInfo(face, moreInfoOpen);
+    setMoreInfo(face, false);
   }
   function setMoreInfo(scope, open) {
     const box = $('[data-more-info]', scope);
@@ -956,9 +955,9 @@ export function mount(element, context) {
   function toggleMoreInfo(focus = false) {
     const panel = $('[data-study-card]', element);
     if (!panel || !$('[data-more-info]', panel)) return;
-    moreInfoOpen = !moreInfoOpen;
-    setMoreInfo(panel, moreInfoOpen);
-    if (focus) $(moreInfoOpen ? '.fc-mi__close' : '.fc-mi-btn', panel)?.focus({ preventScroll: true });
+    const open = $('.fc-mi', panel).hidden;
+    setMoreInfo(panel, open);
+    if (focus) $(open ? '.fc-mi__close' : '.fc-mi-btn', panel)?.focus({ preventScroll: true });
   }
 
   function showAnswer() {
