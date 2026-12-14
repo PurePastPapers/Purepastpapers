@@ -6,7 +6,7 @@
 import { isEnabled } from '../../config/phases.js';
 import { $, $$, html, on, setHtml } from '../../core/dom.js';
 import { links } from '../../core/links.js';
-import { debounce, plural, startOfDay, uid } from '../../core/utils.js';
+import { plural, startOfDay, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { specIndex } from '../../data/content-repository.js';
 import * as examki from '../../data/examki.js';
@@ -22,10 +22,12 @@ import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, me
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { placeQuestion } from '../question-fit.js';
+import { tidyQuestionImages } from '../question-fit.js?v=paper-ink-1';
+import { answerSpace } from '../answer-space.js';
+import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1-answer-space-1';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
-import { createSessionInk } from '../session-ink.js?v=paper-ink-1';
+import { createSessionInk } from '../session-ink.js?v=paper-ink-1-answer-space-1';
 import { loadStudent } from '../student.js';
 import { subjectColour, tintPage } from '../subject-colours.js';
 import { banner, emptyState, loadingBlock, openModal, pageHead, subjectName } from '../ui.js';
@@ -136,22 +138,14 @@ export async function mount(element, context) {
       button.setAttribute('aria-pressed', focusMode ? 'true' : 'false');
       setHtml(button, html`${icon(focusMode ? 'x' : 'eye', { size: 14 })} ${focusMode ? 'Exit focus' : 'Focus mode'}`);
     }
-    if (study && stage === 'answer') scheduleFit();
   }
 
-  const fitGrids = () => {
-    if (!viewActive || !element.isConnected || !study || stage !== 'answer') return;
-    for (const grid of $$('[data-qfit]', element)) {
-      void placeQuestion(grid, {
-        body: $('[data-fit]', grid),
-        card: $('.qview', grid),
-        side: $('.runner__side', grid),
-        available: () => Math.max(360, window.innerHeight - 190),
-        isCurrent: () => current() && study && stage === 'answer',
-      });
+  function tidyQuestionCrops() {
+    const strokes = inkStrokeCount();
+    for (const body of $$('[data-fit]', element)) {
+      void tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
     }
-  };
-  const scheduleFit = debounce(fitGrids, 80);
+  }
 
   async function loadModel() {
     const queue = await examki.getQueue(owner);
@@ -541,7 +535,7 @@ export async function mount(element, context) {
     const answerLabel = question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
     const compare = stage !== 'answer';
 
-    return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : 'data-qfit'} aria-label="${label}">
+    return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" data-answer-space="${compare ? '' : answerSpace(part.marks)}" aria-label="${label}">
       <article class="card ruled tilt-1 qview" data-zoom-src="${label}">
         <i class="tape tape--c" aria-hidden="true"></i>
         <header class="qview__head">
@@ -658,7 +652,7 @@ export async function mount(element, context) {
       setHtml(element, html`<div class="ek-study">${studyBar()}${noticeHtml}${content}</div>`);
       if (stage === 'answer' && question) {
         ink?.afterRender();
-        fitGrids();
+        tidyQuestionCrops();
       } else if (question) {
         bindInkPreviews(element);
         void renderReports();
@@ -827,7 +821,6 @@ export async function mount(element, context) {
     }
   };
   document.addEventListener('keydown', onKeyDown);
-  window.addEventListener('resize', scheduleFit);
 
   const off = [
     bindMarkPickers(element),
@@ -1020,7 +1013,6 @@ export async function mount(element, context) {
     tintPage(null);
     document.documentElement.classList.remove('ek-focus');
     document.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('resize', scheduleFit);
     stylesheet.remove();
     off.forEach(remove => remove());
   };

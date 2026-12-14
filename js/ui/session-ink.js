@@ -16,7 +16,8 @@
 
 import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { createInkEditor, inkStrokeActive, renderInkImage, transferPencilStroke } from './ink-editor.js?v=paper-ink-1';
+import { initialInkHeight } from './answer-space.js';
+import { createInkEditor, inkStrokeActive, renderInkImage, transferPencilStroke } from './ink-editor.js?v=paper-ink-1-answer-space-1';
 
 export const ANSWER_MODE_KEY = 'ppp:answer-mode';
 /** 'ink' or 'type': how the student last chose to answer on this device. */
@@ -176,6 +177,7 @@ export function createSessionInk(element, session, { onChange = () => {}, lazy =
     editor = createInkEditor(target, {
       value,
       controlsBelow: true,
+      initialHeight: initialInkHeight(target.closest('[data-answer-space]')?.dataset.answerSpace),
       historyKey: key,
       onChange: (changed) => persistRecord(id, changed.sections, editor),
     });
@@ -212,8 +214,10 @@ export function createSessionInk(element, session, { onChange = () => {}, lazy =
       for (const entry of entries) if (!entry.isIntersecting) park(entry.target);
     }, { rootMargin: '300% 0px' });
     if (!target.style.minBlockSize && target.clientWidth) {
-      // A new writing area is about 0.9 of its width tall, plus its tools.
-      target.style.minBlockSize = `${Math.round(target.clientWidth * 0.9) + 150}px`;
+      // Reserve the new sheet's width-scaled height, or the usual estimate for saved work.
+      const space = target.closest('[data-answer-space]')?.dataset.answerSpace;
+      const sheet = hasInk(targetId(target)) ? 900 : (initialInkHeight(space) ?? 900);
+      target.style.minBlockSize = `${Math.round(target.clientWidth * sheet / 1000) + 150}px`;
       target.dataset.reserved = 'true';
     }
     nearObserver.observe(target);

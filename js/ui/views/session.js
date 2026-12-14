@@ -17,8 +17,9 @@ import { assessmentResourceLinks, practiceFormulaeLinks, synergyPracticeResource
 import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
-import { ANSWER_MIN, observeQuestionLayouts, placeQuestion, tidyQuestionImages } from '../question-fit.js?v=paper-ink-1';
-import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1';
+import { observeQuestionLayouts, tidyQuestionImages } from '../question-fit.js?v=paper-ink-1';
+import { answerSpace } from '../answer-space.js';
+import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1-answer-space-1';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retrySession, startTimer } from '../../data/sessions.js';
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
@@ -28,7 +29,7 @@ import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupErro
 import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
-import { createSessionInk } from '../session-ink.js?v=paper-ink-1';
+import { createSessionInk } from '../session-ink.js?v=paper-ink-1-answer-space-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
 import { MAX_SCRIPT_PAGES, filesToPages, loadPaperAnswer, paperMarkingImage, savePaperAnswer, scriptKey, scriptPagesFor } from '../../data/paper-answers.js?v=paper-scripts-1';
@@ -839,7 +840,7 @@ export async function mount(element, context) {
         ${eachPalette(position)}
         ${paused()
           ? pausedPanel()
-          : html`<div class="runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : 'data-qfit'}>
+          : html`<div class="runner__grid ${compare ? 'runner__grid--compare' : ''}" data-answer-space="${compare ? '' : answerSpace(question.marks)}">
         <article class="card ruled tilt-1 qview" data-zoom-src="Question ${questions.length > 1 ? position + 1 : question.question_number}">
           <i class="tape tape--c" aria-hidden="true"></i>
           <header class="qview__head">
@@ -947,13 +948,17 @@ export async function mount(element, context) {
           const uses = linkedUses(part, entry);
           return html`<section class="runner__part qgroup__part" aria-label="Part ${label}">
             <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${scheme ? 'Mark scheme ' : 'Part '}${label}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length && !scheme ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span></div>
-            ${scheme ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part, entry)}
-            ${scheme ? answerBlock(part) : ''}
             ${scheme
-              ? html`${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
-              : isChoice(part) ? choiceAnswer(part, { label: numberOf(part) }) : html`${ink.controls(part.question_id, { auto: true })}
-                <label class="field"><span class="field__label">Your answer to ${label}</span>
-                  <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>`}
+              ? html`${markSchemeBody(part, { wholeQuestion: false })} ${answerBlock(part)}
+                ${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
+              : html`<div class="runner__part-grid" data-answer-space="${answerSpace(part.marks)}">
+                  <div class="runner__part-prompt">${linkedPartBody(part, entry)}</div>
+                  <div class="runner__part-answer">
+                    ${isChoice(part) ? choiceAnswer(part, { label: numberOf(part) }) : html`${ink.controls(part.question_id, { auto: true })}
+                      <label class="field"><span class="field__label">Your answer to ${label}</span>
+                        <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>`}
+                  </div>
+                </div>`}
           </section>`;
         })}
         ${linkedReferences(entry)}
@@ -1089,7 +1094,7 @@ export async function mount(element, context) {
                 }
                 return html`<section class="runner__item" data-item="${position}" id="runner-q${position + 1}" aria-label="${label}">
                   ${section}
-                  <div class="runner__grid">
+                  <div class="runner__grid" data-answer-space="${answerSpace(question.marks)}">
                     <article class="card ruled qview" data-zoom-src="${label}">
                       <i class="tape tape--c" aria-hidden="true"></i>
                       <header class="qview__head">
@@ -1140,44 +1145,16 @@ export async function mount(element, context) {
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - topOffset(), behavior });
   }
 
-  // Answer box below short questions and beside long ones, each question sized to fit one
-  // screen (js/ui/question-fit.js). Scrolling papers fit every item; one-at-a-time runners
-  // fit the current question above the pinned footer.
+  // CSS puts the answer in the right place immediately. Image cleanup is independent of
+  // the layout and may never move the writing surface under a pen.
   let layoutObserver;
   function fitQuestions() {
     layoutObserver?.disconnect();
-    // Tablet browser chrome and the on-screen keyboard change the viewport height
-    // during an answer. Use the responsive CSS layout so they cannot rearrange the editor:
-    // on a tablet the answer always follows its question (css/pages.css). Only the printed
-    // answer lines are taken out of the question crops, never while the pen is down, and the
-    // writing area keeps its place on screen when the question above it gets shorter.
-    if (window.matchMedia('(any-pointer: coarse)').matches) {
-      const bodies = $$('[data-fit], [data-question-flow]', element);
-      const strokes = inkStrokeCount();
-      const tidy = body => tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
-      if (scrollMode) layoutObserver = observeQuestionLayouts(bodies, tidy);
-      else bodies.forEach(tidy);
-      return;
-    }
-    if (scrollMode) {
-      layoutObserver = observeQuestionLayouts($$('.runner__grid', element), grid => placeQuestion(grid, {
-        body: $('[data-fit]', grid),
-        card: $('.qview', grid),
-        available: () => window.innerHeight - topOffset() - 16,
-        answer: ANSWER_MIN + 22 + 46, // gap, then the flag button under the answer card
-      }));
-      return;
-    }
-    const grid = $('.runner__grid[data-qfit]', element);
-    if (!grid) return Promise.resolve();
-    const footer = $('.runner__nav', element);
-    return placeQuestion(grid, {
-      body: $('[data-fit]', grid),
-      card: $('.qview', grid),
-      available: () => window.innerHeight - (grid.getBoundingClientRect().top + window.scrollY) - (footer ? footer.offsetHeight + 28 : 24),
-      answer: ANSWER_MIN + 28,
-      isCurrent: () => grid.hasAttribute('data-qfit'),
-    });
+    const bodies = $$('[data-fit], [data-question-flow]', element);
+    const strokes = inkStrokeCount();
+    const tidy = body => tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
+    if (scrollMode) layoutObserver = observeQuestionLayouts(bodies, tidy);
+    else bodies.forEach(tidy);
   }
 
   // The number row follows the question in view, and remembers it for when the student returns.
@@ -1201,8 +1178,6 @@ export async function mount(element, context) {
       });
     });
   };
-  const onResize = debounce(() => { if (session.status === 'in_progress') fitQuestions(); }, 250);
-  window.addEventListener('resize', onResize);
   if (scrollMode) window.addEventListener('scroll', onScroll, { passive: true });
 
   function drawWholePaper() {
@@ -1753,10 +1728,8 @@ export async function mount(element, context) {
       drawRun(updates);
       const side = $('.runner__side', grid);
       grid.classList.toggle('runner__grid--compare', opening);
-      grid.toggleAttribute('data-qfit', !opening);
+      grid.dataset.answerSpace = $('.runner__grid', updates).dataset.answerSpace;
       if (opening) {
-        delete grid.dataset.qlayout;
-        grid.style.removeProperty('--qfit-room');
         side.prepend($('.qview--scheme', updates), $('[data-run-scheme-marks]', updates));
       } else {
         $('.qview--scheme', side)?.remove();
@@ -2017,7 +1990,6 @@ export async function mount(element, context) {
     clearInterval(interval);
     layoutObserver?.disconnect();
     window.removeEventListener('scroll', onScroll);
-    window.removeEventListener('resize', onResize);
     if (scrollFrame) cancelAnimationFrame(scrollFrame);
     document.removeEventListener('visibilitychange', saveOnHide);
     window.removeEventListener('pagehide', pauseOnLeave);
