@@ -1,0 +1,54 @@
+# Examki: guide for agents
+
+Read this before changing anything under `js/examki/`, `js/ui/views/examki.js`,
+`js/ui/examki-memory.js`, `css/examki.css`, `supabase/functions/examki-review/` or the Examki
+migrations. It is short on purpose; the detail lives in two documents:
+
+- [docs/EXAMKI.md](../../docs/EXAMKI.md): what Examki is, file map, release steps, limits.
+- [docs/ALGORITHM.md](../../docs/ALGORITHM.md): every input, rule and constant, and the test that
+  pins each one. If it disagrees with the code, the code wins: fix the doc in the same PR.
+
+## What Examki is (one paragraph)
+
+A mistakes-only review queue for an allowlisted pilot. A missed official past-paper question
+becomes one FSRS card (ts-fsrs 5.2.3, FSRS-6 default weights, fuzz off). Full marks without help
+is Good; anything else is Again. Steps are 1 minute (learning) and 5 minutes (relearning); the
+longest interval is 180 days (`MAX_INTERVAL_DAYS`). A daily goal counts questions (5 to 10,
+default 5). The memory charts on Home are feedback only: nothing schedules from them.
+
+## Rules the owner has set
+
+- **No minutes or hours in the UI.** Goals are question counts; charts work in whole days.
+- **Plain English for pupils.** Avoid "FSRS", "stability", "retention" in visible text where a
+  plainer phrase works.
+- **No em dashes** in docs, UI copy or PR text.
+- **Ask the owner before any SQL or migration**, and never run SQL against a hosted project. SQL
+  tests run only against a disposable local PostgreSQL.
+- **Never merge** without the owner's explicit go.
+- **Keep docs/ALGORITHM.md and docs/EXAMKI.md current** in the same PR as the code.
+- **Run the full suite before a PR:** `npm test` (and `npm run validate` for data changes).
+
+## Traps
+
+- **Cache keys.** Imports carry `?v=` keys. When a file changes, bump the key of every import of
+  it, up the chain to `js/main.js` (the `/complete/examki` routes) and the `main.js?v=` key in
+  `index.html`. Otherwise browsers can keep the old module.
+- **The server runs `scheduler.js`.** `supabase/functions/examki-review/index.ts` imports it.
+  Any change to scheduling only takes effect after the `examki-review` Edge Function is
+  redeployed, which is a production step for the owner.
+- **Stability does not depend on retention or the interval cap**, only due dates do.
+  `memory.js` replays review history through ts-fsrs and trusts it only if it ends exactly at
+  the stored stability. Keep the replay's step settings in line with `scheduler.js`.
+- **A miss is 0% on the charts.** FSRS says R = 1 straight after any review; the charts override
+  that for Again so a miss never looks like it helped. Keep it that way.
+- **Count first tries, not retries.** The daily goal and the weekly pass count use each
+  question's first review per local day. The 1- and 5-minute retries come right after the pupil
+  read the mark scheme.
+- **Local midnight** is the day boundary everywhere (`quota.js`, `memory.js`).
+
+## Checks
+
+```bash
+node --test tests/examki-*.test.mjs          # Examki only (browser tests need Playwright)
+npm test                                     # everything, before any PR
+```
