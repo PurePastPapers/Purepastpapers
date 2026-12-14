@@ -720,12 +720,21 @@ export async function mount(element, context) {
     const targetIndex = question.parts.indexOf(question.target);
     const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => marks[index] === part.marks);
     if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
-      submission = { marks, unaided, requestId: crypto.randomUUID() };
+      submission = { marks, unaided, requestId: crypto.randomUUID(), attemptId: uid('att') };
     }
     const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
+    // Also keep the reviewed question's mark as a practice attempt, so Examki work counts
+    // wherever marks are totalled (the coin league reads question_attempts). Only the target
+    // part, as on the server: the card already exists, so this adds no new card. The fixed
+    // attempt ID makes a retried save update this attempt rather than add a second one.
+    try {
+      await api.saveQuestionMark(question.target, marks[targetIndex], { attemptId: submission.attemptId, origin: 'examki' });
+    } catch (error) {
+      console.warn('Examki review saved; its practice attempt will sync with the next progress save.', error);
+    }
     if (!model.serverReviews) noteReview({ question_id: question.item.question_id, reviewed_at: new Date().toISOString() });
     return saved;
   }

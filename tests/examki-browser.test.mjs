@@ -232,6 +232,11 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.deepEqual(state.writes[0], state.writes[1], 'an uncertain response retries the same grading request');
     assert.equal(state.writes[0].marks, 1, 'only the enrolled anchor receives an Examki grade');
     assert.equal(state.writes[0].unaided, false, 'a missed required prerequisite keeps the linked review at Again');
+    const examkiAttempts = () => (state.progress.question_attempts || []).filter(entry => entry.origin === 'examki');
+    for (let tries = 0; tries < 50 && examkiAttempts().length < 1; tries++) await page.waitForTimeout(100);
+    assert.deepEqual(examkiAttempts().map(({ question_id, marks_awarded, max_marks }) => ({ question_id, marks_awarded, max_marks })),
+      [{ question_id: 'anchor', marks_awarded: 1, max_marks: 1 }],
+      'the saved review is kept once as a practice attempt for its target part only, so the coin league counts it');
 
     await page.getByText('Specification points').click();
     assert.ok(await page.getByText('P1 Hidden topic clue').isVisible());
@@ -244,6 +249,8 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByRole('heading', { name: 'Good' }).waitFor();
     assert.equal(state.writes.at(-1).unaided, true);
+    for (let tries = 0; tries < 50 && examkiAttempts().length < 2; tries++) await page.waitForTimeout(100);
+    assert.deepEqual(examkiAttempts().map(entry => entry.question_id), ['anchor', 'unrelated']);
     await page.getByRole('button', { name: 'Next question' }).press('Enter');
     await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
     assert.ok(await page.getByText('Next review', { exact: false }).isVisible());
