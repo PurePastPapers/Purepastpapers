@@ -819,13 +819,49 @@ export async function mount(element, context) {
     </div>`;
   }
 
+  // Spec points (primary and crossover) and their topics for one AI-marked attempt.
+  function aiSpecOf(attempt) {
+    const question = find(attempt.question_id)?.question;
+    const points = [...new Set([...(question?.primary_spec_points || []), ...(question?.crossover_spec_points || [])])].filter((id) => specIndex.has(id));
+    const topics = [...new Set(points.map((id) => specIndex.topicOf(id)?.id).filter(Boolean))];
+    return { points, topics };
+  }
+
   function aiFeedbackTab() {
+    const shown = aiList.slice(0, 300);
+    // Topic → its points, only for questions in this list, in spec order where the index gives one.
+    const groups = new Map();
+    for (const attempt of shown) {
+      for (const point of aiSpecOf(attempt).points) {
+        const topic = specIndex.topicOf(point);
+        const key = topic?.id || 'other';
+        if (!groups.has(key)) groups.set(key, { topic, subject: specIndex.subjectOf(point), points: new Map() });
+        const group = groups.get(key);
+        group.points.set(point, (group.points.get(point) || 0) + 1);
+      }
+    }
+    const topicCount = (key) => shown.filter((attempt) => aiSpecOf(attempt).topics.includes(key)).length;
+    const subjectPrefix = (group) => (subjectId === 'all' && group.subject && bundles.has(group.subject) ? `${choiceLabel(bundles.get(group.subject))} · ` : '');
+    const filter = groups.size ? html`<div class="ai-filter">
+        <label class="field ai-filter__field"><span class="field__label">Topic or spec point</span>
+          <select class="input" data-ai-spec-filter>
+            <option value="">All topics and spec points</option>
+            ${[...groups.entries()].map(([key, group]) => html`<optgroup label="${subjectPrefix(group)}${group.topic ? specIndex.label(group.topic.id) : 'Other'}">
+              ${group.topic ? html`<option value="topic:${key}">All of ${specIndex.label(key, { code: false })} (${topicCount(key)})</option>` : ''}
+              ${[...group.points.entries()].map(([point, count]) => html`<option value="point:${point}">${specIndex.label(point)} (${count})</option>`)}
+            </optgroup>`)}
+          </select>
+        </label>
+        <p class="small muted ai-filter__count" data-ai-filter-count aria-live="polite">Showing ${shown.length} of ${shown.length}${subjectId === 'all' ? ' · use the subject buttons above to pick a subject' : ''}</p>
+      </div>` : '';
     return html`<section class="card ruled tilt-2">
           <i class="tape tape--l" aria-hidden="true"></i>
       <div class="card__head"><h2 class="card__title">AI feedback you kept</h2><span class="small muted">Only suggestions you used are saved here</span></div>
-      ${aiList.length ? html`<ol class="ai-list">${aiList.slice(0, 100).map((attempt) => {
+      ${aiList.length ? filter : ''}
+      ${aiList.length ? html`<ol class="ai-list">${shown.map((attempt) => {
         const found = find(attempt.question_id);
-        return html`<li class="ai-list__item">
+        const spec = aiSpecOf(attempt);
+        return html`<li class="ai-list__item" data-ai-item data-ai-points="${spec.points.join(' ')}" data-ai-topics="${spec.topics.join(' ')}">
           <div class="ai-list__head">
             ${found
               ? html`<span class="small muted">${subjectId === 'all' ? `${choiceLabel(found.bundle)} · ` : ''}${questionRef(found.question, found.bundle.papersById)}</span>
@@ -837,7 +873,8 @@ export async function mount(element, context) {
           ${savedAiFeedback(attempt, { open: true })}
           ${found ? html`<button type="button" class="btn btn--sm btn--ghost" data-attempts="${attempt.question_id}">All attempts</button>` : ''}
         </li>`;
-      })}</ol>` : html`<p class="muted small">No saved AI feedback for this subject yet.</p>`}
+      })}</ol>
+      <p class="muted small" data-ai-filter-empty hidden>No saved AI feedback for that topic or spec point.</p>` : html`<p class="muted small">No saved AI feedback for this subject yet.</p>`}
     </section>`;
   }
 
@@ -1099,6 +1136,20 @@ export async function mount(element, context) {
     toast(`Mark changed to ${value}/${attempt.max_marks}.`, { type: 'success' });
     reload();
   }
+  on(element, 'change', '[data-ai-spec-filter]', (event, select) => {
+    const [kind, id] = select.value.split(/:(.*)/s);
+    const items = [...element.querySelectorAll('[data-ai-item]')];
+    let visible = 0;
+    for (const item of items) {
+      const match = !select.value || (item.dataset[kind === 'topic' ? 'aiTopics' : 'aiPoints'] || '').split(' ').includes(id);
+      item.hidden = !match;
+      if (match) visible += 1;
+    }
+    const count = $('[data-ai-filter-count]', element);
+    if (count) count.textContent = `Showing ${visible} of ${items.length}`;
+    const empty = $('[data-ai-filter-empty]', element);
+    if (empty) empty.hidden = visible > 0;
+  });
   on(element, 'click', '[data-mistake-retry]', (event, button) => {
     const found = find(button.dataset.mistakeRetry);
     if (found) startSingle(found.question, context.navigate);
