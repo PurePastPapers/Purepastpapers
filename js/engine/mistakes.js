@@ -65,7 +65,7 @@ export function mistakeChanges(records, log = [], since = '') {
 export function attemptRecord(attempt) {
   return {
     source_id: attempt.attempt_id,
-    source: attempt.session_id ? 'test' : 'practice',
+    source: attempt.origin === 'examki' ? 'examki' : attempt.session_id ? 'test' : 'practice',
     question_id: attempt.question_id,
     subject_id: attempt.subject_id,
     marks_awarded: attempt.marks_awarded,

@@ -17,7 +17,8 @@ Mistakes tab with Open and Fixed lists and how many are fixed.
 - **Practice, tests, full papers, exported (PDF) tests:** any saved question attempt. The log
   checks after every committed save (`api.events` `saved`). In a timed test the attempts are
   written when the student presses Finish, so the box appears then, not mid-test.
-- **Examki:** after each saved review (`js/ui/views/examki.js`, `saveReview`).
+- **Examki:** each saved review is also kept as a question attempt (`origin: 'examki'`), so it is
+  picked up like any other save and labelled Examki.
 - **Homework:** the pupil's marked homework (`student_homework_records`), checked at start-up,
   after handing in, and when Homework or the Data Hub is opened (a teacher may mark later).
 

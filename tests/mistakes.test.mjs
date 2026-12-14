@@ -61,6 +61,7 @@ test('attempt records and note checks', () => {
   const fromTest = attemptRecord({ attempt_id: 'x', question_id: 'q', subject_id: 's', marks_awarded: 1, max_marks: 3, timestamp: 't', session_id: 'ses' });
   assert.equal(fromTest.source, 'test');
   assert.equal(fromTest.source_id, 'x');
+  assert.equal(attemptRecord({ attempt_id: 'y', question_id: 'q', marks_awarded: 0, max_marks: 2, origin: 'examki' }).source, 'examki');
   assert.ok(noteProblem('  '));
   assert.equal(noteProblem('Forgot units'), null);
 });

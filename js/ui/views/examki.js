@@ -22,7 +22,7 @@ import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { placeQuestion } from '../question-fit.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
-import { captureMistakes, mistakeSlot } from '../mistakes.js';
+import { mistakeSlot } from '../mistakes.js';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
 import { loadStudent } from '../student.js';
 import { subjectColour, tintPage } from '../subject-colours.js';
@@ -722,17 +722,21 @@ export async function mount(element, context) {
     const targetIndex = question.parts.indexOf(question.target);
     const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => marks[index] === part.marks);
     if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
-      submission = { marks, unaided, requestId: crypto.randomUUID() };
+      submission = { marks, unaided, requestId: crypto.randomUUID(), attemptId: uid('att') };
     }
     const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
-    const part = question.target;
-    void captureMistakes([{
-      source_id: `examki:${submission.requestId}`, source: 'examki', question_id: part.question_id, subject_id: part.subject_id,
-      marks_awarded: marks[targetIndex], max_marks: part.marks, timestamp: new Date().toISOString(),
-    }]);
+    // Also keep the reviewed question's mark as a practice attempt, so Examki work counts
+    // wherever marks are totalled (the coin league reads question_attempts). Only the target
+    // part, as on the server: the card already exists, so this adds no new card. The fixed
+    // attempt ID makes a retried save update this attempt rather than add a second one.
+    try {
+      await api.saveQuestionMark(question.target, marks[targetIndex], { attemptId: submission.attemptId, origin: 'examki' });
+    } catch (error) {
+      console.warn('Examki review saved; its practice attempt will sync with the next progress save.', error);
+    }
     if (!model.serverReviews) noteReview({ question_id: question.item.question_id, reviewed_at: new Date().toISOString() });
     return saved;
   }
