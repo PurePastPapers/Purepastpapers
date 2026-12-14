@@ -243,9 +243,12 @@ for (const profile of profiles) {
       const areaTop = (await area.boundingBox()).y;
       const scrollBeforeMore = await page.evaluate(() => scrollY);
       const heightBefore = (await area.boundingBox()).height;
-      await more.click();
+      // A tap on the visible button (a Playwright click may scroll a phone's viewport first).
+      await more.evaluate(node => node.click());
       await frames(page);
-      assert.equal(await page.evaluate(() => scrollY), scrollBeforeMore, '+ More space keeps the scroll position');
+      // Within a pixel: a fractional scroll offset can round either way on a high-density phone.
+      const scrollAfterMore = await page.evaluate(() => scrollY);
+      assert.ok(Math.abs(scrollAfterMore - scrollBeforeMore) <= 1, `+ More space keeps the scroll position (${scrollBeforeMore} → ${scrollAfterMore})`);
       assert.ok(Math.abs((await area.boundingBox()).y - areaTop) <= 1, '+ More space keeps the writing where it was');
       assert.ok((await area.boundingBox()).height > heightBefore + 50, '+ More space adds room below');
       await page.waitForTimeout(400);
