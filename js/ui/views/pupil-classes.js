@@ -13,7 +13,7 @@ import { latestByQuestion, totals } from '../../engine/analytics.js';
 import { specPointScores } from '../../engine/study-summary.js';
 import { links } from '../../core/links.js';
 import { coverStyle, subjectLine, specLine } from './terminal-book.js';
-import { PARTNER_SCHOOLS } from './teacher-apply.js';
+import { PARTNER_SCHOOLS, loadPartnerSchools } from './teacher-apply.js';
 import { getClient } from '../../data/adapters/supabase-adapter.js';
 
 const PERSONALISED = ['topic', 'mistakes'];
@@ -69,6 +69,7 @@ function shelf(perClass, incomplete) {
 
 async function showSchoolCard() {
   const email = String(api.currentUser()?.email || '').toLowerCase();
+  await loadPartnerSchools();
   if (PARTNER_SCHOOLS.some(s => email.endsWith('@' + s.domain))) return false;
   return !(await Promise.resolve(api.isSiteOwner?.() ?? false).catch(() => false));
 }

@@ -268,12 +268,16 @@ export async function mount(element, context) {
       </section>
       <section class="card ruled"><i class="tape tape--c" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Teachers</h2><span class="small muted">${plural((staff.teachers || []).length, 'teacher')}</span></div>
+        <p class="small muted">You approve, promote and remove teachers at ${summary.school} only. Senior leaders see whole-school progress and choose exam boards. Removing access keeps the teacher’s classes and homework, closed.</p>
         <div class="table-wrap"><table class="table table--compact sp-table">
-          <thead><tr><th>Teacher</th><th>Role</th><th>Classes</th><th>Subjects they teach</th></tr></thead>
+          <thead><tr><th>Teacher</th><th>Role</th><th>Classes</th><th>Subjects they teach</th><th><span class="sr-only">Change access</span></th></tr></thead>
           <tbody>${(staff.teachers || []).map((t) => html`<tr><td><b>${t.name}</b>${t.is_me ? html` <span class="small muted">(you)</span>` : ''}<br><span class="small muted">${t.email || ''}</span></td>
             <td>${t.role === 'slt' ? html`<span class="tag">Senior leadership</span>` : 'Teacher'}</td>
             <td class="small">${(t.classes || []).map((id) => classById.get(id)?.name).filter(Boolean).join(', ') || html`<span class="muted">No classes yet</span>`}</td>
-            <td class="small">${(t.subjects || []).map(labelOf).join(', ') || html`<span class="muted">Not set</span>`}</td></tr>`)}</tbody>
+            <td class="small">${(t.subjects || []).map(labelOf).join(', ') || html`<span class="muted">Not set</span>`}</td>
+            <td class="nowrap">${t.is_me ? '' : html`<div class="row row--tight" data-staff="${t.user_id}">
+              <button type="button" class="btn btn--sm" data-staff-role="${t.role === 'slt' ? 'teacher' : 'slt'}">${t.role === 'slt' ? 'Make teacher' : 'Make SLT'}</button>
+              <button type="button" class="btn btn--sm" data-staff-remove>Remove access</button></div>`}</td></tr>`)}</tbody>
         </table></div>
       </section>
       <section class="card ruled"><i class="tape tape--c" aria-hidden="true"></i>
@@ -345,6 +349,35 @@ export async function mount(element, context) {
     try {
       await api.sltDecideTeacherRequest(request.id, button.dataset.decide, reason);
       toast(approve ? `${request.full_name} is now a teacher at ${summary.school}.` : `You declined ${request.full_name}.`, { type: 'success' });
+      context.refresh();
+    } catch (error) {
+      toast(error?.message || 'That did not work. Please try again.', { type: 'error' });
+      row.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+    }
+  });
+  on(element, 'click', '[data-staff-role], [data-staff-remove]', async (_, button) => {
+    const row = button.closest('[data-staff]');
+    const teacher = (staff?.teachers || []).find((t) => t.user_id === row?.dataset.staff);
+    if (!teacher) return;
+    const { openModal } = await import('../ui.js');
+    const role = button.dataset.staffRole;
+    const answer = await openModal(role
+      ? { title: role === 'slt' ? `Make ${teacher.name} senior leadership?` : `Make ${teacher.name} a teacher?`,
+        body: html`<p>${role === 'slt'
+          ? html`They will see every pupil’s marks at ${summary.school}, choose exam boards and approve, promote and remove teachers.`
+          : 'They keep their classes but lose whole-school progress, exam boards and staff controls.'}</p>`,
+        actions: [{ label: 'Cancel', cancel: true }, { label: role === 'slt' ? 'Make SLT' : 'Make teacher', variant: 'primary', collect: () => ({}) }] }
+      : { title: `Remove teacher access from ${teacher.name}?`,
+        body: html`<p>They lose the Teacher terminal straight away. Their classes and homework are kept but closed: new pupils can’t join and nothing new can be set.</p>
+          <label class="field"><span class="field__label">Note to them <span class="muted">(optional, they see it)</span></span><textarea class="input" name="note" rows="3" maxlength="300"></textarea></label>`,
+        actions: [{ label: 'Cancel', cancel: true }, { label: 'Remove access', variant: 'danger', collect: (d) => ({ note: d.querySelector('[name=note]').value }) }] });
+    if (!answer) return;
+    row.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    try {
+      if (role) await api.sltSetStaffRole(teacher.user_id, role);
+      else await api.sltRemoveTeacher(teacher.user_id, answer.note);
+      toast(role ? (role === 'slt' ? `${teacher.name} is now senior leadership.` : `${teacher.name} is now a teacher.`)
+        : `${teacher.name} no longer has teacher access. They’ve been sent a notification.`, { type: 'success' });
       context.refresh();
     } catch (error) {
       toast(error?.message || 'That did not work. Please try again.', { type: 'error' });
