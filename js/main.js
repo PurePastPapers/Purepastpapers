@@ -12,7 +12,6 @@ import * as shell from './ui/shell.js?v=nav-fit-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
-import { installQuestionPromptJumps } from './ui/question-fit.js';
 import { installAssessmentAudioBounds } from './ui/assessment-resources.js';
 import { installModuleScopeHandlers } from './ui/module-scope.js';
 import { installSetTextHandlers } from './ui/set-text-scope.js';
@@ -323,7 +322,6 @@ async function start() {
   observeSourceImages();
   observeExaminerReports();
   installZoom();
-  installQuestionPromptJumps();
   installAssessmentAudioBounds();
   installModuleScopeHandlers({
     getSubject: async (id) => (await getSubjects()).find((subject) => subject.subject_id === id) || null,

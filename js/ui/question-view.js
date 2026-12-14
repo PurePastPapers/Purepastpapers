@@ -11,8 +11,6 @@ import { icon } from './icons.js';
 
 const image = sourceImage;
 
-const promptJump = html`<div><button type="button" class="btn btn--sm" data-question-prompt-jump>Jump to question</button></div>`;
-
 export function questionBody(question, { contextOpen = false } = {}) {
   const { question_html: markup, question_image_url: url } = question.content || {};
   const context = question.context || {};
@@ -23,7 +21,6 @@ export function questionBody(question, { contextOpen = false } = {}) {
   return html`<div class="stack" data-question-flow>
     ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
     ${hasSetup ? html`<div class="stack" data-question-required-context>
-      ${promptJump}
       ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
       ${required}
       ${lead}
@@ -259,7 +256,7 @@ export function linkedNote(entry) {
 const linkedParent = (part) => part.parent_question_id || part.question_number;
 
 /** The question's introduction and printed resources, shown once above the parts. */
-export function linkedIntro(entry, { showJump = true } = {}) {
+export function linkedIntro(entry) {
   const parents = new Set();
   const assets = new Set();
   const prompts = new Set(entry.parts.map(part => part.content?.question_image_url));
@@ -283,7 +280,7 @@ export function linkedIntro(entry, { showJump = true } = {}) {
       ${printed}` : '';
   });
   return sections.some(Boolean)
-    ? html`<div class="stack" data-question-required-context>${showJump ? promptJump : ''}${sections}</div>`
+    ? html`<div class="stack" data-question-required-context>${sections}</div>`
     : '';
 }
 
@@ -325,7 +322,7 @@ export function linkedPartBody(part, entry) {
   const source = partStem ? resources({ ...part, context: { stem_image_url: partStem } }) : '';
   const lead = leadAlreadyShown ? '' : partLeadIn(part);
   return html`<div class="stack" data-question-flow>
-    ${source || lead ? html`<div class="stack" data-question-required-context>${promptJump}${source}${lead}</div>` : ''}
+    ${source || lead ? html`<div class="stack" data-question-required-context>${source}${lead}</div>` : ''}
     <div class="qcontent" data-question-prompt tabindex="-1">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>
   </div>`;
 }

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { validateBundle, validateQuestion } from '../js/data/schema.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import { filterQuestions } from '../js/engine/filter-engine.js';
-import { linkedIntro, questionMeta, questionRef } from '../js/ui/question-view.js';
+import { linkedIntro, linkedPartBody, questionBody, questionMeta, questionRef } from '../js/ui/question-view.js';
 import { linkedPartStem } from '../js/engine/question-resources.js';
 import { practicePool } from '../js/ui/student.js';
 
@@ -61,6 +61,30 @@ test('linked source context appears beside the first part that needs the printed
   assert.deepEqual(entry.parts.map((q, i) => linkedPartStem(q, entry.parts.slice(0, i))), [
     null, null, distinct.context.stem_image_url, null,
   ]);
+});
+
+test('printed setup stays before the scored prompt without a jump button', t => {
+  globalThis.document = { createElement: () => ({ innerHTML: '', content: { childNodes: [] } }) };
+  t.after(() => { delete globalThis.document; });
+  const record = part('PART_B', {
+    content: { question_image_url: 'assets/maths/PAPER/scored-prompt.webp' },
+    context: {
+      stem_image_url: 'assets/maths/PAPER/required-stem.webp',
+      full_question_image_url: 'assets/maths/PAPER/full-question.webp',
+    },
+  });
+  const linked = { parts: [record] };
+  for (const markup of [
+    String(questionBody(record)),
+    String(linkedIntro(linked)) + String(linkedPartBody(record, linked)),
+  ]) {
+    assert.doesNotMatch(markup, /data-question-prompt-jump|Jump to question/);
+    const setup = markup.indexOf('data-question-required-context');
+    const prompt = markup.indexOf('/scored-prompt.webp');
+    assert.ok(setup >= 0 && prompt > setup);
+  }
+  const individual = String(questionBody(record));
+  assert.ok(individual.indexOf('data-question-context') > individual.indexOf('/scored-prompt.webp'));
 });
 
 test('legacy questions stay valid and a part parent can be a non-assessable grouping id', () => {
