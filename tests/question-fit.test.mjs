@@ -84,8 +84,10 @@ test('A tall printed setup scrolls with the page and keeps a wide answer box bes
   const frame = page.locator('.runner__grid .qview');
   assert.equal(await frame.locator('[data-question-required-context]').count(), 1);
   assert.equal(await frame.evaluate(node => getComputedStyle(node).overflowY), 'visible');
-  await frame.getByRole('button', { name: 'Jump to question', exact: true }).click();
-  assert.equal(await frame.locator('[data-question-prompt]').evaluate(node => document.activeElement === node), true);
+  assert.equal(await frame.getByRole('button', { name: 'Jump to question', exact: true }).count(), 0);
+  const prompt = frame.locator('[data-question-prompt]').first();
+  await prompt.scrollIntoViewIfNeeded();
+  assert.equal(await prompt.isVisible(), true);
   assert.deepEqual(errors, []);
   await page.close();
 });

@@ -922,7 +922,7 @@ export async function mount(element, context) {
     const { entry } = item;
     return html`${linkedNote(entry)}
       <div data-zoom-body data-question-flow ${fit ? 'data-fit' : ''}>
-        <div class="qgroup__intro">${linkedIntro(entry, { showJump: !scheme })}</div>
+        <div class="qgroup__intro">${linkedIntro(entry)}</div>
         ${item.questions.map((part) => {
           const label = linkedPartLabel(part, entry);
           const uses = linkedUses(part, entry);

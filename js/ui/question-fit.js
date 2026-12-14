@@ -110,17 +110,6 @@ async function trimBlankSpace(img) {
   await (img.decode ? img.decode().catch(() => null) : null);
 }
 
-/** Move focus to the scored prompt without changing the app's route or hiding its setup. */
-export function installQuestionPromptJumps(root = document) {
-  root.addEventListener('click', event => {
-    const button = event.target.closest?.('[data-question-prompt-jump]');
-    const prompt = button?.closest('[data-question-flow]')?.querySelector('[data-question-prompt]');
-    if (!prompt) return;
-    prompt.focus({ preventScroll: true });
-    prompt.scrollIntoView({ block: 'start', behavior: 'instant' });
-  });
-}
-
 /** Measure long lists as pupils approach each card, before its answer box comes into view. */
 export function observeQuestionLayouts(grids, fit) {
   if (!('IntersectionObserver' in window)) {

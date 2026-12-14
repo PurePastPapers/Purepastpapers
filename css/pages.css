@@ -2405,8 +2405,6 @@ input[type='checkbox']:not([role='switch']):disabled {
 .progress-checkpoints .checkpoint { min-width: 0; }
 .progress-checkpoints .checkpoint span { min-width: 0; overflow-wrap: anywhere; }
 
-[data-question-prompt] { scroll-margin-block-start: 5.5rem; }
-
 /* ── question and answer box: below short questions, beside long ones (js/ui/question-fit.js) ──
    The script measures each question against the screen, sets data-qlayout, and sets
    --qfit-room to the height the answer card may fill. */

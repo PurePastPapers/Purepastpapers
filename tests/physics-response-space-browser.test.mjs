@@ -147,8 +147,9 @@ async function checkSetupOrder(panel, promptName, row, assets) {
     };
   }, row);
   assert.deepEqual(placement, { order: true, optionalBelow: true, nestedScroll: false });
-  await panel.getByRole('button', { name: 'Jump to question', exact: true }).click();
-  assert.equal(await prompt.evaluate(image => document.activeElement === image.closest('[data-question-prompt]')), true);
+  assert.equal(await panel.getByRole('button', { name: 'Jump to question', exact: true }).count(), 0);
+  await prompt.scrollIntoViewIfNeeded();
+  assert.equal(await prompt.isVisible(), true);
 }
 
 for (const row of orderedSetupCases) {
