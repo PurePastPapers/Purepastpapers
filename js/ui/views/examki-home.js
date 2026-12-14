@@ -15,6 +15,13 @@ const stamp = html`<span class="ek-stamp" aria-hidden="true">${pppMark()}</span>
 const pattern = (subject) => patternMark(subject, 'ek-pat');
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
+/** "Exam in 62 days" for a subject with an exam date; nothing once the day has gone. */
+export function examLine(days) {
+  if (days == null || days < 0) return '';
+  if (days === 0) return 'Exam today';
+  return days === 1 ? 'Exam tomorrow' : `Exam in ${n(days)} days`;
+}
+
 export function dueMessage(value) {
   const when = value == null ? null : new Date(value);
   return when && Number.isFinite(+when) ? html`<time datetime="${when.toISOString()}">${dateFormat.format(when)}</time>` : '';
@@ -57,6 +64,7 @@ function subjectTile(item, index, quotaMet) {
     <header class="ek-tile__band">${pattern(subject)}<h3>${name}</h3>${stamp}</header>
     <div class="ek-tile__body">
       <p class="small muted">${meta ? `${meta} · ` : ''}${filterNote(item)}</p>
+      ${examLine(item.examDays) ? html`<p class="small ek-exam"><b>${examLine(item.examDays)}</b></p>` : ''}
       ${active > 0 ? progressBar(scheduled, due) : ''}
       ${total > 0 ? html`<div class="ek-counts" aria-label="Question counts">
         <span><b>${n(due)}</b> due now</span>
@@ -82,7 +90,7 @@ function subjectTile(item, index, quotaMet) {
 /** Base Examki screen (#/complete/examki): Design A tiles + Today sidebar (no memory graph). */
 export function examkiHomeScreen({
   completionAllowed, subjects, quota, totalDue, itemsCount, nextDue, hasMarked, unavailableCount,
-  dailyGoalHtml, retentionHtml, noticeHtml,
+  dailyGoalHtml, examDatesHtml = '', retentionHtml, noticeHtml,
 }) {
   const met = quota.met && itemsCount === 0;
   const waiting = Math.max(0, totalDue - itemsCount);
@@ -138,6 +146,7 @@ export function examkiHomeScreen({
                     <a class="btn btn--sm" href="${links.practice()}">Go to Practice</a>`}
         </aside>
         ${dailyGoalHtml}
+        ${examDatesHtml}
         ${retentionHtml}
       </div>
     </section>
@@ -202,7 +211,8 @@ export function examkiSubjectScreen({
       <div class="ek-sethead__body">
         <div>
           <h1 class="ek-sethead__title" tabindex="-1">${name}</h1>
-          <p class="small muted">Past-paper questions where you dropped marks, scheduled with FSRS.</p>
+          <p class="small muted">Past-paper questions where you dropped marks, brought back when you are about to forget them.</p>
+          ${examLine(item.examDays) ? html`<p class="small ek-exam"><b>${examLine(item.examDays)}</b></p>` : ''}
           <div class="ek-stats">
             <span><b>${n(due)}</b>due now</span>
             <span><b>${n(scheduled)}</b>scheduled</span>

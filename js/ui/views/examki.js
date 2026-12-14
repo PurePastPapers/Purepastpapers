@@ -13,10 +13,11 @@ import * as examki from '../../data/examki.js';
 import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
+import { daysUntilExam, localDateString, MAX_EXAM_HORIZON_DAYS, validExamChoice } from '../../examki/exam.js?v=exam-1';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-4';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5-exam-1';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -173,6 +174,8 @@ export async function mount(element, context) {
 
     const subjects = [...bundles].filter(([, bundle]) => bundle?.subject)
       .sort(([, a], [, b]) => subjectName(a.subject).localeCompare(subjectName(b.subject)));
+    const examSupported = queue?.exam_dates != null && typeof queue.exam_dates === 'object' && !Array.isArray(queue.exam_dates);
+    const examDates = examSupported ? queue.exam_dates : {};
     const memory = memoryModel({
       subjects: subjects.map(([subjectId, bundle]) => ({ subjectId, bundle })),
       cards,
@@ -263,6 +266,8 @@ export async function mount(element, context) {
         due: dueEntries.length,
         scheduled: scheduledEntries.length,
         nextDue: nextDueTime,
+        examOn: examDates[id] || null,
+        examDays: examDates[id] ? daysUntilExam(examDates[id], now) : null,
         recallPct: recall == null ? null : Math.round(recall * 100),
         choice,
         specPointIds,
@@ -299,7 +304,7 @@ export async function mount(element, context) {
 
     return {
       queue, bundles, subjects, subjectSummaries, memory, items, due, quota,
-      dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked,
+      dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked, examDates, examSupported,
     };
   }
 
@@ -329,6 +334,24 @@ export async function mount(element, context) {
         </label>
         <p class="small muted">Each question counts once a day, however many times you retry it.</p>
         <div class="row"><button type="submit" class="btn btn--sm">Save goal</button><span class="small" role="status" data-goal-status></span></div>
+      </form>
+    </details>`;
+  }
+
+  function examDatesCard() {
+    if (!model?.examSupported || !model.subjects.length) return '';
+    const min = localDateString(model.now);
+    const max = localDateString(model.now + MAX_EXAM_HORIZON_DAYS * 86_400_000);
+    const set = model.subjectSummaries.filter(item => item.examDays != null && item.examDays >= 0).length;
+    return html`<details class="examki__settings card" data-exam-settings>
+      <summary><strong>Exam dates</strong><span class="muted">${set ? plural(set, 'date') + ' set' : 'none set'}</span></summary>
+      <form data-exam-form class="stack stack--sm">
+        <p class="small muted">Add the date of your first exam in each subject. Examki then brings questions back before that day instead of after it, and sees them more often as it gets closer.</p>
+        ${model.subjects.map(([id, bundle]) => html`<label class="field"><span class="field__label">${subjectName(bundle.subject)}</span>
+          <input class="input" type="date" name="${id}" value="${model.examDates[id] || ''}" min="${min}" max="${max}" data-exam-date="${id}" />
+        </label>`)}
+        <p class="small muted">Clear a box and save to remove its date. Questions already brought forward stay as they are.</p>
+        <div class="row"><button type="submit" class="btn btn--sm">Save dates</button><span class="small" role="status" data-exam-status></span></div>
       </form>
     </details>`;
   }
@@ -632,6 +655,7 @@ export async function mount(element, context) {
       hasMarked: model.hasMarked,
       unavailableCount: model.unavailableCards.length,
       dailyGoalHtml: dailyGoal(),
+      examDatesHtml: examDatesCard(),
       retentionHtml: retention(),
       noticeHtml,
     }));
@@ -810,6 +834,41 @@ export async function mount(element, context) {
         if (reopened) {
           reopened.open = true;
           $('[data-goal-status]', reopened).textContent = 'Saved';
+        }
+      } catch {
+        if (current() && form.isConnected) status.textContent = 'Could not save. Try again.';
+      } finally {
+        settingBusy = false;
+      }
+    }),
+    on(element, 'submit', '[data-exam-form]', async (event, form) => {
+      event.preventDefault();
+      if (settingBusy || !current() || !model) return;
+      const status = $('[data-exam-status]', form);
+      const changes = [];
+      for (const input of $$('[data-exam-date]', form)) {
+        const id = input.dataset.examDate;
+        const value = input.value || null;
+        if (value === (model.examDates[id] || null)) continue;
+        if (value !== null && !validExamChoice(value, model.now)) {
+          status.textContent = 'Choose a date from today onwards.';
+          input.focus();
+          return;
+        }
+        changes.push([id, value]);
+      }
+      if (!changes.length) { status.textContent = 'Nothing to save.'; return; }
+      settingBusy = true;
+      try {
+        for (const [id, value] of changes) await examki.setExamDate(id, value, owner);
+        if (!current()) return;
+        settingBusy = false;
+        // Saving a date brings forward questions that were due after it, so reload the queue.
+        await next(false);
+        const reopened = $('[data-exam-settings]', element);
+        if (reopened) {
+          reopened.open = true;
+          $('[data-exam-status]', reopened).textContent = 'Saved';
         }
       } catch {
         if (current() && form.isConnected) status.textContent = 'Could not save. Try again.';

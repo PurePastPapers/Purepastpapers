@@ -6,6 +6,7 @@ import {
   Rating,
   State,
 } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
+import { DAY_MS, shapeDueForExam } from './exam.js';
 
 export const SCHEDULER_VERSION = `ts-fsrs@5.2.3/${FSRSVersion}`;
 export const DEFAULT_RETENTION = 75;
@@ -59,7 +60,9 @@ function restoreCard(state, reviewedAt) {
 }
 
 /** Applies a single graded review. Use the trusted persisted preferences and review time. */
-export function rateExamkiCard({ state, marksAwarded, maxMarks, unaided, reviewedAt, retention = DEFAULT_RETENTION }) {
+export function rateExamkiCard({
+  state, marksAwarded, maxMarks, unaided, reviewedAt, retention = DEFAULT_RETENTION, examOn = null,
+}) {
   const grade = gradeFromMarks({ marksAwarded, maxMarks, unaided });
   const review = timestamp(reviewedAt);
   const scheduler = fsrs(generatorParameters({
@@ -70,10 +73,14 @@ export function rateExamkiCard({ state, marksAwarded, maxMarks, unaided, reviewe
     relearning_steps: [...RELEARNING_STEPS],
   }));
   const { card } = scheduler.next(restoreCard(state, review), review, grade);
+  // An exam date only ever pulls the due time in (js/examki/exam.js). Memory state is untouched.
+  const due = shapeDueForExam({ due: card.due, reviewedAt: review, examOn });
+  const shaped = due.getTime() !== card.due.getTime();
   return {
     card: {
       ...card,
-      due: card.due.toISOString(),
+      due: due.toISOString(),
+      ...(shaped ? { scheduled_days: Math.max(0, Math.round((due.getTime() - review.getTime()) / DAY_MS)) } : {}),
       state: State[card.state],
       last_review: card.last_review.toISOString(),
     },

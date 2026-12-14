@@ -449,3 +449,7 @@ html.ek-focus .ek-study { padding-top: 28px; }
   .ek-pt > .small { grid-column: 3; }
   .ek-nav-hint { display: none; }
 }
+
+/* Exam date line on a subject tile and subject header */
+.ek-exam { margin: 0; color: var(--ink); }
+.examki__settings input[type='date'] { min-height: 40px; max-width: 100%; }
