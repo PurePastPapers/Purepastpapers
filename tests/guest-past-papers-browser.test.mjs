@@ -84,9 +84,9 @@ async function openSite(t, { mobile = false, signedIn = false } = {}) {
   assert.deepEqual(await page.context().storageState(), { cookies: [], origins: [] });
   await page.goto(base + '/');
   await page.locator('.topnav').waitFor();
-  if (signedIn) await page.getByLabel('Account menu for Fixture pupil').click();
-  else if (mobile) await page.getByLabel('Navigation and appearance').click();
-  const nav = signedIn ? '.menu__links' : mobile ? '.guest-menu' : '.topnav__tabs';
+  // A signed-in pupil's tabs fit in the top bar at 1280px, as a guest's do.
+  if (mobile) await page.getByLabel('Navigation and appearance').click();
+  const nav = mobile ? '.guest-menu' : '.topnav__tabs';
   await page.locator(nav).getByRole('link', { name: 'Past papers', exact: true }).click();
   return { page, authRequests, errors };
 }
