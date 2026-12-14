@@ -8,7 +8,8 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=nav-fit-1';
+import * as shell from './ui/shell.js?v=teacher-view-1';
+import { teacherMode } from './ui/view-mode.js?v=teacher-view-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
@@ -29,7 +30,7 @@ const pupilClassesView = () => import('./ui/views/pupil-classes.js?v=school-onbo
 const joinView = () => import('./ui/views/join-class.js?v=school-progress-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=mistakes-1-paper-ink-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=mistakes-1'))[name] });
-const papersView = () => import('./ui/views/papers.js?v=set-from-1');
+const papersView = () => import('./ui/views/papers.js?v=set-from-1-teacher-view-1');
 const comingSoonView = () => import('./ui/views/coming-soon.js?v=ai-marking-pilot-1');
 let flashcardsStyles;
 function flashcardsView() {
@@ -55,7 +56,7 @@ function flashcardsView() {
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=examki-nav-2') : import('./ui/views/landing.js?v=school-onboarding-1')) },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=examki-nav-2-teacher-view-1') : import('./ui/views/landing.js?v=school-onboarding-1')) },
   { path: '/login', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'login' } },
   { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
@@ -64,7 +65,7 @@ const ROUTES = [
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=paper-scripts-2') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1-teacher-view-1') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
   { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1-paper-ink-1'), layout: 'focus' },
@@ -80,7 +81,7 @@ const ROUTES = [
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
   { path: '/notifications', load: () => import('./ui/views/notifications.js?v=bell-1'), auth: true },
-  { path: '/account', load: () => import('./ui/views/account.js?v=teacher-subjects-1'), auth: true },
+  { path: '/account', load: () => import('./ui/views/account.js?v=teacher-view-1'), auth: true },
   { path: '/teacher', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-2'), auth: true, staff: true },
@@ -202,6 +203,8 @@ async function handleRoute() {
     afterAuth = null;
     return navigate(target, { replace: true });
   }
+  // The teacher version has no student home page: Home is the teacher's classes.
+  if (path === '/' && signedIn && teacherMode()) return navigate('/teacher', { replace: true });
 
   try {
     cleanup?.();
@@ -339,6 +342,13 @@ async function start() {
     shell.render();
     if (user) handleRoute(); // guest-only pages redirect onwards from here
     else navigate('/'); // signed out or account deleted
+  });
+  // The version of the site changed (a role check came back different, or an administrator used
+  // the view switch): redraw the frame, then the page. A switch opens that version's home page.
+  document.addEventListener('ppp:view-mode', (event) => {
+    shell.render();
+    if (event.detail?.chosen) navigate(event.detail.teacher ? '/teacher' : '/');
+    else handleRoute();
   });
   // An account that hasn't agreed to the current privacy policy stays in guest mode until it answers.
   api.events.on('privacy', () => openPrivacyGate());

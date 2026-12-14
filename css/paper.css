@@ -212,6 +212,36 @@ a {
 .topnav__links + .topnav__right {
   margin-left: 0;
 }
+/* Administrators' "View as Student | Teacher" switch (shell.js viewSwitch). In the top bar on
+   wide screens; inside the account menu once the tabs fold into it. */
+.view-switch {
+  flex-wrap: nowrap;
+  align-items: center;
+  flex: none;
+}
+.view-switch__label {
+  padding: 0 6px 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.view-switch .seg__opt {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.view-switch--menu {
+  display: none;
+  margin: 0 0 10px;
+}
+@media (max-width: 1080px) {
+  .view-switch--bar { display: none; }
+  .view-switch--menu { display: flex; }
+}
+.app[data-nav-fit='fold'] .view-switch--menu { display: flex; }
 a.tag {
   text-decoration: none;
 }

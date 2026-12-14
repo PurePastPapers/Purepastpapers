@@ -20,7 +20,7 @@ import { links, routeOf } from '../../core/links.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
-import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
+import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
 
 const INTRO = {
   real_past_paper: 'Find exam papers and official resources for your subjects',
@@ -95,9 +95,12 @@ export async function mount(element, context) {
 
   if (browsingAsGuest && !requested) return mountGuestCatalogue(element, context, head);
 
-  const student = await loadStudent(requested ? [...api.getProgress().enrolled_subjects, requested] : null);
+  // The teacher version lists the subjects the teacher teaches; pupils see the subjects they study.
+  const taught = browsingAsGuest ? null : await taughtSubjects();
+  const ownIds = taught ?? api.getProgress().enrolled_subjects;
+  const student = await loadStudent(requested ? [...ownIds, requested] : taught);
   const { progress, bundles } = student;
-  const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.has_written_exam);
+  const enrolled = ownIds.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.has_written_exam);
   const requestedBundle = bundles.get(requested);
   const bundle = requestedBundle
     ? requestedBundle
@@ -106,7 +109,12 @@ export async function mount(element, context) {
     if (browsingAsGuest) return mountGuestCatalogue(element, context, head);
     setHtml(
       element,
-      html`${head()}${emptyState({
+      html`${head()}${taught ? emptyState({
+        iconName: 'cap',
+        title: 'Choose the subjects you teach',
+        text: 'Papers are listed for the subjects you teach.',
+        action: html`<a class="btn btn--primary" href="${links.account()}">Choose subjects</a>`,
+      }) : emptyState({
         iconName: 'cap',
         title: 'Add a subject first',
         text: 'Papers are listed for the subjects you study.',
@@ -121,8 +129,9 @@ export async function mount(element, context) {
     setHtml(element, html`${head(subject.subject)}${questionAvailabilityNotice(bundle, 'no-written')}`);
     return;
   }
-  const isEnrolled = enrolled.includes(bundle);
-  const visibleSubjects = isEnrolled ? enrolled : [...enrolled, bundle];
+  // Teachers browse their subjects without saving study settings (tier, last subject) to their account.
+  const isEnrolled = !taught && enrolled.includes(bundle);
+  const visibleSubjects = enrolled.includes(bundle) ? enrolled : [...enrolled, bundle];
   if (isEnrolled && progress.preferences.lastSubject !== subject.subject_id) api.setPreference('lastSubject', subject.subject_id);
 
   const papers = bundle.papers.filter((paper) => paper.paper_type === paperType);
@@ -328,7 +337,7 @@ export async function mount(element, context) {
       <div class="stack stack--lg" style="${scStyle(subject)}">
         ${browsingAsGuest
           ? html`<div><a class="btn btn--sm" href="${guestCatalogueHref(subject)}">Choose another subject or board</a></div>`
-          : subjectPills(visibleSubjects, subject.subject_id, (id) => links.papers(id, paperType, id === subject.subject_id ? requestedTier : null))}
+          : subjectPills(visibleSubjects, subject.subject_id, (id) => links.papers(id, paperType, id === subject.subject_id ? requestedTier : null), taught ? links.account() : undefined)}
         ${subject.catalogue_note ? banner(subject.catalogue_note) : ''}
         ${moduleScopeBanner(bundle)}
         <div class="with-side">

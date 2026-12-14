@@ -321,7 +321,8 @@ export function wireColourPicker(element, onChange = null) {
 }
 
 /** Row of subject pills used to switch subject on the papers, practice and hub pages. */
-export function subjectPills(bundles, activeId, hrefFor) {
+/** `addHref`: where "+ Subjects" goes (teachers choose the subjects they teach in Account). */
+export function subjectPills(bundles, activeId, hrefFor, addHref = links.subjects()) {
   const choices = bundles.map(bundle => bundle.subject);
   return html`<nav class="chips subject-pills" aria-label="Subject">
     ${bundles.map(
@@ -330,7 +331,7 @@ export function subjectPills(bundles, activeId, hrefFor) {
           ${groupDot(bundle.subject)}${subjectChoiceLabel(bundle.subject, choices)}
         </a>`,
     )}
-    <a class="chip" href="${links.subjects()}">${icon('plus', { size: 15 })} Subjects</a>
+    <a class="chip" href="${addHref}">${icon('plus', { size: 15 })} Subjects</a>
   </nav>`;
 }
 

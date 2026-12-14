@@ -26,7 +26,7 @@ export async function mount(element, context) {
       crumbs: [{ label: 'Home', href: links.home() }, { label: 'AI marking' }],
       title: 'AI marking',
       badge: html`<span class="badge badge--live">School pilot</span>`,
-      sub: 'Available to verified Reach Free School accounts and approved developer accounts.',
+      sub: 'Available to accounts at selected schools and approved developer accounts.',
     })}
     <section class="card ruled stack">
       <h2 class="card__title">Get a suggested mark</h2>

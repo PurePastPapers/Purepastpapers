@@ -6,6 +6,23 @@ code at `#/join`. Their memberships and revocable sharing controls live at
 `#/classes`. Operator provisioning, revocation and rollback are in
 [the phase 1 runbook](teacher-phase1-admin.md).
 
+## Teacher version and the administrators' view switch (14 Dec 2026)
+
+`js/ui/view-mode.js` decides which version of the site a signed-in account sees.
+
+- **Pupils** (not staff): the student version, unchanged.
+- **Teachers** (staff, not site owners): the teacher version, always. The top bar is only
+  Classes (`#/teacher`), Past papers and Build a test (`#/practice`). Home (`#/`) opens
+  `#/teacher`. Past papers and Build a test list the subjects the teacher teaches (Account >
+  Subjects I teach), not a pupil's subjects. The Account page drops study level, extra time,
+  progress counts, reset and the roadmap. No streaks, Data Hub, flashcards or "Soon" items.
+- **Administrators** (site owners: William, Aaron and Mimanshak) get a "View as Student |
+  Teacher" switch in the top bar (inside the account menu on narrow screens). Student view is
+  exactly a pupil's; Teacher view is exactly a teacher's, including the teacher's "Set as
+  homework" buttons in place of starting. This replaces the 3 Dec rule that administrators
+  get both buttons at once. The choice is remembered per device and starts on Student view.
+  Teacher requests sit in the account menu in Teacher view.
+
 Teachers can set a fixed paper or built test with a deadline for a class, group or individual.
 Each assigned pupil gets a subject-specific snapshot. Opening a scheme first saves a locked
 copy of the typed answer and handwriting. Submitted results include self marks, time

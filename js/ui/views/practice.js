@@ -45,7 +45,7 @@ import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-setup.js?v=homework-manage-1';
 import { moduleScopeBanner } from '../module-scope.js';
-import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
+import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261211-pdflines';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=paper-ink-1';
@@ -167,14 +167,16 @@ export async function mount(element, context) {
   const canStart = hwRole !== 'teacher';
   // Answer boxes, marking and attempt tags are for pupils; teachers only browse and pick.
   const pupilTools = !teaching && canStart;
-  const subjectIds = api.getProgress().enrolled_subjects;
+  // The teacher version lists the subjects the teacher teaches; pupils see the subjects they study.
+  const taught = teaching || !user ? null : await taughtSubjects();
+  const subjectIds = taught ?? api.getProgress().enrolled_subjects;
   const [student] = await Promise.all([
     loadStudent(requested ? [...subjectIds, requested] : subjectIds),
     loadReportIndex(),
   ]);
   const { progress, bundles, latest } = student;
   const availability = new Map([...bundles].map(([id, bundle]) => [id, practiceModes(bundle)]));
-  const enrolled = progress.enrolled_subjects.filter(id => availability.get(id)?.modes.length).map(id => bundles.get(id));
+  const enrolled = subjectIds.filter(id => availability.get(id)?.modes.length).map(id => bundles.get(id));
   const explicit = bundles.get(requested);
   const bundle = explicit
     ? explicit
@@ -202,7 +204,12 @@ export async function mount(element, context) {
     }
     setHtml(
       element,
-      html`${head()}${emptyState({
+      html`${head()}${taught ? emptyState({
+        iconName: 'cap',
+        title: 'Choose the subjects you teach',
+        text: 'Build a test lists questions from the subjects you teach.',
+        action: html`<a class="btn btn--primary" href="${links.account()}">Choose subjects</a>`,
+      }) : emptyState({
         iconName: 'cap',
         title: 'Add a subject first',
         text: 'Practice is built from the subjects you study and the topics you have ticked as learned.',
@@ -230,8 +237,9 @@ export async function mount(element, context) {
   const hasExports = () => api.exportedTests().some(test => test.subject_id === subjectId);
   const exportedTestsLink = () => html`<a class="btn btn--sm" href="${links.exportedTests({ subject: subjectId })}"
     data-exported-tests ${hasExports() ? '' : 'hidden'}>Exported tests</a>`;
-  const isEnrolled = progress.enrolled_subjects.includes(subjectId);
-  const subjects = isEnrolled ? enrolled : [...enrolled, bundle];
+  // Teachers browse their subjects without saving study settings (tier, last subject) to their account.
+  const isEnrolled = !taught && subjectIds.includes(subjectId);
+  const subjects = subjectIds.includes(subjectId) ? enrolled : [...enrolled, bundle];
   // Subjects whose scored units carry a reviewed introduced_year use it for the
   // Year 12 / Year 13-only filters, and treat Year 13 as cumulative.
   const unitContentYears = subject.content_year_source === 'introduced_year';
@@ -260,7 +268,7 @@ export async function mount(element, context) {
       element,
       html`${head(subject.subject)}
         <div class="stack stack--lg" style="${scStyle(subject)}">
-          ${subjectPills(subjects, subjectId, switchSubject)}
+          ${subjectPills(subjects, subjectId, switchSubject, taught ? links.account() : undefined)}
           ${hasExports() ? html`<div class="row">${exportedTestsLink()}</div>` : ''}
           <section class="card ruled tier-prompt" data-tier-prompt>
             <h2 class="card__title">Choose Foundation or Higher for ${subject.subject}</h2>
@@ -2217,7 +2225,7 @@ export async function mount(element, context) {
       ${unavailableStimulusBanner(bundle, links)}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
-        ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject)}
+        ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject, taught ? links.account() : undefined)}
         ${tiered ? tierBar() : ''}
         ${sciences.length ? scienceBar() : ''}
         ${moduleScopeBanner(bundle)}${teaching ? '' : setTextBanner(bundle)}
