@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { daysUntilBelow, questionSawtooth, recallAt, replayHistory, STABILITY_BANDS, subjectMemory, subjectSawtooth } from '../js/examki/memory.js';
-import { rateExamkiCard } from '../js/examki/scheduler.js';
+import { MAX_INTERVAL_DAYS, rateExamkiCard } from '../js/examki/scheduler.js';
 import { createEmptyCard, fsrs, generatorParameters, Rating, State } from '../js/flashcards/vendor/ts-fsrs-5.2.3.mjs';
 
 const NOW = new Date('2026-12-12T10:00:00Z').getTime();
@@ -26,9 +26,13 @@ test('predicted recall uses the scheduler’s own FSRS curve: 90% at stability, 
   const atStability = Date.parse(state.last_review) + state.stability * DAY;
   assert.ok(Math.abs(recallAt(card, atStability) - 0.9) < 1e-6);
   for (const retention of [60, 75, 90]) {
-    const good = rateExamkiCard({ state: reviewedOnce(NOW - 30 * DAY, 3, retention), marksAwarded: 3, maxMarks: 3, unaided: true, reviewedAt: new Date(NOW - 10 * DAY), retention }).card;
-    // Due dates are whole days, so recall on the due date sits close to the target.
+    const good = rateExamkiCard({ state: reviewedOnce(NOW - 30 * DAY, 3, retention), marksAwarded: 3, maxMarks: 3, unaided: true, reviewedAt: new Date(NOW - 28 * DAY), retention }).card;
+    // Due dates are whole days, so recall on the due date sits close to the target (below the 180-day cap).
     const recall = recallAt(queued('Q2', 'S', good), Date.parse(good.due));
+    if (good.scheduled_days >= MAX_INTERVAL_DAYS) {
+      assert.ok(recall > retention / 100, `retention ${retention}: capped, so recall on the due date is above the target`);
+      continue;
+    }
     assert.ok(Math.abs(recall - retention / 100) < 0.03, `retention ${retention}: ${recall}`);
   }
 });
@@ -85,8 +89,10 @@ test('weekly results are real reviews, matched to the subject through their card
   monday.setHours(0, 0, 0, 0);
   monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
   const reviews = [
-    review('A', 'Good', monday.getTime() + 3_600_000),
-    review('A', 'Again', monday.getTime() + 3_600_000 * 5),
+    review('A', 'Again', monday.getTime() + 3_600_000),
+    // The 5-minute retry after reading the scheme is not counted: only a question's first review each day.
+    review('A', 'Good', monday.getTime() + 3_600_000 + 5 * 60_000),
+    review('A', 'Good', monday.getTime() + DAY + 3_600_000),
     review('A', 'Good', monday.getTime() - 3_600_000),
     review('B', 'Good', monday.getTime() + 3_600_000),
     review('A', 'Good', NOW + DAY),
@@ -96,7 +102,7 @@ test('weekly results are real reviews, matched to the subject through their card
   const memory = subjectMemory({ cards, reviews, subjectId: 'S', now: NOW, weeks: 8 });
   assert.equal(memory.weekly.length, 8);
   assert.equal(memory.weekly[7].start.getTime(), monday.getTime());
-  assert.deepEqual([memory.weekly[7].good, memory.weekly[7].again], [1, 1]);
+  assert.deepEqual([memory.weekly[7].good, memory.weekly[7].again], [1, 1], 'Monday: the miss, not its retry; Tuesday: a pass');
   assert.deepEqual([memory.weekly[6].good, memory.weekly[6].again], [1, 0]);
   assert.equal(memory.weekly.reduce((total, week) => total + week.good + week.again, 0), 3);
 });
@@ -203,6 +209,34 @@ test('cards reviewed before the learning-step change still replay exactly, and s
   const saw = questionSawtooth(replay, { from: NOW - 31 * DAY, to: NOW + 30 * DAY, now: NOW });
   assert.equal(saw.reviews.length, 3, 'four reviews on three days');
   assert.deepEqual(saw.reviews.map((review) => review.count), [1, 1, 2]);
-  assert.equal(saw.reviews[2].rating, 'Good', 'a day shows its last result');
-  assert.equal(saw.ghosts.length, 2, 'no grey line for the five-minute curve');
+  assert.equal(saw.reviews[2].rating, 'Again', 'a day shows its first result: a miss stays a miss after a passed retry');
+  assert.equal(saw.ghosts.length, 1, 'no grey line for the five-minute curve, nor after a miss (there is no curve to continue)');
+});
+
+test('a miss drops the line to 0% and keeps it there until the next full marks, never back up to 100%', () => {
+  // Good, then a miss 6 days ago with no retry yet, on a second card a miss then a passed retry.
+  const missed = history('M', 'S', [[20, 3], [6, 0]]);
+  const retried = history('R', 'S', [[20, 3], [6, 0], [6 - 5 / 1440, 3]]);
+  const span = { from: NOW - 21 * DAY, to: NOW + 30 * DAY, now: NOW };
+
+  const saw = questionSawtooth(replayHistory(missed.card, missed.reviews), span);
+  assert.equal(saw.jumps.length, 1);
+  assert.ok(saw.jumps[0].from > 0.5 && saw.jumps[0].to === 0, 'the step at a miss goes down to 0%');
+  assert.ok(saw.solid.at(-1).every((point) => point.value === 0), 'flat at 0% after the miss');
+  assert.ok(saw.projection.every((point) => point.value === 0), 'no predicted recovery without a review');
+  assert.equal(saw.reviews.at(-1).rating, 'Again');
+
+  const back = questionSawtooth(replayHistory(retried.card, retried.reviews), span);
+  assert.deepEqual(back.jumps.map((jump) => jump.to), [0, 1], 'down at the miss, up only at the passed retry');
+  assert.equal(back.reviews.at(-1).rating, 'Again', 'the day still shows the miss');
+
+  // Today's figures agree with the chart: the unretried miss counts as 0.
+  const memory = subjectMemory({ cards: [missed.card, retried.card], reviews: [...missed.reviews, ...retried.reviews], subjectId: 'S', now: NOW });
+  assert.ok(Math.abs(memory.recallNow - recallAt(retried.card, NOW) / 2) < 1e-9);
+  assert.ok(Math.abs(memory.history.average.projection[0].value - memory.recallNow) < 1e-6);
+
+  // With history out of reach, a card still in relearning was last missed.
+  const fallback = replayHistory(missed.card, []);
+  assert.equal(fallback.complete, false);
+  assert.equal(fallback.steps[0].rating, 'Again');
 });
