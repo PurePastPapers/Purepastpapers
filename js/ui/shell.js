@@ -283,7 +283,8 @@ export function render() {
     if (!owner || !menu?.isConnected) return;
     api.ownerTeacherRequests().then(list => {
       if (!menu.isConnected) return;
-      const waiting = list.filter(r => r.status === 'pending').length;
+      // Requests from schools with senior leaders are theirs to answer, so they are not counted here.
+      const waiting = list.filter(r => r.status === 'pending' && !r.school_has_slt).length;
       const link = document.createElement('a');
       link.className = 'menu__item';
       link.href = '#/teacher-requests';

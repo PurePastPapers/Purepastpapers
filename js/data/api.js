@@ -1196,6 +1196,20 @@ export const sltSchoolSubject = (subjectId, school = null) =>
 export const sltSchoolStaff = (school = null) => terminalRpc('slt_school_staff', school ? { p_school: school } : {});
 export const sltDecideTeacherRequest = (id, decision, reason = '') => terminalRpc('slt_decide_teacher_request', { p_id: id, p_decision: decision, p_reason: reason });
 export const sltPupil = (studentId, school = null) => terminalRpc('slt_pupil', { p_student: studentId, ...(school ? { p_school: school } : {}) });
+// Senior leaders manage staff at their own school (never themselves or an administrator).
+export const sltSetStaffRole = (userId, role) => terminalRpc('slt_set_staff_role', { p_user: userId, p_role: role });
+export const sltRemoveTeacher = (userId, note = '') => terminalRpc('slt_remove_teacher', { p_user: userId, p_note: note });
+// Site owners add a school by name and staff email domain; returns the new school list.
+export const ownerAddSchool = (name, domain) => terminalRpc('owner_add_school', { p_name: name, p_domain: domain });
+/** Partner schools [{ id, name, domain }] for the teacher sign-up form. Works signed out. Null when unavailable. */
+export async function partnerSchools() {
+  if (!SUPABASE_CONFIGURED) return null;
+  try {
+    const client = await getClient();
+    const { data, error } = await client.rpc('partner_schools');
+    return error || !Array.isArray(data) ? null : data;
+  } catch { return null; }
+}
 export const studentClassAverage = id => terminalRpc('student_class_average', { p_homework_id: id });
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
