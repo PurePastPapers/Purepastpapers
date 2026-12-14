@@ -134,11 +134,22 @@ export function columnChart(container, { data, unit, height = 190, tableLabel = 
   });
 }
 
+const LOW_MARKS = 5;
+/** Dot radius from the paper's total marks: a 4-mark test stays visible, a 100-mark paper does not swamp. */
+export function dotRadius(max) {
+  return Number.isFinite(max) && max > 0 ? Math.min(9, Math.max(3.5, 2.5 + Math.sqrt(max) * 0.55)) : 5;
+}
+const hasMarks = (point) => Number.isFinite(point.max) && point.max > 0 && Number.isFinite(point.marks);
+const scoreText = (point) => (hasMarks(point) ? `${point.marks}/${point.max} (${Math.round(point.value)}%)` : `${Math.round(point.value)}%`);
+const isLow = (point) => Number.isFinite(point.max) && point.max > 0 && point.max <= LOW_MARKS;
+
 /**
  * Percentage-over-time line chart, one line per series.
  * @param {HTMLElement} container
- * @param {{ series: {name: string, slot: number, points: {t: string, value: number, title?: string}[]}[], height?: number }} options
+ * @param {{ series: {name: string, slot: number, points: {t: string, value: number, title?: string, marks?: number, max?: number}[]}[], height?: number }} options
  *   `slot` is the fixed categorical slot (1–8) for the series — colour follows the entity.
+ *   `marks` / `max` (optional) are the raw marks. Dot size follows `max`; dots with `max` at or
+ *   under LOW_MARKS are hollow; the tooltip, direct label and table show "3/4 (75%)".
  */
 export function lineChart(container, { series, height = 230 }) {
   container.classList.add('chart');
@@ -169,16 +180,22 @@ export function lineChart(container, { series, height = 230 }) {
 
     const lines = series
       .map((s) => {
-        const points = s.points.map((point) => [x(new Date(point.t).getTime()), y(point.value)]);
         const colour = `var(--series-${s.slot})`;
+        const points = s.points.map((point) => [x(new Date(point.t).getTime()), y(point.value)]);
+        const dots = s.points
+          .map((point, i) => {
+            const low = isLow(point);
+            return `<circle class="chart__dot${low ? ' chart__dot--low' : ''}" cx="${points[i][0]}" cy="${points[i][1]}" r="${dotRadius(point.max)}" fill="${low ? 'var(--surface)' : colour}" stroke="${low ? colour : 'var(--surface)'}" stroke-width="2" style="pointer-events:none"/>`;
+          })
+          .join('');
         const path = points.length > 1 ? `<path d="M${points.map((p) => p.join(',')).join('L')}" fill="none" stroke="${colour}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : '';
         const [endX, endY] = points[points.length - 1];
-        const end = `<circle cx="${endX}" cy="${endY}" r="5" fill="${colour}" stroke="var(--surface)" stroke-width="2"/>`;
+        const endR = dotRadius(s.points[s.points.length - 1].max);
         const direct =
           series.length === 1
-            ? `<text class="direct-label" x="${Math.min(endX, width - 30)}" y="${endY - 11}" text-anchor="middle">${Math.round(s.points[s.points.length - 1].value)}%</text>`
+            ? `<text class="direct-label" x="${Math.min(endX, width - 30)}" y="${endY - endR - 6}" text-anchor="middle">${esc(scoreText(s.points[s.points.length - 1]))}</text>`
             : '';
-        return path + end + direct;
+        return path + dots + direct;
       })
       .join('');
 
@@ -187,15 +204,19 @@ export function lineChart(container, { series, height = 230 }) {
         ? `<div class="legend">${series.map((s) => `<span class="legend__item"><span class="legend__key" style="background:var(--series-${s.slot})"></span>${esc(s.name)}</span>`).join('')}</div>`
         : '';
 
+    const note = all.some(isLow)
+      ? `<p class="small muted chart__note">Bigger dots are worth more marks. Hollow dots are tests of ${LOW_MARKS} marks or fewer, so one mark moves them a long way: read them with care.</p>`
+      : '';
     container.innerHTML =
-      `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Percentage scores over time">` +
+      `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Scores over time, as a percentage of the marks available. Dot size shows the marks available.">` +
       `${grid}${dates}<line class="chart__cross" y1="${MARGIN.top}" y2="${MARGIN.top + plotH}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>${lines}` +
-      `<circle class="chart__focus" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>` +
+      `<circle class="chart__focus" r="5" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>` +
       `<rect class="chart__hit" x="${MARGIN.left}" y="${MARGIN.top}" width="${width - MARGIN.left - MARGIN.right}" height="${plotH}"/></svg>` +
       legend +
+      note +
       tableTwin(
         [{ label: 'Date' }, { label: 'Subject' }, { label: 'Paper or test' }, { label: 'Score', num: true }],
-        [...all].sort((a, b) => b.time - a.time).map((p) => [fmtDate(p.t), p.series.name, p.title || '', `${Math.round(p.value)}%`]),
+        [...all].sort((a, b) => b.time - a.time).map((p) => [fmtDate(p.t), p.series.name, p.title || '', scoreText(p)]),
       );
 
     const tip = tooltipFor(container);
@@ -229,11 +250,12 @@ export function lineChart(container, { series, height = 230 }) {
       cross.setAttribute('visibility', 'visible');
       focus.setAttribute('cx', cx);
       focus.setAttribute('cy', cy);
+      focus.setAttribute('r', dotRadius(nearest.max) + 2);
       focus.setAttribute('visibility', 'visible');
       tip.show(
         cx,
         cy,
-        `<strong>${Math.round(nearest.value)}%</strong><br>` +
+        `<strong>${esc(scoreText(nearest))}</strong><br>` +
           `<span class="chart-tip__key" style="background:var(--series-${nearest.series.slot})"></span>${esc(nearest.series.name)}<br>` +
           `${nearest.title ? `${esc(nearest.title)}<br>` : ''}${esc(fmtDate(nearest.t))}`,
       );

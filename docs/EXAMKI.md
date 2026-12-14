@@ -24,6 +24,7 @@ gets "Page not found". Deploying any of this activates nobody.
 | Daily goal (pure, tested) | `js/examki/quota.js`, `tests/examki-quota.test.mjs` |
 | AI marking help on a review | `js/ui/examki-ai.js` |
 | Memory charts ("How well you remember it", feedback only) | `js/examki/memory.js`, `js/ui/examki-memory.js`, `js/ui/charts.js` (`sawtoothChart`), `tests/examki-memory.test.mjs`, `tests/examki-memory-browser.test.mjs` |
+| Copy for Claude (text export of the pupil's own Examki data) | `js/examki/export.js`, `js/ui/views/examki.js` (`claudeExport`), `js/ui/views/examki-home.js` (`copyForClaude`), `tests/examki-export.test.mjs`, `tests/examki-memory-browser.test.mjs` |
 | Review endpoint | `supabase/functions/examki-review/index.ts`, `tests/examki-review-edge.test.mjs` |
 | Database | `supabase/migrations/20261210230023_examki.sql`, `20261212140000_examki_planner_queue.sql`, `supabase/tests/examki*.sql` |
 
@@ -107,6 +108,21 @@ stored on the server per pupil.
 - When nothing is due, the page shows the next due time. The study screen checks again then;
   Home does not refresh itself. The time can belong to a card that could not be opened. When the goal is
   met and reviews are still due, the study screen says "Done for today" with "Do 5 more".
+
+## Copy for Claude
+
+A "Copy for Claude" button sits on Home (every subject) and on each subject page (that subject
+only). It builds one block of plain text in the browser and puts it on the clipboard, so the pupil
+can paste it into a chat. Nothing is sent anywhere by the button, and no new database call is
+made: it uses the queue the page already loaded and the pupil's own saved attempts.
+
+Per question it lists the paper and question reference, deck status (due now, scheduled, paused
+by the topic filter, or cannot be opened), marks available, due time, phase, review and lapse
+counts, how long the memory lasts, predicted chance of full marks today (0% after a miss), spec
+points, the shortened question text, every Examki review in the last 120 days (time, rating,
+marks, help) and up to 12 earlier practice attempts. Questions are weakest first. It leaves out
+written answers, handwriting, mark scheme text, the account id and the email. The server keeps
+only the last 120 days and 2,000 reviews, so older reviews cannot be included.
 
 ## Release
 
