@@ -687,9 +687,25 @@ test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
       marks_awarded: 2, max_marks: 3, timestamp: '2026-12-01T10:00:00Z', marked_by: 'ai-suggested', answer: 'Synthetic saved answer',
       ai_feedback: { marks: 2, max_marks: 3, earned: ['Synthetic good line'], missing: ['Synthetic next-time line'], saved_at: '2026-12-01T10:00:00Z' },
     };
-    await mockAccount(page, paper, subject, 'maths', { initialProgress: { enrolled_subjects: [subject], question_attempts: [attempt] } });
+    const kinematics = { ...attempt, attempt_id: 'att_fb_2', question_id: speed, answer: 'Synthetic kinematics answer',
+      ai_feedback: { ...attempt.ai_feedback, earned: ['Synthetic kinematics line'], missing: [] } };
+    await mockAccount(page, paper, subject, 'maths', { initialProgress: { enrolled_subjects: [subject], question_attempts: [attempt, kinematics] } });
     await page.goto(base + '/#/hub');
     await page.getByRole('link', { name: 'AI feedback', exact: true }).click();
+    // Filter by spec point: only the kinematics question (Q1, EDX_MATH_MECH_KIN_7.3) stays.
+    const filter = page.getByLabel('Topic or spec point');
+    await filter.selectOption('point:EDX_MATH_MECH_KIN_7.3');
+    await page.getByText('Showing 1 of 2').waitFor();
+    assert.equal(await page.getByText('Synthetic kinematics line').isVisible(), true);
+    assert.equal(await page.getByText('Synthetic good line').isVisible(), false);
+    // Filter by topic: the vectors question's topic hides the kinematics one.
+    const vectorTopic = await filter.locator('option[value^="topic:"]').evaluateAll(options => options.map(option => option.value).find(value => /VEC/.test(value)));
+    await filter.selectOption(vectorTopic);
+    await page.getByText('Showing 1 of 2').waitFor();
+    assert.equal(await page.getByText('Synthetic good line').isVisible(), true);
+    assert.equal(await page.getByText('Synthetic kinematics line').isVisible(), false);
+    await filter.selectOption('');
+    await page.getByText('Showing 2 of 2').waitFor();
     await page.getByText('Synthetic good line').waitFor();
     assert.equal(await page.getByText('Synthetic next-time line').isVisible(), true);
     assert.equal(await page.getByText('Synthetic saved answer').isVisible(), true);
