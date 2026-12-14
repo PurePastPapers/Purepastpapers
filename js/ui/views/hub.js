@@ -819,20 +819,21 @@ export async function mount(element, context) {
     </div>`;
   }
 
-  // Spec points (primary and crossover) and their topics for one AI-marked attempt.
-  function aiSpecOf(attempt) {
-    const question = find(attempt.question_id)?.question;
-    const points = [...new Set([...(question?.primary_spec_points || []), ...(question?.crossover_spec_points || [])])].filter((id) => specIndex.has(id));
+  // Spec points (primary and crossover) and their topics for a question; `fallback` when it is no longer in the bank.
+  function specOf(questionId, fallback = []) {
+    const question = find(questionId)?.question;
+    const listed = question ? [...(question.primary_spec_points || []), ...(question.crossover_spec_points || [])] : fallback;
+    const points = [...new Set(listed)].filter((id) => specIndex.has(id));
     const topics = [...new Set(points.map((id) => specIndex.topicOf(id)?.id).filter(Boolean))];
     return { points, topics };
   }
+  const specAttrs = (spec) => html`data-spec-item data-spec-points="${spec.points.join(' ')}" data-spec-topics="${spec.topics.join(' ')}"`;
 
-  function aiFeedbackTab() {
-    const shown = aiList.slice(0, 300);
-    // Topic → its points, only for questions in this list, in spec order where the index gives one.
+  // "Topic or spec point" dropdown for a list of items, grouped by topic, built from the items' own spec points.
+  function specFilter(specs) {
     const groups = new Map();
-    for (const attempt of shown) {
-      for (const point of aiSpecOf(attempt).points) {
+    for (const spec of specs) {
+      for (const point of spec.points) {
         const topic = specIndex.topicOf(point);
         const key = topic?.id || 'other';
         if (!groups.has(key)) groups.set(key, { topic, subject: specIndex.subjectOf(point), points: new Map() });
@@ -840,11 +841,12 @@ export async function mount(element, context) {
         group.points.set(point, (group.points.get(point) || 0) + 1);
       }
     }
-    const topicCount = (key) => shown.filter((attempt) => aiSpecOf(attempt).topics.includes(key)).length;
+    if (!groups.size) return '';
+    const topicCount = (key) => specs.filter((spec) => spec.topics.includes(key)).length;
     const subjectPrefix = (group) => (subjectId === 'all' && group.subject && bundles.has(group.subject) ? `${choiceLabel(bundles.get(group.subject))} · ` : '');
-    const filter = groups.size ? html`<div class="ai-filter">
+    return html`<div class="ai-filter">
         <label class="field ai-filter__field"><span class="field__label">Topic or spec point</span>
-          <select class="input" data-ai-spec-filter>
+          <select class="input" data-spec-filter>
             <option value="">All topics and spec points</option>
             ${[...groups.entries()].map(([key, group]) => html`<optgroup label="${subjectPrefix(group)}${group.topic ? specIndex.label(group.topic.id) : 'Other'}">
               ${group.topic ? html`<option value="topic:${key}">All of ${specIndex.label(key, { code: false })} (${topicCount(key)})</option>` : ''}
@@ -852,16 +854,20 @@ export async function mount(element, context) {
             </optgroup>`)}
           </select>
         </label>
-        <p class="small muted ai-filter__count" data-ai-filter-count aria-live="polite">Showing ${shown.length} of ${shown.length}${subjectId === 'all' ? ' · use the subject buttons above to pick a subject' : ''}</p>
-      </div>` : '';
-    return html`<section class="card ruled tilt-2">
+        <p class="small muted ai-filter__count" data-spec-count aria-live="polite">Showing ${specs.length} of ${specs.length}${subjectId === 'all' ? ' · use the subject buttons above to pick a subject' : ''}</p>
+      </div>`;
+  }
+
+  function aiFeedbackTab() {
+    const shown = aiList.slice(0, 300);
+    const filter = specFilter(shown.map((attempt) => specOf(attempt.question_id)));
+    return html`<section class="card ruled tilt-2" data-spec-scope>
           <i class="tape tape--l" aria-hidden="true"></i>
       <div class="card__head"><h2 class="card__title">AI feedback you kept</h2><span class="small muted">Only suggestions you used are saved here</span></div>
       ${aiList.length ? filter : ''}
-      ${aiList.length ? html`<ol class="ai-list">${shown.map((attempt) => {
+      ${aiList.length ? html`<div data-spec-list><ol class="ai-list">${shown.map((attempt) => {
         const found = find(attempt.question_id);
-        const spec = aiSpecOf(attempt);
-        return html`<li class="ai-list__item" data-ai-item data-ai-points="${spec.points.join(' ')}" data-ai-topics="${spec.topics.join(' ')}">
+        return html`<li class="ai-list__item" ${specAttrs(specOf(attempt.question_id))}>
           <div class="ai-list__head">
             ${found
               ? html`<span class="small muted">${subjectId === 'all' ? `${choiceLabel(found.bundle)} · ` : ''}${questionRef(found.question, found.bundle.papersById)}</span>
@@ -874,7 +880,7 @@ export async function mount(element, context) {
           ${found ? html`<button type="button" class="btn btn--sm btn--ghost" data-attempts="${attempt.question_id}">All attempts</button>` : ''}
         </li>`;
       })}</ol>
-      <p class="muted small" data-ai-filter-empty hidden>No saved AI feedback for that topic or spec point.</p>` : html`<p class="muted small">No saved AI feedback for this subject yet.</p>`}
+      <p class="muted small" data-spec-empty hidden>No saved AI feedback for that topic or spec point.</p></div>` : html`<p class="muted small">No saved AI feedback for this subject yet.</p>`}
     </section>`;
   }
 
@@ -887,7 +893,7 @@ export async function mount(element, context) {
     const SOURCES = { practice: 'Practice', test: 'Test', homework: 'Homework', examki: 'Examki' };
     const item = (entry) => {
       const found = find(entry.question_id);
-      return html`<li class="mistake-list__item">
+      return html`<li class="mistake-list__item" ${specAttrs(specOf(entry.question_id, entry.spec_points))}>
         <div class="mistake-list__head">
           ${found ? html`<span class="small muted">${subjectId === 'all' ? `${choiceLabel(found.bundle)} · ` : ''}${questionRef(found.question, found.bundle.papersById)}</span>
               <span class="qcell__text">${questionSnippet(found.question, 120)}</span>`
@@ -902,23 +908,25 @@ export async function mount(element, context) {
       </li>`;
     };
     const percentFixed = summary.written ? (summary.fixed / summary.written) * 100 : 0;
-    return html`<div class="stack stack--lg" data-mistakes-tab>
+    const filter = specFilter([...open, ...fixed].map((entry) => specOf(entry.question_id, entry.spec_points)));
+    return html`<div class="stack stack--lg" data-mistakes-tab data-spec-scope>
       <section class="card ruled tilt-1">
         <i class="tape tape--c" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Your mistakes</h2><span class="small muted">Anything you score under 75% on</span></div>
         <p><b class="num">${summary.fixed}</b> fixed of <b class="num">${summary.written}</b> written${summary.open ? html` · <b class="num">${summary.open}</b> still open` : ''}</p>
         ${meter(percentFixed, percentFixed >= RAG.green ? 'green' : percentFixed >= RAG.amber ? 'amber' : 'red', `${Math.round(percentFixed)}% of your mistakes fixed`)}
+        ${filter ? html`<div style="margin-top:14px">${filter}</div>` : ''}
         ${summary.pending ? html`<p class="small" style="margin-top:10px">${plural(summary.pending, 'mistake')} still to write up. <button type="button" class="btn btn--sm btn--primary" data-mistakes-write>Write ${summary.pending === 1 ? 'it' : 'them'} now</button></p>` : ''}
       </section>
       <section class="card ruled tilt-2">
         <i class="tape tape--l" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Open</h2><span class="small muted">Shown when you try the question again</span></div>
-        ${open.length ? html`<ol class="mistake-list">${open.map(item)}</ol>` : html`<p class="muted small">Nothing open. Score under 75% on a question and you will be asked what went wrong.</p>`}
+        ${open.length ? html`<div data-spec-list><ol class="mistake-list">${open.map(item)}</ol><p class="muted small" data-spec-empty hidden>No open mistakes for that topic or spec point.</p></div>` : html`<p class="muted small">Nothing open. Score under 75% on a question and you will be asked what went wrong.</p>`}
       </section>
       <section class="card ruled tilt-3">
         <i class="tape tape--r" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Fixed</h2><span class="small muted">${plural(fixed.length, 'mistake')} you have put right</span></div>
-        ${fixed.length ? html`<ol class="mistake-list mistake-list--fixed">${fixed.map(item)}</ol>` : html`<p class="muted small">When you tick “I fixed this” on a question, it moves here.</p>`}
+        ${fixed.length ? html`<div data-spec-list><ol class="mistake-list mistake-list--fixed">${fixed.map(item)}</ol><p class="muted small" data-spec-empty hidden>No fixed mistakes for that topic or spec point.</p></div>` : html`<p class="muted small">When you tick “I fixed this” on a question, it moves here.</p>`}
       </section>
     </div>`;
   }
@@ -983,7 +991,7 @@ export async function mount(element, context) {
     </div>`;
   }
 
-  const hasData = api.exportedTests().length || ownAttempts.length > 0 || progress.paper_attempts.length > 0 || (progress.saved_answers || []).length > 0;
+  const hasData = api.exportedTests().length || ownAttempts.length > 0 || progress.paper_attempts.length > 0 || (progress.saved_answers || []).length > 0 || (mistakesOn && (progress.mistakes || []).length > 0);
   const body = tab === 'flashcards'
     ? flashcardsTab()
     : !hasData
@@ -1136,19 +1144,23 @@ export async function mount(element, context) {
     toast(`Mark changed to ${value}/${attempt.max_marks}.`, { type: 'success' });
     reload();
   }
-  on(element, 'change', '[data-ai-spec-filter]', (event, select) => {
+  // Topic / spec point filter on the AI feedback and Mistakes tabs: hide items without a match.
+  on(element, 'change', '[data-spec-filter]', (event, select) => {
+    const scope = select.closest('[data-spec-scope]') || element;
     const [kind, id] = select.value.split(/:(.*)/s);
-    const items = [...element.querySelectorAll('[data-ai-item]')];
+    const items = [...scope.querySelectorAll('[data-spec-item]')];
     let visible = 0;
     for (const item of items) {
-      const match = !select.value || (item.dataset[kind === 'topic' ? 'aiTopics' : 'aiPoints'] || '').split(' ').includes(id);
+      const match = !select.value || (item.dataset[kind === 'topic' ? 'specTopics' : 'specPoints'] || '').split(' ').includes(id);
       item.hidden = !match;
       if (match) visible += 1;
     }
-    const count = $('[data-ai-filter-count]', element);
+    const count = $('[data-spec-count]', scope);
     if (count) count.textContent = `Showing ${visible} of ${items.length}`;
-    const empty = $('[data-ai-filter-empty]', element);
-    if (empty) empty.hidden = visible > 0;
+    for (const list of scope.querySelectorAll('[data-spec-list]')) {
+      const empty = $('[data-spec-empty]', list);
+      if (empty) empty.hidden = Boolean(list.querySelector('[data-spec-item]:not([hidden])'));
+    }
   });
   on(element, 'click', '[data-mistake-retry]', (event, button) => {
     const found = find(button.dataset.mistakeRetry);

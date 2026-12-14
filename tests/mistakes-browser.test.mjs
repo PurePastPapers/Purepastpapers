@@ -11,12 +11,12 @@ const subject = 'EDX_ALEVEL_MATH_9MA0';
 const paper = 'EDX_9MA0_2025_JUNE_32';
 const questionId = paper + '_Q02_U01';
 
-async function mockAccount(page, { allowed }) {
+async function mockAccount(page, { allowed, initial: seeded = null }) {
   await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
   await page.route('**/data/packs/index.json', route => route.fulfill({
     json: { packs: [{ file: 'maths/' + paper + '.json', subject_id: subject }] },
   }));
-  const initial = { enrolled_subjects: [subject], preferences: { mistakesSince: '2020-01-01T00:00:00.000Z' } };
+  const initial = seeded || { enrolled_subjects: [subject], preferences: { mistakesSince: '2020-01-01T00:00:00.000Z' } };
   await page.route('**/js/vendor/supabase/supabase-js-*.mjs', route => route.fulfill({
     contentType: 'application/javascript',
     body: `
@@ -154,6 +154,52 @@ test('accounts not on the preview list never see the mistake log', {
     await page.goto(base + '/#/hub');
     await page.locator('.hub-tabs, [data-study-summary-link]').first().waitFor({ state: 'attached' });
     assert.equal(await page.getByRole('link', { name: 'Mistakes', exact: true }).count(), 0);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
+test('the Mistakes tab filters open and fixed mistakes by topic or spec point', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const entry = (id, part, note, status) => ({
+      mistake_id: 'mis_' + id, source_id: id, source: 'practice', question_id: paper + part, subject_id: subject, spec_points: [],
+      marks_awarded: 0, max_marks: 3, status, note, wider: false, repeats: 0, not_relevant: [],
+      created_at: '2026-12-10T10:00:00.000Z', written_at: '2026-12-10T10:00:00.000Z', ...(status === 'fixed' ? { fixed_at: '2026-12-11T10:00:00.000Z' } : {}),
+    });
+    await mockAccount(page, { allowed: true, initial: {
+      enrolled_subjects: [subject], preferences: { mistakesSince: '2020-01-01T00:00:00.000Z' },
+      mistakes: [
+        entry('k1', '_Q01_U01', 'Synthetic kinematics open', 'open'),   // EDX_MATH_MECH_KIN_7.3
+        entry('f1', '_Q02_U01', 'Synthetic forces open', 'open'),       // EDX_MATH_MECH_FORCES_8.4
+        entry('k2', '_Q01_U01', 'Synthetic kinematics fixed', 'fixed'),
+      ],
+    } });
+    await page.goto(base + '/#/hub?tab=mistakes');
+    const tab = page.locator('[data-mistakes-tab]');
+    await tab.getByText('Showing 3 of 3').waitFor();
+    const filter = tab.getByLabel('Topic or spec point');
+    await filter.selectOption('point:EDX_MATH_MECH_KIN_7.3');
+    await tab.getByText('Showing 2 of 3').waitFor();
+    assert.equal(await tab.getByText('Synthetic kinematics open').isVisible(), true);
+    assert.equal(await tab.getByText('Synthetic kinematics fixed').isVisible(), true);
+    assert.equal(await tab.getByText('Synthetic forces open').isVisible(), false);
+    await filter.selectOption('point:EDX_MATH_MECH_FORCES_8.4');
+    await tab.getByText('Showing 1 of 3').waitFor();
+    await tab.getByText('No fixed mistakes for that topic or spec point.').waitFor();
+    assert.equal(await tab.getByText('Synthetic forces open').isVisible(), true);
+    await filter.selectOption('');
+    await tab.getByText('Showing 3 of 3').waitFor();
+    assert.deepEqual(errors, []);
   } finally {
     await browser?.close();
     server.kill();

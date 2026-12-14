@@ -1591,3 +1591,8 @@
 .ai-filter__field select { width: 100%; }
 .ai-filter__count { margin: 0 0 8px; }
 .ai-list__item[hidden] { display: none; }
+.mistake-list__item[hidden] { display: none; }
+/* With a filter applied, divide only between items that are showing. */
+.mistake-list__item, .ai-list__item { border-top: 0; padding-top: 0; }
+.mistake-list__item:not([hidden]) ~ .mistake-list__item:not([hidden]),
+.ai-list__item:not([hidden]) ~ .ai-list__item:not([hidden]) { border-top: 1px dashed var(--line, rgba(0,0,0,.18)); padding-top: 12px; }
