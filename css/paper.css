@@ -1138,6 +1138,20 @@ input[type='radio'] {
 .resume {
   padding: 18px 20px;
 }
+.section-title > .resume-all {
+  margin-left: auto;
+}
+.resume-all__arrow {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.2s ease;
+}
+.resume-all[aria-expanded='true'] .resume-all__arrow {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .resume-all__arrow { transition: none; }
+}
 @media (max-width: 1100px) {
   .dash-sections {
     grid-template-columns: repeat(3, minmax(0, 1fr));
