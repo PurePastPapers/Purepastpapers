@@ -2407,6 +2407,30 @@ input[type='checkbox']:not([role='switch']):disabled {
 
 [data-question-prompt] { scroll-margin-block-start: 5.5rem; }
 
+/* Touch screens (iPad) skip question-fit.js, so no data-qlayout is set. Without it the answer
+   box was a 110px strip in a 300px column beside a tall question. Give it a wider column and
+   let the answer card fill the question's height, with a generous minimum. */
+@media (min-width: 901px) {
+  .runner--practice .runner__grid:not([data-qlayout]):not(.runner__grid--compare),
+  .runner--exam .runner__grid:not([data-qlayout]) {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 32%);
+  }
+  .runner .runner__grid:not([data-qlayout]):not(.runner__grid--compare) .answer-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .runner .runner__grid:not([data-qlayout]):not(.runner__grid--compare) .answer-card .field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .runner .runner__grid:not([data-qlayout]):not(.runner__grid--compare) .answer-card .textarea {
+    flex: 1;
+    min-height: min(60vh, 520px);
+  }
+}
+
 /* ── question and answer box: below short questions, beside long ones (js/ui/question-fit.js) ──
    The script measures each question against the screen, sets data-qlayout, and sets
    --qfit-room to the height the answer card may fill. */
