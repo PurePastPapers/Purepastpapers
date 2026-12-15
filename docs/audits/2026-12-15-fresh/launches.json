@@ -1,0 +1,116 @@
+{
+  "liveCap": 300,
+  "platformSubagentSlots": 6,
+  "historicalExact": null,
+  "historicalMinimum": 51,
+  "historicalBasis": "Before the new draw the retained summary records at least 38 launches, followed by 13 named launches. Live agent enumeration does not enumerate retired agents.",
+  "historicalAdditionalNames": [
+    "thirdq8",
+    "codeguard",
+    "routetest",
+    "igverify",
+    "q8retest",
+    "reportscan",
+    "igretest",
+    "pinfinal",
+    "ledgerguard",
+    "nocatalog",
+    "watchpaths",
+    "evidenceguard",
+    "freshui"
+  ],
+  "newDrawLaunches": 6,
+  "cumulativeMinimum": 57,
+  "events": [
+    {
+      "number": 1,
+      "agent": "fresh_h01a",
+      "packet": "H01",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:35:49+00:00",
+      "ids": [
+        "AQA_7037_2022_JUNE_01_Q05_P04",
+        "EDX_9HI0_2019_JUNE_1H_Q01_U01",
+        "EDX_9HI0_2019_JUNE_1H_Q03_U01"
+      ]
+    },
+    {
+      "number": 2,
+      "agent": "fresh_h01b",
+      "packet": "H01",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:35:49+00:00",
+      "ids": [
+        "AQA_7037_2022_JUNE_01_Q05_P04",
+        "EDX_9HI0_2019_JUNE_1H_Q01_U01",
+        "EDX_9HI0_2019_JUNE_1H_Q03_U01"
+      ]
+    },
+    {
+      "number": 3,
+      "agent": "fresh_m01a",
+      "packet": "M01",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:35:49+00:00",
+      "ids": [
+        "EDX_9MA0_2019_JUNE_01_Q03_U01",
+        "EDX_9MA0_2019_JUNE_01_Q06_U01",
+        "EDX_9MA0_2019_JUNE_01_Q13_U01",
+        "EDX_9MA0_2019_JUNE_01_Q14_U01"
+      ]
+    },
+    {
+      "number": 4,
+      "agent": "fresh_m01b",
+      "packet": "M01",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:35:49+00:00",
+      "ids": [
+        "EDX_9MA0_2019_JUNE_01_Q03_U01",
+        "EDX_9MA0_2019_JUNE_01_Q06_U01",
+        "EDX_9MA0_2019_JUNE_01_Q13_U01",
+        "EDX_9MA0_2019_JUNE_01_Q14_U01"
+      ]
+    },
+    {
+      "number": 5,
+      "agent": "fresh_b01a",
+      "packet": "B01",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:35:49+00:00",
+      "ids": [
+        "EDX_9BN0_2023_JUNE_03_Q01_U02",
+        "EDX_9BN0_2023_JUNE_03_Q05_U04",
+        "EDX_9BN0_2023_JUNE_03_Q06_U02",
+        "EDX_9BN0_2023_JUNE_03_Q08_U01",
+        "EDX_9BN0_2023_JUNE_03_Q08_U02"
+      ]
+    },
+    {
+      "number": 6,
+      "agent": "fresh_b01b",
+      "packet": "B01",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:35:49+00:00",
+      "ids": [
+        "EDX_9BN0_2023_JUNE_03_Q01_U02",
+        "EDX_9BN0_2023_JUNE_03_Q05_U04",
+        "EDX_9BN0_2023_JUNE_03_Q06_U02",
+        "EDX_9BN0_2023_JUNE_03_Q08_U01",
+        "EDX_9BN0_2023_JUNE_03_Q08_U02"
+      ]
+    }
+  ]
+}
