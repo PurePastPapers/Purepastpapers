@@ -1121,6 +1121,7 @@ def main():
     alias = json.loads(alias_path.read_text()) if alias_path.exists() else {}
     slug = args.subject
     biology_display = None
+    biology_scheme = None
     further_maths_sources = None
     option_part_scheme = None
     gcsebio_display = None
@@ -1132,6 +1133,7 @@ def main():
         overrides = importlib.util.module_from_spec(overrides_spec)
         overrides_spec.loader.exec_module(overrides)
         biology_display = overrides.display_regions_for
+        biology_scheme = overrides.reviewed_scheme_table
     if slug == 'fmaths':
         sys.path.insert(0, str(ROOT / 'tools' / 'fmaths'))
         import as_sources as further_maths_sources
@@ -1256,6 +1258,10 @@ def main():
                     regions, status = reviewed[ui]['scheme'], 'verified'
                 else:
                     regions, status = (None, 'scheme_unparsed') if parsed is None else scheme_for_unit(sdoc, parsed, unit, unit['marks'])
+                if biology_scheme:
+                    manual_scheme = biology_scheme(p0['scheme_source_sha256'], unit)
+                    if manual_scheme:
+                        regions, status = manual_scheme, 'verified'
                 if further_maths_sources:
                     manual_scheme = further_maths_sources.reviewed_as_part_scheme(
                         pid, p0['scheme_source_sha256'], number, unit['provenance']['original_parts'],
@@ -1271,6 +1277,16 @@ def main():
                                                        unit['provenance']['original_parts'], unit['marks'], sdoc.size)
                     if manual_scheme:
                         regions, status = manual_scheme, 'verified'
+                # June 2019 4MA1/2H Q6(b) prints (a) under a fraction bar. It
+                # references an earlier result and does not start another row.
+                if (slug == 'edxigmaths' and pid == 'EDX_4MA1_2019_JUNE_2H' and number == '6'
+                        and p0['scheme_source_sha256'] == '8cf870590c9cf8c5003a88ded6b082278bff783937758c13559370e89bd497d4'):
+                    bounds = {'(a)': (0.142667, 0.248404), '(b)': (0.247716, 0.3851)}
+                    if unit['marks'] != 2 or unit['provenance']['original_parts'] != [unit['part_label']]:
+                        raise ValueError(f'Check 4MA1/2H Q6 row assignments for {uid}')
+                    top, bottom = bounds[unit['part_label']]
+                    regions = [{'page': 10, 'bbox': [0.023762, top, 0.976238, bottom]}]
+                    status = 'verified'
                 # The June 2023 Core Pure 2 scheme has two B1ft rows for Q7(b).
                 # Keep the source note even when the matcher finds the part by reference.
                 if (slug == 'fmaths' and pid == 'EDX_9FM0_2023_JUNE_P2' and number == '7'

@@ -75,13 +75,17 @@ def scheme_regions(path, wanted):
         if m and column is not None and rows[i]['x0'] < column + 15 and not any(h[1] == m.group(1) for h in heads) and \
                 (not heads or int(m.group(1)) > int(heads[-1][1])):
             heads.append((i, m.group(1)))
-    stops = [i for i, r in enumerate(rows) if i > first_indicative and (INDICATIVE.match(r['text']) or r['text'].startswith('Question Indicative content')
-                                                                       or r['text'].startswith('Pearson Education Limited'))]
+    headers = [i for i, r in enumerate(rows) if INDICATIVE.match(r['text']) or r['text'].startswith('Question Indicative content')]
     out = {}
     for k, (i, n) in enumerate(heads):
-        nxt = heads[k + 1][0] if k + 1 < len(heads) else len(rows)
-        # Stop before the next table header that introduces the next question.
-        end = min([s for s in stops if i < s < nxt and (nxt - s <= 3 or nxt == len(rows))] + [nxt])
+        # A repeated table header can introduce a continuation on a new page.
+        # Only stop at one immediately before the next numbered question.
+        if k + 1 < len(heads):
+            nxt = heads[k + 1][0]
+            end = min((s for s in headers if i < s < nxt and nxt - s <= 3), default=nxt)
+        else:
+            end = next((j for j in range(i + 1, len(rows))
+                        if rows[j]['text'].startswith('Pearson Education Limited')), len(rows))
         if n in wanted:
             letter = wanted[n]
             if letter not in levels:

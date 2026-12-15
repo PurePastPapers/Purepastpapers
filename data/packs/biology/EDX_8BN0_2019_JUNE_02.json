@@ -3515,7 +3515,7 @@
             "page": 16,
             "bbox": [
               0.017821,
-              0.155166,
+              0.095,
               0.982179,
               0.441757
             ]
@@ -3533,7 +3533,8 @@
             ]
           }
         ],
-        "context_siblings_removed": "2026-11-20"
+        "context_siblings_removed": "2026-11-20",
+        "scheme_scope_recut": "2026-12-15: retain the four column headings above 6(a) on page 16."
       },
       "part_label": "(a)"
     },
@@ -3744,7 +3745,14 @@
       "context": {
         "full_question_image_url": "assets/biology/EDX_8BN0_2019_JUNE_02/Q06_full.webp",
         "stem_image_url": "assets/biology/EDX_8BN0_2019_JUNE_02/Q06_U03_context.webp",
-        "full_scheme_image_url": "assets/biology/EDX_8BN0_2019_JUNE_02/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/biology/EDX_8BN0_2019_JUNE_02/Q06_scheme.webp",
+        "figures": [
+          {
+            "label": "Rat study from part (b), treatment groups and graphs A–C",
+            "image_url": "assets/biology/EDX_8BN0_2019_JUNE_02/Q06_U03_required_study.webp",
+            "source": "question_paper"
+          }
+        ]
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3826,9 +3834,20 @@
               0.934483,
               0.20178041543026706
             ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.065485,
+              0.068256,
+              0.934483,
+              0.935238
+            ]
           }
         ],
-        "context_reasons": [],
+        "context_reasons": [
+          "The level descriptors for 6(c) require analysis of the treatment data on page 16."
+        ],
         "part_scheme_regions": [
           {
             "page": 17,
@@ -4803,7 +4822,7 @@
               0.065485,
               0.138332,
               0.934483,
-              0.422538
+              0.207
             ]
           }
         ],
@@ -4837,18 +4856,9 @@
             "page": 22,
             "bbox": [
               0.017821,
-              0.17149,
+              0.117,
               0.982179,
               0.458081
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.017821,
-              0.566767,
-              0.982179,
-              0.778114
             ]
           }
         ],
@@ -4865,7 +4875,9 @@
           }
         ],
         "context_siblings_removed": "2026-11-20",
-        "context_recut_from_full": "2026-11-19"
+        "context_recut_from_full": "2026-11-19",
+        "scheme_scope_recut": "2026-12-15: isolate the complete 8(a) rubric on page 22, including its heading and tariff.",
+        "prompt_scope_recut": "2026-12-15: retain the formula and printed tariff without the blank numeric reply line."
       },
       "part_label": "(a)"
     },
@@ -5000,13 +5012,13 @@
             "page": 22,
             "bbox": [
               0.017821,
-              0.468216,
+              0.463,
               0.982179,
-              0.551382
+              0.783
             ]
           }
         ],
-        "part_scheme_check": "reference_matched",
+        "part_scheme_check": "verified",
         "context_regions_refined": [
           {
             "page": 22,
@@ -5028,7 +5040,8 @@
           }
         ],
         "context_siblings_removed": "2026-11-20",
-        "context_recut_from_full": "2026-11-19"
+        "context_recut_from_full": "2026-11-19",
+        "scheme_scope_recut": "2026-12-15: isolate the complete 8(b)(i) rubric on page 22, including its heading and tariff."
       },
       "part_label": "(b)(i)"
     },

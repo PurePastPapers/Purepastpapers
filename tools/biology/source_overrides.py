@@ -1,8 +1,7 @@
 """Checksum-bound positioning fixes for specific Biology source PDFs.
 
-An override only supplies the position of a printed label or tariff that the
-automatic OCR missed on an image-only page. It never adds or changes question
-wording: published questions remain the original source pixels. Each entry is
+Overrides supply the positions of missed printed labels, tariffs and rubric
+tables. Published questions retain the original source pixels. Each entry is
 bound to the source SHA256, so a revised PDF stops matching and is re-reviewed.
 """
 
@@ -83,3 +82,27 @@ def display_regions_for(question_sha256, scheme_sha256, question_number, units, 
             'scheme': [region(scheme, scheme_size, 0.017821, 0.982179)],
         })
     return results
+
+
+# 8BN0/02 June 2019. 6(a) needs the header above its award rows. On p.22
+# the parser treated the unnumbered bullets for 8(b)(i) as a return to 8(a).
+# Use the two printed table boundaries, including both headers and mark caps.
+STUDY_SCHEME = '08b04c2e357a48d4cc9145017300b406dfb463e4c43cd888774813bb0661e5f1'
+STUDY_TABLES = {
+    ('6', '(a)'): (3, 16, 0.095, 0.441757),
+    ('8', '(a)'): (3, 22, 0.117, 0.458081),
+    ('8', '(b)(i)'): (2, 22, 0.463, 0.783),
+}
+
+
+def reviewed_scheme_table(scheme_sha256, unit):
+    """Use only a complete reviewed table for this exact edition and tariff."""
+    if scheme_sha256 != STUDY_SCHEME:
+        return None
+    table = STUDY_TABLES.get((str(unit['question_number']), unit.get('part_label')))
+    if not table:
+        return None
+    marks, page, top, bottom = table
+    if unit['marks'] != marks or unit['provenance']['original_parts'] != [unit['part_label']]:
+        raise ValueError(f"Check the scheme scope and marks for {unit['question_id']}")
+    return [{'page': page, 'bbox': [0.017821, top, 0.982179, bottom]}]

@@ -51,13 +51,14 @@ async function checkExact(panel) {
   const headings = await panel.locator('.er-sec__head').allTextContents();
   assert.match(headings[0], /^Question 11\(a\)$/);
   assert.match(headings[1], /^Question 11On the whole question$/);
+  assert.equal(await panel.getByText('The examiner report comments on the whole question.', { exact: true }).count(), 0);
   assert.equal(await panel.getByText('Question 11(b)', { exact: true }).count(), 0);
   assert.match(await panel.locator('.erpanel__src a').first().getAttribute('href'), /9MA0_01_pef_20201217\.pdf#page=6$/);
 }
 
 async function checkWhole(panel) {
   await panel.getByText('On the whole question', { exact: true }).waitFor();
-  assert.match(await panel.locator('[data-er-body]').textContent(), /feedback on the whole question.*no separate comment for this part/);
+  assert.equal(await panel.getByText('The examiner report comments on the whole question.', { exact: true }).count(), 1);
   assert.match(await panel.locator('.erpanel__src a').first().getAttribute('href'), /9MA0_01_pef_20201217\.pdf#page=3$/);
 }
 
@@ -126,4 +127,78 @@ test('link-only figures and scheme resources survive shared question rendering',
   assert.equal(checks.officialFigureLinks, 1);
   assert.match(checks.scheme, /href="https:\/\/example\.test\/scheme\.pdf"/);
   assert.equal(checks.printedLabel, 'Q4(a)');
+});
+
+test('whole-question fallback notes respect exact, parent and sample-commentary scopes', {
+  skip: chromium ? false : 'Playwright is not installed', timeout: 20_000,
+}, async (t) => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(base + '/privacy/');
+
+  const checks = await page.evaluate(async () => {
+    const { reportPanel } = await import('/js/data/examiner-reports.js');
+    const paper = { paper_id: 'SYNTHETIC', subject_id: 'SUBJECT', board: 'Edexcel', year: 2020 };
+    const units = [
+      { question_id: 'Q5A', paper_id: paper.paper_id, question_number: '5', part_label: '(a)' },
+      { question_id: 'Q5B', paper_id: paper.paper_id, question_number: '5', part_label: '(b)' },
+      { question_id: 'Q5CI', paper_id: paper.paper_id, question_number: '5', part_label: '(c)(i)' },
+    ];
+    const section = (heading, target, text) => ({
+      heading, targets: [target], pages: [3], paras: [{ k: 'p', t: text }], figures: [],
+    });
+    const whole = section('Question 5', { q: '5', part: '' }, 'Whole-question comment.');
+    const report = {
+      paper_id: paper.paper_id, source_url: 'https://example.test/report.pdf',
+      sections: [
+        whole,
+        section('Question 5(a)', { q: '5', part: '(a)' }, 'Exact part comment.'),
+        section('Question 5(c)', { q: '5', part: '(c)' }, 'Broader part comment.'),
+      ],
+    };
+    const container = document.createElement('div');
+    container.innerHTML = reportPanel({ key: 'synthetic-group', units, paper, group: true, verifiedReport: report }).toString();
+    document.body.append(container);
+    const body = container.querySelector('[data-er-body]');
+    const partNotes = [...body.querySelectorAll('.er-part')].map((heading) => ({
+      part: heading.textContent,
+      next: heading.nextElementSibling?.textContent,
+      nextTag: heading.nextElementSibling?.tagName,
+    }));
+    const parentContainer = document.createElement('div');
+    parentContainer.innerHTML = reportPanel({
+      key: 'synthetic-parent', units: [units[2]], paper, verifiedReport: report,
+    }).toString();
+    document.body.append(parentContainer);
+    const sample = {
+      ...report, source_kind: 'sample_commentary', sections: [whole],
+    };
+    const sampleContainer = document.createElement('div');
+    sampleContainer.innerHTML = reportPanel({
+      key: 'synthetic-sample', units: [units[1]], paper, verifiedReport: sample,
+    }).toString();
+    document.body.append(sampleContainer);
+    return {
+      groupNotes: [...body.querySelectorAll('p')].map((paragraph) => paragraph.textContent),
+      partNotes,
+      wholeSections: [...body.querySelectorAll('.er-sec__head')].filter((heading) => heading.textContent.startsWith('Question 5On the whole question')).length,
+      parentBadges: [...body.querySelectorAll('.er-sec__badge')].filter((badge) => badge.textContent === 'On a broader part').length,
+      individualParentBody: parentContainer.querySelector('[data-er-body]').textContent,
+      sampleBody: sampleContainer.querySelector('[data-er-body]').textContent,
+    };
+  });
+
+  assert.equal(checks.groupNotes.filter((text) => text === 'The examiner report comments on the whole question.').length, 1);
+  assert.equal(checks.groupNotes.filter((text) => text === 'The report covers the broader part that includes this one.').length, 0);
+  assert.equal(checks.partNotes.find(({ part }) => part === 'Part (a)')?.nextTag, 'ARTICLE');
+  assert.equal(checks.partNotes.find(({ part }) => part === 'Part (b)')?.next, 'The examiner report comments on the whole question.');
+  assert.equal(checks.partNotes.find(({ part }) => part === 'Part (c)(i)')?.nextTag, 'ARTICLE');
+  assert.equal(checks.wholeSections, 1, 'shared whole-question feedback is shown once');
+  assert.equal(checks.parentBadges, 1, 'parent-part feedback keeps its broader-part scope');
+  assert.match(checks.individualParentBody, /The report covers the broader part that includes this one\./);
+  assert.doesNotMatch(checks.individualParentBody, /The examiner report comments on the whole question\./);
+  assert.match(checks.sampleBody, /The report gives feedback on the whole question\. It has no separate comment for this part here\./);
 });

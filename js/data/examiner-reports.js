@@ -112,7 +112,10 @@ export function reportQuestionLabel(question) {
 const partName = (part) => part.part_label || `Question ${part.question_number}`;
 const displayOrder = { own: 0, whole: 1, parent: 2, section: 3 };
 const ordered = (matches) => [...matches].sort((a, b) => displayOrder[a.relation] - displayOrder[b.relation]);
-const wholeQuestionNote = 'The report gives feedback on the whole question. It has no separate comment for this part here.';
+const wholeQuestionNote = 'The examiner report comments on the whole question.';
+const otherWholeQuestionNote = 'The report gives feedback on the whole question. It has no separate comment for this part here.';
+const wholeQuestionFallbackNote = (report) => ['sample_commentary', 'qualification_summary'].includes(report?.source_kind)
+  ? otherWholeQuestionNote : wholeQuestionNote;
 
 const SAFE_IMG = /^[a-z][a-z0-9]*\/img\/[A-Za-z0-9_]+\.webp$/;
 
@@ -247,11 +250,11 @@ function render(panel, report) {
     for (const part of units) {
       const entry = perPart.get(part.question_id);
       const partMatches = ordered(entry.matches);
-      const partFeedback = partMatches.some((match) => match.relation === 'own');
+      const partFeedback = partMatches.some((match) => match.relation === 'own' || match.relation === 'parent');
       const wholeFeedback = whole.length || partMatches.some((match) => match.relation === 'whole');
       blocks.push(html`<p class="er-part">${part.part_label ? `Part ${partName(part)}` : partName(part)}</p>`);
       if (part.part_label && !partFeedback && wholeFeedback) {
-        blocks.push(html`<p class="small muted">${wholeQuestionNote}</p>`);
+        blocks.push(html`<p class="small muted">${wholeQuestionFallbackNote(report)}</p>`);
       } else if (!partMatches.length) {
         blocks.push(html`<p class="small muted">${sourceUrl && !reportScopeReviewedFor(part, report)
           ? html`<a href="${sourceUrl}" target="_blank" rel="noopener">Check the full PDF for this part</a>`
@@ -273,8 +276,11 @@ function render(panel, report) {
   if (!matches.length) return noComment(report, paper, units);
   const inDisplayOrder = ordered(matches);
   const [first] = inDisplayOrder;
-  const note = unit.part_label && first.relation === 'whole' ? wholeQuestionNote
-    : first.relation === 'parent' ? 'The report covers the broader part that includes this one.' : '';
+  const hasOwnFeedback = matches.some((match) => match.relation === 'own');
+  const hasParentFeedback = matches.some((match) => match.relation === 'parent');
+  const note = unit.part_label && !hasOwnFeedback && hasParentFeedback ? 'The report covers the broader part that includes this one.'
+    : unit.part_label && !hasOwnFeedback && !hasParentFeedback && matches.some((match) => match.relation === 'whole')
+      ? wholeQuestionFallbackNote(report) : '';
   return html`${note ? html`<p class="small muted">${note}</p>` : ''}
     ${inDisplayOrder.map((match) => sectionBlock(match.section, report, {
       relation: !parts.length && !unit.part_label && match.relation === 'whole' ? 'own' : match.relation,

@@ -37,6 +37,39 @@ import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../p
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
 
+/**
+ * Qualification shown in a session header. Paper sessions keep their paper's identity;
+ * sessions made from individual questions use the identity of those questions' papers.
+ */
+export function sessionQualification({ sessionPaper, questions = [], papersById, papers = [], subject }) {
+  const multiLevel = isMultiLevel(subject, papers);
+  if (sessionPaper) {
+    return {
+      level: levelOf(sessionPaper, subject) || subject.level,
+      code: multiLevel ? eligibleQualificationCodes(sessionPaper, subject).join('/') : '',
+    };
+  }
+  if (!questions.length) return { level: subject.level, code: '' };
+
+  const qualifications = questions.map((question) => {
+    const item = papersById?.get(question.paper_id) || question;
+    const level = levelOf(item, subject) || subject.level;
+    const identityCodes = Array.isArray(item.eligible_qualification_codes)
+      ? [...item.eligible_qualification_codes]
+      : [item.qualification_code || item.spec_code].filter(Boolean);
+    const code = multiLevel && identityCodes.length
+      ? eligibleQualificationCodes(item, subject).join('/')
+      : '';
+    return { level, code, identity: JSON.stringify([level, [...identityCodes].sort()]) };
+  });
+
+  if (qualifications.some(({ identity }) => identity !== qualifications[0].identity)) {
+    // A mixed question set has no single qualification label or code to show.
+    return { level: '', code: '' };
+  }
+  return { level: qualifications[0].level, code: qualifications[0].code };
+}
+
 export async function mount(element, context) {
   const session = api.getSession(context.params.sessionId);
   if (!session) {
@@ -197,8 +230,13 @@ export async function mount(element, context) {
 
   // A paper session names the paper's own qualification (AS 8BN0, A-Level 9BN0), not the subject's.
   const sessionPaper = session.paper_id ? bundle.papersById.get(session.paper_id) : null;
-  const sessionLevel = sessionPaper ? levelOf(sessionPaper, subject) || subject.level : subject.level;
-  const sessionCode = sessionPaper && isMultiLevel(subject, bundle.papers) ? eligibleQualificationCodes(sessionPaper, subject).join('/') : '';
+  const { level: sessionLevel, code: sessionCode } = sessionQualification({
+    sessionPaper,
+    questions,
+    papersById: bundle.papersById,
+    papers: bundle.papers,
+    subject,
+  });
   const aiMarking = new Map();
   // Whole-paper script (past papers only): pages of the pupil's written answers, each tagged
   // with the questions on it. Loaded in the background; see js/ui/paper-script.js.
@@ -229,7 +267,7 @@ export async function mount(element, context) {
           </div>`
         : html`<div class="runner__title">
             <p class="h3">${session.title}</p>
-            <p class="small muted">${sessionLevel} ${subject.subject}${sessionCode ? ` · ${sessionCode}` : ''} · ${KIND_LABELS[session.kind]}</p>
+            <p class="small muted">${[sessionLevel, subject.subject, sessionCode ? `· ${sessionCode}` : null, `· ${KIND_LABELS[session.kind]}`].filter(Boolean).join(' ')}</p>
           </div>`}
       <span class="spacer"></span>
       ${stage === 'run' && timed

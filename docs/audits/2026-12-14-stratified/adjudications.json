@@ -1,0 +1,410 @@
+{
+  "thirdq8": {
+    "baseline_commit": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+    "verdicts": [
+      {
+        "question_id": "EDX_8BN0_2019_JUNE_02_Q08_U01",
+        "reviewers": [
+          "q8a",
+          "q8b"
+        ],
+        "dimensions": {
+          "visuals": {
+            "status": "defect",
+            "severity": "low",
+            "evidence": "The official question paper PDF (EDX_8BN0_2019_JUNE_02-question_paper.pdf), printed p.22 / PDF p.22, places a dotted Answer line after the (3) tariff. The captured individual.png and test.png show that response-only line inside the scanned item, while the app provides a separate answer field; review.png also retains it. The line is unnecessary answer space. The question stem, calculation prompt, Hardy-Weinberg equation p² + 2pq + q² = 1, superscripts, and (3) are legible and required.",
+            "fix": "Trim only the scanned response-only Answer line from Q08_U01. Preserve the Q8 introduction/context, part (a) prompt, full Hardy-Weinberg equation and superscripts, and the (3) mark symbol."
+          },
+          "structure": {
+            "status": "pass",
+            "severity": "none",
+            "evidence": "Question paper p.22 shows the Q8 introduction, (a) carrier calculation, supplied equation and 3-mark tariff. individual.png and test.png label the scored task as part (a) only and provide the Q8 introduction as unscored context; they do not include a sibling scored part. No prerequisite, figure, or formula-sheet dependency is missing.",
+            "fix": null
+          },
+          "scheme": {
+            "status": "defect",
+            "severity": "medium",
+            "evidence": "The official mark scheme PDF (EDX_8BN0_2019_JUNE_02-mark_scheme.pdf), p.22, gives the complete 8(a) rubric: correct p and q values, 2pq, population scaling, example values p=0.99 and q=0.01 leading to 336,996 carriers, full credit for a correct answer without working, and (3). It then begins a separate 8(b)(i) rubric. Captured scheme.png, marking.png and review.png include that sibling 8(b)(i) rubric in the default part (a) scheme. The 8(a) content is legible; the extra sibling criteria are the defect.",
+            "fix": "Limit the default Q08_U01 part scheme to the complete 8(a) table row, including its table header, all criteria, example, full-credit guidance and (3). Keep 8(b)(i) in the separate whole-question scheme."
+          },
+          "report": {
+            "status": "defect",
+            "severity": "medium",
+            "evidence": "The official examiner report PDF (EDX_8BN0_2019_JUNE_02-examiner_report.pdf), p.5, has a distinct 8(a) paragraph: more than half gained no marks; the equation was given, and carriers were often left as a fraction. report.png and review.png instead prepend the claim that there is no separate comment and show all Q8 feedback, including 8(b)(i), 8(b)(ii), 8(b)(iii) and 8(c). The fallback claim is false for this part.",
+            "fix": "Show only the official 8(a) report paragraph for this unit. Use exactly “The examiner report comments on the whole question.” only when no part-specific comment exists."
+          },
+          "metadata": {
+            "status": "defect",
+            "severity": "low",
+            "evidence": "The official paper's cover (PDF p.1) identifies the qualification as Advanced Subsidiary and paper reference 8BN0/02. Baseline 8176aa14 pack metadata for this unit has level=AS, is_as=true and qualification_code/spec_code=8BN0; individual.png also labels it AS · 8BN0. The AS-only captured marking flow labels itself “A-Level Biology · Timed test,” which misstates the source qualification for this test.",
+            "fix": "Use “AS Biology” for an AS-only timed test, or a neutral “Biology” label for a mixed AS/A-level test."
+          },
+          "delivery": {
+            "status": "defect",
+            "severity": "medium",
+            "evidence": "The unit is selectable in the builder and the test screenshot retains its 3-mark cap. In the marking and review routes, the default scheme includes the following 8(b)(i) sibling rubric, and the report resource mixes whole-question feedback despite an 8(a)-specific paragraph. This can confuse scoring and feedback in the actual flow.",
+            "fix": "Use the complete 8(a)-only rubric and its part-specific examiner comment in marking/review, retaining the 3-mark cap and separate whole-question resource."
+          }
+        },
+        "disagreements": {
+          "visuals": "q8a marked pass; q8b marked low defect. The defect is supported by the explicit requirement to remove unnecessary scanned answer lines and by the separate app answer field.",
+          "metadata": "q8a marked pass; q8b marked low defect. The official paper and baseline metadata establish AS 8BN0, whereas the captured AS-only runner says A-Level Biology; adjudicated low defect."
+        }
+      },
+      {
+        "question_id": "EDX_8BN0_2019_JUNE_02_Q08_U02",
+        "reviewers": [
+          "q8a",
+          "q8b"
+        ],
+        "dimensions": {
+          "visuals": {
+            "status": "pass",
+            "severity": "none",
+            "evidence": "Question paper p.22 prints the Q8 introduction, (b) lead-in that DMD is sex-linked, and (i) definition prompt with a (2) tariff. individual.png and test.png retain the introduction and needed (b) lead-in as context, show only (b)(i) as the scored task, and preserve the (2) symbol. No unnecessary scanned answer line or unrelated scored sibling appears.",
+            "fix": null
+          },
+          "structure": {
+            "status": "pass",
+            "severity": "none",
+            "evidence": "Question paper p.22 confirms the (b)(i) numbering and 2-mark tariff. individual.png and test.png label the unit as part (b)(i) only and include the Q8 introduction and (b) sex-linked lead-in as unscored context. No previous answer, figure, insert, or formula sheet is required for this definition task.",
+            "fix": null
+          },
+          "scheme": {
+            "status": "defect",
+            "severity": "high",
+            "evidence": "The official mark scheme PDF p.22 provides the complete 8(b)(i) rubric: choose two of three points (mutated/faulty gene; location on an X/Y chromosome; greater likelihood in one gender), ALLOW allele for gene, ALLOW located on sex chromosome, and a (2) tariff. scheme.png, marking.png and review.png show only the table header/reference and the preamble “An answer that makes reference to two of the following:”; the credit points, guidance and mark cell are cut off. The separate whole-question scheme is collapsed, but the default part rubric itself cannot guide marking.",
+            "fix": "Extend the Q08_U02 part-scheme crop through the entire 8(b)(i) row, including all three criteria, both ALLOW notes and the (2) mark cell."
+          },
+          "report": {
+            "status": "defect",
+            "severity": "medium",
+            "evidence": "The official examiner report PDF p.5 has a specific 8(b)(i) comment: most candidates related a sex-linked disorder to a sex chromosome, but many thought it would only present in males. report.png and review.png instead claim no separate comment exists and display all Q8 feedback. The fallback claim is false for this part.",
+            "fix": "Show only the official 8(b)(i) report paragraph for this unit. Use exactly “The examiner report comments on the whole question.” only when no part-specific comment exists."
+          },
+          "metadata": {
+            "status": "defect",
+            "severity": "low",
+            "evidence": "The official paper cover (PDF p.1) identifies Advanced Subsidiary, reference 8BN0/02. Baseline 8176aa14 pack metadata for this unit has level=AS, is_as=true and qualification_code/spec_code=8BN0; individual.png labels it AS · 8BN0. The AS-only captured marking flow labels itself “A-Level Biology · Timed test,” which misstates the source qualification for this test.",
+            "fix": "Use “AS Biology” for an AS-only timed test, or a neutral “Biology” label for a mixed AS/A-level test."
+          },
+          "delivery": {
+            "status": "defect",
+            "severity": "medium",
+            "evidence": "The builder includes this 2-mark unit and the marking flow correctly caps scoring at 2. However, the default part scheme omits every credit criterion and allowance, while the separate full-question scheme is available under a collapsed control. The default report also mixes unrelated Q8 comments. The whole-question scheme is a recovery path, so delivery is medium severity even though the default rubric defect is high.",
+            "fix": "Make the complete 8(b)(i) rubric and its part-specific examiner comment available by default in Build a Test marking/review, retain the separate whole-question scheme, and keep the 2-mark cap."
+          }
+        },
+        "disagreements": {
+          "metadata": "q8a marked pass; q8b marked low defect. The official paper and baseline metadata establish AS 8BN0, whereas the captured AS-only runner says A-Level Biology; adjudicated low defect.",
+          "delivery_severity": "q8a marked high; q8b marked medium. Adjudicated medium because the complete scheme can be recovered from the visible, collapsed whole-question control, although the default part scheme is unusable."
+        }
+      }
+    ]
+  },
+  "historythird": {
+    "question_id": "EDX_9HI0_2019_JUNE_1H_Q05_U01",
+    "baseline": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+    "adjudication": {
+      "report_source_link": {
+        "status": "no_defect",
+        "severity": "none",
+        "humb_claim": "The ‘Open page 29’ link targets #page=30 instead of the Q5 commentary page.",
+        "finding": "The claim misidentifies a different link. In observed.json, #page=29 is the href for ‘Open page 29’. The separate unlabeled #page=30 href is the candidate-response link under the collapsed ‘Comments on example responses’ detail; report data identifies that figure as page 30. The page 36 and page 37 links point to the Section C-wide advice.",
+        "physical_index_vs_printed_label": {
+          "pdf_page_fragment_semantics": "#page=N selects one-based physical PDF page N.",
+          "physical_page_29": "Contains the Question 5 examiner commentary and is printed 29.",
+          "physical_page_30": "Contains the example candidate response and is printed 30.",
+          "result": "For this PDF, the relevant physical page indices and printed page labels coincide; #page=29 correctly reaches the Q5 commentary."
+        },
+        "link_counts": {
+          "report_step_distinct_pdf_links": 4,
+          "report_step_targets": [
+            {
+              "fragment": "#page=29",
+              "purpose": "Q5 commentary; correct"
+            },
+            {
+              "fragment": "#page=30",
+              "purpose": "candidate response example; correct"
+            },
+            {
+              "fragment": "#page=36",
+              "purpose": "Section C-wide advice; correct"
+            },
+            {
+              "fragment": "#page=37",
+              "purpose": "Section C-wide advice continuation; correct"
+            }
+          ],
+          "incorrect_targets_in_report_step": 0,
+          "review_step_repeats_same_pdf_links": 4,
+          "incorrect_targets_across_report_and_review": 0
+        },
+        "fix": "No URL change. Keep the Q5 source link at #page=29 and the candidate-response link at #page=30."
+      },
+      "scheme_continuation": {
+        "status": "confirmed_defect",
+        "severity": "medium",
+        "finding": "Q05_scheme.webp includes the generic Section C level descriptors from mark-scheme physical PDF page 5 and Q5 indicative content from page 10, but stops immediately after ‘Relevant points may include:’. The Q5 counter/modify-view continuation on physical page 11 is absent.",
+        "omitted_page_11_content": [
+          "Retreat from monetarist policies from 1982 and further inflation problems from 1988.",
+          "Economic policy and reforms experimented with under Heath and Callaghan.",
+          "Welfare spending remained high despite the commitment to cut public spending.",
+          "Intended reforms were limited, unfulfilled, or reversed, including civil service, NHS, or community charge changes.",
+          "Earlier Thatcherite elements, including Callaghan’s response to IMF restraints and Heath’s flirtation with the Selsdon Man programme.",
+          "The page 11 closing sentence: ‘Other relevant material must be credited.’"
+        ],
+        "delivery_impact": {
+          "status": "confirmed_defect",
+          "severity": "medium",
+          "shared_asset": "assets/history/EDX_9HI0_2019_JUNE_1H/Q05_scheme.webp",
+          "affected_views": [
+            "Individual Questions with the scheme expanded (observed step ‘scheme’; screenshot scheme.png).",
+            "Build a Test self-marking (observed step ‘marking’; screenshot marking.png).",
+            "Build a Test review (observed step ‘review’; screenshot review.png)."
+          ],
+          "affected_view_count": 3,
+          "impact": "Learners self-marking can miss the publisher’s explicit counterarguments and qualifications to the transformation claim, which could lead them to under-credit otherwise relevant responses. The score control remains correctly 0–20, and the generic levels plus pro-transformation examples are present. The p.10 preface already says relevant material not suggested must be credited, but the p.11 examples and closing reminder are still missing from the displayed scheme."
+        },
+        "exact_fix": "Regenerate Q05_scheme.webp with the existing Section C level descriptors from mark-scheme PDF physical page 5, the Q5 indicative content from page 10, and the complete Q5 continuation table from physical page 11 through ‘Other relevant material must be credited.’ Add the page 11 crop to the target question’s provenance.scheme_regions and provenance.scheme_indicative_regions, retaining the existing page 5 and page 10 regions. The shared asset update will repair the Individual Questions, marking, and review views."
+      }
+    },
+    "evidence": [
+      {
+        "path": "work/fixtures/EDX_9HI0_2019_JUNE_1H_Q05_U01/observed.json",
+        "detail": "Report and review hrefs; Q05_scheme.webp is the image in scheme, marking, and review steps."
+      },
+      {
+        "path": "work/fixtures/EDX_9HI0_2019_JUNE_1H_Q05_U01/report.png",
+        "detail": "‘Comments on example responses’ is collapsed; ‘Open page 29’ is the visible exact-question source link."
+      },
+      {
+        "path": "work/fixtures/EDX_9HI0_2019_JUNE_1H_Q05_U01/scheme.png",
+        "detail": "Expanded Q05 scheme visibly ends at the counter/modify-view heading without continuation bullets."
+      },
+      {
+        "path": "work/fixtures/EDX_9HI0_2019_JUNE_1H_Q05_U01/marking.png",
+        "detail": "Build a Test marking uses the same truncated scheme asset and 0–20 score range."
+      },
+      {
+        "path": "work/fixtures/EDX_9HI0_2019_JUNE_1H_Q05_U01/review.png",
+        "detail": "Review uses the same truncated scheme asset and report links."
+      },
+      {
+        "path": "work/blind/huma/pages/edx-er-29.png",
+        "detail": "Official report physical page 29: Q5 commentary and printed page number 29."
+      },
+      {
+        "path": "work/blind/huma/pages/edx-er-30.png",
+        "detail": "Official report physical page 30: candidate response and printed page number 30."
+      },
+      {
+        "path": "work/blind/humb/source_pages/edx-report-p30.png",
+        "detail": "Official report physical page 30 candidate-response example."
+      },
+      {
+        "path": "work/blind/humb/source_pages/edx-ms-p11.png",
+        "detail": "Official mark-scheme physical page 11 shows all omitted counter/modify-view examples and credit note."
+      },
+      {
+        "path": "work/sources/EDX_9HI0_2019_JUNE_1H-examiner_report.pdf",
+        "detail": "PDF physical pages 29–30 confirm the Q5 commentary/example split and printed page labels."
+      },
+      {
+        "path": "work/sources/EDX_9HI0_2019_JUNE_1H-mark_scheme.pdf",
+        "detail": "PDF physical page 5 has Section C levels; page 10 begins Q5 indicative content; page 11 continues it."
+      },
+      {
+        "path": "data/reports/history/EDX_9HI0_2019_JUNE_1H.json",
+        "detail": "Q5 section pages are 29–35 and its candidate-response figure is page 30; Section C-wide section pages are 36–37."
+      },
+      {
+        "path": "data/packs/history/EDX_9HI0_2019_JUNE_1H.json",
+        "detail": "Baseline Q05 scheme regions include PDF pages 5 and 10 only; page 11 is missing."
+      }
+    ]
+  },
+  "adjudicate_math": {
+    "question_id": "EDX_9MA0_2020_OCTOBER_01_Q11_U01",
+    "baseline": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+    "decision": "repair",
+    "severity": "low",
+    "affected_section": {
+      "asset": "data/maths-assets/EDX_9MA0_2020_OCTOBER_01.json :: Q11_U01_scheme.webp",
+      "section": "Question 11(a), alternative OAX method rubric after the primary method notes",
+      "source_page": "October 2020 9MA0/01 mark scheme, p.18"
+    },
+    "evidence": [
+      "Official question paper p.30 shows C1 and C2, their equations, O, A and B, but it does not label the centre X or draw triangle OAX.",
+      "Official mark scheme p.17 gives a complete four-mark primary route for part (a): M1 simultaneous circle equations, A1 x=9.5 or y=±sqrt(39)/2, M1 attempt to find angle AOB in C1, and A1* 0.635 radians to 3 sf.",
+      "Official mark scheme p.18 also includes an alternative route: M1 find all lengths in triangle OAX, A1 all three lengths correct, M1 use cosine rule to find alpha and double it, A1* proceed correctly to the required answer. Its associated diagram labels O, A, X and B, the lengths 10, sqrt(40) and 15, and angles alpha and beta.",
+      "The part-only asset Q11_U01_scheme.webp and rendered practice screenshot show the OAX criteria but omit that associated diagram. The wording 'all three lengths' does not state the lengths in the crop. The 'Show the mark scheme for the whole question' fallback is collapsed in the screenshot.",
+      "The full fallback asset data/maths-assets/EDX_9MA0_2020_OCTOBER_01.json :: Q11_scheme.webp includes the labeled OAX diagram with its alternative rubric, confirming that the diagram was lost from the part-only crop."
+    ],
+    "ambiguity": "The omission does not leave the primary four-mark method incomplete. A student can derive X=(15,0), OA=10 and AX=sqrt(40) from the circle equations, and the whole-question fallback contains the diagram. Still, the part-only alternative rubric names no lengths and assumes the omitted figure, so it is underspecified for users comparing an OAX solution from the part-only view.",
+    "recommendation": "Include the p.18 OAX diagram beside the alternative rubric in Q11_U01_scheme.webp, preserving the labels O, A, X, B and lengths 10, sqrt(40), 15. If the crop cannot include the diagram, remove the diagram-dependent alternative rubric from the part-only scheme and direct users to the whole-question fallback for that route."
+  },
+  "thirdsiblings": {
+    "baseline": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+    "items": [
+      {
+        "question_id": "EDX_8BN0_2019_JUNE_02_Q06_U01",
+        "overall_verdict": "defect",
+        "dimensions": {
+          "visuals": {
+            "adjudicated_status": "pass",
+            "severity": "none"
+          },
+          "structure": {
+            "adjudicated_status": "pass",
+            "severity": "none"
+          },
+          "scheme": {
+            "siblings_a_status": "defect",
+            "siblings_b_status": "pass",
+            "adjudicated_status": "defect",
+            "severity": "low",
+            "decision": "repair",
+            "evidence": [
+              "The official mark scheme PDF, p.16, prints a heading row with Question Number, Answer, Additional Guidance, and Mark above the 6(a) rubric.",
+              "The baseline U01 scheme.png and marking.png show the complete 6(a) points, ALLOW guidance, and (3) tariff, but the crop starts at the 6(a) row and omits those four column headings. The omission is small because the cells and their contents remain visually distinct and the rubric is complete.",
+              "U02 scheme.png includes the official column headings. U03 scheme.png includes its source table's Question Number and Answer headings; its source uses a different two-column indicative-content layout, so it does not share this omission."
+            ],
+            "fix": "Extend the U01 part scheme crop to include its source table heading row while keeping only the 6(a) rubric."
+          },
+          "report": {
+            "siblings_a_status": "defect",
+            "siblings_b_status": "defect",
+            "adjudicated_status": "defect",
+            "severity": "medium",
+            "decision": "repair",
+            "evidence": [
+              "The official examiner report PDF, pp.4-5, contains separately labelled comments for 6(a), 6(b), and 6(c). The U01 report.png labels the panel Q6(a) but says there is no separate comment, then displays all three part comments.",
+              "Observed U01 report links labelled Page 4 and Page 5 target the official Pearson examiner report PDF at #page=4 and #page=5. These destinations are correct and relevant; the source pages contain examiner commentary, not candidate response examples.",
+              "The displayed label Candidate responses in the official PDF is therefore inaccurate. The current fallback also differs from the specified exact whole-question fallback sentence. The same wrong-scope excerpt, fallback, and page-label issue appear in the U02 report capture."
+            ],
+            "fix": "Show only the printed 6(a) comment on U01. Keep the official page 4 and 5 destinations, change their label to describe source report pages, and use the exact fallback sentence only when the target part has no printed comment: The examiner report comments on the whole question."
+          },
+          "metadata": {
+            "siblings_a_status": "defect",
+            "siblings_b_status": "pass",
+            "adjudicated_status": "defect",
+            "severity": "low",
+            "decision": "repair",
+            "evidence": [
+              "The official question paper PDF, p.1, identifies Biology A (Salters Nuffield), Advanced Subsidiary, Paper 2, code 8BN0/02. The U01 individual capture correctly labels the item June 2019, AS Biology A Paper 2, AS · 8BN0.",
+              "The U01 marking.png custom-test header says A-Level Biology · Timed test. The marking card collapses the question under Show the question, so the AS/8BN0 qualification is not visible in that view. The selected test is the single AS/8BN0 item."
+            ],
+            "fix": "Derive the custom-test qualification label from its selected items and show AS Biology for an all-AS/8BN0 test."
+          },
+          "delivery": {
+            "adjudicated_status": "pass",
+            "severity": "none"
+          }
+        }
+      },
+      {
+        "question_id": "EDX_8BN0_2019_JUNE_02_Q06_U02",
+        "overall_verdict": "defect",
+        "dimensions": {
+          "visuals": {
+            "adjudicated_status": "pass",
+            "severity": "none"
+          },
+          "structure": {
+            "adjudicated_status": "pass",
+            "severity": "none"
+          },
+          "scheme": {
+            "siblings_a_status": "pass",
+            "siblings_b_status": "pass",
+            "adjudicated_status": "pass",
+            "severity": "none",
+            "decision": "accept",
+            "evidence": [
+              "The official mark scheme PDF, p.16, prints the Question Number, Answer, Additional Guidance, and Mark headings above 6(b). U02 scheme.png and marking.png show those headings, the complete three-point rubric, and the (3) tariff."
+            ]
+          },
+          "report": {
+            "siblings_a_status": "defect",
+            "siblings_b_status": "defect",
+            "adjudicated_status": "defect",
+            "severity": "medium",
+            "decision": "repair",
+            "evidence": [
+              "The official examiner report PDF, pp.4-5, contains a separately labelled 6(b) comment. The U02 report.png labels the panel Q6(b) but says there is no separate comment, then displays the 6(a), 6(b), and 6(c) paragraphs.",
+              "Observed U02 Page 4 and Page 5 links target the official Pearson examiner report PDF at #page=4 and #page=5. The destinations are correct and relevant; those pages contain examiner commentary, not candidate response examples.",
+              "The label Candidate responses in the official PDF is inaccurate, and the displayed fallback differs from the specified exact whole-question fallback sentence."
+            ],
+            "fix": "Show only the printed 6(b) comment on U02. Keep the official page 4 and 5 destinations, change their label to describe source report pages, and use the exact fallback sentence only when the target part has no printed comment: The examiner report comments on the whole question."
+          },
+          "metadata": {
+            "siblings_a_status": "defect",
+            "siblings_b_status": "pass",
+            "adjudicated_status": "defect",
+            "severity": "low",
+            "decision": "repair",
+            "evidence": [
+              "The official question paper PDF, p.1, identifies Biology A (Salters Nuffield), Advanced Subsidiary, Paper 2, code 8BN0/02. The U02 individual capture correctly labels the item June 2019, AS Biology A Paper 2, AS · 8BN0.",
+              "The U02 marking.png custom-test header says A-Level Biology · Timed test. The marking card collapses the question under Show the question, so the AS/8BN0 qualification is not visible in that view. The selected test is the single AS/8BN0 item."
+            ],
+            "fix": "Derive the custom-test qualification label from its selected items and show AS Biology for an all-AS/8BN0 test."
+          },
+          "delivery": {
+            "adjudicated_status": "pass",
+            "severity": "none"
+          }
+        }
+      }
+    ],
+    "cross_item_scope": {
+      "scheme_heading_omission": "Within the Q6 sibling set, the missing official column headings are confined to U01. U02 shows all four headings; U03 has a different official two-column scheme table and shows its source headings.",
+      "report_scope_and_label": "The report mis-scoping, incorrect no-comment fallback, and Candidate responses label recur on U03 as well as U01/U02. All three Q6 parts have separately labelled source comments. The page 4 and page 5 URLs point to the official report and are correct; only the Candidate responses description is wrong.",
+      "qualification_label": "The individual item labels correctly identify AS 8BN0 for U01, U02, and U03. The custom-test marking header incorrectly says A-Level Biology for the all-AS/8BN0 session in all three captures, while the question is collapsed."
+    }
+  },
+  "levelcheck": {
+    "question_id": "EDX_8BN0_2019_JUNE_02_Q06_U03",
+    "baseline": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+    "verdict": "defect",
+    "decision": "repair",
+    "severity": "low",
+    "affected_scope": [
+      "Q6(c) custom-test marking header",
+      "Q6(a) and Q6(b) custom-test marking headers, same shared-level issue"
+    ],
+    "evidence": [
+      {
+        "source": "work/sources/EDX_8BN0_2019_JUNE_02-question_paper.pdf, p.1",
+        "finding": "The official cover identifies Biology A (Salters Nuffield), Advanced Subsidiary, Paper 2, paper code 8BN0/02. The Q6 parts are from this AS paper."
+      },
+      {
+        "source": "work/fixtures/EDX_8BN0_2019_JUNE_02_Q06_U03/individual.png and the Q06_U03 record in the paper pack",
+        "finding": "The item is identified as June 2019 · AS Biology A Paper 2 · Q6(c), with AS · 8BN0. Its record has level AS, qualification_code 8BN0, and source paper EDX_8BN0_2019_JUNE_02."
+      },
+      {
+        "source": "work/fixtures/EDX_8BN0_2019_JUNE_02_Q06_U03/builder.json, test.png, and marking.png",
+        "finding": "The captured test contains one selected Q6(c) item (6 marks, about 7 minutes). On marking.png the header says ‘Custom 50 min test · Biology’ and ‘A-Level Biology · Timed test’; the question is collapsed under ‘Show the question’, so the marking view does not show the AS/8BN0 item label alongside that A-Level heading."
+      },
+      {
+        "source": "Purepastpapers/js/ui/views/session.js, sessionLevel and bar()",
+        "finding": "The runner derives sessionLevel from the official paper when present, otherwise from subject.level, then prints it in the timed-test header. A custom test under the shared EDX_ALEVEL_BIOL_9BN0 subject therefore inherits ‘A-Level’ even when its sole selected question is an AS/8BN0 item."
+      },
+      {
+        "source": "work/fixtures/EDX_8BN0_2019_JUNE_02_Q06_U01/individual.png and marking.png",
+        "finding": "The baseline individual view identifies Q6(a) as June 2019 AS Biology A Paper 2 and AS · 8BN0. Its marking screenshot repeats ‘A-Level Biology · Timed test’ while showing the 6(a) scheme and 3-mark tariff."
+      },
+      {
+        "source": "work/fixtures/EDX_8BN0_2019_JUNE_02_Q06_U02/individual.png and marking.png",
+        "finding": "The baseline individual view identifies Q6(b) as June 2019 AS Biology A Paper 2 and AS · 8BN0. Its marking screenshot repeats ‘A-Level Biology · Timed test’ while showing the 6(b) scheme and 3-mark tariff."
+      },
+      {
+        "source": "work/blind/bioa/verdicts.jsonl and work/blind/biob/verdicts.jsonl",
+        "finding": "Reviewer A flagged the marking heading as an AS/A-Level metadata mismatch. Reviewer B passed metadata because the individual item labels are correct; that is confirmed, but the marking screen itself omits those labels and retains the A-Level heading."
+      }
+    ],
+    "ambiguity": "The question bank is served under subject_id EDX_ALEVEL_BIOL_9BN0, a broader A-Level Biology course that includes AS content, so the heading may describe the selected course. The tested session here contains a single question from the distinct AS 8BN0 qualification, however, and the marking view presents no visible qualification-specific label for that item. This makes the A-Level heading ambiguous in the exact view where a learner records marks; the correct item labels on the Individual Questions card reduce the impact but do not resolve it in marking.",
+    "proposed_fix": "For custom-test runner, marking, and review headers, derive the qualification label from the included questions. Show ‘AS Biology · 8BN0 · Timed test’ when every included item is AS/8BN0, show the corresponding A-Level label for 9BN0-only tests, and use a mixed or neutral Biology label when qualifications differ. Keep the question-level AS/8BN0 label visible in marking and review."
+  }
+}

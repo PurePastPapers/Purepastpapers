@@ -20,7 +20,7 @@ Usage
   python3 tools/reports/extract.py --self-test
 
 PDFs are looked up in --pdf-dir (and the cache) by the file name at the end of the
-report URL, e.g. 9PH0_01_pef_20190815.pdf. Needs poppler (pdftohtml, pdfinfo).
+report URL, e.g. 9PH0_01_pef_20190815.pdf. Needs poppler (pdftohtml, pdftotext, pdfinfo).
 """
 import argparse
 import hashlib
@@ -549,6 +549,130 @@ def split_politics(paper, pdf, checksum):
     return split
 
 
+def split_as_biology_2019(split, pdf, checksum):
+    """8BN0/02 has part labels in the prose, including a page break inside 6(c)."""
+    if checksum != 'e6e8c046176243fda974a66dc3b58112627824ab5061bfc6ca703ce71c4ff972':
+        raise ValueError('Check the new 8BN0/02 report against its printed part labels')
+    pages = subprocess.check_output(
+        ['pdftotext', '-layout', '-f', '3', '-l', '6', str(pdf), '-'], encoding='utf-8'
+    ).split('\f')
+    sections = []
+    general = {'pages': [3], 'paras': [], 'figures': []}
+    target = general
+    question = None
+    for number, page in enumerate(pages, 3):
+        for line in page.splitlines():
+            text = ' '.join(line.split())
+            if not text:
+                continue
+            if header := re.fullmatch(r'Question (\d+)', text):
+                question = header[1]
+                target = None
+                continue
+            # The board prints the first subpart of 8(b) as “8b(i)”.
+            if label := re.fullmatch(r'(\d+)((?:\([a-z]+\))+|b\(i\)) (.+)', text):
+                if label[1] != question:
+                    raise ValueError(f'Unexpected part label on page {number}')
+                part = '(b)(i)' if label[2] == 'b(i)' else label[2]
+                target = {'id': f's{len(sections) + 1}', 'heading': label[1] + label[2],
+                          'targets': [{'q': question, 'part': part}], 'pages': [number],
+                          'paras': [{'k': 'p', 't': label[3]}], 'figures': []}
+                sections.append(target)
+                continue
+            if target is None:
+                raise ValueError(f'Expected a part label on page {number}')
+            if number not in target['pages']:
+                target['pages'].append(number)
+            if not target['paras']:
+                target['paras'].append({'k': 'p', 't': text})
+            else:
+                target['paras'][-1]['t'] += ' ' + text
+    if len(sections) != 26 or len({s['heading'] for s in sections}) != 26:
+        raise ValueError('Unexpected number of comments in 8BN0/02')
+    # Retain the original source crop so that the raised temperature symbol survives.
+    comment = next(s for s in sections if s['heading'] == '7(b)(ii)')
+    original = next(p for s in split['sections'] for p in s['paras'] if p['t'].startswith('7(b)(ii) '))
+    comment['paras'][0]['img'] = original['img']
+    comment['paras'][0]['t'] = comment['paras'][0]['t'].replace('25oC', '25°C')
+    return {'general': general, 'sections': sections,
+            'note': 'Official report text split at the printed part labels on pages 3–6. Line breaks joined.'}
+
+
+def restore_biology_notation(sections):
+    """Restore the printed notation in the five image descriptions on 9BN0/03.
+    The PDF text layer can move superscripts onto the next line. A caret marks a
+    raised allele letter in plain text, including the uppercase Y.
+    """
+    changes = {
+        '2(b)': [('CY was recessive to CB or / and C P .', 'C^Y was recessive to C^B or / and C^P.'),
+                 ('gained B marking point', 'gained marking point'),
+                 ('that C was dominant to CP .', 'that C^B was dominant to C^P.'),
+                 ('of CB and C P .', 'of C^B and C^P.')],
+        '3(a)(ii)': [('NADPH was accepted for 2 reduced', 'NADPH₂ was accepted for reduced'),
+                     ('ATP and NADH used', 'ATP and NADH₂ used'), ('back 2 to front', 'back to front')],
+        '5(a)(ii)': [('value for p2 and', 'value for p² and'), ('p. 2 -3 In this example', 'p. In this example'),
+                     ('value for p (5 x 10 ).', 'value for p² (5 x 10⁻³).'), ('0.005 2 2 they', '0.005 they'),
+                     ('labelled as p e.g. p =', 'labelled as p² e.g. p² =')],
+    }
+    for section in sections:
+        if section['heading'] not in changes:
+            continue
+        descriptions = [p for p in section['paras'] if p.get('img')]
+        for old, new in changes[section['heading']]:
+            matches = [p for p in descriptions if old in p['t']]
+            if len(matches) != 1:
+                raise ValueError(f'Check the report transcription for {section["heading"]}')
+            matches[0]['t'] = matches[0]['t'].replace(old, new)
+
+
+def split_biology_2020(split, checksum):
+    """9BN0/03 prints part labels in the prose, interleaved with sample scripts."""
+    if checksum != '7843853eaeef6feb59c56d58cc33ba7fe645f2d77fbff5c134a440a10739b03f':
+        raise ValueError('Recheck the 9BN0/03 page and example references against this edition')
+    # First page of commentary, then the physical PDF page of each example image.
+    # Several responses carry on to the next page before the subsequent heading.
+    pages = {
+        '1(a)': (3,), '1(b)(i)': (3, 3, 4), '1(b)(ii)': (4, 4, 5), '1(c)': (5, 5, 6),
+        '2(a)': (6,), '2(b)': (6, 6, 7), '2(c)(i)': (7, 7, 8), '2(c)(ii)': (8, 9),
+        '3(a)(i)': (9,), '3(a)(ii)': (9, 10, 10), '3(b)(i)': (10,), '3(b)(ii)': (10,),
+        '3(b)(iii)': (11, 11), '3(c)': (11, 11),
+        '4(a)(i)': (12, 12, 12), '4(a)(ii)': (12, 13, 13), '4(a)(iii)': (13, 14, 14), '4(b)': (14, 15),
+        '5(a)(i)': (15, 16, 16), '5(a)(ii)': (16, 17, 18), '5(b)(i)': (18,), '5(b)(ii)': (19,),
+        '5(b)(iii)': (19, 19), '6(a)': (19,), '6(b)': (20, 20, 21, 21, 22, 22),
+        '7(a)': (23, 23), '7(b)': (23,), '7(c)': (23, 24, 24), '7(d)': (24, 25),
+        '7(e)': (25,), '7(f)': (25, 26, 26), '7(g)': (26,), '7(h)': (27,), '7(i)': (27,),
+        '7(j)': (27, 27, 27), '7(k)': (28,), '7(l)': (28,),
+    }
+    sections = []
+    found = []
+    for section in split['sections']:
+        # Retain the question introductions, including the separate introduction to 5(b).
+        current = {**section, 'id': f's{len(sections) + 1}', 'pages': section['pages'][:1], 'figures': [], 'paras': []}
+        sections.append(current)
+        for para in section['paras']:
+            # 4(a)(i) and 7(d) are joined to the first line of their comment.
+            label = re.fullmatch(r'(\d)((?:\([a-z]+\))+)(?:\s+(.+))?', para['t'])
+            if not label:
+                current['paras'].append(para)
+                continue
+            heading = label[1] + label[2]
+            found.append(heading)
+            start, *images = pages[heading]
+            refs = sorted({start, *images})
+            if heading == '6(a)':
+                refs.append(20)  # prose crosses the page break
+            current = {'id': f's{len(sections) + 1}', 'heading': heading,
+                       'targets': [{'q': label[1], 'part': label[2]}], 'pages': refs,
+                       'paras': [{'k': 'p', 't': label[3]}] if label[3] else [],
+                       'figures': [{'page': p, 'count': n} for p, n in Counter(images).items()]}
+            sections.append(current)
+    if found != list(pages) or len(sections) != 45 or not all(s['paras'] for s in sections):
+        raise ValueError('Unexpected part headings in the 9BN0/03 examiner report')
+    restore_biology_notation(sections)
+    return {**split, 'sections': sections,
+            'note': 'Official report text split at the printed part labels. Example responses link to the source PDF.'}
+
+
 def build_paper(paper, pdf, slug):
     checksum = hashlib.sha256(pdf.read_bytes()).hexdigest()
     pages = read_layout(pdf)
@@ -561,6 +685,11 @@ def build_paper(paper, pdf, slug):
         PAGE_WIDTHS.update({page['number']: page['width'] for page in pages})
         split = split_report(pages)
         crop_maths(split, pdf, slug, paper['paper_id'])
+        # Keep the original equation-image paths when splitting their containing sections.
+        if paper['paper_id'] == 'EDX_8BN0_2019_JUNE_02':
+            split = split_as_biology_2019(split, pdf, checksum)
+        elif paper['paper_id'] == 'EDX_9BN0_2020_OCTOBER_03':
+            split = split_biology_2020(split, checksum)
     return {
         'format': FORMAT,
         'extractor_version': EXTRACTOR_VERSION,

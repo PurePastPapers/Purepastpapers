@@ -1,0 +1,207 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { reportScopeReviewedFor, sectionsFor } from '../js/engine/examiner-report.js';
+import { createTestSnapshot, pinTestCrops, resolveTestSnapshot, scoreTestSnapshot, verifyTestCrops } from '../js/engine/test-snapshot.js';
+import { sourceAuditSnapshotRevisions } from '../js/engine/source-audit-snapshot-revisions.js';
+import { resolvePackQuestion } from '../supabase/functions/ai-marking/official.ts';
+
+const read = file => JSON.parse(readFileSync(new URL('../data/' + file, import.meta.url)));
+function fixture(slug, paper, suffix) {
+  const id = paper + '_' + suffix;
+  const pack = read('packs/' + slug + '/' + paper + '.json');
+  const { assets } = read(slug + '-assets/' + paper + '.json');
+  const questionsById = new Map(pack.questions.map(q => [q.question_id, q]));
+  const question = questionsById.get(id);
+  const bundle = {
+    subject: { subject_id: question.subject_id }, questionsById,
+    papersById: new Map(pack.papers.map(p => [p.paper_id, p])),
+  };
+  const official = resolvePackQuestion(question, pack.questions, slug, slug === 'history');
+  assert.equal(official.maxMarks, question.marks);
+  for (const { name, bundleUrl } of official.references) {
+    assert.equal(new URL(bundleUrl).pathname, '/data/' + slug + '-assets/' + paper + '.json');
+    assert.equal(createHash('sha256').update(Buffer.from(assets[name].base64, 'base64')).digest('hex'), assets[name].sha256);
+  }
+  return { id, bundle, question, assets, official };
+}
+
+test('AS Biology 6(a) includes the four column headings on scheme page 16', () => {
+  const { question, assets } = fixture('biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01');
+  assert.deepEqual(question.provenance.part_scheme_regions, [{ page: 16, bbox: [0.017821, 0.095, 0.982179, 0.441757] }]);
+  assert.equal(assets['Q06_U01_scheme.webp'].sha256, '6231f1aae2b95d09c647225e23f67ede99bb3d701ecf798ac241dadc33df11ae');
+});
+
+test('AS Biology 6(c) has the page 16 treatment table and graphs without adding a scored prerequisite', () => {
+  const paper = 'EDX_8BN0_2019_JUNE_02';
+  const { question, bundle, assets, official } = fixture('biology', paper, 'Q06_U03');
+  assert.equal(question.marks, 6);
+  assert.equal(question.depends_on_question_ids?.length || 0, 0);
+  assert.deepEqual(question.provenance.context_regions.map(r => r.page), [15, 16]);
+  assert.deepEqual(question.provenance.context_regions[1], bundle.questionsById.get(paper + '_Q06_U02').provenance.source_regions[0]);
+  const name = 'Q06_U03_required_study.webp';
+  assert.equal(question.context.figures[0].image_url, 'assets/biology/' + paper + '/' + name);
+  assert.equal(assets[name].sha256, '968b61a5097c90223d89f235405fa988e44327ed5aff3250ffe258c2ea7ce765');
+  assert.deepEqual(official.references.slice(-3).map(r => r.name), [name, 'Q06_U03.webp', 'Q06_U03_scheme.webp']);
+  assert.match(official.references.at(-3).role, /unscored/);
+});
+
+test('October 2020 9MA0 11(a) retains the diagram for the alternative OAX method', () => {
+  const { question, assets, official } = fixture('maths', 'EDX_9MA0_2020_OCTOBER_01', 'Q11_U01');
+  assert.equal(question.marks, 4);
+  const last = question.provenance.part_scheme_regions.at(-1);
+  assert.deepEqual(last, { page: 18, bbox: [0, 0.578, 1, 0.915579] });
+  assert.equal(official.references.at(-1).name, 'Q11_U01_scheme.webp');
+  assert.equal(assets['Q11_U01_scheme.webp'].sha256, '29a523fdbe28f080deef1aea35c5c53fdf8d590d27b51f71864b4a838fa46d88');
+});
+
+test('8BN0/02 June 2019 keeps the Q8(a) and Q8(b)(i) awards in their own page 22 tables', () => {
+  const paper = 'EDX_8BN0_2019_JUNE_02';
+  const a = fixture('biology', paper, 'Q08_U01');
+  const b = fixture('biology', paper, 'Q08_U02');
+  assert.deepEqual(a.question.provenance.source_regions, [{ page: 22, bbox: [0.065485, 0.138332, 0.934483, 0.207] }]);
+  assert.equal(a.assets['Q08_U01.webp'].sha256, 'f69b5bcac09987ae4d9ca04389cd00c320689945fdc154d74077ab299f8eb978');
+  assert.deepEqual(a.question.provenance.part_scheme_regions, [{ page: 22, bbox: [0.017821, 0.117, 0.982179, 0.458081] }]);
+  assert.deepEqual(b.question.provenance.part_scheme_regions, [{ page: 22, bbox: [0.017821, 0.463, 0.982179, 0.783] }]);
+  assert.equal(a.assets['Q08_U01_scheme.webp'].sha256, '87e7b83392fd5d9f95e63f3565261a0bc418f8086ed3155f500a07c63dba5d62');
+  assert.equal(b.assets['Q08_U02_scheme.webp'].sha256, '3d98e2a80604ce23796be05c17e2a734ef723f455a87c7c0ea2483f628ade0e7');
+});
+
+
+test('4MA1/2H June 2019 keeps the (a) denominator and A1 with the 6(b) follow-through', () => {
+  const paper = 'EDX_4MA1_2019_JUNE_2H';
+  const a = fixture('edxigmaths', paper, 'Q06_U01');
+  const b = fixture('edxigmaths', paper, 'Q06_U02');
+  assert.deepEqual(a.question.provenance.part_scheme_regions, [{ page: 10, bbox: [0.023762, 0.142667, 0.976238, 0.248404] }]);
+  assert.deepEqual(b.question.provenance.part_scheme_regions, [{ page: 10, bbox: [0.023762, 0.247716, 0.976238, 0.3851] }]);
+  assert.equal(a.assets['Q06_U01_scheme.webp'].sha256, '0a851c526d4906179c984c4bc700501c7602a8b326f97a708f95752051bfd6a1');
+  assert.equal(b.assets['Q06_U02_scheme.webp'].sha256, '356cdb0a4d594087d14917cfcde39a28bebfcd71e10ae8f6fad4ad55925acd12');
+});
+
+const historyContinuations = [
+  ['EDX_9HI0_2018_JUNE_1H', [8, 9]],
+  ['EDX_9HI0_2019_JUNE_1H', [10, 11]],
+  ['EDX_9HI0_2020_OCTOBER_1H', [12, 13]],
+  ['EDX_9HI0_2021_OCTOBER_1H', [12, 13]],
+  ['EDX_9HI0_2022_JUNE_1H', [14, 15]],
+  ['EDX_9HI0_2023_JUNE_1H', [11, 12]],
+  ['EDX_9HI0_2024_JUNE_1H', [10, 11]],
+  ['EDX_9HI0_2025_JUNE_1H', [10, 11]],
+];
+
+test('9HI0/1H Section C keeps level descriptors and both pages of the final indicative table', () => {
+  for (const [paper, pages] of historyContinuations) {
+    const { question, official } = fixture('history', paper, 'Q05_U01');
+    const { scheme_regions: all, scheme_levels_regions: levels, scheme_indicative_regions: indicative } = question.provenance;
+    assert.ok(levels.length);
+    assert.deepEqual(indicative.map(r => r.page), pages, paper);
+    assert.deepEqual(all, [...levels, ...indicative], paper);
+    assert.equal(official.references.at(-1).name, 'Q05_scheme.webp');
+  }
+});
+
+for (const [bank, paper, part, maxMarks, versions] of [
+  ...historyContinuations.map(([paper]) => ['history', paper, 'Q05_U01', 20, 1]),
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01', 3, 1],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U03', 6, 1],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U01', 3, 1],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U02', 2, 1],
+  ['edxigmaths', 'EDX_4MA1_2019_JUNE_2H', 'Q06_U01', 2, 1],
+  ['edxigmaths', 'EDX_4MA1_2019_JUNE_2H', 'Q06_U02', 2, 1],
+  ['maths', 'EDX_9MA0_2020_OCTOBER_01', 'Q11_U01', 4, 2],
+]) {
+  test(paper + ' ' + part + ' preserves previously pinned questions, schemes and mark caps', async () => {
+    const { id, bundle, assets } = fixture(bank, paper, part);
+    const checksums = async paths => new Map(paths.map(path => [path, assets[path.split('/').at(-1)].sha256]));
+    const snapshot = createTestSnapshot({ bundle, ids: [id], title: 'Saved practice' });
+    const pinned = await pinTestCrops(snapshot, resolveTestSnapshot(snapshot, bundle), { checksums });
+    const revisions = sourceAuditSnapshotRevisions[id];
+    assert.equal(revisions.length, versions);
+    for (const revision of revisions) {
+      const saved = structuredClone(pinned);
+      const item = saved.groups[0].parts[0];
+      assert.equal(item.fingerprint, revision.after);
+      item.fingerprint = revision.before;
+      if (revision.compatibleCrops) item.promptCrops = revision.compatibleCrops[0];
+      if (revision.compatibleSchemeCrops) item.schemeCrops = revision.compatibleSchemeCrops[0];
+      const resolve = () => resolveTestSnapshot(saved, bundle, { sourceRevisions: sourceAuditSnapshotRevisions });
+      const verified = await verifyTestCrops(saved, resolve(), { checksums });
+      assert.equal(verified.get(id).promptRevised, false);
+      assert.equal(verified.get(id).schemeRevised, false);
+      const score = marks => scoreTestSnapshot(saved, { mode: 'parts', marks: { [id]: marks } }, verified);
+      assert.equal(score(maxMarks).awarded, maxMarks);
+      assert.throws(() => score(maxMarks + 1), /Invalid mark/);
+      item.fingerprint = '0'.repeat(64);
+      assert.equal(resolve().has(id), false);
+    }
+  });
+}
+
+test('8BN0/02 June 2019 maps all 26 printed comments and leaves eight parts without individual feedback', () => {
+  const paper = 'EDX_8BN0_2019_JUNE_02';
+  const report = read('reports/biology/' + paper + '.json');
+  const pack = read('packs/biology/' + paper + '.json');
+  assert.equal(report.source_sha256, 'e6e8c046176243fda974a66dc3b58112627824ab5061bfc6ca703ce71c4ff972');
+  assert.equal(report.sections.length, 26);
+  assert.equal(pack.questions.length, 34);
+  const omitted = new Set(['1(a)(i)', '1(a)(ii)', '1(c)', '2(a)', '2(b)(i)', '2(c)(i)', '3(b)(i)', '4(a)']);
+  const seen = new Set();
+  for (const q of pack.questions) {
+    const label = q.question_number + q.part_label;
+    const { scope, matches } = sectionsFor(q, report);
+    if (omitted.has(label)) {
+      assert.equal(scope, 'none', label);
+      assert.equal(matches.length, 0);
+      assert.ok(reportScopeReviewedFor(q, report));
+      continue;
+    }
+    assert.equal(scope, 'part', label);
+    assert.equal(matches.length, 1, label);
+    const { relation, section } = matches[0];
+    assert.equal(relation, 'own');
+    assert.equal(section.heading, label === '8(b)(i)' ? '8b(i)' : label);
+    assert.deepEqual(section.figures, []);
+    assert.ok(section.paras[0].t.length);
+    if (label === '6(c)') assert.deepEqual(section.pages, [4, 5]);
+    seen.add(section.id);
+  }
+  assert.equal(seen.size, 26);
+});
+
+test('9BN0/03 October 2020 preserves each exact part and the correct example response pages', () => {
+  const paper = 'EDX_9BN0_2020_OCTOBER_03';
+  const report = read('reports/biology/' + paper + '.json');
+  const pack = read('packs/biology/' + paper + '.json');
+  assert.equal(report.source_sha256, '7843853eaeef6feb59c56d58cc33ba7fe645f2d77fbff5c134a440a10739b03f');
+  assert.equal(pack.questions.length, 37);
+  assert.equal(report.sections.length, 45);
+  let images = 0;
+  for (const q of pack.questions) {
+    const label = q.question_number + q.part_label;
+    const { scope, matches } = sectionsFor(q, report);
+    assert.equal(scope, 'part', label);
+    const own = matches.filter(m => m.relation === 'own').map(m => m.section);
+    assert.deepEqual(own.map(s => s.heading), [label]);
+    const shared = matches.filter(m => m.relation !== 'own');
+    assert.ok(shared.some(m => m.section.heading === 'Question ' + q.question_number));
+    assert.ok(shared.every(m => m.section.figures.length === 0));
+    const section = own[0];
+    images += section.figures.reduce((n, f) => n + f.count, 0);
+    if (label === '6(a)') assert.deepEqual(section.pages, [19, 20]);
+    if (label === '6(b)') assert.deepEqual(section.figures.map(f => f.page), [20, 21, 22]);
+    if (label === '7(d)') assert.deepEqual(section.figures, [{ page: 25, count: 1 }]);
+    if (label === '2(b)') assert.equal(section.paras[0].img[0].src, 'biology/img/' + paper + '_s2_1.webp');
+  }
+  assert.equal(images, 40);
+});
+
+test('Biology report alt text keeps allele labels, subscripts and powers with the right words', () => {
+  const excerpt = (paper, label) => read('reports/biology/' + paper + '.json').sections
+    .find(s => s.heading === label).paras.filter(p => p.img).map(p => p.t).join(' ');
+  const paper = 'EDX_9BN0_2020_OCTOBER_03';
+  assert.match(excerpt(paper, '2(b)'), /C\^Y was recessive to C\^B or \/ and C\^P\..*C\^B was dominant to C\^P\..*C\^B and C\^P\./);
+  assert.match(excerpt(paper, '3(a)(ii)'), /NADPH₂ was accepted for reduced NADP.*ATP and NADH₂ used/);
+  assert.match(excerpt(paper, '5(a)(ii)'), /p² \(5 x 10⁻³\).*p² e.g. p² = 0.005/);
+  assert.match(excerpt('EDX_8BN0_2019_JUNE_02', '7(b)(ii)'), /25°C/);
+});
