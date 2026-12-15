@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { aiMarkingCandidate } from '../js/data/ai-marking.js';
 import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
 import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
-import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
+import { isLongEssay, validateMark } from '../supabase/functions/ai-marking/openai.ts';
 import { answerImage, cacheCrypto } from '../supabase/functions/ai-marking/security.ts';
 import { batteryChargeQuestionId, batteryEnergyQuestionId, motorResistanceQuestionId } from '../js/data/ai-marking-follow-through.js';
 
@@ -712,4 +712,13 @@ test('an explicit retry bypasses a legacy cached abstention while preserving a c
   assert.deepEqual([result.status, result.marks], ['marked', 0]);
   assert.deepEqual(await mock.send(input), result);
   assert.equal(mock.calls.filter(call => call.endpoint === 'responses').length, 1);
+});
+
+test('high-effort humanities answers get the larger output budget so reasoning cannot use it all up', () => {
+  const official = (maxMarks, humanitiesRubric) => ({ questionId: 'Q', maxMarks, references: [], ...(humanitiesRubric ? { humanitiesRubric } : {}) });
+  assert.equal(isLongEssay(official(9, 'levels')), true);
+  assert.equal(isLongEssay(official(8, 'scheme')), true);
+  assert.equal(isLongEssay(official(25, 'levels')), true);
+  assert.equal(isLongEssay(official(4, 'scheme')), false);
+  assert.equal(isLongEssay(official(9)), false);
 });
