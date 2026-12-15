@@ -10,6 +10,7 @@ import json
 import sys
 
 from draw import PIN, SEED, SIZE, file_hash, save_json
+from coverage import coverage
 
 DOC = Path(__file__).resolve().parent
 MANIFEST = '03607c850a6ac0599afbf64a4112752b86d7156d71742e14c5f781f1a8d204e7'
@@ -90,6 +91,10 @@ def validate_record(record):
 def build():
     manifest = sample()
     roles, launches = assignments(manifest)
+    receipts = data('receipts.json') if (DOC/'receipts.json').exists() else {}
+    for key, records in receipts.items():
+        assert key in manifest and set(records) <= {roles[key].get(n) for n in ('A','B')}
+        assert all(len(h)==64 for h in records.values())
     reviews = defaultdict(dict)
     refs, submitted = set(), set()
     for record in lines('reviews.jsonl'):
@@ -116,10 +121,8 @@ def build():
     ledger, stats = [], Counter()
     for key, r in manifest.items():
         role = roles[key]
-        if ('A' in role) != ('B' in role):
-            raise ValueError('Missing independent assignment for '+key)
         pair = reviews.get(key)
-        state = 'pending' if 'A' not in role else 'assigned'
+        state = 'assigned' if any(n in role for n in ('A','B')) else 'pending'
         third = role.get('third','')
         if pair:
             state = 'submitted'
@@ -134,7 +137,15 @@ def build():
         else:
             conclusion = 'pending'
         stats[state] += 1
-        ledger.append([key,r['paper_id'],role.get('A',''),role.get('B',''),state,state,conclusion,third,role.get('retest','')])
+        def private_state(n):
+            if pair:
+                return 'submitted'
+            if n not in role:
+                return 'pending'
+            return 'received' if role[n] in receipts.get(key,{}) else 'assigned'
+        ledger.append([key,r['paper_id'],role.get('A',''),role.get('B',''),
+                       private_state('A'),private_state('B'),conclusion,third,role.get('retest','')])
+    coverage(DOC, manifest, ledger, decisions)
     tmp = DOC/'ledger.tmp'
     with tmp.open('w', encoding='utf8', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
@@ -142,8 +153,11 @@ def build():
         writer.writerows(ledger)
     tmp.replace(DOC/'ledger.csv')
     progress = dict(label='NEW DRAW', seed=SEED, catalogueCommit=PIN, manifestSha256=MANIFEST,
-                    ledgerSha256=file_hash(DOC/'ledger.csv'), launchLogSha256=file_hash(DOC/'launches.json'),
+                    ledgerSha256=file_hash(DOC/'ledger.csv'), coverageSha256=file_hash(DOC/'coverage.csv'),
+                    launchLogSha256=file_hash(DOC/'launches.json'),
                     sample=SIZE, requiredIndependentReviews=SIZE*2,
+                    privateRecordsAwaitingAcceptance=sum(len(r) for k,r in receipts.items() if k not in reviews),
+                    privatePairsAwaitingAcceptance=sum(len(r)==2 and k not in reviews for k,r in receipts.items()),
                     acceptedIndependentReviews=len(submitted), dualSubmitted=stats['submitted'],
                     assignedAwaitingAcceptedPair=stats['assigned'], unassigned=stats['pending'],
                     decisions=dict(Counter(r[6] for r in ledger)), newDrawLaunches=launches['newDrawLaunches'],
