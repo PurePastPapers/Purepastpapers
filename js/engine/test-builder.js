@@ -13,6 +13,7 @@ const TIME_PRECISION = 1e9;
 const stableMinutes = minutes => Math.round(minutes * TIME_PRECISION) / TIME_PRECISION;
 
 export const minutesOf = (question) => question.estimated_minutes || Math.max(1, Math.round((question.marks || 1) * 1.2));
+const partsOf = (question) => question.part_ids || [question.question_id];
 
 /**
  * @param {object[]} pool  questions that already passed the filter engine
@@ -24,6 +25,8 @@ export const minutesOf = (question) => question.estimated_minutes || Math.max(1,
  *   preferUnseen    de-prioritise questions already answered well (default true)
  *   prioritiseWeak  put questions previously scored below green first (default false)
  *   topicOf         (question) → key used to spread the test across topics
+ *   marks           when set, fill to this many marks instead of `minutes` of work
+ *   pinned          questions that must stay in the test (kept through a shuffle)
  */
 export function buildTest(pool, options) {
   const {
@@ -36,10 +39,17 @@ export function buildTest(pool, options) {
     ratio = MIXED_RATIO,
     topicOf = (question) => question.primary_spec_points?.[0] ?? '',
     trials = 60,
+    marks = null,
+    pinned = [],
   } = options;
 
+  const byMarks = Number(marks) > 0;
+  const costOf = byMarks ? (question) => question.marks || 1 : minutesOf;
+  const budget = byMarks ? Number(marks) : minutes;
+  const pinnedParts = new Set(pinned.flatMap(partsOf));
   const allowed = difficulty === 'mixed' ? Object.keys(ratio) : [difficulty];
-  const candidates = pool.filter((question) => allowed.includes(question.difficulty));
+  const candidates = pool.filter((question) => allowed.includes(question.difficulty)
+    && !partsOf(question).some((id) => pinnedParts.has(id)));
   const branchMinutes = new Map();
   const availableMinutes = sum(candidates, (question) => {
     const root = question.linked_group?.root_id;
@@ -49,7 +59,7 @@ export function buildTest(pool, options) {
     branchMinutes.set(root, maximum);
     return maximum - previous;
   });
-  const tolerance = Math.max(2, Math.round(minutes * 0.06));
+  const tolerance = Math.max(2, Math.round(budget * 0.06));
 
   const priorities = new Map(candidates.map((question) => [question.question_id, questionPriority(question)]));
   const priority = (question) => priorities.get(question.question_id);
@@ -69,15 +79,15 @@ export function buildTest(pool, options) {
   let best = null;
   for (let trial = 0; trial < trials && candidates.length; trial++) {
     const random = mulberry32((seed + trial * 7919) >>> 0);
-    const attempt = assemble({ candidates, minutes, tolerance, mixed: difficulty === 'mixed', ratio, random, priority, topicOf });
+    const attempt = assemble({ candidates, budget, costOf, pinned, mixed: difficulty === 'mixed', ratio, random, priority, topicOf });
     if (!best || attempt.score < best.score) best = attempt;
   }
 
-  const chosen = best?.questions || [];
+  const chosen = best?.questions || [...pinned];
   // An essay can take longer than the smallest duration setting. Offer the
   // shortest matching question and give the student enough time to answer it.
   const oversized = !chosen.length && candidates.reduce((shortest, question) =>
-    !shortest || minutesOf(question) < minutesOf(shortest) ? question : shortest, null);
+    !shortest || costOf(question) < costOf(shortest) ? question : shortest, null);
   const questions = (oversized ? [oversized] : chosen).sort(
     (a, b) =>
       DIFFICULTY_ORDER[a.difficulty] - DIFFICULTY_ORDER[b.difficulty] ||
@@ -85,6 +95,10 @@ export function buildTest(pool, options) {
       a.question_id.localeCompare(b.question_id),
   );
   const totalMinutes = stableMinutes(sum(questions, minutesOf));
+  const totalMarks = sum(questions, (question) => question.marks);
+  // A marks target has no clock of its own: give the time the questions need, to the next 5 minutes.
+  const clock = byMarks ? Math.max(5, Math.ceil(totalMinutes / 5) * 5)
+    : oversized || totalMinutes > minutes ? Math.ceil(totalMinutes) : minutes;
   const mix = {};
   for (const question of questions) mix[question.difficulty] = (mix[question.difficulty] || 0) + 1;
 
@@ -92,24 +106,26 @@ export function buildTest(pool, options) {
     questions,
     question_ids: questions.map((question) => question.question_id),
     total_minutes: totalMinutes,
-    total_marks: sum(questions, (question) => question.marks),
+    total_marks: totalMarks,
     target_minutes: minutes,
-    time_limit_minutes: oversized ? Math.ceil(totalMinutes) : minutes,
+    target_marks: byMarks ? Number(marks) : null,
+    time_limit_minutes: clock,
     available_minutes: stableMinutes(availableMinutes),
     candidate_count: candidates.length,
     // true when the pool simply does not hold enough matching questions to fill the time
-    short: totalMinutes < minutes - tolerance,
+    short: (byMarks ? totalMarks : totalMinutes) < budget - tolerance,
     mix,
     seed,
   };
 }
 
-function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priority, topicOf }) {
-  const chosen = [];
-  const used = new Set();
-  const usedParts = new Set();
+function assemble({ candidates, budget, costOf, pinned, mixed, ratio, random, priority, topicOf }) {
+  const chosen = [...pinned];
+  const used = new Set(pinned.map((question) => question.question_id));
+  const usedParts = new Set(pinned.flatMap(partsOf));
   const perTopic = new Map();
-  let total = 0;
+  for (const question of pinned) perTopic.set(topicOf(question), (perTopic.get(topicOf(question)) || 0) + 1);
+  let total = sum(pinned, costOf);
   let staleness = 0;
 
   // Repeatedly take the best-ranked question that still fits the remaining budget.
@@ -119,8 +135,8 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
       let pick = null;
       let pickWeight = Infinity;
       for (const question of bucket) {
-        if (used.has(question.question_id) || minutesOf(question) > remaining + 1 / TIME_PRECISION
-          || (question.part_ids || [question.question_id]).some((id) => usedParts.has(id))) continue;
+        if (used.has(question.question_id) || costOf(question) > remaining + 1 / TIME_PRECISION
+          || partsOf(question).some((id) => usedParts.has(id))) continue;
         const weight = priority(question) + random() + 0.75 * (perTopic.get(topicOf(question)) || 0);
         if (weight < pickWeight) {
           pickWeight = weight;
@@ -129,10 +145,10 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
       }
       if (!pick) return;
       used.add(pick.question_id);
-      for (const id of pick.part_ids || [pick.question_id]) usedParts.add(id);
+      for (const id of partsOf(pick)) usedParts.add(id);
       chosen.push(pick);
-      remaining -= minutesOf(pick);
-      total += minutesOf(pick);
+      remaining -= costOf(pick);
+      total += costOf(pick);
       perTopic.set(topicOf(pick), (perTopic.get(topicOf(pick)) || 0) + 1);
       staleness += Math.max(0, priority(pick));
     }
@@ -140,14 +156,51 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
 
   if (mixed) {
     for (const [level, share] of Object.entries(ratio)) {
-      fill(candidates.filter((question) => question.difficulty === level), minutes * share);
+      const pinnedCost = sum(pinned.filter((question) => question.difficulty === level), costOf);
+      fill(candidates.filter((question) => question.difficulty === level), Math.max(0, budget * share - pinnedCost));
     }
   }
   // Top up with anything that still fits. Never past the target: the clock is set to the
   // target, so a test must not hold more work than the time it gives (one question too long
   // for the shortest setting is handled separately in buildTest, with a longer clock).
-  fill(candidates, minutes - total);
+  fill(candidates, budget - total);
 
   const repeats = sum([...perTopic.values()], (count) => Math.max(0, count - 1));
-  return { questions: chosen, score: Math.abs(minutes - total) + repeats * 0.15 + staleness * 0.2 };
+  return { questions: chosen, score: Math.abs(budget - total) + repeats * 0.15 + staleness * 0.2 };
+}
+
+/**
+ * A question to put in place of `question`: same topic and difficulty and close in time
+ * where possible, never one already in the test or sharing a part with it.
+ * Returns null when nothing else in `pool` fits.
+ */
+export function findSwap(pool, question, { inTest = [], topicOf = () => '', random = Math.random } = {}) {
+  const taken = new Set(inTest.filter((other) => other.question_id !== question.question_id).flatMap(partsOf));
+  for (const id of partsOf(question)) taken.add(id);
+  const scored = pool
+    .filter((other) => !partsOf(other).some((id) => taken.has(id)))
+    .map((other) => ({
+      other,
+      score: (topicOf(other) === topicOf(question) ? 0 : 10)
+        + 4 * Math.abs((DIFFICULTY_ORDER[other.difficulty] ?? 1) - (DIFFICULTY_ORDER[question.difficulty] ?? 1))
+        + Math.abs(minutesOf(other) - minutesOf(question)) / 2,
+    }))
+    .sort((a, b) => a.score - b.score);
+  if (!scored.length) return null;
+  // Pick among the closest few, so pressing Swap again gives a different question.
+  const close = scored.filter((entry) => entry.score <= scored[0].score + 1).slice(0, 5);
+  return close[Math.floor(random() * close.length)].other;
+}
+
+/** Orders a test: easiest first, hardest first, grouped by topic, or by source paper. */
+export function orderTest(questions, order, { topicOf = () => '', paperOf = () => '' } = {}) {
+  const byDifficulty = (a, b) => (DIFFICULTY_ORDER[a.difficulty] ?? 1) - (DIFFICULTY_ORDER[b.difficulty] ?? 1);
+  const tie = (a, b) => (a.marks || 0) - (b.marks || 0) || a.question_id.localeCompare(b.question_id);
+  const sorters = {
+    easy: (a, b) => byDifficulty(a, b) || tie(a, b),
+    hard: (a, b) => byDifficulty(b, a) || (b.marks || 0) - (a.marks || 0) || a.question_id.localeCompare(b.question_id),
+    topic: (a, b) => String(topicOf(a)).localeCompare(String(topicOf(b))) || byDifficulty(a, b) || tie(a, b),
+    paper: (a, b) => String(paperOf(a)).localeCompare(String(paperOf(b))) || a.question_id.localeCompare(b.question_id, undefined, { numeric: true }),
+  };
+  return sorters[order] ? [...questions].sort(sorters[order]) : [...questions];
 }
