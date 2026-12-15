@@ -225,6 +225,10 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
                 renderer.render(unit_prefix, context_image)
             if unit_prefix and not whole:
                 record['context']['shared_stem_html'] = '<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image="'+rel(context_image)+'" alt="Shared source stem for question '+html.escape(question['number'])+'" />'
+            # The printed given before part (c) is also required for part (d).
+            if record['question_id'] == 'EDX_4PM1_2021_NOVEMBER_02_Q09_U04':
+                record['content']['question_html'] = '<p>Given that BD = 6 cm,</p>'
+                record['provenance']['prompt_context_review'] = ('The given BD = 6 cm precedes part (c) on question paper page 26 and is also needed to determine part (d).')
             records.append(record)
     if sum(r['marks'] for r in records) != paper['max_marks']:
         raise ValueError('Published unit marks do not reconcile to the component')

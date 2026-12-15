@@ -1,0 +1,70 @@
+{
+  "scope": "Phase 1 follow-up to PR 646. Luna reviews flag dimensions unless a posted verdict records complete review evidence.",
+  "previousLunaLaunchesForDraw": 57,
+  "previousLunaCumulativeMinimum": 108,
+  "phaseLunaLaunches": 8,
+  "phaseTerraLaunches": 2,
+  "lunaCumulativeMinimum": 116,
+  "events": [
+    {
+      "agent": "phase_geo",
+      "model": "gpt-6.1-terra",
+      "reasoning": "ultra",
+      "assignment": "Geography bank source checks and resource UI"
+    },
+    {
+      "agent": "phase_access",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "39 document access flags"
+    },
+    {
+      "agent": "phase_schemes_a",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "27 scheme flags, blind A"
+    },
+    {
+      "agent": "phase_schemes_b",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "27 scheme flags, blind B"
+    },
+    {
+      "agent": "phase_maths",
+      "model": "gpt-6.1-terra",
+      "reasoning": "ultra",
+      "assignment": "Maths and Further Maths wider audit"
+    },
+    {
+      "agent": "phase_bio",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "Biology timer and independent retests"
+    },
+    {
+      "agent": "phase_retest",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "Independent retest of the repaired Maths and History items"
+    },
+    {
+      "agent": "phase_aqa_retest",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "Independent retest of Geography repairs and disputed source dimensions"
+    },
+    {
+      "agent": "phase_link_retest",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "Independent retest of 39 source access flags"
+    },
+    {
+      "agent": "phase_scheme_retest",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "Adjudication and independent source retest of scheme repairs"
+    }
+  ]
+}

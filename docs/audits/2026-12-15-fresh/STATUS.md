@@ -1,5 +1,7 @@
 # Question bank audit · 15 December 2026
 
+[Phase 1 follow-up](phase1/README.md) records work on the priority flags and the deeper bank checks.
+
 The [new draw](sample/draw.json) stays pinned to `2261aef5153f4a1741d1eac4a62526f9ad67f8d1`. All **11,400 IDs** have automated screening. **105 IDs** have two accepted independent reviews. The two counts measure different things.
 
 ## Existing blind reviews

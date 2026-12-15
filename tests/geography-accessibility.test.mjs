@@ -93,7 +93,7 @@ test('November 2021 Geography keeps the complete seasonal note, map data and exa
   const reviewed = read('imports/geography/figure-crops.json')[id];
   const assets = read('geography-assets/' + id + '.json').assets;
   const entries = Object.entries(reviewed.text_alternatives.prompts);
-  assert.equal(entries.length, 7);
+  assert.equal(entries.length, 15);
   for (const [label, text] of entries) {
     const question = questions.find(q => q.part_label === label);
     assert.equal(question.content.question_image_alt, text);
@@ -104,6 +104,11 @@ test('November 2021 Geography keeps the complete seasonal note, map data and exa
       assert.equal(figure.alt_text, reviewed.text_alternatives.figures[figure.label].alt_text);
     }
   }
+  const coast = questions.find(q => q.part_label === '3.2').context.figures[0];
+  assert.equal(coast.label, 'Figure 5');
+  assert.match(coast.alt_text, /European coastlines in 2004/);
+  assert.match(coast.transcript[0], /grey shading/i);
+  assert.ok(coast.data_table.rows.some(([place, status]) => place.includes('Bothnia') && status.includes('Accretion')));
   const [wet, dry] = questions.find(q => q.part_label === '2.2').context.figures;
   assert.match(dry.alt_text, /dry season runs from June to September/);
   for (const figure of [wet, dry]) {
@@ -114,4 +119,54 @@ test('November 2021 Geography keeps the complete seasonal note, map data and exa
   assert.equal(reviewed.insert_regions['Figure 11'][0].rotate_degrees, -90);
   assert.equal(assets['INS_FIG3b.webp'].sha256, 'a90accdcd16095dc786d2801310c7d1920c74a77c1059714420e847563602777');
   assert.equal(assets['INS_FIG11.webp'].sha256, '442dca2dc0a379900964963b44366dc17beaf77a342a9ceae21a35a47bd64982');
+});
+
+
+test('November 2021 Geography marking links to the tagged publisher PDF at the selected part', {
+  skip: !chromium, timeout: 60000,
+}, async t => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(base + '/privacy/');
+  const id = 'AQA_7037_2021_NOVEMBER_01';
+  const { papers, questions } = read('packs/geography/' + id + '.json');
+  const review = read('imports/geography/figure-crops.json')[id].text_alternatives.scheme_pdf;
+  const source = papers[0].full_mark_scheme_pdf_url;
+  assert.deepEqual(review.parts, {
+    '5.1': [29, 29], '5.4': [32, 34], '5.5': [34, 36],
+    '6.1': [37, 37], '6.2': [37, 38], '6.5': [43, 45],
+    '2.1': [10, 10], '2.3': [11, 12], '2.4': [13, 16],
+    '3.1': [17, 17], '3.2': [17, 18], '3.3': [18, 19],
+    '3.4': [20, 22], '4.1': [23, 23],
+  });
+  const coast = questions.find(q => q.part_label === '3.2');
+  await page.evaluate(async question => {
+    const { questionBody } = await import('/js/ui/question-view.js');
+    const { setHtml } = await import('/js/core/dom.js');
+    setHtml(document.body, questionBody(question));
+  }, coast);
+  const legend = page.getByText('Read the text of Figure 5', { exact: true });
+  await legend.press('Enter');
+  assert.equal(await page.getByText(/The map key uses light green/).isVisible(), true);
+  const table = page.getByText('Read Figure 5 as a table', { exact: true });
+  await table.press('Enter');
+  assert.equal(await page.getByRole('table').isVisible(), true);
+  assert.equal(await page.getByRole('row').count(), coast.context.figures[0].data_table.rows.length + 1);
+
+  for (const [label, [first, last]] of Object.entries(review.parts)) {
+    const q = questions.find(question => question.part_label === label);
+    assert.equal(q.provenance.scheme_source_sha256, review.source_sha256);
+    const pageLabel = first === last ? 'page ' + first : 'pages ' + first + '–' + last;
+    for (const wholeQuestion of [false, true]) {
+      const body = await page.evaluate(async ({ q, wholeQuestion }) => {
+        const { markSchemeBody } = await import('/js/ui/question-view.js');
+        return String(markSchemeBody(q, { wholeQuestion }));
+      }, { q, wholeQuestion });
+      assert.ok(body.includes('href="' + esc(source + '#page=' + first) + '"'));
+      assert.ok(body.includes('Official mark scheme for question ' + label + ' (PDF ' + pageLabel + ')'));
+    }
+  }
 });

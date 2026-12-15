@@ -68,13 +68,27 @@ function renderResourceLinks(resources, { className, paper }) {
   });
 }
 
-export function synergyPracticeResourcePanel(papers) {
-  const unique = new Map(papers.filter(isSynergyPaper4).map(paper => [paper.paper_id, paper]));
-  if (!unique.size) return '';
+// These Geography inserts are shared by a whole paper rather than indexed on each part.
+const isEduqasGeography = paper => /^EDUQAS_GCSE_GEOG_C11[12]QS$/.test(paper?.subject_id);
+
+export function practiceReferencePanel(papers, { questions = [], includeSynergy = true } = {}) {
+  const unique = new Map(papers.filter(paper => (includeSynergy && isSynergyPaper4(paper)) || isEduqasGeography(paper))
+    .map(paper => [paper.paper_id, paper]));
+  const rows = [...unique.values()].flatMap(paper => {
+    if (isSynergyPaper4(paper)) return [{ paper, links: assessmentResourceLinks(paper, { className: 'btn btn--sm' }) }];
+    const parts = questions.filter(question => question.paper_id === paper.paper_id);
+    const inserts = (paper.assessment_resources || []).filter(resource => resource.kind === 'insert'
+      && !(parts.length && parts.every(part => (part.context?.official_resources || [])
+        .some(item => item.url?.split('#')[0] === resource.url?.split('#')[0]))));
+    const links = renderResourceLinks(inserts, { className: 'btn btn--sm', paper });
+    return links.length ? [{ paper, links }] : [];
+  });
+  if (!rows.length) return '';
   return html`<section class="stack stack--sm" aria-label="Paper reference sheets" data-synergy-practice-inserts>
-    ${[...unique.values()].map(paper => html`<div class="row row--tight">
-      ${unique.size > 1 ? html`<span class="small muted">${paper.tier}</span>` : ''}
-      ${assessmentResourceLinks(paper, { className: 'btn btn--sm' })}
+    ${rows.map(({ paper, links }) => html`<div class="row row--tight">
+      ${isEduqasGeography(paper) ? html`<span class="small muted">${paper.subject} · ${paper.title}</span>`
+        : rows.length > 1 ? html`<span class="small muted">${paper.tier}</span>` : ''}
+      ${links}
     </div>`)}
   </section>`;
 }

@@ -73,14 +73,13 @@ function articleResource(question) {
 }
 
 function figureText({ label, transcript, data_table: table }) {
-  if (Array.isArray(transcript) && transcript.length) {
-    return html`<details class="fold" data-figure-text>
+  const text = Array.isArray(transcript) && transcript.length
+    ? html`<details class="fold" data-figure-text>
       <summary>Read the text of ${label}</summary>
       ${transcript.map(paragraph => html`<p>${paragraph}</p>`)}
-    </details>`;
-  }
-  if (!table?.columns?.length || !table?.rows?.length) return '';
-  return html`<details class="fold" data-figure-text>
+    </details>` : '';
+  if (!table?.columns?.length || !table?.rows?.length) return text;
+  return html`${text}<details class="fold" data-figure-text>
     <summary>Read ${label} as a table</summary>
     <div class="table-wrap" role="region" tabindex="0" aria-label="${label} data">
       <table class="table">

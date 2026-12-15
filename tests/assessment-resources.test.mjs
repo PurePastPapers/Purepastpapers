@@ -70,3 +70,18 @@ test('Edexcel Mechanics gives the numerical g rule once, retaining question-spec
     assert.doesNotMatch(String(practiceFormulaeLinks([other])), /data-mechanics-instruction/);
   }
 });
+
+test('Eduqas Geography paper references identify each paper and avoid duplicate part links', async () => {
+  const { practiceReferencePanel } = await import('../js/ui/assessment-resources.js');
+  const resource = { kind: 'insert', label: 'Resource material (PDF)', url: 'https://exam.example/insert.pdf' };
+  const paper = { subject_id: 'EDUQAS_GCSE_GEOG_C111QS', paper_id: 'p1', subject: 'Geography A', title: 'Summer 2024 · Component 3', assessment_resources: [resource, { kind: 'transcript', label: 'Transcript', url: 'https://exam.example/transcript.pdf' }] };
+  const other = { ...paper, paper_id: 'p2', title: 'Summer 2025 · Component 3', assessment_resources: [{ ...resource, url: 'https://exam.example/other.pdf' }] };
+  const markup = String(practiceReferencePanel([paper, paper, other]));
+  assert.equal(markup.split(resource.url).length, 2);
+  assert.match(markup, /Geography A · Summer 2024 · Component 3/);
+  assert.match(markup, /Summer 2025 · Component 3/);
+  assert.doesNotMatch(markup, /transcript/);
+  assert.equal(practiceReferencePanel([paper], { questions: [{ paper_id: 'p1', context: { official_resources: [resource] } }] }), '');
+  assert.match(String(practiceReferencePanel([paper], { questions: [{ paper_id: 'p1', context: { official_resources: [resource] } }, { paper_id: 'p1' }] })), /insert.pdf/);
+  assert.equal(practiceReferencePanel([{ ...paper, subject_id: 'OTHER' }]), '');
+});

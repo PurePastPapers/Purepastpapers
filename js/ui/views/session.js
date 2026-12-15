@@ -13,7 +13,7 @@ import { batteryEnergyQuestionId, batteryPrerequisite } from '../../data/ai-mark
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=synergy-review-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
-import { assessmentResourceLinks, practiceFormulaeLinks, synergyPracticeResourcePanel } from '../assessment-resources.js';
+import { assessmentResourceLinks, practiceFormulaeLinks, practiceReferencePanel } from '../assessment-resources.js';
 import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
@@ -889,7 +889,7 @@ export async function mount(element, context) {
             <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
           </header>
           ${practiceFormulaeLinks([bundle.papersById.get(question.paper_id)])}
-          ${synergyPracticeResourcePanel([bundle.papersById.get(question.paper_id)])}
+          ${practiceReferencePanel([bundle.papersById.get(question.paper_id)], { questions: [question] })}
           <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}</div>
           ${mistakeSlot(question)}
         </article>
@@ -1021,7 +1021,7 @@ export async function mount(element, context) {
               </header>
               ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
               ${practiceFormulaeLinks(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
-              ${synergyPracticeResourcePanel(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
+              ${practiceReferencePanel(item.questions.map(part => bundle.papersById.get(part.paper_id)), { questions: item.questions })}
               ${linkedParts(item, { scheme: revealed && each })}
               ${revealed && each ? reportFold({ key: id, units: item.questions, paper: bundle.papersById.get(item.questions[0].paper_id), group: item.questions.length > 1 }) : ''}
               ${revealed && each ? aiMarkingNote() : ''}
@@ -1100,7 +1100,7 @@ export async function mount(element, context) {
               </header>` : ''}
               ${fullPaper ? html`${paperInstructions()}${scriptCard(script, { busy: scriptBusy, sitting: true })}` : html`
                 ${practiceFormulaeLinks(questions.map(question => bundle.papersById.get(question.paper_id)))}
-                ${synergyPracticeResourcePanel(questions.map(question => bundle.papersById.get(question.paper_id)))}
+                ${practiceReferencePanel(questions.map(question => bundle.papersById.get(question.paper_id)), { questions })}
               `}
               ${items.map((item, position) => {
                 const question = item.questions[0];
@@ -1301,6 +1301,7 @@ export async function mount(element, context) {
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
         </header>
         ${practiceFormulaeLinks(wholePaper ? [paper] : questions.map(question => bundle.papersById.get(question.paper_id)), { marking: true })}
+        ${!wholePaper && practiceReferencePanel(questions.map(question => bundle.papersById.get(question.paper_id)), { questions, includeSynergy: false })}
         ${fullPaper ? scriptCard(script, { busy: scriptBusy, tagged: !wholePaper }) : ''}
         ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${aiBatchSupported().length ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${wholePaper
@@ -1513,6 +1514,7 @@ export async function mount(element, context) {
               <i class="tape tape--c" aria-hidden="true"></i>
               <h2 class="card__title">Review</h2>
               ${practiceFormulaeLinks(questions.map(question => bundle.papersById.get(question.paper_id)))}
+              ${practiceReferencePanel(questions.map(question => bundle.papersById.get(question.paper_id)), { questions, includeSynergy: false })}
               <p class="hand">open a question to see your answer next to the mark scheme</p>
               ${items.map((item) => {
                 if (item.group) {

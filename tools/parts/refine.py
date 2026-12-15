@@ -1029,6 +1029,9 @@ def refine_question(qdoc, sdoc, units, stats, *, further_maths=False):
 
 def apply_refined(unit, res, units, qdoc, ctx, put, qn, tag, number, stats, old_assets):
     uid = unit['question_id']
+    if uid == 'EDX_4PM1_2021_NOVEMBER_02_Q09_U04':
+        unit['content']['question_html'] = '<p>Given that BD = 6 cm,</p>'
+        unit['provenance']['prompt_context_review'] = ('The given BD = 6 cm precedes part (c) on question paper page 26 and is also needed to determine part (d).')
     inserts = unit['provenance'].get('required_insert_regions', [])
     suffix = '_with_insert' if inserts else ''
     unit['content']['question_image_url'] = put(f'{qn}_{tag}{suffix}.webp', qdoc.render(res['own'] + inserts))
