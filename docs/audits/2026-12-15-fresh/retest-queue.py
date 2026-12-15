@@ -39,7 +39,9 @@ def build():
         tasks[row['question_id']]['scheme'].add('MS p.'+str(row['page'])+' final footer removed')
     for row in lines('decisions.jsonl'):
         for issue in row.get('defects',[]):
-            if issue['systemic']=='history-scheme-edge':
+            if issue['systemic'] in ('geography-figure-text','geography-prompt-text'):
+                tasks[row['question_id']]['delivery'].add('Accessible prompt and any figure alternatives')
+            if issue['systemic']=='history-scheme-edge' and row['question_id']=='EDX_9HI0_2025_JUNE_1H_Q03_U01':
                 tasks[row['question_id']]['scheme'].add('Start at the indicative content border')
             if issue['systemic']=='geography-margin':
                 tasks[row['question_id']]['prompt'].add('Remove margin fragments and any clipped insert footer')

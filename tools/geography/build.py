@@ -74,10 +74,11 @@ def build_paper(paper, research, spec):
     insert_path = sources / paper['insert']['file_name'] if paper['insert'] else None
     if insert_path and sha(insert_path) != paper['insert']['sha256']:
         raise ValueError('Insert source revision mismatch')
+    text_alternatives = figure_review.get('text_alternatives', {})
     insert_regions = figure_review.get('insert_regions', {})
-    if insert_regions and not insert_path:
+    if (insert_regions or text_alternatives.get('figures')) and not insert_path:
         raise ValueError('Insert crop overrides require a checksum-matched insert')
-    if insert_regions:
+    if insert_regions or text_alternatives.get('figures'):
         reviewed_insert_sha = figure_review.get('insert_source_sha256')
         if sha(insert_path) != reviewed_insert_sha:
             raise ValueError('Reviewed insert crop source revision mismatch')
@@ -171,6 +172,16 @@ def build_paper(paper, research, spec):
                            'qualification_code': qual, 'extraction_version': cand['extraction_version'],
                            **({'lead_note': rv['lead_note']} if rv.get('lead_note') else {})},
         }
+        prompt = text_alternatives.get('prompts', {}).get(u['label'])
+        if prompt:
+            record['content']['question_image_alt'] = prompt
+            for figure in figs:
+                alternative = text_alternatives.get('figures', {}).get(figure['label'])
+                if not alternative or figure['source'] != 'insert':
+                    continue
+                for field in ('alt_text', 'transcript', 'data_table'):
+                    if field in alternative:
+                        figure[field] = alternative[field]
         if u.get('multiple_choice_options'):
             record['multiple_choice'] = True
         if q in group_of:
