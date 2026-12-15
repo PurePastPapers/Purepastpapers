@@ -1,0 +1,444 @@
+{
+  "EDUQAS_C111QS_2019_SUMMER_3": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.eduqas.co.uk/qualifications/geography-gcse-a/#tab_pastpapers",
+        "http_status": 200,
+        "kind": "official_qualification_page",
+        "publisher_host": "pastpapers.download.wjec.co.uk"
+      },
+      "paper": {
+        "url": "https://pastpapers.download.wjec.co.uk/S19/s19-C111U30-1.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "64621192ca56b92727a0347aa2ea72cc1bf3bdc748adc652e88c313ebbe7c609",
+        "sha256_verified": "64621192ca56b92727a0347aa2ea72cc1bf3bdc748adc652e88c313ebbe7c609",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": null
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://pastpapers.download.wjec.co.uk/s19-C111U30-1%2BC112U30-1%20EDUQAS%20GCSE%20Geog%20A%2BB%20Comp%203%20MS%20S19.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "4e1aa296ffca9645e0cd7ad3c81bc6a1e126fb4f7df2d7bf0cc6f504f07cfe97",
+          "sha256_verified": "4e1aa296ffca9645e0cd7ad3c81bc6a1e126fb4f7df2d7bf0cc6f504f07cfe97",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": "403 0"
+        },
+        "examiner_report": {
+          "url": "https://www.eduqas.co.uk/media/wpbe1pe2/eduqas-gcse-geography-a-examiners-report-summer-2019-e.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": null,
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        }
+      }
+    },
+    "confirmed_url_fixes": [
+      {
+        "role": "mark_scheme",
+        "before_url": "https://pastpapers.download.wjec.co.uk/s19-C111U30-1+C112U30-1 EDUQAS GCSE Geog A+B Comp 3 MS S19.pdf",
+        "before_http_status": 403,
+        "verified_url": "https://pastpapers.download.wjec.co.uk/s19-C111U30-1%2BC112U30-1%20EDUQAS%20GCSE%20Geog%20A%2BB%20Comp%203%20MS%20S19.pdf",
+        "verified_http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "4e1aa296ffca9645e0cd7ad3c81bc6a1e126fb4f7df2d7bf0cc6f504f07cfe97",
+        "sha256_verified": "4e1aa296ffca9645e0cd7ad3c81bc6a1e126fb4f7df2d7bf0cc6f504f07cfe97",
+        "hash_match": true,
+        "publisher_evidence": "alternate publisher URL yielded the byte-identical PDF SHA-256 required by the paper record"
+      }
+    ],
+    "source_files_updated": [
+      "data/papers/EDUQAS_GCSE_GEOG_C111QS.json",
+      "data/papers/EDUQAS_GCSE_GEOG_C112QS.json",
+      "data/packs/eqgeoga/EDUQAS_C111QS_2019_SUMMER_3.json",
+      "data/packs/eqgeogb/EDUQAS_C112QS_2019_SUMMER_3.json"
+    ]
+  },
+  "EDUQAS_C112QS_2018_SUMMER_3": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.eduqas.co.uk/qualifications/geography-gcse-b/#tab_pastpapers",
+        "http_status": 200,
+        "kind": "official_qualification_page",
+        "publisher_host": "pastpapers.download.wjec.co.uk"
+      },
+      "paper": {
+        "url": "https://pastpapers.download.wjec.co.uk/s18-5112-03.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "3262e9557286259b7b3eef6c0699c4b0b45d6c5c93632530c9ec3b3ccddc9c90",
+        "sha256_verified": "3262e9557286259b7b3eef6c0699c4b0b45d6c5c93632530c9ec3b3ccddc9c90",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": null
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://pastpapers.download.wjec.co.uk/s18-geography---c111u30-1%2Bc112u30-1-eduqas-gcs1-ms.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "71f3358c935ea7b8b3b56d745ccc24b330a7a93a382a70c52b0ff521d872e860",
+          "sha256_verified": "71f3358c935ea7b8b3b56d745ccc24b330a7a93a382a70c52b0ff521d872e860",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": "403 0"
+        },
+        "examiner_report": {
+          "url": "https://www.eduqas.co.uk/media/d4qnqmz1/eduqas-gcse-geography-b-report-summer-2018-e.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": null,
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        }
+      }
+    },
+    "confirmed_url_fixes": [
+      {
+        "role": "mark_scheme",
+        "before_url": "https://pastpapers.download.wjec.co.uk/s18-geography---c111u30-1+c112u30-1-eduqas-gcs1-ms.pdf",
+        "before_http_status": 403,
+        "verified_url": "https://pastpapers.download.wjec.co.uk/s18-geography---c111u30-1%2Bc112u30-1-eduqas-gcs1-ms.pdf",
+        "verified_http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "71f3358c935ea7b8b3b56d745ccc24b330a7a93a382a70c52b0ff521d872e860",
+        "sha256_verified": "71f3358c935ea7b8b3b56d745ccc24b330a7a93a382a70c52b0ff521d872e860",
+        "hash_match": true,
+        "publisher_evidence": "alternate publisher URL yielded the byte-identical PDF SHA-256 required by the paper record"
+      }
+    ],
+    "source_files_updated": [
+      "data/papers/EDUQAS_GCSE_GEOG_C111QS.json",
+      "data/papers/EDUQAS_GCSE_GEOG_C112QS.json",
+      "data/packs/eqgeoga/EDUQAS_C111QS_2018_SUMMER_3.json",
+      "data/packs/eqgeogb/EDUQAS_C112QS_2018_SUMMER_3.json"
+    ]
+  },
+  "OCR_CTECBUS_2024_JUNE_U2": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/assessment/",
+        "http_status": 200,
+        "kind": "official_assessment_page",
+        "published_ids": [
+          "727263",
+          "727272"
+        ]
+      },
+      "paper": {
+        "url": "https://www.ocr.org.uk/Images/727263-question-paper-working-in-business.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "8145598e0bbeb00ef6c5df42b8b05a5bbce6b139cc8f48a78e00ed784ab31030",
+        "sha256_verified": "8145598e0bbeb00ef6c5df42b8b05a5bbce6b139cc8f48a78e00ed784ab31030",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": null
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://www.ocr.org.uk/Images/727272-mark-scheme-working-in-business.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "65f9a94b6d47a565e750e8fb07b7a6eb3da6b8a6fd70fdf58e448c827690ead6",
+          "sha256_verified": "65f9a94b6d47a565e750e8fb07b7a6eb3da6b8a6fd70fdf58e448c827690ead6",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": null
+        },
+        "examiner_report": {
+          "url": "https://www.ocr.org.uk/Images/727186-examiners-report-working-in-business.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": null,
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        }
+      }
+    },
+    "confirmed_url_fixes": [],
+    "source_files_updated": []
+  },
+  "OCR_H418_2023_JUNE_04": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.ocr.org.uk/Images/704074-question-paper-the-nature-of-law-and-the-law-of-contract.pdf",
+        "http_status": 206,
+        "kind": "official_publisher_pdf"
+      },
+      "paper": {
+        "url": "https://www.ocr.org.uk/Images/704074-question-paper-the-nature-of-law-and-the-law-of-contract.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "bcdadf73c25db65b955acbe0bb217e3fb13cf273f654c3a267ea6e1246699703",
+        "sha256_verified": "bcdadf73c25db65b955acbe0bb217e3fb13cf273f654c3a267ea6e1246699703",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": null
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://www.ocr.org.uk/Images/704076-mark-scheme-the-nature-of-law-and-the-law-of-contract.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "bd7644e6583e40ba796a4505b58139eb0e9f84ceb8b9286b28a3dca382573cef",
+          "sha256_verified": "bd7644e6583e40ba796a4505b58139eb0e9f84ceb8b9286b28a3dca382573cef",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": null
+        },
+        "examiner_report": {
+          "url": "https://www.ocr.org.uk/Images/703644-examiners-report-the-nature-of-law-and-the-law-of-contract.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": null,
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        }
+      }
+    },
+    "confirmed_url_fixes": [],
+    "source_files_updated": []
+  },
+  "OCR_J383_2021_NOVEMBER_03": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.ocr.org.uk/qualifications/gcse/geography-a-geographical-themes-j383-from-2016/assessment/",
+        "http_status": 200,
+        "kind": "official_assessment_page",
+        "published_ids": [
+          "667591",
+          "667592",
+          "667597"
+        ]
+      },
+      "paper": {
+        "url": "https://www.ocr.org.uk/Images/667591-question-paper-geographical-skills.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78",
+        "sha256_verified": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": null
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://www.ocr.org.uk/images/667597-mark-scheme-geographical-skills.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "ae5f92527d41180ffae8f753f987176f8dee5f4b9faeda611e4c1d0b6945d1cb",
+          "sha256_verified": "ae5f92527d41180ffae8f753f987176f8dee5f4b9faeda611e4c1d0b6945d1cb",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": "406 0"
+        },
+        "insert": {
+          "url": "https://www.ocr.org.uk/images/667592-question-paper-geographical-skills-resource-booklet.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": "fcfd76912da68766c691119d99f96b49ee4fb6a46abc0cfa577eb5ec6d203f17",
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": "406 0"
+        }
+      }
+    },
+    "confirmed_url_fixes": [
+      {
+        "role": "mark_scheme",
+        "before_url": "https://www.ocr.org.uk/Images/667597-mark-scheme-geographical-skills.pdf",
+        "before_http_status": 406,
+        "verified_url": "https://www.ocr.org.uk/images/667597-mark-scheme-geographical-skills.pdf",
+        "verified_http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "ae5f92527d41180ffae8f753f987176f8dee5f4b9faeda611e4c1d0b6945d1cb",
+        "sha256_verified": "ae5f92527d41180ffae8f753f987176f8dee5f4b9faeda611e4c1d0b6945d1cb",
+        "hash_match": true,
+        "publisher_evidence": "alternate publisher URL yielded the byte-identical PDF SHA-256 required by the paper record"
+      },
+      {
+        "role": "insert",
+        "before_url": "https://www.ocr.org.uk/Images/667592-question-paper-geographical-skills-resource-booklet.pdf",
+        "before_http_status": 406,
+        "verified_url": "https://www.ocr.org.uk/images/667592-question-paper-geographical-skills-resource-booklet.pdf",
+        "verified_http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": null,
+        "sha256_verified": "fcfd76912da68766c691119d99f96b49ee4fb6a46abc0cfa577eb5ec6d203f17",
+        "hash_match": null,
+        "publisher_evidence": "official assessment page lists this exact document ID; downloaded PDF cover/title and code match the question paper"
+      }
+    ],
+    "source_files_updated": [
+      "data/papers/OCR_GCSE_GEOG_J383.json",
+      "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    ]
+  },
+  "OCR_J383_2023_JUNE_01": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.ocr.org.uk/qualifications/gcse/geography-a-geographical-themes-j383-from-2016/assessment/",
+        "http_status": 200,
+        "kind": "official_assessment_page",
+        "published_ids": [
+          "704792",
+          "704793",
+          "704893"
+        ]
+      },
+      "paper": {
+        "url": "https://www.ocr.org.uk/Images/704792-question-paper-living-in-the-uk-today.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "ed4348fb88081f7d4e527a9ca7deec9609a9598b81b80ec74858fa817744cc6f",
+        "sha256_verified": "ed4348fb88081f7d4e527a9ca7deec9609a9598b81b80ec74858fa817744cc6f",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": null
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://www.ocr.org.uk/images/704893-mark-scheme-living-in-the-uk-today.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "3a695022834b55f8c41756d06fc62d64cdafc0ab49d1c0b6b1fdc53ccc3fa8ef",
+          "sha256_verified": "3a695022834b55f8c41756d06fc62d64cdafc0ab49d1c0b6b1fdc53ccc3fa8ef",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": "406 0"
+        },
+        "insert": {
+          "url": "https://www.ocr.org.uk/Images/704793-question-paper-living-in-the-uk-today-resource-booklet.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": "b617af6ba409d5606ecd103cd5e9362d31e0074792587e0dda7ad99f2645081a",
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        },
+        "examiner_report": {
+          "url": "https://www.ocr.org.uk/Images/704678-examiners-report-living-in-the-uk-today.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": null,
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        }
+      }
+    },
+    "confirmed_url_fixes": [
+      {
+        "role": "mark_scheme",
+        "before_url": "https://www.ocr.org.uk/Images/704893-mark-scheme-living-in-the-uk-today.pdf",
+        "before_http_status": 406,
+        "verified_url": "https://www.ocr.org.uk/images/704893-mark-scheme-living-in-the-uk-today.pdf",
+        "verified_http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "3a695022834b55f8c41756d06fc62d64cdafc0ab49d1c0b6b1fdc53ccc3fa8ef",
+        "sha256_verified": "3a695022834b55f8c41756d06fc62d64cdafc0ab49d1c0b6b1fdc53ccc3fa8ef",
+        "hash_match": true,
+        "publisher_evidence": "alternate publisher URL yielded the byte-identical PDF SHA-256 required by the paper record"
+      }
+    ],
+    "source_files_updated": [
+      "data/papers/OCR_GCSE_GEOG_J383.json",
+      "data/packs/ocrgcsegeoga/OCR_J383_2023_JUNE_01.json"
+    ]
+  },
+  "OCR_J383_2023_JUNE_03": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.ocr.org.uk/qualifications/gcse/geography-a-geographical-themes-j383-from-2016/assessment/",
+        "http_status": 200,
+        "kind": "official_assessment_page",
+        "published_ids": [
+          "704796",
+          "704797",
+          "704895"
+        ]
+      },
+      "paper": {
+        "url": "https://www.ocr.org.uk/Images/704796-question-paper-geographical-skills.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "9df6368936632fac3d0f9c72c118a6d5c44ac9b34171549e4f023c969fdc21b3",
+        "sha256_verified": "9df6368936632fac3d0f9c72c118a6d5c44ac9b34171549e4f023c969fdc21b3",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": null
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://www.ocr.org.uk/images/704895-mark-scheme-geographical-skills.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "15cc2bfe6c9991f56d6239742d9f972364afd700c830c609f2ed61ceb8947522",
+          "sha256_verified": "15cc2bfe6c9991f56d6239742d9f972364afd700c830c609f2ed61ceb8947522",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": "406 0"
+        },
+        "insert": {
+          "url": "https://www.ocr.org.uk/Images/704797-question-paper-geographical-skills-resource-booklet.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": "d912b9d9ffab5d1d174a1a60dc33eaed7eaf142adc1073818aa678b55a87b21a",
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        },
+        "examiner_report": {
+          "url": "https://www.ocr.org.uk/Images/704676-examiners-report-geographical-skills.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": null,
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        }
+      }
+    },
+    "confirmed_url_fixes": [
+      {
+        "role": "mark_scheme",
+        "before_url": "https://www.ocr.org.uk/Images/704895-mark-scheme-geographical-skills.pdf",
+        "before_http_status": 406,
+        "verified_url": "https://www.ocr.org.uk/images/704895-mark-scheme-geographical-skills.pdf",
+        "verified_http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "15cc2bfe6c9991f56d6239742d9f972364afd700c830c609f2ed61ceb8947522",
+        "sha256_verified": "15cc2bfe6c9991f56d6239742d9f972364afd700c830c609f2ed61ceb8947522",
+        "hash_match": true,
+        "publisher_evidence": "alternate publisher URL yielded the byte-identical PDF SHA-256 required by the paper record"
+      }
+    ],
+    "source_files_updated": [
+      "data/papers/OCR_GCSE_GEOG_J383.json",
+      "data/packs/ocrgcsegeoga/OCR_J383_2023_JUNE_03.json"
+    ]
+  },
+  "OCR_J625_2024_JUNE_05": {
+    "evidence": {
+      "official_source": {
+        "url": "https://www.ocr.org.uk/qualifications/gcse/religious-studies-j625-j125-from-2016/assessment/",
+        "http_status": 200,
+        "kind": "official_assessment_page",
+        "published_ids": [
+          "727629",
+          "727709"
+        ]
+      },
+      "paper": {
+        "url": "https://www.ocr.org.uk/images/727629-question-paper-hinduism-beliefs-and-teachings-and-practices.pdf",
+        "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "9f04337ee504af8a1b500d68b31570bc0750bcc49b05e702c8efed56103d0eb3",
+        "sha256_verified": "9f04337ee504af8a1b500d68b31570bc0750bcc49b05e702c8efed56103d0eb3",
+        "hash_match": true,
+        "publisher_fetch_error_before_correction": "406 0"
+      },
+      "related_documents": {
+        "mark_scheme": {
+          "url": "https://www.ocr.org.uk/Images/727709-mark-scheme-hinduism-beliefs-and-teachings-and-practices.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": "3f1fcd34683b4f54d3511cdf5dc20cf288aa1e5f6894d78c05ffca5b4bef6b0a",
+          "sha256_verified": "3f1fcd34683b4f54d3511cdf5dc20cf288aa1e5f6894d78c05ffca5b4bef6b0a",
+          "hash_match": true,
+          "publisher_fetch_error_before_correction": null
+        },
+        "examiner_report": {
+          "url": "https://www.ocr.org.uk/Images/727404-examiners-report-hinduism-beliefs-and-teachings-and-practices.pdf",
+          "http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+          "sha256_expected": null,
+          "sha256_verified": null,
+          "hash_match": null,
+          "publisher_fetch_error_before_correction": null
+        }
+      }
+    },
+    "confirmed_url_fixes": [
+      {
+        "role": "question_paper",
+        "before_url": "https://www.ocr.org.uk/Images/727629-question-paper-hinduism-beliefs-and-teachings-and-practices.pdf",
+        "before_http_status": 406,
+        "verified_url": "https://www.ocr.org.uk/images/727629-question-paper-hinduism-beliefs-and-teachings-and-practices.pdf",
+        "verified_http_probe": "206 application/pdf; GET Range bytes=0-7; %PDF signature",
+        "sha256_expected": "9f04337ee504af8a1b500d68b31570bc0750bcc49b05e702c8efed56103d0eb3",
+        "sha256_verified": "9f04337ee504af8a1b500d68b31570bc0750bcc49b05e702c8efed56103d0eb3",
+        "hash_match": true,
+        "publisher_evidence": "alternate publisher URL yielded the byte-identical PDF SHA-256 required by the paper record"
+      }
+    ],
+    "source_files_updated": [
+      "data/papers/OCR_GCSE_RS_J625.json",
+      "data/packs/ocrgcsers/OCR_J625_2024_JUNE_05.json"
+    ]
+  }
+}

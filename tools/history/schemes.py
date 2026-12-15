@@ -6,13 +6,38 @@ Section A", "Sections B and C", "Section C" ...) and then a "Question | Indicati
 content" table per question. A question's scheme is its section's level descriptors
 followed by its own indicative content, both kept as source pixels.
 """
+import hashlib
 import json
 import re
 import sys
+from functools import lru_cache
+from pathlib import Path
 
 LEVELS = re.compile(r'^(?:Generic Level Descriptors:?\s*)?Sections? ([A-C])(?: and ([A-C]))?\s*$', re.I)
 INDICATIVE = re.compile(r'^Section ([A-C]):? [Ii]ndicative content', re.I)
 FOOTER = re.compile(r'^PMT$')
+
+@lru_cache(maxsize=1)
+def indicative_borders():
+    path = Path(__file__).resolve().parents[2] / 'data/imports/history/indicative-borders.json'
+    return json.loads(path.read_text())
+
+
+def corrected_indicative_top(source_sha256, question_number, page_number, frame):
+    """Start at a verified row border where the usual margin clips a repeated table header.
+
+    Coordinates are relative to the top of the source PDF CropBox, in points.
+    Only the first indicative region can follow the table header for this question.
+    """
+    correction = indicative_borders().get(source_sha256, {}).get(str(question_number))
+    if not correction:
+        return None
+    if page_number != correction['page']:
+        raise ValueError(f'Q{question_number} indicative row moved from its reviewed page')
+    height = frame[3]
+    if not 0 < correction['top_pt'] < height:
+        raise ValueError('Indicative crop boundary is outside its CropBox')
+    return correction['top_pt'] / height
 
 
 def rows_of(pdf):
@@ -75,18 +100,32 @@ def scheme_regions(path, wanted):
         if m and column is not None and rows[i]['x0'] < column + 15 and not any(h[1] == m.group(1) for h in heads) and \
                 (not heads or int(m.group(1)) > int(heads[-1][1])):
             heads.append((i, m.group(1)))
-    stops = [i for i, r in enumerate(rows) if i > first_indicative and (INDICATIVE.match(r['text']) or r['text'].startswith('Question Indicative content')
-                                                                       or r['text'].startswith('Pearson Education Limited'))]
+    headers = [i for i, r in enumerate(rows) if INDICATIVE.match(r['text']) or r['text'].startswith('Question Indicative content')]
     out = {}
     for k, (i, n) in enumerate(heads):
-        nxt = heads[k + 1][0] if k + 1 < len(heads) else len(rows)
-        # Stop before the next table header that introduces the next question.
-        end = min([s for s in stops if i < s < nxt and (nxt - s <= 3 or nxt == len(rows))] + [nxt])
+        # A repeated table header can introduce a continuation on a new page.
+        # Only stop at one immediately before the next numbered question.
+        if k + 1 < len(heads):
+            nxt = heads[k + 1][0]
+            end = min((s for s in headers if i < s < nxt and nxt - s <= 3), default=nxt)
+        else:
+            end = next((j for j in range(i + 1, len(rows))
+                        if rows[j]['text'].startswith('Pearson Education Limited')), len(rows))
         if n in wanted:
             letter = wanted[n]
             if letter not in levels:
                 raise ValueError(f'No level descriptors for Section {letter}: {path}')
             out[n] = {'levels': levels[letter], 'indicative': regions(rows[i:end])}
+    with open(path, 'rb') as source:
+        source_sha256 = hashlib.sha256(source.read()).hexdigest()
+    for n, scheme in out.items():
+        region = scheme['indicative'][0]
+        frame = next(r['frame'] for r in rows if r['page'] == region['page'] - 1)
+        top = corrected_indicative_top(source_sha256, n, region['page'], frame)
+        if top is not None:
+            if not region['bbox'][1] <= top < region['bbox'][3]:
+                raise ValueError(f'Q{n} indicative row has moved outside the reviewed crop')
+            region['bbox'][1] = top
     missing = [n for n in wanted if n not in out]
     if missing:
         raise ValueError(f'Scheme regions missing for questions {missing}: {path}')

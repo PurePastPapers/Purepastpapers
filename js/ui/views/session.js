@@ -13,7 +13,7 @@ import { batteryEnergyQuestionId, batteryPrerequisite } from '../../data/ai-mark
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=synergy-review-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
-import { assessmentResourceLinks, practiceFormulaeLinks, synergyPracticeResourcePanel } from '../assessment-resources.js';
+import { assessmentResourceLinks, practiceFormulaeLinks, practiceReferencePanel } from '../assessment-resources.js';
 import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
@@ -36,6 +36,39 @@ import { createFilePicker, hydrateRecordImages } from '../paper-answer.js?v=pape
 import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-2';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
+
+/**
+ * Qualification shown in a session header. Paper sessions keep their paper's identity;
+ * sessions made from individual questions use the identity of those questions' papers.
+ */
+export function sessionQualification({ sessionPaper, questions = [], papersById, papers = [], subject }) {
+  const multiLevel = isMultiLevel(subject, papers);
+  if (sessionPaper) {
+    return {
+      level: levelOf(sessionPaper, subject) || subject.level,
+      code: multiLevel ? eligibleQualificationCodes(sessionPaper, subject).join('/') : '',
+    };
+  }
+  if (!questions.length) return { level: subject.level, code: '' };
+
+  const qualifications = questions.map((question) => {
+    const item = papersById?.get(question.paper_id) || question;
+    const level = levelOf(item, subject) || subject.level;
+    const identityCodes = Array.isArray(item.eligible_qualification_codes)
+      ? [...item.eligible_qualification_codes]
+      : [item.qualification_code || item.spec_code].filter(Boolean);
+    const code = multiLevel && identityCodes.length
+      ? eligibleQualificationCodes(item, subject).join('/')
+      : '';
+    return { level, code, identity: JSON.stringify([level, [...identityCodes].sort()]) };
+  });
+
+  if (qualifications.some(({ identity }) => identity !== qualifications[0].identity)) {
+    // A mixed question set has no single qualification label or code to show.
+    return { level: '', code: '' };
+  }
+  return { level: qualifications[0].level, code: qualifications[0].code };
+}
 
 export async function mount(element, context) {
   const session = api.getSession(context.params.sessionId);
@@ -197,8 +230,13 @@ export async function mount(element, context) {
 
   // A paper session names the paper's own qualification (AS 8BN0, A-Level 9BN0), not the subject's.
   const sessionPaper = session.paper_id ? bundle.papersById.get(session.paper_id) : null;
-  const sessionLevel = sessionPaper ? levelOf(sessionPaper, subject) || subject.level : subject.level;
-  const sessionCode = sessionPaper && isMultiLevel(subject, bundle.papers) ? eligibleQualificationCodes(sessionPaper, subject).join('/') : '';
+  const { level: sessionLevel, code: sessionCode } = sessionQualification({
+    sessionPaper,
+    questions,
+    papersById: bundle.papersById,
+    papers: bundle.papers,
+    subject,
+  });
   const aiMarking = new Map();
   // Whole-paper script (past papers only): pages of the pupil's written answers, each tagged
   // with the questions on it. Loaded in the background; see js/ui/paper-script.js.
@@ -229,7 +267,7 @@ export async function mount(element, context) {
           </div>`
         : html`<div class="runner__title">
             <p class="h3">${session.title}</p>
-            <p class="small muted">${sessionLevel} ${subject.subject}${sessionCode ? ` · ${sessionCode}` : ''} · ${KIND_LABELS[session.kind]}</p>
+            <p class="small muted">${[sessionLevel, subject.subject, sessionCode ? `· ${sessionCode}` : null, `· ${KIND_LABELS[session.kind]}`].filter(Boolean).join(' ')}</p>
           </div>`}
       <span class="spacer"></span>
       ${stage === 'run' && timed
@@ -851,7 +889,7 @@ export async function mount(element, context) {
             <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
           </header>
           ${practiceFormulaeLinks([bundle.papersById.get(question.paper_id)])}
-          ${synergyPracticeResourcePanel([bundle.papersById.get(question.paper_id)])}
+          ${practiceReferencePanel([bundle.papersById.get(question.paper_id)], { questions: [question] })}
           <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}</div>
           ${mistakeSlot(question)}
         </article>
@@ -983,7 +1021,7 @@ export async function mount(element, context) {
               </header>
               ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
               ${practiceFormulaeLinks(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
-              ${synergyPracticeResourcePanel(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
+              ${practiceReferencePanel(item.questions.map(part => bundle.papersById.get(part.paper_id)), { questions: item.questions })}
               ${linkedParts(item, { scheme: revealed && each })}
               ${revealed && each ? reportFold({ key: id, units: item.questions, paper: bundle.papersById.get(item.questions[0].paper_id), group: item.questions.length > 1 }) : ''}
               ${revealed && each ? aiMarkingNote() : ''}
@@ -1062,7 +1100,7 @@ export async function mount(element, context) {
               </header>` : ''}
               ${fullPaper ? html`${paperInstructions()}${scriptCard(script, { busy: scriptBusy, sitting: true })}` : html`
                 ${practiceFormulaeLinks(questions.map(question => bundle.papersById.get(question.paper_id)))}
-                ${synergyPracticeResourcePanel(questions.map(question => bundle.papersById.get(question.paper_id)))}
+                ${practiceReferencePanel(questions.map(question => bundle.papersById.get(question.paper_id)), { questions })}
               `}
               ${items.map((item, position) => {
                 const question = item.questions[0];
@@ -1262,6 +1300,8 @@ export async function mount(element, context) {
             ? ''
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
         </header>
+        ${practiceFormulaeLinks(wholePaper ? [paper] : questions.map(question => bundle.papersById.get(question.paper_id)), { marking: true })}
+        ${!wholePaper && practiceReferencePanel(questions.map(question => bundle.papersById.get(question.paper_id)), { questions, includeSynergy: false })}
         ${fullPaper ? scriptCard(script, { busy: scriptBusy, tagged: !wholePaper }) : ''}
         ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${aiBatchSupported().length ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${wholePaper
@@ -1383,7 +1423,7 @@ export async function mount(element, context) {
           <div class="result-hero__left">
             <p class="hand">${KIND_LABELS[session.kind].toLowerCase()} complete</p>
             ${result.questions_unmarked ? html`<p class="small muted">${plural(result.questions_unmarked, 'question')} left unmarked. This score covers marked questions only and is not a full paper result.</p>` : ''}
-            <h1 class="result-hero__score" tabindex="-1">
+            <h1 class="result-hero__score" tabindex="-1"${resultSaveFailed ? '' : html` aria-describedby="result-storage"`}>
               ${nothingMarked
                 ? html`<span class="result-hero__value">Not marked</span>`
                 : html`<span class="result-hero__value">${result.marks_awarded}</span><span class="result-hero__max"> / ${result.max_marks}</span>`}
@@ -1411,7 +1451,7 @@ export async function mount(element, context) {
               ${wholePaper ? paperReportLink() : ''}
               ${!resultSaveFailed && (questions.length || sessionPaper) ? html`<button type="button" class="btn" data-retry>${icon('refresh', { size: 16 })} ${session.kind === 'full_paper' ? 'Sit it again' : 'Try these again'}</button>` : ''}
             </div>
-            ${resultSaveFailed ? '' : html`<p class="small muted"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved to your account and added to your Data Hub.' : 'Temporary guest result; create an account to save it across your devices.'}</p>`}
+            ${resultSaveFailed ? '' : html`<p id="result-storage" class="small muted" role="status"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved to your account and added to your Data Hub.' : 'Guest results are temporary. Create an account to save them across your devices.'}</p>`}
           </div>
         </section>
         ${needsImprovement
@@ -1474,6 +1514,7 @@ export async function mount(element, context) {
               <i class="tape tape--c" aria-hidden="true"></i>
               <h2 class="card__title">Review</h2>
               ${practiceFormulaeLinks(questions.map(question => bundle.papersById.get(question.paper_id)))}
+              ${practiceReferencePanel(questions.map(question => bundle.papersById.get(question.paper_id)), { questions, includeSynergy: false })}
               <p class="hand">open a question to see your answer next to the mark scheme</p>
               ${items.map((item) => {
                 if (item.group) {
@@ -1566,7 +1607,6 @@ export async function mount(element, context) {
       resultSaveFailed = false;
       draw();
       window.scrollTo(0, 0);
-      toast(api.isSignedIn() ? 'Results saved to your Data Hub.' : 'Results are temporary. Create a free account to save them.', { type: 'success' });
     } catch {
       if (session.status === 'completed') {
         resultSaveFailed = true;

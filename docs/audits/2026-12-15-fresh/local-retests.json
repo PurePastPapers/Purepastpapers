@@ -1,0 +1,798 @@
+{
+  "scope": "Local automated component and regression checks only. No independent reviewer or source-completeness credit. Open entries retain their confirmed issue.",
+  "componentChecks": "Pinned versus candidate marks, part, paper, dependencies, custom pool and AI candidate state. Candidate question and scheme components rendered in Chromium, referenced images loaded via sourceImageBytes and decoded. Regression checks for repairs are recorded separately from baseline decisions.",
+  "affectedIds": 66,
+  "decodedImageUses": 357,
+  "items": [
+    {
+      "question_id": "EDX_9MA0_2019_JUNE_01_Q03_U01",
+      "marks": 5,
+      "images": 2,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2019_JUNE_01_Q06_U01",
+      "marks": 8,
+      "images": 2,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_1H_Q01_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "history-scheme-edge"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_1H_Q03_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "history-scheme-edge"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2019_JUNE_01_Q13_U01",
+      "marks": 11,
+      "images": 2,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2019_JUNE_01_Q14_U01",
+      "marks": 4,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2023_JUNE_03_Q06_U02",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2023_JUNE_03_Q08_U01",
+      "marks": 1,
+      "images": 13,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2023_JUNE_03_Q08_U02",
+      "marks": 1,
+      "images": 13,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q02_U04",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "missing-plot",
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q03_U03",
+      "marks": 2,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q04_U01",
+      "marks": 6,
+      "images": 2,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q06_U03",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "part-scheme-boundary",
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q02_U02",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q03_U02",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q05_U03",
+      "marks": 5,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q06_U01",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2017_JUNE_02_Q03_U03",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "official-total-conflict",
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2017_JUNE_02_Q03_U05",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "official-total-conflict"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2017_JUNE_02_Q08_U03",
+      "marks": 6,
+      "images": 5,
+      "patterns": [
+        "timer-over-context"
+      ],
+      "fix": "open"
+    },
+    {
+      "question_id": "EDX_9BN0_2017_JUNE_02_Q08_U04",
+      "marks": 4,
+      "images": 5,
+      "patterns": [
+        "timer-over-context"
+      ],
+      "fix": "open"
+    },
+    {
+      "question_id": "EDX_9BN0_2017_JUNE_02_Q03_U01",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "official-total-conflict"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2017_JUNE_02_Q03_U02",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "official-total-conflict",
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2020_OCTOBER_2H_Q05_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2020_OCTOBER_33_Q01_U01",
+      "marks": 20,
+      "images": 3,
+      "patterns": [
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2020_OCTOBER_33_Q03_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_2H_Q05_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_1H_Q01_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "tally-over-controls",
+        "history-scheme-edge"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_1H_Q03_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "history-scheme-edge",
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_33_Q04_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_33_Q05_U01",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "tally-over-controls"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q04_U01",
+      "marks": 2,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q03_P02",
+      "marks": 6,
+      "images": 3,
+      "patterns": [
+        "geography-margin",
+        "geography-figure-text"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q03_P03",
+      "marks": 9,
+      "images": 4,
+      "patterns": [
+        "geography-margin",
+        "geography-figure-text"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q05_P02",
+      "marks": 6,
+      "images": 4,
+      "patterns": [
+        "geography-margin",
+        "geography-figure-text"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q05_P05",
+      "marks": 20,
+      "images": 2,
+      "patterns": [
+        "geography-prompt-text"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q04_U03",
+      "marks": 4,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q02_U02",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q05_U04",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "example-dash"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q05_U05",
+      "marks": 2,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q06_U02",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_32_Q02_U01",
+      "marks": 4,
+      "images": 2,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_32_Q04_U02",
+      "marks": 6,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_32_Q05_U02",
+      "marks": 5,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_32_Q01_U01",
+      "marks": 3,
+      "images": 2,
+      "patterns": [
+        "weight-spec-point",
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_32_Q02_U01",
+      "marks": 2,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_32_Q04_U01",
+      "marks": 11,
+      "images": 2,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_32_Q05_U01",
+      "marks": 10,
+      "images": 5,
+      "patterns": [
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_32_Q05_U02",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "projectile-context",
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_32_Q05_U03",
+      "marks": 1,
+      "images": 5,
+      "patterns": [
+        "projectile-context",
+        "pearson-booklet"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q06_U03",
+      "marks": 2,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q06_U04",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_03_Q07_U01",
+      "marks": 9,
+      "images": 2,
+      "patterns": [
+        "biology-scheme-tail",
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2022_JUNE_01_Q03_U03",
+      "marks": 4,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q01_U01",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "biology-scheme-head"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U05",
+      "marks": 4,
+      "images": 17,
+      "patterns": [
+        "example-continuation",
+        "results-toast"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U07",
+      "marks": 4,
+      "images": 17,
+      "patterns": [
+        "results-toast"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q06_U02",
+      "marks": 2,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U01",
+      "marks": 2,
+      "images": 17,
+      "patterns": [
+        "biology-scheme-head",
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U02",
+      "marks": 4,
+      "images": 17,
+      "patterns": [
+        "example-abbreviation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U10",
+      "marks": 2,
+      "images": 17,
+      "patterns": [
+        "biology-scheme-scope"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U11",
+      "marks": 3,
+      "images": 17,
+      "patterns": [
+        "biology-scheme-scope",
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q02_P02",
+      "marks": 6,
+      "images": 4,
+      "patterns": [
+        "geography-insert-note"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q01_U02",
+      "marks": 2,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q01_U03",
+      "marks": 5,
+      "images": 5,
+      "patterns": [
+        "example-continuation"
+      ],
+      "fix": "local regression checked"
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q05_U01",
+      "marks": 3,
+      "images": 5,
+      "patterns": [
+        "biology-scheme-head"
+      ],
+      "fix": "local regression checked"
+    }
+  ],
+  "additionalFlowChecks": [
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q06_P02",
+      "width": 1366,
+      "captures": {
+        "individual": "18d4cd486172fd2746221af5bd0e0dc72f50412c39d3c9e3ca7380ef5a7ed8d2",
+        "scheme": "71542e9f8301dfff53db74d2d57da7bd4d2ce41577e5b2e924dc7587e8f55aa3",
+        "builder": "1b7626d1f07a1a88d196e144add89d9c1381330c22c0fbea87da49cdfa64bd49",
+        "test": "88a1ebee9d9908c5906aaf4d9c11059bdc8756279dad00b126a04159be8f9e0f",
+        "marking": "a2823e385c7af56b773fd5abef82af9ec9547db379ea175585a3deb1976cf43f",
+        "review": "19177c0e4fd6b83a6f21806d983bc780e8a0f545288763e162957f725308edc5"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U10",
+      "width": 1366,
+      "captures": {
+        "individual": "16760abbda791716d267862755757ff1b32283417bb0512dcfb4c68bf37a3bcb",
+        "scheme": "993e3051a41d17aac16869aebfc26d41b671efcf62baf062b9cbef2c7376eb37",
+        "report": "6c76c7b04f76ac60e27f689c5b18e21cceb2fa82e3132134d27c86cd94f049af",
+        "builder": "538bcbb590006bf53b2d97602e9464df8a00417a4be5449754a5d341d1b89fa3",
+        "test": "809739236d837135ae5e682085bde10638ed1c9b2b0a98e74b3dfb47b527ba2f",
+        "marking": "90bbfe561ab36cdba45c9d736a45926f177b4eca84ba79c30573bc9c27b1bf5d",
+        "review": "7ca1c33e29b03f1e742d681e17a4b181dad69f3e5b9a685973d0509fea3536ae"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U11",
+      "width": 1366,
+      "captures": {
+        "individual": "ef1256bfb87366cb5625cde5c01915018326b5bfb930c1e4d955f23feac99292",
+        "scheme": "41313b0400cd94dc05a63a927e8f39e7d583ed7404e7e6b600227931f4084426",
+        "report": "2f90eefff1ff889a6d8ace0ff3500ac6cc0604bfe78f907a80596dffa6f8530d",
+        "builder": "464beafa67dd63e010079d631aa2f38d6402bce464abd24fd92151c449d84a23",
+        "test": "f44a902152d0f113f45bbc0c40a537216ac3bcf3c479236e7ff9432bcd8c24da",
+        "marking": "87c336e0f7d6ad547ce2e4c6cbaeeff4d90f41247585b2bf1240619f450b0947",
+        "review": "473ea78f08d9c039bdcc27de4d7c719500d7c55681ea97f0a416a63ae85579b0"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U12",
+      "width": 1366,
+      "captures": {
+        "individual": "bc7cdd0a04ae1244970a6171d0f289cc253497084cd1f997957ed292432adef4",
+        "scheme": "c3d223ca5920b2898ed03371cde31c104388110d3f5aafe6820dcfedeb144b0f",
+        "report": "5f0d5741dcf0096d9b3aa03e2ec45b1bcedb1f39a4eb9d5022e478c13ec80086",
+        "builder": "f266fa17c9e1b6cb222efa445c4ff3c5d0b8aa1bef8e52eb787a519b3120150a",
+        "test": "292166b93ea6914ee6c35ce83d79a6a50c8bed827c9dc03b04852339782f1531",
+        "marking": "68f61edab721db1272c6ef6116b778753134a0e8dd5cf0a7f26d0d8cf04fb179",
+        "review": "931fe9cb1f5d92099173763b672f07d4de338edabfe8c5651873002d525f7bb3"
+      }
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q06_P02",
+      "width": 820,
+      "captures": {
+        "individual": "5d664ec894c0eb91329b6ecee4ac83799a706202d47fbfb0eb4db12635e10a94",
+        "scheme": "2f1a9edfe45a172b612b409f7c14b91e6b3d54accb9676cdb5340fc1052d6736",
+        "builder": "6b3b62370c06b50c58393fa228e5b29281a6322e6c6e1fb212cd3e2879430205",
+        "test": "3f6766f95518376bf04e368f191c430419bf2e912dcd55ea082e235d70513b4d",
+        "marking": "6c6622e0c4975916b1e2b326320cb02bfb8841ff9ca471bf799484847298615c",
+        "review": "4fc399c119c26851097e93ac637b4244ea3fe22e86d760251b6e0c45a91ece25"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U10",
+      "width": 820,
+      "captures": {
+        "individual": "9cac0beea71abc2d371c1defdbe2335b0f6e84057f72d3b24da9cbc1bbe62972",
+        "scheme": "cce808c3590117e119eecaf855f01b9d450e0e90c586b02e75bffcd5101a0035",
+        "report": "d2e99de861cdfe5d8d6c6eb7ec5f853849f15fa20e44d0ac80cb53934e22c63a",
+        "builder": "ecd83e46e893d310012822ca93bfbe9a7d1ddf950cde2c13e798da3ea4d16be3",
+        "test": "8a4ed04945c1721c48c8dea132bef6326d983ee57839b62c6239ef33d263da63",
+        "marking": "02420d3b15c24a6e2ded86a2c51524dc61527b79e9cb40ca8e1e8841eaa1c4f8",
+        "review": "c1bd3e173daa77cfaf288beb07f726aff3845ac94e00a07c84678cf6247060b1"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U11",
+      "width": 820,
+      "captures": {
+        "individual": "199e1dbc82f74e4c10e85b5e1626b5b483840d328029b9bcbc2abd18ad1d2d2c",
+        "scheme": "bbb8707b04c496b8b8487529a570354d6227366fb9a283e594637921d7e7e5fb",
+        "report": "db6462342e37c80a54d567fbd0964f77a90f4d8b97c0e88d9399ebd55e3d32cc",
+        "builder": "42ef2c75b403b1641476b375504b814fd1a8711e602cca2fa81a8a1e060a34e5",
+        "test": "c20c4334c855c43d1211b7751854cb6c4d5534189e6bb9187aa80666fa40b7b3",
+        "marking": "8d01a25e7d65fa122cebc7e45ae5f9970e272415ac3951738fdce63c80f166a3",
+        "review": "048e7c84ac38b71611f712890eb5f65c78fc6edd2eb97df9db516709959fcb45"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U12",
+      "width": 820,
+      "captures": {
+        "individual": "243ae337b8818960372aaf9c4aa2b3b968d35b15e45c06e7f96c64db0ed792ac",
+        "scheme": "fd7eb2e2d1fef7557597a18c2ff71f8fbc0848a11a73e78f05d842bc1476c93d",
+        "report": "57b70a7532076803e85a192d13dabaa93bf44eb4399d7c12b4d7824209f6c7a8",
+        "builder": "4ececf6a31298c14b571b72c72985809de78efb8f7cdcf0accbf054b8f2a69d1",
+        "test": "851f101ab206444038457458402357d7964f207adc8ba73c77ecb2e1eb6c2d16",
+        "marking": "a651a3f03eaeebc332b5a85c625b02dbf2858a47dc63e0d2429599ab6a1d48f5",
+        "review": "dc37d5524b343653f316c03a4a4405ab62944eecaa5daae1d6f441ca1c85f54b"
+      }
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q02_P02",
+      "width": 1366,
+      "captures": {
+        "individual": "7f6bdf2fa197d7e436f1811329543e2209da027060c0a59de5ce06067871fa93",
+        "scheme": "ea1be632b1000bbbb5c1460046274dbafdaf9027ca1c519b78594cbfb0bec8ee",
+        "builder": "399d727ffb49c9722c9a375848d4afdb403c0ed6a24bb6a89b2b27816aa078cc",
+        "test": "78504d1a11974d30f45841a8822dcb4621dde8e4ffcafd3b4106009556d1b58c",
+        "marking": "7182a56d11ffafb4d67e2cec844692717cc94e3716878b4b89e0063c068ec573",
+        "review": "c6fe6a29791c91cf96c88666ec751e0b143ee38794b51ee594f5461759742ddb"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U05",
+      "width": 1366,
+      "captures": {
+        "individual": "362829f1a95b9e5954542be9ed381e3bbe9c2a2a2d6448380849bc1686573365",
+        "scheme": "1ef250e9c0656c1f4c8ee2624b0ca2a0306aa6e0fe956669b0b638d516860105",
+        "report": "566809c2483beb1f59d3d030625660779ff7522a4b4b1f1f9c30c01f04dcc5ed",
+        "builder": "a28c85d64b7ab02f538490a4b2b89eba0e6382c7d78411bc3e417e6d5bacb797",
+        "test": "4f719329faf86f5322e6fd93910a0793681004655134f59cb8bdeae3d76f7570",
+        "marking": "9ac1950c55e988c3e7982a92a82a0dd26ab03f6a6109b8ccbb11cc45453e1ac0",
+        "review": "ffec0e136b453994374ba33dac2a589a0b90ec2dfa581fe16587534688cdf8f0"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U07",
+      "width": 1366,
+      "captures": {
+        "individual": "d4fefdc437c5f333c03020c287fb7a28e8f1f05c8ebb59ae1e8ec7662de0f974",
+        "scheme": "615d368faf9847be676e40fce2bac61228ab2685281e8811ba32cc061067e2d8",
+        "report": "f475d90b62c8dbac94b59a221642ebd2f2f83e0e6f41943bc3e51ce920662ac5",
+        "builder": "450dda3375f33e675be4590d854feda0d7284c4990e58c4697d65a0e41e393bc",
+        "test": "93a166be21a631d5b445c685a489d50b31ee6249be2ebf8ab27432d2c3511d45",
+        "marking": "a2b1617c8b632e790f54e38b40df109ff155e827f56ab4737f00871a3cfea6d1",
+        "review": "f8656b1e52208184fa0b7860151b406d5e762c60d9e1ba6d58a43fc6574d879b"
+      }
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q02_P02",
+      "width": 820,
+      "captures": {
+        "individual": "8c9c2ae92d1b12ab7885abadcce93aeb08b24758e797e0a87db1dfc310837582",
+        "scheme": "09ff5d26742aa61b21b92b440ba8ec4720a1ed50fbbdf4345b5fbd31febc5044",
+        "builder": "84cdb270cbb00d843b740fb35bb9fa8ed63c9aa17e1a088f466566a3ae6e2174",
+        "test": "c6590866e7e2bec343820b98d68b6638b946d3436540ed2f6a8abcadd8cf431e",
+        "marking": "cdf77703d8a603a00ae29239f39648b85d520839d5b32cc3ccfcf21074993ad1",
+        "review": "449e254da401c4b0b81a41eb854a57adc0c5f36340ad78fad15a95411a7b2820"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U05",
+      "width": 820,
+      "captures": {
+        "individual": "0d1331bb30da77023562bec1a2c6fbad2874759b94c19e56c95f1dc1b7c50444",
+        "scheme": "4176fbaccc52f420f5c70b3a74b187f6415dc3f802b08939b6f2350518a6082a",
+        "report": "badbd8ee42e2c75e6d57d2ee6825079d0d825ce44453ef9ee479dc00ea03d77f",
+        "builder": "3c887f5571f37f541f9edf4955fb0df4ffe5255efd0774d7de43b2200463adef",
+        "test": "548745f38d40a8d7911f2a2a7c87a8656d05bd794e72fb18b2acf299850e9a91",
+        "marking": "d64e8116608ff29a569314b415abafc2745192098b114b842036f19414360d91",
+        "review": "d4e5b4f2885c0db9c0fa604923a58a72c92fd27f2b1b4f169bf34edf57658a0b"
+      }
+    },
+    {
+      "question_id": "EDX_9BN0_2018_JUNE_03_Q07_U07",
+      "width": 820,
+      "captures": {
+        "individual": "ac6a884d0405f85bb1ebcc48c39aad2afe83a086b047bfe1a7b64064ebeaed07",
+        "scheme": "7546546e4bde2802de5fcb75a1db953f8a670e09ebaf25ccd46224526d4fb778",
+        "report": "c29e397e58308b4918e148e657a86371e1f7e0bed118b08b1b897192092dd30f",
+        "builder": "c60cd093bb2c09c9efccf3449fa8ab828991820510dbf90be51627b144174fbe",
+        "test": "9b94b5a81259d35c4229278fef0f945fd330c7b15d7e2cfaa2aa89a3b311699e",
+        "marking": "ea1396ec3a5789c2b0e2971deedd50f0609bda9f91ce136b98313b30a0ad491d",
+        "review": "e97eac8d563539d6e77a4e3ecacef4aa4f12b7d14f4a3f8c6ac5e373cc2e20aa"
+      }
+    }
+  ]
+}

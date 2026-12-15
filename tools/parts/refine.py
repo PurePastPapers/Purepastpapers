@@ -1029,6 +1029,9 @@ def refine_question(qdoc, sdoc, units, stats, *, further_maths=False):
 
 def apply_refined(unit, res, units, qdoc, ctx, put, qn, tag, number, stats, old_assets):
     uid = unit['question_id']
+    if uid == 'EDX_4PM1_2021_NOVEMBER_02_Q09_U04':
+        unit['content']['question_html'] = '<p>Given that BD = 6 cm,</p>'
+        unit['provenance']['prompt_context_review'] = ('The given BD = 6 cm precedes part (c) on question paper page 26 and is also needed to determine part (d).')
     inserts = unit['provenance'].get('required_insert_regions', [])
     suffix = '_with_insert' if inserts else ''
     unit['content']['question_image_url'] = put(f'{qn}_{tag}{suffix}.webp', qdoc.render(res['own'] + inserts))
@@ -1121,6 +1124,7 @@ def main():
     alias = json.loads(alias_path.read_text()) if alias_path.exists() else {}
     slug = args.subject
     biology_display = None
+    biology_scheme = None
     further_maths_sources = None
     option_part_scheme = None
     gcsebio_display = None
@@ -1132,6 +1136,7 @@ def main():
         overrides = importlib.util.module_from_spec(overrides_spec)
         overrides_spec.loader.exec_module(overrides)
         biology_display = overrides.display_regions_for
+        biology_scheme = overrides.reviewed_scheme_table
     if slug == 'fmaths':
         sys.path.insert(0, str(ROOT / 'tools' / 'fmaths'))
         import as_sources as further_maths_sources
@@ -1256,6 +1261,10 @@ def main():
                     regions, status = reviewed[ui]['scheme'], 'verified'
                 else:
                     regions, status = (None, 'scheme_unparsed') if parsed is None else scheme_for_unit(sdoc, parsed, unit, unit['marks'])
+                if biology_scheme:
+                    manual_scheme = biology_scheme(p0['scheme_source_sha256'], unit)
+                    if manual_scheme:
+                        regions, status = manual_scheme, 'verified'
                 if further_maths_sources:
                     manual_scheme = further_maths_sources.reviewed_as_part_scheme(
                         pid, p0['scheme_source_sha256'], number, unit['provenance']['original_parts'],
@@ -1271,6 +1280,21 @@ def main():
                                                        unit['provenance']['original_parts'], unit['marks'], sdoc.size)
                     if manual_scheme:
                         regions, status = manual_scheme, 'verified'
+                # June 2019 4MA1/2H Q6(b) prints (a) under a fraction bar. It
+                # references an earlier result and does not start another row.
+                if (slug == 'edxigmaths' and pid == 'EDX_4MA1_2019_JUNE_2H' and number == '6'
+                        and p0['scheme_source_sha256'] == '8cf870590c9cf8c5003a88ded6b082278bff783937758c13559370e89bd497d4'):
+                    bounds = {'(a)': (0.142667, 0.248404), '(b)': (0.247716, 0.3851)}
+                    if unit['marks'] != 2 or unit['provenance']['original_parts'] != [unit['part_label']]:
+                        raise ValueError(f'Check 4MA1/2H Q6 row assignments for {uid}')
+                    top, bottom = bounds[unit['part_label']]
+                    regions = [{'page': 10, 'bbox': [0.023762, top, 0.976238, bottom]}]
+                    status = 'verified'
+                # Pearson prints 9 on QP p. 7 and 8 on MS p. 10. The five source rows total 9.
+                if (slug == 'biology' and pid == 'EDX_9BN0_2017_JUNE_02' and number == '3'
+                        and p0['question_source_sha256'] == 'a274cd34eeb1154c3965dd3051a350c3daad10aacaf1d46d87970d8d5d272657'
+                        and p0['scheme_source_sha256'] == 'cbb70bb565f155e0bf9aff9077c5b10c0bc0393dfd2ad7c4a3b59af64887ebfe'):
+                    unit['scheme_source_note'] = 'Pearson prints 8 marks for Question 3 on page 10 of the mark scheme. The question paper and the individual awards total 9 marks. Use the printed award for this part.'
                 # The June 2023 Core Pure 2 scheme has two B1ft rows for Q7(b).
                 # Keep the source note even when the matcher finds the part by reference.
                 if (slug == 'fmaths' and pid == 'EDX_9FM0_2023_JUNE_P2' and number == '7'

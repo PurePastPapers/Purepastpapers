@@ -22,6 +22,14 @@ export const evidenceHolds = new Set([
   'OCR_H645_2025_JUNE_Y436_Q01_U01', // missing answer-booklet axes
 ]);
 
+// The new part crops restore the self-marking view. The former whole-question
+// fallback was ineligible for provider marking. Preserve that boundary.
+const selfMarkOnly = new Set([
+  'EDX_9BN0_2018_JUNE_03_Q07_U10',
+  'EDX_9BN0_2018_JUNE_03_Q07_U11',
+  'EDX_9BN0_2018_JUNE_03_Q07_U12',
+]);
+
 // These staged specimen IDs need their own marking review before publication.
 // Their content can be published independently of their access to the marker.
 const stagedPearsonSpecimenHolds = new Set([
@@ -272,6 +280,7 @@ export function isCombinedWholeQuestion(q) {
 
 export function aiMarkingEvidenceGap(q) {
   if (evidenceHolds.has(q?.question_id)) return 'specific source defect';
+  if (selfMarkOnly.has(q?.question_id)) return 'selected scheme reviewed for self-marking only';
   if (stagedPearsonSpecimenHolds.has(q?.question_id)) {
     return q.depends_on_question_ids?.length
       ? 'learner prerequisite answer unavailable for reviewed follow-through'
