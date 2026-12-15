@@ -217,6 +217,7 @@ for (const [bank, paper, part, maxMarks, versions] of [
   ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q01_U01', 3, 1],
   ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q05_U02', 1, 1],
   ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q05_U03', 1, 1],
+  ['biology', 'EDX_9BN0_2022_JUNE_03', 'Q06_U03', 2, 2],
   ['biology', 'EDX_9BN0_2022_JUNE_03', 'Q07_U01', 9, 1],
   ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q01_U01', 3, 2],
   ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q05_U01', 3, 2],
@@ -396,4 +397,27 @@ test('9BN0/03 June 2018 part schemes retain column titles without opening other 
     assert.ok(assets[file]);
     assert.equal(question.context.full_scheme_image_url, root + part.slice(0, 3) + '_scheme.webp');
   }
+});
+
+
+test('June 2022 Biology 6(c)(i) removes blank answer rows and keeps the graph and two-mark crop', () => {
+  const paper = 'EDX_9BN0_2022_JUNE_03';
+  const { question, assets } = fixture('biology', paper, 'Q06_U03');
+  const { papers } = read('imports/biology/answer-space/june-2022-paper-3-q6ci.json');
+  const [review] = papers[paper];
+  assert.equal(question.marks, 2);
+  assert.equal(question.provenance.question_source_sha256, review.source_sha256);
+  assert.equal(question.provenance.source_regions[0].page, 19);
+  assert.ok(question.context.stem_image_url);
+  const original = question.provenance.display_response_space_omissions[0];
+  assert.equal(original.asset, 'Q06_U03.webp');
+  assert.equal(original.original_sha256, review.before);
+  assert.deepEqual(original.removed_rows, [[80, 394]]);
+  const crop = assets[review.asset];
+  assert.equal(crop.sha256, review.after);
+  const bytes = Buffer.from(crop.base64, 'base64');
+  assert.equal(bytes.toString('ascii', 12, 16), 'VP8L');
+  const dimensions = bytes.readUInt32LE(21);
+  assert.equal((dimensions & 0x3fff) + 1, 828);
+  assert.equal(((dimensions >> 14) & 0x3fff) + 1, 80);
 });

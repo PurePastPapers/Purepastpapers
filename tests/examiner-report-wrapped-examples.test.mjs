@@ -59,11 +59,27 @@ test('9BN0/03 June 2018 Q7(b) keeps the continuation after e.g. inside the page 
   const key = unit.question_id;
   const { matches } = sectionsFor(unit, report);
   const section = matches.find(({ section }) => section.id === 's24').section;
-  assert.ok(section.paras.some(p => p.k === 'ex' && p.t.endsWith('e.g. for sodium ions.')));
+  assert.ok(section.paras.some(p => p.k === 'tip' && p.t.endsWith('e.g. for sodium ions.')));
   assert.ok(!section.paras.some(p => p.t === 'for sodium ions.'));
   for (const view of ['question', 'scheme']) {
     const panel = String(reportPanel({ key, units: [unit], paper: pack.papers[0], view, verifiedReport: report }));
-    assert.match(panel, /<details class="er-ex">[\s\S]*e\.g\. for sodium ions\.<\/li>/);
+    assert.match(panel, /<p class="er-tip"><strong>Examiner tip<\/strong> [^<]+e\.g\. for sodium ions\.<\/p>/);
     assert.ok(!panel.includes('>for sodium ions.<'));
   }
+});
+
+
+test('June 2018 Biology preserves the printed tip roles and page 25 value', () => {
+  const path = '../data/reports/biology/EDX_9BN0_2018_JUNE_03.json';
+  const report = JSON.parse(readFileSync(new URL(path, import.meta.url)));
+  const tipAt = (sectionId, phrase) => {
+    const section = report.sections.find(item => item.id === sectionId);
+    assert.equal(section.paras.filter(para => para.k === 'tip' && para.t.includes(phrase)).length, 1);
+  };
+  tipAt('s2', 'Make sure the answer fully targets the question being asked.');
+  tipAt('s3', 'Be aware that similar and same are not the equivalents.');
+  tipAt('s9', 'the actual value (@ 0.786).');
+  const section = report.sections.find(item => item.id === 's9');
+  assert.ok(!section.paras.some(para => para.t === '0.786).'));
+  assert.equal(report.sections.flatMap(section => section.paras).filter(para => para.k === 'tip').length, 23);
 });

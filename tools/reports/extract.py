@@ -715,6 +715,9 @@ def build_paper(paper, pdf, slug):
             split = split_as_biology_2019(split, pdf, checksum)
         elif paper['paper_id'] == 'EDX_9BN0_2020_OCTOBER_03':
             split = split_biology_2020(split, checksum)
+        elif paper['paper_id'] == 'EDX_9BN0_2018_JUNE_03':
+            from biology_2018_tips import classify_tips
+            classify_tips(pdf, split)
     return {
         'format': FORMAT,
         'extractor_version': EXTRACTOR_VERSION,

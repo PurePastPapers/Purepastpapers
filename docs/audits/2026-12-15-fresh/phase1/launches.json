@@ -2,9 +2,9 @@
   "scope": "Phase 1 follow-up to PR 646. Luna reviews flag dimensions unless a posted verdict records complete review evidence.",
   "previousLunaLaunchesForDraw": 57,
   "previousLunaCumulativeMinimum": 108,
-  "phaseLunaLaunches": 8,
+  "phaseLunaLaunches": 9,
   "phaseTerraLaunches": 2,
-  "lunaCumulativeMinimum": 116,
+  "lunaCumulativeMinimum": 117,
   "events": [
     {
       "agent": "phase_geo",
@@ -65,6 +65,12 @@
       "model": "gpt-6-luna",
       "reasoning": "max",
       "assignment": "Adjudication and independent source retest of scheme repairs"
+    },
+    {
+      "agent": "phase_bio_verify",
+      "model": "gpt-6-luna",
+      "reasoning": "max",
+      "assignment": "Independent Biology report and scheme retests on 71d5d320"
     }
   ]
 }
