@@ -63,6 +63,8 @@ def assignments(manifest):
     launches = data('launches.json')
     assert launches['newDrawLaunches'] == len(launches['events'])
     assert launches['cumulativeMinimum'] == launches['historicalMinimum'] + len(launches['events'])
+    rejected = {r['agent']:r for r in data('rejected.json')}
+    assert len(rejected)==len(data('rejected.json'))
     agents, roles = set(), defaultdict(dict)
     retest_ids = set(table('retest-queue.csv', 'question_id'))
     for i, event in enumerate(launches['events'], 1):
@@ -72,10 +74,17 @@ def assignments(manifest):
         agents.add(agent)
         assert role in ('A','B','third','retest','fix')
         assert event['ids'] and len(set(event['ids'])) == len(event['ids'])
+        if agent in rejected:
+            invalid = rejected[agent]
+            assert role in ('A','B') and invalid['role']==role and invalid['packet']==event['packet']
+            assert set(invalid['receiptSha256'])==set(event['ids']) <= manifest.keys()
+            assert invalid['reason'] and all(len(h)==64 for h in invalid['receiptSha256'].values())
+            continue
         for key in event['ids']:
             assert key in (retest_ids if role=='retest' else manifest) and role not in roles[key], (key, role)
             assert agent not in roles[key].values()
             roles[key][role] = agent
+    assert set(rejected) <= agents
     return roles, launches
 
 
@@ -198,7 +207,8 @@ def build():
     progress['evidenceSha256'] = {name:file_hash(DOC/name) for name in (
         'evidence.json','receipts.json','reviews.jsonl','adjudications.jsonl','decisions.jsonl',
         'iteration-checks.json','decode.json','viewport-checks.json','packets.csv','report-joins.json','example-summary.json','statistics-patterns.json',
-        'scheme-footers.json','retest-queue.csv','retest-counts.json') if (DOC/name).is_file()}
+        'scheme-footers.json','retest-queue.csv','retest-counts.json','rejected.json') if (DOC/name).is_file()}
+    progress['rejectedReviews'] = sum(len(r['receiptSha256']) for r in data('rejected.json'))
     progress['assignedWithoutReceipt'] = stats['assigned'] - sum(k not in reviews for k in receipts)
     progress['idsWithOneReceipt'] = sum(len(v)==1 and k not in reviews for k,v in receipts.items())
     progress['idsWithConfirmedDefects'] = sum(bool(r.get('defects')) for r in decisions.values())

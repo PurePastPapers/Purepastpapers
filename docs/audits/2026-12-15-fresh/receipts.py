@@ -12,10 +12,11 @@ def receive(folder):
     accepted = {(r['question_id'],r['reviewer']) for r in lines('reviews.jsonl')}
     stored = DOC/'receipts.json'
     records = data(stored.name) if stored.exists() else {}
+    rejected = {r['agent'] for r in data('rejected.json')}
     for event in log['events']:
         agent, role = event['agent'], event['role']
         path = folder/agent/'verdicts.jsonl'
-        if not path.exists() or role not in ('A','B'):
+        if agent in rejected or not path.exists() or role not in ('A','B'):
             continue
         keys = set()
         for line in path.read_bytes().splitlines():

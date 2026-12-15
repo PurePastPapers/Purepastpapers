@@ -12,7 +12,8 @@ from draw import file_hash, save_json, PIN
 def catalogue():
     result = defaultdict(dict)
     for name, inventory in [('biology','9bn0'),('maths','9ma0'),('history','9hi0-route-h'),('geography','7037'),
-                            ('maths','9ma0-samples'),('biology','samples')]:
+                            ('maths','9ma0-samples'),('biology','samples'),
+                            ('maths','8ma0'),('maths','8ma0-samples'),('biology','8bn0')]:
         path = Path('data/imports') / name / 'inventory' / (inventory + '-inventory.json')
         for paper in json.loads(path.read_bytes())['papers']:
             for kind, doc in paper['documents'].items():
@@ -29,7 +30,8 @@ def verify(work):
     roles, _ = assignments(manifest)
     assigned = {key for key, row in roles.items() if 'A' in row or 'B' in row}
     benchmarks = {key for key,row in manifest.items() if row['qualification'] in ('9MA0','9BN0','7037','9HI0')}
-    ids = sorted(assigned | benchmarks)
+    as_papers = {key for key,row in manifest.items() if row['qualification'] in ('8MA0','8BN0')}
+    ids = sorted(assigned | benchmarks | as_papers)
     papers = {manifest[key]['paper_id'] for key in ids}
     sources = catalogue()
     packed = {}
