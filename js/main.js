@@ -8,7 +8,7 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=teacher-view-1';
+import * as shell from './ui/shell.js?v=teacher-view-1-nav-fit-2';
 import { teacherMode } from './ui/view-mode.js?v=teacher-view-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';

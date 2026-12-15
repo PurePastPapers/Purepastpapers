@@ -260,6 +260,8 @@ test('teachers get the short teacher version; administrators switch between stud
     assert.equal(await admin.locator('.view-switch--bar [aria-checked="true"]').innerText(), 'Student');
     assert.equal(await admin.locator('[data-staff-tab]').count(), 0);
     assert.deepEqual((await tabs(admin)).slice(0, 5), ['Home', 'Past papers', 'Practice', 'Flashcards', 'Data Hub']);
+    // With the view switch in the bar, the Student tabs still fit at 1280px (15 Dec: they folded away).
+    await admin.locator('.topnav__tabs [data-nav="/flashcards"]').waitFor({ state: 'visible' });
     await toTeacher.click();
     await admin.waitForURL(/#\/teacher$/);
     await admin.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
