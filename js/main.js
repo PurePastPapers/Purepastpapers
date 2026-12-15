@@ -65,7 +65,7 @@ const ROUTES = [
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=paper-scripts-2') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1-teacher-view-1-answer-editor-1') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1-teacher-view-1-answer-editor-2') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
   { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1-paper-ink-1-answer-editor-1-whole-test-1'), layout: 'focus' },

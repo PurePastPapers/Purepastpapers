@@ -781,7 +781,6 @@ export async function mount(element, context) {
       } catch { /* the local editor remains available while storage recovers */ }
       pendingInkTargets.delete(target);
       if (!target.isConnected || target.hidden) continue;
-      target.style.minBlockSize = '';
       const localFailed = inkLocalFailures.has(valueKey);
       const cached = inkValues.get(valueKey);
       // Keep an in-flight save or sync attached to the same record when reopening the editor.
@@ -828,6 +827,9 @@ export async function mount(element, context) {
       }), valueKey, retry };
       inkEditors.set(key, editor);
       target.append(retry);
+      // Keep the answer's occupied space through the width measurement and mount.
+      // WebKit can clamp the page's scroll position if the placeholder collapses first.
+      target.style.minBlockSize = '';
       const feedback = inkFeedback.get(valueKey);
       editor.setSaveState(conflicts.length ? inkConflictMessage
         : feedback?.message || (inkHasStrokes(value) ? 'Saved on this device' : 'Ready to write'));
@@ -2291,6 +2293,8 @@ export async function mount(element, context) {
   let layoutObserver;
   function fitOpenQuestions() {
     layoutObserver?.disconnect();
+    // Leave printed question geometry in place while touch users move between answers.
+    if (window.matchMedia('(any-pointer: coarse)').matches) return;
     const strokes = inkStrokeCount();
     layoutObserver = observeQuestionLayouts(element.querySelectorAll('.qcompare__question'), body =>
       tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes }));
