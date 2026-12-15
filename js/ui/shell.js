@@ -319,10 +319,11 @@ export const outlet = () => $('#outlet', root);
 // Wide screens: keep the main tabs in the top bar whenever they fit. The number of tabs
 // depends on the account (100%, Examki, Classes, Homework, Teacher), so fixed breakpoints
 // kept folding the whole row into the account menu on ordinary laptop widths. Instead,
-// try each size in turn (full, compact, compact without the answered count) and fold
-// into the menu only when none fits. All in one task, so no in-between state is painted.
+// try each size in turn (full, compact, then compact with an administrator's view switch
+// moved into the account menu) and fold into the menu only when none fits. All in one task,
+// so no in-between state is painted.
 const WIDE = '(min-width: 1081px)';
-const FIT_STEPS = ['full', 'compact', 'nocount'];
+const FIT_STEPS = ['full', 'compact', 'noswitch'];
 function tabsFit(bar, tabs, right) {
   if (tabs.scrollWidth > tabs.clientWidth + 1 || bar.scrollWidth > bar.clientWidth + 1) return false;
   return !right || tabs.getBoundingClientRect().right <= right.getBoundingClientRect().left - 8;
@@ -346,14 +347,26 @@ function queueFit() {
   fitQueued = true;
   requestAnimationFrame(() => { fitQueued = false; fitTabs(); });
 }
-let fitWatcher = null;
+let fitWatcher = null, widthWatcher = null;
 function watchTabs() {
   fitWatcher?.disconnect();
+  widthWatcher?.disconnect();
   const bar = $('.topnav', root);
   if (!bar) return;
-  // Tabs, the bell and the answered count arrive after the first draw.
+  // Tabs, the bell and the view switch arrive after the first draw.
   fitWatcher = new MutationObserver(queueFit);
   fitWatcher.observe(bar, { childList: true, subtree: true, characterData: true });
+  // The bar's width also changes without a resize event: a page's scroll bar coming or
+  // going, or the bar coming back after a full-screen page. Only a width change re-measures,
+  // so the bar's own height change while fitting cannot loop.
+  let lastWidth = -1;
+  widthWatcher = typeof ResizeObserver === 'function' ? new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (width === lastWidth) return;
+    lastWidth = width;
+    queueFit();
+  }) : null;
+  widthWatcher?.observe(bar);
   fitTabs();
 }
 

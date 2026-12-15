@@ -260,6 +260,8 @@ test('teachers get the short teacher version; administrators switch between stud
     assert.equal(await admin.locator('.view-switch--bar [aria-checked="true"]').innerText(), 'Student');
     assert.equal(await admin.locator('[data-staff-tab]').count(), 0);
     assert.deepEqual((await tabs(admin)).slice(0, 5), ['Home', 'Past papers', 'Practice', 'Flashcards', 'Data Hub']);
+    // With the view switch in the bar, the Student tabs still fit at 1280px (15 Dec: they folded away).
+    await admin.locator('.topnav__tabs [data-nav="/flashcards"]').waitFor({ state: 'visible' });
     await toTeacher.click();
     await admin.waitForURL(/#\/teacher$/);
     await admin.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
@@ -399,8 +401,8 @@ test('mark book recovery keeps available marks and withholds incomplete averages
   });
   await page.getByLabel('Account menu for Fixture account').click();
   await page.locator('[data-staff-tab]:visible').click();
-  // The class book's name starts with the class. From Tuesday to Friday the fixture's recent
-  // homework also shows as this week's hand-in chips, whose names contain the class too, so anchor it.
+  // The class's exercise book, not a "This week's hand-ins" chip: those also name the class,
+  // and appear whenever a fixture due date falls on a weekday of the current week.
   await page.getByRole('link', { name: /^Fixture Maths/ }).click();
   const retry = page.getByRole('button', { name: 'Retry marks' });
   await retry.waitFor();
