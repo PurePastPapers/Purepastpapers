@@ -44,6 +44,26 @@ def merge_reference_words(words):
     return out
 
 
+def starts_with_next_table(page, words, top):
+    """Only discard a final page fragment containing the new table's column titles.
+
+    A repeated header plus even one word of a continuation, a diagram or an
+    earlier row must stay. Include digits in this check even though isolated
+    page numbers are normally ignored when measuring the bottom of a crop.
+    """
+    if any(obj['top'] < top for obj in page.images + page.curves):
+        return False
+    header = [w for w in words if w['top'] < top]
+    labels = sorted(w['text'].lower() for w in header)
+    if labels not in (['answer', 'mark', 'number', 'question'],
+                      ['additional', 'answer', 'guidance', 'mark', 'number', 'question']):
+        return False
+    left = [w for w in header if w['text'].lower() in ('question', 'number')]
+    return (all(w['x0'] < page.width * .2 for w in left)
+            and top - min(w['top'] for w in header) < 42
+            and max(w['bottom'] for w in header) <= top + 8)
+
+
 def scheme_regions(path, question_count):
     with pdfplumber.open(path) as doc:
         page_words = [merge_reference_words(visible_words(page)) for page in doc.pages]
@@ -83,6 +103,9 @@ def scheme_regions(path, question_count):
                 page = doc.pages[index]
                 lo = top if index == pi else 15
                 hi = ey if index == ep else page.height - 15
+                if index == ep and index > pi and i + 1 < len(starts) and regions \
+                        and starts_with_next_table(page, page_words[index], hi):
+                    continue
                 words = [w for w in page_words[index] if lo <= w['top'] < hi
                          and not re.fullmatch(r'\d{1,3}', w['text'])]  # page numbers alone
                 shapes = [o for o in page.images + page.curves if lo <= o['top'] < hi and o['bottom'] - o['top'] > 3]

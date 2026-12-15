@@ -50,3 +50,20 @@ test('9BN0/03 June 2022 Q4 keeps ligatures and line references in the examples',
     }
   }
 });
+
+test('9BN0/03 June 2018 Q7(b) keeps the continuation after e.g. inside the page 57 tip', () => {
+  const file = 'biology/EDX_9BN0_2018_JUNE_03.json';
+  const report = JSON.parse(readFileSync(new URL('../data/reports/' + file, import.meta.url)));
+  const pack = JSON.parse(readFileSync(new URL('../data/packs/' + file, import.meta.url)));
+  const unit = pack.questions.find(item => item.question_id.endsWith('_Q07_U02'));
+  const key = unit.question_id;
+  const { matches } = sectionsFor(unit, report);
+  const section = matches.find(({ section }) => section.id === 's24').section;
+  assert.ok(section.paras.some(p => p.k === 'ex' && p.t.endsWith('e.g. for sodium ions.')));
+  assert.ok(!section.paras.some(p => p.t === 'for sodium ions.'));
+  for (const view of ['question', 'scheme']) {
+    const panel = String(reportPanel({ key, units: [unit], paper: pack.papers[0], view, verifiedReport: report }));
+    assert.match(panel, /<details class="er-ex">[\s\S]*e\.g\. for sodium ions\.<\/li>/);
+    assert.ok(!panel.includes('>for sodium ions.<'));
+  }
+});

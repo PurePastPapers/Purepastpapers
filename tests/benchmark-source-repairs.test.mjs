@@ -162,13 +162,46 @@ for (const [paper, part, marks, page] of footerOnly) {
   });
 }
 
+// The continuation and stray-header repairs overlap on six saved essays.
+const historyBorders = [
+  ['EDX_9HI0_2017_JUNE_1H', [2, 4]],
+  ['EDX_9HI0_2017_JUNE_2H', [2, 5, 6]],
+  ['EDX_9HI0_2017_JUNE_33', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2018_JUNE_1H', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2018_JUNE_2H', [2, 5, 6]],
+  ['EDX_9HI0_2018_JUNE_33', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2019_JUNE_1H', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2019_JUNE_2H', [2, 5, 6]],
+  ['EDX_9HI0_2019_JUNE_33', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2021_OCTOBER_1H', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2021_OCTOBER_2H', [2, 5, 6]],
+  ['EDX_9HI0_2023_JUNE_1H', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2023_JUNE_2H', [2, 5, 6]],
+  ['EDX_9HI0_2024_JUNE_1H', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2024_JUNE_2H', [2, 6]],
+  ['EDX_9HI0_2025_JUNE_1H', [1, 2, 3, 4, 5]],
+  ['EDX_9HI0_2025_JUNE_2H', [2, 6]],
+];
+const historyPins = historyBorders.flatMap(([paper, numbers]) => numbers.map(number =>
+  ['history', paper, 'Q' + String(number).padStart(2, '0') + '_U01', 20,
+    number === 5 && historyContinuations.some(([id]) => id === paper) ? 2 : 1]));
+assert.equal(historyPins.length, 66);
+
 for (const [bank, paper, part, maxMarks, versions] of [
   ['maths', 'EDX_9MA0_2024_JUNE_31', 'Q02_U04', 1, 1],
   ['maths', 'EDX_9MA0_2024_JUNE_31', 'Q06_U03', 1, 1],
   ...footerOnly.map(([paper, part, marks]) => ['maths', paper, part, marks, 1]),
-  ...historyContinuations.map(([paper]) => ['history', paper, 'Q05_U01', 20, 1]),
-  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01', 3, 1],
-  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U03', 6, 1],
+  ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q01_U01', 3, 1],
+  ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q05_U02', 1, 1],
+  ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q05_U03', 1, 1],
+  ['biology', 'EDX_9BN0_2022_JUNE_03', 'Q07_U01', 9, 1],
+  ...historyPins,
+  ...historyContinuations.filter(([paper]) => !historyPins.some(([, id, part]) => id === paper && part === 'Q05_U01'))
+    .map(([paper]) => ['history', paper, 'Q05_U01', 20, 1]),
+  ...[['Q03_P02', 6], ['Q03_P03', 9], ['Q05_P02', 6], ['Q05_P05', 20]].map(([part, marks]) =>
+    ['geography', 'AQA_7037_2023_JUNE_02', part, marks, 1]),
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01', 3, 2],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U03', 6, 2],
   ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U01', 3, 1],
   ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U02', 2, 1],
   ['edxigmaths', 'EDX_4MA1_2019_JUNE_2H', 'Q06_U01', 2, 1],
@@ -268,4 +301,37 @@ test('Biology report alt text keeps allele labels, subscripts and powers with th
   assert.match(excerpt(paper, '3(a)(ii)'), /NADPH₂ was accepted for reduced NADP.*ATP and NADH₂ used/);
   assert.match(excerpt(paper, '5(a)(ii)'), /p² \(5 x 10⁻³\).*p² e.g. p² = 0.005/);
   assert.match(excerpt('EDX_8BN0_2019_JUNE_02', '7(b)(ii)'), /25°C/);
+});
+
+test('9MA0/32 June 2024 distinguishes weight, equilibrium and friction in the grouped 3-mark question', () => {
+  const paper = 'EDX_9MA0_2024_JUNE_32';
+  const { question } = fixture('maths', paper, 'Q01_U01');
+  const reviewed = read('imports/maths/reviews/' + paper + '.json').questions[0].units[0];
+  assert.deepEqual(question.primary_spec_points, ['8.3', '8.4', '8.6'].map(n => 'EDX_MATH_MECH_FORCES_' + n));
+  assert.deepEqual(question.primary_spec_points, reviewed.primary_spec_points);
+  const links = read('imports/maths/textbook-question-links.json').questions[question.question_id];
+  assert.deepEqual(links.requirements['EDX_MATH_MECH_FORCES_8.3'].ids, ['TB_MATH_A1_10.3']);
+});
+
+test('9MA0/32 June 2024 p.12 gives the H and K definitions before (d) and the refined model before (e)', () => {
+  for (const [part, tops, digest] of [
+    ['Q05_U02', [.088, .627, .712], '4cdd003d5607dc2f4635250ff045fe36dfae0c71e8721f410a37ef4388b091e6'],
+    ['Q05_U03', [.088, .712], '6bec4612940162703fb60fac8669d044816a86225c825dd0de698312dd2ac53c'],
+  ]) {
+    const { question, assets } = fixture('maths', 'EDX_9MA0_2024_JUNE_32', part);
+    assert.equal(question.marks, 1);
+    assert.equal(question.depends_on_question_ids?.length || 0, 0);
+    const regions = question.provenance.context_regions;
+    assert.ok(regions.every(r => r.page === 12));
+    assert.deepEqual(regions.map(r => r.bbox[1]), tops);
+    assert.equal(assets[question.context.stem_image_url.split('/').at(-1)].sha256, digest);
+  }
+});
+
+test('9BN0/03 June 2022 Q7 stops after the complete level grid, before Q8 begins', () => {
+  const { question, assets } = fixture('biology', 'EDX_9BN0_2022_JUNE_03', 'Q07_U01');
+  assert.equal(question.marks, 9);
+  assert.deepEqual(question.provenance.scheme_regions.map(r => r.page), [19, 20]);
+  assert.deepEqual(question.provenance.scheme_regions[1].bbox, [0.017821, 0.025191, 0.982179, 0.83027]);
+  assert.equal(assets['Q07_scheme.webp'].sha256, 'adbb9eec6b8dd9c4b812ba883672f4a78535c4f80db64ae5b9250b665ba6015b');
 });

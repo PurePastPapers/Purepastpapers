@@ -31,6 +31,8 @@ test('UK Edexcel AS and A-level Maths and Further Maths link one shared official
   }));
   const check = markup => {
     assert.equal(String(markup).split(url).length, 2);
+    const anchor = String(markup).split('<a ').find(link => link.split('>')[0].includes(url));
+    assert.match(anchor, /btn--wrap-label/);
     assert.match(String(markup), /target="_blank" rel="noopener">Mathematical formulae and statistical tables/);
   };
   for (const paper of papers) {
@@ -50,5 +52,21 @@ test('UK Edexcel AS and A-level Maths and Further Maths link one shared official
   ]) {
     assert.equal(practiceFormulaeLinks([paper]), '');
     assert.deepEqual(assessmentResourceLinks(paper), []);
+  }
+});
+
+test('Edexcel Mechanics gives the numerical g rule once, retaining question-specific exceptions', () => {
+  const make = (spec_code, paper_code) => ({ subject_id: 'EDX_ALEVEL_MATH_9MA0', spec_code, paper_code });
+  const papers = [make('9MA0', '32'), make('8MA0', '22'), make('9MA0', '03'), make('8MA0', '02')];
+  for (const paper of papers) {
+    for (const html of [assessmentResourceLinks(paper), practiceFormulaeLinks([paper]), practiceFormulaeLinks([paper], { marking: true })]) {
+      assert.match(String(html), /9\.8 m s⁻² and give your answer to 2 or 3 significant figures unless otherwise stated/);
+    }
+    assert.doesNotMatch(String(assessmentResourceLinks(paper, { review: true })), /data-mechanics-instruction/);
+  }
+  assert.equal(String(practiceFormulaeLinks(papers)).match(/data-mechanics-instruction/g).length, 1);
+  for (const other of [make('9MA0', '02'), make('8MA0', '21'), make('9MA0', '31'), make('9FM0', '32'),
+    { ...papers[0], subject_id: 'AQA_ALEVEL_MATHS_7357' }]) {
+    assert.doesNotMatch(String(practiceFormulaeLinks([other])), /data-mechanics-instruction/);
   }
 });

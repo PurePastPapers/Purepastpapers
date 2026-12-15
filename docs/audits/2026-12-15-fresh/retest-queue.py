@@ -49,6 +49,24 @@ def build():
                 tasks[row['question_id']]['prompt'].add('Remove margin fragments and any clipped insert footer')
             if issue['systemic']=='tally-over-controls':
                 tasks[row['question_id']]['delivery'].add('Single-card Save results and score controls')
+    for entry in data('biology-trims.json')['schemes']:
+        paper=entry['paper']
+        path=DOC.parents[2]/'data/packs/biology'/(paper+'.json')
+        for question in json.loads(path.read_bytes())['questions']:
+            if str(question['question_number'])!=entry['number']:
+                continue
+            key=question['question_id']
+            location='default' if key in entry['direct'] else 'expanded'
+            tasks[key]['scheme'].add(location+' whole scheme ends before MS p.'+str(entry['excluded_page']))
+    for part in ('Q05_U02','Q05_U03'):
+        tasks['EDX_9MA0_2024_JUNE_32_'+part]['prompt'].add('QP p.12 projectile assumptions and variables')
+    tasks['EDX_9MA0_2024_JUNE_32_Q01_U01']['metadata'].add('Weight, equilibrium, friction and textbook mapping')
+    for entry in data('mechanics.json'):
+        paper=entry['paper']
+        pack=DOC.parents[2]/'data/packs/maths'/(paper+'.json')
+        for q in json.loads(pack.read_bytes())['questions']:
+            if not q.get('historical_only'):
+                tasks[q['question_id']]['delivery'].add('Mechanics g and rounding instructions')
     booklet = data('booklet.json')
     exposed = []
     for paper in booklet['packPapers']:

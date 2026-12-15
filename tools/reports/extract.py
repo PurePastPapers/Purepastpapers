@@ -417,7 +417,8 @@ def finish(block):
                 and len(text) < 25 and (text[:1].islower() or (
                     previous['text'].rstrip().endswith(' lines')
                     and re.fullmatch(r'\d+ (?:to|and) \d+\.', text)))
-                and not previous['text'].rstrip().endswith(('.', '!', '?', ':', ';', '-'))
+                and (not previous['text'].rstrip().endswith(('.', '!', '?', ':', ';', '-'))
+                     or previous['text'].rstrip().lower().endswith(' e.g.'))
                 and previous['bold'] == line['bold'] and previous.get('size') == line.get('size')
                 and abs(previous['left'] - line['left']) <= 2
                 and 0 < gap <= max(previous['height'], line['height']) * 1.6):
