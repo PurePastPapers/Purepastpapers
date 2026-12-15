@@ -1836,8 +1836,8 @@ export async function mount(element, context) {
       ? html`<div class="${test.total_marks > test.target_marks ? 'is-over' : ''}"><b>${test.total_marks}</b><span>of ${test.target_marks} marks</span></div>`
       : html`<div><b>${test.total_marks}</b><span>marks</span></div>`;
     const minutes = byMarks()
-      ? html`<div><b>${Math.round(test.total_minutes)}</b><span>minutes</span></div>`
-      : html`<div class="${test.total_minutes > state.minutes + 1 ? 'is-over' : ''}"><b>${Math.round(test.total_minutes)}</b><span>of ${state.minutes} minutes</span></div>`;
+      ? html`<div><b>${test.total_minutes}</b><span>minutes</span></div>`
+      : html`<div class="${test.total_minutes > state.minutes + 1 ? 'is-over' : ''}"><b>${test.total_minutes}</b><span>of ${state.minutes} minutes</span></div>`;
     const levels = DIFFICULTIES.filter((d) => test.mix[d.id]);
     const count = test.questions.length || 1;
     return html`<div class="glance glance--3" data-test-totals>
