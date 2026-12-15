@@ -182,15 +182,16 @@ a {
 }
 /* Wide screens (over 1080px): js/ui/shell.js (fitTabs) measures the bar and sets
    data-nav-fit on .app. Tabs stay in the bar at full size when they fit, then at the
-   compact size, then without the answered count, and fold into the account menu only
-   when even that does not fit. Below 1081px the media queries further down decide. */
+   compact size, then with an administrator's view switch moved into the account menu, and
+   fold into the account menu only when even that does not fit. Below 1081px the media
+   queries further down decide. */
 @media (min-width: 1081px) {
   .app[data-nav-fit]:not([data-nav-fit='fold']) .topnav__tabs { display: flex; }
   .app[data-nav-fit]:not([data-nav-fit='fold']) .menu__tabs { display: none; }
-  .app:is([data-nav-fit='compact'], [data-nav-fit='nocount']) .topnav { gap: 14px; }
-  .app:is([data-nav-fit='compact'], [data-nav-fit='nocount']) .topnav__tabs { gap: 2px; }
-  .app:is([data-nav-fit='compact'], [data-nav-fit='nocount']) .topnav__tab { font-size: 16px; padding: 8px 10px; }
-  .app[data-nav-fit='nocount'] .tag.topnav__count { display: none; }
+  .app:is([data-nav-fit='compact'], [data-nav-fit='noswitch']) .topnav { gap: 14px; }
+  .app:is([data-nav-fit='compact'], [data-nav-fit='noswitch']) .topnav__tabs { gap: 2px; }
+  .app:is([data-nav-fit='compact'], [data-nav-fit='noswitch']) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app[data-nav-fit='noswitch'] .view-switch--bar { display: none; }
   .app[data-nav-fit='fold'] .topnav__tabs { display: none; }
   .app[data-nav-fit='fold'] .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
 }
@@ -241,7 +242,7 @@ a {
   .view-switch--bar { display: none; }
   .view-switch--menu { display: flex; }
 }
-.app[data-nav-fit='fold'] .view-switch--menu { display: flex; }
+.app:is([data-nav-fit='fold'], [data-nav-fit='noswitch']) .view-switch--menu { display: flex; }
 a.tag {
   text-decoration: none;
 }
