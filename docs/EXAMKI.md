@@ -131,10 +131,18 @@ Merge to main; Cloudflare Workers Builds deploys the page. Redeploy the `examki-
 Function whenever `js/examki/scheduler.js` changes, because the server imports it to compute due
 times (the 180-day cap only takes effect once it is redeployed). `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
 goal uses to count today's questions on every device. Without it, the goal counts this device's
-reviews only. `20261214170000_examki_graded_rating.sql` adds the Hard and Easy ratings. Apply it in this order: migration, then redeploy `examki-review`, then merge the site. The migration keeps the old call shape working, so the deployed function keeps working in between; the new page sends `easy`, which an old function ignores, so merge only after the function is redeployed.
+reviews only.
+
+For the four-rating release, have the owner apply
+`20261214170000_examki_graded_rating.sql` and confirm it appears in the target project's
+migration history before redeploying `examki-review`. The migration accepts the older call
+shape. The new Edge Function always sends `p_easy`, even for an unchecked box, so deploying it
+first makes the prepare RPC return 404 and Save review return 503. After redeploying the
+function, merge the site change and verify a zero with both boxes unchecked and an unaided
+full-mark review using an eligible QA account. Reload the queue to confirm the saves persisted.
 
 Checks: `npm test`; the SQL tests against a disposable database
-(`PGHOST=... node tools/flashcards/sql-tests.mjs supabase/tests/examki.sql supabase/tests/examki_planner.sql`).
+(`PGHOST=... node tools/flashcards/sql-tests.mjs supabase/tests/examki.sql supabase/tests/examki_planner.sql supabase/tests/examki_graded.sql`).
 
 ## Limits
 
