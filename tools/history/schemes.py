@@ -6,6 +6,7 @@ Section A", "Sections B and C", "Section C" ...) and then a "Question | Indicati
 content" table per question. A question's scheme is its section's level descriptors
 followed by its own indicative content, both kept as source pixels.
 """
+import hashlib
 import json
 import re
 import sys
@@ -13,6 +14,26 @@ import sys
 LEVELS = re.compile(r'^(?:Generic Level Descriptors:?\s*)?Sections? ([A-C])(?: and ([A-C]))?\s*$', re.I)
 INDICATIVE = re.compile(r'^Section ([A-C]):? [Ii]ndicative content', re.I)
 FOOTER = re.compile(r'^PMT$')
+
+JUNE_2025_1H_SCHEME_SHA256 = 'd0d9ae833ef7e1551b0927686897dc185637b5d063f792fdb70b655f79d1b0a5'
+
+
+def corrected_indicative_top(source_sha256, question_number, page_number, frame):
+    """Return the clean Q3 row-border crop for the checksum-verified June 2025 1H scheme.
+
+    That PDF has a repeated "Question / Indicative content" table header directly
+    above Q3. The default six-point text margin begins inside that header's bottom
+    edge, leaving three rendered pixels above Q3. Starting at the row's top border
+    (87.5pt from the page top) removes only the clipped header remnant.
+    """
+    if source_sha256 != JUNE_2025_1H_SCHEME_SHA256 or str(question_number) != '3':
+        return None
+    if page_number != 8:
+        raise ValueError('June 2025 1H Q3 indicative crop moved from official page 8')
+    _, oy, _, height = frame
+    if height <= 0 or 87.5 < oy or 87.5 > oy + height:
+        raise ValueError('June 2025 1H Q3 crop boundary is outside its CropBox')
+    return (87.5 - oy) / height
 
 
 def rows_of(pdf):
@@ -91,6 +112,14 @@ def scheme_regions(path, wanted):
             if letter not in levels:
                 raise ValueError(f'No level descriptors for Section {letter}: {path}')
             out[n] = {'levels': levels[letter], 'indicative': regions(rows[i:end])}
+    with open(path, 'rb') as source:
+        source_sha256 = hashlib.sha256(source.read()).hexdigest()
+    for n, scheme in out.items():
+        for region in scheme['indicative']:
+            frame = next(r['frame'] for r in rows if r['page'] == region['page'] - 1)
+            top = corrected_indicative_top(source_sha256, n, region['page'], frame)
+            if top is not None:
+                region['bbox'][1] = top
     missing = [n for n in wanted if n not in out]
     if missing:
         raise ValueError(f'Scheme regions missing for questions {missing}: {path}')

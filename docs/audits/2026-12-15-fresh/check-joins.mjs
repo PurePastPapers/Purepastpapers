@@ -55,6 +55,23 @@ for (const record of proof.reports) {
       assert.ok(examples.some(block => block.includes(esc(lead.t))), key);
     }
   }
+  // This source line begins with an en dash. The old parser consumed it as a bullet.
+  if (record.dashContinuation) {
+    const { section, index, question_id: key, page } = record.dashContinuation;
+    const block = old.sections.find(s => s.id === section);
+    assert.ok(block.pages.includes(page));
+    const [lead, tail] = block.paras.slice(index, index + 2);
+    assert.equal(lead.k, 'ex');
+    assert.match(lead.t, /MP3$/);
+    assert.equal(tail.k, 'li');
+    assert.equal(tail.t, 'line ﬁve and MP4 – last two lines.');
+    lead.t += ' – ' + tail.t;
+    block.paras.splice(index + 1, 1);
+    const html = String(reportPanel({ key, units: [questions.get(key)], paper, verifiedReport: revised }));
+    assert.ok(html.match(/<details class="er-ex">[\s\S]*?<\/details>/g).some(part => part.includes(esc(lead.t))));
+    sampled.add(key);
+    count++;
+  }
   // This also rejects changes to URLs, targets, source pages, assets and other text.
   assert.deepEqual(old, revised, pid);
 }

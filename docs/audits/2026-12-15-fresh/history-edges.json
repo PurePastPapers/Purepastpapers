@@ -1,0 +1,1080 @@
+{
+  "baseline": "2261aef5153f4a1741d1eac4a62526f9ad67f8d1",
+  "scope": "Automated image check only. Dark pixels before a border require source inspection. No pass credit.",
+  "counts": {
+    "outside": {
+      "checked": 107,
+      "verticalRulesOnly": 18,
+      "flagged": 62,
+      "noClearBorder": 26,
+      "noDarkPixelsAboveBorder": 1
+    },
+    "sampled": {
+      "checked": 10,
+      "flagged": 4,
+      "verticalRulesOnly": 1,
+      "noClearBorder": 4,
+      "noDarkPixelsAboveBorder": 1
+    }
+  },
+  "sources": {
+    "EDX_9HI0_2017_JUNE_1H": "9357ba9a5342b437f662cf58ab1bb75af0959c57393e4c4a19855da5a59e6a43",
+    "EDX_9HI0_2017_JUNE_2H": "5a23421133d7cde51d943d005d659d8445932c71d9311cd630848fbf9677f7b4",
+    "EDX_9HI0_2017_JUNE_33": "b6f912c977ef4e06822cfa0d4d1db716cd8568e0e0b6ca9a727656de6c0ed28f",
+    "EDX_9HI0_2018_JUNE_1H": "375615f2ec586ad3713516a44a9fbf4b839e028f9182ddcc62c4a1d44493a3b0",
+    "EDX_9HI0_2018_JUNE_2H": "1ccb099ff63f0fb6fd7fe10bea13ad7c37052a2883c36f0ef5297858af13052b",
+    "EDX_9HI0_2018_JUNE_33": "9124cf0cec9faa554863a084ae2b570e750956b745daa2a3f2044c74455926af",
+    "EDX_9HI0_2019_JUNE_1H": "a5e82791a8bc0868db17629aeca6d98e56c258a75a413c9af84fe4967abb8068",
+    "EDX_9HI0_2019_JUNE_2H": "1ee02b3ee1edd997dfdc1d7653b9b9f2705a6854c9609f427349d2d895e30807",
+    "EDX_9HI0_2019_JUNE_33": "b91ae7e8da97b0a687e6db52200e0c91badba2f66e9be544f82b8dbf27f08ac1",
+    "EDX_9HI0_2020_OCTOBER_1H": "52e4dcf8c9d7ca0d7ba8c1234cdb00f6c9393c9916b7b942ea726a4e04b090eb",
+    "EDX_9HI0_2020_OCTOBER_2H": "0052cf74fba7d7a02bbe398fc2f81f64b18b812f51a9e49053bfb64a4d132266",
+    "EDX_9HI0_2020_OCTOBER_33": "1b92e144bb63c12c9059f99169f5f1b6060a11d3d891d05f3c36fdd0d9da09e2",
+    "EDX_9HI0_2021_OCTOBER_1H": "3ece979f001d8e4ea9175bd917b9586a3f61c144b805f34961bfe219e2f7e3db",
+    "EDX_9HI0_2021_OCTOBER_2H": "af2d84f2c2133706ca61e16a829ea4db6adcfadda3fa95c883a1b0149ba82046",
+    "EDX_9HI0_2021_OCTOBER_33": "f8cfbf48acf71cb11d65d95e27a7faa72202727a0a707556b46265af2c61c366",
+    "EDX_9HI0_2022_JUNE_1H": "82ebccb5325da1db590f65ae6fa09aed3579857cf9508d59b8174736c438dfa6",
+    "EDX_9HI0_2022_JUNE_2H": "2ea86b9344d4b47dad8ba08a18dbc869432e92cda3d18db0909cb9f8f2c36452",
+    "EDX_9HI0_2022_JUNE_33": "ff0ead35d5001f33ff5049e05c0bfa6a60e1dc97b2940e892f6dc943ded37b2d",
+    "EDX_9HI0_2023_JUNE_1H": "1b292b3dec1e49fc802186a8650e2f7e6af3fd7cafb2059fa66cfa7e660820df",
+    "EDX_9HI0_2023_JUNE_2H": "c00fbbdf9b78803775adfe78012f361e0ae12b5ce5fa37d04fa387c91879a83b",
+    "EDX_9HI0_2023_JUNE_33": "566b942df18932a3b649531676c900b61eea1795094aef618861d4e06c8f0512",
+    "EDX_9HI0_2024_JUNE_1H": "e2d36b63d1ecdf3bd9394dc35905100087542dca03790b3618e028871eb109fa",
+    "EDX_9HI0_2024_JUNE_2H": "fbabc5d65aff613dd35deb5f478b3638ff0c00455cb008ec04170ecb9871a08b",
+    "EDX_9HI0_2024_JUNE_33": "92fb147c018803624d32ebb67cc04c8242a74f6606b90b8ff0f347c28d409b3f",
+    "EDX_9HI0_2025_JUNE_1H": "d0d9ae833ef7e1551b0927686897dc185637b5d063f792fdb70b655f79d1b0a5",
+    "EDX_9HI0_2025_JUNE_2H": "a2a2f7dfaaad78d03211e1fc6e646e9caf33c8ab1509118ffdf4ddfd6297627d",
+    "EDX_9HI0_2025_JUNE_33": "e35c062fc7e8fd6242cac81fa7da0855849308ba171e27fd44ab4c078086df1e"
+  },
+  "flags": [
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_1H_Q02_U01",
+      "scope": "outside",
+      "asset": "6235f0c1e6104bf29b83d800a7fb27170535f37a4d0564eb507d3ca188cfaffa",
+      "page": 8,
+      "start": 1181,
+      "border": 4,
+      "ink": [
+        99,
+        3,
+        3,
+        3,
+        725
+      ],
+      "extraColumns": 96
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_1H_Q04_U01",
+      "scope": "outside",
+      "asset": "c6b4aed6b4e03b561e44c457b8ce409e08293bc04cf38f4cbaecc806517cf1f3",
+      "page": 10,
+      "start": 1181,
+      "border": 4,
+      "ink": [
+        99,
+        3,
+        3,
+        3,
+        725
+      ],
+      "extraColumns": 96
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_2H_Q02_U01",
+      "scope": "outside",
+      "asset": "4396c4f62c29c5bd8c9bb63d29a301e9558a3472d03f59331082a8b7272650fa",
+      "page": 10,
+      "start": 1277,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        6,
+        727
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_2H_Q05_U01",
+      "scope": "outside",
+      "asset": "489b469865e32acaa0b652484f4c3104890a392f83f3291a7c6a095d1b6f1da3",
+      "page": 14,
+      "start": 1184,
+      "border": 3,
+      "ink": [
+        5,
+        8,
+        7,
+        727
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_2H_Q06_U01",
+      "scope": "outside",
+      "asset": "7440c29e938f65c2817f44e189a129f372fae6ccda1a2b1fcbc5ec810794bad8",
+      "page": 15,
+      "start": 1184,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        6,
+        727
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_33_Q01_U01",
+      "scope": "outside",
+      "asset": "0504355135ebd82a150a0562a12909770636ef16361c3079b4b9b561e56cfc02",
+      "page": 7,
+      "start": 1237,
+      "border": 6,
+      "ink": [
+        58,
+        70,
+        103,
+        3,
+        3,
+        3,
+        725
+      ],
+      "extraColumns": 125
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_33_Q02_U01",
+      "scope": "outside",
+      "asset": "a3ea3844ee4ffdfc0dbdcd56b83c83fb4ca5a2938bec8b7fbe936ada66a87032",
+      "page": 8,
+      "start": 1141,
+      "border": 6,
+      "ink": [
+        58,
+        69,
+        104,
+        3,
+        3,
+        3,
+        725
+      ],
+      "extraColumns": 126
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_33_Q03_U01",
+      "scope": "outside",
+      "asset": "3ad6bbce3b6c0b77863d0dcb4f7d04f0ae55f70c4704007c1611b9a0fed5654a",
+      "page": 9,
+      "start": 1141,
+      "border": 6,
+      "ink": [
+        57,
+        69,
+        101,
+        3,
+        3,
+        3,
+        725
+      ],
+      "extraColumns": 125
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_33_Q04_U01",
+      "scope": "outside",
+      "asset": "64a57bc71aadbde6f991ec8135b5ef2f27fc83b76c3b9584a372408cb32193b7",
+      "page": 10,
+      "start": 1141,
+      "border": 5,
+      "ink": [
+        69,
+        104,
+        3,
+        3,
+        3,
+        725
+      ],
+      "extraColumns": 119
+    },
+    {
+      "question_id": "EDX_9HI0_2017_JUNE_33_Q05_U01",
+      "scope": "outside",
+      "asset": "e5df8a2a3c9cd4cdda5d83c852ea043276825658e4515293c2d2c3df0eb95c8b",
+      "page": 11,
+      "start": 1141,
+      "border": 6,
+      "ink": [
+        59,
+        71,
+        102,
+        3,
+        3,
+        3,
+        725
+      ],
+      "extraColumns": 127
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_1H_Q01_U01",
+      "scope": "outside",
+      "asset": "3d94c90b83f05315fd3bd5fa06e9663c01aaf442559806cf4105717d22a27334",
+      "page": 4,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_1H_Q02_U01",
+      "scope": "outside",
+      "asset": "e08cec19edb79cbc1743723a35482d206188d51c6f603585ae659ffb35ea496e",
+      "page": 5,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_1H_Q03_U01",
+      "scope": "outside",
+      "asset": "f0876d41448a7659216528f441af299404d3cdd9ea6a39dd5392a631a62fff34",
+      "page": 6,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_1H_Q04_U01",
+      "scope": "outside",
+      "asset": "c6c6346792c203d22bea274413db5c4b1ffea0834ece3ae7f404850fbf85a665",
+      "page": 7,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_1H_Q05_U01",
+      "scope": "outside",
+      "asset": "e350c7a68021209d3405f6ce3122a0dc1f9626aa43f2cce84657750814e20cef",
+      "page": 8,
+      "start": 959,
+      "border": 3,
+      "ink": [
+        5,
+        7,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_2H_Q02_U01",
+      "scope": "outside",
+      "asset": "4c994e8e5246609234afeba221269f7ba3b604266af06178e273884d7b73aa3a",
+      "page": 9,
+      "start": 1230,
+      "border": 3,
+      "ink": [
+        5,
+        7,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_2H_Q05_U01",
+      "scope": "outside",
+      "asset": "e2b32d80b6fa2a72068aa0fa62d826d6b93af9fea634ccf82d3e48a04de7ed3e",
+      "page": 14,
+      "start": 1207,
+      "border": 3,
+      "ink": [
+        6,
+        7,
+        3,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_2H_Q06_U01",
+      "scope": "outside",
+      "asset": "b0dee5edb028c04f938de4895fae195bdf062f2bbf87c392d5725b0beedece9e",
+      "page": 15,
+      "start": 1207,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_33_Q01_U01",
+      "scope": "outside",
+      "asset": "0f77e75be308202df2952ebcdf2d7a8b1b90388dd318cac79fab28f084442113",
+      "page": 7,
+      "start": 1311,
+      "border": 5,
+      "ink": [
+        101,
+        127,
+        6,
+        8,
+        7,
+        770
+      ],
+      "extraColumns": 143
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_33_Q02_U01",
+      "scope": "outside",
+      "asset": "50c3e3c95c4a1e51f57174ea04b9181f7011d1a0d422e3d3ad5167591e868941",
+      "page": 8,
+      "start": 1211,
+      "border": 5,
+      "ink": [
+        87,
+        116,
+        5,
+        5,
+        6,
+        770
+      ],
+      "extraColumns": 135
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_33_Q03_U01",
+      "scope": "outside",
+      "asset": "c974bb3baaa2434141d64fdccdaf9ebe9b97780386649fe3adfb76b34ff54580",
+      "page": 9,
+      "start": 1211,
+      "border": 5,
+      "ink": [
+        95,
+        129,
+        6,
+        7,
+        7,
+        771
+      ],
+      "extraColumns": 143
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_33_Q04_U01",
+      "scope": "outside",
+      "asset": "858b3117254bd11762a5a7f59512760d1c309d0029d94d59beb29a62be429c22",
+      "page": 10,
+      "start": 1211,
+      "border": 5,
+      "ink": [
+        102,
+        130,
+        5,
+        7,
+        8,
+        770
+      ],
+      "extraColumns": 145
+    },
+    {
+      "question_id": "EDX_9HI0_2018_JUNE_33_Q05_U01",
+      "scope": "outside",
+      "asset": "b6fde84e034b03c631047e26b489a14c6def4302b53fde29ef62433764fa0fec",
+      "page": 11,
+      "start": 1211,
+      "border": 5,
+      "ink": [
+        98,
+        126,
+        6,
+        7,
+        7,
+        770
+      ],
+      "extraColumns": 144
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_1H_Q01_U01",
+      "scope": "sampled",
+      "asset": "4a889606ac238c880c8917c5de9cd21c37f3d974ae0506d87d543f4b18d87451",
+      "page": 6,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_1H_Q02_U01",
+      "scope": "outside",
+      "asset": "d1e6631f3cf3d3cfcd95727167315ec21a1c6838c602c396ea5faddea2705f26",
+      "page": 7,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_1H_Q03_U01",
+      "scope": "sampled",
+      "asset": "912ca05236e19e2a80e16b170dd5c9369fc7748817a400f9738fb9546e970bb2",
+      "page": 8,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        7,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_1H_Q04_U01",
+      "scope": "outside",
+      "asset": "9d8a865c4b09dca18bd4e9e8c7c9c9491330055462027124c3ba3486b1e87a7f",
+      "page": 9,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_1H_Q05_U01",
+      "scope": "outside",
+      "asset": "2c694182b8f3fbc0caa27e7543c50a32335eab1d49f4625891d22446db6d875a",
+      "page": 10,
+      "start": 959,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_2H_Q02_U01",
+      "scope": "outside",
+      "asset": "f3d897c5f94fc800e278062a800c50668c5e41275026c3ad0e112a648fbac9a3",
+      "page": 9,
+      "start": 1230,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_2H_Q05_U01",
+      "scope": "outside",
+      "asset": "e027fba06bf55a4e05f8cfa07761cc79e38dd8e4ac0332cb8f2a670fd587e0f7",
+      "page": 14,
+      "start": 1207,
+      "border": 2,
+      "ink": [
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_2H_Q06_U01",
+      "scope": "outside",
+      "asset": "d5ced93ec5583b1f480b622a837586fe97c70dd43db4c97437af9dba83b7a286",
+      "page": 15,
+      "start": 1207,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_33_Q01_U01",
+      "scope": "outside",
+      "asset": "cac8242a985813edad89e0dfb59fa1d1f8edd51ff57dec567855f6de1401a810",
+      "page": 6,
+      "start": 1210,
+      "border": 7,
+      "ink": [
+        69,
+        104,
+        6,
+        7,
+        3,
+        3,
+        3,
+        770
+      ],
+      "extraColumns": 118
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_33_Q02_U01",
+      "scope": "outside",
+      "asset": "1e4f45b510dd0f02b1f100d34ab6b7a739e61b38de0dde30a9a6eec400e9548b",
+      "page": 7,
+      "start": 1283,
+      "border": 6,
+      "ink": [
+        117,
+        8,
+        8,
+        3,
+        3,
+        3,
+        770
+      ],
+      "extraColumns": 118
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_33_Q03_U01",
+      "scope": "outside",
+      "asset": "c96b4050b34cc7d05b4f5e587cb83d302c6aa252e04feedfe8d785d01cf82bab",
+      "page": 8,
+      "start": 1283,
+      "border": 6,
+      "ink": [
+        114,
+        8,
+        7,
+        3,
+        3,
+        3,
+        771
+      ],
+      "extraColumns": 114
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_33_Q04_U01",
+      "scope": "outside",
+      "asset": "92f96e8700314a844240d825f7c715866486ee0a9ae06a4d986cf18b9f9e628b",
+      "page": 9,
+      "start": 1283,
+      "border": 6,
+      "ink": [
+        97,
+        6,
+        7,
+        3,
+        3,
+        3,
+        770
+      ],
+      "extraColumns": 98
+    },
+    {
+      "question_id": "EDX_9HI0_2019_JUNE_33_Q05_U01",
+      "scope": "outside",
+      "asset": "04e7c367ea2af40d0b54e223d89b1e54280e5cd8cb14838c610c2252624434ae",
+      "page": 10,
+      "start": 1283,
+      "border": 6,
+      "ink": [
+        115,
+        8,
+        8,
+        3,
+        3,
+        3,
+        770
+      ],
+      "extraColumns": 116
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_1H_Q01_U01",
+      "scope": "outside",
+      "asset": "cf2329bd91491510c0779c417501fa77022b66edbfd27ec988215cb6803d822f",
+      "page": 7,
+      "start": 1248,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_1H_Q02_U01",
+      "scope": "outside",
+      "asset": "949bb722241618635aea963f93a60a5ce12ef15db09ede2cf069b1b3a1698d87",
+      "page": 9,
+      "start": 1248,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_1H_Q03_U01",
+      "scope": "outside",
+      "asset": "83e5c536a01e8453e5e85045ec1389be1e346c1d65b1c1cb11ab82434ee74e4d",
+      "page": 10,
+      "start": 1248,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_1H_Q04_U01",
+      "scope": "outside",
+      "asset": "a565fef43412679ab8cfb02fdc047b39b4a28414bbf794a5fb3010a6c0ea6f2d",
+      "page": 11,
+      "start": 1248,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_1H_Q05_U01",
+      "scope": "outside",
+      "asset": "72a7bbd15632ae4a0de5e6ac75e700a68fa0a563a3c6af96090f826e7451ecf7",
+      "page": 12,
+      "start": 959,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_2H_Q02_U01",
+      "scope": "outside",
+      "asset": "d83ce8f86f20feb35c70e388c18c6c2c1b8671529df397a451fd43b4710f5dc6",
+      "page": 10,
+      "start": 1276,
+      "border": 2,
+      "ink": [
+        7,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_2H_Q05_U01",
+      "scope": "outside",
+      "asset": "411bce0e803d0a7afa5e7468b66394f5d27a56d49bc7efc9f208b19c8e520c6a",
+      "page": 15,
+      "start": 1207,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2021_OCTOBER_2H_Q06_U01",
+      "scope": "outside",
+      "asset": "6e0fc285394d372ade185206f0767520796e76cdb863ec0deca12e3c97bcb97f",
+      "page": 16,
+      "start": 1207,
+      "border": 3,
+      "ink": [
+        5,
+        7,
+        3,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_1H_Q01_U01",
+      "scope": "outside",
+      "asset": "601ec26fc19c4fe2ef425afd766bb82cdd54cd170839c877ff1a3bc256a4880e",
+      "page": 6,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_1H_Q02_U01",
+      "scope": "outside",
+      "asset": "08af068d290b5e7af74dceaf5957ee8bfbd8350417876048a674580881258552",
+      "page": 7,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_1H_Q03_U01",
+      "scope": "outside",
+      "asset": "085453d0dfa7d09e1d5c7500ac6d390683d8dbd40c83a75d63e0673c8cee0381",
+      "page": 8,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_1H_Q04_U01",
+      "scope": "outside",
+      "asset": "73be2b4b76710320d8d029ea8ff2a1e4d9993bc8f3ee68f243ba604f31a1e5ef",
+      "page": 9,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_1H_Q05_U01",
+      "scope": "outside",
+      "asset": "4268e4c901674ee9f2fdfd416f087ac12a5038635449374b6cd2d88ab7f584c2",
+      "page": 11,
+      "start": 959,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_2H_Q02_U01",
+      "scope": "outside",
+      "asset": "602b2a1104f4791912afcf7860b3a1b2508a59d89e3f37ed27208ffe1d58d118",
+      "page": 8,
+      "start": 1230,
+      "border": 2,
+      "ink": [
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_2H_Q05_U01",
+      "scope": "outside",
+      "asset": "b02793c797b2ba66bd4d2ed5871dbcbe68be0758d7851534dc374f6dfaa01dab",
+      "page": 12,
+      "start": 1207,
+      "border": 2,
+      "ink": [
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2023_JUNE_2H_Q06_U01",
+      "scope": "outside",
+      "asset": "3b6c5fc4f2457474f4d9127b90719cae92fe7dcc462834187f97054f21b8c85f",
+      "page": 13,
+      "start": 1207,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_1H_Q01_U01",
+      "scope": "outside",
+      "asset": "b5f4a71fab753e9ca0ec85164aa7d7897329c5700527ea75ced952502171cdd2",
+      "page": 6,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        7,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_1H_Q02_U01",
+      "scope": "outside",
+      "asset": "1337d3fa5d6678398de96905cb70391fda1a7b3d03822df5bd0840efa398c042",
+      "page": 7,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        6,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_1H_Q03_U01",
+      "scope": "outside",
+      "asset": "1a8f2d198e79fc730a3e4738702560fa2d6bcdfff471f90c504d83edb55f5bea",
+      "page": 8,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        7,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_1H_Q04_U01",
+      "scope": "outside",
+      "asset": "8f14099f0d27df6e7a5ed1644a7ed37b256d3389e212f8d29cdee06b6a3257cf",
+      "page": 9,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        7,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_1H_Q05_U01",
+      "scope": "outside",
+      "asset": "78cea743f990329dcd999674cbe8c0ca4fbd1bb8803b2634fa2cbe0afa983165",
+      "page": 10,
+      "start": 959,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_2H_Q02_U01",
+      "scope": "outside",
+      "asset": "4d7d9551cb049fef43727a353d317da8c4c9e4cae4a64505e6a257aba9fe9cc1",
+      "page": 8,
+      "start": 1230,
+      "border": 2,
+      "ink": [
+        5,
+        7,
+        770
+      ],
+      "extraColumns": 5
+    },
+    {
+      "question_id": "EDX_9HI0_2024_JUNE_2H_Q06_U01",
+      "scope": "outside",
+      "asset": "c489c53054d4d63d5c30ccd5f283b7d347e4f90e45041a5ee24280867b13192a",
+      "page": 12,
+      "start": 1207,
+      "border": 4,
+      "ink": [
+        5,
+        5,
+        7,
+        3,
+        770
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_1H_Q01_U01",
+      "scope": "sampled",
+      "asset": "c5ae27f2c3903e0588b0755b1434df1b3159c83e7dfad72967942cedc502be87",
+      "page": 6,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_1H_Q02_U01",
+      "scope": "outside",
+      "asset": "9e3950dd3999b854df6905581efc240e34c8d6015412867cb4416a71d55d57cd",
+      "page": 7,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_1H_Q03_U01",
+      "scope": "sampled",
+      "asset": "00253af14c5572920cd4d73761ad71842d0dfdde16e96ce767f935c0c3cce07f",
+      "page": 8,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_1H_Q04_U01",
+      "scope": "outside",
+      "asset": "3f3d43144f939631b4523400ef686798521f6941570b63143b3a2a307069f385",
+      "page": 9,
+      "start": 1203,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_1H_Q05_U01",
+      "scope": "outside",
+      "asset": "236df9f0ed648577c01e8b6e8187ff83f1b476ccc0b116758d9961b1f7b0dc91",
+      "page": 10,
+      "start": 959,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_2H_Q02_U01",
+      "scope": "outside",
+      "asset": "9d3fe0d1da4a4e0cda94c3e82f0f2dbad6d09b1f10b821819195cd0a4e713ba8",
+      "page": 9,
+      "start": 1276,
+      "border": 4,
+      "ink": [
+        5,
+        5,
+        7,
+        3,
+        769
+      ],
+      "extraColumns": 6
+    },
+    {
+      "question_id": "EDX_9HI0_2025_JUNE_2H_Q06_U01",
+      "scope": "outside",
+      "asset": "fa7e89bf3732aa729d294017782328d33a99543add01e67abbcabdd09fb8850d",
+      "page": 14,
+      "start": 1206,
+      "border": 3,
+      "ink": [
+        5,
+        5,
+        7,
+        769
+      ],
+      "extraColumns": 6
+    }
+  ]
+}

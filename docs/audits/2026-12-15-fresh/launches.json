@@ -19,8 +19,8 @@
     "evidenceguard",
     "freshui"
   ],
-  "newDrawLaunches": 33,
-  "cumulativeMinimum": 84,
+  "newDrawLaunches": 37,
+  "cumulativeMinimum": 88,
   "events": [
     {
       "number": 1,
@@ -596,6 +596,59 @@
         "EDX_9BN0_2022_JUNE_03_Q06_U03",
         "EDX_9BN0_2022_JUNE_03_Q06_U04",
         "EDX_9BN0_2022_JUNE_03_Q07_U01"
+      ]
+    },
+    {
+      "number": 34,
+      "agent": "fresh_d10",
+      "packet": "D10",
+      "role": "third",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T16:08:12+00:00",
+      "ids": [
+        "EDX_9BN0_2022_JUNE_03_Q05_U04"
+      ]
+    },
+    {
+      "number": 35,
+      "agent": "fresh_b04a",
+      "packet": "B04",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T16:09:29+00:00",
+      "ids": [
+        "EDX_9BN0_2022_JUNE_01_Q03_U03",
+        "EDX_9BN0_2025_JUNE_01_Q01_U01"
+      ]
+    },
+    {
+      "number": 36,
+      "agent": "fresh_b04b",
+      "packet": "B04",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T16:09:47+00:00",
+      "ids": [
+        "EDX_9BN0_2022_JUNE_01_Q03_U03",
+        "EDX_9BN0_2025_JUNE_01_Q01_U01"
+      ]
+    },
+    {
+      "number": 37,
+      "agent": "fresh_d11",
+      "packet": "D11",
+      "role": "edge",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T16:10:27+00:00",
+      "ids": [
+        "EDX_9HI0_2019_JUNE_1H_Q01_U01",
+        "EDX_9HI0_2019_JUNE_1H_Q03_U01",
+        "EDX_9HI0_2025_JUNE_1H_Q01_U01",
+        "EDX_9HI0_2020_OCTOBER_2H_Q05_U01"
       ]
     }
   ],

@@ -74,7 +74,21 @@ def build_paper(paper, research, spec):
     insert_path = sources / paper['insert']['file_name'] if paper['insert'] else None
     if insert_path and sha(insert_path) != paper['insert']['sha256']:
         raise ValueError('Insert source revision mismatch')
+    insert_regions = figure_review.get('insert_regions', {})
+    if insert_regions and not insert_path:
+        raise ValueError('Insert crop overrides require a checksum-matched insert')
+    if insert_regions:
+        reviewed_insert_sha = figure_review.get('insert_source_sha256')
+        if sha(insert_path) != reviewed_insert_sha:
+            raise ValueError('Reviewed insert crop source revision mismatch')
     idx = index_insert(insert_path) if insert_path else None
+    if idx:
+        for figure, regions in insert_regions.items():
+            if figure not in idx['figures'] or idx['figures'][figure].get('removed'):
+                raise ValueError(f'Reviewed insert crop references unknown figure: {figure}')
+            if not isinstance(regions, list) or not regions:
+                raise ValueError(f'Reviewed insert crop regions are invalid: {figure}')
+            idx['figures'][figure]['regions'] = regions
     res = resolve(cand, idx)
     excluded = [u for u in cand['units'] if res[u['label']]['removed'] or res[u['label']]['text_removed']]
     ex_labels = {u['label'] for u in excluded}

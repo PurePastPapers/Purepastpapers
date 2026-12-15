@@ -398,6 +398,17 @@ def finish(block):
             continue
         bullet = BULLET.match(text)
         gap = (line['top'] - previous['top']) if previous and previous['page'] == line['page'] else None
+        # An en dash after an MP number can wrap at the left edge of the
+        # comment. It still introduces that mark point's line reference.
+        if (bullet and gap is not None and previous.get('indent')
+                and re.search(r'\bMP\d+$', previous['text'].rstrip())
+                and re.match(r'^– lines?\s', text)
+                and not line.get('math') and not previous.get('math')
+                and previous['bold'] == line['bold'] and previous.get('size') == line.get('size')
+                and abs(previous['left'] - line['left']) <= 2
+                and 0 < gap <= max(previous['height'], line['height']) * 1.6):
+            line = {**line, 'indent': True}
+            bullet = None
         # A short wrap can miss the minimum length used to detect the
         # start of an indented example comment. Keep it with that comment only
         # when the PDF also places it on the next line of the same text block.

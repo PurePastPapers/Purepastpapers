@@ -110,7 +110,7 @@ The [AQA Geography scan](geography-patterns.json) checked 605 eligible IDs acros
 
 On a second pass through 1,627 reports, we found six more continuations starting with a ligature or Greek letter. A separate search found 33 short paragraphs starting with a digit. Only three completed an explicit reference to lines in a candidate response. Both reviewers saw this on 9BN0/03 June 2022 Q4(b)(ii), report pp. 34–36. The other case was outside the sample on 9BN0/03 June 2023 Q8(i), p. 66. The extractor now accepts those line references only when the preceding line ends in “lines” and the same layout checks succeed. All nine additions are included in the totals above. The remaining 30 numeric starts were excluded from that rule.
 
-Reopening a resource check preserves the accepted blind pair and its earlier conclusions. A disputed item receives no pass credit. The resource column records a separate independent check of delivery. The launch log retains the earlier adjudicators for all unrelated disputes.
+Reopening a resource check preserves the accepted blind pair and its earlier conclusions. A disputed item receives no pass credit. The supplemental column records an independent check of a reopened dimension. The launch log retains the earlier adjudicators for all unrelated disputes.
 
 ### UK Edexcel Maths booklet
 
@@ -119,3 +119,13 @@ The [source record](booklet.json) contains the exact publisher URL and SHA-256 f
 Run `node "$audit/check-booklet.mjs"` to check the resource helper against all 212 pack papers and both paper catalogues. The rendering scope includes 3,880 eligible IDs, of which 385 are sampled and 3,495 are outside this draw. The queue carries all 3,880 for independent verification. The five historical-only records remain excluded from the eligible set. This mapping check and the shared UI correction do not assign defects or pass credit to those IDs.
 
 The reviewed-flow regression on 9MA0/01 October 2020 opens an individual question and a two-question test, verifies one booklet link at each stage, saves marks and reopens both feedback scopes. The 9BN0/02 June 2017 single-card regression still verifies access to the score controls on both desktop and tablet. These are local checks.
+
+### Source checks after the first 59 pairs
+
+The [resource adjudications](resource-checks.jsonl) confirm the missing paper aid for the twelve earlier Maths items. For example, 9MA0/31 June 2024 Q2(b), QP p. 6, asks for a correlation critical value. The table is on printed booklet p. 37, PDF page 41. References to numbered pages within the booklet use printed numbers. The specification checks in booklet.json use PDF page indices.
+
+For AQA Geography 7037/2 June 2023, the [third reviewer](adjudications.jsonl) confirmed right-margin fragments at 3.2, 3.3 and 5.2, QP pp. 17, 18 and 33. The revised crops retain the right border and tariffs. Figures 6b and 9b now end below the full panel on insert pp. 7 and 9. The image fixes do not resolve separate screen-reader issues with those items, Figure 5 and question 5.5.
+
+In Edexcel 9HI0/1H June 2025 Q3, scheme p. 8, the crop started inside the repeated table header. The revised image starts at the Q3 top border. The 905 × 2104 crop loses only three rows and keeps all 1,901,405 remaining pixels. The [History scan](history-edges.json) compares the first 18 pixel rows of each indicative region with the vertical table rules. It flagged four sampled IDs and 62 other IDs among 117 published schemes across 27 packs. No clear first border was detected on 30 schemes. Compare flags to the source before any other repair. Replay with `python3 -B "$audit/history-edges.py" "$work" "$tmp/history-edges.json"` from the pinned checkout.
+
+The separate check for a list item immediately after an examiner example found eight such transitions. Only one followed an unfinished MP number and started with an en dash plus a line reference in the source. On 9BN0/03 June 2022 Q5(b)(iii), p. 41, that reference belongs to the marked example. The parser now retains the dash and its text together with MP3. The [repair record](report-joins.json) includes this as a separate list continuation, in addition to the 848 paragraph joins. Together they affect 74 sampled IDs and 528 other eligible IDs. Replaying the records verifies the entire updated report JSON and the marked-up examples.

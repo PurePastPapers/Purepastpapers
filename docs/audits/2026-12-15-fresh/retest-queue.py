@@ -19,6 +19,10 @@ def build():
     def report_key(key, section, page):
         tasks[key]['report'].add(section+' p.'+str(page))
     for paper in data('report-joins.json')['reports']:
+        if 'dashContinuation' in paper:
+            dash=paper['dashContinuation']
+            assert dash['question_id'] in manifest
+            report_key(dash['question_id'],dash['section'],dash['page'])
         for section, _, page, _, _, sampled, outside in paper['joins']:
             for key in sampled:
                 assert key in manifest
@@ -35,6 +39,10 @@ def build():
         tasks[row['question_id']]['scheme'].add('MS p.'+str(row['page'])+' final footer removed')
     for row in lines('decisions.jsonl'):
         for issue in row.get('defects',[]):
+            if issue['systemic']=='history-scheme-edge':
+                tasks[row['question_id']]['scheme'].add('Start at the indicative content border')
+            if issue['systemic']=='geography-margin':
+                tasks[row['question_id']]['prompt'].add('Remove margin fragments and any clipped insert footer')
             if issue['systemic']=='tally-over-controls':
                 tasks[row['question_id']]['delivery'].add('Single-card Save results and score controls')
     booklet = data('booklet.json')

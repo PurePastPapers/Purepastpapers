@@ -40,6 +40,7 @@ test('9BN0/03 June 2022 Q4 keeps ligatures and line references in the examples',
   assert.equal(verifiedReport.source_sha256, '3f50eb65f39e53b599afdf4ff74249fb8c9b52bbc8889e41048c5a9260d69c6d');
   for (const [id, endings] of [
     ['s16', ['three signiﬁcant ﬁgures.']],
+    ['s22', ['MP3 – line ﬁve and MP4 – last two lines.']],
     ['s18', ['MP2 lines 4 to 7.', 'measure the diameters.', 'MP4 – lines 11 and 12.']],
   ]) {
     const { paras } = verifiedReport.sections.find(section => section.id === id);
