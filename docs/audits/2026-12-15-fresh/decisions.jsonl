@@ -10,13 +10,20 @@
 {"question_id":"EDX_9BN0_2023_JUNE_03_Q06_U02","decision":"defect","reason":"Publisher report p. 39 places the fragment on the next line of an indented example. Individual Questions and Review show it outside the collapsed example. Section s21, paragraph 4.","third":"fresh_d02","defects":[{"dimension":"report","severity":"low","evidence":"Publisher report p. 39 places the fragment on the next line of an indented example. Individual Questions and Review show it outside the collapsed example. Section s21, paragraph 4.","systemic":"example-continuation"}]}
 {"question_id":"EDX_9BN0_2023_JUNE_03_Q08_U01","decision":"defect","third":"fresh_d02","reason":"Publisher report p. 56 places the fragment on the next line of an indented example. Individual Questions and Review show it outside the collapsed example. Section s29, paragraph 4.","defects":[{"dimension":"report","severity":"low","evidence":"Publisher report p. 56 places the fragment on the next line of an indented example. Individual Questions and Review show it outside the collapsed example. Section s29, paragraph 4.","systemic":"example-continuation"}]}
 {"question_id":"EDX_9BN0_2023_JUNE_03_Q08_U02","decision":"defect","reason":"Publisher report p. 57 places the fragment on the next line of an indented example. Individual Questions and Review show it outside the collapsed example. Section s30, paragraph 4.","third":"fresh_d02","defects":[{"dimension":"report","severity":"low","evidence":"Publisher report p. 57 places the fragment on the next line of an indented example. Individual Questions and Review show it outside the collapsed example. Section s30, paragraph 4.","systemic":"example-continuation"}]}
-{"question_id":"EDX_9MA0_2024_JUNE_31_Q02_U04","decision":"disputed"}
-{"question_id":"EDX_9MA0_2024_JUNE_31_Q03_U03","decision":"disputed"}
-{"question_id":"EDX_9MA0_2024_JUNE_31_Q04_U01","decision":"disputed"}
-{"question_id":"EDX_9MA0_2024_JUNE_31_Q06_U03","decision":"disputed"}
+{"question_id":"EDX_9MA0_2024_JUNE_31_Q02_U04","decision":"defect","third":"fresh_d03","reason":"The scatter diagram is needed to estimate k. A link to the full question is present, but the default prompt omits this evidence.","defects":[{"dimension":"structure","severity":"low","evidence":"QP p. 6 shows the turning point. The prompt in both modes omits it although the answer range in MS p. 7 depends on the plot.","systemic":"missing-plot"}]}
+{"question_id":"EDX_9MA0_2024_JUNE_31_Q03_U03","decision":"pass","third":"fresh_d03","reason":"MS p. 8 allows reasoning from the season or a warmer month. QP p. 10 and both modes present the supplied monthly mean and location. Earlier summary values are needed only for an optional comparison."}
+{"question_id":"EDX_9MA0_2024_JUNE_31_Q04_U01","decision":"defect","third":"fresh_d03","reason":"The original dependent tasks are visible in order. A single response and mark control fail to distinguish the three tariffs. Preserve the question ID, its existing six-mark total and saved combined attempts.","defects":[{"dimension":"structure","severity":"medium","evidence":"QP p. 12 and MS p. 9 show a 4, 1, 1 split. Test provides one undivided response for the three tasks.","systemic":"grouped-tariffs"},{"dimension":"delivery","severity":"medium","evidence":"Marking and review provide only a combined six-mark score for the three prompts on QP p. 12.","systemic":"grouped-tariffs"}]}
+{"question_id":"EDX_9MA0_2024_JUNE_31_Q06_U03","decision":"defect","third":"fresh_d03","reason":"The one-mark rubric and note are correct. Its crop includes an unrelated total and almost an entire blank page.","defects":[{"dimension":"visuals","severity":"low","evidence":"The part scheme includes the blank footer page of MS p. 12, adding unnecessary scrolling.","systemic":"part-scheme-boundary"},{"dimension":"scheme","severity":"low","evidence":"MS p. 11 shows an 11-mark whole-question total inside the one-mark part panel.","systemic":"part-scheme-boundary"}]}
 {"question_id":"EDX_9MA0_2024_JUNE_31_Q02_U02","decision":"pass"}
 {"question_id":"EDX_9MA0_2024_JUNE_31_Q03_U02","decision":"pass"}
 {"question_id":"EDX_9MA0_2024_JUNE_31_Q05_U03","decision":"pass"}
 {"question_id":"EDX_9MA0_2024_JUNE_31_Q06_U01","decision":"pass"}
 {"question_id":"EDX_9BN0_2017_JUNE_02_Q03_U03","decision":"disputed"}
 {"question_id":"EDX_9BN0_2017_JUNE_02_Q03_U05","decision":"disputed"}
+{"question_id":"EDX_9BN0_2017_JUNE_02_Q08_U02","decision":"disputed"}
+{"question_id":"EDX_9BN0_2017_JUNE_02_Q08_U03","decision":"disputed"}
+{"question_id":"EDX_9BN0_2017_JUNE_02_Q08_U04","decision":"disputed"}
+{"question_id":"EDX_9BN0_2017_JUNE_02_Q03_U01","decision":"disputed"}
+{"question_id":"EDX_9BN0_2017_JUNE_02_Q03_U02","decision":"disputed"}
+{"question_id":"EDX_9BN0_2017_JUNE_02_Q09_U05","decision":"disputed"}
+{"question_id":"EDX_9BN0_2017_JUNE_02_Q10_U05","decision":"disputed"}

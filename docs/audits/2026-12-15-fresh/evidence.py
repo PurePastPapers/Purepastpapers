@@ -27,7 +27,9 @@ def catalogue():
 def verify(work):
     manifest = sample()
     roles, _ = assignments(manifest)
-    ids = sorted(key for key, row in roles.items() if 'A' in row or 'B' in row)
+    assigned = {key for key, row in roles.items() if 'A' in row or 'B' in row}
+    benchmarks = {key for key,row in manifest.items() if row['qualification'] in ('9MA0','9BN0','7037','9HI0')}
+    ids = sorted(assigned | benchmarks)
     papers = {manifest[key]['paper_id'] for key in ids}
     sources = catalogue()
     packed = {}
@@ -67,11 +69,15 @@ def verify(work):
             hashes = {s['name']:file_hash(folder/(s['name']+'.png')) for s in steps}
             required = {'individual','scheme','builder','test','marking','review'}
             missing = sorted(required.difference(hashes))
-            captures.setdefault(key, {})[str(report['width'])] = dict(
+            related = {}
+            if report.get('group'):
+                assert report['group']==manifest[key]['card_id'] and key in report['members']
+                related = dict(group=report['group'], members=report['members'])
+            captures.setdefault(key, {})[str(report['width'])] = dict(**related,
                 pngSha256=hashes, missing=missing, failure=bool(report.get('failure')),
                 errors=len(report['errors']), overflow=[s['name'] for s in steps if s['overflow']],
                 unloaded=[s['name'] for s in steps if any(not x[2] or not x[3] for x in s['images'])])
-    out = dict(baseline=PIN, description='Fingerprints only. Browser uses a single eligible item in the local pack. No review credit or decision.', sources=docs, captures=captures)
+    out = dict(baseline=PIN, description='Fingerprints only. Browser uses a single eligible card with all dependent members in the local pack. No review credit or decision.', sources=docs, captures=captures)
     path = DOC/'evidence.json'
     if path.exists():
         old = data('evidence.json')
@@ -82,11 +88,11 @@ def verify(work):
                         raise ValueError(f'Changed evidence for {key} {name}')
     save_json(path.with_suffix('.tmp'),out)
     path.with_suffix('.tmp').replace(path)
-    print(len(ids), 'assigned IDs,', sum(map(len,docs.values())), 'source PDFs,',
+    print(len(assigned), 'assigned IDs,', len(ids), 'prepared or assigned IDs,', sum(map(len,docs.values())), 'source PDFs,',
           sum(map(len,captures.values())), 'rendered flows')
     for key, widths in captures.items():
         for width, status in widths.items():
-            issues = {k:v for k,v in status.items() if k != 'pngSha256' and v}
+            issues = {k:v for k,v in status.items() if k not in ('pngSha256','group','members') and v}
             if issues:
                 print(key,width,issues)
 

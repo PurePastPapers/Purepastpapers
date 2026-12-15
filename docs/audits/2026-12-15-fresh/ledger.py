@@ -193,7 +193,7 @@ def build():
                     liveCap=launches['liveCap'], availableSubagentSlots=launches['platformSubagentSlots'])
     progress['evidenceSha256'] = {name:file_hash(DOC/name) for name in (
         'evidence.json','receipts.json','reviews.jsonl','adjudications.jsonl','decisions.jsonl',
-        'iteration-checks.json','decode.json') if (DOC/name).is_file()}
+        'iteration-checks.json','decode.json','viewport-checks.json','packets.csv','report-joins.json','example-summary.json') if (DOC/name).is_file()}
     progress['assignedWithoutReceipt'] = stats['assigned'] - sum(k not in reviews for k in receipts)
     progress['idsWithOneReceipt'] = sum(len(v)==1 and k not in reviews for k,v in receipts.items())
     progress['idsWithConfirmedDefects'] = sum(bool(r.get('defects')) for r in decisions.values())

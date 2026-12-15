@@ -71,3 +71,11 @@ The [automated continuation scan](example-summary.json) covers report sections w
 For 9MA0/01 June 2019 Q3, a table header appears below the five-mark total on the official mark scheme's page 9. The third reviewer confirmed the next question's rows on page 10 do not appear. Both methods and the complete rubric remain visible. The source boundary was retained.
 
 The [local browser records](iteration-checks.json) cover the first four benchmark subjects with the later test builder on upstream f2a44361, and a separate test of the three corrected Biology panels. Both ran at 1366 and 820 CSS pixels. The checks exercised the builder, test, manual scoring and review. For the correction, the browser also expanded the comments and checked the PDF link destinations. Publisher documents were verified separately. Final-head validation remains outstanding.
+
+### Packet and repair checks
+
+[Worklists](packets.csv) partition the manifest by paper and keep sampled members of a linked question together. The lists describe planned work. Only the launch log assigns agents. Run `python3 -B "$audit/packets.py" "$packet_dir"` to regenerate the text worklists and verify that existing blind assignments still match them.
+
+The source comparison accepted 839 of 1,438 candidate joins in 559 sections of 36 Pearson Biology and Physics reports. The section matcher associates those sections with 71 sampled IDs and 526 other eligible IDs. The remaining 599 candidates were left unchanged. Those include ambiguous cases and false alarms. Run `node "$audit/check-joins.mjs"` from the repository root to replay the [recorded joins](report-joins.json) against the pinned report files, including all unchanged fields. This is an automated integrity check.
+
+[Viewport checks](viewport-checks.json) supplement full-page screenshots. A sticky bar in a stitched capture can appear to cover a prompt or a mark control that is accessible while scrolling. These checks use the browser's hit testing at several scroll positions and record the saved score. They cannot establish that the content itself is correct.
