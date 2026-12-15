@@ -37,12 +37,14 @@ def build():
     for row in data('scheme-footers.json'):
         assert row['question_id'] not in manifest
         tasks[row['question_id']]['scheme'].add('MS p.'+str(row['page'])+' final footer removed')
+    for change in data('history-trims.json'):
+        key=change['question_id']
+        assert (key in manifest)==(change['scope']=='sampled')
+        tasks[key]['scheme'].add('Start at the indicative content border on MS p.'+str(change['source_page']))
     for row in lines('decisions.jsonl'):
         for issue in row.get('defects',[]):
             if issue['systemic'] in ('geography-figure-text','geography-prompt-text'):
                 tasks[row['question_id']]['delivery'].add('Accessible prompt and any figure alternatives')
-            if issue['systemic']=='history-scheme-edge' and row['question_id']=='EDX_9HI0_2025_JUNE_1H_Q03_U01':
-                tasks[row['question_id']]['scheme'].add('Start at the indicative content border')
             if issue['systemic']=='geography-margin':
                 tasks[row['question_id']]['prompt'].add('Remove margin fragments and any clipped insert footer')
             if issue['systemic']=='tally-over-controls':

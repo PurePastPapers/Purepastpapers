@@ -2,20 +2,30 @@
 from collections import Counter, defaultdict
 import csv
 
+SEVERITIES = ('critical','high','medium','low')
 CATEGORIES = ('visuals','structure','scheme','report','metadata','delivery')
 
 
 def coverage(doc, manifest, ledger, decisions):
+    for filename, fields in [('coverage','subject board level qualification subject_id'),
+                             ('subject-board','subject board')]:
+        rollup(doc, manifest, ledger, decisions, filename, fields)
+
+
+def rollup(doc, manifest, ledger, decisions, filename, fields):
     by_bank = defaultdict(list)
     for entry in ledger:
         row = manifest[entry[0]]
-        by_bank[row['subject'],row['board'],row['level'],row['qualification'],row['subject_id']].append(entry)
-    headings = ('subject board level qualification subject_id sampled_ids printed_questions '
+        by_bank[tuple(row[field] for field in fields.split())].append(entry)
+    headings = (fields+' sampled_ids printed_questions '
                 'pending_assignment assigned_awaiting_pair dual_reviewed awaiting_reconciliation '
                 'fully_passed confirmed_affected_ids confirmed_affected_printed_questions defect_instances '
                 'visuals structure scheme report metadata delivery fixed_and_independently_retested '
-                'disputed unverified unresolved_among_dual still_open recommended_deeper_qa').split()
-    tmp = doc/'coverage.tmp'
+                'disputed unverified unresolved_among_dual still_open recommended_deeper_qa '
+                'highest_critical highest_high highest_medium highest_low affected_per_dual provisional_priority').split()
+    tmp = doc/(filename+'.tmp')
+    results=[]
+    ranks={}
     with tmp.open('w',encoding='utf8',newline='') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow(headings)
@@ -29,6 +39,7 @@ def coverage(doc, manifest, ledger, decisions):
             fixed = decisions_count['retested']
             dual = grouped['submitted']
             affected, problems, gaps = set(), Counter(), set()
+            worst = Counter()
             for key, *_ in entries:
                 detail = decisions.get(key,{})
                 defects = detail.get('defects',[])
@@ -36,6 +47,7 @@ def coverage(doc, manifest, ledger, decisions):
                     assert defects, key
                 if defects:
                     affected.add(key)
+                    worst[min((d['severity'] for d in defects),key=SEVERITIES.index)]+=1
                 for problem in defects:
                     assert problem['dimension'] in CATEGORIES
                     assert problem['severity'] in ('low','medium','high','critical')
@@ -57,6 +69,16 @@ def coverage(doc, manifest, ledger, decisions):
                       success,len(affected),len({parent(k) for k in affected}),sum(problems.values()),
                       *[problems[d] for d in CATEGORIES],fixed,decisions_count['disputed'],len(gaps),
                       unresolved,len(entries)-success-fixed,advice]
+            counts=[worst[level] for level in SEVERITIES]
+            assert sum(counts)==len(affected)<=dual
+            if affected:
+                ranks[group]=tuple(n/dual for n in counts)
+            result.extend([*counts, format(len(affected)/dual,'.4f') if dual else ''])
+            results.append((group,result))
+        # Rank only groups with evidence. Ties receive the same priority.
+        priorities={key:i+1 for i,key in enumerate(sorted(set(ranks.values()), reverse=True))}
+        for group, result in results:
+            result.append(priorities.get(ranks.get(group),''))
             assert len(result) == len(headings)
             out.writerow(result)
-    tmp.replace(doc/'coverage.csv')
+    tmp.replace(doc/(filename+'.csv'))

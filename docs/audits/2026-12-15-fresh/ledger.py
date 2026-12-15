@@ -211,6 +211,7 @@ def build():
     tmp.replace(DOC/'ledger.csv')
     progress = dict(label='NEW DRAW', seed=SEED, catalogueCommit=PIN, manifestSha256=MANIFEST,
                     ledgerSha256=file_hash(DOC/'ledger.csv'), coverageSha256=file_hash(DOC/'coverage.csv'),
+                    subjectBoardSha256=file_hash(DOC/'subject-board.csv'),
                     launchLogSha256=file_hash(DOC/'launches.json'),
                     sample=SIZE, requiredIndependentReviews=SIZE*2,
                     privateRecordsAwaitingAcceptance=sum(len(r) for k,r in receipts.items() if k not in reviews),
@@ -223,7 +224,7 @@ def build():
     progress['evidenceSha256'] = {name:file_hash(DOC/name) for name in (
         'evidence.json','receipts.json','reviews.jsonl','adjudications.jsonl','decisions.jsonl',
         'iteration-checks.json','decode.json','viewport-checks.json','packets.csv','report-joins.json','example-summary.json','statistics-patterns.json',
-        'resource-checks.jsonl','edge-checks.jsonl','booklet.json','history-edges.json','scheme-footers.json','geography-patterns.json','retest-queue.csv','retest-counts.json','rejected.json') if (DOC/name).is_file()}
+        'resource-checks.jsonl','edge-checks.jsonl','booklet.json','history-edges.json','history-trims.json','scheme-footers.json','geography-patterns.json','retest-queue.csv','retest-counts.json','rejected.json') if (DOC/name).is_file()}
     progress['rejectedReviews'] = sum(len(r['receiptSha256']) for r in data('rejected.json'))
     progress['assignedWithoutReceipt'] = stats['assigned'] - sum(k not in reviews for k in receipts)
     progress['idsWithOneReceipt'] = sum(len(v)==1 and k not in reviews for k,v in receipts.items())
@@ -232,6 +233,7 @@ def build():
         manifest[k]['parent_question_id'] or k for k,v in decisions.items() if v.get('defects')})
     progress['pendingFinalRetest'] = dict(Counter(
         r['scope'] for r in table('retest-queue.csv','question_id').values() if r['final_retest']=='pending'))
+    progress['confirmedPatternCount'] = len({issue['systemic'] for r in decisions.values() for issue in r.get('defects',[])})
     progress['defectInstances'] = sum(len(r.get('defects',[])) for r in decisions.values())
     assert (progress['idsWithOneReceipt'] + progress['privatePairsAwaitingAcceptance']
             + progress['assignedWithoutReceipt'] + stats['pending'] + stats['submitted']) == SIZE

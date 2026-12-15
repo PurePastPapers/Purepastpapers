@@ -10,30 +10,34 @@ import hashlib
 import json
 import re
 import sys
+from functools import lru_cache
+from pathlib import Path
 
 LEVELS = re.compile(r'^(?:Generic Level Descriptors:?\s*)?Sections? ([A-C])(?: and ([A-C]))?\s*$', re.I)
 INDICATIVE = re.compile(r'^Section ([A-C]):? [Ii]ndicative content', re.I)
 FOOTER = re.compile(r'^PMT$')
 
-JUNE_2025_1H_SCHEME_SHA256 = 'd0d9ae833ef7e1551b0927686897dc185637b5d063f792fdb70b655f79d1b0a5'
+@lru_cache(maxsize=1)
+def indicative_borders():
+    path = Path(__file__).resolve().parents[2] / 'data/imports/history/indicative-borders.json'
+    return json.loads(path.read_text())
 
 
 def corrected_indicative_top(source_sha256, question_number, page_number, frame):
-    """Return the clean Q3 row-border crop for the checksum-verified June 2025 1H scheme.
+    """Start at a verified row border where the usual margin clips a repeated table header.
 
-    That PDF has a repeated "Question / Indicative content" table header directly
-    above Q3. The default six-point text margin begins inside that header's bottom
-    edge, leaving three rendered pixels above Q3. Starting at the row's top border
-    (87.5pt from the page top) removes only the clipped header remnant.
+    Coordinates are relative to the top of the source PDF CropBox, in points.
+    Only the first indicative region can follow the table header for this question.
     """
-    if source_sha256 != JUNE_2025_1H_SCHEME_SHA256 or str(question_number) != '3':
+    correction = indicative_borders().get(source_sha256, {}).get(str(question_number))
+    if not correction:
         return None
-    if page_number != 8:
-        raise ValueError('June 2025 1H Q3 indicative crop moved from official page 8')
-    _, oy, _, height = frame
-    if height <= 0 or 87.5 < oy or 87.5 > oy + height:
-        raise ValueError('June 2025 1H Q3 crop boundary is outside its CropBox')
-    return (87.5 - oy) / height
+    if page_number != correction['page']:
+        raise ValueError(f'Q{question_number} indicative row moved from its reviewed page')
+    height = frame[3]
+    if not 0 < correction['top_pt'] < height:
+        raise ValueError('Indicative crop boundary is outside its CropBox')
+    return correction['top_pt'] / height
 
 
 def rows_of(pdf):
@@ -115,11 +119,13 @@ def scheme_regions(path, wanted):
     with open(path, 'rb') as source:
         source_sha256 = hashlib.sha256(source.read()).hexdigest()
     for n, scheme in out.items():
-        for region in scheme['indicative']:
-            frame = next(r['frame'] for r in rows if r['page'] == region['page'] - 1)
-            top = corrected_indicative_top(source_sha256, n, region['page'], frame)
-            if top is not None:
-                region['bbox'][1] = top
+        region = scheme['indicative'][0]
+        frame = next(r['frame'] for r in rows if r['page'] == region['page'] - 1)
+        top = corrected_indicative_top(source_sha256, n, region['page'], frame)
+        if top is not None:
+            if not region['bbox'][1] <= top < region['bbox'][3]:
+                raise ValueError(f'Q{n} indicative row has moved outside the reviewed crop')
+            region['bbox'][1] = top
     missing = [n for n in wanted if n not in out]
     if missing:
         raise ValueError(f'Scheme regions missing for questions {missing}: {path}')
