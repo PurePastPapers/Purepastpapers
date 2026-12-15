@@ -19,8 +19,8 @@
     "evidenceguard",
     "freshui"
   ],
-  "newDrawLaunches": 21,
-  "cumulativeMinimum": 72,
+  "newDrawLaunches": 23,
+  "cumulativeMinimum": 74,
   "events": [
     {
       "number": 1,
@@ -388,6 +388,49 @@
         "EDX_9MA0_2024_JUNE_32_Q05_U02",
         "EDX_9MA0_2024_JUNE_32_Q05_U03"
       ]
+    },
+    {
+      "number": 22,
+      "agent": "fresh_m03b",
+      "packet": "M03",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T15:19:55+00:00",
+      "ids": [
+        "EDX_9MA0_2023_JUNE_32_Q02_U01",
+        "EDX_9MA0_2023_JUNE_32_Q04_U02",
+        "EDX_9MA0_2023_JUNE_32_Q05_U02",
+        "EDX_9MA0_2024_JUNE_32_Q01_U01",
+        "EDX_9MA0_2024_JUNE_32_Q02_U01",
+        "EDX_9MA0_2024_JUNE_32_Q04_U01",
+        "EDX_9MA0_2024_JUNE_32_Q05_U01",
+        "EDX_9MA0_2024_JUNE_32_Q05_U02",
+        "EDX_9MA0_2024_JUNE_32_Q05_U03"
+      ]
+    },
+    {
+      "number": 23,
+      "agent": "fresh_d05",
+      "packet": "D05",
+      "role": "third",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T15:27:43+00:00",
+      "ids": [
+        "AQA_7037_2023_JUNE_02_Q01_P02",
+        "AQA_7037_2023_JUNE_02_Q01_P04",
+        "AQA_7037_2023_JUNE_02_Q02_P02",
+        "AQA_7037_2023_JUNE_02_Q02_P04"
+      ]
+    }
+  ],
+  "followups": [
+    {
+      "agent": "fresh_d03",
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q04_U01",
+      "purpose": "Recheck intentional grouping against the published scoring model.",
+      "newAgent": false
     }
   ]
 }

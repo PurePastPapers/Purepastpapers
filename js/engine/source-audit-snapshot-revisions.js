@@ -2,6 +2,9 @@
 // Identities, marks and official documents match. Updated crops require both exact
 // pin hashes. Historic editable snapshots can have more than one reviewed version.
 export const sourceAuditSnapshotRevisions = {
+  // 9MA0/31 June 2024 restores the plot for 2(d) and isolates the one-mark scheme for 6(f).
+  EDX_9MA0_2024_JUNE_31_Q02_U04: [{"before":"bbd246de34631b997dbae4230d1424f8992e6c8a78f00b719203062c1f29d216","after":"ef2b8539711b76f1397e74fa405c5f01972c169713be9b19fafc922fd4a4d3ff","compatibleCrops":["38a1c55b3333f20215876409e22cdbde87e5f08dfdd6930755d0c13a9c1d130f","0f8e1f467941e4422ba91ca2f228f373dbd68ebaf9003e62252f282e2455ab61"]}],
+  EDX_9MA0_2024_JUNE_31_Q06_U03: [{"before":"bc2de273543cc53a3c62aac26fc80a3eee5a0fed9cf79d6c99baa49daeba6d65","after":"19936a5153805c94096d35e8c10a858bd2b8978bbd88b5e7bed1d3be65594f61","compatibleSchemeCrops":["d21f49f30733aaec13b19ea6775cf60bbcaba7fcb34d3e56014ca3d2bd273579","ff236848727db09526db39811f8faebe66ee79975aeef0ec8073f4b22dbfa31c"]}],
   // 9HI0/1H Section C continues after the repeated indicative content heading.
   EDX_9HI0_2018_JUNE_1H_Q05_U01: [{"before":"75422d076c50ccccf3c1f1d5f4e1638ae94592db9093608922f9e40754f1a3b8","after":"71751ca6f932d2467b9f084d98d355e1be963b148b78ad526b3c438cd9c10e27","compatibleSchemeCrops":["cabc8dc538e33deb7bb8589f11615cfa3ee8ec6ac1dc24d07a296a2d8a76193e","ef3515ddc67e35d77f0e7b3216da70513ec45b2cde554cf72762fcbb7f133678"]}],
   EDX_9HI0_2019_JUNE_1H_Q05_U01: [{"before":"a7b3041d5f36ff8750d44237b24eaf64412b0e1115b8f3f591a2bb6a9d165e3c","after":"f05df1fbc30bc752d72c80e242f4ace718167e29510038fd713046185f1b7da3","compatibleSchemeCrops":["b659a082d0dfb6f21fa7b12168860e3c7d07590ac5cc9c42413ace7b64a6c6e1","c40279ca3ef3c09a394dd0bc0396dff8c0f8bc81872a002887125c3d37e64e66"]}],

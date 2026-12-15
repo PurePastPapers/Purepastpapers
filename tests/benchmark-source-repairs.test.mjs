@@ -101,7 +101,29 @@ test('9HI0/1H Section C keeps level descriptors and both pages of the final indi
   }
 });
 
+test('9MA0/31 June 2024 shows the page 6 scatter diagram before the improved model in 2(d)', () => {
+  const { question, assets } = fixture('maths', 'EDX_9MA0_2024_JUNE_31', 'Q02_U04');
+  assert.equal(question.part_label, '(d)');
+  const regions = question.provenance.context_regions;
+  assert.deepEqual(regions.map(r => r.page), [6, 6, 6]);
+  assert.deepEqual(regions[1].bbox, [0.068, 0.364, 0.868, 0.73]);
+  assert.ok(regions[0].bbox[3] < regions[1].bbox[1] && regions[1].bbox[3] < regions[2].bbox[1]);
+  assert.equal(assets['Q02_U04_context.webp'].sha256, 'e8f632d1890492f03dc7074666c7ca9bb55c8d3da3eb9f77da53a529bcd6b629');
+});
+
+test('9MA0/31 June 2024 keeps the row and marking note for 6(f) without the 11-mark total and footer page', () => {
+  const { question, assets } = fixture('maths', 'EDX_9MA0_2024_JUNE_31', 'Q06_U03');
+  assert.equal(question.part_label, '(f)');
+  assert.deepEqual(question.provenance.part_scheme_regions, [
+    { page: 11, bbox: [0.041986, 0.45825, 0.958014, 0.5057] },
+    { page: 11, bbox: [0.041986, 0.919076, 0.958014, 0.947591] },
+  ]);
+  assert.equal(assets['Q06_U03_scheme.webp'].sha256, '6af77251791ec7a6ae747403ccabbc12d6d99f79996aadb5252583798dd1307b');
+});
+
 for (const [bank, paper, part, maxMarks, versions] of [
+  ['maths', 'EDX_9MA0_2024_JUNE_31', 'Q02_U04', 1, 1],
+  ['maths', 'EDX_9MA0_2024_JUNE_31', 'Q06_U03', 1, 1],
   ...historyContinuations.map(([paper]) => ['history', paper, 'Q05_U01', 20, 1]),
   ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01', 3, 1],
   ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U03', 6, 1],
