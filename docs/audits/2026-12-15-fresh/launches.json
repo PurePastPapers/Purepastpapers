@@ -19,8 +19,8 @@
     "evidenceguard",
     "freshui"
   ],
-  "newDrawLaunches": 51,
-  "cumulativeMinimum": 102,
+  "newDrawLaunches": 54,
+  "cumulativeMinimum": 105,
   "events": [
     {
       "number": 1,
@@ -896,6 +896,66 @@
       "logged": "2026-12-15T17:04:22+00:00",
       "ids": [
         "EDX_9BN0_2018_JUNE_03_Q05_U01"
+      ]
+    },
+    {
+      "number": 52,
+      "agent": "fresh_m04a",
+      "packet": "M04",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T17:08:28+00:00",
+      "ids": [
+        "EDX_9MA0_2018_JUNE_02_Q08_U02",
+        "EDX_9MA0_2018_JUNE_02_Q10_U02",
+        "EDX_9MA0_2019_JUNE_31_Q03_U03",
+        "EDX_9MA0_2021_NOVEMBER_31_Q06_U01",
+        "EDX_9MA0_2024_JUNE_02_Q15_U01",
+        "EDX_9MA0_2025_JUNE_01_Q01_U01",
+        "EDX_9MA0_2025_JUNE_01_Q01_U02",
+        "EDX_9MA0_2025_JUNE_01_Q14_U01",
+        "EDX_9MA0_2025_JUNE_31_Q06_U01"
+      ]
+    },
+    {
+      "number": 53,
+      "agent": "fresh_m04b",
+      "packet": "M04",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T17:14:16+00:00",
+      "ids": [
+        "EDX_9MA0_2018_JUNE_02_Q08_U02",
+        "EDX_9MA0_2018_JUNE_02_Q10_U02",
+        "EDX_9MA0_2019_JUNE_31_Q03_U03",
+        "EDX_9MA0_2021_NOVEMBER_31_Q06_U01",
+        "EDX_9MA0_2024_JUNE_02_Q15_U01",
+        "EDX_9MA0_2025_JUNE_01_Q01_U01",
+        "EDX_9MA0_2025_JUNE_01_Q01_U02",
+        "EDX_9MA0_2025_JUNE_01_Q14_U01",
+        "EDX_9MA0_2025_JUNE_31_Q06_U01"
+      ]
+    },
+    {
+      "number": 54,
+      "agent": "fresh_m05a",
+      "packet": "M05_1",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T17:15:56+00:00",
+      "ids": [
+        "EDX_9MA0_2023_JUNE_01_Q01_U01",
+        "EDX_9MA0_2023_JUNE_01_Q02_U02",
+        "EDX_9MA0_2023_JUNE_01_Q05_U01",
+        "EDX_9MA0_2023_JUNE_01_Q05_U02",
+        "EDX_9MA0_2023_JUNE_01_Q07_U02",
+        "EDX_9MA0_2023_JUNE_01_Q07_U03",
+        "EDX_9MA0_2023_JUNE_01_Q07_U04",
+        "EDX_9MA0_2023_JUNE_01_Q08_U01",
+        "EDX_9MA0_2023_JUNE_01_Q08_U02"
       ]
     }
   ],
