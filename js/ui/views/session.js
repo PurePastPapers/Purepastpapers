@@ -17,18 +17,19 @@ import { assessmentResourceLinks, practiceFormulaeLinks, synergyPracticeResource
 import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
-import { ANSWER_MIN, observeQuestionLayouts, placeQuestion, tidyQuestionImages } from '../question-fit.js?v=paper-ink-1';
-import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1';
+import { choiceOnlyAnswer, isChoiceOnly, isChoiceQuestion as isChoice, writtenAnswer } from '../answer-editor.js?v=1';
+import { observeQuestionLayouts, tidyQuestionImages } from '../question-fit.js?v=paper-ink-1';
+import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1-answer-editor-1';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retrySession, startTimer } from '../../data/sessions.js';
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
-import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
+import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3-whole-test-1';
 import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
-import { createSessionInk } from '../session-ink.js?v=paper-ink-1';
+import { createSessionInk } from '../session-ink.js?v=paper-ink-1-answer-editor-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
 import { MAX_SCRIPT_PAGES, filesToPages, loadPaperAnswer, paperMarkingImage, savePaperAnswer, scriptKey, scriptPagesFor } from '../../data/paper-answers.js?v=paper-scripts-1';
@@ -120,17 +121,16 @@ export async function mount(element, context) {
   // Multiple-choice questions, as the question bank records them. Their choices are printed in
   // the question itself; the student types the letter, and any handwriting is working space.
   // A question is never treated as multiple choice from its wording or its marks alone.
-  const isChoice = (question) => question.multiple_choice === true || question.question_type === 'multiple_choice';
   /** The answer box for a multiple-choice question: the choice, then working space below it. */
   const choiceAnswer = (question, { label, title = false } = {}) => {
     const id = question.question_id;
-    const working = question.marks > 1;
+    if (isChoiceOnly(question)) return choiceOnlyAnswer(question, session.answers[id], label);
     return html`<label class="field answer-choice">
-        <span class="${title ? 'card__title row row--between' : 'field__label'}">Your choice${working ? ' and working' : ''} ${title ? zoomButton('answer box') : ''}</span>
+        <span class="${title ? 'card__title row row--between' : 'field__label'}">Your choice and working ${title ? zoomButton('answer box') : ''}</span>
         ${title && !api.isSignedIn() ? html`<span class="hand">guest answers are temporary</span>` : ''}
-        <textarea class="textarea answer-choice__box${working ? '' : ' answer-choice__box--short'}" data-answer="${id}" rows="${working ? 3 : 1}" aria-label="Your choice for ${label}" placeholder="${working ? 'The letter you chose, then any working' : 'The letter you chose, for example B'}">${session.answers[id] || ''}</textarea>
+        <textarea class="textarea answer-choice__box" data-answer="${id}" rows="3" aria-label="Your choice for ${label}" placeholder="The letter you chose, then any working">${session.answers[id] || ''}</textarea>
       </label>
-      ${ink.controls(id, { working: true, auto: working })}`;
+      ${ink.controls(id, { working: true, auto: true, marks: question.marks })}`;
   };
 
   const paperPdf = isSafeUrl(paper?.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
@@ -355,6 +355,7 @@ export async function mount(element, context) {
     state.capture = null;
     state.snapshot = null;
     state.phase = message ? 'error' : 'ready';
+    delete state.outcome;
     if (message) state.message = message;
     else delete state.message;
     refreshAiPanel(questionId);
@@ -451,7 +452,7 @@ export async function mount(element, context) {
     if ((sessionPrerequisite(question)?.joules ?? null) !== (capture.prerequisite?.joules ?? null)) return false;
     if (capture.source === 'typed') {
       const answer = session.answers[question.question_id] || '';
-      return answer === capture.answerText && await hashRevision(answer) === capture.revision;
+      return answer === capture.answerText;
     }
     if (capture.source === 'paper') return Boolean(capture.snapshot) && script?.revision === capture.snapshot.revision && paperPresent(question);
     return Boolean(capture.snapshot) && await ink.isCurrent(capture.snapshot);
@@ -465,7 +466,7 @@ export async function mount(element, context) {
     const source = answerSource(question);
     if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
     if (answerSources(question).length > 1 && !state.source) return toast('Choose which answer to mark.', { type: 'info' });
-    if (batch && (source !== 'typed' || session.marks[questionId] != null)) return;
+    if (batch && (!['typed', 'ink'].includes(source) || session.marks[questionId] != null)) return;
     state.pending = true;
     if (!sameAiState(questionId, state)) return;
     const accountId = api.cloudAccountId();
@@ -475,6 +476,7 @@ export async function mount(element, context) {
     state.source = source;
     state.phase = 'requesting';
     delete state.message;
+    delete state.outcome;
     refreshAiPanel(questionId, { follow: !batch });
     let outcome;
     try {
@@ -490,7 +492,7 @@ export async function mount(element, context) {
         const result = await requestAiMarking({
           action: 'score', questionId: aiPart(question), attemptId, revision: `${session.started_at}:${revision}`, answerText,
           ...(prerequisite ? { prerequisite } : {}),
-        }, prerequisite ? { owner: accountId } : undefined);
+        }, { owner: accountId });
         const current = await aiStateIsCurrent(question, state, capture);
         if (!sameAiState(questionId, state)) return;
         if (!current) return invalidateAi(questionId, 'Your answer or account changed. Request a new suggestion.');
@@ -514,12 +516,13 @@ export async function mount(element, context) {
       } else {
         const snapshot = await ink.snapshot(questionId);
         if (!sameAiState(questionId, state)) return;
-        if (state.token !== token || api.cloudAccountId() !== accountId || session.session_id !== sessionId || !await ink.isCurrent(snapshot)) {
+        if (state.token !== token || api.cloudAccountId() !== accountId || session.session_id !== sessionId) {
           return invalidateAi(questionId, 'Your handwriting changed. Request a new suggestion.');
         }
         state.snapshot = snapshot;
         state.phase = 'confirm-image';
         state.pending = false;
+        if (batch) return scoreAiHandwriting(questionId, batch);
         refreshAiPanel(questionId);
         return;
       }
@@ -530,11 +533,12 @@ export async function mount(element, context) {
       outcome = 'failed';
     }
     state.pending = false;
+    state.outcome = outcome;
     refreshAiPanel(questionId, { follow: !batch });
     return outcome;
   }
 
-  async function scoreAiHandwriting(questionId) {
+  async function scoreAiHandwriting(questionId, batch = null) {
     const question = bundle.questionsById.get(questionId);
     const state = question && aiState(question);
     if (!question || !state || state.phase !== 'confirm-image' || !state.snapshot || state.pending) return;
@@ -546,7 +550,7 @@ export async function mount(element, context) {
     const isActive = () => sameAiState(questionId, state) && state.token === capture.token;
     state.pending = true;
     state.phase = 'scoring';
-    refreshAiPanel(questionId);
+    refreshAiPanel(questionId, { follow: !batch });
     try {
       const ready = await aiStateIsCurrent(question, state, capture);
       if (!isActive()) return;
@@ -555,19 +559,22 @@ export async function mount(element, context) {
         action: 'score', questionId: aiPart(question), attemptId: capture.attemptId,
         revision: `${session.started_at}:${capture.source === 'paper' ? `paper-${snapshot.revision}` : snapshot.revision}`, image: snapshot.image,
         ...(capture.prerequisite ? { prerequisite: capture.prerequisite } : {}),
-      }, capture.prerequisite ? { owner: capture.accountId } : undefined);
+      }, { owner: capture.accountId });
       const current = await aiStateIsCurrent(question, state, capture);
       if (!isActive()) return;
       if (!current) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new suggestion.');
       state.capture = capture;
-      applyMarkingResult(question, state, result);
+      state.outcome = applyMarkingResult(question, state, result) ? 'marked'
+        : result.status === 'marked' ? 'abstained' : result.status;
     } catch (error) {
       if (!isActive()) return;
       state.phase = 'error';
       state.message = error?.message || aiFailureMessage('failed');
+      state.outcome = 'failed';
     }
     state.pending = false;
-    refreshAiPanel(questionId);
+    refreshAiPanel(questionId, { follow: !batch });
+    return state.outcome;
   }
 
   function writePickerValue(questionId, value) {
@@ -660,51 +667,66 @@ export async function mount(element, context) {
   }
 
   const aiBatchEligible = !wholePaper && ['custom_test', 'full_paper'].includes(session.kind);
-  const aiBatchSupported = () => questions.filter(question => aiEligible(question) && aiMarkingCoverage(aiCatalogue?.result, question));
-  const aiBatchUnmarked = () => aiBatchSupported().filter(question => {
-    const state = aiState(question);
-    return session.marks[question.question_id] == null && !state.pending && !['result', 'accepted'].includes(state.phase);
-  });
-  const aiBatchPending = () => aiBatchUnmarked().filter(question => {
+  const showAiBatch = () => aiBatchEligible && aiCatalogue?.result?.entitled && Boolean(api.cloudAccountId());
+
+  function aiBatchItem(question) {
     const id = question.question_id;
-    return ['ready', 'error'].includes(aiState(question).phase)
-      && answerSource(question) === 'typed' && session.answers[id].length <= aiMarkingAnswerLimit(question)
-      && !aiMarkingCoverage(aiCatalogue.result, question)?.requiresAnswerImage;
-  });
-  const aiBatchHandwritten = () => aiBatchUnmarked().filter(question => (inkPresent(question) || paperPresent(question)) && answerSource(question) !== 'typed');
-  const aiBatchResults = () => questions.filter(question => {
-    const state = aiMarking.get(question.question_id);
-    return state?.suggestion && ['result', 'accepted'].includes(state.phase);
-  });
+    const state = aiMarking.get(id);
+    if (state?.suggestion && ['result', 'accepted'].includes(state.phase)) return { status: 'scored' };
+    if (session.marks[id] != null) return { status: 'skip', note: 'Already marked' };
+    const coverage = aiEligible(question) && aiMarkingCoverage(aiCatalogue?.result, question);
+    if (!coverage) return { status: 'skip', note: aiMarkingUnavailableReason(question) };
+    const sources = answerSources(question);
+    if (!sources.length) return { status: 'skip', note: 'No answer' };
+    const source = answerSource(question);
+    if (!source) return { status: 'skip', note: 'Choose which answer to mark below' };
+    if (source === 'paper') return { status: 'skip', note: 'Preview the tagged script pages before sending them below' };
+    if (source === 'typed' && coverage.requiresAnswerImage) return { status: 'skip', note: 'This question needs a handwritten answer' };
+    if (source === 'typed' && session.answers[id].length > aiMarkingAnswerLimit(question)) return { status: 'skip', note: 'Typed answer is too long for AI marking' };
+    if (state?.pending) return { status: 'working' };
+    if (state?.phase === 'confirm-image') return { status: 'skip', note: 'Confirm the open handwriting preview below' };
+    if (state?.phase === 'error' && state.outcome) {
+      const status = ['abstained', 'unavailable', 'quota'].includes(state.outcome) ? 'skip' : 'retry';
+      return { status, note: state.message };
+    }
+    return { status: 'ready', source };
+  }
+
+  const aiBatchResults = () => questions.filter(question => aiBatchItem(question).status === 'scored');
   const aiBatchUnapplied = () => aiBatchResults().filter(question => {
     const id = question.question_id;
     return aiMarking.get(id).phase === 'result' && session.marks[id] == null;
   });
 
   function aiBatchContents() {
-    const supported = aiBatchSupported();
-    if (!supported.length) return '';
-    const manuallyMarked = questions.length - supported.length;
-    const pending = aiBatchPending();
-    const handwritten = aiBatchHandwritten();
-    const scored = aiBatchResults();
+    if (!showAiBatch()) return '';
+    const parts = questions.map(question => ({ question, ...aiBatchItem(question) }));
+    const ready = parts.filter(part => part.status === 'ready');
+    const failed = parts.filter(part => part.status === 'retry');
+    const notes = parts.filter(part => part.note);
+    const scored = parts.filter(part => part.status === 'scored').map(part => part.question);
     const unapplied = aiBatchUnapplied();
     const awarded = scored.reduce((total, question) => total + aiMarking.get(question.question_id).suggestion.marks, 0);
     const scoredMax = scored.reduce((total, question) => total + question.marks, 0);
-    const attemptMax = sum(questions, question => question.marks);
+    const attemptMax = Math.max(sum(questions, question => question.marks), session.total_marks || 0);
+    const partial = scored.length < questions.length || scoredMax < attemptMax;
     const running = Boolean(aiBatch?.running);
+    const scoring = running && aiBatch.stage === 'marking';
     return html`<div class="ai-marking__head"><h2 class="h2 ai-marking__title">AI marking</h2><span class="tag ai-marking__beta">BETA</span></div>
-      ${manuallyMarked ? html`<p class="small muted">${plural(manuallyMarked, 'part')} require self-marking because compatible official evidence is unavailable.</p>` : ''}
-      ${pending.length || handwritten.length ? aiMarkingIntro(aiCatalogue?.result?.privacyUrl, { batch: Boolean(pending.length) }) : ''}
-      ${pending.length || handwritten.length || running && aiBatch?.stage === 'marking' ? html`<div class="row row--tight">
-        ${pending.length || running && aiBatch?.stage === 'marking' ? html`<button type="button" class="btn btn--primary" data-ai-batch-start ${running ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${aiBatch?.stage === 'marking' && running ? 'Marking answers…' : 'Mark typed answers with AI'}</button>` : ''}
-        ${handwritten.length ? html`<button type="button" class="btn ${pending.length ? '' : 'btn--primary'}" data-ai-batch-ink="${handwritten[0].question_id}" ${running ? 'disabled' : ''}>Review handwriting · ${numberOf(handwritten[0])}</button>` : ''}
+      ${ready.length || failed.length ? aiMarkingIntro(aiCatalogue.result.privacyUrl, { batch: true }) : ''}
+      ${ready.length || failed.length || scoring ? html`<div class="row row--tight">
+        ${ready.length || scoring ? html`<button type="button" class="btn btn--primary" data-ai-batch-start ${running ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${scoring ? 'Marking answers…' : aiBatch ? 'Mark remaining answers with AI' : 'Mark whole test with AI'}</button>` : ''}
+        ${!running && failed.length ? html`<button type="button" class="btn ${ready.length ? '' : 'btn--primary'}" data-ai-batch-retry>Retry failed answers</button>` : ''}
+        ${scoring ? html`<button type="button" class="btn" data-ai-batch-stop ${aiBatch.cancelled ? 'disabled' : ''}>Stop after current answers</button>` : ''}
       </div>` : ''}
-      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (pending.length ? `${plural(pending.length, 'typed answer')} ready for AI marking.` : !scored.length && !handwritten.length ? 'No answers are ready for AI marking. You can enter your marks below.' : '')}</p>
-      ${handwritten.length ? html`<p class="small muted">${plural(handwritten.length, 'handwritten answer')} to review. Check each image before sending it for marking.</p>` : ''}
+      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (ready.length ? `${plural(ready.length, 'answer')} ready to mark.` : 'You can enter your marks below.')}</p>
+      ${notes.length ? html`<details class="fold" data-ai-batch-notes>
+        <summary>${plural(notes.length, 'answer')} to check</summary>
+        <ul>${notes.map(({ question, note }) => html`<li>${numberOf(question)} · ${note}</li>`)}</ul>
+      </details>` : ''}
       ${scored.length ? html`<div class="ai-marking__result">
-        <p class="ai-marking__mark">Suggested total: ${awarded} out of ${scoredMax}<span class="ai-marking__band"> · ${plural(scored.length, 'answer')}</span></p>
-        ${scoredMax < attemptMax ? html`<p class="small muted">AI covered ${scoredMax} of ${attemptMax} possible marks. Enter any remaining marks below.</p>` : ''}
+        <p class="ai-marking__mark">${partial ? 'Partial suggested total' : 'Suggested total'}: ${awarded} out of ${scoredMax}<span class="ai-marking__band"> · ${plural(scored.length, 'answer')}</span></p>
+        ${partial ? html`<p class="small muted">AI covered ${scoredMax} of ${attemptMax} possible marks. Enter any remaining marks below.</p>` : ''}
         ${scored.map(question => {
           const suggestion = aiMarking.get(question.question_id).suggestion;
           const full = suggestion.marks >= question.marks;
@@ -721,10 +743,12 @@ export async function mount(element, context) {
   function refreshAiBatch() {
     const panel = element.querySelector('[data-ai-batch]');
     if (!panel) return;
-    const contents = aiBatchContents();
     const active = panel.contains(document.activeElement);
-    panel.hidden = !aiBatchSupported().length;
-    setHtml(panel, contents);
+    const notesOpen = panel.querySelector('[data-ai-batch-notes]')?.open;
+    panel.hidden = !showAiBatch();
+    setHtml(panel, aiBatchContents());
+    const notes = panel.querySelector('[data-ai-batch-notes]');
+    if (notes && notesOpen) notes.open = true;
     if (active) panel.querySelector('[role="status"]')?.focus({ preventScroll: true });
     const save = element.querySelector('[data-save-results]');
     if (save) save.disabled = Boolean(aiBatch?.running);
@@ -733,33 +757,38 @@ export async function mount(element, context) {
   const currentAiBatch = batch => aiBatch === batch && element.isConnected && session.status === 'marking'
     && session.started_at === batch.startedAt && api.cloudAccountId() === batch.accountId;
 
-  async function runAiBatch() {
-    if (!aiBatchEligible || session.status !== 'marking' || aiBatch?.running) return;
-    const candidates = aiBatchPending();
+  async function runAiBatch(event, button) {
+    if (!showAiBatch() || session.status !== 'marking' || aiBatch?.running) return;
+    const retry = button.hasAttribute('data-ai-batch-retry');
+    const candidates = questions.filter(question => aiBatchItem(question).status === (retry ? 'retry' : 'ready'));
     if (!candidates.length) return;
     const batch = { running: true, stage: 'marking', accountId: api.cloudAccountId(), startedAt: session.started_at };
     aiBatch = batch;
-    refreshAiBatch();
-    try {
-      let needsReview = 0;
-      for (const [index, question] of candidates.entries()) {
-        if (!currentAiBatch(batch)) return;
-        batch.message = `Checking answer ${index + 1} of ${candidates.length} · ${numberOf(question)}`;
-        refreshAiBatch();
+    const total = candidates.length;
+    let next = 0;
+    let checked = 0;
+    let quota = false;
+    const progress = () => {
+      batch.message = `${batch.cancelled ? 'Stopping. ' : ''}${checked} of ${total} answers checked.`;
+      refreshAiBatch();
+    };
+    progress();
+    async function worker() {
+      while (currentAiBatch(batch) && !batch.cancelled && !quota && next < total) {
+        const question = candidates[next++];
         const outcome = await submitAiMark(question.question_id, batch);
-        if (outcome === 'marked' || !outcome) continue;
-        if (outcome === 'abstained' || outcome === 'unavailable') {
-          needsReview++;
-          continue;
-        }
-        batch.message = outcome === 'quota'
-          ? 'You reached the AI marking limit. Review the suggestions below and use the mark schemes for the remaining answers.'
-          : 'AI marking paused. Review any suggestions below or try the remaining answers again.';
-        return;
+        if (!currentAiBatch(batch)) return;
+        checked++;
+        if (outcome === 'quota') quota = true;
+        progress();
       }
-      batch.message = needsReview
-        ? `AI finished. ${plural(needsReview, 'answer')} still need${needsReview === 1 ? 's' : ''} a mark. Check the details below.`
-        : 'AI marking finished. Review the suggested marks below.';
+    }
+    try {
+      // Each submission goes through the same authenticated score and meter as an individual mark.
+      await Promise.all([worker(), worker()]);
+      batch.message = quota ? 'The AI marking limit was reached. You can self-mark the remaining answers.'
+        : batch.cancelled ? `Stopped after checking ${checked} of ${total} answers. Review the suggestions or mark the remaining answers.`
+          : `Checked ${checked} of ${total} answers. Review the suggestions and any answers still to check.`;
     } finally {
       batch.running = false;
       if (currentAiBatch(batch)) refreshAiBatch();
@@ -839,7 +868,7 @@ export async function mount(element, context) {
         ${eachPalette(position)}
         ${paused()
           ? pausedPanel()
-          : html`<div class="runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : 'data-qfit'}>
+          : html`<div class="runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : html`data-qlayout="below"`}>
         <article class="card ruled tilt-1 qview" data-zoom-src="Question ${questions.length > 1 ? position + 1 : question.question_number}">
           <i class="tape tape--c" aria-hidden="true"></i>
           <header class="qview__head">
@@ -871,12 +900,9 @@ export async function mount(element, context) {
         <section class="card ruled tilt-3 answer-card${isChoice(question) ? ' answer-card--choice' : ''}" data-zoom-src="Your answer">
           <i class="tape tape--c" aria-hidden="true"></i>
           ${isChoice(question) ? choiceAnswer(question, { label: numberOf(question), title: true }) : html`
-          ${ink.controls(id, { auto: true })}
-          <label class="field">
-            <span class="card__title row row--between">Your answer <span class="muted">(optional)</span> ${zoomButton('answer box')}</span>
-            ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
-            <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${numberOf(question)}" placeholder="Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
-          </label>`}
+          ${ink.controls(id, { auto: true, marks: question.marks })}
+          ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
+          ${writtenAnswer({ question, value: session.answers[id], accessibleLabel: `Your answer to ${numberOf(question)}` })}`}
         </section>
         </div>
         </div>
@@ -951,9 +977,9 @@ export async function mount(element, context) {
             ${scheme ? answerBlock(part) : ''}
             ${scheme
               ? html`${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
-              : isChoice(part) ? choiceAnswer(part, { label: numberOf(part) }) : html`${ink.controls(part.question_id, { auto: true })}
-                <label class="field"><span class="field__label">Your answer to ${label}</span>
-                  <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>`}
+              : isChoice(part) ? choiceAnswer(part, { label: numberOf(part) }) : html`${ink.controls(part.question_id, { auto: true, marks: part.marks })}
+                ${writtenAnswer({ question: part, value: session.answers[part.question_id], label: `Your answer to ${label}`,
+                  accessibleLabel: `Your answer to ${numberOf(part)}`, placeholder })}`}
           </section>`;
         })}
         ${linkedReferences(entry)}
@@ -984,7 +1010,7 @@ export async function mount(element, context) {
               ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
               ${practiceFormulaeLinks(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
               ${synergyPracticeResourcePanel(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
-              ${linkedParts(item, { scheme: revealed && each })}
+              ${linkedParts(item, { scheme: revealed && each, fit: !revealed })}
               ${revealed && each ? reportFold({ key: id, units: item.questions, paper: bundle.papersById.get(item.questions[0].paper_id), group: item.questions.length > 1 }) : ''}
               ${revealed && each ? aiMarkingNote() : ''}
             </article>`}
@@ -1089,7 +1115,7 @@ export async function mount(element, context) {
                 }
                 return html`<section class="runner__item" data-item="${position}" id="runner-q${position + 1}" aria-label="${label}">
                   ${section}
-                  <div class="runner__grid">
+                  <div class="runner__grid" data-qlayout="below">
                     <article class="card ruled qview" data-zoom-src="${label}">
                       <i class="tape tape--c" aria-hidden="true"></i>
                       <header class="qview__head">
@@ -1106,12 +1132,9 @@ export async function mount(element, context) {
                       <section class="card ruled answer-card${isChoice(question) ? ' answer-card--choice' : ''}" data-zoom-src="Your answer · ${label.toLowerCase()}">
                         <i class="tape tape--c" aria-hidden="true"></i>
                         ${isChoice(question) ? choiceAnswer(question, { label, title: true }) : html`
-                        ${ink.controls(id, { auto: true })}
-                        <label class="field">
-                          <span class="card__title row row--between">Your answer ${zoomButton('answer box')}</span>
-                          ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
-                          <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${label}" placeholder="Optional. Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
-                        </label>`}
+                        ${ink.controls(id, { auto: true, marks: question.marks })}
+                        ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
+                        ${writtenAnswer({ question, value: session.answers[id], accessibleLabel: `Your answer to ${label}` })}`}
                       </section>
                       ${flagButton(id)}
                     </div>
@@ -1140,44 +1163,15 @@ export async function mount(element, context) {
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - topOffset(), behavior });
   }
 
-  // Answer box below short questions and beside long ones, each question sized to fit one
-  // screen (js/ui/question-fit.js). Scrolling papers fit every item; one-at-a-time runners
-  // fit the current question above the pinned footer.
+  // Strip spare printed answer lines without moving an editor while the pupil is using it.
   let layoutObserver;
   function fitQuestions() {
     layoutObserver?.disconnect();
-    // Tablet browser chrome and the on-screen keyboard change the viewport height
-    // during an answer. Use the responsive CSS layout so they cannot rearrange the editor:
-    // on a tablet the answer always follows its question (css/pages.css). Only the printed
-    // answer lines are taken out of the question crops, never while the pen is down, and the
-    // writing area keeps its place on screen when the question above it gets shorter.
-    if (window.matchMedia('(any-pointer: coarse)').matches) {
-      const bodies = $$('[data-fit], [data-question-flow]', element);
-      const strokes = inkStrokeCount();
-      const tidy = body => tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
-      if (scrollMode) layoutObserver = observeQuestionLayouts(bodies, tidy);
-      else bodies.forEach(tidy);
-      return;
-    }
-    if (scrollMode) {
-      layoutObserver = observeQuestionLayouts($$('.runner__grid', element), grid => placeQuestion(grid, {
-        body: $('[data-fit]', grid),
-        card: $('.qview', grid),
-        available: () => window.innerHeight - topOffset() - 16,
-        answer: ANSWER_MIN + 22 + 46, // gap, then the flag button under the answer card
-      }));
-      return;
-    }
-    const grid = $('.runner__grid[data-qfit]', element);
-    if (!grid) return Promise.resolve();
-    const footer = $('.runner__nav', element);
-    return placeQuestion(grid, {
-      body: $('[data-fit]', grid),
-      card: $('.qview', grid),
-      available: () => window.innerHeight - (grid.getBoundingClientRect().top + window.scrollY) - (footer ? footer.offsetHeight + 28 : 24),
-      answer: ANSWER_MIN + 28,
-      isCurrent: () => grid.hasAttribute('data-qfit'),
-    });
+    const bodies = $$('[data-fit], [data-question-flow]', element);
+    const strokes = inkStrokeCount();
+    const tidy = body => tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
+    if (scrollMode) layoutObserver = observeQuestionLayouts(bodies, tidy);
+    else bodies.forEach(tidy);
   }
 
   // The number row follows the question in view, and remembers it for when the student returns.
@@ -1263,7 +1257,7 @@ export async function mount(element, context) {
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
         </header>
         ${fullPaper ? scriptCard(script, { busy: scriptBusy, tagged: !wholePaper }) : ''}
-        ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${aiBatchSupported().length ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
+        ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${showAiBatch() ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${wholePaper
           ? html`<section class="card ruled stack mark-step">
               <i class="tape tape--c" aria-hidden="true"></i>
@@ -1753,14 +1747,13 @@ export async function mount(element, context) {
       drawRun(updates);
       const side = $('.runner__side', grid);
       grid.classList.toggle('runner__grid--compare', opening);
-      grid.toggleAttribute('data-qfit', !opening);
       if (opening) {
         delete grid.dataset.qlayout;
-        grid.style.removeProperty('--qfit-room');
         side.prepend($('.qview--scheme', updates), $('[data-run-scheme-marks]', updates));
       } else {
         $('.qview--scheme', side)?.remove();
         $('[data-run-scheme-marks]', side)?.remove();
+        grid.dataset.qlayout = 'below';
         fitQuestions();
       }
       $('.runner__nav--pinned', element).replaceWith($('.runner__nav--pinned', updates));
@@ -1814,15 +1807,13 @@ export async function mount(element, context) {
   });
 
   on(element, 'click', '[data-ai-catalogue-retry]', () => { void startCapabilityChecks(true); });
-  on(element, 'click', '[data-ai-batch-start]', runAiBatch);
+  on(element, 'click', '[data-ai-batch-start], [data-ai-batch-retry]', runAiBatch);
   on(element, 'click', '[data-ai-batch-apply]', applyAiBatch);
-  on(element, 'click', '[data-ai-batch-ink]', (event, button) => {
-    if (aiBatch?.running) return;
-    const panel = element.querySelector(`[data-ai-panel="${CSS.escape(button.dataset.aiBatchInk)}"]`);
-    const target = panel?.querySelector('[data-ai-score], [data-ai-mark]:enabled')
-      || panel?.querySelector('[data-ai-source][value="ink"]');
-    target?.focus();
-    target?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  on(element, 'click', '[data-ai-batch-stop]', () => {
+    if (!aiBatch?.running || aiBatch.stage !== 'marking') return;
+    aiBatch.cancelled = true;
+    aiBatch.message = 'Finishing the answers already being checked…';
+    refreshAiBatch();
   });
   on(element, 'click', '[data-ai-mark]', async (event, button) => { await submitAiMark(button.dataset.aiMark); refreshAiBatch(); });
   on(element, 'click', '[data-ai-score]', async (event, button) => { if (!aiBatch?.running) await scoreAiHandwriting(button.dataset.aiScore); refreshAiBatch(); });

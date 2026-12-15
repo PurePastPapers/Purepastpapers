@@ -22,14 +22,16 @@ import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, me
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { placeQuestion } from '../question-fit.js';
+import { tidyQuestionImages } from '../question-fit.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
-import { createSessionInk } from '../session-ink.js?v=paper-ink-1';
+import { createSessionInk } from '../session-ink.js?v=paper-ink-1-answer-editor-1';
 import { loadStudent } from '../student.js';
 import { subjectColour, tintPage } from '../subject-colours.js';
 import { banner, emptyState, loadingBlock, openModal, pageHead, subjectName } from '../ui.js';
 import { zoomButton } from '../zoom.js';
+import { choiceOnlyAnswer, isChoiceOnly, writtenAnswer } from '../answer-editor.js?v=1';
+import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1-answer-editor-1';
 import { dueMessage, examkiHomeScreen, examkiSubjectScreen } from './examki-home.js';
 
 const FOCUS_KEY = 'ppp:examki-focus';
@@ -141,14 +143,9 @@ export async function mount(element, context) {
 
   const fitGrids = () => {
     if (!viewActive || !element.isConnected || !study || stage !== 'answer') return;
-    for (const grid of $$('[data-qfit]', element)) {
-      void placeQuestion(grid, {
-        body: $('[data-fit]', grid),
-        card: $('.qview', grid),
-        side: $('.runner__side', grid),
-        available: () => Math.max(360, window.innerHeight - 190),
-        isCurrent: () => current() && study && stage === 'answer',
-      });
+    const strokes = inkStrokeCount();
+    for (const body of $$('[data-fit]', element)) {
+      void tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
     }
   };
   const scheduleFit = debounce(fitGrids, 80);
@@ -541,7 +538,7 @@ export async function mount(element, context) {
     const answerLabel = question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
     const compare = stage !== 'answer';
 
-    return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : 'data-qfit'} aria-label="${label}">
+    return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : html`data-qlayout="below"`} aria-label="${label}">
       <article class="card ruled tilt-1 qview" data-zoom-src="${label}">
         <i class="tape tape--c" aria-hidden="true"></i>
         <header class="qview__head">
@@ -572,11 +569,9 @@ export async function mount(element, context) {
         </section>`
           : html`<section class="card ruled tilt-3 answer-card" data-zoom-src="Your answer">
           <i class="tape tape--c" aria-hidden="true"></i>
-          ${ink.controls(id)}
-          <label class="field">
-            <span class="card__title row row--between">${answerLabel} ${zoomButton('answer box')}</span>
-            <textarea class="textarea" rows="5" data-answer="${id}" spellcheck="false" placeholder="Type your working here, or answer on paper.">${answer}</textarea>
-          </label>
+          ${isChoiceOnly(part) ? choiceOnlyAnswer(part, answer, heading) : html`
+            ${ink.controls(id, { auto: true, marks: part.marks })}
+            ${writtenAnswer({ question: part, value: answer, label: answerLabel })}`}
         </section>`}
       </div>
     </section>`;

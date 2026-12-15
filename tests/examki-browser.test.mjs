@@ -350,7 +350,10 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
   assert.equal(state.writes.length, 1);
   await page.getByRole('button', { name: 'Next question' }).click();
   await page.getByText('An unrelated option.').waitFor();
-  assert.equal(await page.locator('.ink-editor__canvas').count(), 0);
+  const undo = page.getByRole('button', { name: 'Undo', exact: true });
+  await undo.waitFor();
+  assert.equal(await undo.isEnabled(), false, 'the next answer remembers Pencil mode and starts with a blank sheet');
+  await page.getByRole('button', { name: 'Use keyboard' }).click();
   assert.equal(await page.locator('textarea').inputValue(), '');
   assert.deepEqual(errors, []);
 });

@@ -116,6 +116,7 @@ mark range and that a result is not committed twice.
 | Daily goal | "N of goal questions" today; "Daily goal done" with "Do 5 more" once met while reviews are due |
 | Due count | Cards due now that can be opened and are within the goal, for all subjects or the chosen one |
 | Next review | Earliest future due time of any card, including ones that could not be opened. The study screen reloads itself then; Home does not |
+| Answer editor | The shared Individual Questions editor sits below each prompt. The marks set the initial writing space and have no effect on an already saved sheet |
 | Session dots | One per review this session, filled for Good |
 | Spec points | Shown only after marking |
 | AI suggested mark | Only when entitled and the part is covered; fills the picker, never saves |

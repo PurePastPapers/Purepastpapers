@@ -6,7 +6,7 @@ import { html, isSafeUrl } from '../core/dom.js';
 export const aiMarkingHeading = () => html`<div class="ai-marking__head"><h3 class="ai-marking__title">AI marking</h3><span class="tag ai-marking__beta">BETA</span></div>`;
 
 export const aiMarkingIntro = (privacyUrl, { batch = false } = {}) => html`<p class="small ai-marking__intro">${batch
-  ? 'OpenAI receives the typed answers you choose to mark, one at a time, with the relevant questions and mark schemes.'
+  ? 'Choosing to mark the test sends the eligible typed and Pencil answers to OpenAI, with each question and its mark scheme. Any suggested marks are yours to review before saving.'
   : 'OpenAI receives your selected typed answer or handwriting image with the question and mark scheme.'}
   <a href="${isSafeUrl(privacyUrl) ? privacyUrl : '/privacy/ai-marking/'}" target="_blank" rel="noopener">AI marking privacy notice</a></p>`;
 

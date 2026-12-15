@@ -16,7 +16,8 @@
 
 import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { createInkEditor, inkStrokeActive, renderInkImage, transferPencilStroke } from './ink-editor.js?v=paper-ink-1';
+import { initialInkHeight } from './answer-editor.js?v=1';
+import { createInkEditor, inkStrokeActive, renderInkImage, transferPencilStroke } from './ink-editor.js?v=paper-ink-1-answer-editor-1';
 
 export const ANSWER_MODE_KEY = 'ppp:answer-mode';
 /** 'ink' or 'type': how the student last chose to answer on this device. */
@@ -75,7 +76,7 @@ export function createSessionInk(element, session, { onChange = () => {}, lazy =
    * a multiple-choice question's choice box with { working: true }. { auto: true } opens it in the
    * student's usual mode (the question on screen).
    */
-  function controls(id, { auto = false, working = false } = {}) {
+  function controls(id, { auto = false, working = false, marks } = {}) {
     if (auto) autoIds.add(id); else autoIds.delete(id);
     if (working) workingIds.add(id); else workingIds.delete(id);
     const open = isOpen(id);
@@ -84,7 +85,7 @@ export function createSessionInk(element, session, { onChange = () => {}, lazy =
         <button type="button" class="btn btn--sm" data-session-ink-toggle="${id}" aria-expanded="${open}">${labels(id, open)}</button>
         ${!open && hasInk(id) ? html`<span class="small muted">Handwritten answer saved</span>` : ''}
       </div>
-      <div class="session-ink__target" data-session-ink-target="${id}" ${open ? '' : 'hidden'}></div>
+      <div class="session-ink__target" data-session-ink-target="${id}" data-answer-marks="${marks}" ${open ? '' : 'hidden'}></div>
     </div>`;
   }
 
@@ -176,6 +177,7 @@ export function createSessionInk(element, session, { onChange = () => {}, lazy =
     editor = createInkEditor(target, {
       value,
       controlsBelow: true,
+      initialHeight: initialInkHeight(Number(target.dataset.answerMarks), target.clientWidth),
       historyKey: key,
       onChange: (changed) => persistRecord(id, changed.sections, editor),
     });
@@ -212,8 +214,8 @@ export function createSessionInk(element, session, { onChange = () => {}, lazy =
       for (const entry of entries) if (!entry.isIntersecting) park(entry.target);
     }, { rootMargin: '300% 0px' });
     if (!target.style.minBlockSize && target.clientWidth) {
-      // A new writing area is about 0.9 of its width tall, plus its tools.
-      target.style.minBlockSize = `${Math.round(target.clientWidth * 0.9) + 150}px`;
+      const height = initialInkHeight(Number(target.dataset.answerMarks), target.clientWidth) ?? 900;
+      target.style.minBlockSize = `${Math.round(target.clientWidth * height / 1000) + 150}px`;
       target.dataset.reserved = 'true';
     }
     nearObserver.observe(target);

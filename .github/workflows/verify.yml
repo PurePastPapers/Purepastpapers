@@ -52,3 +52,7 @@ jobs:
       - run: npx playwright install --with-deps webkit chromium
       - name: Paper-like writing on iPad-sized WebKit, desktop and phone
         run: node --test tests/paper-writing-ipad.test.mjs tests/ipad-panel-scroll.test.mjs
+      - name: Examki review and whole-test marking on WebKit
+        run: |
+          PPP_EXAMKI_BROWSER=webkit node --test --test-name-pattern='pilot-only navigation' tests/examki-browser.test.mjs
+          PPP_AI_BROWSER=webkit node --test --test-name-pattern='marks typed and Pencil|staged AQA Maths timed paper' tests/ai-marking-browser.test.mjs

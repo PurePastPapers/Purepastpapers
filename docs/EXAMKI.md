@@ -96,7 +96,9 @@ stored on the server per pupil.
   count and Start reviews (or "Daily goal done" with "Do 5 more"), Daily goal and review
   settings, and "How it works".
 - **Study screen** (focus layout): Exit, subject, reviews due, and dots for this session's
-  results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
+  results. The answer editor sits below each question, with the same typing and Pencil controls
+  as Individual Questions. The writing area starts at a size suited to the marks available.
+  Open the official scheme and the examiner's
   report, award marks per part, tick "without help", save. The result shows Again, Hard, Good or Easy and
   the next due time. Spec points appear only after marking.
 - **How well you remember it** (Home, one subject at a time): predicted recall today, deck size,
