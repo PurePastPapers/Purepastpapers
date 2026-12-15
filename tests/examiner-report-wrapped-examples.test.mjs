@@ -34,3 +34,18 @@ for (const [suffix, sectionId, start, page, sentenceEnd, fragment] of [
     }
   });
 }
+
+test('9BN0/03 June 2022 Q4 keeps ligatures and line references in the examples', () => {
+  const verifiedReport = JSON.parse(readFileSync(new URL('../data/reports/biology/EDX_9BN0_2022_JUNE_03.json', import.meta.url)));
+  assert.equal(verifiedReport.source_sha256, '3f50eb65f39e53b599afdf4ff74249fb8c9b52bbc8889e41048c5a9260d69c6d');
+  for (const [id, endings] of [
+    ['s16', ['three signiﬁcant ﬁgures.']],
+    ['s18', ['MP2 lines 4 to 7.', 'measure the diameters.', 'MP4 – lines 11 and 12.']],
+  ]) {
+    const { paras } = verifiedReport.sections.find(section => section.id === id);
+    assert.equal(paras.filter(p => p.k === 'p').length, 1);
+    for (const ending of endings) {
+      assert.equal(paras.filter(p => p.k === 'ex' && p.t.endsWith(ending)).length, 1, ending);
+    }
+  }
+});

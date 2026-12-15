@@ -19,8 +19,8 @@
     "evidenceguard",
     "freshui"
   ],
-  "newDrawLaunches": 29,
-  "cumulativeMinimum": 80,
+  "newDrawLaunches": 32,
+  "cumulativeMinimum": 83,
   "events": [
     {
       "number": 1,
@@ -526,6 +526,62 @@
       "logged": "2026-12-15T15:49:09+00:00",
       "ids": [
         "EDX_9HI0_2025_JUNE_1H_Q03_U01"
+      ]
+    },
+    {
+      "number": 30,
+      "agent": "fresh_d08",
+      "packet": "D08",
+      "role": "resource",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T15:56:12+00:00",
+      "ids": [
+        "EDX_9MA0_2019_JUNE_01_Q03_U01",
+        "EDX_9MA0_2019_JUNE_01_Q06_U01",
+        "EDX_9MA0_2019_JUNE_01_Q13_U01",
+        "EDX_9MA0_2019_JUNE_01_Q14_U01",
+        "EDX_9MA0_2024_JUNE_31_Q02_U02",
+        "EDX_9MA0_2024_JUNE_31_Q02_U04",
+        "EDX_9MA0_2024_JUNE_31_Q03_U02",
+        "EDX_9MA0_2024_JUNE_31_Q03_U03",
+        "EDX_9MA0_2024_JUNE_31_Q04_U01",
+        "EDX_9MA0_2024_JUNE_31_Q05_U03",
+        "EDX_9MA0_2024_JUNE_31_Q06_U01",
+        "EDX_9MA0_2024_JUNE_31_Q06_U03"
+      ]
+    },
+    {
+      "number": 31,
+      "agent": "fresh_d09",
+      "packet": "D09",
+      "role": "third",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T15:59:26+00:00",
+      "ids": [
+        "AQA_7037_2023_JUNE_02_Q03_P01",
+        "AQA_7037_2023_JUNE_02_Q03_P02",
+        "AQA_7037_2023_JUNE_02_Q03_P03",
+        "AQA_7037_2023_JUNE_02_Q03_P04",
+        "AQA_7037_2023_JUNE_02_Q05_P01",
+        "AQA_7037_2023_JUNE_02_Q05_P02",
+        "AQA_7037_2023_JUNE_02_Q05_P04",
+        "AQA_7037_2023_JUNE_02_Q05_P05"
+      ]
+    },
+    {
+      "number": 32,
+      "agent": "fresh_b03ca",
+      "packet": "B03_2",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T16:00:04+00:00",
+      "ids": [
+        "EDX_9BN0_2022_JUNE_03_Q06_U03",
+        "EDX_9BN0_2022_JUNE_03_Q06_U04",
+        "EDX_9BN0_2022_JUNE_03_Q07_U01"
       ]
     }
   ],

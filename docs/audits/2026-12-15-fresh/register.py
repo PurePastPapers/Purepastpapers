@@ -13,7 +13,7 @@ def register(folder, events):
     names = {item['agent'] for item in log['events']}
     for arg in events:
         agent, packet, role = arg.split(':')
-        if role not in ('A','B','third','fix','retest') or agent in names:
+        if role not in ('A','B','third','resource','fix','retest') or agent in names:
             raise ValueError('Unknown role or duplicate launch')
         names.add(agent)
         ids = (folder/(packet+'.txt')).read_text().splitlines()

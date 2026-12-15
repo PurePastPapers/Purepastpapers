@@ -102,6 +102,12 @@ def run_self_test(extract):
     wrap = dict(start, top=651, text='clue.', indent=False)
     for label, first, second, join in [
         ('short example continuation', start, wrap, True),
+        ('ligature', dict(start, text='Round to three significant'), dict(wrap, text='ﬁgures.'), True),
+        ('Greek letter', dict(start, text='This answer uses'), dict(wrap, text='ω = 2πf.'), True),
+        ('line range', dict(start, text='MP2 is in lines'), dict(wrap, text='4 to 7.'), True),
+        ('line numbers', dict(start, text='For lines'), dict(wrap, text='11 and 12.'), True),
+        ('unrelated numbers', start, dict(wrap, text='11 and 12.'), False),
+        ('different numbered text', dict(start, text='For lines'), dict(wrap, text='4 marks'), False),
         ('body margin', start, dict(wrap, left=56), False),
         ('page boundary', start, dict(wrap, page=2), False),
         ('new paragraph', start, dict(wrap, top=800), False),

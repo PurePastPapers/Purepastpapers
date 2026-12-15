@@ -72,7 +72,7 @@ def assignments(manifest):
         agent, role = event['agent'], event['role']
         assert agent not in agents and event['model'] == 'gpt-6-luna' and event['effort'] == 'max'
         agents.add(agent)
-        assert role in ('A','B','third','retest','fix')
+        assert role in ('A','B','third','resource','retest','fix')
         assert event['ids'] and len(set(event['ids'])) == len(event['ids'])
         if agent in rejected:
             invalid = rejected[agent]
@@ -131,6 +131,16 @@ def build():
         if record['status']=='defect':
             assert record['fix'] and record['severity'] in ('low','medium','high','critical')
         adjudicated[key][dim] = record['status']
+    supplemental = {}
+    for record in lines('resource-checks.jsonl'):
+        key, dim = record['question_id'], record['dimension']
+        assert key in reviews and dim=='delivery' and (key,dim) not in supplemental
+        assert record['baseline']==PIN and record['reviewer']==roles[key]['resource']
+        assert record['evidence'] and record['rationale'].strip()
+        assert record['status'] in ('defect','pass','unverified')
+        if record['status']=='defect':
+            assert record['fix'] and record['severity'] in ('low','medium','high','critical')
+        supplemental[key,dim]=record['status']
     decisions = {}
     for item in lines('decisions.jsonl'):
         key = item['question_id']
@@ -138,11 +148,17 @@ def build():
         assert item['decision'] in ('pass','defect','unverified','disputed','retested')
         if item.get('third'):
             assert item['third'] == roles[key]['third'] and item['reason'].strip() and adjudicated[key]
+        if 'reopened' in item and item['decision'] != 'disputed' and isinstance(item['reopened'],dict):
+            assert item['resource'] == roles[key]['resource']
+            assert (key,item['reopened']['scope']) in supplemental
         if item['decision'] != 'disputed':
             result = {}
             for dim in DIMENSIONS:
                 states = {r['dimensions'][dim]['status'] for r in reviews[key].values()}
-                if dim in adjudicated[key]:
+                if (key,dim) in supplemental:
+                    assert item['resource']==roles[key]['resource'] and item['reopened']['scope']==dim
+                    result[dim]=supplemental[key,dim]
+                elif dim in adjudicated[key]:
                     assert item.get('third')
                     result[dim] = adjudicated[key][dim]
                 else:
@@ -185,12 +201,12 @@ def build():
                 return 'pending'
             return 'received' if role[n] in receipts.get(key,{}) else 'assigned'
         ledger.append([key,r['paper_id'],role.get('A',''),role.get('B',''),
-                       private_state('A'),private_state('B'),conclusion,third,role.get('retest','')])
+                       private_state('A'),private_state('B'),conclusion,third,role.get('retest',''),role.get('resource','')])
     coverage(DOC, manifest, ledger, decisions)
     tmp = DOC/'ledger.tmp'
     with tmp.open('w', encoding='utf8', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
-        writer.writerow('question_id paper_id A B review_A review_B decision third retest'.split())
+        writer.writerow('question_id paper_id A B review_A review_B decision third retest resource'.split())
         writer.writerows(ledger)
     tmp.replace(DOC/'ledger.csv')
     progress = dict(label='NEW DRAW', seed=SEED, catalogueCommit=PIN, manifestSha256=MANIFEST,
@@ -207,7 +223,7 @@ def build():
     progress['evidenceSha256'] = {name:file_hash(DOC/name) for name in (
         'evidence.json','receipts.json','reviews.jsonl','adjudications.jsonl','decisions.jsonl',
         'iteration-checks.json','decode.json','viewport-checks.json','packets.csv','report-joins.json','example-summary.json','statistics-patterns.json',
-        'scheme-footers.json','geography-patterns.json','retest-queue.csv','retest-counts.json','rejected.json') if (DOC/name).is_file()}
+        'resource-checks.jsonl','scheme-footers.json','geography-patterns.json','retest-queue.csv','retest-counts.json','rejected.json') if (DOC/name).is_file()}
     progress['rejectedReviews'] = sum(len(r['receiptSha256']) for r in data('rejected.json'))
     progress['assignedWithoutReceipt'] = stats['assigned'] - sum(k not in reviews for k in receipts)
     progress['idsWithOneReceipt'] = sum(len(v)==1 and k not in reviews for k,v in receipts.items())
