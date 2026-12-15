@@ -399,7 +399,9 @@ test('mark book recovery keeps available marks and withholds incomplete averages
   });
   await page.getByLabel('Account menu for Fixture account').click();
   await page.locator('[data-staff-tab]:visible').click();
-  await page.getByRole('link', { name: /Fixture Maths/ }).click();
+  // The class's exercise book, not a "This week's hand-ins" chip: those also name the class,
+  // and appear whenever a fixture due date falls on a weekday of the current week.
+  await page.getByRole('link', { name: /^Fixture Maths/ }).click();
   const retry = page.getByRole('button', { name: 'Retry marks' });
   await retry.waitFor();
   const row = page.getByRole('row', { name: /Fixture Pupil/ });
