@@ -1287,6 +1287,11 @@ def main():
                     top, bottom = bounds[unit['part_label']]
                     regions = [{'page': 10, 'bbox': [0.023762, top, 0.976238, bottom]}]
                     status = 'verified'
+                # Pearson prints 9 on QP p. 7 and 8 on MS p. 10. The five source rows total 9.
+                if (slug == 'biology' and pid == 'EDX_9BN0_2017_JUNE_02' and number == '3'
+                        and p0['question_source_sha256'] == 'a274cd34eeb1154c3965dd3051a350c3daad10aacaf1d46d87970d8d5d272657'
+                        and p0['scheme_source_sha256'] == 'cbb70bb565f155e0bf9aff9077c5b10c0bc0393dfd2ad7c4a3b59af64887ebfe'):
+                    unit['scheme_source_note'] = 'Pearson prints 8 marks for Question 3 on page 10 of the mark scheme. The question paper and the individual awards total 9 marks. Use the printed award for this part.'
                 # The June 2023 Core Pure 2 scheme has two B1ft rows for Q7(b).
                 # Keep the source note even when the matcher finds the part by reference.
                 if (slug == 'fmaths' and pid == 'EDX_9FM0_2023_JUNE_P2' and number == '7'

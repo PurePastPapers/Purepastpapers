@@ -27,6 +27,22 @@ function fixture(slug, paper, suffix) {
   return { id, bundle, question, assets, official };
 }
 
+test('9BN0/02 June 2017 distinguishes the Q3 printed total discrepancy from the five original awards', () => {
+  const paper = 'EDX_9BN0_2017_JUNE_02';
+  const pack = read('packs/biology/' + paper + '.json');
+  const group = pack.questions.filter(q => q.question_number === '3');
+  assert.deepEqual(group.map(q => q.marks), [3, 1, 1, 1, 3]);
+  assert.deepEqual(group.map(q => q.part_label), ['(a)', '(b)(i)', '(b)(ii)', '(b)(iii)', '(b)(iv)']);
+  for (const question of group) {
+    assert.equal(question.provenance.scheme_source_sha256, 'cbb70bb565f155e0bf9aff9077c5b10c0bc0393dfd2ad7c4a3b59af64887ebfe');
+    assert.match(question.scheme_source_note, /8 marks for Question 3.*page 10.*total 9 marks/);
+    assert.equal(question.scheme_scope, 'part');
+    const { official } = fixture('biology', paper, question.question_id.slice(paper.length + 1));
+    assert.equal(official.maxMarks, question.marks);
+  }
+  assert.ok(pack.questions.filter(q => q.question_number !== '3').every(q => !q.scheme_source_note));
+});
+
 test('AS Biology 6(a) includes the four column headings on scheme page 16', () => {
   const { question, assets } = fixture('biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01');
   assert.deepEqual(question.provenance.part_scheme_regions, [{ page: 16, bbox: [0.017821, 0.095, 0.982179, 0.441757] }]);

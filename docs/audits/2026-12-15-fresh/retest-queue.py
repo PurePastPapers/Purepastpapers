@@ -27,6 +27,8 @@ def build():
                 report_key(key,section,page)
     tasks['EDX_9MA0_2024_JUNE_31_Q02_U04']['prompt'].add('QP p.6 scatter diagram')
     tasks['EDX_9MA0_2024_JUNE_31_Q06_U03']['scheme'].add('MS p.11 one-mark row and note')
+    for n in range(1,6):
+        tasks[f'EDX_9BN0_2017_JUNE_02_Q03_U{n:02}']['scheme'].add('MS p.10 whole total discrepancy notice')
     for row in data('scheme-footers.json'):
         assert row['question_id'] not in manifest
         tasks[row['question_id']]['scheme'].add('MS p.'+str(row['page'])+' final footer removed')
