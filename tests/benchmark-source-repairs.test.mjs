@@ -8,6 +8,13 @@ import { sourceAuditSnapshotRevisions } from '../js/engine/source-audit-snapshot
 import { resolvePackQuestion } from '../supabase/functions/ai-marking/official.ts';
 
 const read = file => JSON.parse(readFileSync(new URL('../data/' + file, import.meta.url)));
+// These rows are available in saved tests but were never eligible for provider marking.
+const selfMarkCaps = new Map([
+  ['EDX_9BN0_2018_JUNE_03_Q07_U10', 2],
+  ['EDX_9BN0_2018_JUNE_03_Q07_U11', 3],
+  ['EDX_9BN0_2018_JUNE_03_Q07_U12', 1],
+]);
+
 function fixture(slug, paper, suffix) {
   const id = paper + '_' + suffix;
   const pack = read('packs/' + slug + '/' + paper + '.json');
@@ -19,10 +26,26 @@ function fixture(slug, paper, suffix) {
     papersById: new Map(pack.papers.map(p => [p.paper_id, p])),
   };
   const official = resolvePackQuestion(question, pack.questions, slug, slug === 'history');
-  assert.equal(official.maxMarks, question.marks);
-  for (const { name, bundleUrl } of official.references) {
-    assert.equal(new URL(bundleUrl).pathname, '/data/' + slug + '-assets/' + paper + '.json');
+  const verifyAsset = name => {
+    assert.ok(assets[name], name);
     assert.equal(createHash('sha256').update(Buffer.from(assets[name].base64, 'base64')).digest('hex'), assets[name].sha256);
+  };
+  if (selfMarkCaps.has(id)) {
+    assert.equal(official, null);
+    assert.equal(question.marks, selfMarkCaps.get(id));
+    assert.equal(question.include_in_custom_pool, true);
+    const root = 'assets/' + slug + '/' + paper + '/';
+    for (const path of [question.content.question_image_url, question.content.mark_scheme_image_url,
+      question.context.stem_image_url, question.context.full_question_image_url, question.context.full_scheme_image_url]) {
+      assert.ok(path.startsWith(root), path);
+      verifyAsset(path.slice(root.length));
+    }
+  } else {
+    assert.equal(official.maxMarks, question.marks);
+    for (const { name, bundleUrl } of official.references) {
+      assert.equal(new URL(bundleUrl).pathname, '/data/' + slug + '-assets/' + paper + '.json');
+      verifyAsset(name);
+    }
   }
   return { id, bundle, question, assets, official };
 }
