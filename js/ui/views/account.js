@@ -11,7 +11,7 @@ import { banner, confirmDialog, pageHead, toast } from '../ui.js';
 import { PHASES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { links } from '../../core/links.js';
 import { mountTeacherSubjects } from '../teacher-subjects.js';
-import { isStaffAccount } from '../teacher-homework-draft.js';
+import { teacherMode } from '../view-mode.js?v=teacher-view-1';
 import { EXTRA_TIME_MAX, extraTimeOf, normaliseExtraTime, withExtraTime } from '../../engine/extra-time.js';
 
 export async function mount(element, context) {
@@ -26,8 +26,10 @@ export async function mount(element, context) {
   const avatarColour = progress.preferences.avatarColour || 'yellow';
   const studying = progress.preferences.studyLevel || '';
   const extraPct = extraTimeOf(progress.preferences);
-  // Extra time is a pupil access arrangement; teacher accounts (not administrators) never sit timed work.
-  const teacherOnly = isStaffAccount() && !isOwner;
+  // The teacher version (teachers, and administrators in Teacher view) keeps only what a teacher
+  // uses: profile, password, appearance, subjects taught, a data download and account deletion.
+  // Study level, extra time, progress counts, reset and the roadmap are pupil things.
+  const teacherOnly = teacherMode();
   const EXTRA_PRESETS = [0, 10, 25, 50];
   const toggle = (name, label, hint) =>
     html`<div class="setting">
@@ -67,14 +69,14 @@ export async function mount(element, context) {
                 <label class="field"><span class="field__label">Name</span><input class="input" name="display_name" value="${user.display_name}" maxlength="40" required /></label>
                 <label class="field"><span class="field__label">Email</span><input class="input" type="email" name="email" value="${user.email}" autocomplete="email" required /></label>
               </div>
-              <div class="field">
+              ${teacherOnly ? '' : html`<div class="field">
                 <span class="field__label">I’m studying</span>
                 <div class="seg" role="radiogroup" aria-label="I'm studying" style="width:max-content;max-width:100%">
                   ${[['GCSE', 'GCSE'], ['A-Level', 'A-Level'], ['Level 3', 'Level 3'], ['mix', 'A mix']].map(
                     ([value, label]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${studying === value}" data-studying="${value}">${label}</button>`,
                   )}
                 </div>
-              </div>
+              </div>`}
               <p class="form-error" role="alert" data-profile-error hidden></p>
               <div><button type="submit" class="btn btn--primary">Save profile</button></div>
             </form>
@@ -108,10 +110,10 @@ export async function mount(element, context) {
             ${toggle('flat', 'Straight cards', 'Turn on to keep every card straight instead of tilted.')}
             ${toggle('large', 'Larger text', 'Makes questions and mark schemes easier to read.')}
             ${toggle('right-questions', 'Right-sided questions', 'Puts questions on the right for left-handed writing.')}
-            <div class="setting">
+            ${teacherOnly ? '' : html`<div class="setting">
               <div><p>Subject colours and target grades</p><p class="small muted">Set these for each subject in My subjects.</p></div>
               <a class="btn btn--sm" href="${links.subjects()}">Open My subjects</a>
-            </div>
+            </div>`}
             <p class="small muted" style="margin-top:10px">These display settings are saved on this device.</p>
           </section>
           ${teacherOnly ? '' : html`<section class="card ruled tilt-3" data-extra-time-card>
@@ -134,7 +136,12 @@ export async function mount(element, context) {
         </div>
         <div class="account-col">
           ${user.hide_teacher_terminal ? '' : html`<section class="card ruled tilt-1" data-teacher-subjects hidden></section>`}
-          <section class="card ruled tilt-2">
+          ${teacherOnly ? html`<section class="card ruled tilt-2">
+            <i class="tape tape--c" aria-hidden="true"></i>
+            <h2 class="card__title">Your data</h2>
+            <p class="muted small" style="margin:4px 0 14px">Download a copy of what is saved to your account. How we use it is in our <a href="/privacy/">privacy policy</a>.</p>
+            <div class="row"><button type="button" class="btn btn--primary" data-export>Download my data</button></div>
+          </section>` : html`<section class="card ruled tilt-2">
             <i class="tape tape--c" aria-hidden="true"></i>
             <h2 class="card__title">Your data</h2>
             <p class="muted small" style="margin:4px 0 14px">Everything you’ve saved so far. How we use it is in our <a href="/privacy/">privacy policy</a>.</p>
@@ -154,20 +161,20 @@ export async function mount(element, context) {
               <button type="button" class="btn" data-import-picker>Import from a file</button>
               <input type="file" accept="application/json,.json" data-import hidden />
             </div>
-          </section>
+          </section>`}
           <section class="card danger-card tilt-3">
-            <h2 class="card__title">Start again</h2>
-            <p class="small muted" style="margin:4px 0 8px">These can’t be undone. Download your data first if you might want it back.</p>
-            <div class="setting">
+            <h2 class="card__title">${teacherOnly ? 'Delete your account' : 'Start again'}</h2>
+            <p class="small muted" style="margin:4px 0 8px">${teacherOnly ? 'This can’t be undone.' : 'These can’t be undone. Download your data first if you might want it back.'}</p>
+            ${teacherOnly ? '' : html`<div class="setting">
               <div><p>Reset my progress</p><p class="small muted">Clears subjects, ticked topics, answers and history. Your account stays.</p></div>
               <button type="button" class="btn btn--sm" data-reset>Reset progress</button>
-            </div>
+            </div>`}
             <div class="setting">
               <div><p>Delete my account</p><p class="small muted">Removes your account and everything in it${backend.syncsAcrossDevices ? ', on every device' : ' from this browser'}.</p></div>
               <button type="button" class="btn btn--sm btn--danger" data-delete>Delete account</button>
             </div>
           </section>
-          <section class="card ruled tilt-4">
+          ${teacherOnly ? '' : html`<section class="card ruled tilt-4">
             <i class="tape tape--r" aria-hidden="true"></i>
             <h2 class="card__title">Site roadmap</h2>
             <ol class="phases">
@@ -180,7 +187,7 @@ export async function mount(element, context) {
                   </li>`,
               )}
             </ol>
-          </section>
+          </section>`}
           ${isOwner
             ? html`<section class="card card--soon">
                 <h2 class="card__title">For the site owner</h2>

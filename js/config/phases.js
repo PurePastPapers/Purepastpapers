@@ -29,7 +29,7 @@ export const PHASES = [
     id: 4,
     status: 'pilot',
     title: 'AI marking',
-    summary: 'Suggested marks for typed and handwritten answers on supported questions. The pilot is available to verified Reach Free School accounts, site administrators and approved Teacher Terminal staff.',
+    summary: 'Suggested marks for typed and handwritten answers on supported questions. The pilot is available to accounts at selected schools, site administrators and approved Teacher Terminal staff.',
   },
 ];
 

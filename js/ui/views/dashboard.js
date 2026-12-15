@@ -49,7 +49,9 @@ export async function mount(element, context) {
   const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter(Boolean);
   const overall = totals([...latest.values()]);
   const resumable = api.resumableSessions();
-  const firstName = user.display_name.trim().split(/\s+/)[0];
+  // "Ms Patel" is greeted as Ms Patel, not "Ms": a title on its own is not a name.
+  const words = user.display_name.trim().split(/\s+/);
+  const firstName = /^(mr|mrs|ms|miss|mx|dr|prof|sir)\.?$/i.test(words[0]) && words[1] ? `${words[0]} ${words[1]}` : words[0];
 
   setHtml(
     element,
