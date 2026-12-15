@@ -19,8 +19,8 @@
     "evidenceguard",
     "freshui"
   ],
-  "newDrawLaunches": 7,
-  "cumulativeMinimum": 58,
+  "newDrawLaunches": 13,
+  "cumulativeMinimum": 64,
   "events": [
     {
       "number": 1,
@@ -129,6 +129,120 @@
         "EDX_9MA0_2024_JUNE_31_Q05_U03",
         "EDX_9MA0_2024_JUNE_31_Q06_U01",
         "EDX_9MA0_2024_JUNE_31_Q06_U03"
+      ]
+    },
+    {
+      "number": 8,
+      "agent": "fresh_m02b",
+      "packet": "M02",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:49:25+00:00",
+      "ids": [
+        "EDX_9MA0_2024_JUNE_31_Q02_U02",
+        "EDX_9MA0_2024_JUNE_31_Q02_U04",
+        "EDX_9MA0_2024_JUNE_31_Q03_U02",
+        "EDX_9MA0_2024_JUNE_31_Q03_U03",
+        "EDX_9MA0_2024_JUNE_31_Q04_U01",
+        "EDX_9MA0_2024_JUNE_31_Q05_U03",
+        "EDX_9MA0_2024_JUNE_31_Q06_U01",
+        "EDX_9MA0_2024_JUNE_31_Q06_U03"
+      ]
+    },
+    {
+      "number": 9,
+      "agent": "fresh_d01",
+      "packet": "D01",
+      "role": "third",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:50:44+00:00",
+      "ids": [
+        "EDX_9MA0_2019_JUNE_01_Q03_U01"
+      ]
+    },
+    {
+      "number": 10,
+      "agent": "fresh_b02a",
+      "packet": "B02",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:50:44+00:00",
+      "ids": [
+        "EDX_9BN0_2017_JUNE_02_Q03_U01",
+        "EDX_9BN0_2017_JUNE_02_Q03_U02",
+        "EDX_9BN0_2017_JUNE_02_Q03_U03",
+        "EDX_9BN0_2017_JUNE_02_Q03_U05",
+        "EDX_9BN0_2017_JUNE_02_Q08_U02",
+        "EDX_9BN0_2017_JUNE_02_Q08_U03",
+        "EDX_9BN0_2017_JUNE_02_Q08_U04",
+        "EDX_9BN0_2017_JUNE_02_Q09_U05",
+        "EDX_9BN0_2017_JUNE_02_Q10_U05"
+      ]
+    },
+    {
+      "number": 11,
+      "agent": "fresh_b02b",
+      "packet": "B02",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:52:10+00:00",
+      "ids": [
+        "EDX_9BN0_2017_JUNE_02_Q03_U01",
+        "EDX_9BN0_2017_JUNE_02_Q03_U02",
+        "EDX_9BN0_2017_JUNE_02_Q03_U03",
+        "EDX_9BN0_2017_JUNE_02_Q03_U05",
+        "EDX_9BN0_2017_JUNE_02_Q08_U02",
+        "EDX_9BN0_2017_JUNE_02_Q08_U03",
+        "EDX_9BN0_2017_JUNE_02_Q08_U04",
+        "EDX_9BN0_2017_JUNE_02_Q09_U05",
+        "EDX_9BN0_2017_JUNE_02_Q10_U05"
+      ]
+    },
+    {
+      "number": 12,
+      "agent": "fresh_h02a",
+      "packet": "H02",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:53:27+00:00",
+      "ids": [
+        "EDX_9HI0_2020_OCTOBER_2H_Q05_U01",
+        "EDX_9HI0_2020_OCTOBER_33_Q01_U01",
+        "EDX_9HI0_2020_OCTOBER_33_Q03_U01",
+        "EDX_9HI0_2024_JUNE_2H_Q05_U01",
+        "EDX_9HI0_2025_JUNE_1H_Q01_U01",
+        "EDX_9HI0_2025_JUNE_1H_Q03_U01",
+        "EDX_9HI0_2025_JUNE_33_Q04_U01",
+        "EDX_9HI0_2025_JUNE_33_Q05_U01"
+      ]
+    },
+    {
+      "number": 13,
+      "agent": "fresh_d02",
+      "packet": "D02",
+      "role": "third",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T14:54:56+00:00",
+      "ids": [
+        "EDX_9BN0_2023_JUNE_03_Q08_U01",
+        "EDX_9BN0_2023_JUNE_03_Q06_U02",
+        "EDX_9BN0_2023_JUNE_03_Q08_U02"
+      ],
+      "extensions": [
+        {
+          "logged": "2026-12-15T14:55:47+00:00",
+          "ids": [
+            "EDX_9BN0_2023_JUNE_03_Q06_U02",
+            "EDX_9BN0_2023_JUNE_03_Q08_U02"
+          ],
+          "reason": "The fragment check raised new evidence for two provisionally cleared items on the same report."
+        }
       ]
     }
   ]
