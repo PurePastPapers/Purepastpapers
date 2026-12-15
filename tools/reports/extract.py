@@ -398,6 +398,17 @@ def finish(block):
             continue
         bullet = BULLET.match(text)
         gap = (line['top'] - previous['top']) if previous and previous['page'] == line['page'] else None
+        # A short lowercase wrap can miss the minimum length used to detect the
+        # start of an indented example comment. Keep it with that comment only
+        # when the PDF also places it on the next line of the same text block.
+        if (gap is not None and previous.get('indent') and not line.get('indent')
+                and not bullet and not line.get('math') and not previous.get('math')
+                and len(text) < 25 and text[:1].islower()
+                and not previous['text'].rstrip().endswith(('.', '!', '?', ':', ';', '-'))
+                and previous['bold'] == line['bold'] and previous.get('size') == line.get('size')
+                and abs(previous['left'] - line['left']) <= 2
+                and 0 < gap <= max(previous['height'], line['height']) * 1.6):
+            line = {**line, 'indent': True}
         in_maths = previous is not None and (line.get('math') or previous.get('math')) and gap is not None and -40 < gap < max(previous['height'], line['height']) * 3.2
         new = not in_maths and (
             previous is None or bullet or bool(line.get('indent')) != bool(previous.get('indent')) or (gap is not None and gap > max(previous['height'], line['height']) * 1.6)

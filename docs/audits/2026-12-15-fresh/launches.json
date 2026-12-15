@@ -19,8 +19,8 @@
     "evidenceguard",
     "freshui"
   ],
-  "newDrawLaunches": 13,
-  "cumulativeMinimum": 64,
+  "newDrawLaunches": 16,
+  "cumulativeMinimum": 67,
   "events": [
     {
       "number": 1,
@@ -243,6 +243,57 @@
           ],
           "reason": "The fragment check raised new evidence for two provisionally cleared items on the same report."
         }
+      ]
+    },
+    {
+      "number": 14,
+      "agent": "fresh_h02b",
+      "packet": "H02",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T15:01:09+00:00",
+      "ids": [
+        "EDX_9HI0_2020_OCTOBER_2H_Q05_U01",
+        "EDX_9HI0_2020_OCTOBER_33_Q01_U01",
+        "EDX_9HI0_2020_OCTOBER_33_Q03_U01",
+        "EDX_9HI0_2024_JUNE_2H_Q05_U01",
+        "EDX_9HI0_2025_JUNE_1H_Q01_U01",
+        "EDX_9HI0_2025_JUNE_1H_Q03_U01",
+        "EDX_9HI0_2025_JUNE_33_Q04_U01",
+        "EDX_9HI0_2025_JUNE_33_Q05_U01"
+      ]
+    },
+    {
+      "number": 15,
+      "agent": "fresh_g02pa",
+      "packet": "G02p",
+      "role": "A",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T15:05:01+00:00",
+      "ids": [
+        "AQA_7037_2023_JUNE_02_Q01_P02",
+        "AQA_7037_2023_JUNE_02_Q01_P04",
+        "AQA_7037_2023_JUNE_02_Q02_P01",
+        "AQA_7037_2023_JUNE_02_Q02_P02",
+        "AQA_7037_2023_JUNE_02_Q02_P04"
+      ]
+    },
+    {
+      "number": 16,
+      "agent": "fresh_g02pb",
+      "packet": "G02p",
+      "role": "B",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "logged": "2026-12-15T15:06:34+00:00",
+      "ids": [
+        "AQA_7037_2023_JUNE_02_Q01_P02",
+        "AQA_7037_2023_JUNE_02_Q01_P04",
+        "AQA_7037_2023_JUNE_02_Q02_P01",
+        "AQA_7037_2023_JUNE_02_Q02_P02",
+        "AQA_7037_2023_JUNE_02_Q02_P04"
       ]
     }
   ]

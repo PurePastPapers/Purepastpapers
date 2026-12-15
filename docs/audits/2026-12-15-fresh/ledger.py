@@ -83,7 +83,10 @@ def validate_record(record):
     for dim in DIMENSIONS:
         item = record['dimensions'][dim]
         assert item['status'] in ('pass','defect','unverified')
-        assert item['severity'] and item['evidence'].strip()
+        assert item['severity'] in ('none','low','medium','high','critical','unknown')
+        assert item['evidence'].strip()
+        if item['status']=='pass':
+            assert item['severity']=='none'
         if item['status'] == 'defect':
             assert item.get('fix') and item['severity'] != 'none'
 
@@ -108,13 +111,38 @@ def build():
         submitted.add((key,agent))
         reviews[key][role] = record
     assert all(set(pair) == {'A','B'} for pair in reviews.values())
+    adjudicated = defaultdict(dict)
+    for record in lines('adjudications.jsonl'):
+        key, dim = record['question_id'], record['dimension']
+        assert key in reviews and dim in DIMENSIONS and dim not in adjudicated[key]
+        assert record['baseline'] == PIN and record['reviewer'] == roles[key]['third']
+        assert record['evidence'] and record['rationale'].strip()
+        assert record['status'] in ('pass','defect','unverified')
+        if record['status']=='defect':
+            assert record['fix'] and record['severity'] in ('low','medium','high','critical')
+        adjudicated[key][dim] = record['status']
     decisions = {}
     for item in lines('decisions.jsonl'):
         key = item['question_id']
         assert key not in decisions and key in reviews
         assert item['decision'] in ('pass','defect','unverified','disputed','retested')
         if item.get('third'):
-            assert item['third'] == roles[key]['third'] and item['reason'].strip()
+            assert item['third'] == roles[key]['third'] and item['reason'].strip() and adjudicated[key]
+        if item['decision'] not in ('disputed','retested'):
+            result = {}
+            for dim in DIMENSIONS:
+                states = {r['dimensions'][dim]['status'] for r in reviews[key].values()}
+                if dim in adjudicated[key]:
+                    assert item.get('third')
+                    result[dim] = adjudicated[key][dim]
+                else:
+                    assert len(states)==1, (key,dim,'unresolved disagreement')
+                    result[dim] = next(iter(states))
+            defects = {d for d,v in result.items() if v=='defect'}
+            gaps = {d for d,v in result.items() if v=='unverified'}
+            assert defects == {r['dimension'] for r in item.get('defects',[])}, key
+            assert gaps == set(item.get('unverified',[])), key
+            assert item['decision'] == ('defect' if defects else 'unverified' if gaps else 'pass'), key
         if item['decision'] == 'retested':
             assert roles[key]['retest'] == item['retest'] and item['retest'] != item['writer']
         decisions[key] = item
@@ -163,6 +191,15 @@ def build():
                     decisions=dict(Counter(r[6] for r in ledger)), newDrawLaunches=launches['newDrawLaunches'],
                     cumulativeLaunchMinimum=launches['cumulativeMinimum'], historicalExact=launches['historicalExact'],
                     liveCap=launches['liveCap'], availableSubagentSlots=launches['platformSubagentSlots'])
+    progress['evidenceSha256'] = {name:file_hash(DOC/name) for name in (
+        'evidence.json','receipts.json','reviews.jsonl','adjudications.jsonl','decisions.jsonl',
+        'iteration-checks.json','decode.json') if (DOC/name).is_file()}
+    progress['assignedWithoutReceipt'] = stats['assigned'] - sum(k not in reviews for k in receipts)
+    progress['idsWithOneReceipt'] = sum(len(v)==1 and k not in reviews for k,v in receipts.items())
+    progress['idsWithConfirmedDefects'] = sum(bool(r.get('defects')) for r in decisions.values())
+    progress['defectInstances'] = sum(len(r.get('defects',[])) for r in decisions.values())
+    assert (progress['idsWithOneReceipt'] + progress['privatePairsAwaitingAcceptance']
+            + progress['assignedWithoutReceipt'] + stats['pending'] + stats['submitted']) == SIZE
     save_json(DOC/'progress.tmp',progress)
     (DOC/'progress.tmp').replace(DOC/'progress.json')
     print(json.dumps(progress,indent=2))

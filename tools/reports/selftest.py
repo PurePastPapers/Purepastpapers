@@ -97,6 +97,25 @@ def make_pdf(path):
 
 def run_self_test(extract):
     failures = []
+    start = dict(page=1, left=149, top=626, height=24, size=18, bold=False,
+                 text='Look at the next example for a', indent=True)
+    wrap = dict(start, top=651, text='clue.', indent=False)
+    for label, first, second, join in [
+        ('short example continuation', start, wrap, True),
+        ('body margin', start, dict(wrap, left=56), False),
+        ('page boundary', start, dict(wrap, page=2), False),
+        ('new paragraph', start, dict(wrap, top=800), False),
+        ('finished sentence', dict(start, text='The answer is incomplete.'), wrap, False),
+        ('changed font', start, dict(wrap, size=12), False),
+        ('existing math grouping', start, dict(wrap, math=True), True),
+        ('new example heading', start, dict(wrap, text='Example 2'), False),
+    ]:
+        result = extract.finish({'lines': [first, second], 'figures': {}})['paras']
+        expected = ([('ex', first['text'] + ' ' + second['text'])] if join
+                    else [('ex', first['text']), ('p', second['text'])])
+        if [(p['k'], p['t']) for p in result] != expected:
+            failures.append(f'Example wrapping failed for {label}')
+
     for text, expected in HEADINGS:
         got = extract.parse_heading(text)
         if got != expected:
