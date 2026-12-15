@@ -4,11 +4,12 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 from draw import save_json
-from ledger import DOC, assignments, sample, data
+from ledger import DOC, assignments, sample, data, lines
 
 
 def receive(folder):
     roles, log = assignments(sample())
+    accepted = {(r['question_id'],r['reviewer']) for r in lines('reviews.jsonl')}
     stored = DOC/'receipts.json'
     records = data(stored.name) if stored.exists() else {}
     for event in log['events']:
@@ -25,6 +26,8 @@ def receive(folder):
             assert key not in keys and roles[key].get(role)==agent==record['reviewer'].removeprefix('/root/')
             keys.add(key)
             digest = sha256(line).hexdigest()
+            if (key,agent) in accepted and agent in records.get(key,{}):
+                assert records[key][agent]==digest, (key,agent,'submission changed after acceptance')
             records.setdefault(key,{})[agent] = digest
     ordered = {key:dict(sorted(records[key].items())) for key in sorted(records)}
     save_json(stored.with_suffix('.tmp'),ordered)

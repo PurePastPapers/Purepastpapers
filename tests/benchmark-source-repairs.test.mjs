@@ -121,9 +121,35 @@ test('9MA0/31 June 2024 keeps the row and marking note for 6(f) without the 11-m
   assert.equal(assets['Q06_U03_scheme.webp'].sha256, '6af77251791ec7a6ae747403ccabbc12d6d99f79996aadb5252583798dd1307b');
 });
 
+const footerOnly = [
+  ['EDX_8MA0_2018_JUNE_02', 'Q09_U02', 1, 21],
+  ['EDX_8MA0_2019_JUNE_01', 'Q16_U02', 4, 33],
+  ['EDX_8MA0_2020_OCTOBER_22', 'Q03_U02', 5, 11],
+  ['EDX_8MA0_2023_JUNE_21', 'Q05_U02', 3, 11],
+  ['EDX_8MA0_2023_JUNE_22', 'Q04_U03', 1, 10],
+  ['EDX_8MA0_2024_JUNE_21', 'Q05_U02', 7, 11],
+  ['EDX_8MA0_2025_JUNE_01', 'Q15_U02', 2, 41],
+  ['EDX_9MA0_2019_JUNE_01', 'Q14_U02', 3, 32],
+  ['EDX_9MA0_2023_JUNE_31', 'Q06_U07', 1, 14],
+  ['EDX_9MA0_2023_JUNE_32', 'Q06_U04', 1, 19],
+  ['EDX_9MA0_2025_JUNE_02_MODIFIED', 'Q16_U02', 6, 28],
+];
+for (const [paper, part, marks, page] of footerOnly) {
+  test(paper + ' ' + part + ' part scheme excludes the publisher-only final page', () => {
+    const { question, official } = fixture('maths', paper, part);
+    const regions = question.provenance.part_scheme_regions;
+    assert.ok(regions.length && regions.every(r => r.page < page));
+    assert.equal(question.scheme_scope, 'part');
+    assert.equal(official.maxMarks, marks);
+    assert.equal(official.references.at(-1).name, part + '_scheme.webp');
+    assert.match(question.context.full_scheme_image_url, /_scheme\.webp$/);
+  });
+}
+
 for (const [bank, paper, part, maxMarks, versions] of [
   ['maths', 'EDX_9MA0_2024_JUNE_31', 'Q02_U04', 1, 1],
   ['maths', 'EDX_9MA0_2024_JUNE_31', 'Q06_U03', 1, 1],
+  ...footerOnly.map(([paper, part, marks]) => ['maths', paper, part, marks, 1]),
   ...historyContinuations.map(([paper]) => ['history', paper, 'Q05_U01', 20, 1]),
   ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01', 3, 1],
   ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U03', 6, 1],

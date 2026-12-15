@@ -3,12 +3,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from argparse import ArgumentParser
 from draw import save_json
-from ledger import DOC, assignments, sample
+from ledger import DOC, assignments, sample, table
 
 
 def register(folder, events):
     manifest = sample()
     roles, log = assignments(manifest)
+    retest_ids = set(table('retest-queue.csv','question_id'))
     names = {item['agent'] for item in log['events']}
     for arg in events:
         agent, packet, role = arg.split(':')
@@ -16,7 +17,7 @@ def register(folder, events):
             raise ValueError('Unknown role or duplicate launch')
         names.add(agent)
         ids = (folder/(packet+'.txt')).read_text().splitlines()
-        if not ids or len(set(ids))!=len(ids) or set(ids)-manifest.keys():
+        if not ids or len(set(ids))!=len(ids) or set(ids)-(retest_ids if role=='retest' else manifest.keys()):
             raise ValueError('Invalid packet')
         for key in ids:
             if role in roles[key]:

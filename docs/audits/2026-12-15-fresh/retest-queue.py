@@ -1,0 +1,58 @@
+"""Record items that need an independent check on the final branch, including earlier work."""
+import csv
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+from ledger import DOC, data, sample
+from draw import PIN, save_json
+
+def build():
+    manifest = sample()
+    tasks = defaultdict(lambda:defaultdict(set))
+    earlier = DOC.parent/'2026-12-14-stratified'
+    for row in map(json.loads,(earlier/'findings.jsonl').read_text().splitlines()):
+        if row['lead_decision']=='repair':
+            tasks[row['question_id']]['checkpoint'].update(row['issues'])
+    assert len(tasks)==83
+    assert set(tasks)=={r['question_id'] for r in map(json.loads,(earlier/'retests.jsonl').read_text().splitlines())}
+    def report_key(key, section, page):
+        tasks[key]['report'].add(section+' p.'+str(page))
+    for paper in data('report-joins.json')['reports']:
+        for section, _, page, _, _, sampled, outside in paper['joins']:
+            for key in sampled:
+                assert key in manifest
+                report_key(key,section,page)
+            for key in outside:
+                assert key not in manifest
+                report_key(key,section,page)
+    tasks['EDX_9MA0_2024_JUNE_31_Q02_U04']['prompt'].add('QP p.6 scatter diagram')
+    tasks['EDX_9MA0_2024_JUNE_31_Q06_U03']['scheme'].add('MS p.11 one-mark row and note')
+    for row in data('scheme-footers.json'):
+        assert row['question_id'] not in manifest
+        tasks[row['question_id']]['scheme'].add('MS p.'+str(row['page'])+' final footer removed')
+    output = DOC/'retest-queue.tmp'
+    counters = defaultdict(Counter)
+    with output.open('w',newline='',encoding='utf8') as f:
+        writer = csv.writer(f,lineterminator='\n')
+        writer.writerow(['question_id','scope','changes_before_draw','changes_after_draw','final_retest'])
+        for key, work in sorted(tasks.items()):
+            scope='sampled' if key in manifest else 'outside'
+            early='|'.join(sorted(work.get('checkpoint',[])))
+            fixes=' / '.join(k+' '+'|'.join(sorted(v)) for k,v in sorted(work.items()) if k!='checkpoint')
+            writer.writerow([key,scope,early,fixes,'pending'])
+            counters[scope]['distinctIds']+=1
+            counters[scope]['priorFix']+=bool(early)
+            counters[scope]['newFix']+=bool(fixes)
+            counters[scope]['both']+=bool(early and fixes)
+            for kind in work:
+                if kind!='checkpoint':
+                    counters[scope][kind]+=1
+    output.replace(DOC/'retest-queue.csv')
+    save_json(DOC/'retest-counts.json',dict(baseline=PIN,scope='Independent final retest backlog. No review, pass or retest credit.', counts=counters))
+    print(dict(counters))
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Enable assertions')
+    build()

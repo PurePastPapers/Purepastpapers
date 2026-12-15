@@ -3,12 +3,12 @@
   "seed": "PPP-stratified-fresh-2026-12-15-v1",
   "catalogueCommit": "2261aef5153f4a1741d1eac4a62526f9ad67f8d1",
   "manifestSha256": "03607c850a6ac0599afbf64a4112752b86d7156d71742e14c5f781f1a8d204e7",
-  "ledgerSha256": "15b64b5bf391bacc81d7a28ad62530c7d28af9551b5fa4f6e9a58393a199f2c8",
+  "ledgerSha256": "4a184ec81357dedbfe39e27edc7c678388b5212527b93a9d5c893a103053003f",
   "coverageSha256": "d2923c6a9c913f6cee4d3a604569b09a9d184d5001798be9ca27fbc2d1f2e603",
   "launchLogSha256": "718a09761ebe5e16e1995b3ec0380fd46f1b81958b2c20e0471e5cc8c7b2dacb",
   "sample": 11400,
   "requiredIndependentReviews": 22800,
-  "privateRecordsAwaitingAcceptance": 0,
+  "privateRecordsAwaitingAcceptance": 4,
   "privatePairsAwaitingAcceptance": 0,
   "acceptedIndependentReviews": 84,
   "dualSubmitted": 42,
@@ -27,7 +27,7 @@
   "availableSubagentSlots": 6,
   "evidenceSha256": {
     "evidence.json": "678cb40028234c5eb6089be6b61959f0839e40651813b38467e3528731c30947",
-    "receipts.json": "52b86832617ab5745b4f131d158a976253b21b5f91c28d83bb48c9b42852fd0b",
+    "receipts.json": "9be6308b39e8471efaa1e67505e76a19f12c35f939bd281b1fd56e753a6ba051",
     "reviews.jsonl": "d36aee41b15c31efbc806a6d6a7c54afb8df268ce1195654be274d9f5feeeb45",
     "adjudications.jsonl": "3d8244551095f0cb383fef57f22784fd67fa3afdf004bb0335cf403cbafefce7",
     "decisions.jsonl": "a8e72dcde2f89808741128c923db442bd28038cef59cd796669380f81eb2acd8",
@@ -37,10 +37,18 @@
     "packets.csv": "818870dd401796eca484ee3a8b3b5825cb1c4bd777853f60e564c065ebe5c809",
     "report-joins.json": "c5afb124892a1c4f048405fd2a6e310c9d52c77359ee504460c539d7925b55b9",
     "example-summary.json": "cdf76485ca4d43585c9f8a6587e8013b9ecbd6c17ff2174b85dbaa356ede7686",
-    "statistics-patterns.json": "7d2dcd2b4ec73549fd8e77e0e609c55e4bd97e829d707928046f7f112c482ba2"
+    "statistics-patterns.json": "7d2dcd2b4ec73549fd8e77e0e609c55e4bd97e829d707928046f7f112c482ba2",
+    "scheme-footers.json": "a8fa0725e6f129b2bc10c37eb705f653276d76f72f1402b14919e3792883a9bf",
+    "retest-queue.csv": "b32451d78c82688ffa8751fcb25e13b7f810143876ecf4e8890587be41daae34",
+    "retest-counts.json": "c170050fc50401d940e175d7feaaff80b30193a7ec74cd376b5c7231d8f56cab"
   },
-  "assignedWithoutReceipt": 17,
-  "idsWithOneReceipt": 0,
+  "assignedWithoutReceipt": 13,
+  "idsWithOneReceipt": 4,
   "idsWithConfirmedDefects": 5,
+  "printedQuestionsWithConfirmedDefects": 4,
+  "pendingFinalRetest": {
+    "outside": 620,
+    "sampled": 73
+  },
   "defectInstances": 6
 }
