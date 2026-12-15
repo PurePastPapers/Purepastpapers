@@ -46,6 +46,13 @@ async function reviewReport(page, id) {
   return fold.locator('[data-er-panel]');
 }
 
+async function checkBooklet(root) {
+  const link = root.getByRole('link', { name: 'Mathematical formulae and statistical tables (PDF)', exact: true });
+  assert.equal(await link.count(), 1);
+  assert.equal(await link.isVisible(), true);
+  assert.match(await link.getAttribute('href'), /^https:\/\/qualifications\.pearson\.com\/.*\/pearson-edexcel-a-level-gce-in-mathematics-formulae-book\.pdf$/);
+}
+
 async function checkExact(panel) {
   await panel.getByText('Question 11(a)', { exact: true }).waitFor();
   const headings = await panel.locator('.er-sec__head').allTextContents();
@@ -73,6 +80,7 @@ test('examiner feedback keeps its published scope in Individual Questions and Bu
   const practice = await fixture(browser, maths);
   await practice.goto(base + '/#/practice?subject=' + maths.subject + '&mode=individual');
   await checkWhole(await individualReport(practice, maths.whole));
+  await checkBooklet(practice.locator('[data-card="' + maths.whole + '"]'));
   await checkExact(await individualReport(practice, maths.exact));
 
   const bio = await fixture(browser, biology);
@@ -85,12 +93,16 @@ test('examiner feedback keeps its published scope in Individual Questions and Bu
   const ids = [maths.exact, maths.whole];
   const builder = await fixture(browser, maths, ids);
   await builder.goto(base + '/#/practice?subject=' + maths.subject + '&mode=timed_test');
+  await builder.locator('[data-start-test]').waitFor();
+  await checkBooklet(builder);
   await builder.locator('[data-start-test]').click();
   for (const id of ids) await builder.locator('textarea[data-answer="' + id + '"]').fill('My answer');
+  await checkBooklet(builder);
   assert.equal(await builder.locator('[data-er-fold]').count(), 0);
   await builder.locator('[data-finish]').first().click();
   await builder.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
   await builder.locator('.markbar').waitFor();
+  await checkBooklet(builder);
   assert.equal(await builder.locator('.markbar').evaluate(el => getComputedStyle(el).position), 'sticky');
   for (const id of ids) {
     const picker = builder.locator('[data-markbox="' + id + '"]');
@@ -98,6 +110,7 @@ test('examiner feedback keeps its published scope in Individual Questions and Bu
   }
   await builder.locator('[data-save-results]').click();
   await builder.getByRole('heading', { name: 'Review', exact: true }).waitFor();
+  await checkBooklet(builder);
   await checkExact(await reviewReport(builder, maths.exact));
   await checkWhole(await reviewReport(builder, maths.whole));
 });

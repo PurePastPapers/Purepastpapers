@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { assessmentResourceLinks } from '../js/ui/assessment-resources.js';
+import { assessmentResourceLinks, practiceFormulaeLinks } from '../js/ui/assessment-resources.js';
 
 test('separately indexed official resources are available while sitting, with transcripts reserved for review', () => {
   const paper = {
@@ -21,4 +21,34 @@ test('separately indexed official resources are available while sitting, with tr
   const marking = assessmentResourceLinks(paper, { review: true }).map(String);
   assert.equal(marking.length, 1);
   assert.match(marking[0], /transcript\.pdf.*Transcript/);
+});
+
+test('UK Edexcel AS and A-level Maths and Further Maths link one shared official formula booklet', () => {
+  const url = 'https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf';
+  const papers = ['8MA0', '9MA0', '8FM0', '9FM0'].map(spec_code => ({
+    spec_code,
+    subject_id: spec_code.includes('FM') ? 'EDX_ALEVEL_FMATH_9FM0' : 'EDX_ALEVEL_MATH_9MA0',
+  }));
+  const check = markup => {
+    assert.equal(String(markup).split(url).length, 2);
+    assert.match(String(markup), /target="_blank" rel="noopener">Mathematical formulae and statistical tables/);
+  };
+  for (const paper of papers) {
+    check(assessmentResourceLinks(paper));
+    check(practiceFormulaeLinks([paper]));
+  }
+  const indexed = { ...papers[0], assessment_resources: [{ kind: 'formulae_sheet', url, label: 'Duplicate' }] };
+  check(assessmentResourceLinks(indexed));
+  check(practiceFormulaeLinks([undefined, ...papers, ...papers, indexed]));
+  const aqaOption = { subject_id: 'AQA_ALEVEL_FMATH_7367', paper_code: '3S', total_marks: 50, duration_minutes: 120 };
+  assert.match(String(practiceFormulaeLinks([aqaOption])), /FMFB16/);
+  assert.equal(practiceFormulaeLinks([aqaOption], { marking: true }), '');
+  for (const paper of [
+    { ...papers[0], spec_code: '9FM0' }, { ...papers[1], spec_code: '1MA1' },
+    { ...papers[2], subject_id: 'AQA_ALEVEL_FMATH_7367' }, { spec_code: '9MA0' },
+    { subject_id: 'EDX_IAL_MATH', spec_code: 'WMA11' }, { subject_id: 'EDX_IGCSE_MATH', spec_code: '4MA1' },
+  ]) {
+    assert.equal(practiceFormulaeLinks([paper]), '');
+    assert.deepEqual(assessmentResourceLinks(paper), []);
+  }
 });

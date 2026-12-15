@@ -1300,6 +1300,7 @@ export async function mount(element, context) {
             ? ''
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
         </header>
+        ${practiceFormulaeLinks(wholePaper ? [paper] : questions.map(question => bundle.papersById.get(question.paper_id)), { marking: true })}
         ${fullPaper ? scriptCard(script, { busy: scriptBusy, tagged: !wholePaper }) : ''}
         ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${aiBatchSupported().length ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${wholePaper

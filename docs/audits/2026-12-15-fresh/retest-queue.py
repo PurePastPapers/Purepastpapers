@@ -1,6 +1,7 @@
 """Record items that need an independent check on the final branch, including earlier work."""
 import csv
 import json
+import hashlib
 from collections import Counter, defaultdict
 from pathlib import Path
 from ledger import DOC, data, sample, lines
@@ -36,6 +37,15 @@ def build():
         for issue in row.get('defects',[]):
             if issue['systemic']=='tally-over-controls':
                 tasks[row['question_id']]['delivery'].add('Single-card Save results and score controls')
+    booklet = data('booklet.json')
+    exposed = []
+    for paper in booklet['packPapers']:
+        folder = 'fmaths' if 'FM0' in paper else 'maths'
+        pack = DOC.parents[2]/'data/packs'/folder/(paper+'.json')
+        exposed.extend(q['question_id'] for q in json.loads(pack.read_bytes())['questions'] if not q.get('historical_only'))
+    assert hashlib.sha256(('\n'.join(sorted(exposed))+'\n').encode()).hexdigest()==booklet['eligibleIdsSha256']
+    for key in exposed:
+        tasks[key]['delivery'].add('Pearson P54458A booklet link')
     output = DOC/'retest-queue.tmp'
     counters = defaultdict(Counter)
     with output.open('w',newline='',encoding='utf8') as f:

@@ -8,9 +8,23 @@ const fmfb16 = {
   label: 'Formulae booklet (FMFB16)',
 };
 
-export function practiceFormulaeLinks(papers) {
+// Pearson booklet P54458A covers both UK qualifications at AS and A level.
+const pearsonTables = {
+  url: 'https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf',
+  label: 'Mathematical formulae and statistical tables (PDF)',
+};
+
+function usesPearsonTables(paper) {
+  return (paper?.subject_id === 'EDX_ALEVEL_MATH_9MA0' && /^[89]MA0$/.test(paper.spec_code))
+    || (paper?.subject_id === 'EDX_ALEVEL_FMATH_9FM0' && /^[89]FM0$/.test(paper.spec_code));
+}
+
+export function practiceFormulaeLinks(papers, { marking = false } = {}) {
+  const includeTables = papers.some(usesPearsonTables);
+  if (marking && !includeTables) return '';
   const resources = papers.flatMap(paper =>
     (paper?.assessment_resources || []).filter(resource => resource.kind === 'formulae_sheet'));
+  if (includeTables) resources.unshift(pearsonTables);
   if (papers.some(isAqaFurtherMathsPaper3Option)) resources.unshift(fmfb16);
   const links = renderResourceLinks(resources, { className: 'btn btn--sm' });
   return links.length ? html`<div class="row row--tight">${links}</div>` : '';
@@ -19,6 +33,7 @@ export function practiceFormulaeLinks(papers) {
 export function assessmentResourceLinks(paper, { review = false, className = 'btn' } = {}) {
   const resources = (paper?.assessment_resources || []).filter(resource => (resource.kind === 'transcript') === review);
   if (!review) {
+    if (usesPearsonTables(paper)) resources.unshift(pearsonTables);
     if (isAqaFurtherMathsPaper3Option(paper)) resources.unshift(fmfb16);
     resources.push(
       { url: paper?.insert_pdf_url, label: 'Official insert (PDF)' },
