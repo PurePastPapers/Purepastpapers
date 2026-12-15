@@ -719,6 +719,11 @@
   box-shadow: var(--shadow);
   font-weight: 600;
 }
+/* A single marking card already ends beside Save results. Pinning that
+   action over the card can cover both buttons for a one-mark question. */
+.runner > .markcard:only-of-type + .markbar {
+  position: static;
+}
 .result-hero {
   display: flex;
   flex-direction: column;

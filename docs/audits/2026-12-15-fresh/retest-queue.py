@@ -3,7 +3,7 @@ import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from ledger import DOC, data, sample
+from ledger import DOC, data, sample, lines
 from draw import PIN, save_json
 
 def build():
@@ -32,6 +32,10 @@ def build():
     for row in data('scheme-footers.json'):
         assert row['question_id'] not in manifest
         tasks[row['question_id']]['scheme'].add('MS p.'+str(row['page'])+' final footer removed')
+    for row in lines('decisions.jsonl'):
+        for issue in row.get('defects',[]):
+            if issue['systemic']=='tally-over-controls':
+                tasks[row['question_id']]['delivery'].add('Single-card Save results and score controls')
     output = DOC/'retest-queue.tmp'
     counters = defaultdict(Counter)
     with output.open('w',newline='',encoding='utf8') as f:

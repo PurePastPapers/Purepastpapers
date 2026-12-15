@@ -90,6 +90,8 @@ test('examiner feedback keeps its published scope in Individual Questions and Bu
   assert.equal(await builder.locator('[data-er-fold]').count(), 0);
   await builder.locator('[data-finish]').first().click();
   await builder.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+  await builder.locator('.markbar').waitFor();
+  assert.equal(await builder.locator('.markbar').evaluate(el => getComputedStyle(el).position), 'sticky');
   for (const id of ids) {
     const picker = builder.locator('[data-markbox="' + id + '"]');
     await picker.locator('[data-pick="1"], [data-nudge="1"]').click();
@@ -201,4 +203,51 @@ test('whole-question fallback notes respect exact, parent and sample-commentary 
   assert.match(checks.individualParentBody, /The report covers the broader part that includes this one\./);
   assert.doesNotMatch(checks.individualParentBody, /The examiner report comments on the whole question\./);
   assert.match(checks.sampleBody, /The report gives feedback on the whole question\. It has no separate comment for this part here\./);
+});
+
+test('a single Biology item keeps score buttons clear and explains the official total only during marking', {
+  skip: chromium ? false : 'Playwright is not installed', timeout: 65_000,
+}, async (t) => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+  t.after(() => browser.close());
+  const id = 'EDX_9BN0_2017_JUNE_02_Q03_U02';
+  const note = /Pearson prints 8 marks for Question 3.*individual awards total 9 marks/;
+  const page = await fixture(browser, { subject: biology.subject, file: 'biology/EDX_9BN0_2017_JUNE_02.json' }, [id]);
+  const start = base + '/#/practice?subject=' + biology.subject + '&mode=';
+  await page.setViewportSize({ width: 1366, height: 950 });
+  await page.goto(start + 'individual');
+  const card = page.locator('[data-card="' + id + '"]');
+  await card.waitFor();
+  if (!await card.locator('button[data-scheme]').isVisible()) await card.locator('[data-open]').click();
+  assert.equal(await card.getByText(note).count(), 0);
+  await card.locator('button[data-scheme]').first().click();
+  await card.getByText(note).waitFor();
+  await page.goto(start + 'timed_test');
+  await page.locator('[data-start-test]').click();
+  await page.locator('textarea[data-answer="' + id + '"]').fill('My answer');
+  assert.equal(await page.getByText(note).count(), 0);
+  await page.locator('[data-finish]').first().click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.locator('.markcard').getByText(note).waitFor();
+  const award = page.locator('[data-markbox="' + id + '"] [data-pick="1"]');
+  await award.waitFor();
+  for (const width of [1366, 820]) {
+    await page.setViewportSize({ width, height: width === 1366 ? 950 : 1180 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    assert.ok(await award.evaluate(button => {
+      const card = button.closest('.markcard').getBoundingClientRect();
+      const save = document.querySelector('.markbar').getBoundingClientRect();
+      return save.top >= card.bottom;
+    }), 'Save results overlaps the marking card at width ' + width);
+    await award.click({ trial: true });
+  }
+  await award.click();
+  await page.locator('[data-save-results]').click();
+  await page.getByRole('heading', { name: 'Review', exact: true }).waitFor();
+  const row = page.locator('.review-card details.fold--row').first();
+  if (await row.getAttribute('open') === null) await row.locator(':scope > summary').click();
+  await row.getByText(note).waitFor();
+  assert.match(await row.innerText(), /1\s*\/\s*1/);
 });
