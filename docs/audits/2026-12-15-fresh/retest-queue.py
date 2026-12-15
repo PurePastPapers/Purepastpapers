@@ -58,6 +58,19 @@ def build():
             key=question['question_id']
             location='default' if key in entry['direct'] else 'expanded'
             tasks[key]['scheme'].add(location+' whole scheme ends before MS p.'+str(entry['excluded_page']))
+    for entry in data('biology-headings.json')['schemes']:
+        paper=entry['paper']
+        label='Part' if entry['part'] else 'Whole'
+        for q in json.loads((DOC.parents[2]/'data/packs/biology'/(paper+'.json')).read_bytes())['questions']:
+            if int(q['question_number'])!=entry['number'] or entry['part'] not in (None,q['question_id']):
+                continue
+            tasks[q['question_id']]['scheme'].add(label+' table headings on MS p.'+str(entry['page']))
+    for n in [10,11,12]:
+        tasks[f'EDX_9BN0_2018_JUNE_03_Q07_U{n}']['scheme'].add('Separate table on MS pp. 26–27, self-marking only')
+    for n in [5,7]:
+        tasks[f'EDX_9BN0_2018_JUNE_03_Q07_U{n:02}']['delivery'].add('Results status clear of scheme')
+    for part in ['Q02_P02','Q05_P01','Q05_P04','Q05_P05','Q06_P01','Q06_P02','Q06_P05']:
+        tasks['AQA_7037_2021_NOVEMBER_01_'+part]['prompt'].add('Accessible wording and any insert figures')
     for part in ('Q05_U02','Q05_U03'):
         tasks['EDX_9MA0_2024_JUNE_32_'+part]['prompt'].add('QP p.12 projectile assumptions and variables')
     tasks['EDX_9MA0_2024_JUNE_32_Q01_U01']['metadata'].add('Weight, equilibrium, friction and textbook mapping')

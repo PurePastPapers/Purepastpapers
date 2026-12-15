@@ -1,6 +1,7 @@
 """Summarise adjudicated outcomes separately from assignments and automatic checks."""
 from collections import Counter, defaultdict
 import csv
+import json
 
 SEVERITIES = ('critical','high','medium','low')
 CATEGORIES = ('visuals','structure','scheme','report','metadata','delivery')
@@ -17,12 +18,23 @@ def rollup(doc, manifest, ledger, decisions, filename, fields):
     for entry in ledger:
         row = manifest[entry[0]]
         by_bank[tuple(row[field] for field in fields.split())].append(entry)
+    triage = {}
+    if (doc/'automation/triage.csv').is_file():
+        with (doc/'automation/triage.csv').open(encoding='utf-8',newline='') as f:
+            triage = {r['question_id']:r['priority'] for r in csv.DictReader(f)}
+        assert set(triage)==set(manifest)
+    checked = set()
+    if (doc/'local-retests.json').is_file():
+        items = json.loads((doc/'local-retests.json').read_bytes())['items']
+        checked = {r['question_id'] for r in items if r['fix']=='local regression checked'}
+        assert all(decisions[key].get('defects') for key in checked)
     headings = (fields+' sampled_ids printed_questions '
                 'pending_assignment assigned_awaiting_pair dual_reviewed awaiting_reconciliation '
                 'fully_passed confirmed_affected_ids confirmed_affected_printed_questions defect_instances '
                 'visuals structure scheme report metadata delivery fixed_and_independently_retested '
                 'disputed unverified unresolved_among_dual still_open recommended_deeper_qa '
-                'highest_critical highest_high highest_medium highest_low affected_per_dual provisional_priority').split()
+                'highest_critical highest_high highest_medium highest_low affected_per_dual provisional_priority '
+                'automated_ids high_risk_flags locally_fixed_and_regression_checked').split()
     tmp = doc/(filename+'.tmp')
     results=[]
     ranks={}
@@ -64,6 +76,9 @@ def rollup(doc, manifest, ledger, decisions, filename, fields):
                       'Complete independent review before ranking' if dual<len(entries) else
                       'Check unsampled papers for confirmed patterns' if problems else
                       'No confirmed pattern in reviewed sample')
+            risks = sum(triage.get(r[0])=='high' for r in entries)
+            if risks:
+                advice = 'Verify flagged source access and scheme alignment first. '+advice
             result = [*group,len(entries),len({parent(r[0]) for r in entries}),
                       grouped['pending'],grouped['assigned'],dual,decisions_count['awaiting reconciliation'],
                       success,len(affected),len({parent(k) for k in affected}),sum(problems.values()),
@@ -74,11 +89,12 @@ def rollup(doc, manifest, ledger, decisions, filename, fields):
             if affected:
                 ranks[group]=tuple(n/dual for n in counts)
             result.extend([*counts, format(len(affected)/dual,'.4f') if dual else ''])
-            results.append((group,result))
+            results.append((group,result,risks,len(affected & checked)))
         # Rank only groups with evidence. Ties receive the same priority.
         priorities={key:i+1 for i,key in enumerate(sorted(set(ranks.values()), reverse=True))}
-        for group, result in results:
+        for group, result, risks, local in results:
             result.append(priorities.get(ranks.get(group),''))
+            result.extend([result[len(group)] if triage else '', risks if triage else '', local])
             assert len(result) == len(headings)
             out.writerow(result)
     tmp.replace(doc/(filename+'.csv'))

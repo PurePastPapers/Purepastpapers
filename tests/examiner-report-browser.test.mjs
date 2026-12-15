@@ -259,6 +259,10 @@ test('a single Biology item keeps score buttons clear and explains the official 
   await award.click();
   await page.locator('[data-save-results]').click();
   await page.getByRole('heading', { name: 'Review', exact: true }).waitFor();
+  const storage = page.locator('.result-hero [role="status"]');
+  assert.match(await storage.innerText(), /Guest results are temporary/);
+  assert.equal(await page.locator('.result-hero__score').getAttribute('aria-describedby'), await storage.getAttribute('id'));
+  assert.equal(await page.locator('.toasts .toast--success').count(), 0, 'results notices must not cover printed marks');
   const row = page.locator('.review-card details.fold--row').first();
   if (await row.getAttribute('open') === null) await row.locator(':scope > summary').click();
   await row.getByText(note).waitFor();

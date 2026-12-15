@@ -224,7 +224,8 @@ def build():
     progress['evidenceSha256'] = {name:file_hash(DOC/name) for name in (
         'evidence.json','receipts.json','reviews.jsonl','adjudications.jsonl','decisions.jsonl',
         'iteration-checks.json','decode.json','viewport-checks.json','packets.csv','report-joins.json','example-summary.json','statistics-patterns.json',
-        'resource-checks.jsonl','edge-checks.jsonl','booklet.json','history-edges.json','history-trims.json','scheme-footers.json','geography-patterns.json','geography-alternatives.json','mechanics.json','biology-trims.json','retest-queue.csv','retest-counts.json','rejected.json') if (DOC/name).is_file()}
+        'resource-checks.jsonl','edge-checks.jsonl','booklet.json','history-edges.json','history-trims.json','scheme-footers.json','geography-patterns.json','geography-alternatives.json','mechanics.json','biology-trims.json','biology-headings.json',
+        'local-retests.json','automation/triage.json','automation/triage.csv','automation/priority.csv','automation/links.csv','retest-queue.csv','retest-counts.json','rejected.json') if (DOC/name).is_file()}
     progress['rejectedReviews'] = sum(len(r['receiptSha256']) for r in data('rejected.json'))
     progress['assignedWithoutReceipt'] = stats['assigned'] - sum(k not in reviews for k in receipts)
     progress['idsWithOneReceipt'] = sum(len(v)==1 and k not in reviews for k,v in receipts.items())

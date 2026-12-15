@@ -86,3 +86,32 @@ test('the tables are neutral readings of the axes and preserve stacked band orde
     }
   }
 });
+
+test('November 2021 Geography keeps the complete seasonal note, map data and exact wording', () => {
+  const id = 'AQA_7037_2021_NOVEMBER_01';
+  const questions = read('packs/geography/' + id + '.json').questions;
+  const reviewed = read('imports/geography/figure-crops.json')[id];
+  const assets = read('geography-assets/' + id + '.json').assets;
+  const entries = Object.entries(reviewed.text_alternatives.prompts);
+  assert.equal(entries.length, 7);
+  for (const [label, text] of entries) {
+    const question = questions.find(q => q.part_label === label);
+    assert.equal(question.content.question_image_alt, text);
+    assert.equal(question.provenance.question_source_sha256, reviewed.question_source_sha256);
+    for (const figure of question.context.figures || []) {
+      assert.equal(question.provenance.insert_source_sha256, reviewed.insert_source_sha256);
+      assert.deepEqual(figure.data_table, reviewed.text_alternatives.figures[figure.label].data_table);
+      assert.equal(figure.alt_text, reviewed.text_alternatives.figures[figure.label].alt_text);
+    }
+  }
+  const [wet, dry] = questions.find(q => q.part_label === '2.2').context.figures;
+  assert.match(dry.alt_text, /dry season runs from June to September/);
+  for (const figure of [wet, dry]) {
+    assert.equal(figure.data_table.rows.length, 27);
+    assert.equal(new Set(figure.data_table.rows.map(([lat, lon]) => lat + ',' + lon)).size, 27);
+  }
+  assert.deepEqual(reviewed.insert_regions['Figure 3b'].map(r => r.page), [4, 4]);
+  assert.equal(reviewed.insert_regions['Figure 11'][0].rotate_degrees, -90);
+  assert.equal(assets['INS_FIG3b.webp'].sha256, 'a90accdcd16095dc786d2801310c7d1920c74a77c1059714420e847563602777');
+  assert.equal(assets['INS_FIG11.webp'].sha256, '442dca2dc0a379900964963b44366dc17beaf77a342a9ceae21a35a47bd64982');
+});

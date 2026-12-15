@@ -28,6 +28,7 @@ def pixels(asset, expected):
 def compare(sources=None):
     recorded=data('biology-trims.json')
     manifest=sample()
+    headings={(r['paper'],str(r['number'])):r for r in data('biology-headings.json')['schemes'] if not r['part']}
     indexed=defaultdict(dict)
     for r in recorded['schemes']:
         assert r['number'] not in indexed[r['paper']]
@@ -58,7 +59,13 @@ def compare(sources=None):
         for n, row in changes.items():
             asset=f'Q{int(n):02}_scheme.webp'
             img=pixels(before[asset],row['prior'])
-            new=pixels(after[asset],row['after'])
+            head=headings.get((paper,n))
+            if head:
+                assert row['after']==head['prior']
+                revised=pixels(after[asset],head['after'])
+                new=revised.crop((0,head['added'],revised.width,revised.height))
+            else:
+                new=pixels(after[asset],row['after'])
             assert new.size==(img.width,row['top'])
             assert new.height+12 < img.height
             assert img.crop((0,0,*new.size)).tobytes()==new.tobytes(), (paper,n)
@@ -83,6 +90,9 @@ def compare(sources=None):
                 regions=q['provenance']['scheme_regions']
                 assert regions[-1]['page']==row['excluded_page']
                 assert regions[-2]['page']<row['excluded_page']
+                if head:
+                    assert regions[0]['bbox'][1]==head['start']
+                    regions[0]['bbox'][1]=head['top']
                 assert regions[:-1]==revised['provenance']['scheme_regions']
                 if sources:
                     assert imported[n]==regions[:-1], (paper,n)

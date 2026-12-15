@@ -1,5 +1,7 @@
 # Question bank audit checkpoint · 15 December 2026
 
+**Historical checkpoint.** The later [new draw and review ledger](../2026-12-15-fresh/STATUS.md) supersede this recovery effort.
+
 **The original draw remains unresolved.** Its stated size is 11,400, with 0 attributable completed IDs, 0 attributable partial IDs and 11,400 untouched. None of the required 22,800 reviews has been credited. No replacement draw was made. The original manifest hash, source revision, stratum sizes and ID assignments are unknown. All work below is separate.
 
 ## Recovery evidence

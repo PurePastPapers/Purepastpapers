@@ -195,15 +195,28 @@ for (const [bank, paper, part, maxMarks, versions] of [
   ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q05_U02', 1, 1],
   ['maths', 'EDX_9MA0_2024_JUNE_32', 'Q05_U03', 1, 1],
   ['biology', 'EDX_9BN0_2022_JUNE_03', 'Q07_U01', 9, 1],
+  ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q01_U01', 3, 2],
+  ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q05_U01', 3, 2],
+  ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q07_U01', 2, 1],
+  ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q07_U10', 2, 1],
+  ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q07_U11', 3, 1],
+  ['biology', 'EDX_9BN0_2018_JUNE_03', 'Q07_U12', 1, 1],
+  ['geography', 'AQA_7037_2021_NOVEMBER_01', 'Q02_P02', 6, 1],
+  ['geography', 'AQA_7037_2021_NOVEMBER_01', 'Q05_P01', 4, 1],
+  ['geography', 'AQA_7037_2021_NOVEMBER_01', 'Q05_P04', 9, 1],
+  ['geography', 'AQA_7037_2021_NOVEMBER_01', 'Q05_P05', 20, 1],
+  ['geography', 'AQA_7037_2021_NOVEMBER_01', 'Q06_P01', 4, 1],
+  ['geography', 'AQA_7037_2021_NOVEMBER_01', 'Q06_P02', 6, 1],
+  ['geography', 'AQA_7037_2021_NOVEMBER_01', 'Q06_P05', 20, 1],
   ...historyPins,
   ...historyContinuations.filter(([paper]) => !historyPins.some(([, id, part]) => id === paper && part === 'Q05_U01'))
     .map(([paper]) => ['history', paper, 'Q05_U01', 20, 1]),
   ...[['Q03_P02', 6], ['Q03_P03', 9], ['Q05_P02', 6], ['Q05_P05', 20]].map(([part, marks]) =>
     ['geography', 'AQA_7037_2023_JUNE_02', part, marks, 1]),
-  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01', 3, 2],
-  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U03', 6, 2],
-  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U01', 3, 1],
-  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U02', 2, 1],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U01', 3, 3],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q06_U03', 6, 3],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U01', 3, 2],
+  ['biology', 'EDX_8BN0_2019_JUNE_02', 'Q08_U02', 2, 2],
   ['edxigmaths', 'EDX_4MA1_2019_JUNE_2H', 'Q06_U01', 2, 1],
   ['edxigmaths', 'EDX_4MA1_2019_JUNE_2H', 'Q06_U02', 2, 1],
   ['maths', 'EDX_9MA0_2020_OCTOBER_01', 'Q11_U01', 4, 2],
@@ -334,4 +347,30 @@ test('9BN0/03 June 2022 Q7 stops after the complete level grid, before Q8 begins
   assert.deepEqual(question.provenance.scheme_regions.map(r => r.page), [19, 20]);
   assert.deepEqual(question.provenance.scheme_regions[1].bbox, [0.017821, 0.025191, 0.982179, 0.83027]);
   assert.equal(assets['Q07_scheme.webp'].sha256, 'adbb9eec6b8dd9c4b812ba883672f4a78535c4f80db64ae5b9250b665ba6015b');
+});
+
+test('9BN0/03 June 2018 part schemes retain column titles without opening other parts', () => {
+  const paper = 'EDX_9BN0_2018_JUNE_03';
+  const rows = [
+    ['Q01_U01', '1(a)(i)', 5, 0.099935, 3],
+    ['Q05_U01', '5(a)', 17, 0.122305, 3],
+    ['Q07_U01', '7(a)', 22, 0.099935, 2],
+    ['Q07_U10', '7(j)', 26, 0.41146, 2],
+    ['Q07_U11', '7(k)', 27, 0.097407, 3],
+    ['Q07_U12', '7(l)', 27, 0.592839, 1],
+  ];
+  for (const [part, reference, page, top, marks] of rows) {
+    const { question, assets } = fixture('biology', paper, part);
+    const region = question.provenance.part_scheme_regions[0];
+    assert.equal(question.scheme_scope, 'part');
+    assert.equal(question.scheme_question_number, reference);
+    assert.equal(question.marks, marks);
+    assert.equal(region.page, page);
+    assert.equal(region.bbox[1], top);
+    const root = 'assets/biology/' + paper + '/';
+    const file = part + '_scheme.webp';
+    assert.equal(question.content.mark_scheme_image_url, root + file);
+    assert.ok(assets[file]);
+    assert.equal(question.context.full_scheme_image_url, root + part.slice(0, 3) + '_scheme.webp');
+  }
 });

@@ -1422,7 +1422,7 @@ export async function mount(element, context) {
           <div class="result-hero__left">
             <p class="hand">${KIND_LABELS[session.kind].toLowerCase()} complete</p>
             ${result.questions_unmarked ? html`<p class="small muted">${plural(result.questions_unmarked, 'question')} left unmarked. This score covers marked questions only and is not a full paper result.</p>` : ''}
-            <h1 class="result-hero__score" tabindex="-1">
+            <h1 class="result-hero__score" tabindex="-1"${resultSaveFailed ? '' : html` aria-describedby="result-storage"`}>
               ${nothingMarked
                 ? html`<span class="result-hero__value">Not marked</span>`
                 : html`<span class="result-hero__value">${result.marks_awarded}</span><span class="result-hero__max"> / ${result.max_marks}</span>`}
@@ -1450,7 +1450,7 @@ export async function mount(element, context) {
               ${wholePaper ? paperReportLink() : ''}
               ${!resultSaveFailed && (questions.length || sessionPaper) ? html`<button type="button" class="btn" data-retry>${icon('refresh', { size: 16 })} ${session.kind === 'full_paper' ? 'Sit it again' : 'Try these again'}</button>` : ''}
             </div>
-            ${resultSaveFailed ? '' : html`<p class="small muted"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved to your account and added to your Data Hub.' : 'Temporary guest result; create an account to save it across your devices.'}</p>`}
+            ${resultSaveFailed ? '' : html`<p id="result-storage" class="small muted" role="status"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved to your account and added to your Data Hub.' : 'Guest results are temporary. Create an account to save them across your devices.'}</p>`}
           </div>
         </section>
         ${needsImprovement
@@ -1605,7 +1605,6 @@ export async function mount(element, context) {
       resultSaveFailed = false;
       draw();
       window.scrollTo(0, 0);
-      toast(api.isSignedIn() ? 'Results saved to your Data Hub.' : 'Results are temporary. Create a free account to save them.', { type: 'success' });
     } catch {
       if (session.status === 'completed') {
         resultSaveFailed = true;

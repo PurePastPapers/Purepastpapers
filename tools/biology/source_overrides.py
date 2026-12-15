@@ -95,11 +95,20 @@ STUDY_TABLES = {
 }
 
 
+# 9BN0/03 June 2018, Q7. The last three parts are separate, headed tables
+# on pp. 26–27. The adjoining 7(i) row ends above the selected 7(j) table.
+ARTICLE_SCHEME = '5ccf304c3eafb4afcbb8b73b1b946540f5f4199d64999ccddd9c96994e6336e9'
+ARTICLE_TABLES = {
+    ('7', '(j)'): (2, 26, 0.41146, 0.702002),
+    ('7', '(k)'): (3, 27, 0.097407, 0.569327),
+    ('7', '(l)'): (1, 27, 0.592839, 0.70704),
+}
+
+
 def reviewed_scheme_table(scheme_sha256, unit):
     """Use only a complete reviewed table for this exact edition and tariff."""
-    if scheme_sha256 != STUDY_SCHEME:
-        return None
-    table = STUDY_TABLES.get((str(unit['question_number']), unit.get('part_label')))
+    tables = {STUDY_SCHEME: STUDY_TABLES, ARTICLE_SCHEME: ARTICLE_TABLES}
+    table = tables.get(scheme_sha256, {}).get((str(unit['question_number']), unit.get('part_label')))
     if not table:
         return None
     marks, page, top, bottom = table
