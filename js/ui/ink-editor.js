@@ -69,15 +69,15 @@ const MAX_SAVED_HISTORIES = 40;
 let shortcutTarget = null;
 let shortcutKey = null;
 
-function newSection() {
-  return { id: crypto.randomUUID(), width: LOGICAL_WIDTH, height: STARTING_HEIGHT, strokes: [] };
+function newSection(height = STARTING_HEIGHT) {
+  return { id: crypto.randomUUID(), width: LOGICAL_WIDTH, height, strokes: [] };
 }
 
 const writingHeight = sections => sections.reduce((total, section) => total + section.height * LOGICAL_WIDTH / section.width, 0);
 
-function normalizeInk(value, readOnly) {
+function normalizeInk(value, readOnly, initialHeight) {
   if (!value || value.schemaVersion !== 1 || !Array.isArray(value.sections)) {
-    return { ...(value || {}), schemaVersion: 1, sections: [newSection()] };
+    return { ...(value || {}), schemaVersion: 1, sections: [newSection(initialHeight)] };
   }
   const sections = value.sections.map((section) => ({
     id: typeof section.id === 'string' ? section.id : crypto.randomUUID(),
@@ -97,10 +97,10 @@ function normalizeInk(value, readOnly) {
   }));
   if (!readOnly) for (const section of sections) section.strokes = section.strokes.map(simplifyStroke);
   const last = sections.at(-1);
-  if (last && !readOnly) {
+  if (last && !readOnly && initialHeight == null) {
     last.height += Math.max(0, STARTING_HEIGHT - writingHeight(sections)) * last.width / LOGICAL_WIDTH;
   }
-  return { ...value, schemaVersion: 1, sections: sections.length ? sections : [newSection()] };
+  return { ...value, schemaVersion: 1, sections: sections.length ? sections : [newSection(initialHeight)] };
 }
 
 // Drops the points a stroke does not need: a stylus reports a sample every fraction of a pixel,
@@ -241,8 +241,8 @@ function addControl(parent, label, control) {
 }
 
 /** Mounts a compact vector handwriting editor. `onChange` receives a full immutable snapshot. */
-export function createInkEditor(container, { value, onChange = () => {}, readOnly = false, controlsBelow = false, historyKey = null } = {}) {
-  let ink = normalizeInk(value, readOnly);
+export function createInkEditor(container, { value, onChange = () => {}, readOnly = false, controlsBelow = false, historyKey = null, initialHeight } = {}) {
+  let ink = normalizeInk(value, readOnly, initialHeight);
   if (!readOnly) readThickness();
   let active = null;
   let saveState = 'Ready to write';
@@ -593,7 +593,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       clearTimeout(clearTimer);
       clearButton.classList.remove('is-confirming');
       clearButton.textContent = 'Clear answer';
-      ink = { ...ink, schemaVersion: 1, sections: [newSection()] };
+      ink = { ...ink, schemaVersion: 1, sections: [newSection(initialHeight)] };
       renderSections();
       emit();
     });
@@ -660,7 +660,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     finishStroke() { active?.finish(false); },
     restoreValue(value) {
       if (active || history.length !== 1 || ink.sections.some(section => section.strokes.length)) return false;
-      ink = normalizeInk(value, readOnly);
+      ink = normalizeInk(value, readOnly, initialHeight);
       history[0] = structuredClone(ink);
       renderSections();
       return true;

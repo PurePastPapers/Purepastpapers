@@ -301,6 +301,10 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
     throw new Error(error.message + '\nURL: ' + page.url() + '\nBrowser errors: ' + errors.join('; ') + '\n' + details.slice(0, 4500));
   });
   assert.equal(await page.locator('[data-er-fold], [data-examki-ai]').count(), 0);
+  assert.equal(await first.getAttribute('data-answer-space'), 'short');
+  const questionBox = await first.locator('.qview').boundingBox();
+  const answerBox = await first.locator('.answer-card').boundingBox();
+  assert.ok(answerBox.x >= questionBox.x + questionBox.width - 2, 'short Examki answers sit at the right on a wide screen');
   await first.getByRole('button', { name: 'Write with Pencil' }).click();
   await penStroke(first.locator('.ink-editor__canvas'));
   await first.getByText('Saved on this device', { exact: false }).waitFor();

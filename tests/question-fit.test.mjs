@@ -1,102 +1,84 @@
-// Browser checks for js/ui/question-fit.js: the answer box goes below short questions and
-// beside long ones, and the question fits the screen, decided from the question, not the subject.
-// Needs Playwright with a Chromium browser; skipped where that is not installed.
+// Real runner layouts with synthetic bank data. The same tariff must produce the
+// same placement regardless of prompt height or how the session was started.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { after, before, test } from 'node:test';
+import { test } from 'node:test';
+import { answerSpace, initialInkHeight } from '../js/ui/answer-space.js';
 import { startTestServer } from './helpers/server.mjs';
 
-let chromium = null;
-try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
-const skip = chromium ? false : 'Playwright is not installed';
-let BASE;
-let server;
-let browser;
+let chromium;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch {}
+const subject = 'ANSWER_SPACE_QA';
+const paper = 'ANSWER_SPACE_PAPER';
+const marks = [1, 2, 3, 5, 5, 6, 7];
+const questions = marks.map((max, index) => ({
+  question_id: `q${index}`, subject_id: subject, paper_id: paper,
+  parent_question_id: `parent${index}`, question_number: index + 1,
+  source_type: 'real_past_paper', marks: max, primary_spec_points: ['point'],
+  content: { question_html: index === 4 ? '<p>Work from this description.</p>'.repeat(28) : '<p>Give your answer.</p>', mark_scheme_html: '<p>Scheme</p>' },
+}));
+const data = new Map([
+  ['/data/subjects.json', [{ subject_id: subject, subject: 'Practice QA', level: 'A-Level', board: 'Test' }]],
+  ['/data/packs/index.json', { packs: [] }],
+  ['/data/reports/index.json', { papers: {} }],
+  [`/data/questions/${subject}.json`, questions],
+  [`/data/papers/${subject}.json`, [{ paper_id: paper, subject_id: subject, paper_type: 'real_past_paper',
+     title: 'Synthetic paper', question_ids: questions.map(q => q.question_id), total_marks: 29 }]],
+  [`/data/specs/${subject}.json`, { subject_id: subject, sections: [{ id: 'section', topics: [{ id: 'topic', points: [{ id: 'point', code: '1', title: 'Practice' }] }] }] }],
+]);
 
-before(async () => {
-  if (skip) return;
-  const started = await startTestServer();
-  server = started.server;
-  BASE = `${started.base}/`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser?.close();
-  server?.kill();
+test('answer-space boundaries are based on the scored part and keep a safe fallback', () => {
+  assert.deepEqual([0, 1, 2, 3, 6, 7, 20, null].map(answerSpace),
+    ['standard', 'short', 'short', 'standard', 'standard', 'extended', 'extended', 'standard']);
+  assert.ok(initialInkHeight('short') < initialInkHeight('standard'));
+  assert.ok(initialInkHeight('standard') < initialInkHeight('extended'));
+  assert.equal(initialInkHeight(undefined), undefined);
 });
 
-/** Opens a mark-as-you-go session on the given real questions; returns the page. */
-async function session(viewport, subject, pick) {
-  const page = await browser.newPage({ viewport });
+test('past papers and built tests put short answers on the right only on wide screens', {
+  skip: !chromium && 'Playwright is not installed', timeout: 60_000,
+}, async t => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(BASE);
-  const id = await page.evaluate(async ({ subject, pick }) => {
-    await (await import('/js/data/demo.js')).enterDemoAccount();
-    const api = await import('/js/data/api.js');
-    await api.setEnrolled(subject, true);
-    const repo = await import('/js/data/content-repository.js');
-    const real = (await repo.getBundle(subject)).questions.filter((q) => !q.is_sample && q.content?.question_image_url);
-    const question = real.find((q) => new RegExp(pick).test(q.question_id)) || real[0];
-    const { createSession } = await import('/js/data/sessions.js');
-    const s = createSession({ kind: 'practice', subject_id: subject, title: 'Practice', question_ids: [question.question_id], mark_mode: 'each' });
-    await api.saveSession(s, { silent: true });
-    return s.session_id;
-  }, { subject, pick });
-  await page.goto(`${BASE}#/session/${id}`);
-  await page.waitForSelector('.runner__grid[data-qlayout]', { timeout: 15_000 });
-  return { page, errors };
-}
-
-const boxes = (page) => page.evaluate(() => {
-  const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
-  return { question: box('.runner__grid .qview'), answer: box('.runner__grid .answer-card'), layout: document.querySelector('.runner__grid').dataset.qlayout };
-});
-
-test('A short essay question puts a full-width answer box below it, all on one screen', { skip }, async () => {
-  const { page, errors } = await session({ width: 1440, height: 900 }, 'AQA_ALEVEL_POL_7152', '_Q01_');
-  const { question, answer, layout } = await boxes(page);
-  assert.equal(layout, 'below');
-  assert.ok(question.bottom <= answer.top, 'answer box is under the question');
-  assert.ok(answer.width > 1000, `answer box is ${answer.width}px wide`);
-  assert.ok(answer.bottom <= 900, 'question and answer box fit the screen');
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== base) return route.abort();
+    if (url.pathname === '/data/cache-manifest.json') return route.fulfill({ status: 404 });
+    if (data.has(url.pathname)) return route.fulfill({ json: data.get(url.pathname) });
+    return route.continue();
+  });
+  await page.goto(base);
+  await page.evaluate(async () => { await (await import('/js/data/demo.js')).enterDemoAccount(); });
+  for (const kind of ['full_paper', 'custom_test']) {
+    await page.evaluate(async ({ subject, paper, kind, ids }) => {
+      const { createSession } = await import('/js/data/sessions.js');
+      const api = await import('/js/data/api.js');
+      const session = createSession({ kind, subject_id: subject, title: 'Answer space QA', paper_id: paper, question_ids: ids, mark_mode: 'end' });
+      await api.saveSession(session, { silent: true });
+      location.hash = '#/session/' + session.session_id;
+    }, { subject, paper, kind, ids: questions.map(q => q.question_id) });
+    const grids = page.locator('.runner__list .runner__grid[data-answer-space]');
+    await grids.nth(6).waitFor();
+    const sizes = async () => grids.evaluateAll(nodes => nodes.map(node => {
+      const prompt = node.querySelector('.qview').getBoundingClientRect();
+      const answer = node.querySelector('.answer-card').getBoundingClientRect();
+      return { space: node.dataset.answerSpace, right: answer.left >= prompt.right - 2, below: answer.top >= prompt.bottom - 2,
+        height: node.querySelector('textarea').getBoundingClientRect().height };
+    }));
+    const wide = await sizes();
+    assert.deepEqual(wide.map(row => row.space), ['short', 'short', 'standard', 'standard', 'standard', 'standard', 'extended']);
+    assert.deepEqual(wide.map(row => row.right), [true, true, false, false, false, false, false]);
+    assert.ok(wide.slice(2).every(row => row.below));
+    assert.equal(wide[3].height, wide[4].height, 'two 5-mark questions get the same space');
+    assert.ok(wide[6].height > wide[5].height);
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok((await sizes()).every(row => row.below));
+    await page.setViewportSize({ width: 1365, height: 900 });
+  }
   assert.deepEqual(errors, []);
-  await page.close();
-});
-
-test('Blank working space in a crop is shortened, so a one-line maths question stacks too', { skip }, async () => {
-  const { page, errors } = await session({ width: 1440, height: 900 }, 'EDX_GCSE_MATH_1MA1', '2019_JUNE_2H_Q13_');
-  const { layout } = await boxes(page);
-  const image = await page.evaluate(() => { const img = document.querySelector('.runner__grid .qview img'); return { shown: img.naturalHeight, trimmed: img.dataset.qfitTrimmed }; });
-  assert.equal(image.trimmed, 'true');
-  assert.ok(image.shown < 400, `question image is ${image.shown}px tall after trimming`);
-  assert.equal(layout, 'below');
-  assert.deepEqual(errors, []);
-  await page.close();
-});
-
-test('A tall printed setup scrolls with the page and keeps a wide answer box beside it', { skip }, async () => {
-  const { page, errors } = await session({ width: 1440, height: 900 }, 'EDX_ALEVEL_HIST_9HI0', '2H_Q02_');
-  const { question, answer, layout } = await boxes(page);
-  assert.equal(layout, 'beside');
-  assert.ok(question.right <= answer.left, 'answer box is to the right of the question');
-  assert.ok(answer.width >= 360, `answer box is ${answer.width}px wide`);
-  const frame = page.locator('.runner__grid .qview');
-  assert.equal(await frame.locator('[data-question-required-context]').count(), 1);
-  assert.equal(await frame.evaluate(node => getComputedStyle(node).overflowY), 'visible');
-  assert.equal(await frame.getByRole('button', { name: 'Jump to question', exact: true }).count(), 0);
-  const prompt = frame.locator('[data-question-prompt]').first();
-  await prompt.scrollIntoViewIfNeeded();
-  assert.equal(await prompt.isVisible(), true);
-  assert.deepEqual(errors, []);
-  await page.close();
-});
-
-test('Phones always stack the answer box under the question', { skip }, async () => {
-  const { page, errors } = await session({ width: 390, height: 844 }, 'EDX_ALEVEL_HIST_9HI0', '2H_Q02_');
-  const { question, answer, layout } = await boxes(page);
-  assert.equal(layout, 'below');
-  assert.ok(question.bottom <= answer.top);
-  assert.deepEqual(errors, []);
-  await page.close();
 });

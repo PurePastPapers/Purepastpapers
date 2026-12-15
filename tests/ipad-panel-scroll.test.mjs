@@ -121,7 +121,7 @@ for (const { label, engine, touch, userAgent } of profiles) {
       await activate(page.locator('.runner__nav--pinned [data-go]').last());
       await page.getByRole('heading', { name: 'Question 2 of 2' }).waitFor();
       const session = page.locator('.runner__grid');
-      if (!touch) await page.waitForFunction(() => Boolean(document.querySelector('.runner__grid')?.dataset.qlayout));
+      assert.match(await session.getAttribute('data-answer-space'), /^(short|standard|extended)$/);
       const sessionCanvas = await openWriting(session, '[data-session-ink-toggle]', activate);
       if (touch) {
         const beforeResize = await sessionCanvas.boundingBox();
@@ -140,7 +140,7 @@ for (const { label, engine, touch, userAgent } of profiles) {
         await page.waitForTimeout(300);
         assert.equal((await sessionCanvas.boundingBox()).width, beforeResize.width);
         assert.equal((await sessionCanvas.boundingBox()).height, beforeResize.height);
-        assert.equal(await session.getAttribute('data-qlayout'), null);
+        assert.match(await session.getAttribute('data-answer-space'), /^(short|standard|extended)$/);
         const undo = session.getByRole('button', { name: 'Undo' });
         assert.equal(await undo.isEnabled(), false, 'resizing does not finish the stroke early');
         await pen('pointermove', 120, 80);

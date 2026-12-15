@@ -2490,19 +2490,19 @@ input[type='checkbox']:not([role='switch']):disabled {
   }
 }
 @media (min-width: 901px) {
-  :root[data-right-questions] .runner__grid:not([data-qlayout='below']) {
+  :root[data-right-questions] .runner__grid:not([data-qlayout='below']):where(:not([data-answer-space]), [data-answer-space='']) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
   }
-  :root[data-right-questions] .runner--exam .runner__grid:not([data-qlayout='below']) {
+  :root[data-right-questions] .runner--exam .runner__grid:not([data-qlayout='below']):where(:not([data-answer-space]), [data-answer-space='']) {
     grid-template-columns: 280px minmax(0, 1fr);
   }
-  :root[data-right-questions] .runner--practice .runner__grid:not([data-qlayout='below']) {
+  :root[data-right-questions] .runner--practice .runner__grid:not([data-qlayout='below']):where(:not([data-answer-space]), [data-answer-space='']) {
     grid-template-columns: 300px minmax(0, 1fr);
   }
   :root[data-right-questions] .runner--practice .runner__grid--compare:not([data-qlayout='below']) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  :root[data-right-questions] .runner--scroll .runner__grid:not([data-qlayout='below']) {
+  :root[data-right-questions] .runner--scroll .runner__grid:not([data-qlayout='below']):where(:not([data-answer-space]), [data-answer-space='']) {
     grid-template-columns: 360px minmax(0, 1fr);
   }
   :root[data-right-questions] .runner .runner__grid[data-qlayout='beside'],
@@ -2511,10 +2511,10 @@ input[type='checkbox']:not([role='switch']):disabled {
   :root[data-right-questions] .qsplit[data-qlayout='long'] {
     grid-template-columns: minmax(360px, 1fr) minmax(0, max-content);
   }
-  :root[data-right-questions] .runner__grid:not([data-qlayout='below']) > .qview {
+  :root[data-right-questions] .runner__grid:not([data-qlayout='below']):where(:not([data-answer-space]), [data-answer-space='']) > .qview {
     order: 2;
   }
-  :root[data-right-questions] .runner__grid:not([data-qlayout='below']) > .runner__side {
+  :root[data-right-questions] .runner__grid:not([data-qlayout='below']):where(:not([data-answer-space]), [data-answer-space='']) > .runner__side {
     order: 1;
   }
 }
@@ -3567,5 +3567,57 @@ body.is-sorting {
   }
   .runner--scroll .runner__side .runner__flag {
     align-self: flex-start;
+  }
+}
+
+/* Test and Examki answer space: a static sheet, not a viewport-height calculation.
+   Narrow screens always keep the order prompt → answer. */
+.runner .runner__grid[data-answer-space]:not([data-answer-space='']),
+.ek-study .runner__grid[data-answer-space]:not([data-answer-space='']),
+.runner__part-grid[data-answer-space] {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.runner__part-grid {
+  display: grid;
+  margin-top: 8px;
+}
+.runner__part-grid > *,
+.runner__grid[data-answer-space] > * {
+  min-width: 0;
+}
+.runner__part-answer {
+  display: grid;
+  gap: 8px;
+}
+.runner .runner__grid[data-answer-space]:not([data-answer-space='']) > *,
+.ek-study .runner__grid[data-answer-space]:not([data-answer-space='']) > * {
+  order: 0;
+}
+[data-answer-space='short'] { --answer-space-height: 8.75rem; }
+[data-answer-space='standard'] { --answer-space-height: 14rem; }
+[data-answer-space='extended'] { --answer-space-height: 20rem; }
+.runner .runner__grid[data-answer-space]:not([data-answer-space='']) .answer-card .textarea:not(.answer-choice__box),
+.ek-study .runner__grid[data-answer-space]:not([data-answer-space='']) .answer-card .textarea:not(.answer-choice__box),
+.runner .runner__part-grid .textarea:not(.answer-choice__box) {
+  min-height: var(--answer-space-height);
+}
+@media (min-width: 1000px) {
+  .runner .runner__grid[data-answer-space='short']:not(.runner__grid--compare),
+  .ek-study .runner__grid[data-answer-space='short']:not(.runner__grid--compare),
+  .runner__part-grid[data-answer-space='short'] {
+    grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
+  }
+  /* Preserve the opt-in left-handed side for short answers only. */
+  :root[data-right-questions] .runner .runner__grid[data-answer-space='short']:not(.runner__grid--compare),
+  :root[data-right-questions] .ek-study .runner__grid[data-answer-space='short']:not(.runner__grid--compare),
+  :root[data-right-questions] .runner__part-grid[data-answer-space='short'] {
+    grid-template-columns: minmax(340px, 1fr) minmax(0, 1.5fr);
+  }
+  :root[data-right-questions] .runner .runner__grid[data-answer-space='short']:not(.runner__grid--compare) > .qview,
+  :root[data-right-questions] .ek-study .runner__grid[data-answer-space='short']:not(.runner__grid--compare) > .qview,
+  :root[data-right-questions] .runner__part-grid[data-answer-space='short'] > .runner__part-prompt {
+    order: 2;
   }
 }

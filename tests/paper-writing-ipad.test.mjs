@@ -163,21 +163,19 @@ for (const profile of profiles) {
       await answerCard.scrollIntoViewIfNeeded();
       const q = await question.boundingBox();
       const a = await answerCard.boundingBox();
-      if (profile.tablet || profile.phone) {
-        assert.ok(a.y >= q.y + q.height - 1, 'the answer sits directly below its question');
-        assert.ok(Math.abs(a.x - q.x) < 2, 'question and answer share one column');
-      } else {
-        // Desktop keeps its own layout: the screen-fit pass places each answer, unchanged here.
-        await grid.evaluate(node => new Promise(resolve => {
-          const check = () => node.dataset.qlayout ? resolve() : setTimeout(check, 50);
-          check();
-        }));
-        assert.equal(await grid.evaluate(node => getComputedStyle(node).maxWidth), 'none', 'no tablet column on desktop');
-      }
+      assert.equal(await grid.getAttribute('data-answer-space'), 'standard');
+      assert.ok(a.y >= q.y + q.height - 1, 'a 3-mark answer sits directly below its question');
+      assert.ok(Math.abs(a.x - q.x) < 2, 'question and answer share one column');
 
       // Multiple choice: a short choice box, with working space collapsed for one mark.
       const oneCard = page.locator(`.runner__item:has(textarea[data-answer="${mcqOne}"])`);
       assert.equal(await oneCard.locator('textarea.answer-choice__box--short').isVisible(), true);
+      const shortGrid = oneCard.locator('.runner__grid');
+      assert.equal(await shortGrid.getAttribute('data-answer-space'), 'short');
+      const shortPrompt = await shortGrid.locator('.qview').boundingBox();
+      const shortAnswer = await shortGrid.locator('.answer-card').boundingBox();
+      if (profile.viewport.width >= 1000) assert.ok(shortAnswer.x >= shortPrompt.x + shortPrompt.width - 1);
+      else assert.ok(shortAnswer.y >= shortPrompt.y + shortPrompt.height - 1);
       assert.equal(await oneCard.locator('[data-session-ink-toggle]').textContent(), 'Show working space');
       assert.equal(await oneCard.locator('[data-session-ink-target]').isHidden(), true);
       const manyCard = page.locator(`.runner__item:has(textarea[data-answer="${mcqMany}"])`);
@@ -188,10 +186,10 @@ for (const profile of profiles) {
       // The linked question keeps a separate answer under each part.
       for (const part of linked) assert.equal(await page.locator(`.qgroup textarea[data-answer="${part}"]`).count(), 1);
 
-      // Typing first: a one-mark written answer keeps its normal answer box.
+      // Typing first: a 3-mark written answer has the standard workspace.
       const box = writtenCard.locator(`textarea[data-answer="${written}"]`);
       assert.equal(await box.isVisible(), true);
-      if (profile.tablet) assert.ok((await box.boundingBox()).height >= 330, 'a generous typed answer space on a tablet');
+      assert.ok((await box.boundingBox()).height >= 220, 'standard typed answer space');
 
       // Switch to the Pencil (remembered for the next question), and write one stroke at size 3.
       const toggle = writtenCard.locator('[data-session-ink-toggle]');

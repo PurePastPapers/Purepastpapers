@@ -111,13 +111,13 @@ test('right-sided questions toggle in Account Settings swaps side-by-side questi
       const api = await import('/js/data/api.js');
       const session = createSession({
         kind: 'custom_test', subject_id: subject, title: 'Right-sided check', paper_id: paper,
-        question_ids: [question, other], mark_mode: 'each', timer: 'off',
+        question_ids: [other, question], mark_mode: 'each', timer: 'off',
       });
       await api.saveSession(session, { silent: true });
       location.hash = '#/session/' + session.session_id;
     }, { subject, paper, question, other });
     await page.locator('.runner__grid .qview').waitFor();
-    await page.locator('.runner__grid').evaluate(el => { el.dataset.qlayout = 'beside'; });
+    assert.equal(await page.locator('.runner__grid').getAttribute('data-answer-space'), 'short');
     const qOn = await page.locator('.runner__grid .qview').boundingBox();
     const ansOn = await page.locator('.runner__grid .runner__side').boundingBox();
     assert.ok(qOn && ansOn, 'session boxes visible when on');
@@ -125,7 +125,7 @@ test('right-sided questions toggle in Account Settings swaps side-by-side questi
 
     // 6. Phone viewport (390px) with setting ON: question stays stacked above answer.
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('.runner__grid').evaluate(el => { el.dataset.qlayout = 'below'; });
+
     const qPhone = await page.locator('.runner__grid .qview').boundingBox();
     const ansPhone = await page.locator('.runner__grid .runner__side').boundingBox();
     assert.ok(qPhone && ansPhone, 'session boxes visible on phone');
