@@ -1806,7 +1806,7 @@
               0.060476,
               0.10442,
               0.920581,
-              0.129364
+              0.127425
             ]
           }
         ],
@@ -1814,28 +1814,10 @@
           {
             "page": 14,
             "bbox": [
-              0.060504,
-              0.085488,
-              0.921008,
-              0.824846
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.493919
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.106485
+              0.04,
+              0.077892,
+              0.966,
+              0.928
             ]
           }
         ],
@@ -1865,15 +1847,15 @@
       "series": "Autumn",
       "component": "1",
       "question_number": "2",
-      "part_label": "2(e)",
+      "part_label": "2(e) SPaG",
       "marks": 4,
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "EDUQAS_C111QS_HUM_U1"
+        "EDUQAS_C111QS_SKILL_SPAG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Your ability to spell, punctuate and use grammar and specialist terminology accurately will be assessed in your answer to this question.",
+      "preview_text": "Spelling, punctuation, grammar and specialist terminology in your answer to 2(e).",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -1883,7 +1865,7 @@
         "mark_scheme_image_url": "assets/eqgeoga/EDUQAS_C111QS_2020_AUTUMN_1/Q02_P24_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "2(e)",
+      "scheme_question_number": "2(e) SPaG",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -1894,48 +1876,33 @@
           {
             "page": 17,
             "bbox": [
-              0.060476,
-              0.132927,
-              0.920581,
-              0.19822
+              0.04,
+              0.131646,
+              0.966,
+              0.172186
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 14,
-            "bbox": [
-              0.060504,
-              0.085488,
-              0.921008,
-              0.824846
-            ]
-          },
-          {
             "page": 15,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.493919
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.106485
+              0.04,
+              0.052,
+              0.966,
+              0.55
             ]
           }
         ],
         "difficulty_basis": "4 marks",
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_basis": "Printed task and assessment grid",
         "tag_confidence": 0.32
-      }
+      },
+      "depends_on_question_ids": [
+        "EDUQAS_C111QS_2020_AUTUMN_1_Q02_P23"
+      ]
     },
     {
       "question_id": "EDUQAS_C111QS_2020_AUTUMN_1_Q03_P25",

@@ -1853,7 +1853,7 @@
               0.060476,
               0.111926,
               0.920581,
-              0.183095
+              0.39709
             ]
           }
         ],
@@ -1902,7 +1902,7 @@
         "EDUQAS_C111QS_PHYS_L2"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Tick (√) three Most of the residential land use in Marlow is out of the flood risk area. The limit of the flood area is 5 km from the river. Globeside Business ",
+      "preview_text": "Land use zoning is the best way to sustainably manage river flood risk in the UK. To what extent do you agree with this statement? [12] Use the information in t",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -1921,21 +1921,12 @@
         "scheme_source_sha256": "beb2ee494fc64ba1082f4139cb1ca894264e34f45e6a92903bf315898adb63e2",
         "source_regions": [
           {
-            "page": 18,
-            "bbox": [
-              0.060476,
-              0.184405,
-              0.920581,
-              0.394534
-            ]
-          },
-          {
             "page": 19,
             "bbox": [
               0.060476,
               0.111926,
               0.920581,
-              0.193884
+              0.234706
             ]
           }
         ],
@@ -1943,26 +1934,17 @@
           {
             "page": 14,
             "bbox": [
-              0.060472,
-              0.088177,
-              0.920513,
-              0.895306
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.500725
+              0.04,
+              0.080608,
+              0.966,
+              0.928
             ]
           }
         ],
         "difficulty_basis": "12 marks",
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Printed task and assessment grid",
         "tag_confidence": 0.7
       }
     },
@@ -1985,16 +1967,15 @@
       "series": "Summer",
       "component": "3",
       "question_number": "3",
-      "part_label": "3(g)",
+      "part_label": "3(g) SPaG",
       "marks": 4,
       "estimated_minutes": 5,
       "difficulty": "medium",
       "primary_spec_points": [
-        "EDUQAS_C111QS_HUM_R1",
-        "EDUQAS_C111QS_SKILL_F2"
+        "EDUQAS_C111QS_SKILL_SPAG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Use the information in the exam paper, Resource Folder and your wider geographical understanding of the UK to support your answer. Your ability to spell, punctu",
+      "preview_text": "Spelling, punctuation, grammar and specialist terminology in your answer to 3(g).",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -2004,7 +1985,7 @@
         "mark_scheme_image_url": "assets/eqgeoga/EDUQAS_C111QS_2024_SUMMER_3/Q03_P26_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "3(g)",
+      "scheme_question_number": "3(g) SPaG",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -2015,39 +1996,33 @@
           {
             "page": 19,
             "bbox": [
-              0.060476,
-              0.197448,
-              0.920581,
-              0.306622
+              0.04,
+              0.238823,
+              0.966,
+              0.279467
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 14,
-            "bbox": [
-              0.060472,
-              0.088177,
-              0.920513,
-              0.895306
-            ]
-          },
-          {
             "page": 15,
             "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.500725
+              0.04,
+              0.052,
+              0.966,
+              0.55
             ]
           }
         ],
         "difficulty_basis": "4 marks",
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Printed task and assessment grid",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "EDUQAS_C111QS_2024_SUMMER_3_Q03_P25"
+      ]
     }
   ],
   "build_signature": "7fbcdf91516f91bf92c376618c4cc6a1ccfa32084df2de186909e9c5069b0a19"

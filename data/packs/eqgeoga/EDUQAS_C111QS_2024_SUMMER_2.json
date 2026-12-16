@@ -1943,7 +1943,7 @@
               0.060476,
               0.111835,
               0.920581,
-              0.151033
+              0.149094
             ]
           }
         ],
@@ -1951,35 +1951,17 @@
           {
             "page": 15,
             "bbox": [
-              0.060472,
-              0.103167,
-              0.920513,
-              0.775691
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.514881
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.106469
+              0.04,
+              0.095598,
+              0.966,
+              0.928
             ]
           }
         ],
         "difficulty_basis": "8 marks",
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Printed task and assessment grid",
         "tag_confidence": 0.7
       }
     },
@@ -2002,15 +1984,15 @@
       "series": "Summer",
       "component": "2",
       "question_number": "2",
-      "part_label": "2(d)(iii)",
+      "part_label": "2(d)(iii) SPaG",
       "marks": 4,
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "EDUQAS_C111QS_HUM_D1"
+        "EDUQAS_C111QS_SKILL_SPAG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Your ability to spell, punctuate and use grammar and specialist terminology accurately will be assessed in your answer to this question.",
+      "preview_text": "Spelling, punctuation, grammar and specialist terminology in your answer to 2(d)(iii).",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -2020,7 +2002,7 @@
         "mark_scheme_image_url": "assets/eqgeoga/EDUQAS_C111QS_2024_SUMMER_2/Q02_P26_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "2(d)(iii)",
+      "scheme_question_number": "2(d)(iii) SPaG",
       "context": {
         "stem_image_url": "assets/eqgeoga/EDUQAS_C111QS_2024_SUMMER_2/Q02_D_stem.webp"
       },
@@ -2033,48 +2015,33 @@
           {
             "page": 18,
             "bbox": [
-              0.060476,
-              0.154596,
-              0.920581,
-              0.219889
+              0.04,
+              0.153211,
+              0.966,
+              0.193855
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.103167,
-              0.920513,
-              0.775691
-            ]
-          },
-          {
             "page": 16,
             "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.514881
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.106469
+              0.04,
+              0.052,
+              0.966,
+              0.55
             ]
           }
         ],
         "difficulty_basis": "4 marks",
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Printed task and assessment grid",
         "tag_confidence": 0.5
-      }
+      },
+      "depends_on_question_ids": [
+        "EDUQAS_C111QS_2024_SUMMER_2_Q02_P25"
+      ]
     },
     {
       "question_id": "EDUQAS_C111QS_2024_SUMMER_2_Q03_P27",

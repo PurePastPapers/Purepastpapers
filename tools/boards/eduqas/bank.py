@@ -35,6 +35,7 @@ import pypdfium2 as pdfium
 
 sys.path.insert(0, str(Path(__file__).parent))
 from english_tasks import apply_english_tasks  # noqa: E402
+from reviewed_parts import apply_reviewed_parts  # noqa: E402
 from boards_cache import fetch, path_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -281,6 +282,8 @@ def schemes(path, units):
             row["text"] = re.sub(r"^Q ?(\d{1,2})(?=\s|$)", r"Question \1", row["text"])   # English Literature: "Q1 (i)", "Q6"
             row["text"] = re.sub(r"^0 ?([1-9])(?=\s|$)", r"\1.", re.sub(r"^([1-9]) (\d)(?=\s+\(|\s+[A-Z“‘\"']|$)", r"\1\2.", row["text"]))
         for i, row in enumerate(stream):
+            # Older Geography grids use Q.1 (a) (i) instead of 1. (a) (i).
+            row["text"] = re.sub(r"^Q\.\s*(\d{1,2})\s*(?=\([a-h]\))", r"Question \1 ", row["text"])
             # C680 component 2 has a tick-only assessment objective grid before the schemes.
             # Its "Question" labels must not displace the numbered answers below it.
             if re.fullmatch(r"Question\s+\d{1,2}(?:\s*✓)+", row["text"]):
@@ -561,11 +564,12 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
         raise ValueError(f"{pid}: prompt review covers an unknown unit")
     apply_english_tasks(paper, questions, qr, mr, asset, assets)
     pack_paper = {k: v for k, v in paper.items() if k not in ("resources_only", "catalogue_verified")}
+    apply_reviewed_official_links(paper, questions, selected_numbers)
+    apply_reviewed_parts(pack_paper, questions, qr, mr, asset, assets)
     pack_paper["question_ids"] = [q["question_id"] for q in questions]
     pack = {"pack_id": pid.lower(), "papers": [pack_paper], "questions": questions,
             "build_signature": hashlib.sha256(json.dumps(pack_paper["question_ids"]).encode() + qsha.encode() + msha.encode()).hexdigest()}
     catalogue = {"format": "lossless-webp-catalogue-v1", "paper_id": pid, "assets": assets}
-    apply_reviewed_official_links(paper, questions, selected_numbers)
     return (pack, catalogue), f"{len(questions)} units, {total} marks"
 
 

@@ -20,3 +20,14 @@ class EduqasSchemeTest(unittest.TestCase):
         self.assertEqual(results["1(a)"], (["1. (a) Explore", "Level 1"], "part"))
         self.assertEqual(results["1(b)"], (["(b) Explain", "Level 2"], "part"))
         self.assertEqual(results["2"], (["2. Discuss"], "part"))
+
+    def test_dotted_question_prefix(self):
+        rows = [{"text": s, "x0": 72, "page": 5} for s in (
+            "Q.1 (a) (i) Tick three", "Grid A", "Q.1 (a) (ii) Study Fig 1.1", "Grid B",
+        )]
+        units = [dict(q="1", part="a", sub=roman, label=f"1(a)({roman})") for roman in ("i", "ii")]
+        with patch.object(bank.pdfplumber, "open"), patch.object(bank, "lines", return_value=rows), \
+                patch.object(bank, "regions", side_effect=lambda rs, _: [row["text"] for row in rs]):
+            results = bank.schemes("example.pdf", units)
+        self.assertEqual(results["1(a)(i)"][0][-1], "Grid A")
+        self.assertEqual(results["1(a)(ii)"][0][-1], "Grid B")
