@@ -36,7 +36,9 @@ for (const [slug, paperId, unit, pages, resource] of [
     const snapshot = { version: 1, groups: [{ number: 1, parts: [{ id: question.question_id, reference: unit, maxMarks: 12 }] }] };
     const pdf = await prepareTestPdf(snapshot, new Map([[question.question_id, { question, paper }]]), { kind: 'scheme' });
     assert.deepEqual(pdf.missing, []);
-    assert.deepEqual(pdf.scheme.groups[0].blocks.filter(block => block.type === 'link').map(block => block.url), links);
+    // Geography exports must also carry the SPaG grid printed on the following page.
+    const exported = resource ? [...links, `${paper.full_mark_scheme_pdf_url}#page=14`] : links;
+    assert.deepEqual(pdf.scheme.groups[0].blocks.filter(block => block.type === 'link').map(block => block.url), exported);
     if (resource) {
       assert.equal(context.official_resources[0].url, `https://pastpapers.download.wjec.co.uk/S25/S25-${resource}-1A.pdf#page=2`);
       assert.equal(context.mark_scheme_resources[0].url, `${paper.full_mark_scheme_pdf_url}#page=14`);
