@@ -4,7 +4,7 @@
 import { html, isSafeUrl, sanitizeHtml } from '../core/dom.js';
 import { sourceImage } from '../data/source-images.js';
 import { fmtMinutes } from '../core/utils.js';
-import { leadInStems, linkedPartStem, officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
+import { isReviewResource, leadInStems, linkedPartStem, officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
 import { eligibleQualificationCodes, printedQuestionNumber } from '../engine/paper-identity.js';
 import { difficultyBadge, sourceBadge } from './ui.js';
 import { icon } from './icons.js';
@@ -139,11 +139,14 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const source = officialResourceUrl(question.provenance?.scheme_source_url);
   const transcript = officialResourceUrl(question.provenance?.transcript_source_url);
   const fullPdf = wholeQuestion && officialResourceUrl(question.context?.full_scheme_pdf_url);
-  const schemeResources = (question.context?.mark_scheme_resources || []).flatMap(resource => {
+  const schemeResources = [
+    ...(question.context?.mark_scheme_resources || []),
+    ...(question.context?.official_resources || []).filter(isReviewResource),
+  ].flatMap(resource => {
     const url = officialResourceUrl(resource?.url);
     return url && resource.label ? [{ url, label: resource.label }] : [];
   });
-  const displayedLinks = [...scopedLinks, ...schemeResources.filter(resource => !scopedLinks.some(link => link.url === resource.url))];
+  const displayedLinks = [...new Map([...schemeResources, ...scopedLinks].map(link => [link.url, link])).values()];
   const showSource = source && !displayedLinks.some(link => link.url === source) && (question.context?.official_scheme_required || (!markup && !url));
   const archived = question.provenance?.scheme_host_note || question.provenance?.source_host_note;
   const sourceLabel = archived ? 'Open the archived mark scheme at this question (PDF)' : 'Open the official mark scheme at this question (PDF)';
@@ -158,7 +161,7 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
     ${displayedLinks.map(({ url, label }) => html`<p class="small"><a href="${url}" target="_blank" rel="noopener">${label}</a></p>`)}
     ${showSource ? html`<p class="small"><a href="${source}" target="_blank" rel="noopener">${sourceLabel}</a></p>` : ''}
     ${fullPdf && !displayedLinks.some(link => link.url === fullPdf) && (!showSource || fullPdf !== source) ? html`<p class="small"><a href="${fullPdf}" target="_blank" rel="noopener">Open the official full-question mark scheme (PDF)</a></p>` : ''}
-    ${transcript ? html`<p class="small"><a href="${transcript}" target="_blank" rel="noopener">Open the official listening transcript (PDF)</a></p>` : ''}
+    ${transcript && !displayedLinks.some(link => link.url === transcript) ? html`<p class="small"><a href="${transcript}" target="_blank" rel="noopener">Open the official listening transcript (PDF)</a></p>` : ''}
   </div>`;
 }
 

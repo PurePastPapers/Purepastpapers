@@ -1,3 +1,4 @@
+import { isPaperMaterial, isReferenceSheet, isReviewResource } from '../engine/question-resources.js';
 import { html, isSafeUrl } from '../core/dom.js';
 import { isAqaFurtherMathsPaper3Option } from '../engine/paper-choice.js';
 
@@ -31,7 +32,7 @@ export function practiceFormulaeLinks(papers, { marking = false } = {}) {
   const includeTables = papers.some(usesPearsonTables);
   if (marking && !includeTables) return '';
   const resources = papers.flatMap(paper =>
-    (paper?.assessment_resources || []).filter(resource => ['formulae_sheet', 'science_sheet'].includes(resource.kind)));
+    (paper?.assessment_resources || []).filter(resource => !isSynergyPaper4(paper) && isReferenceSheet(resource)));
   if (includeTables) resources.unshift(pearsonTables);
   if (papers.some(isAqaFurtherMathsPaper3Option)) resources.unshift(fmfb16);
   const links = renderResourceLinks(resources, { className: 'btn btn--sm' });
@@ -39,7 +40,7 @@ export function practiceFormulaeLinks(papers, { marking = false } = {}) {
 }
 
 export function assessmentResourceLinks(paper, { review = false, className = 'btn' } = {}) {
-  const resources = (paper?.assessment_resources || []).filter(resource => (resource.kind === 'transcript') === review);
+  const resources = (paper?.assessment_resources || []).filter(resource => isReviewResource(resource) === review);
   if (!review) {
     if (usesPearsonTables(paper)) resources.unshift(pearsonTables);
     if (isAqaFurtherMathsPaper3Option(paper)) resources.unshift(fmfb16);
@@ -72,12 +73,14 @@ function renderResourceLinks(resources, { className, paper }) {
 const isEduqasGeography = paper => /^EDUQAS_GCSE_GEOG_C11[12]QS$/.test(paper?.subject_id);
 
 export function practiceReferencePanel(papers, { questions = [], includeSynergy = true } = {}) {
-  const unique = new Map(papers.filter(paper => (includeSynergy && isSynergyPaper4(paper)) || isEduqasGeography(paper))
+  const selected = new Set(questions.map(q => q.paper_id));
+  const unique = new Map(papers.filter(paper => paper && (isSynergyPaper4(paper) ? includeSynergy
+    : isEduqasGeography(paper) || selected.has(paper.paper_id)))
     .map(paper => [paper.paper_id, paper]));
   const rows = [...unique.values()].flatMap(paper => {
     if (isSynergyPaper4(paper)) return [{ paper, links: assessmentResourceLinks(paper, { className: 'btn btn--sm' }) }];
     const parts = questions.filter(question => question.paper_id === paper.paper_id);
-    const inserts = (paper.assessment_resources || []).filter(resource => resource.kind === 'insert'
+    const inserts = (paper.assessment_resources || []).filter(resource => isPaperMaterial(resource)
       && !(parts.length && parts.every(part => (part.context?.official_resources || [])
         .some(item => item.url?.split('#')[0] === resource.url?.split('#')[0]))));
     const links = renderResourceLinks(inserts, { className: 'btn btn--sm', paper });
@@ -86,7 +89,7 @@ export function practiceReferencePanel(papers, { questions = [], includeSynergy 
   if (!rows.length) return '';
   return html`<section class="stack stack--sm" aria-label="Paper reference sheets" data-synergy-practice-inserts>
     ${rows.map(({ paper, links }) => html`<div class="row row--tight">
-      ${isEduqasGeography(paper) ? html`<span class="small muted">${paper.subject} · ${paper.title}</span>`
+      ${!isSynergyPaper4(paper) ? html`<span class="small muted">${paper.subject} · ${paper.title}</span>`
         : rows.length > 1 ? html`<span class="small muted">${paper.tier}</span>` : ''}
       ${links}
     </div>`)}

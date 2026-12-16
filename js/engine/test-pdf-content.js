@@ -1,5 +1,5 @@
 import { sanitizeHtml } from '../core/dom.js';
-import { leadInStems, linkedPartStem, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
+import { isPaperMaterial, isReferenceSheet, isReviewResource, leadInStems, linkedPartStem, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
 import { invalidateSourceImageBytes, sourceImageBytes } from '../data/source-images.js?v=20261211-pdflines';
 import { displayedPartLabel } from './test-snapshot.js?v=20261211-pdflines';
 import { decodePdfImage } from './test-pdf-render.js?v=20261211-pdflines';
@@ -18,6 +18,7 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
   const precedingIds = new Set();
   const referenceById = new Map(work.map(({group, part}) => [part.id, displayedPartLabel(group.number, part.label)]));
   const seenBooklets = new Set();
+  const seenReviewLinks = new Set();
   const imagePromises = new Map();
   const assetOptions = { signal, imagePromises };
   const seenSharedSchemes = new Map();
@@ -76,6 +77,7 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
         }
         let hasExternalQuestion = false;
         for (const resource of context.official_resources || []) {
+          if (isReviewResource(resource)) continue;
           const url = questionResourceUrl(resource);
           if (resource.kind === 'question_pdf' && url) hasExternalQuestion = true;
           if (!url || resource.kind === 'audio') {
@@ -84,6 +86,7 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
               ...(url ? { officialSourceUrl: url } : {}) });
           } else if (!seenContext.has(url)) {
             seenContext.add(url);
+            seenBooklets.add(url);
             questionBlocks.push({ type: 'link', text: `${resource.label} · required for ${part.reference}`, url });
           }
         }
@@ -129,6 +132,16 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
       }
       if (wantSchemes) {
         await appendScheme(schemeBlocks, question, paper, part, localReference, missing, assetOptions, seenSharedSchemes, item.schemeRevised);
+        const reviewLinks = [
+          ...(question.context?.official_resources || []).filter(isReviewResource),
+          ...(question.context?.mark_scheme_resources || []),
+          ...(paper?.assessment_resources || []).filter(isReviewResource),
+        ];
+        for (const { url, label } of reviewLinks) {
+          if (!isOfficialUrl(url) || !label || seenReviewLinks.has(url) || schemeBlocks.some(b => b.url === url)) continue;
+          seenReviewLinks.add(url);
+          schemeBlocks.push({ type: 'link', text: `${label} · ${part.reference}`, url });
+        }
       }
       for (const entry of missing.slice(partIssueStart)) {
         entry.id ||= part.id;
@@ -199,6 +212,12 @@ async function appendBooklets(blocks, question, paper, reference, missing, asset
         await appendImage(blocks, url, `Pre-release article page ${index + 1} of ${pages.length} (unscored context)`, missing, assets, 'question');
       }
     }
+  }
+  for (const material of paper?.assessment_resources || []) {
+    const { url, label } = material;
+    if ((!isReferenceSheet(material) && !isPaperMaterial(material)) || !isOfficialUrl(url) || seen.has(url)) continue;
+    seen.add(url);
+    blocks.push({ type: 'link', text: `${label} · ${paper.title || question.paper_id}`, url });
   }
   for (const [url, label] of [
     [paper?.insert_pdf_url, 'Official insert'],

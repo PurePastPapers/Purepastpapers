@@ -51,6 +51,10 @@ export async function mount(element, context) {
   const reportArchive = reportArchiveDetails(paper);
   const markScheme = isSafeUrl(paper.full_mark_scheme_pdf_url) ? paper.full_mark_scheme_pdf_url : null;
   const sourceLinks = assessmentResourceLinks(paper, { className: 'btn btn--block btn--left' });
+  const markingLinks = assessmentResourceLinks({
+    ...paper,
+    assessment_resources: (paper.assessment_resources || []).filter(item => item.url !== examinerReport && item.url !== markScheme),
+  }, { review: true, className: 'btn btn--block btn--left' });
 
   const target = targetGrade(subject);
   const schemeBands = subject.grade_policy === 'raw_marks_only' ? [] : GRADE_SCHEMES[subject.grade_scheme]?.bands || [];
@@ -205,10 +209,11 @@ export async function mount(element, context) {
             <i class="tape tape--c" aria-hidden="true"></i>
             <h2 class="card__title">${paper.resources_only ? 'Official links' : 'Get the paper'}</h2>
             ${paper.source_bundle_url ? html`<a class="btn btn--block btn--left" href="${paper.source_bundle_url}" target="_blank" rel="noopener">Official assessment source bundle (ZIP)</a>` : ''}
-            ${pdf || markScheme || examinerReport || sourceLinks.length
+            ${pdf || markScheme || examinerReport || sourceLinks.length || markingLinks.length
               ? html`<div class="stack stack--sm">
                   ${pdf ? html`<a class="btn btn--block btn--left" href="${pdf}" target="_blank" rel="noopener">${icon('file')} Question paper (PDF)</a>` : ''}
                   ${sourceLinks}
+                  ${markingLinks.length ? html`<details><summary>After answering</summary>${markingLinks}</details>` : ''}
                   ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">${reportArchive ? 'Archived' : 'Official'} ${reportLabel(paper).toLowerCase()} (PDF)</a>` : ''}
                   ${reportArchive?.publisherSummaryUrl ? html`<a class="btn btn--block btn--left" href="${reportArchive.publisherSummaryUrl}" target="_blank" rel="noopener">OCR qualification summary (PDF)</a>` : ''}
                   ${markScheme ? html`<a class="btn btn--block btn--left" href="${markScheme}" target="_blank" rel="noopener">${icon('check')} Mark scheme (PDF)</a>` : ''}

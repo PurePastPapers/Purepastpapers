@@ -6,7 +6,22 @@ export function officialResourceUrl(value) {
   }
 }
 
+// Some early imports labelled board reports as plain PDFs. These sources
+// belong with marking, even when the same link occurs at two levels.
+export function isReviewResource(resource) {
+  return ['transcript', 'listening_transcript', 'examiner_report', 'mark_scheme'].includes(resource?.kind)
+    || /^Official examiner report \(whole paper\)$/i.test(resource?.label || '');
+}
+
+const sheets = new Set(['formulae_sheet', 'science_sheet', 'equations_sheet', 'periodic_table', 'data_booklet']);
+const materials = new Set(['source_booklet', 'resource_booklet', 'answer_booklet', 'reading_insert',
+  'insert', 'erratum', 'preliminary_material', 'candidate_material', 'reference']);
+
+export const isReferenceSheet = resource => sheets.has(resource?.kind);
+export const isPaperMaterial = resource => materials.has(resource?.kind);
+
 export function questionResourceUrl(resource) {
+  if (isReviewResource(resource)) return null;
   const url = officialResourceUrl(resource?.url);
   if (!url || resource.kind !== 'audio' || !Number.isFinite(resource.start_seconds)) return url;
   const playback = new URL(url);
