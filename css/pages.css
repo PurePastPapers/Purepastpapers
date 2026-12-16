@@ -3714,3 +3714,22 @@ textarea.textarea[data-answer]:not(.answer-choice__box) {
 .runner__grid--compare .answer-card .textarea:not(.answer-choice__box) {
   min-height: 90px !important;
 }
+
+/* Individual Questions, Examki and test sessions use the same answer field. */
+.field.answer-editor .textarea.answer-editor__text {
+  min-height: var(--answer-room, 200px) !important;
+  font: 16px/1.6 var(--font);
+}
+.answer-editor[data-answer-size='standard'] { --answer-room: 270px; }
+.answer-editor[data-answer-size='extended'] { --answer-room: 400px; }
+@media (min-width: 901px), (any-pointer: coarse) {
+  .answer-editor { --answer-room: 340px; }
+  .answer-editor[data-answer-size='standard'] { --answer-room: 390px; }
+  .answer-editor[data-answer-size='extended'] { --answer-room: 550px; }
+}
+.runner__grid--compare .field.answer-editor .textarea.answer-editor__text {
+  min-height: 90px !important;
+}
+.answer-choice input[data-answer] {
+  width: min(100%, 12rem);
+}

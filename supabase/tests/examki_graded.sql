@@ -24,7 +24,8 @@ insert into public.user_progress (user_id, progress) values ('00000000-0000-4000
     pg_temp.mark('q-three-of-four', 'a7', 0, 4),
     pg_temp.mark('q-two-of-three', 'a8', 0, 3), pg_temp.mark('q-one-of-three', 'a9', 0, 3),
     pg_temp.mark('q-one-mark', 'a10', 0, 1), pg_temp.mark('q-legacy', 'a11', 0, 4),
-    pg_temp.mark('q-commit', 'a12', 0, 4), pg_temp.mark('q-commit-good', 'a13', 0, 4)
+    pg_temp.mark('q-commit', 'a12', 0, 4), pg_temp.mark('q-commit-good', 'a13', 0, 4),
+    pg_temp.mark('q-commit-one', 'a14', 0, 1)
   )));
 
 select ppp_examki_private.activate(array[
@@ -117,6 +118,7 @@ declare
   saved jsonb;
   review_time timestamptz;
   state jsonb;
+  review_case record;
 begin
   action := public.examki_prepare_review(one, 'q-commit', request_id, 0, 4, true, true);
   if action->>'status' <> 'ready' or action->>'rating' <> 'Easy' then raise exception 'Easy was not prepared'; end if;
@@ -142,7 +144,7 @@ begin
   exception when sqlstate 'PT409' then null;
   end;
 
-  -- A Good review is stored with easy = false, and a Hard review is not a pass.
+  -- A Hard review is stored with easy = false.
   request_id := gen_random_uuid();
   action := public.examki_prepare_review(one, 'q-commit-good', request_id, 0, 2, false, false);
   if action->>'rating' <> 'Hard' then raise exception 'Half marks must be Hard'; end if;
@@ -150,12 +152,42 @@ begin
   state := jsonb_build_object('last_review', review_time, 'due', review_time + interval '2 minutes', 'state', 'Learning');
   saved := public.examki_commit_review(one, 'q-commit-good', request_id, 0, 2, false, review_time, 75, 'test', state, false);
   if saved->>'rating' <> 'Hard' then raise exception 'A Hard review did not persist'; end if;
+
+  -- Use the same explicit Easy flag as the Edge Function, including a zero with both flags off.
+  for review_case in select * from (values
+    ('q-one-mark', 0, false, 'Again', 'Learning', interval '1 minute'),
+    ('q-commit-one', 1, true, 'Good', 'Review', interval '13 days')
+  ) as cases(question_id, marks, unaided, rating, phase, delay)
+  loop
+    request_id := gen_random_uuid();
+    action := public.examki_prepare_review(
+      one, review_case.question_id, request_id, 0, review_case.marks, review_case.unaided, false
+    );
+    if action->>'status' is distinct from 'ready' or action->>'rating' is distinct from review_case.rating then
+      raise exception 'Could not prepare %: %', review_case.question_id, action;
+    end if;
+    review_time := (action->>'reviewed_at')::timestamptz;
+    state := jsonb_build_object('last_review', review_time, 'due', review_time + review_case.delay, 'state', review_case.phase);
+    saved := public.examki_commit_review(
+      one, review_case.question_id, request_id, 0, review_case.marks, review_case.unaided, review_time, 75, 'test', state, false
+    );
+    if saved->>'status' is distinct from 'saved' or saved->>'rating' is distinct from review_case.rating
+      or saved->>'revision' is distinct from '1' then
+      raise exception 'Could not save %: %', review_case.question_id, saved;
+    end if;
+    if public.examki_prepare_review(
+      one, review_case.question_id, request_id, 0, review_case.marks, review_case.unaided, false
+    ) is distinct from saved then raise exception 'Retry did not return the original result for %', review_case.question_id; end if;
+  end loop;
 end $$;
 
 reset role;
 do $$
 begin
-  if (select count(*) from ppp_examki_private.review_attempt) <> 2 then raise exception 'Reviews did not commit exactly once'; end if;
+  if (select count(*) from ppp_examki_private.review_attempt) <> 4 then raise exception 'Reviews did not commit exactly once'; end if;
+  if (select count(*) from ppp_examki_private.card where question_id in ('q-one-mark', 'q-commit-one') and revision = 1) <> 2 then
+    raise exception 'A one-mark card did not advance exactly once';
+  end if;
   if (select easy from ppp_examki_private.review_attempt where question_id = 'q-commit') is not true
     or (select result->>'rating' from ppp_examki_private.review_attempt where question_id = 'q-commit') <> 'Easy' then
     raise exception 'The Easy attestation was not stored';
@@ -172,7 +204,7 @@ do $$
 declare
   ratings text[] := (select array_agg(r->>'rating' order by r->>'rating') from jsonb_array_elements(public.examki_queue()->'reviews') r);
 begin
-  if ratings is distinct from array['Easy', 'Hard'] then raise exception 'The queue did not return the graded ratings: %', ratings; end if;
+  if ratings is distinct from array['Again', 'Easy', 'Good', 'Hard'] then raise exception 'The queue did not return the graded ratings: %', ratings; end if;
 end $$;
 
 rollback;

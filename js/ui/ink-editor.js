@@ -6,6 +6,20 @@ const MAX_WRITING_HEIGHT = ADDED_HEIGHT * 12;
 // resolution of the ink above it on high-density displays.
 const MAX_CANVAS_EDGE = 3072;
 const MAX_CANVAS_AREA = 4_000_000;
+const PEN_COLOUR_KEY = 'ppp:answer-pen-colour';
+const DEFAULT_PEN_COLOUR = '#172554';
+let penColour = DEFAULT_PEN_COLOUR;
+function readPenColour() {
+  try {
+    const saved = localStorage.getItem(PEN_COLOUR_KEY);
+    penColour = /^#[0-9a-f]{6}$/i.test(saved || '') ? saved : DEFAULT_PEN_COLOUR;
+  } catch { /* use the colour already selected in this page */ }
+}
+function showPenColour() {
+  for (const control of document.querySelectorAll('[data-ink-pen-colour]')) {
+    if (control !== document.activeElement) control.value = penColour;
+  }
+}
 // Pen and eraser each keep their own size, remembered on this device. The eraser starts
 // much thicker than the pen, so rubbing out is not a fiddly job.
 const SIZES = {
@@ -36,6 +50,7 @@ const showThickness = () => {
 };
 globalThis.addEventListener?.('storage', (event) => {
   if (!event.key || Object.values(SIZES).some(size => size.key === event.key)) { readThickness(); showThickness(); }
+  if (!event.key || event.key === PEN_COLOUR_KEY) { readPenColour(); showPenColour(); }
 });
 
 // Strokes in progress on this page. Work that would move or rebuild the page (a late layout
@@ -69,15 +84,15 @@ const MAX_SAVED_HISTORIES = 40;
 let shortcutTarget = null;
 let shortcutKey = null;
 
-function newSection() {
-  return { id: crypto.randomUUID(), width: LOGICAL_WIDTH, height: STARTING_HEIGHT, strokes: [] };
+function newSection(height = STARTING_HEIGHT) {
+  return { id: crypto.randomUUID(), width: LOGICAL_WIDTH, height, strokes: [] };
 }
 
 const writingHeight = sections => sections.reduce((total, section) => total + section.height * LOGICAL_WIDTH / section.width, 0);
 
-function normalizeInk(value, readOnly) {
+function normalizeInk(value, readOnly, initialHeight) {
   if (!value || value.schemaVersion !== 1 || !Array.isArray(value.sections)) {
-    return { ...(value || {}), schemaVersion: 1, sections: [newSection()] };
+    return { ...(value || {}), schemaVersion: 1, sections: [newSection(initialHeight)] };
   }
   const sections = value.sections.map((section) => ({
     id: typeof section.id === 'string' ? section.id : crypto.randomUUID(),
@@ -97,10 +112,10 @@ function normalizeInk(value, readOnly) {
   }));
   if (!readOnly) for (const section of sections) section.strokes = section.strokes.map(simplifyStroke);
   const last = sections.at(-1);
-  if (last && !readOnly) {
+  if (last && !readOnly && initialHeight == null) {
     last.height += Math.max(0, STARTING_HEIGHT - writingHeight(sections)) * last.width / LOGICAL_WIDTH;
   }
-  return { ...value, schemaVersion: 1, sections: sections.length ? sections : [newSection()] };
+  return { ...value, schemaVersion: 1, sections: sections.length ? sections : [newSection(initialHeight)] };
 }
 
 // Drops the points a stroke does not need: a stylus reports a sample every fraction of a pixel,
@@ -241,8 +256,8 @@ function addControl(parent, label, control) {
 }
 
 /** Mounts a compact vector handwriting editor. `onChange` receives a full immutable snapshot. */
-export function createInkEditor(container, { value, onChange = () => {}, readOnly = false, controlsBelow = false, historyKey = null } = {}) {
-  let ink = normalizeInk(value, readOnly);
+export function createInkEditor(container, { value, onChange = () => {}, readOnly = false, controlsBelow = false, historyKey = null, initialHeight } = {}) {
+  let ink = normalizeInk(value, readOnly, initialHeight);
   if (!readOnly) readThickness();
   let active = null;
   let saveState = 'Ready to write';
@@ -504,8 +519,15 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
   if (!readOnly) {
     colorInput = document.createElement('input');
     colorInput.type = 'color';
-    colorInput.value = '#172554';
+    readPenColour();
+    colorInput.value = penColour;
     colorInput.setAttribute('aria-label', 'Pen colour');
+    colorInput.dataset.inkPenColour = '';
+    colorInput.addEventListener('input', () => {
+      penColour = colorInput.value;
+      try { localStorage.setItem(PEN_COLOUR_KEY, penColour); } catch { /* keep it for this page */ }
+      showPenColour();
+    });
     addControl(toolbar, 'Colour', colorInput);
     // Each size is a number box with - and + either side; typing a number also works.
     for (const [tool, size] of Object.entries(SIZES)) {
@@ -593,7 +615,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       clearTimeout(clearTimer);
       clearButton.classList.remove('is-confirming');
       clearButton.textContent = 'Clear answer';
-      ink = { ...ink, schemaVersion: 1, sections: [newSection()] };
+      ink = { ...ink, schemaVersion: 1, sections: [newSection(initialHeight)] };
       renderSections();
       emit();
     });
