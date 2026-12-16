@@ -68,7 +68,7 @@ const ROUTES = [
   { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1-teacher-view-1-answer-editor-2') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1-paper-ink-1-answer-editor-1-whole-test-2'), layout: 'focus' },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1-paper-ink-1-answer-editor-1-whole-test-3'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
   { path: '/hub', load: () => import('./ui/views/hub.js?v=ai-filter-1'), auth: true },
   { path: '/hub/preset', load: () => import('./ui/views/hub-preset.js?v=hub-builder-5'), auth: true },
