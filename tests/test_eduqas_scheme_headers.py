@@ -31,3 +31,10 @@ class EduqasSchemeTest(unittest.TestCase):
             results = bank.schemes("example.pdf", units)
         self.assertEqual(results["1(a)(i)"][0][-1], "Grid A")
         self.assertEqual(results["1(a)(ii)"][0][-1], "Grid B")
+
+    def test_two_unseen_sections_have_different_totals(self):
+        from tools.boards.eduqas.catalogue import cover_total
+        cover = ("Answer one question in Section A and one question in Section B. "
+                 "Section A carries 50 marks and Section B carries 30 marks.")
+        self.assertEqual(cover_total(cover, ""), 80)
+        self.assertEqual(cover_total("Answer two questions. Each question carries 50 marks.", ""), 100)

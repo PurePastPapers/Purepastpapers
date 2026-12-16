@@ -23,6 +23,8 @@ def apply_reviewed_parts(paper, questions, qr, mr, asset, assets):
             q["part_label"] = correction["label"]
         if "preview" in correction:
             q["preview_text"] = correction["preview"]
+        if note := correction.get("note"):
+            q["scheme_source_note"] = note
         if point := correction.get("point"):
             q["primary_spec_points"] = [f"EDUQAS_{q['spec_code']}_{point}"]
             v["tag_basis"] = "Printed task and assessment grid"
@@ -67,3 +69,13 @@ def apply_reviewed_parts(paper, questions, qr, mr, asset, assets):
             raise ValueError(f"{pid}: option tariffs no longer match the cover")
         paper["choice_groups"] = [options]
         paper["choice_choose"] = [1]
+
+    if review.get("unseen"):
+        if [q["marks"] for q in questions] != [50, 50, 30, 30] or paper["duration_minutes"] != 120:
+            raise ValueError(f"{pid}: unseen prose and poetry tariffs or timing changed")
+        paper["total_marks"] = 80
+        paper["choice_groups"] = [[q["question_id"] for q in questions[:2]],
+                                  [q["question_id"] for q in questions[2:]]]
+        paper["choice_choose"] = [1, 1]
+        for q in questions:
+            q["estimated_minutes"] = 75 if q["marks"] == 50 else 45

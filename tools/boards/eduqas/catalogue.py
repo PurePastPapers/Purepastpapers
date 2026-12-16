@@ -53,7 +53,7 @@ def cover(url):
         if hours else (int(mins.group(1)) if mins else None)
     marks = re.search(r"\bTotal (\d{2,3})\b", text) or re.search(r"(?:total (?:number of )?marks?(?: available)?(?: for this (?:paper|component))? (?:is|=)|maximum mark (?:for this paper )?is)\s*(\d+)", text, re.I) \
         or re.search(r"\b(\d{2,3}) marks\b(?= )", text)
-    total = int(marks.group(1)) if marks else None
+    total = section_total(text) or (int(marks.group(1)) if marks else None)
     if total is None:
         total = cover_total(text, subprocess.run(["pdftotext", tmp_name(data), "-"], capture_output=True, text=True).stdout)
     return minutes, total
@@ -69,10 +69,20 @@ def tmp_name(data):
     return tmp.name
 
 
+def section_total(text):
+    # An isolated "50 marks" on the Unseen Texts cover is only Section A.
+    split = re.search(r"Section A carries (\d+) marks and Section B carries (\d+) marks", text, re.I)
+    if split and re.search(r"Answer one question in Section A and one question in Section B", text, re.I):
+        return sum(map(int, split.groups()))
+    return None
+
+
 def cover_total(cover, full):
     """Covers without a mark grid: "This paper carries 40 marks", "Each question carries 50 marks" with
     "Answer two questions", "Both Section A and Section B carry 60 marks", or, where every question is
     compulsory, the sum of the bracketed tariffs."""
+    if total := section_total(cover):
+        return total
     m = re.search(r"Total Marks (\d{2,3})\b", cover) or re.search(r"This paper carries (\d+) marks", cover)
     if m:
         return int(m.group(1))
