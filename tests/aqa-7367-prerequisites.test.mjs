@@ -101,3 +101,70 @@ test('June 2022 Mechanics supplies the buffer, crate and rod prerequisites only 
     assert.match(questions.get(id).context.full_question_image_url, /_full\.webp$/);
   }
 });
+
+function expectSequence(paper, question, units, marks) {
+  const { questions, part } = paperBank(paper);
+  const ids = units.map(n => part(`Q${String(question).padStart(2, '0')}_U0${n}`));
+  assert.deepEqual(expandLinkedIds([ids.at(-1)], questions), ids);
+  assert.deepEqual(ids.map(id => questions.get(id).marks), marks, ids.at(-1));
+}
+
+test('7367 algebra and modelling use the student’s actual earlier results in printed order', () => {
+  for (const [paper, qn, units, caps] of [
+    ['2022_JUNE_01', 5, [1, 2], [5, 1]],
+    ['2022_JUNE_01', 8, [1, 2, 3, 4], [2, 4, 3, 2]],
+    ['2022_JUNE_01', 11, [2, 3, 4], [3, 6, 5]],
+    ['2023_JUNE_01', 6, [1, 2, 3, 4], [2, 2, 4, 3]],
+    ['2023_JUNE_01', 16, [1, 2], [4, 7]],
+    ['2023_JUNE_02', 6, [1, 2], [2, 3]],
+    ['2024_JUNE_01', 5, [1, 2], [3, 2]],
+    ['2025_JUNE_01', 15, [1, 2], [4, 5]],
+    ['2025_JUNE_02', 17, [2, 3], [7, 4]],
+  ]) expectSequence(paper, qn, units, caps);
+});
+
+test('7367 independent alternatives and unrelated siblings stay out of the working set', () => {
+  for (const row of [
+    ['2022_JUNE_01', 9, [4, 5], [2, 4]],
+    ['2022_JUNE_01', 9, [3, 6], [2, 2]],
+    ['2022_JUNE_01', 10, [1, 2], [6, 2]],
+    ['2022_JUNE_01', 10, [1, 3], [6, 4]],
+    ['2023_JUNE_01', 9, [2, 3], [2, 3]],
+    ['2023_JUNE_02', 8, [3], [1]],
+    ['2024_JUNE_02', 15, [2], [4]],
+    ['2025_JUNE_01', 12, [1, 3, 4], [5, 3, 3]],
+    ['2025_JUNE_01', 12, [2], [2]],
+    ['2025_JUNE_02', 11, [2, 3], [4, 3]],
+    ['2025_JUNE_02', 17, [4], [1]],
+  ]) expectSequence(...row);
+});
+
+test('7367 Q18 uses measured extensions for the derivation and gives the equation for the next task', () => {
+  expectSequence('2024_JUNE_01', 18, [1, 2], [3, 3]);
+  expectSequence('2024_JUNE_01', 18, [3], [5]);
+  expectSequence('2024_JUNE_01', 18, [4], [1]);
+  for (const [paper, suffixes] of [
+    ['2024_JUNE_01', ['Q18_U02', 'Q18_U03', 'Q18_U04']],
+    ['2025_JUNE_01', ['Q12_U03', 'Q12_U04']],
+  ]) {
+    const { questions, part } = paperBank(paper);
+    const saved = suffixes.map(part);
+    assert.deepEqual(retiredLinkedMembers(`LINKED_${saved[0]}`, questions), saved);
+  }
+});
+
+test('7367 printed assumptions and results are shown without adding a second scored task', () => {
+  for (const [paper, qn, unit, phrase] of [
+    ['2022_JUNE_01', '07', 2, 'non-singular'],
+    ['2024_JUNE_01', '13', 3, 'cosine'],
+    ['2024_JUNE_01', '16', 2, 'triangle'],
+    ['2024_JUNE_02', '14', 2, 'non-singular'],
+  ]) {
+    const { questions, part } = paperBank(paper);
+    const before = questions.get(part(`Q${qn}_U01`));
+    const target = questions.get(part(`Q${qn}_U0${unit}`));
+    const example = target.context.intros?.find(item => item.label.includes(phrase));
+    assert.equal(example?.image_url, before.content.question_image_url, target.question_id);
+    assert.ok(!expandLinkedIds([target.question_id], questions).includes(before.question_id));
+  }
+});

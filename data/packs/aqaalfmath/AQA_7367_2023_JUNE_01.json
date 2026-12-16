@@ -960,11 +960,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.23
+        "tag_confidence": 0.23,
+        "dependency_detected": "Reviewed printed task and corresponding mark scheme"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q06"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q06",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q06_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q06_U04",
@@ -1064,11 +1068,16 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "Reviewed printed task and corresponding mark scheme"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q06"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q06",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q06_U01",
+        "AQA_7367_2023_JUNE_01_Q06_U03"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q07_U01",
@@ -1781,11 +1790,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "Reviewed printed task and corresponding mark scheme"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q09"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q09",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q09_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q10_U01",
@@ -3510,11 +3523,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "Reviewed printed task and corresponding mark scheme"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q16"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q16",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q16_U01"
+      ]
     }
   ]
 }

@@ -626,11 +626,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "Reviewed printed task and corresponding mark scheme"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2024_JUNE_01_Q05"
+      "parent_question_id": "AQA_7367_2024_JUNE_01_Q05",
+      "depends_on_question_ids": [
+        "AQA_7367_2024_JUNE_01_Q05_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2024_JUNE_01_Q06_U01",
@@ -1797,7 +1801,13 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/faa8f197bc86ccfd75b4aeb646a0bf1e123bd931.pdf",
         "official_scheme_required": true,
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q13_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q13_full.webp",
+        "intros": [
+          {
+            "label": "Printed cosine identity from part (a)",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q13_U01.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -1831,7 +1841,17 @@
             ]
           }
         ],
-        "context_regions": [],
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0755952,
+              0.0722676,
+              0.9092858,
+              0.149893
+            ]
+          }
+        ],
         "scheme_regions": [
           {
             "page": 19,
@@ -2177,7 +2197,13 @@
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/faa8f197bc86ccfd75b4aeb646a0bf1e123bd931.pdf",
         "official_scheme_required": true,
         "stem_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q16_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q16_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q16_full.webp",
+        "intros": [
+          {
+            "label": "Given area of triangle OAB from part (a)",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q16_U01.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2219,6 +2245,15 @@
               0.0703633,
               0.9092858,
               0.3779875
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.0755952,
+              0.3987947,
+              0.9092858,
+              0.446076
             ]
           }
         ],
@@ -2541,11 +2576,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "Reviewed printed task and corresponding mark scheme"
       },
       "part_label": "(b)(i)",
       "scheme_part": "(b)(i)",
-      "parent_question_id": "AQA_7367_2024_JUNE_01_Q18"
+      "parent_question_id": "AQA_7367_2024_JUNE_01_Q18",
+      "depends_on_question_ids": [
+        "AQA_7367_2024_JUNE_01_Q18_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2024_JUNE_01_Q18_U03",
@@ -2816,16 +2855,11 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7,
-        "dependency_detected": "question wording"
+        "tag_confidence": 0.7
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2024_JUNE_01_Q18",
-      "depends_on_question_ids": [
-        "AQA_7367_2024_JUNE_01_Q18_U02",
-        "AQA_7367_2024_JUNE_01_Q18_U03"
-      ]
+      "parent_question_id": "AQA_7367_2024_JUNE_01_Q18"
     }
   ]
 }

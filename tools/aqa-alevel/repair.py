@@ -37,6 +37,7 @@ import fitz
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.boards.aqa.science_render import render  # noqa: E402
+from tools.boards.aqa.further_maths_review import apply_review  # noqa: E402
 from tools.boards.common.packs import write_pack  # noqa: E402
 from tools.ocralevel import maths_between_parts as between  # noqa: E402
 from tools.ocralevel.maths_links import deps_for  # noqa: E402
@@ -318,6 +319,7 @@ def repair(slug, path, files, dry, report):
                 u['provenance']['scheme_trimmed'] = '7 Dec 2026: next page header row or trailing space removed'
                 assets[Path(u['content']['mark_scheme_image_url']).name] = render(sdoc, new)
                 stats['scheme_trim'] += 1
+    apply_review(paper["paper_id"], qs)
     referenced = set()
     for q in qs:
         c = q.get('context', {})

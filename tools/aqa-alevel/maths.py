@@ -23,6 +23,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.boards.aqa.maths import LOST, extract_questions, extract_schemes, render  # noqa: E402
 from tools.boards.aqa.maths_archive import extract_archived_schemes  # noqa: E402
+from tools.boards.aqa.further_maths_review import apply_review  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 
 QUALS = json.loads((ROOT / 'tools/boards/aqa/written_catalogue_quals.json').read_text())
@@ -126,6 +127,7 @@ def build_paper(code, paper, qpath, mpath, qp, ms, subject):
     pack_paper = {k: v for k, v in paper.items() if k not in ('resources_only', 'catalogue_verified')}
     pack_paper.update(resources_only=False, question_ids=[q['question_id'] for q in questions],
                       question_source_sha256=qsha, scheme_source_sha256=msha)
+    apply_review(pid, questions)
     entry = write_pack(slug, pack_paper, questions, assets, repo=ROOT)
     return entry, {'paper_id': pid, 'status': 'published', 'units': len(questions), 'marks': maximum}
 
