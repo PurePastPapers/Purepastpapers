@@ -1,0 +1,5412 @@
+[
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q01_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_S4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (frequency polygon)",
+  "method_summary": "Plot frequency at class midpoints, join with segments.",
+  "original_answer": "(130,12) … (210,8)",
+  "number_profile": {
+   "answer": "points"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The table shows information about the heights, in cm, of 80 sunflowers.\n\n150 ≤ h < 160: 6\n160 ≤ h < 170: 15\n170 ≤ h < 180: 27\n180 ≤ h < 190: 20\n190 ≤ h < 200: 12\n\nOn the grid, draw a frequency polygon for this information.\n\n(Total for Question 1 is 2 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Height (h cm)",
+       "Frequency"
+      ],
+      "rows": [
+       [
+        "150 ≤ h < 160",
+        "6"
+       ],
+       [
+        "160 ≤ h < 170",
+        "15"
+       ],
+       [
+        "170 ≤ h < 180",
+        "27"
+       ],
+       [
+        "180 ≤ h < 190",
+        "20"
+       ],
+       [
+        "190 ≤ h < 200",
+        "12"
+       ]
+      ]
+     },
+     {
+      "type": "grid",
+      "x_range": [
+       150,
+       200
+      ],
+      "y_range": [
+       0,
+       30
+      ]
+     }
+    ],
+    "answer": "Points plotted at (155, 6), (165, 15), (175, 27), (185, 20), (195, 12) and joined with straight line segments (first and last not joined)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for correct plotting of 5 points at the midpoints and joining with line segments",
+      "accept": [
+       "Ignore any histogram drawn; ignore any part of the polygon outside the range of the first and last points"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for points plotted correctly at midpoints, or a polygon with one point incorrect, or first and last points joined directly, or points joined at consistent non-midpoint positions (eg all at class ends)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Midpoints: 155, 165, 175, 185, 195",
+     "Plot (155, 6), (165, 15), (175, 27), (185, 20), (195, 12)",
+     "Join with straight lines; do not join the last point back to the first"
+    ],
+    "common_errors": [
+     "Plotting at the ends of the classes instead of the midpoints (examiner report)",
+     "Joining the last point back to the first (examiner report)",
+     "Plotting at the ends of the classes",
+     "Joining the first and last points",
+     "Drawing bars"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q01_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q01",
+     "code_result": "Points plotted at (155, 6), (165, 15), (175, 27), (185, 20), (195, 12) and joined with straight line segments (first and last not joined)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Polygon through (155,6),(165,15),(175,27),(185,20),(195,12)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The table shows information about the masses, in kg, of 60 parcels.\n\n0 ≤ m < 10: 4\n10 ≤ m < 20: 11\n20 ≤ m < 30: 19\n30 ≤ m < 40: 16\n40 ≤ m < 50: 10\n\nOn the grid, draw a frequency polygon for this information.\n\n(Total for Question 1 is 2 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Mass (m kg)",
+       "Frequency"
+      ],
+      "rows": [
+       [
+        "0 ≤ m < 10",
+        "4"
+       ],
+       [
+        "10 ≤ m < 20",
+        "11"
+       ],
+       [
+        "20 ≤ m < 30",
+        "19"
+       ],
+       [
+        "30 ≤ m < 40",
+        "16"
+       ],
+       [
+        "40 ≤ m < 50",
+        "10"
+       ]
+      ]
+     },
+     {
+      "type": "grid",
+      "x_range": [
+       0,
+       50
+      ],
+      "y_range": [
+       0,
+       20
+      ]
+     }
+    ],
+    "answer": "Points plotted at (5, 4), (15, 11), (25, 19), (35, 16), (45, 10) and joined with straight line segments (first and last not joined)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for correct plotting of 5 points at the midpoints and joining with line segments",
+      "accept": [
+       "Ignore any histogram drawn; ignore any part of the polygon outside the range of the first and last points"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for points plotted correctly at midpoints, or a polygon with one point incorrect, or first and last points joined directly, or points joined at consistent non-midpoint positions (eg all at class ends)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Midpoints: 5, 15, 25, 35, 45",
+     "Plot (5, 4), (15, 11), (25, 19), (35, 16), (45, 10)",
+     "Join with straight lines; do not join the last point back to the first"
+    ],
+    "common_errors": [
+     "Plotting at the ends of the classes instead of the midpoints (examiner report)",
+     "Joining the last point back to the first (examiner report)",
+     "Plotting at the ends of the classes",
+     "Joining the first and last points",
+     "Drawing bars"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q01_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q01",
+     "code_result": "Points plotted at (5, 4), (15, 11), (25, 19), (35, 16), (45, 10) and joined with straight line segments (first and last not joined)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Polygon through (5,4),(15,11),(25,19),(35,16),(45,10)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The table shows information about the ages, in years, of 70 people at a concert.\n\n15 ≤ a < 20: 9\n20 ≤ a < 25: 17\n25 ≤ a < 30: 24\n30 ≤ a < 35: 14\n35 ≤ a < 40: 6\n\nOn the grid, draw a frequency polygon for this information.\n\n(Total for Question 1 is 2 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Age (a years)",
+       "Frequency"
+      ],
+      "rows": [
+       [
+        "15 ≤ a < 20",
+        "9"
+       ],
+       [
+        "20 ≤ a < 25",
+        "17"
+       ],
+       [
+        "25 ≤ a < 30",
+        "24"
+       ],
+       [
+        "30 ≤ a < 35",
+        "14"
+       ],
+       [
+        "35 ≤ a < 40",
+        "6"
+       ]
+      ]
+     },
+     {
+      "type": "grid",
+      "x_range": [
+       15,
+       40
+      ],
+      "y_range": [
+       0,
+       30
+      ]
+     }
+    ],
+    "answer": "Points plotted at (17.5, 9), (22.5, 17), (27.5, 24), (32.5, 14), (37.5, 6) and joined with straight line segments (first and last not joined)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for correct plotting of 5 points at the midpoints and joining with line segments",
+      "accept": [
+       "Ignore any histogram drawn; ignore any part of the polygon outside the range of the first and last points"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for points plotted correctly at midpoints, or a polygon with one point incorrect, or first and last points joined directly, or points joined at consistent non-midpoint positions (eg all at class ends)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Midpoints: 17.5, 22.5, 27.5, 32.5, 37.5",
+     "Plot (17.5, 9), (22.5, 17), (27.5, 24), (32.5, 14), (37.5, 6)",
+     "Join with straight lines; do not join the last point back to the first"
+    ],
+    "common_errors": [
+     "Plotting at the ends of the classes instead of the midpoints (examiner report)",
+     "Joining the last point back to the first (examiner report)",
+     "Plotting at the ends of the classes",
+     "Joining the first and last points",
+     "Drawing bars"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q01_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q01",
+     "code_result": "Points plotted at (17.5, 9), (22.5, 17), (27.5, 24), (32.5, 14), (37.5, 6) and joined with straight line segments (first and last not joined)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Polygon through (17.5,9),(22.5,17),(27.5,24),(32.5,14),(37.5,6)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N9"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "standard form (to ordinary)",
+  "method_summary": "Multiply by power of 10.",
+  "original_answer": "340200",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "(a) Write 2.075 × 10^6 as an ordinary number.\n\n(1)",
+    "figures": [],
+    "answer": "2 075 000",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Move the decimal point 6 places right: 2075000"
+    ],
+    "common_errors": [
+     "Wrong number of zeros",
+     "Moving the point the wrong way"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q02a",
+     "code_result": "2 075 000",
+     "number_profile_match": true,
+     "blind_solve_answer": "2075000",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "(a) Write 6.019 × 10^4 as an ordinary number.\n\n(1)",
+    "figures": [],
+    "answer": "60 190",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Move the decimal point 4 places right: 60190"
+    ],
+    "common_errors": [
+     "Wrong number of zeros",
+     "Moving the point the wrong way"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q02a",
+     "code_result": "60 190",
+     "number_profile_match": true,
+     "blind_solve_answer": "60190",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "(a) Write 7.308 × 10^7 as an ordinary number.\n\n(1)",
+    "figures": [],
+    "answer": "73 080 000",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Move the decimal point 7 places right: 73080000"
+    ],
+    "common_errors": [
+     "Wrong number of zeros",
+     "Moving the point the wrong way"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q02a",
+     "code_result": "73 080 000",
+     "number_profile_match": true,
+     "blind_solve_answer": "73080000",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N9"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "standard form (small number)",
+  "method_summary": "Negative power.",
+  "original_answer": "8.026 × 10^−1",
+  "number_profile": {
+   "answer": "a × 10^−n"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "(b) Write 0.3065 in standard form.\n\n(1)",
+    "figures": [],
+    "answer": "3.065 × 10^−1",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "0.3065 = 3.065 ÷ 10^1",
+     "= 3.065 × 10^-1"
+    ],
+    "common_errors": [
+     "Writing the digits as a whole number times a power, eg 8026 × 10^−4 (examiner report)",
+     "Writing 3065 × 10^…",
+     "Using a positive power"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q02b",
+     "code_result": "3.065 × 10^−1",
+     "number_profile_match": true,
+     "blind_solve_answer": "3.065 x 10^-1",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "(b) Write 0.07093 in standard form.\n\n(1)",
+    "figures": [],
+    "answer": "7.093 × 10^−2",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "0.07093 = 7.093 ÷ 10^2",
+     "= 7.093 × 10^-2"
+    ],
+    "common_errors": [
+     "Writing the digits as a whole number times a power, eg 8026 × 10^−4 (examiner report)",
+     "Writing 7093 × 10^…",
+     "Using a positive power"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q02b",
+     "code_result": "7.093 × 10^−2",
+     "number_profile_match": true,
+     "blind_solve_answer": "7.093 x 10^-2",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "(b) Write 0.9104 in standard form.\n\n(1)",
+    "figures": [],
+    "answer": "9.104 × 10^−1",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "0.9104 = 9.104 ÷ 10^1",
+     "= 9.104 × 10^-1"
+    ],
+    "common_errors": [
+     "Writing the digits as a whole number times a power, eg 8026 × 10^−4 (examiner report)",
+     "Writing 9104 × 10^…",
+     "Using a positive power"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q02_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q02b",
+     "code_result": "9.104 × 10^−1",
+     "number_profile_match": true,
+     "blind_solve_answer": "9.104 x 10^-1",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q03_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "constructions (angle bisector)",
+  "method_summary": "Compass arcs.",
+  "original_answer": "drawn",
+  "number_profile": {
+   "answer": "construction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new angle",
+    "command_word": null,
+    "question_text": "[Diagram: angle PQR of 72° with vertex Q; arms QP and QR]\n\nUse ruler and compasses to construct the bisector of angle PQR.\nYou must show your construction lines.\n\n(Total for Question 3 is 2 marks)",
+    "figures": [
+     {
+      "type": "angle",
+      "vertex": "Q",
+      "arms": [
+       "P",
+       "R"
+      ],
+      "size_deg": 72
+     }
+    ],
+    "answer": "Arc centre Q cuts both arms; equal arcs from those two points cross; line from Q through the crossing: the bisector, at 36° to each arm",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for a correct construction with all relevant arcs drawn",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for all relevant arcs drawn, or for a bisector within guidelines but with no or insufficient arcs",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Compass point on Q: arc cutting QP and QR",
+     "From each crossing point, equal arcs that intersect",
+     "Join Q to the intersection (36° each side)"
+    ],
+    "common_errors": [
+     "Arcs drawn in places that are not needed, or construction lines missing (examiner report)",
+     "Arcs in the wrong places",
+     "Rubbing out construction lines",
+     "Measuring with a protractor only"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q03_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q03",
+     "code_result": "Arc centre Q cuts both arms; equal arcs from those two points cross; line from Q through the crossing: the bisector, at 36° to each arm",
+     "number_profile_match": true,
+     "blind_solve_answer": "Bisector of angle PQR (36 deg each side)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new angle",
+    "command_word": null,
+    "question_text": "[Diagram: angle XYZ of 118° with vertex Y; arms YX and YZ]\n\nUse ruler and compasses to construct the bisector of angle XYZ.\nYou must show your construction lines.\n\n(Total for Question 3 is 2 marks)",
+    "figures": [
+     {
+      "type": "angle",
+      "vertex": "Y",
+      "arms": [
+       "X",
+       "Z"
+      ],
+      "size_deg": 118
+     }
+    ],
+    "answer": "Arc centre Y cuts both arms; equal arcs from those two points cross; line from Y through the crossing: the bisector, at 59° to each arm",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for a correct construction with all relevant arcs drawn",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for all relevant arcs drawn, or for a bisector within guidelines but with no or insufficient arcs",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Compass point on Y: arc cutting YX and YZ",
+     "From each crossing point, equal arcs that intersect",
+     "Join Y to the intersection (59° each side)"
+    ],
+    "common_errors": [
+     "Arcs drawn in places that are not needed, or construction lines missing (examiner report)",
+     "Arcs in the wrong places",
+     "Rubbing out construction lines",
+     "Measuring with a protractor only"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q03_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q03",
+     "code_result": "Arc centre Y cuts both arms; equal arcs from those two points cross; line from Y through the crossing: the bisector, at 59° to each arm",
+     "number_profile_match": true,
+     "blind_solve_answer": "Bisector of angle XYZ (59 deg each side)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new angle",
+    "command_word": null,
+    "question_text": "[Diagram: angle DEF of 44° with vertex E; arms ED and EF]\n\nUse ruler and compasses to construct the bisector of angle DEF.\nYou must show your construction lines.\n\n(Total for Question 3 is 2 marks)",
+    "figures": [
+     {
+      "type": "angle",
+      "vertex": "E",
+      "arms": [
+       "D",
+       "F"
+      ],
+      "size_deg": 44
+     }
+    ],
+    "answer": "Arc centre E cuts both arms; equal arcs from those two points cross; line from E through the crossing: the bisector, at 22° to each arm",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for a correct construction with all relevant arcs drawn",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for all relevant arcs drawn, or for a bisector within guidelines but with no or insufficient arcs",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Compass point on E: arc cutting ED and EF",
+     "From each crossing point, equal arcs that intersect",
+     "Join E to the intersection (22° each side)"
+    ],
+    "common_errors": [
+     "Arcs drawn in places that are not needed, or construction lines missing (examiner report)",
+     "Arcs in the wrong places",
+     "Rubbing out construction lines",
+     "Measuring with a protractor only"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q03_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q03",
+     "code_result": "Arc centre E cuts both arms; equal arcs from those two points cross; line from E through the crossing: the bisector, at 22° to each arm",
+     "number_profile_match": true,
+     "blind_solve_answer": "Bisector of angle DEF (22 deg each side)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_P8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (complete a tree)",
+  "method_summary": "Complements; independent stages.",
+  "original_answer": "0.7, 0.3, 0.7, 0.3, 0.7",
+  "number_profile": {
+   "answer": "decimals"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and probability",
+    "command_word": null,
+    "question_text": "The probability that Leo scores a penalty is 0.8\n\nLeo has two attempts (penalty 1 and penalty 2). The attempts are independent.\n\n(a) Complete the probability tree diagram.\n[Tree: first branch 'scores' labelled 0.8, 'does not score' blank; second-stage branches all blank]\n\n(2)",
+    "figures": [
+     {
+      "type": "tree",
+      "stages": 2,
+      "given": {
+       "stage1_scores": 0.8
+      }
+     }
+    ],
+    "answer": "First stage: scores 0.8, does not score 0.2; second stage on both branches: scores 0.8, does not score 0.2",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "all probabilities correctly placed",
+      "accept": [
+       "Accept equivalent fractions or percentages"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 0.2 correctly placed for the first stage",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(does not score) = 1 − 0.8 = 0.2",
+     "Same probabilities on the second stage (independent)"
+    ],
+    "common_errors": [
+     "Changing the second-stage probabilities",
+     "Not making each pair sum to 1"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q04a",
+     "code_result": "First stage: scores 0.8, does not score 0.2; second stage on both branches: scores 0.8, does not score 0.2",
+     "number_profile_match": true,
+     "blind_solve_answer": "Stage 1: 0.8 / 0.2; stage 2 after each: 0.8 (success), 0.2 (failure)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and probability",
+    "command_word": null,
+    "question_text": "The probability that Asha hits the target is 0.45\n\nAsha has two attempts (throw 1 and throw 2). The attempts are independent.\n\n(a) Complete the probability tree diagram.\n[Tree: first branch 'hits' labelled 0.45, 'does not hit' blank; second-stage branches all blank]\n\n(2)",
+    "figures": [
+     {
+      "type": "tree",
+      "stages": 2,
+      "given": {
+       "stage1_hits": 0.45
+      }
+     }
+    ],
+    "answer": "First stage: hits 0.45, does not hit 0.55; second stage on both branches: hits 0.45, does not hit 0.55",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "all probabilities correctly placed",
+      "accept": [
+       "Accept equivalent fractions or percentages"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 0.55 correctly placed for the first stage",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(does not hit) = 1 − 0.45 = 0.55",
+     "Same probabilities on the second stage (independent)"
+    ],
+    "common_errors": [
+     "Changing the second-stage probabilities",
+     "Not making each pair sum to 1"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q04a",
+     "code_result": "First stage: hits 0.45, does not hit 0.55; second stage on both branches: hits 0.45, does not hit 0.55",
+     "number_profile_match": true,
+     "blind_solve_answer": "Stage 1: 0.45 / 0.55; stage 2 after each: 0.45 (success), 0.55 (failure)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and probability",
+    "command_word": null,
+    "question_text": "The probability that Tom wins a game of chess is 0.35\n\nTom has two attempts (game of chess 1 and game of chess 2). The attempts are independent.\n\n(a) Complete the probability tree diagram.\n[Tree: first branch 'wins' labelled 0.35, 'does not win' blank; second-stage branches all blank]\n\n(2)",
+    "figures": [
+     {
+      "type": "tree",
+      "stages": 2,
+      "given": {
+       "stage1_wins": 0.35
+      }
+     }
+    ],
+    "answer": "First stage: wins 0.35, does not win 0.65; second stage on both branches: wins 0.35, does not win 0.65",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "all probabilities correctly placed",
+      "accept": [
+       "Accept equivalent fractions or percentages"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 0.65 correctly placed for the first stage",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(does not win) = 1 − 0.35 = 0.65",
+     "Same probabilities on the second stage (independent)"
+    ],
+    "common_errors": [
+     "Changing the second-stage probabilities",
+     "Not making each pair sum to 1"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q04a",
+     "code_result": "First stage: wins 0.35, does not win 0.65; second stage on both branches: wins 0.35, does not win 0.65",
+     "number_profile_match": true,
+     "blind_solve_answer": "Stage 1: 0.35 / 0.65; stage 2 after each: 0.35 (success), 0.65 (failure)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_P8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (tree, neither)",
+  "method_summary": "Multiply along branches.",
+  "original_answer": "0.49",
+  "number_profile": {
+   "answer": "decimal"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and probability",
+    "command_word": null,
+    "question_text": "[Tree diagram: P(scores) = 0.8 on each attempt]\n\nThe probability that Leo scores a penalty is 0.8\n\nLeo has two attempts (penalty 1 and penalty 2). The attempts are independent.\n\n(b) Work out the probability that Leo does not score on either attempt.\n\n(2)",
+    "figures": [],
+    "answer": "0.04",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct method, eg 0.2 × 0.2 only",
+      "accept": [
+       "ft their tree diagram provided probabilities are less than 1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 0.04 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(neither) = 0.2 × 0.2 = 0.04"
+    ],
+    "common_errors": [
+     "Adding the probabilities instead of multiplying (examiner report)",
+     "Adding instead of multiplying",
+     "Using 0.8 instead of 0.2"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q04b",
+     "code_result": "0.04",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.04",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and probability",
+    "command_word": null,
+    "question_text": "[Tree diagram: P(hits) = 0.45 on each attempt]\n\nThe probability that Asha hits the target is 0.45\n\nAsha has two attempts (throw 1 and throw 2). The attempts are independent.\n\n(b) Work out the probability that Asha does not hit on either attempt.\n\n(2)",
+    "figures": [],
+    "answer": "0.3025",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct method, eg 0.55 × 0.55 only",
+      "accept": [
+       "ft their tree diagram provided probabilities are less than 1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 0.3025 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(neither) = 0.55 × 0.55 = 0.3025"
+    ],
+    "common_errors": [
+     "Adding the probabilities instead of multiplying (examiner report)",
+     "Adding instead of multiplying",
+     "Using 0.45 instead of 0.55"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q04b",
+     "code_result": "0.3025",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.3025",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and probability",
+    "command_word": null,
+    "question_text": "[Tree diagram: P(wins) = 0.35 on each attempt]\n\nThe probability that Tom wins a game of chess is 0.35\n\nTom has two attempts (game of chess 1 and game of chess 2). The attempts are independent.\n\n(b) Work out the probability that Tom does not win on either attempt.\n\n(2)",
+    "figures": [],
+    "answer": "0.4225",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct method, eg 0.65 × 0.65 only",
+      "accept": [
+       "ft their tree diagram provided probabilities are less than 1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 0.4225 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(neither) = 0.65 × 0.65 = 0.4225"
+    ],
+    "common_errors": [
+     "Adding the probabilities instead of multiplying (examiner report)",
+     "Adding instead of multiplying",
+     "Using 0.35 instead of 0.65"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q04_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q04b",
+     "code_result": "0.4225",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.4225",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q05_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R5",
+   "EDX_GCSE_MATH_R9"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "ratio and percentage profit",
+  "method_summary": "Share in ratio, totals, profit ÷ cost × 100.",
+  "original_answer": "45.6",
+  "number_profile": {
+   "answer": "1 d.p. percentage"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new numbers",
+    "command_word": null,
+    "question_text": "Ellie buys a total of 280 pens and pencils, where\n\nnumber of pens : number of pencils = 3 : 4\n\nEllie pays 12p for each pen and sells each pen for 15p.\nEllie pays 7p for each pencil and sells each pencil for 10p.\n\nEllie sells all of the pens and pencils.\n\nWork out Ellie's percentage profit.\nGive your answer correct to 1 decimal place.\nYou must show all your working.\n\n(Total for Question 5 is 5 marks)",
+    "figures": [],
+    "answer": "32.8%",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a process to start to work with the ratio, eg 280 ÷ (3 + 4) (= 40)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the number of pens and pencils (120 and 160), or one cost or selling amount, eg 120 × 12 (= 1440)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the total cost or the total selling amount, eg 120 × 12 + 160 × 7 (= 2560) or 120 × 15 + 160 × 10 (= 3400)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the profit as a percentage, eg (3400 − 2560) ÷ 2560 × 100",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 32.8 to 32.82",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "280 ÷ 7 = 40: 120 pens, 160 pencils",
+     "Cost = 120 × 12 + 160 × 7 = 2560p",
+     "Sales = 120 × 15 + 160 × 10 = 3400p",
+     "Profit % = 840 ÷ 2560 × 100 = 32.812 = 32.8%"
+    ],
+    "common_errors": [
+     "Dividing the total by each part of the ratio separately (examiner report)",
+     "Giving the selling amount as a percentage of the cost, eg over 100% (examiner report)",
+     "Dividing 280 by each ratio number separately",
+     "Using the selling price as the denominator",
+     "Giving the selling amount as a percentage of the cost (over 100%)"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q05_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q05",
+     "code_result": "32.8%",
+     "number_profile_match": true,
+     "blind_solve_answer": "32.8%",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": null,
+    "question_text": "Marcus buys a total of 360 pens and pencils, where\n\nnumber of pens : number of pencils = 5 : 7\n\nMarcus pays 15p for each pen and sells each pen for 18p.\nMarcus pays 8p for each pencil and sells each pencil for 11p.\n\nMarcus sells all of the pens and pencils.\n\nWork out Marcus's percentage profit.\nGive your answer correct to 1 decimal place.\nYou must show all your working.\n\n(Total for Question 5 is 5 marks)",
+    "figures": [],
+    "answer": "27.5%",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a process to start to work with the ratio, eg 360 ÷ (5 + 7) (= 30)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the number of pens and pencils (150 and 210), or one cost or selling amount, eg 150 × 15 (= 2250)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the total cost or the total selling amount, eg 150 × 15 + 210 × 8 (= 3930) or 150 × 18 + 210 × 11 (= 5010)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the profit as a percentage, eg (5010 − 3930) ÷ 3930 × 100",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 27.48 to 27.5",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "360 ÷ 12 = 30: 150 pens, 210 pencils",
+     "Cost = 150 × 15 + 210 × 8 = 3930p",
+     "Sales = 150 × 18 + 210 × 11 = 5010p",
+     "Profit % = 1080 ÷ 3930 × 100 = 27.481 = 27.5%"
+    ],
+    "common_errors": [
+     "Dividing the total by each part of the ratio separately (examiner report)",
+     "Giving the selling amount as a percentage of the cost, eg over 100% (examiner report)",
+     "Dividing 360 by each ratio number separately",
+     "Using the selling price as the denominator",
+     "Giving the selling amount as a percentage of the cost (over 100%)"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q05_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q05",
+     "code_result": "27.5%",
+     "number_profile_match": true,
+     "blind_solve_answer": "27.5%",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": null,
+    "question_text": "Nadia buys a total of 200 pens and pencils, where\n\nnumber of pens : number of pencils = 1 : 3\n\nNadia pays 20p for each pen and sells each pen for 25p.\nNadia pays 4p for each pencil and sells each pencil for 9p.\n\nNadia sells all of the pens and pencils.\n\nWork out Nadia's percentage profit.\nGive your answer correct to 1 decimal place.\nYou must show all your working.\n\n(Total for Question 5 is 5 marks)",
+    "figures": [],
+    "answer": "62.5%",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a process to start to work with the ratio, eg 200 ÷ (1 + 3) (= 50)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the number of pens and pencils (50 and 150), or one cost or selling amount, eg 50 × 20 (= 1000)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the total cost or the total selling amount, eg 50 × 20 + 150 × 4 (= 1600) or 50 × 25 + 150 × 9 (= 2600)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the profit as a percentage, eg (2600 − 1600) ÷ 1600 × 100",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 62.5 to 62.5",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "200 ÷ 4 = 50: 50 pens, 150 pencils",
+     "Cost = 50 × 20 + 150 × 4 = 1600p",
+     "Sales = 50 × 25 + 150 × 9 = 2600p",
+     "Profit % = 1000 ÷ 1600 × 100 = 62.500 = 62.5%"
+    ],
+    "common_errors": [
+     "Dividing the total by each part of the ratio separately (examiner report)",
+     "Giving the selling amount as a percentage of the cost, eg over 100% (examiner report)",
+     "Dividing 200 by each ratio number separately",
+     "Using the selling price as the denominator",
+     "Giving the selling amount as a percentage of the cost (over 100%)"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q05_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q05",
+     "code_result": "62.5%",
+     "number_profile_match": true,
+     "blind_solve_answer": "62.5%",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q06_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_S2",
+   "EDX_GCSE_MATH_S4",
+   "EDX_GCSE_MATH_S5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (compare distributions from stem and leaf)",
+  "method_summary": "Median and range, compare in context.",
+  "original_answer": "A higher median and range",
+  "number_profile": {
+   "answer": "comparisons (directions varied)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data and directions",
+    "command_word": null,
+    "question_text": "The stem and leaf diagram shows the test scores of 23 students from School Oakfield.\n\n3 | 1 3 4 6 7 9\n4 | 0 2 3 5 6 8\n5 | 0 2 5 7 9\n6 | 1 3 5 8\n7 | 0 2\nKey: 3 | 1 represents 31\n\n23 students from School Riverside did the same test.\nTheir median score was 52\nThe range of their scores was 38\n\nCompare the distribution of the test scores of the students from School Oakfield with the distribution of the test scores of the students from School Riverside.\n\n(Total for Question 6 is 4 marks)",
+    "figures": [
+     {
+      "type": "stem_leaf",
+      "rows": {
+       "3": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        9
+       ],
+       "4": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+       ],
+       "5": [
+        0,
+        2,
+        5,
+        7,
+        9
+       ],
+       "6": [
+        1,
+        3,
+        5,
+        8
+       ],
+       "7": [
+        0,
+        2
+       ]
+      },
+      "key": "3 | 1 = 31"
+     }
+    ],
+    "answer": "Median 48, range 41: the median for Oakfield (48) is lower than for Riverside (52), so on average Oakfield scored lower; the range for Oakfield (41) is greater than for Riverside (38), so Oakfield's scores were more spread out",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for correctly identifying the median of Oakfield as 48",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "(ft, dep on a value for the median) for a correct comparison of median, eg 'the median for Oakfield (48) is lower than for Riverside (52), so on average Oakfield scored lower'",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for correctly identifying the range of Oakfield as 41",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "(ft, dep on a value for the range) for a correct comparison of range, eg 'the range for Oakfield (41) is greater than for Riverside (38), so Oakfield's scores were more spread out'",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Median = 12th value = 48",
+     "Range = 72 − 31 = 41",
+     "Compare each with School Riverside in context"
+    ],
+    "common_errors": [
+     "Finding the median wrongly, eg as the middle of the range (examiner report)",
+     "Stating the difference in values without a comparison (examiner report)",
+     "Finding the median position wrongly",
+     "Stating values without comparing",
+     "Comparing the highest scores instead of the range"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q06_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q06",
+     "code_result": "Median 48, range 41: the median for Oakfield (48) is lower than for Riverside (52), so on average Oakfield scored lower; the range for Oakfield (41) is greater than for Riverside (38), so Oakfield's scores were more spread out",
+     "number_profile_match": true,
+     "blind_solve_answer": "Oakfield median 48 is lower than Riverside 52 so Oakfield students did worse on average; Oakfield range 41 greater than 38 so scores more spread out (less consistent).",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data and directions",
+    "command_word": null,
+    "question_text": "The stem and leaf diagram shows the test scores of 19 students from School North.\n\n4 | 4 6 8\n5 | 0 2 5 7 9\n6 | 1 3 5 7 8\n7 | 0 2 4 5 7 9\nKey: 4 | 4 represents 44\n\n19 students from School South did the same test.\nTheir median score was 58\nThe range of their scores was 44\n\nCompare the distribution of the test scores of the students from School North with the distribution of the test scores of the students from School South.\n\n(Total for Question 6 is 4 marks)",
+    "figures": [
+     {
+      "type": "stem_leaf",
+      "rows": {
+       "4": [
+        4,
+        6,
+        8
+       ],
+       "5": [
+        0,
+        2,
+        5,
+        7,
+        9
+       ],
+       "6": [
+        1,
+        3,
+        5,
+        7,
+        8
+       ],
+       "7": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9
+       ]
+      },
+      "key": "4 | 4 = 44"
+     }
+    ],
+    "answer": "Median 63, range 35: the median for North (63) is higher than for South (58), so on average North scored higher; the range for North (35) is smaller than for South (44), so North's scores were less spread out",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for correctly identifying the median of North as 63",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "(ft, dep on a value for the median) for a correct comparison of median, eg 'the median for North (63) is higher than for South (58), so on average North scored higher'",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for correctly identifying the range of North as 35",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "(ft, dep on a value for the range) for a correct comparison of range, eg 'the range for North (35) is smaller than for South (44), so North's scores were less spread out'",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Median = 10th value = 63",
+     "Range = 79 − 44 = 35",
+     "Compare each with School South in context"
+    ],
+    "common_errors": [
+     "Finding the median wrongly, eg as the middle of the range (examiner report)",
+     "Stating the difference in values without a comparison (examiner report)",
+     "Finding the median position wrongly",
+     "Stating values without comparing",
+     "Comparing the highest scores instead of the range"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q06_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q06",
+     "code_result": "Median 63, range 35: the median for North (63) is higher than for South (58), so on average North scored higher; the range for North (35) is smaller than for South (44), so North's scores were less spread out",
+     "number_profile_match": true,
+     "blind_solve_answer": "North median 63 is higher than South 58 so North did better on average; North range 35 is less than 44 so North scores are more consistent.",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data and directions",
+    "command_word": null,
+    "question_text": "The stem and leaf diagram shows the test scores of 21 students from School Hill Top.\n\n4 | 0 3 6 9\n5 | 2 6 9\n6 | 2 5 8\n7 | 1 3 5 7 9\n8 | 2 4 6 8\n9 | 0 2\nKey: 4 | 0 represents 40\n\n21 students from School Park Lane did the same test.\nTheir median score was 66\nThe range of their scores was 47\n\nCompare the distribution of the test scores of the students from School Hill Top with the distribution of the test scores of the students from School Park Lane.\n\n(Total for Question 6 is 4 marks)",
+    "figures": [
+     {
+      "type": "stem_leaf",
+      "rows": {
+       "4": [
+        0,
+        3,
+        6,
+        9
+       ],
+       "5": [
+        2,
+        6,
+        9
+       ],
+       "6": [
+        2,
+        5,
+        8
+       ],
+       "7": [
+        1,
+        3,
+        5,
+        7,
+        9
+       ],
+       "8": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "9": [
+        0,
+        2
+       ]
+      },
+      "key": "4 | 0 = 40"
+     }
+    ],
+    "answer": "Median 71, range 52: the median for Hill Top (71) is higher than for Park Lane (66), so on average Hill Top scored higher; the range for Hill Top (52) is greater than for Park Lane (47), so Hill Top's scores were more spread out",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for correctly identifying the median of Hill Top as 71",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "(ft, dep on a value for the median) for a correct comparison of median, eg 'the median for Hill Top (71) is higher than for Park Lane (66), so on average Hill Top scored higher'",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for correctly identifying the range of Hill Top as 52",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "(ft, dep on a value for the range) for a correct comparison of range, eg 'the range for Hill Top (52) is greater than for Park Lane (47), so Hill Top's scores were more spread out'",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Median = 11th value = 71",
+     "Range = 92 − 40 = 52",
+     "Compare each with School Park Lane in context"
+    ],
+    "common_errors": [
+     "Finding the median wrongly, eg as the middle of the range (examiner report)",
+     "Stating the difference in values without a comparison (examiner report)",
+     "Finding the median position wrongly",
+     "Stating values without comparing",
+     "Comparing the highest scores instead of the range"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q06_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q06",
+     "code_result": "Median 71, range 52: the median for Hill Top (71) is higher than for Park Lane (66), so on average Hill Top scored higher; the range for Hill Top (52) is greater than for Park Lane (47), so Hill Top's scores were more spread out",
+     "number_profile_match": true,
+     "blind_solve_answer": "Hill Top median 71 is higher than Park Lane 66 so Hill Top did better on average; Hill Top range 52 greater than 47 so Hill Top scores more spread out.",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q07_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N16"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "bounds (truncation error interval)",
+  "method_summary": "Truncated: lower = digits, upper = next digit.",
+  "original_answer": "10.2 ≤ t < 10.3",
+  "number_profile": {
+   "answer": "interval"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "Kai used a calculator to find the value of a number t.\nThe answer on the calculator began 6.47\n\nComplete the error interval for t.\n\n…… ≤ t < ……\n\n(Total for Question 7 is 2 marks)",
+    "figures": [],
+    "answer": "6.47 ≤ t < 6.48",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for 6.47 in the correct place",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for 6.48 in the correct place",
+      "accept": [
+       "Accept 6.479̇ or 6.47999…"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Truncated: the number starts with these digits",
+     "So 6.47 ≤ t < 6.48"
+    ],
+    "common_errors": [
+     "Using rounding bounds instead of truncation (examiner report)",
+     "Giving an upper bound like …9 instead of the next value (examiner report)",
+     "Using rounding bounds 6.465 and 6.475",
+     "Using 6.479 as the upper bound"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q07_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q07",
+     "code_result": "6.47 ≤ t < 6.48",
+     "number_profile_match": true,
+     "blind_solve_answer": "6.47 <= t < 6.48",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "Ruth used a calculator to find the value of a number t.\nThe answer on the calculator began 125.6\n\nComplete the error interval for t.\n\n…… ≤ t < ……\n\n(Total for Question 7 is 2 marks)",
+    "figures": [],
+    "answer": "125.6 ≤ t < 125.7",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for 125.6 in the correct place",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for 125.7 in the correct place",
+      "accept": [
+       "Accept 125.69̇ or 125.6999…"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Truncated: the number starts with these digits",
+     "So 125.6 ≤ t < 125.7"
+    ],
+    "common_errors": [
+     "Using rounding bounds instead of truncation (examiner report)",
+     "Giving an upper bound like …9 instead of the next value (examiner report)",
+     "Using rounding bounds 125.55 and 125.65",
+     "Using 125.69 as the upper bound"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q07_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q07",
+     "code_result": "125.6 ≤ t < 125.7",
+     "number_profile_match": true,
+     "blind_solve_answer": "125.6 <= t < 125.7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "Sami used a calculator to find the value of a number t.\nThe answer on the calculator began 0.38\n\nComplete the error interval for t.\n\n…… ≤ t < ……\n\n(Total for Question 7 is 2 marks)",
+    "figures": [],
+    "answer": "0.38 ≤ t < 0.39",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for 0.38 in the correct place",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for 0.39 in the correct place",
+      "accept": [
+       "Accept 0.389̇ or 0.38999…"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Truncated: the number starts with these digits",
+     "So 0.38 ≤ t < 0.39"
+    ],
+    "common_errors": [
+     "Using rounding bounds instead of truncation (examiner report)",
+     "Giving an upper bound like …9 instead of the next value (examiner report)",
+     "Using rounding bounds 0.375 and 0.385",
+     "Using 0.389 as the upper bound"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q07_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q07",
+     "code_result": "0.38 ≤ t < 0.39",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.38 <= t < 0.39",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q08_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G20"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "trigonometry (tan, find opposite)",
+  "method_summary": "opp = adj × tan.",
+  "original_answer": "14.3",
+  "number_profile": {
+   "answer": "1 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new side and angle",
+    "command_word": null,
+    "question_text": "[Diagram: right-angled triangle ABC, right angle at B; BC = 9.3 cm; angle ACB = 37°]\n\nABC is a right-angled triangle.\n\nCalculate the length of AB.\nGive your answer correct to 1 decimal place.\n\n(Total for Question 8 is 2 marks)",
+    "figures": [
+     {
+      "type": "triangle",
+      "right_angle": "B",
+      "BC": 9.3,
+      "angle_C": 37
+     }
+    ],
+    "answer": "7.0 cm",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct statement for AB using trigonometry, eg tan 37 = AB/9.3 or (AB =) 9.3 × tan 37",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 7 to 7.01",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "AB is opposite angle C, BC is adjacent: tan",
+     "AB = 9.3 × tan 37 = 7.0081 = 7.0 cm"
+    ],
+    "common_errors": [
+     "Choosing cos instead of tan, or writing tan the wrong way up (examiner report)",
+     "Using cos or sin",
+     "Writing tan 37 = 9.3/AB"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q08_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q08",
+     "code_result": "7.0 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": "7.0 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new side and angle",
+    "command_word": null,
+    "question_text": "[Diagram: right-angled triangle ABC, right angle at B; BC = 5.8 cm; angle ACB = 71°]\n\nABC is a right-angled triangle.\n\nCalculate the length of AB.\nGive your answer correct to 1 decimal place.\n\n(Total for Question 8 is 2 marks)",
+    "figures": [
+     {
+      "type": "triangle",
+      "right_angle": "B",
+      "BC": 5.8,
+      "angle_C": 71
+     }
+    ],
+    "answer": "16.8 cm",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct statement for AB using trigonometry, eg tan 71 = AB/5.8 or (AB =) 5.8 × tan 71",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 16.8 to 16.85",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "AB is opposite angle C, BC is adjacent: tan",
+     "AB = 5.8 × tan 71 = 16.8444 = 16.8 cm"
+    ],
+    "common_errors": [
+     "Choosing cos instead of tan, or writing tan the wrong way up (examiner report)",
+     "Using cos or sin",
+     "Writing tan 71 = 5.8/AB"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q08_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q08",
+     "code_result": "16.8 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": "16.8 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new side and angle",
+    "command_word": null,
+    "question_text": "[Diagram: right-angled triangle ABC, right angle at B; BC = 12.4 cm; angle ACB = 24°]\n\nABC is a right-angled triangle.\n\nCalculate the length of AB.\nGive your answer correct to 1 decimal place.\n\n(Total for Question 8 is 2 marks)",
+    "figures": [
+     {
+      "type": "triangle",
+      "right_angle": "B",
+      "BC": 12.4,
+      "angle_C": 24
+     }
+    ],
+    "answer": "5.5 cm",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct statement for AB using trigonometry, eg tan 24 = AB/12.4 or (AB =) 12.4 × tan 24",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 5.5 to 5.53",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "AB is opposite angle C, BC is adjacent: tan",
+     "AB = 12.4 × tan 24 = 5.5208 = 5.5 cm"
+    ],
+    "common_errors": [
+     "Choosing cos instead of tan, or writing tan the wrong way up (examiner report)",
+     "Using cos or sin",
+     "Writing tan 24 = 12.4/AB"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q08_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q08",
+     "code_result": "5.5 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": "5.5 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A4",
+   "EDX_GCSE_MATH_N7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (index laws, product)",
+  "method_summary": "Multiply numbers, add powers.",
+  "original_answer": "14x^5y^6",
+  "number_profile": {
+   "answer": "monomial"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new terms",
+    "command_word": null,
+    "question_text": "(a) Simplify fully 3a^4b^2 × 5ab^3\n\n(2)",
+    "figures": [],
+    "answer": "15a^5b^5",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "cao",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for correct simplification of two terms, eg 15a^5b^c or 15a^bb^5 or aa^5b^5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "3 × 5 = 15",
+     "a: 4 + 1 = 5",
+     "b: 2 + 3 = 5"
+    ],
+    "common_errors": [
+     "Not simplifying the numbers, or adding them instead of multiplying (examiner report)",
+     "Adding the numbers",
+     "Multiplying the powers",
+     "Forgetting a power of 1"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q09a",
+     "code_result": "15a^5b^5",
+     "number_profile_match": true,
+     "blind_solve_answer": "15a^5b^5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": null,
+    "question_text": "(a) Simplify fully 4m^2n^6 × 6m^3n\n\n(2)",
+    "figures": [],
+    "answer": "24m^5n^7",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "cao",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for correct simplification of two terms, eg 24m^5n^c or 24m^bn^7 or am^5n^7",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "4 × 6 = 24",
+     "m: 2 + 3 = 5",
+     "n: 6 + 1 = 7"
+    ],
+    "common_errors": [
+     "Not simplifying the numbers, or adding them instead of multiplying (examiner report)",
+     "Adding the numbers",
+     "Multiplying the powers",
+     "Forgetting a power of 1"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q09a",
+     "code_result": "24m^5n^7",
+     "number_profile_match": true,
+     "blind_solve_answer": "24m^5n^7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": null,
+    "question_text": "(a) Simplify fully 9p^5q × 2p^2q^4\n\n(2)",
+    "figures": [],
+    "answer": "18p^7q^5",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "cao",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for correct simplification of two terms, eg 18p^7q^c or 18p^bq^5 or ap^7q^5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "9 × 2 = 18",
+     "p: 5 + 2 = 7",
+     "q: 1 + 4 = 5"
+    ],
+    "common_errors": [
+     "Not simplifying the numbers, or adding them instead of multiplying (examiner report)",
+     "Adding the numbers",
+     "Multiplying the powers",
+     "Forgetting a power of 1"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q09a",
+     "code_result": "18p^7q^5",
+     "number_profile_match": true,
+     "blind_solve_answer": "18p^7q^5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A4",
+   "EDX_GCSE_MATH_N7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (power of a power, negative)",
+  "method_summary": "Multiply powers.",
+  "original_answer": "m^−6",
+  "number_profile": {
+   "answer": "negative power"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new term",
+    "command_word": null,
+    "question_text": "(b) Simplify (k^4)^(−2)\n\n(1)",
+    "figures": [],
+    "answer": "k^−8",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for k^-8 or 1/k^8",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply the powers: 4 × (−2) = −8"
+    ],
+    "common_errors": [
+     "Adding the powers",
+     "Losing the negative sign"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q09b",
+     "code_result": "k^−8",
+     "number_profile_match": true,
+     "blind_solve_answer": "k^-8",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new term",
+    "command_word": null,
+    "question_text": "(b) Simplify (t^5)^(−3)\n\n(1)",
+    "figures": [],
+    "answer": "t^−15",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for t^-15 or 1/t^15",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply the powers: 5 × (−3) = −15"
+    ],
+    "common_errors": [
+     "Adding the powers",
+     "Losing the negative sign"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q09b",
+     "code_result": "t^−15",
+     "number_profile_match": true,
+     "blind_solve_answer": "t^-15",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new term",
+    "command_word": null,
+    "question_text": "(b) Simplify (y^6)^(−2)\n\n(1)",
+    "figures": [],
+    "answer": "y^−12",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for y^-12 or 1/y^12",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply the powers: 6 × (−2) = −12"
+    ],
+    "common_errors": [
+     "Adding the powers",
+     "Losing the negative sign"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q09_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q09b",
+     "code_result": "y^−12",
+     "number_profile_match": true,
+     "blind_solve_answer": "y^-12",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q10_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R9"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "percentages (reverse percentage)",
+  "method_summary": "Divide by the multiplier.",
+  "original_answer": "55",
+  "number_profile": {
+   "answer": "integer £"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new percentage and price",
+    "command_word": null,
+    "question_text": "In a sale, the normal prices are reduced by 20%\nJosh buys a coat in the sale for £58.40\n\nWork out the normal price of the coat.\n\n(Total for Question 10 is 2 marks)",
+    "figures": [],
+    "answer": "£73",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a complete method, eg 58.40 ÷ 0.8 oe, or a correct equation, eg 0.8x = 58.40",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept trailing zeros",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sale price = 80% of normal price",
+     "Normal = 58.40 ÷ 0.8 = £73"
+    ],
+    "common_errors": [
+     "Using the percentage reduction instead of 100 − reduction (examiner report)",
+     "Increasing the sale price by the percentage (examiner report)",
+     "Increasing £58.40 by 20%",
+     "Using 20% instead of 80%"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q10_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q10",
+     "code_result": "£73",
+     "number_profile_match": true,
+     "blind_solve_answer": "£73",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new percentage and price",
+    "command_word": null,
+    "question_text": "In a sale, the normal prices are reduced by 35%\nFreya buys a pair of trainers in the sale for £39.65\n\nWork out the normal price of the pair of trainers.\n\n(Total for Question 10 is 2 marks)",
+    "figures": [],
+    "answer": "£61",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a complete method, eg 39.65 ÷ 0.65 oe, or a correct equation, eg 0.65x = 39.65",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept trailing zeros",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sale price = 65% of normal price",
+     "Normal = 39.65 ÷ 0.65 = £61"
+    ],
+    "common_errors": [
+     "Using the percentage reduction instead of 100 − reduction (examiner report)",
+     "Increasing the sale price by the percentage (examiner report)",
+     "Increasing £39.65 by 35%",
+     "Using 35% instead of 65%"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q10_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q10",
+     "code_result": "£61",
+     "number_profile_match": true,
+     "blind_solve_answer": "£61",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new percentage and price",
+    "command_word": null,
+    "question_text": "In a sale, the normal prices are reduced by 12%\nDev buys a lamp in the sale for £70.40\n\nWork out the normal price of the lamp.\n\n(Total for Question 10 is 2 marks)",
+    "figures": [],
+    "answer": "£80",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a complete method, eg 70.40 ÷ 0.88 oe, or a correct equation, eg 0.88x = 70.40",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept trailing zeros",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sale price = 88% of normal price",
+     "Normal = 70.40 ÷ 0.88 = £80"
+    ],
+    "common_errors": [
+     "Using the percentage reduction instead of 100 − reduction (examiner report)",
+     "Increasing the sale price by the percentage (examiner report)",
+     "Increasing £70.40 by 12%",
+     "Using 12% instead of 88%"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q10_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q10",
+     "code_result": "£80",
+     "number_profile_match": true,
+     "blind_solve_answer": "£80",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q11_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G18",
+   "EDX_GCSE_MATH_A5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "circles (sector angle from perimeter)",
+  "method_summary": "Arc = perimeter − 2r; angle = arc/(2πr) × 360.",
+  "original_answer": "304",
+  "number_profile": {
+   "answer": "integer degrees"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new radius and perimeter",
+    "command_word": null,
+    "question_text": "[Diagram: sector OAB of a circle, centre O, radius 5.2 m; the reflex angle AOB is marked]\n\nOAB is a sector of a circle with centre O and radius 5.2 m.\n\nThe sector has a perimeter of 36.7 m.\n\nFind the size of the reflex angle AOB.\nGive your answer correct to the nearest degree.\n\n(Total for Question 11 is 3 marks)",
+    "figures": [
+     {
+      "type": "sector",
+      "radius": 5.2,
+      "reflex": true
+     }
+    ],
+    "answer": "290°",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for start of process to find the arc length, eg 36.7 − 2 × 5.2 (= 26.3), or a suitable equation, eg (AOB/360) × π × 2 × 5.2 + 2 × 5.2 = 36.7",
+      "accept": [
+       "Condone omission of the 2 radii in the equation for this mark only"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for complete process to find AOB, eg 26.3 × 360 ÷ (π × 2 × 5.2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 289 to 290",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Arc = 36.7 − 10.4 = 26.3",
+     "Angle = 26.3 ÷ (2π × 5.2) × 360 = 289.78",
+     "= 290°"
+    ],
+    "common_errors": [
+     "Setting the sector area equal to the perimeter (examiner report)",
+     "Setting the sector area equal to the perimeter",
+     "Forgetting to subtract the two radii",
+     "Giving the non-reflex angle"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q11_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q11",
+     "code_result": "290°",
+     "number_profile_match": true,
+     "blind_solve_answer": "290 degrees",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new radius and perimeter",
+    "command_word": null,
+    "question_text": "[Diagram: sector OAB of a circle, centre O, radius 3.8 m; the reflex angle AOB is marked]\n\nOAB is a sector of a circle with centre O and radius 3.8 m.\n\nThe sector has a perimeter of 24.2 m.\n\nFind the size of the reflex angle AOB.\nGive your answer correct to the nearest degree.\n\n(Total for Question 11 is 3 marks)",
+    "figures": [
+     {
+      "type": "sector",
+      "radius": 3.8,
+      "reflex": true
+     }
+    ],
+    "answer": "250°",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for start of process to find the arc length, eg 24.2 − 2 × 3.8 (= 16.6), or a suitable equation, eg (AOB/360) × π × 2 × 3.8 + 2 × 3.8 = 24.2",
+      "accept": [
+       "Condone omission of the 2 radii in the equation for this mark only"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for complete process to find AOB, eg 16.6 × 360 ÷ (π × 2 × 3.8)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 250 to 251",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Arc = 24.2 − 7.6 = 16.6",
+     "Angle = 16.6 ÷ (2π × 3.8) × 360 = 250.29",
+     "= 250°"
+    ],
+    "common_errors": [
+     "Setting the sector area equal to the perimeter (examiner report)",
+     "Setting the sector area equal to the perimeter",
+     "Forgetting to subtract the two radii",
+     "Giving the non-reflex angle"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q11_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q11",
+     "code_result": "250°",
+     "number_profile_match": true,
+     "blind_solve_answer": "250 degrees",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new radius and perimeter",
+    "command_word": null,
+    "question_text": "[Diagram: sector OAB of a circle, centre O, radius 5.7 m; the reflex angle AOB is marked]\n\nOAB is a sector of a circle with centre O and radius 5.7 m.\n\nThe sector has a perimeter of 37.5 m.\n\nFind the size of the reflex angle AOB.\nGive your answer correct to the nearest degree.\n\n(Total for Question 11 is 3 marks)",
+    "figures": [
+     {
+      "type": "sector",
+      "radius": 5.7,
+      "reflex": true
+     }
+    ],
+    "answer": "262°",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for start of process to find the arc length, eg 37.5 − 2 × 5.7 (= 26.1), or a suitable equation, eg (AOB/360) × π × 2 × 5.7 + 2 × 5.7 = 37.5",
+      "accept": [
+       "Condone omission of the 2 radii in the equation for this mark only"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for complete process to find AOB, eg 26.1 × 360 ÷ (π × 2 × 5.7)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "answer in the range 262 to 263",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Arc = 37.5 − 11.4 = 26.1",
+     "Angle = 26.1 ÷ (2π × 5.7) × 360 = 262.35",
+     "= 262°"
+    ],
+    "common_errors": [
+     "Setting the sector area equal to the perimeter (examiner report)",
+     "Setting the sector area equal to the perimeter",
+     "Forgetting to subtract the two radii",
+     "Giving the non-reflex angle"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q11_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q11",
+     "code_result": "262°",
+     "number_profile_match": true,
+     "blind_solve_answer": "262 degrees",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R16"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "growth (compound interest, two rates)",
+  "method_summary": "Multiply by each year's multiplier.",
+  "original_answer": "4775.38",
+  "number_profile": {
+   "answer": "£ 2 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new amount, rates and years",
+    "command_word": null,
+    "question_text": "Kerry invests £6200 in a savings account.\n\nThe account pays compound interest at a rate of\n\n3.1% for the first year\n2.2% for each extra year.\n\n(a) Work out the value of Kerry's investment at the end of 3 years.\n\n(3)",
+    "figures": [],
+    "answer": "£6676.55",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a method to find the value after 1 year, eg 6200 × 1.031 (= 6392.2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a complete method to find the value after 3 years, eg 6392.2 × 1.022^2",
+      "accept": [
+       "Award of this mark implies the first M1; correct answer not rounded to 2 d.p. gains M2A0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept 6676.55",
+      "accept": [
+       "SCB1 for adding the rates or using one rate for all years if M0 scored"
+      ]
+     }
+    ],
+    "method_steps": [
+     "After 1 year: 6200 × 1.031 = 6392.2",
+     "× 1.022^2 = 6676.5506",
+     "£6676.55"
+    ],
+    "common_errors": [
+     "Adding the percentages together and using one multiplier (examiner report)",
+     "Not rounding money to 2 decimal places (examiner report)",
+     "Adding the percentages and using one multiplier",
+     "Using simple interest",
+     "Not rounding to 2 d.p."
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q12a",
+     "code_result": "£6676.55",
+     "number_profile_match": true,
+     "blind_solve_answer": "£6676.55",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new amount, rates and years",
+    "command_word": null,
+    "question_text": "Liam invests £3800 in a savings account.\n\nThe account pays compound interest at a rate of\n\n1.9% for the first year\n2.6% for each extra year.\n\n(a) Work out the value of Liam's investment at the end of 4 years.\n\n(3)",
+    "figures": [],
+    "answer": "£4182.15",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a method to find the value after 1 year, eg 3800 × 1.019 (= 3872.2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a complete method to find the value after 4 years, eg 3872.2 × 1.026^3",
+      "accept": [
+       "Award of this mark implies the first M1; correct answer not rounded to 2 d.p. gains M2A0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept 4182.15",
+      "accept": [
+       "SCB1 for adding the rates or using one rate for all years if M0 scored"
+      ]
+     }
+    ],
+    "method_steps": [
+     "After 1 year: 3800 × 1.019 = 3872.2",
+     "× 1.026^3 = 4182.1525",
+     "£4182.15"
+    ],
+    "common_errors": [
+     "Adding the percentages together and using one multiplier (examiner report)",
+     "Not rounding money to 2 decimal places (examiner report)",
+     "Adding the percentages and using one multiplier",
+     "Using simple interest",
+     "Not rounding to 2 d.p."
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q12a",
+     "code_result": "£4182.15",
+     "number_profile_match": true,
+     "blind_solve_answer": "£4182.15",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new amount, rates and years",
+    "command_word": null,
+    "question_text": "Ola invests £8000 in a savings account.\n\nThe account pays compound interest at a rate of\n\n4% for the first year\n2.5% for each extra year.\n\n(a) Work out the value of Ola's investment at the end of 3 years.\n\n(3)",
+    "figures": [],
+    "answer": "£8741.20",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a method to find the value after 1 year, eg 8000 × 1.04 (= 8320)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a complete method to find the value after 3 years, eg 8320 × 1.025^2",
+      "accept": [
+       "Award of this mark implies the first M1; correct answer not rounded to 2 d.p. gains M2A0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept 8741.20",
+      "accept": [
+       "SCB1 for adding the rates or using one rate for all years if M0 scored"
+      ]
+     }
+    ],
+    "method_steps": [
+     "After 1 year: 8000 × 1.04 = 8320",
+     "× 1.025^2 = 8741.2000",
+     "£8741.20"
+    ],
+    "common_errors": [
+     "Adding the percentages together and using one multiplier (examiner report)",
+     "Not rounding money to 2 decimal places (examiner report)",
+     "Adding the percentages and using one multiplier",
+     "Using simple interest",
+     "Not rounding to 2 d.p."
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q12a",
+     "code_result": "£8741.20",
+     "number_profile_match": true,
+     "blind_solve_answer": "£8741.20",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R16"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "decay (find depreciation rate)",
+  "method_summary": "Ratio, square root, subtract from 1.",
+  "original_answer": "26",
+  "number_profile": {
+   "answer": "integer %"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "Ben buys a van for £12000\n\nThe value of the van depreciates by x% each year.\nAt the end of 2 years the value of the van is £8670\n\n(b) Work out the value of x.\n\n(3)",
+    "figures": [],
+    "answer": "15",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start to the process, eg 8670 ÷ 12000 (= 0.7225)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the percentage change, eg √0.7225 × 100 (= 85) or 1 − √0.7225 (= 0.15)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiplier² = 8670 ÷ 12000 = 0.7225",
+     "Multiplier = √0.7225 = 0.85",
+     "x = 15"
+    ],
+    "common_errors": [
+     "Leaving the answer as the multiplier, eg 0.74 (examiner report)",
+     "Halving the total percentage loss",
+     "Leaving the answer as 0.85",
+     "Square rooting the wrong value"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q12b",
+     "code_result": "15",
+     "number_profile_match": true,
+     "blind_solve_answer": "15",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "Rhea buys a motorbike for £9600\n\nThe value of the motorbike depreciates by x% each year.\nAt the end of 2 years the value of the motorbike is £6144\n\n(b) Work out the value of x.\n\n(3)",
+    "figures": [],
+    "answer": "20",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start to the process, eg 6144 ÷ 9600 (= 0.64)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the percentage change, eg √0.64 × 100 (= 80) or 1 − √0.64 (= 0.2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiplier² = 6144 ÷ 9600 = 0.64",
+     "Multiplier = √0.64 = 0.8",
+     "x = 20"
+    ],
+    "common_errors": [
+     "Leaving the answer as the multiplier, eg 0.74 (examiner report)",
+     "Halving the total percentage loss",
+     "Leaving the answer as 0.8",
+     "Square rooting the wrong value"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q12b",
+     "code_result": "20",
+     "number_profile_match": true,
+     "blind_solve_answer": "20",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "Chen buys a laptop for £5000\n\nThe value of the laptop depreciates by x% each year.\nAt the end of 2 years the value of the laptop is £3362\n\n(b) Work out the value of x.\n\n(3)",
+    "figures": [],
+    "answer": "18",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start to the process, eg 3362 ÷ 5000 (= 0.6724)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the percentage change, eg √0.6724 × 100 (= 82) or 1 − √0.6724 (= 0.18)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiplier² = 3362 ÷ 5000 = 0.6724",
+     "Multiplier = √0.6724 = 0.82",
+     "x = 18"
+    ],
+    "common_errors": [
+     "Leaving the answer as the multiplier, eg 0.74 (examiner report)",
+     "Halving the total percentage loss",
+     "Leaving the answer as 0.82",
+     "Square rooting the wrong value"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q12_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q12b",
+     "code_result": "18",
+     "number_profile_match": true,
+     "blind_solve_answer": "18",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q13_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G19",
+   "EDX_GCSE_MATH_G16"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "similarity (lengths, trapezium area)",
+  "method_summary": "Scale factor for AB, then BC, trapezium area.",
+  "original_answer": "18.9",
+  "number_profile": {
+   "answer": "decimal cm²"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new lengths",
+    "command_word": null,
+    "question_text": "[Diagram: ABC and AED are straight lines; BE and CD are parallel; angle ABE = angle ACD = 90°]\n\nABC and AED are straight lines.\nBE and CD are parallel.\n\nBE = 4.5 cm\nCD = 7.5 cm\nAC = 12.5 cm\n\nWork out the area of trapezium BCDE.\n\n(Total for Question 13 is 3 marks)",
+    "figures": [
+     {
+      "type": "similar_triangles",
+      "BE": 4.5,
+      "CD": 7.5,
+      "AC": 12.5,
+      "right_angles": [
+       "B",
+       "C"
+      ]
+     }
+    ],
+    "answer": "30 cm²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for using the length scale factor to find AB or BC, eg (AB =) 12.5 × 4.5/7.5 (= 7.5) or (BC =) 12.5 × (7.5 − 4.5)/7.5 (= 5), or the area scale factor (7.5/4.5)²",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the area of the trapezium, eg (4.5 + 7.5)/2 × 5 or 12.5 × 7.5/2 − 7.5 × 4.5/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept trailing zeros",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Triangles ABE and ACD are similar, scale factor 7.5/4.5",
+     "AB = 12.5 × 4.5/7.5 = 7.5, BC = 5",
+     "Area = (4.5 + 7.5)/2 × 5 = 30 cm²"
+    ],
+    "common_errors": [
+     "Assuming two of the lengths are equal (examiner report)",
+     "Assuming AB = BC",
+     "Using the scale factor the wrong way up",
+     "Using BE as the height"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q13_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q13",
+     "code_result": "30 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "30 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new lengths",
+    "command_word": null,
+    "question_text": "[Diagram: ABC and AED are straight lines; BE and CD are parallel; angle ABE = angle ACD = 90°]\n\nABC and AED are straight lines.\nBE and CD are parallel.\n\nBE = 2.8 cm\nCD = 4.9 cm\nAC = 10.5 cm\n\nWork out the area of trapezium BCDE.\n\n(Total for Question 13 is 3 marks)",
+    "figures": [
+     {
+      "type": "similar_triangles",
+      "BE": 2.8,
+      "CD": 4.9,
+      "AC": 10.5,
+      "right_angles": [
+       "B",
+       "C"
+      ]
+     }
+    ],
+    "answer": "17.325 cm²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for using the length scale factor to find AB or BC, eg (AB =) 10.5 × 2.8/4.9 (= 6) or (BC =) 10.5 × (4.9 − 2.8)/4.9 (= 4.5), or the area scale factor (4.9/2.8)²",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the area of the trapezium, eg (2.8 + 4.9)/2 × 4.5 or 10.5 × 4.9/2 − 6 × 2.8/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept trailing zeros",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Triangles ABE and ACD are similar, scale factor 4.9/2.8",
+     "AB = 10.5 × 2.8/4.9 = 6, BC = 4.5",
+     "Area = (2.8 + 4.9)/2 × 4.5 = 17.325 cm²"
+    ],
+    "common_errors": [
+     "Assuming two of the lengths are equal (examiner report)",
+     "Assuming AB = BC",
+     "Using the scale factor the wrong way up",
+     "Using BE as the height"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q13_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q13",
+     "code_result": "17.325 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "17.325 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new lengths",
+    "command_word": null,
+    "question_text": "[Diagram: ABC and AED are straight lines; BE and CD are parallel; angle ABE = angle ACD = 90°]\n\nABC and AED are straight lines.\nBE and CD are parallel.\n\nBE = 5.4 cm\nCD = 7.2 cm\nAC = 9.6 cm\n\nWork out the area of trapezium BCDE.\n\n(Total for Question 13 is 3 marks)",
+    "figures": [
+     {
+      "type": "similar_triangles",
+      "BE": 5.4,
+      "CD": 7.2,
+      "AC": 9.6,
+      "right_angles": [
+       "B",
+       "C"
+      ]
+     }
+    ],
+    "answer": "15.12 cm²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for using the length scale factor to find AB or BC, eg (AB =) 9.6 × 5.4/7.2 (= 7.2) or (BC =) 9.6 × (7.2 − 5.4)/7.2 (= 2.4), or the area scale factor (7.2/5.4)²",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find the area of the trapezium, eg (5.4 + 7.2)/2 × 2.4 or 9.6 × 7.2/2 − 7.2 × 5.4/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "accept trailing zeros",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Triangles ABE and ACD are similar, scale factor 7.2/5.4",
+     "AB = 9.6 × 5.4/7.2 = 7.2, BC = 2.4",
+     "Area = (5.4 + 7.2)/2 × 2.4 = 15.12 cm²"
+    ],
+    "common_errors": [
+     "Assuming two of the lengths are equal (examiner report)",
+     "Assuming AB = BC",
+     "Using the scale factor the wrong way up",
+     "Using BE as the height"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q13_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q13",
+     "code_result": "15.12 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "15.12 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q14_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N10"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "number (recurring decimal to fraction, proof)",
+  "method_summary": "Multiply by powers of 10, subtract.",
+  "original_answer": "229/495",
+  "number_profile": {
+   "answer": "fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new decimal",
+    "command_word": "Prove",
+    "question_text": "Prove algebraically that 0.715 (with the 15 recurring, ie 0.7151515…) can be written as 118/165\n\n(Total for Question 14 is 3 marks)",
+    "figures": [],
+    "answer": "x = 0.7151515…; 1000x − 10x = 715.15… − 7.15… = 708; x = 708/990 = 118/165",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for start to find multiples of x with the same recurring pattern, eg 10x = 7.1515… and 1000x = 715.1515…",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for a correct subtraction that would lead to a terminating decimal, eg 1000x − 10x = 708",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for correct working leading to 118/165",
+      "accept": [
+       "Proofs with terminating decimals (fewer than 5 figures) score M1M1C0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x = 0.7151515…",
+     "10x = 7.1515…, 1000x = 715.15…",
+     "990x = 708",
+     "x = 708/990 = 118/165"
+    ],
+    "common_errors": [
+     "Not showing the recurring nature of the decimal (examiner report)",
+     "Not showing the recurring digits (writing terminating decimals)",
+     "Subtracting multiples with different recurring parts"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q14_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q14",
+     "code_result": "x = 0.7151515…; 1000x − 10x = 715.15… − 7.15… = 708; x = 708/990 = 118/165",
+     "number_profile_match": true,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new decimal",
+    "command_word": "Prove",
+    "question_text": "Prove algebraically that 0.243 (with the 43 recurring, ie 0.2434343…) can be written as 241/990\n\n(Total for Question 14 is 3 marks)",
+    "figures": [],
+    "answer": "x = 0.2434343…; 1000x − 10x = 243.43… − 2.43… = 241; x = 241/990 = 241/990",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for start to find multiples of x with the same recurring pattern, eg 10x = 2.4343… and 1000x = 243.4343…",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for a correct subtraction that would lead to a terminating decimal, eg 1000x − 10x = 241",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for correct working leading to 241/990",
+      "accept": [
+       "Proofs with terminating decimals (fewer than 5 figures) score M1M1C0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x = 0.2434343…",
+     "10x = 2.4343…, 1000x = 243.43…",
+     "990x = 241",
+     "x = 241/990 = 241/990"
+    ],
+    "common_errors": [
+     "Not showing the recurring nature of the decimal (examiner report)",
+     "Not showing the recurring digits (writing terminating decimals)",
+     "Subtracting multiples with different recurring parts"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q14_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q14",
+     "code_result": "x = 0.2434343…; 1000x − 10x = 243.43… − 2.43… = 241; x = 241/990 = 241/990",
+     "number_profile_match": true,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new decimal",
+    "command_word": "Prove",
+    "question_text": "Prove algebraically that 0.836 (with the 36 recurring, ie 0.8363636…) can be written as 46/55\n\n(Total for Question 14 is 3 marks)",
+    "figures": [],
+    "answer": "x = 0.8363636…; 1000x − 10x = 836.36… − 8.36… = 828; x = 828/990 = 46/55",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for start to find multiples of x with the same recurring pattern, eg 10x = 8.3636… and 1000x = 836.3636…",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for a correct subtraction that would lead to a terminating decimal, eg 1000x − 10x = 828",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for correct working leading to 46/55",
+      "accept": [
+       "Proofs with terminating decimals (fewer than 5 figures) score M1M1C0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x = 0.8363636…",
+     "10x = 8.3636…, 1000x = 836.36…",
+     "990x = 828",
+     "x = 828/990 = 46/55"
+    ],
+    "common_errors": [
+     "Not showing the recurring nature of the decimal (examiner report)",
+     "Not showing the recurring digits (writing terminating decimals)",
+     "Subtracting multiples with different recurring parts"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q14_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q14",
+     "code_result": "x = 0.8363636…; 1000x − 10x = 836.36… − 8.36… = 828; x = 828/990 = 46/55",
+     "number_profile_match": true,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q15_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (change subject, letter twice)",
+  "method_summary": "Clear fraction, collect, factorise, divide.",
+  "original_answer": "p = (5t + 6)/(4 + 2t)",
+  "number_profile": {
+   "answer": "p = (at + b)/(c + dt)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new formula",
+    "command_word": null,
+    "question_text": "Make p the subject of the formula t = 3(p + 2) / (4 − p)\n\n(Total for Question 15 is 4 marks)",
+    "figures": [],
+    "answer": "p = (4t − 6)/(3 + t)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for clearing the fraction, eg t(4 − p) = 3(p + 2)",
+      "accept": [
+       "Condone error in expansion of RHS for this mark"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for isolating p terms in a correct equation, eg 3p + pt = 4t − 6",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep on two terms in p) for factorising, eg p(3 + t) = 4t − 6",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for p = (4t − 6)/(3 + t) oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t(4 − p) = 3(p + 2)",
+     "4t − pt = 3p + 6",
+     "Collect p: 4t − 6 = p(3 + t)",
+     "p = (4t − 6)/(3 + t)"
+    ],
+    "common_errors": [
+     "Not multiplying every term by the denominator (examiner report)",
+     "Cancelling terms incorrectly across the fraction (examiner report)",
+     "Cancelling terms across the fraction",
+     "Not multiplying every term by the denominator",
+     "Sign errors when collecting p terms"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q15_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q15",
+     "code_result": "p = (4t − 6)/(3 + t)",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=(4t-6)/(t+3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new formula",
+    "command_word": null,
+    "question_text": "Make p the subject of the formula w = 2(p − 1) / (7 − p)\n\n(Total for Question 15 is 4 marks)",
+    "figures": [],
+    "answer": "p = (7w + 2)/(2 + w)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for clearing the fraction, eg w(7 − p) = 2(p − 1)",
+      "accept": [
+       "Condone error in expansion of RHS for this mark"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for isolating p terms in a correct equation, eg 2p + pw = 7w + 2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep on two terms in p) for factorising, eg p(2 + w) = 7w + 2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for p = (7w + 2)/(2 + w) oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "w(7 − p) = 2(p − 1)",
+     "7w − pw = 2p − 2",
+     "Collect p: 7w + 2 = p(2 + w)",
+     "p = (7w + 2)/(2 + w)"
+    ],
+    "common_errors": [
+     "Not multiplying every term by the denominator (examiner report)",
+     "Cancelling terms incorrectly across the fraction (examiner report)",
+     "Cancelling terms across the fraction",
+     "Not multiplying every term by the denominator",
+     "Sign errors when collecting p terms"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q15_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q15",
+     "code_result": "p = (7w + 2)/(2 + w)",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=(7w+2)/(w+2)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new formula",
+    "command_word": null,
+    "question_text": "Make p the subject of the formula v = 5(p − 2) / (3 − 2p)\n\n(Total for Question 15 is 4 marks)",
+    "figures": [],
+    "answer": "p = (3v + 10)/(5 + 2v)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for clearing the fraction, eg v(3 − 2p) = 5(p − 2)",
+      "accept": [
+       "Condone error in expansion of RHS for this mark"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for isolating p terms in a correct equation, eg 5p + 2pv = 3v + 10",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep on two terms in p) for factorising, eg p(5 + 2v) = 3v + 10",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for p = (3v + 10)/(5 + 2v) oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v(3 − 2p) = 5(p − 2)",
+     "3v − 2pv = 5p − 10",
+     "Collect p: 3v + 10 = p(5 + 2v)",
+     "p = (3v + 10)/(5 + 2v)"
+    ],
+    "common_errors": [
+     "Not multiplying every term by the denominator (examiner report)",
+     "Cancelling terms incorrectly across the fraction (examiner report)",
+     "Cancelling terms across the fraction",
+     "Not multiplying every term by the denominator",
+     "Sign errors when collecting p terms"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q15_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q15",
+     "code_result": "p = (3v + 10)/(5 + 2v)",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=(3v+10)/(2v+5)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q16_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A9",
+   "EDX_GCSE_MATH_G11"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "coordinate geometry (parallel and perpendicular lines)",
+  "method_summary": "Gradients, two line equations, intersect.",
+  "original_answer": "(7, 3.5)",
+  "number_profile": {
+   "answer": "coordinates with a half"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new coordinates",
+    "command_word": null,
+    "question_text": "[Diagram: rectangle OBCD with O at the origin, B below the x-axis, D above it; DCE is a straight line continuing past C to E]\n\nOBCD is a rectangle.\nDCE is a straight line.\n\nB has coordinates (1, −3)\nE has coordinates (7, −6)\n\nWork out the coordinates of D.\nYou must show all your working.\n\n(Total for Question 16 is 5 marks)",
+    "figures": [
+     {
+      "type": "coordinates",
+      "O": [
+       0,
+       0
+      ],
+      "B": [
+       1,
+       -3
+      ],
+      "E": [
+       7.0,
+       -6.0
+      ]
+     }
+    ],
+    "answer": "(4.5, 1.5)",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "process to find the gradient of OB, eg −3/1 (= −3)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "process to find the equation of DE, eg y − (−6) = −3(x − 7)",
+      "accept": [
+       "Equation of DE is y = −3x + 15"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "process to find the equation of OD, eg y = 1/3x",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P3) forms an equation that can be solved to find the x coordinate of D, eg −3x + 15 = 1/3x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient OB = −3; DE ∥ OB so gradient −3",
+     "DE: y = −3x + 15",
+     "OD ⟂ OB: y = 1/3x",
+     "Solve: x = 4.5, y = 1.5"
+    ],
+    "common_errors": [
+     "Finding the gradient between the two given points (examiner report)",
+     "Finding the gradient between B and E",
+     "Using the same gradient for OD as OB",
+     "Errors with negative reciprocals"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q16_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q16",
+     "code_result": "(4.5, 1.5)",
+     "number_profile_match": true,
+     "blind_solve_answer": "D=(4.5,1.5)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new coordinates",
+    "command_word": null,
+    "question_text": "[Diagram: rectangle OBCD with O at the origin, B below the x-axis, D above it; DCE is a straight line continuing past C to E]\n\nOBCD is a rectangle.\nDCE is a straight line.\n\nB has coordinates (3, −2)\nE has coordinates (7, −2.5)\n\nWork out the coordinates of D.\nYou must show all your working.\n\n(Total for Question 16 is 5 marks)",
+    "figures": [
+     {
+      "type": "coordinates",
+      "O": [
+       0,
+       0
+      ],
+      "B": [
+       3,
+       -2
+      ],
+      "E": [
+       7.0,
+       -2.5
+      ]
+     }
+    ],
+    "answer": "(1, 1.5)",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "process to find the gradient of OB, eg −2/3 (= −2/3)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "process to find the equation of DE, eg y − (−2.5) = −2/3(x − 7)",
+      "accept": [
+       "Equation of DE is y = −2/3x + 13/6"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "process to find the equation of OD, eg y = 3/2x",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P3) forms an equation that can be solved to find the x coordinate of D, eg −2/3x + 13/6 = 3/2x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient OB = −2/3; DE ∥ OB so gradient −2/3",
+     "DE: y = −2/3x + 13/6",
+     "OD ⟂ OB: y = 3/2x",
+     "Solve: x = 1, y = 1.5"
+    ],
+    "common_errors": [
+     "Finding the gradient between the two given points (examiner report)",
+     "Finding the gradient between B and E",
+     "Using the same gradient for OD as OB",
+     "Errors with negative reciprocals"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q16_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q16",
+     "code_result": "(1, 1.5)",
+     "number_profile_match": true,
+     "blind_solve_answer": "D=(1,1.5)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new coordinates",
+    "command_word": null,
+    "question_text": "[Diagram: rectangle OBCD with O at the origin, B below the x-axis, D above it; DCE is a straight line continuing past C to E]\n\nOBCD is a rectangle.\nDCE is a straight line.\n\nB has coordinates (2, −3)\nE has coordinates (9.5, −4.5)\n\nWork out the coordinates of D.\nYou must show all your working.\n\n(Total for Question 16 is 5 marks)",
+    "figures": [
+     {
+      "type": "coordinates",
+      "O": [
+       0,
+       0
+      ],
+      "B": [
+       2,
+       -3
+      ],
+      "E": [
+       9.5,
+       -4.5
+      ]
+     }
+    ],
+    "answer": "(4.5, 3)",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "process to find the gradient of OB, eg −3/2 (= −3/2)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "process to find the equation of DE, eg y − (−4.5) = −3/2(x − 9.5)",
+      "accept": [
+       "Equation of DE is y = −3/2x + 39/4"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "process to find the equation of OD, eg y = 2/3x",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P3) forms an equation that can be solved to find the x coordinate of D, eg −3/2x + 39/4 = 2/3x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient OB = −3/2; DE ∥ OB so gradient −3/2",
+     "DE: y = −3/2x + 39/4",
+     "OD ⟂ OB: y = 2/3x",
+     "Solve: x = 4.5, y = 3"
+    ],
+    "common_errors": [
+     "Finding the gradient between the two given points (examiner report)",
+     "Finding the gradient between B and E",
+     "Using the same gradient for OD as OB",
+     "Errors with negative reciprocals"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q16_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q16",
+     "code_result": "(4.5, 3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "D=(4.5,3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q17_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G22",
+   "EDX_GCSE_MATH_G23"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "trigonometry (cosine rule then ½ab sin C)",
+  "method_summary": "Angle from three sides, then area.",
+  "original_answer": "56.0",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new sides",
+    "command_word": null,
+    "question_text": "[Diagram: triangle ABC with AB = 13.1 cm, AC = 8.6 cm, BC = 17.9 cm]\n\nHere is triangle ABC.\n\nWork out the area of triangle ABC.\nGive your answer correct to 3 significant figures.\n\n(Total for Question 17 is 4 marks)",
+    "figures": [
+     {
+      "type": "triangle",
+      "AB": 13.1,
+      "AC": 8.6,
+      "BC": 17.9
+     }
+    ],
+    "answer": "53.1 cm²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start, correctly substituting into the cosine rule to find an angle, eg 17.9² = 13.1² + 8.6² − 2 × 13.1 × 8.6 × cos A",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for rearranging to find cos A, eg cos A = (13.1² + 8.6² − 17.9²)/(2 × 13.1 × 8.6) (= −0.3321…) or A = 109.399…",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to find the area, eg ½ × 8.6 × 13.1 × sin 109.399…",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for answer in the range 53.1 to 53.14",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "cos A = −0.33215, A = 109.399°",
+     "Area = ½ × 13.1 × 8.6 × sin 109.399 = 53.1320",
+     "= 53.1 cm²"
+    ],
+    "common_errors": [
+     "Substituting all three sides into ½ab sin C (examiner report)",
+     "Errors rearranging the cosine rule (examiner report)",
+     "Using ½ab sin C with an angle not between the two sides",
+     "Errors rearranging the cosine rule",
+     "Using Pythagoras in a non-right-angled triangle"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q17_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q17",
+     "code_result": "53.1 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "53.1 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new sides",
+    "command_word": null,
+    "question_text": "[Diagram: triangle ABC with AB = 15.2 cm, AC = 11.4 cm, BC = 20.6 cm]\n\nHere is triangle ABC.\n\nWork out the area of triangle ABC.\nGive your answer correct to 3 significant figures.\n\n(Total for Question 17 is 4 marks)",
+    "figures": [
+     {
+      "type": "triangle",
+      "AB": 15.2,
+      "AC": 11.4,
+      "BC": 20.6
+     }
+    ],
+    "answer": "85.2 cm²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start, correctly substituting into the cosine rule to find an angle, eg 20.6² = 15.2² + 11.4² − 2 × 15.2 × 11.4 × cos A",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for rearranging to find cos A, eg cos A = (15.2² + 11.4² − 20.6²)/(2 × 15.2 × 11.4) (= −0.1828…) or A = 100.534…",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to find the area, eg ½ × 11.4 × 15.2 × sin 100.534…",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for answer in the range 85.17 to 85.2",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "cos A = −0.18283, A = 100.534°",
+     "Area = ½ × 15.2 × 11.4 × sin 100.534 = 85.1797",
+     "= 85.2 cm²"
+    ],
+    "common_errors": [
+     "Substituting all three sides into ½ab sin C (examiner report)",
+     "Errors rearranging the cosine rule (examiner report)",
+     "Using ½ab sin C with an angle not between the two sides",
+     "Errors rearranging the cosine rule",
+     "Using Pythagoras in a non-right-angled triangle"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q17_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q17",
+     "code_result": "85.2 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "85.2 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new sides",
+    "command_word": null,
+    "question_text": "[Diagram: triangle ABC with AB = 6.4 cm, AC = 9.1 cm, BC = 11.7 cm]\n\nHere is triangle ABC.\n\nWork out the area of triangle ABC.\nGive your answer correct to 3 significant figures.\n\n(Total for Question 17 is 4 marks)",
+    "figures": [
+     {
+      "type": "triangle",
+      "AB": 6.4,
+      "AC": 9.1,
+      "BC": 11.7
+     }
+    ],
+    "answer": "28.9 cm²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start, correctly substituting into the cosine rule to find an angle, eg 11.7² = 6.4² + 9.1² − 2 × 6.4 × 9.1 × cos A",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for rearranging to find cos A, eg cos A = (6.4² + 9.1² − 11.7²)/(2 × 6.4 × 9.1) (= −0.1126…) or A = 96.467…",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to find the area, eg ½ × 9.1 × 6.4 × sin 96.467…",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for answer in the range 28.9 to 28.94",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "cos A = −0.11264, A = 96.467°",
+     "Area = ½ × 6.4 × 9.1 × sin 96.467 = 28.9347",
+     "= 28.9 cm²"
+    ],
+    "common_errors": [
+     "Substituting all three sides into ½ab sin C (examiner report)",
+     "Errors rearranging the cosine rule (examiner report)",
+     "Using ½ab sin C with an angle not between the two sides",
+     "Errors rearranging the cosine rule",
+     "Using Pythagoras in a non-right-angled triangle"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q17_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q17",
+     "code_result": "28.9 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "28.9 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_S1",
+   "EDX_GCSE_MATH_R7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (capture-recapture)",
+  "method_summary": "m × n ÷ k.",
+  "original_answer": "200",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and numbers",
+    "command_word": null,
+    "question_text": "Sean wants to find an estimate for the number of fish in a pond.\n\nOn Saturday Sean catches 60 of the fish, puts a tag on each one and releases them.\n\nOn Monday Sean catches 45 of the fish.\n9 of them have tags.\n\n(a) Work out an estimate for the total number of fish in the pond.\nYou must show all your working.\n\n(3)",
+    "figures": [],
+    "answer": "300",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for 45/9 (= 5) or 9/45 or 60/9 or 9/60, or starting to use a ratio, eg tagged : untagged = 9 : 36",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for 9/45 = 60/N or 60 × 45 ÷ 9 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Proportion tagged in the second sample = 9/45",
+     "9/45 = 60/N",
+     "N = 60 × 45 ÷ 9 = 300"
+    ],
+    "common_errors": [
+     "Adding the tagged and untagged numbers (examiner report)",
+     "Writing the ratio the wrong way round (examiner report)",
+     "Adding the numbers caught",
+     "Using 60 × 9 ÷ 45"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q18a",
+     "code_result": "300",
+     "number_profile_match": true,
+     "blind_solve_answer": "300",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and numbers",
+    "command_word": null,
+    "question_text": "Kerry wants to find an estimate for the number of squirrels in a wood.\n\nOn Saturday Kerry catches 35 of the squirrels, puts a tag on each one and releases them.\n\nOn Monday Kerry catches 48 of the squirrels.\n12 of them have tags.\n\n(a) Work out an estimate for the total number of squirrels in the wood.\nYou must show all your working.\n\n(3)",
+    "figures": [],
+    "answer": "140",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for 48/12 (= 4) or 12/48 or 35/12 or 12/35, or starting to use a ratio, eg tagged : untagged = 12 : 36",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for 12/48 = 35/N or 35 × 48 ÷ 12 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Proportion tagged in the second sample = 12/48",
+     "12/48 = 35/N",
+     "N = 35 × 48 ÷ 12 = 140"
+    ],
+    "common_errors": [
+     "Adding the tagged and untagged numbers (examiner report)",
+     "Writing the ratio the wrong way round (examiner report)",
+     "Adding the numbers caught",
+     "Using 35 × 12 ÷ 48"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q18a",
+     "code_result": "140",
+     "number_profile_match": true,
+     "blind_solve_answer": "140",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and numbers",
+    "command_word": null,
+    "question_text": "Isla wants to find an estimate for the number of newts in a nature reserve.\n\nOn Saturday Isla catches 24 of the newts, puts a tag on each one and releases them.\n\nOn Monday Isla catches 50 of the newts.\n8 of them have tags.\n\n(a) Work out an estimate for the total number of newts in the nature reserve.\nYou must show all your working.\n\n(3)",
+    "figures": [],
+    "answer": "150",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for 50/8 (= 6.25) or 8/50 or 24/8 or 8/24, or starting to use a ratio, eg tagged : untagged = 8 : 42",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for 8/50 = 24/N or 24 × 50 ÷ 8 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Proportion tagged in the second sample = 8/50",
+     "8/50 = 24/N",
+     "N = 24 × 50 ÷ 8 = 150"
+    ],
+    "common_errors": [
+     "Adding the tagged and untagged numbers (examiner report)",
+     "Writing the ratio the wrong way round (examiner report)",
+     "Adding the numbers caught",
+     "Using 24 × 8 ÷ 50"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q18a",
+     "code_result": "150",
+     "number_profile_match": true,
+     "blind_solve_answer": "150",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_S1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (assumption)",
+  "method_summary": "Closed population, tags kept, random.",
+  "original_answer": "no frogs left/arrived",
+  "number_profile": {
+   "answer": "statement in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": null,
+    "question_text": "[Sean tagged 60 fish in a pond, then caught 45, of which 9 were tagged, and estimated 300 fish]\n\n(b) State one assumption you have made.\n\n(1)",
+    "figures": [],
+    "answer": "Eg no fish have left or joined the pond between Saturday and Monday (or no tags fell off; the tagged fish mixed back into the population; the samples were random)",
+    "mark_scheme": [
+     {
+      "mark": "C1",
+      "criterion": "for a suitable assumption",
+      "accept": [
+       "Acceptable: no fish have left/arrived; no tags have fallen off; the sample was random/representative; tagged fish spread out through the pond; no fish died or were born",
+       "Not acceptable: Sean caught all the fish; there are lots of fish"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The population and the tags stay the same between the two samples"
+    ],
+    "common_errors": [
+     "Stating something that is not an assumption of the method"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q18b",
+     "code_result": "Eg no fish have left or joined the pond between Saturday and Monday (or no tags fell off; the tagged fish mixed back into the population; the samples were random)",
+     "number_profile_match": true,
+     "blind_solve_answer": "The fish population did not change between Saturday and Monday (no births/deaths/migration) and tagged fish mixed randomly.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": null,
+    "question_text": "[Kerry tagged 35 squirrels in a wood, then caught 48, of which 12 were tagged, and estimated 140 squirrels]\n\n(b) State one assumption you have made.\n\n(1)",
+    "figures": [],
+    "answer": "Eg no squirrels have left or joined the wood between Saturday and Monday (or no tags fell off; the tagged squirrels mixed back into the population; the samples were random)",
+    "mark_scheme": [
+     {
+      "mark": "C1",
+      "criterion": "for a suitable assumption",
+      "accept": [
+       "Acceptable: no squirrels have left/arrived; no tags have fallen off; the sample was random/representative; tagged squirrels spread out through the wood; no squirrels died or were born",
+       "Not acceptable: Kerry caught all the squirrels; there are lots of squirrels"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The population and the tags stay the same between the two samples"
+    ],
+    "common_errors": [
+     "Stating something that is not an assumption of the method"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q18b",
+     "code_result": "Eg no squirrels have left or joined the wood between Saturday and Monday (or no tags fell off; the tagged squirrels mixed back into the population; the samples were random)",
+     "number_profile_match": true,
+     "blind_solve_answer": "The squirrel population is unchanged / tagged squirrels mixed evenly with others.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": null,
+    "question_text": "[Isla tagged 24 newts in a nature reserve, then caught 50, of which 8 were tagged, and estimated 150 newts]\n\n(b) State one assumption you have made.\n\n(1)",
+    "figures": [],
+    "answer": "Eg no newts have left or joined the nature reserve between Saturday and Monday (or no tags fell off; the tagged newts mixed back into the population; the samples were random)",
+    "mark_scheme": [
+     {
+      "mark": "C1",
+      "criterion": "for a suitable assumption",
+      "accept": [
+       "Acceptable: no newts have left/arrived; no tags have fallen off; the sample was random/representative; tagged newts spread out through the nature reserve; no newts died or were born",
+       "Not acceptable: Isla caught all the newts; there are lots of newts"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The population and the tags stay the same between the two samples"
+    ],
+    "common_errors": [
+     "Stating something that is not an assumption of the method"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q18_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q18b",
+     "code_result": "Eg no newts have left or joined the nature reserve between Saturday and Monday (or no tags fell off; the tagged newts mixed back into the population; the samples were random)",
+     "number_profile_match": true,
+     "blind_solve_answer": "The newt population is unchanged / tagged newts mixed evenly with others.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q19_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G17",
+   "EDX_GCSE_MATH_G20",
+   "EDX_GCSE_MATH_A21"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mensuration (cone total surface area, algebraic)",
+  "method_summary": "r and l in terms of h; total SA equation.",
+  "original_answer": "6",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new ratio and area",
+    "command_word": null,
+    "question_text": "[Diagram: a cone. Formula box: curved surface area of cone = πrl, with slant height l, radius r and height h]\n\nThe radius of the base of the cone is 5/12 of the height of the cone.\nThe total surface area of the cone is 90π cm²\n\nWork out the height of the cone.\n\n(Total for Question 19 is 4 marks)",
+    "figures": [],
+    "answer": "12 cm",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for defining height h, radius 5/12h and using Pythagoras for the slant height, eg l² = h² + (5/12h)² or l = 13/12h",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P1) for a correct expression for the curved surface area in one variable, eg π × 5/12h × 13/12h (= 65/144πh²)",
+      "accept": [
+       "May include the base area: π(5/12h)² + π × 5/12h × 13/12h (= 5/8πh²)"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for forming and simplifying a correct equation, eg 5/8πh² = 90π",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = 5/12h, l = √(h² + (5/12h)²) = 13/12h",
+     "Total SA = πr² + πrl = 25/144πh² + 65/144πh² = 5/8πh²",
+     "5/8h² = 90 so h² = 144, h = 12"
+    ],
+    "common_errors": [
+     "Errors forming the curved surface area in one variable (examiner report)",
+     "Leaving out the base",
+     "Using h instead of l in πrl",
+     "Not squaring the fraction"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q19_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q19",
+     "code_result": "12 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": "12 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratio and area",
+    "command_word": null,
+    "question_text": "[Diagram: a cone. Formula box: curved surface area of cone = πrl, with slant height l, radius r and height h]\n\nThe radius of the base of the cone is 4/3 of the height of the cone.\nThe total surface area of the cone is 324π cm²\n\nWork out the height of the cone.\n\n(Total for Question 19 is 4 marks)",
+    "figures": [],
+    "answer": "9 cm",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for defining height h, radius 4/3h and using Pythagoras for the slant height, eg l² = h² + (4/3h)² or l = 5/3h",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P1) for a correct expression for the curved surface area in one variable, eg π × 4/3h × 5/3h (= 20/9πh²)",
+      "accept": [
+       "May include the base area: π(4/3h)² + π × 4/3h × 5/3h (= 4πh²)"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for forming and simplifying a correct equation, eg 4πh² = 324π",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = 4/3h, l = √(h² + (4/3h)²) = 5/3h",
+     "Total SA = πr² + πrl = 16/9πh² + 20/9πh² = 4πh²",
+     "4h² = 324 so h² = 81, h = 9"
+    ],
+    "common_errors": [
+     "Errors forming the curved surface area in one variable (examiner report)",
+     "Leaving out the base",
+     "Using h instead of l in πrl",
+     "Not squaring the fraction"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q19_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q19",
+     "code_result": "9 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": "9 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratio and area",
+    "command_word": null,
+    "question_text": "[Diagram: a cone. Formula box: curved surface area of cone = πrl, with slant height l, radius r and height h]\n\nThe radius of the base of the cone is 8/15 of the height of the cone.\nThe total surface area of the cone is 200π cm²\n\nWork out the height of the cone.\n\n(Total for Question 19 is 4 marks)",
+    "figures": [],
+    "answer": "15 cm",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for defining height h, radius 8/15h and using Pythagoras for the slant height, eg l² = h² + (8/15h)² or l = 17/15h",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P1) for a correct expression for the curved surface area in one variable, eg π × 8/15h × 17/15h (= 136/225πh²)",
+      "accept": [
+       "May include the base area: π(8/15h)² + π × 8/15h × 17/15h (= 8/9πh²)"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for forming and simplifying a correct equation, eg 8/9πh² = 200π",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = 8/15h, l = √(h² + (8/15h)²) = 17/15h",
+     "Total SA = πr² + πrl = 64/225πh² + 136/225πh² = 8/9πh²",
+     "8/9h² = 200 so h² = 225, h = 15"
+    ],
+    "common_errors": [
+     "Errors forming the curved surface area in one variable (examiner report)",
+     "Leaving out the base",
+     "Using h instead of l in πrl",
+     "Not squaring the fraction"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q19_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q19",
+     "code_result": "15 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": "15 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q20_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A19",
+   "EDX_GCSE_MATH_A18"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (linear and quadratic simultaneous, 3 s.f.)",
+  "method_summary": "Substitute, quadratic formula, back-substitute.",
+  "original_answer": "(26.3, −45.6), (1.71, 3.57)",
+  "number_profile": {
+   "answer": "two irrational pairs"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new equations",
+    "command_word": null,
+    "question_text": "Solve the simultaneous equations\n\ny² = 2x² + 5\ny + 3x = 8\n\nGive your solutions correct to 3 significant figures.\n\n(Total for Question 20 is 4 marks)",
+    "figures": [],
+    "answer": "x = 1.60, y = 3.19 and x = 5.25, y = −7.76",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for correct substitution for y², eg (8 − 3x)² = 2x² + 5",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to write a correct simplified equation, eg 7x² − 48x + 59 = 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a method to solve the correct quadratic (formula or completing the square)",
+      "accept": [
+       "Can be implied by both x values correct or both y values correct"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 1.60, y = 3.19 and x = 5.25, y = −7.76",
+      "accept": [
+       "Answers must be correctly paired; accept values in a small range around these"
+      ]
+     }
+    ],
+    "method_steps": [
+     "y = 8 − 3x",
+     "Substitute: 7x² − 48x + 59 = 0",
+     "x = 1.60 or 5.25",
+     "y = 3.19 or −7.76"
+    ],
+    "common_errors": [
+     "Sign errors after substitution (examiner report)",
+     "Not finding the y values or not pairing them (examiner report)",
+     "Sign errors expanding the bracket",
+     "Not finding the y values",
+     "Pairing the values wrongly"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q20_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q20",
+     "code_result": "x = 1.60, y = 3.19 and x = 5.25, y = −7.76",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=5.25,y=-7.76 and x=1.60,y=3.19",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new equations",
+    "command_word": null,
+    "question_text": "Solve the simultaneous equations\n\ny² = 5x² − 1\ny − 2x = 3\n\nGive your solutions correct to 3 significant figures.\n\n(Total for Question 20 is 4 marks)",
+    "figures": [],
+    "answer": "x = −0.782, y = 1.44 and x = 12.8, y = 28.6",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for correct substitution for y², eg (3 + 2x)² = 5x² − 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to write a correct simplified equation, eg x² − 12x − 10 = 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a method to solve the correct quadratic (formula or completing the square)",
+      "accept": [
+       "Can be implied by both x values correct or both y values correct"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = −0.782, y = 1.44 and x = 12.8, y = 28.6",
+      "accept": [
+       "Answers must be correctly paired; accept values in a small range around these"
+      ]
+     }
+    ],
+    "method_steps": [
+     "y = 3 + 2x",
+     "Substitute: x² − 12x − 10 = 0",
+     "x = −0.782 or 12.8",
+     "y = 1.44 or 28.6"
+    ],
+    "common_errors": [
+     "Sign errors after substitution (examiner report)",
+     "Not finding the y values or not pairing them (examiner report)",
+     "Sign errors expanding the bracket",
+     "Not finding the y values",
+     "Pairing the values wrongly"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q20_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q20",
+     "code_result": "x = −0.782, y = 1.44 and x = 12.8, y = 28.6",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=-0.782,y=1.44 and x=12.8,y=28.6",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new equations",
+    "command_word": null,
+    "question_text": "Solve the simultaneous equations\n\ny² = 4x² + 7\ny + x = 6\n\nGive your solutions correct to 3 significant figures.\n\n(Total for Question 20 is 4 marks)",
+    "figures": [],
+    "answer": "x = −5.70, y = 11.7 and x = 1.70, y = 4.30",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for correct substitution for y², eg (6 − x)² = 4x² + 7",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to write a correct simplified equation, eg 3x² + 12x − 29 = 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a method to solve the correct quadratic (formula or completing the square)",
+      "accept": [
+       "Can be implied by both x values correct or both y values correct"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = −5.70, y = 11.7 and x = 1.70, y = 4.30",
+      "accept": [
+       "Answers must be correctly paired; accept values in a small range around these"
+      ]
+     }
+    ],
+    "method_steps": [
+     "y = 6 − x",
+     "Substitute: 3x² + 12x − 29 = 0",
+     "x = −5.70 or 1.70",
+     "y = 11.7 or 4.30"
+    ],
+    "common_errors": [
+     "Sign errors after substitution (examiner report)",
+     "Not finding the y values or not pairing them (examiner report)",
+     "Sign errors expanding the bracket",
+     "Not finding the y values",
+     "Pairing the values wrongly"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q20_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q20",
+     "code_result": "x = −5.70, y = 11.7 and x = 1.70, y = 4.30",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=-5.70,y=11.7 and x=1.70,y=4.30",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A13"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "graphs (y = −f(x))",
+  "method_summary": "Reflect in x-axis.",
+  "original_answer": "sketch",
+  "number_profile": {
+   "answer": "sketch"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new graph",
+    "command_word": null,
+    "question_text": "[Grid: the graph of y = f(x) is made of straight line segments joining (−4, −2), (−2, 3), (1, 3), (4, −1)]\n\nHere is the graph of y = f(x)\n\n(a) On the grid, draw the graph of y = −f(x)\n\n(1)",
+    "figures": [
+     {
+      "type": "graph",
+      "segments": [
+       [
+        -4,
+        -2
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        4,
+        -1
+       ]
+      ]
+     }
+    ],
+    "answer": "Reflection in the x-axis: segments joining (−4, 2), (−2, −3), (1, −3), (4, 1)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for an appropriate sketch, ie reflection in the x-axis",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Each point (x, y) goes to (x, −y)"
+    ],
+    "common_errors": [
+     "Reflecting in the y-axis or translating (examiner report)",
+     "One segment reflected wrongly (examiner report)",
+     "Reflecting in the y-axis",
+     "Translating instead of reflecting"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q21a",
+     "code_result": "Reflection in the x-axis: segments joining (−4, 2), (−2, −3), (1, −3), (4, 1)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Points (-4,2),(-2,-3),(1,-3),(4,1) joined",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new graph",
+    "command_word": null,
+    "question_text": "[Grid: the graph of y = f(x) is made of straight line segments joining (−3, 1), (−1, −3), (2, 0), (4, 0)]\n\nHere is the graph of y = f(x)\n\n(a) On the grid, draw the graph of y = −f(x)\n\n(1)",
+    "figures": [
+     {
+      "type": "graph",
+      "segments": [
+       [
+        -3,
+        1
+       ],
+       [
+        -1,
+        -3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     }
+    ],
+    "answer": "Reflection in the x-axis: segments joining (−3, −1), (−1, 3), (2, 0), (4, 0)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for an appropriate sketch, ie reflection in the x-axis",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Each point (x, y) goes to (x, −y)"
+    ],
+    "common_errors": [
+     "Reflecting in the y-axis or translating (examiner report)",
+     "One segment reflected wrongly (examiner report)",
+     "Reflecting in the y-axis",
+     "Translating instead of reflecting"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q21a",
+     "code_result": "Reflection in the x-axis: segments joining (−3, −1), (−1, 3), (2, 0), (4, 0)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Points (-3,-1),(-1,3),(2,0),(4,0) joined",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new graph",
+    "command_word": null,
+    "question_text": "[Grid: the graph of y = f(x) is made of straight line segments joining (−4, 0), (−1, 2), (0, −1), (3, 3)]\n\nHere is the graph of y = f(x)\n\n(a) On the grid, draw the graph of y = −f(x)\n\n(1)",
+    "figures": [
+     {
+      "type": "graph",
+      "segments": [
+       [
+        -4,
+        0
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        -1
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    ],
+    "answer": "Reflection in the x-axis: segments joining (−4, 0), (−1, −2), (0, 1), (3, −3)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for an appropriate sketch, ie reflection in the x-axis",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Each point (x, y) goes to (x, −y)"
+    ],
+    "common_errors": [
+     "Reflecting in the y-axis or translating (examiner report)",
+     "One segment reflected wrongly (examiner report)",
+     "Reflecting in the y-axis",
+     "Translating instead of reflecting"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q21a",
+     "code_result": "Reflection in the x-axis: segments joining (−4, 0), (−1, −2), (0, 1), (3, −3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Points (-4,0),(-1,-2),(0,1),(3,-3) joined",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A13",
+   "EDX_GCSE_MATH_A12"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "graphs (translate a trig graph)",
+  "method_summary": "f(x + a) left a; + b up b.",
+  "original_answer": "(90, 3)",
+  "number_profile": {
+   "answer": "coordinates"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function and translation",
+    "command_word": null,
+    "question_text": "[Sketch of y = sin x° for 0 ≤ x ≤ 360 with the maximum point P marked]\n\nHere is a sketch of the graph of y = sin x°\n\nThe point marked P is a turning point on the graph.\n\nThe graph of y = sin x° is translated to give the graph of y = sin(x − 90)° − 2\n\nFollowing the translation the point P, shown on the graph, moves to point R.\n\n(b) Find the coordinates of R.\n\n(3)",
+    "figures": [],
+    "answer": "(180, −1)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for coordinates of P = (90, 1)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for describing part of the translation, eg 90 + 90 or 1 − 2, or an answer of (180, b) or (a, −1)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P = (90, 1)",
+     "sin(x − 90) moves the graph 90 right; −2 moves it down 2",
+     "R = (90 + 90, 1 − 2) = (180, −1)"
+    ],
+    "common_errors": [
+     "Adding both numbers to the y coordinate (examiner report)",
+     "Moving the wrong way horizontally (examiner report)",
+     "Moving left instead of right",
+     "Adding both numbers to the y coordinate",
+     "Misidentifying P"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q21b",
+     "code_result": "(180, −1)",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=(180,-1)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function and translation",
+    "command_word": null,
+    "question_text": "[Sketch of y = cos x° for 0 ≤ x ≤ 360 with the minimum point P marked]\n\nHere is a sketch of the graph of y = cos x°\n\nThe point marked P is a turning point on the graph.\n\nThe graph of y = cos x° is translated to give the graph of y = cos(x + 90)° + 3\n\nFollowing the translation the point P, shown on the graph, moves to point R.\n\n(b) Find the coordinates of R.\n\n(3)",
+    "figures": [],
+    "answer": "(90, 2)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for coordinates of P = (180, −1)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for describing part of the translation, eg 180 − 90 or −1 + 3, or an answer of (90, b) or (a, 2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P = (180, −1)",
+     "cos(x + 90) moves the graph 90 left; +3 moves it up 3",
+     "R = (180 − 90, −1 + 3) = (90, 2)"
+    ],
+    "common_errors": [
+     "Adding both numbers to the y coordinate (examiner report)",
+     "Moving the wrong way horizontally (examiner report)",
+     "Moving right instead of left",
+     "Adding both numbers to the y coordinate",
+     "Misidentifying P"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q21b",
+     "code_result": "(90, 2)",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=(90,2)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function and translation",
+    "command_word": null,
+    "question_text": "[Sketch of y = sin x° for 0 ≤ x ≤ 360 with the minimum point P marked]\n\nHere is a sketch of the graph of y = sin x°\n\nThe point marked P is a turning point on the graph.\n\nThe graph of y = sin x° is translated to give the graph of y = sin(x − 45)° + 5\n\nFollowing the translation the point P, shown on the graph, moves to point R.\n\n(b) Find the coordinates of R.\n\n(3)",
+    "figures": [],
+    "answer": "(315, 4)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for coordinates of P = (270, −1)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for describing part of the translation, eg 270 + 45 or −1 + 5, or an answer of (315, b) or (a, 4)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P = (270, −1)",
+     "sin(x − 45) moves the graph 45 right; +5 moves it up 5",
+     "R = (270 + 45, −1 + 5) = (315, 4)"
+    ],
+    "common_errors": [
+     "Adding both numbers to the y coordinate (examiner report)",
+     "Moving the wrong way horizontally (examiner report)",
+     "Moving left instead of right",
+     "Adding both numbers to the y coordinate",
+     "Misidentifying P"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q21_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q21b",
+     "code_result": "(315, 4)",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=(315,4)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q22_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A15",
+   "EDX_GCSE_MATH_R15"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "graphs (area under velocity-time, trapezium rule)",
+  "method_summary": "Three equal strips, trapezia.",
+  "original_answer": "1760",
+  "number_profile": {
+   "answer": "integer m"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new graph",
+    "command_word": null,
+    "question_text": "[Velocity-time graph for a train: a smooth increasing curve through (time s, velocity m/s) (0, 0), (5, 30), (10, 48), (15, 60), (20, 70), (25, 78), (30, 84)]\n\nHere is a velocity-time graph for a train.\n\nWork out an estimate for the distance a train travelled in the first 30 seconds.\nUse 3 strips of equal width.\n\n(Total for Question 22 is 3 marks)",
+    "figures": [
+     {
+      "type": "graph",
+      "x_label": "Time (s)",
+      "y_label": "Velocity (m/s)",
+      "curve_points": [
+       [
+        0.0,
+        0
+       ],
+       [
+        5.0,
+        30
+       ],
+       [
+        10.0,
+        48
+       ],
+       [
+        15.0,
+        60
+       ],
+       [
+        20.0,
+        70
+       ],
+       [
+        25.0,
+        78
+       ],
+       [
+        30.0,
+        84
+       ]
+      ]
+     }
+    ],
+    "answer": "1600 m (trapezia); the midpoint-rectangle method gives 1680 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for starting to find the area under the curve, eg 0.5 × 10 × 48 (= 240) or 0.5 × 10 × (48 + 70), or a midpoint strip, eg 10 × 30",
+      "accept": [
+       "Must have one correct expression"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a complete method, eg 0.5 × 10 × (0 + 2(48 + 70) + 84) or 10 × (30 + 60 + 78)",
+      "accept": [
+       "Allow 1 error in y values used"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1600, or 1680 if it comes from the midpoint method",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Strips of width 30 ÷ 3 = 10 s",
+     "Readings at t = 0, 10, 20, 30: 0, 48, 70, 84",
+     "Area = ½ × 10 × (0 + 2 × (48 + 70) + 84) = 1600 m"
+    ],
+    "common_errors": [
+     "Reading values from the graph incorrectly (examiner report)",
+     "Not using 3 strips of equal width (examiner report)",
+     "Using strips of unequal width or the wrong number",
+     "Misreading the scale",
+     "Finding the gradient instead of the area"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q22_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q22",
+     "code_result": "1600 m (trapezia); the midpoint-rectangle method gives 1680 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "1600 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new graph",
+    "command_word": null,
+    "question_text": "[Velocity-time graph for a cyclist: a smooth increasing curve through (time s, velocity m/s) (0, 0), (10, 4), (20, 6), (30, 7.5), (40, 9), (50, 9.6), (60, 10)]\n\nHere is a velocity-time graph for a cyclist.\n\nWork out an estimate for the distance a cyclist travelled in the first 60 seconds.\nUse 3 strips of equal width.\n\n(Total for Question 22 is 3 marks)",
+    "figures": [
+     {
+      "type": "graph",
+      "x_label": "Time (s)",
+      "y_label": "Velocity (m/s)",
+      "curve_points": [
+       [
+        0.0,
+        0
+       ],
+       [
+        10.0,
+        4
+       ],
+       [
+        20.0,
+        6
+       ],
+       [
+        30.0,
+        7.5
+       ],
+       [
+        40.0,
+        9
+       ],
+       [
+        50.0,
+        9.6
+       ],
+       [
+        60.0,
+        10
+       ]
+      ]
+     }
+    ],
+    "answer": "400 m (trapezia); the midpoint-rectangle method gives 422 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for starting to find the area under the curve, eg 0.5 × 20 × 6 (= 60) or 0.5 × 20 × (6 + 9), or a midpoint strip, eg 20 × 4",
+      "accept": [
+       "Must have one correct expression"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a complete method, eg 0.5 × 20 × (0 + 2(6 + 9) + 10) or 20 × (4 + 7.5 + 9.6)",
+      "accept": [
+       "Allow 1 error in y values used"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 400, or 422 if it comes from the midpoint method",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Strips of width 60 ÷ 3 = 20 s",
+     "Readings at t = 0, 20, 40, 60: 0, 6, 9, 10",
+     "Area = ½ × 20 × (0 + 2 × (6 + 9) + 10) = 400 m"
+    ],
+    "common_errors": [
+     "Reading values from the graph incorrectly (examiner report)",
+     "Not using 3 strips of equal width (examiner report)",
+     "Using strips of unequal width or the wrong number",
+     "Misreading the scale",
+     "Finding the gradient instead of the area"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q22_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q22",
+     "code_result": "400 m (trapezia); the midpoint-rectangle method gives 422 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "400 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new graph",
+    "command_word": null,
+    "question_text": "[Velocity-time graph for a car: a smooth increasing curve through (time s, velocity m/s) (0, 0), (2, 8), (4, 14), (6, 18), (8, 22), (10, 24), (12, 26)]\n\nHere is a velocity-time graph for a car.\n\nWork out an estimate for the distance a car travelled in the first 12 seconds.\nUse 3 strips of equal width.\n\n(Total for Question 22 is 3 marks)",
+    "figures": [
+     {
+      "type": "graph",
+      "x_label": "Time (s)",
+      "y_label": "Velocity (m/s)",
+      "curve_points": [
+       [
+        0.0,
+        0
+       ],
+       [
+        2.0,
+        8
+       ],
+       [
+        4.0,
+        14
+       ],
+       [
+        6.0,
+        18
+       ],
+       [
+        8.0,
+        22
+       ],
+       [
+        10.0,
+        24
+       ],
+       [
+        12.0,
+        26
+       ]
+      ]
+     }
+    ],
+    "answer": "196 m (trapezia); the midpoint-rectangle method gives 200 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for starting to find the area under the curve, eg 0.5 × 4 × 14 (= 28) or 0.5 × 4 × (14 + 22), or a midpoint strip, eg 4 × 8",
+      "accept": [
+       "Must have one correct expression"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a complete method, eg 0.5 × 4 × (0 + 2(14 + 22) + 26) or 4 × (8 + 18 + 24)",
+      "accept": [
+       "Allow 1 error in y values used"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 196, or 200 if it comes from the midpoint method",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Strips of width 12 ÷ 3 = 4 s",
+     "Readings at t = 0, 4, 8, 12: 0, 14, 22, 26",
+     "Area = ½ × 4 × (0 + 2 × (14 + 22) + 26) = 196 m"
+    ],
+    "common_errors": [
+     "Reading values from the graph incorrectly (examiner report)",
+     "Not using 3 strips of equal width (examiner report)",
+     "Using strips of unequal width or the wrong number",
+     "Misreading the scale",
+     "Finding the gradient instead of the area"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q22_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q22",
+     "code_result": "196 m (trapezia); the midpoint-rectangle method gives 200 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "196 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2024_NOVEMBER_3H_Q23_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A11",
+   "EDX_GCSE_MATH_A12"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (complete the square in terms of p, sketch)",
+  "method_summary": "Complete the square, intercept, quadrant.",
+  "original_answer": "(3p, −9p² − 7), (0, −7)",
+  "number_profile": {
+   "answer": "sketch with TP in p"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new quadratic",
+    "command_word": null,
+    "question_text": "Sketch the graph of\n\ny = x² + 8px − 3 where p > 0\n\nshowing the coordinates of the turning point, in terms of p, and the coordinates of the intercept with the y-axis.\nYou must show all your working.\n\n(Total for Question 23 is 5 marks)",
+    "figures": [
+     {
+      "type": "axes",
+      "x": "x",
+      "y": "y"
+     }
+    ],
+    "answer": "U-shaped parabola with minimum point (−4p, −16p² − 3) in the 3rd quadrant and y-intercept (0, −3)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for a curve drawn with intercept at the point (0, −3)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for the start of a method to find the turning point, eg (x + 4p)² … or an x coordinate of −4p at the vertex",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep) for a complete correct method to find the turning point, eg (x + 4p)² − 16p² − 3, or substitutes x = −4p into the equation",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for turning point at (−4p, −16p² − 3)",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for a sketch of a U-shaped parabola with intercept (0, −3) and turning point clearly shown at (−4p, −16p² − 3) in the 3rd quadrant",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Complete the square: x² + 8px − 3 = (x + 4p)² − 16p² − 3",
+     "Turning point (−4p, −16p² − 3)",
+     "y−intercept: x = 0 gives y = −3",
+     "p > 0 puts the turning point in the 3rd quadrant"
+    ],
+    "common_errors": [
+     "Not squaring the coefficient of p (examiner report)",
+     "Marking incorrect roots on the sketch (examiner report)",
+     "Not squaring the 4p",
+     "Wrong sign on the x coordinate",
+     "Marking roots at the wrong places",
+     "Drawing the wrong way up"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q23_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q23",
+     "code_result": "U-shaped parabola with minimum point (−4p, −16p² − 3) in the 3rd quadrant and y-intercept (0, −3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Parabola, min TP (-4p, -16p^2-3), y-intercept (0,-3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new quadratic",
+    "command_word": null,
+    "question_text": "Sketch the graph of\n\ny = x² − 10px − 1 where p > 0\n\nshowing the coordinates of the turning point, in terms of p, and the coordinates of the intercept with the y-axis.\nYou must show all your working.\n\n(Total for Question 23 is 5 marks)",
+    "figures": [
+     {
+      "type": "axes",
+      "x": "x",
+      "y": "y"
+     }
+    ],
+    "answer": "U-shaped parabola with minimum point (5p, −25p² − 1) in the 4th quadrant and y-intercept (0, −1)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for a curve drawn with intercept at the point (0, −1)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for the start of a method to find the turning point, eg (x − 5p)² … or an x coordinate of 5p at the vertex",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep) for a complete correct method to find the turning point, eg (x − 5p)² − 25p² − 1, or substitutes x = 5p into the equation",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for turning point at (5p, −25p² − 1)",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for a sketch of a U-shaped parabola with intercept (0, −1) and turning point clearly shown at (5p, −25p² − 1) in the 4th quadrant",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Complete the square: x² − 10px − 1 = (x − 5p)² − 25p² − 1",
+     "Turning point (5p, −25p² − 1)",
+     "y−intercept: x = 0 gives y = −1",
+     "p > 0 puts the turning point in the 4th quadrant"
+    ],
+    "common_errors": [
+     "Not squaring the coefficient of p (examiner report)",
+     "Marking incorrect roots on the sketch (examiner report)",
+     "Not squaring the 5p",
+     "Wrong sign on the x coordinate",
+     "Marking roots at the wrong places",
+     "Drawing the wrong way up"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q23_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q23",
+     "code_result": "U-shaped parabola with minimum point (5p, −25p² − 1) in the 4th quadrant and y-intercept (0, −1)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Parabola, min TP (5p, -25p^2-1), y-intercept (0,-1)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new quadratic (maximum)",
+    "command_word": null,
+    "question_text": "Sketch the graph of\n\ny = −x² + 4px + 3 where p > 0\n\nshowing the coordinates of the turning point, in terms of p, and the coordinates of the intercept with the y-axis.\nYou must show all your working.\n\n(Total for Question 23 is 5 marks)",
+    "figures": [
+     {
+      "type": "axes",
+      "x": "x",
+      "y": "y"
+     }
+    ],
+    "answer": "∩-shaped parabola with maximum point (2p, 4p² + 3) in the 1st quadrant and y-intercept (0, 3)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for a curve drawn with intercept at the point (0, 3)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for the start of a method to find the turning point, eg −(x − 2p)² … or an x coordinate of 2p at the vertex",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep) for a complete correct method to find the turning point, eg −(x − 2p)² + 4p² + 3, or substitutes x = 2p into the equation",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for turning point at (2p, 4p² + 3)",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for a sketch of a ∩-shaped parabola with intercept (0, 3) and turning point clearly shown at (2p, 4p² + 3) in the 1st quadrant",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Complete the square: −x² + 4px + 3 = −(x − 2p)² + 4p² + 3",
+     "Turning point (2p, 4p² + 3)",
+     "y−intercept: x = 0 gives y = 3",
+     "p > 0 puts the turning point in the 1st quadrant"
+    ],
+    "common_errors": [
+     "Not squaring the coefficient of p (examiner report)",
+     "Marking incorrect roots on the sketch (examiner report)",
+     "Not squaring the 2p",
+     "Wrong sign on the x coordinate",
+     "Marking roots at the wrong places",
+     "Drawing the wrong way up"
+    ],
+    "shadow_id": "EDX_1MA1_2024_NOVEMBER_3H_Q23_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2024_november_3h.py::q23",
+     "code_result": "∩-shaped parabola with maximum point (2p, 4p² + 3) in the 1st quadrant and y-intercept (0, 3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Inverted parabola, max TP (2p, 4p^2+3), y-intercept (0,3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

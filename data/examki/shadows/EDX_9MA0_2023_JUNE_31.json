@@ -1,0 +1,3136 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (Venn diagram)",
+  "method_summary": "Add the regions in A.",
+  "original_answer": "0.38",
+  "number_profile": {
+   "answer": "2 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.22; A ∩ B: 0.18; B only: 0.12; B ∩ C: 0.1; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\n(a) Find P(A)\n\n(1)",
+    "figures": [],
+    "answer": "0.4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "0.22 + 0.18"
+    ],
+    "common_errors": [
+     "Including B only"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01a",
+     "code_result": "0.4",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(A)=0.40",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.06; A ∩ B: 0.1; B only: 0.2; B ∩ C: 0.45; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\n(a) Find P(A)\n\n(1)",
+    "figures": [],
+    "answer": "0.16",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.16",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "0.06 + 0.1"
+    ],
+    "common_errors": [
+     "Including B only"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01a",
+     "code_result": "0.16",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(A)=0.16",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.08; A ∩ B: 0.36; B only: 0.2; B ∩ C: 0.24; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\n(a) Find P(A)\n\n(1)",
+    "figures": [],
+    "answer": "0.44",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.44",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "0.08 + 0.36"
+    ],
+    "common_errors": [
+     "Including B only"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01a",
+     "code_result": "0.44",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(A)=0.44",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (independence)",
+  "method_summary": "P(B ∩ C) = P(B)P(C); total 1.",
+  "original_answer": "p = 0.2, q = 0.07",
+  "number_profile": {
+   "answer": "2 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.22; A ∩ B: 0.18; B only: 0.12; B ∩ C: 0.1; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\nThe events B and C are independent.\n\n(b) Find the value of p and the value of q\n\n(3)",
+    "figures": [],
+    "answer": "p = 0.15, q = 0.23",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(B ∩ C) = P(B) × P(C): 0.1 = 0.4 × (0.1 + p)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = 0.15",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "q = 0.23",
+      "accept": [
+       "ft their p: q = 0.38 − p"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(B) = 0.4",
+     "0.1 = 0.4(0.1 + p) ⇒ p = 0.15",
+     "q = 1 − (sum) = 0.23"
+    ],
+    "common_errors": [
+     "Using P(B ∩ C) = P(B) + P(C)",
+     "Forgetting B ∩ C is part of C"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01b",
+     "code_result": "p = 0.15, q = 0.23",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0.15, q=0.23",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.06; A ∩ B: 0.1; B only: 0.2; B ∩ C: 0.45; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\nThe events B and C are independent.\n\n(b) Find the value of p and the value of q\n\n(3)",
+    "figures": [],
+    "answer": "p = 0.15, q = 0.04",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(B ∩ C) = P(B) × P(C): 0.45 = 0.75 × (0.45 + p)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = 0.15",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "q = 0.04",
+      "accept": [
+       "ft their p: q = 0.19 − p"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(B) = 0.75",
+     "0.45 = 0.75(0.45 + p) ⇒ p = 0.15",
+     "q = 1 − (sum) = 0.04"
+    ],
+    "common_errors": [
+     "Using P(B ∩ C) = P(B) + P(C)",
+     "Forgetting B ∩ C is part of C"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01b",
+     "code_result": "p = 0.15, q = 0.04",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0.15, q=0.04",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.08; A ∩ B: 0.36; B only: 0.2; B ∩ C: 0.24; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\nThe events B and C are independent.\n\n(b) Find the value of p and the value of q\n\n(3)",
+    "figures": [],
+    "answer": "p = 0.06, q = 0.06",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(B ∩ C) = P(B) × P(C): 0.24 = 0.8 × (0.24 + p)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = 0.06",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "q = 0.06",
+      "accept": [
+       "ft their p: q = 0.12 − p"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(B) = 0.8",
+     "0.24 = 0.8(0.24 + p) ⇒ p = 0.06",
+     "q = 1 − (sum) = 0.06"
+    ],
+    "common_errors": [
+     "Using P(B ∩ C) = P(B) + P(C)",
+     "Forgetting B ∩ C is part of C"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01b",
+     "code_result": "p = 0.06, q = 0.06",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0.06, q=0.06",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q01_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (conditional)",
+  "method_summary": "P(A ∩ B′)/P(B′).",
+  "original_answer": "0.325",
+  "number_profile": {
+   "answer": "fraction / 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.22; A ∩ B: 0.18; B only: 0.12; B ∩ C: 0.1; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\nThe events B and C are independent, so p = 0.15 and q = 0.23\n\n(c) Find P(A | B′)\n\n(2)",
+    "figures": [],
+    "answer": "11/30 = 0.367",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(A ∩ B′)/P(B′) = 0.22/0.6",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "11/30 or awrt 0.367",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(A ∩ B′) = 0.22",
+     "P(B′) = 0.6"
+    ],
+    "common_errors": [
+     "Using P(A ∩ B′)/P(A)",
+     "Using P(A) instead of P(A ∩ B′)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01c",
+     "code_result": "11/30 = 0.367",
+     "number_profile_match": true,
+     "blind_solve_answer": "11/30 = 0.367",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.06; A ∩ B: 0.1; B only: 0.2; B ∩ C: 0.45; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\nThe events B and C are independent, so p = 0.15 and q = 0.04\n\n(c) Find P(A | B′)\n\n(2)",
+    "figures": [],
+    "answer": "6/25 = 0.24",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(A ∩ B′)/P(B′) = 0.06/0.25",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "6/25 or 0.24",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(A ∩ B′) = 0.06",
+     "P(B′) = 0.25"
+    ],
+    "common_errors": [
+     "Using P(A ∩ B′)/P(A)",
+     "Using P(A) instead of P(A ∩ B′)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01c",
+     "code_result": "6/25 = 0.24",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.24",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram",
+    "command_word": "Find",
+    "question_text": "[Venn diagram: events A, B and C. A and C do not overlap. A only: 0.08; A ∩ B: 0.36; B only: 0.2; B ∩ C: 0.24; C only: p; outside all three: q]\n\nThe Venn diagram, where p and q are probabilities, shows the three events A, B and C and their associated probabilities.\n\nThe events B and C are independent, so p = 0.06 and q = 0.06\n\n(c) Find P(A | B′)\n\n(2)",
+    "figures": [],
+    "answer": "2/5 = 0.4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(A ∩ B′)/P(B′) = 0.08/0.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2/5 or 0.4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(A ∩ B′) = 0.08",
+     "P(B′) = 0.2"
+    ],
+    "common_errors": [
+     "Using P(A ∩ B′)/P(A)",
+     "Using P(A) instead of P(A ∩ B′)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q01_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q01c",
+     "code_result": "2/5 = 0.4",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (binomial conditions)",
+  "method_summary": "State a binomial condition in context.",
+  "original_answer": "independence / constant p",
+  "number_profile": {
+   "answer": "condition in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context; different condition",
+    "command_word": "State",
+    "question_text": "A factory fills cereal boxes and 1/6 of the boxes contain a free toy.\n\nThe cereal boxes are placed in cases, with 30 in each.\n\nThe random variable T represents the number of cereal boxes in a case that contain a free toy.\n\n(a) State a condition needed for T to be modelled by B(30, 1/6)\n\n(1)",
+    "figures": [],
+    "answer": "each cereal box contains a toy independently of the other boxes in the case",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A suitable condition in context, eg each cereal box contains a toy independently of the other boxes in the case",
+      "accept": [
+       "Must be in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Binomial conditions: fixed n, independence, constant p, two outcomes"
+    ],
+    "common_errors": [
+     "No context",
+     "'Large n'"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02a",
+     "code_result": "each cereal box contains a toy independently of the other boxes in the case",
+     "number_profile_match": true,
+     "blind_solve_answer": "Boxes containing a free toy occur independently of each other (probability of a toy constant at 1/6 for every box).",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new context; different condition",
+    "command_word": "State",
+    "question_text": "A machine wraps seed packets and 1/5 of the seed packets contain a voucher.\n\nThe seed packets are placed in cartons, with 25 in each.\n\nThe random variable T represents the number of seed packets in a carton that contain a voucher.\n\n(a) State a condition needed for T to be modelled by B(25, 1/5)\n\n(1)",
+    "figures": [],
+    "answer": "the probability that a seed packet contains a voucher is the same (constant) for every packet",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A suitable condition in context, eg the probability that a seed packet contains a voucher is the same (constant) for every packet",
+      "accept": [
+       "Must be in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Binomial conditions: fixed n, independence, constant p, two outcomes"
+    ],
+    "common_errors": [
+     "No context",
+     "'Large n'"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02a",
+     "code_result": "the probability that a seed packet contains a voucher is the same (constant) for every packet",
+     "number_profile_match": true,
+     "blind_solve_answer": "Packets contain a voucher independently of each other (constant probability 1/5)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; different condition",
+    "command_word": "State",
+    "question_text": "A machine wraps chocolate bars and 1/8 of the chocolate bars contain a golden ticket.\n\nThe chocolate bars are placed in crates, with 50 in each.\n\nThe random variable T represents the number of chocolate bars in a crate that contain a golden ticket.\n\n(a) State a condition needed for T to be modelled by B(50, 1/8)\n\n(1)",
+    "figures": [],
+    "answer": "every crate contains exactly 50 bars (a fixed number of trials) and bars contain a ticket independently",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A suitable condition in context, eg every crate contains exactly 50 bars (a fixed number of trials) and bars contain a ticket independently",
+      "accept": [
+       "Must be in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Binomial conditions: fixed n, independence, constant p, two outcomes"
+    ],
+    "common_errors": [
+     "No context",
+     "'Large n'"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02a",
+     "code_result": "every crate contains exactly 50 bars (a fixed number of trials) and bars contain a ticket independently",
+     "number_profile_match": true,
+     "blind_solve_answer": "Bars contain a golden ticket independently of each other (constant probability 1/8)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (binomial within binomial)",
+  "method_summary": "B(n, p) probabilities; second binomial for boxes.",
+  "original_answer": "0.173; 0.0616; 0.0313",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A factory fills cereal boxes and 1/6 of the boxes contain a free toy.\n\nThe cereal boxes are placed in cases, with 30 in each, and T ~ B(30, 1/6) represents the number of cereal boxes containing a free toy in a case.\n\nA case is selected at random.\n\n(b) Find\n\n(i) the probability that the case has exactly 7 cereal boxes containing a free toy,\n\n(ii) the probability that the case has fewer than 3 cereal boxes containing a free toy.\n\n(2)\n\nA shop buys 6 of these cases.\n\n(c) Find the probability that exactly 1 of these 6 cases have fewer than 3 cereal boxes containing a free toy.\n\n(2)",
+    "figures": [],
+    "answer": "(b)(i) 0.110; (ii) 0.103; (c) 0.359",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) awrt 0.110",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b)(ii) P(T ≤ 2) = awrt 0.103",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) K ~ B(6, 0.103)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 0.359",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(T = 7) = 0.10978",
+     "P(T < 3) = P(T ≤ 2) = 0.10279",
+     "K ~ B(6, 0.10279), P(K = 1) = 0.35857"
+    ],
+    "common_errors": [
+     "Using P(T ≤ 3) for fewer than 3",
+     "Not setting up a second binomial for the boxes"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U02_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02bc",
+     "code_result": "(b)(i) 0.110; (ii) 0.103; (c) 0.359",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b)(i) 0.110 (ii) 0.103 (c) 0.359",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A machine wraps seed packets and 1/5 of the seed packets contain a voucher.\n\nThe seed packets are placed in cartons, with 25 in each, and T ~ B(25, 1/5) represents the number of seed packets containing a voucher in a carton.\n\nA carton is selected at random.\n\n(b) Find\n\n(i) the probability that the carton has exactly 4 seed packets containing a voucher,\n\n(ii) the probability that the carton has fewer than 2 seed packets containing a voucher.\n\n(2)\n\nA shop buys 8 of these cartons.\n\n(c) Find the probability that exactly 1 of these 8 cartons have fewer than 2 seed packets containing a voucher.\n\n(2)",
+    "figures": [],
+    "answer": "(b)(i) 0.187; (ii) 0.0274; (c) 0.180",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) awrt 0.187",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b)(ii) P(T ≤ 1) = awrt 0.0274",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) K ~ B(8, 0.0274)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 0.180",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(T = 4) = 0.18668",
+     "P(T < 2) = P(T ≤ 1) = 0.02739",
+     "K ~ B(8, 0.02739), P(K = 1) = 0.18041"
+    ],
+    "common_errors": [
+     "Using P(T ≤ 2) for fewer than 2",
+     "Not setting up a second binomial for the boxes"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U02_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02bc",
+     "code_result": "(b)(i) 0.187; (ii) 0.0274; (c) 0.180",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.187 (ii) 0.0274 (c) 0.180",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A machine wraps chocolate bars and 1/8 of the chocolate bars contain a golden ticket.\n\nThe chocolate bars are placed in crates, with 50 in each, and T ~ B(50, 1/8) represents the number of chocolate bars containing a golden ticket in a crate.\n\nA crate is selected at random.\n\n(b) Find\n\n(i) the probability that the crate has exactly 5 chocolate bars containing a golden ticket,\n\n(ii) the probability that the crate has fewer than 3 chocolate bars containing a golden ticket.\n\n(2)\n\nA shop buys 4 of these crates.\n\n(c) Find the probability that exactly 2 of these 4 crates have fewer than 3 chocolate bars containing a golden ticket.\n\n(2)",
+    "figures": [],
+    "answer": "(b)(i) 0.159; (ii) 0.0418; (c) 0.00961",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) awrt 0.159",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b)(ii) P(T ≤ 2) = awrt 0.0418",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) K ~ B(4, 0.0418)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 0.00961",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(T = 5) = 0.15885",
+     "P(T < 3) = P(T ≤ 2) = 0.04176",
+     "K ~ B(4, 0.04176), P(K = 2) = 0.00961"
+    ],
+    "common_errors": [
+     "Using P(T ≤ 3) for fewer than 3",
+     "Not setting up a second binomial for the boxes"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U02_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02bc",
+     "code_result": "(b)(i) 0.159; (ii) 0.0418; (c) 0.00961",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.159 (ii) 0.0418 (c) 0.00961",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (one-tailed binomial)",
+  "method_summary": "Lower-tail probability vs 5%.",
+  "original_answer": "0.0383, supports claim",
+  "number_profile": {
+   "answer": "probability and conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new claim; significant",
+    "command_word": "Use a suitable test",
+    "question_text": "A factory fills cereal boxes and 1/6 of the boxes contain a free toy.\n\nA shopkeeper claims that the proportion of cereal boxes containing a free toy is less than 1/6\n\nA random sample of 120 cereal boxes is taken and 12 contain a free toy.\n\n(d) Use a suitable test to assess the shopkeeper's claim.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)",
+    "figures": [],
+    "answer": "H₀: p = 1/6, H₁: p < 1/6; X ~ B(120, 1/6); P(X ≤ 12) = 0.0275; 0.0275 < 0.05, reject H₀: there is evidence to support the claim that the proportion of cereal boxes containing a free toy is less than 1/6",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: p = 1/6  H₁: p < 1/6",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X ~ B(120, 1/6)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X ≤ 12) = awrt 0.028",
+      "accept": [
+       "Or the correct critical region with its probability"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0275 < 0.05, reject H₀: there is evidence to support the claim that the proportion of cereal boxes containing a free toy is less than 1/6",
+      "accept": [
+       "No contradictory statements"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Under H₀ X ~ B(120, 1/6)",
+     "P(X ≤ 12) = 0.02753",
+     "One-tailed: compare with 0.05",
+     "0.0275 < 0.05, reject H₀: there is evidence to support the claim that the proportion of cereal boxes containing a free toy is less than 1/6"
+    ],
+    "common_errors": [
+     "Using P(X = 12)",
+     "Two-tailed hypotheses",
+     "Normal approximation without continuity correction"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02d",
+     "code_result": "H₀: p = 1/6, H₁: p < 1/6; X ~ B(120, 1/6); P(X ≤ 12) = 0.0275; 0.0275 < 0.05, reject H₀: there is evidence to support the claim that the proportion of cereal boxes containing a free toy is less than 1/6",
+     "number_profile_match": true,
+     "blind_solve_answer": "Reject H0: evidence supports shopkeeper's claim that proportion is less than 1/6.",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new claim; significant",
+    "command_word": "Use a suitable test",
+    "question_text": "A machine wraps seed packets and 1/5 of the seed packets contain a voucher.\n\nA shopkeeper claims that the proportion of seed packets containing a voucher is less than 1/5\n\nA random sample of 90 seed packets is taken and 11 contain a voucher.\n\n(d) Use a suitable test to assess the shopkeeper's claim.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)",
+    "figures": [],
+    "answer": "H₀: p = 1/5, H₁: p < 1/5; X ~ B(90, 1/5); P(X ≤ 11) = 0.0378; 0.0378 < 0.05, reject H₀: there is evidence to support the claim that the proportion of seed packets containing a voucher is less than 1/5",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: p = 1/5  H₁: p < 1/5",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X ~ B(90, 1/5)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X ≤ 11) = awrt 0.038",
+      "accept": [
+       "Or the correct critical region with its probability"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0378 < 0.05, reject H₀: there is evidence to support the claim that the proportion of seed packets containing a voucher is less than 1/5",
+      "accept": [
+       "No contradictory statements"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Under H₀ X ~ B(90, 1/5)",
+     "P(X ≤ 11) = 0.03778",
+     "One-tailed: compare with 0.05",
+     "0.0378 < 0.05, reject H₀: there is evidence to support the claim that the proportion of seed packets containing a voucher is less than 1/5"
+    ],
+    "common_errors": [
+     "Using P(X = 11)",
+     "Two-tailed hypotheses",
+     "Normal approximation without continuity correction"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02d",
+     "code_result": "H₀: p = 1/5, H₁: p < 1/5; X ~ B(90, 1/5); P(X ≤ 11) = 0.0378; 0.0378 < 0.05, reject H₀: there is evidence to support the claim that the proportion of seed packets containing a voucher is less than 1/5",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0:p=0.2, H1:p<0.2; 0.0378<0.05 so reject H0; evidence supports claim",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new claim; not significant (flipped)",
+    "command_word": "Use a suitable test",
+    "question_text": "A machine wraps chocolate bars and 1/8 of the chocolate bars contain a golden ticket.\n\nA shopkeeper claims that the proportion of chocolate bars containing a golden ticket is less than 1/8\n\nA random sample of 150 chocolate bars is taken and 13 contain a golden ticket.\n\n(d) Use a suitable test to assess the shopkeeper's claim.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)",
+    "figures": [],
+    "answer": "H₀: p = 1/8, H₁: p < 1/8; X ~ B(150, 1/8); P(X ≤ 13) = 0.0931; 0.0931 > 0.05, do not reject H₀: there is insufficient evidence to support the claim that the proportion of chocolate bars containing a golden ticket is less than 1/8",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: p = 1/8  H₁: p < 1/8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X ~ B(150, 1/8)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X ≤ 13) = awrt 0.093",
+      "accept": [
+       "Or the correct critical region with its probability"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0931 > 0.05, do not reject H₀: there is insufficient evidence to support the claim that the proportion of chocolate bars containing a golden ticket is less than 1/8",
+      "accept": [
+       "No contradictory statements"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Under H₀ X ~ B(150, 1/8)",
+     "P(X ≤ 13) = 0.09305",
+     "One-tailed: compare with 0.05",
+     "0.0931 > 0.05, do not reject H₀: there is insufficient evidence to support the claim that the proportion of chocolate bars containing a golden ticket is less than 1/8"
+    ],
+    "common_errors": [
+     "Using P(X = 13)",
+     "Two-tailed hypotheses",
+     "Normal approximation without continuity correction"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q02_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q02d",
+     "code_result": "H₀: p = 1/8, H₁: p < 1/8; X ~ B(150, 1/8); P(X ≤ 13) = 0.0931; 0.0931 > 0.05, do not reject H₀: there is insufficient evidence to support the claim that the proportion of chocolate bars containing a golden ticket is less than 1/8",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0:p=1/8, H1:p<1/8; 0.0931>0.05 so do not reject H0; insufficient evidence for claim",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall (how to clean 'tr' entries). Changing it tests a different fact, so it is a new question, not a shadow (lesson 26).",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (mean and s.d. from sums)",
+  "method_summary": "Σx/n; √(Σx²/n − mean²).",
+  "original_answer": "2.12; 4.37",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new station and year",
+    "command_word": "Calculate",
+    "question_text": "Asha is studying the Daily Total Rainfall, x mm, in Hurn for 2015\n\nUsing all 184 values from the large data set, Asha estimates Σx = 341 and Σx² = 3122\n\n(b) Calculate estimates for\n\n(i) the mean Daily Total Rainfall,\n\n(ii) the standard deviation of the Daily Total Rainfall.\n\n(3)",
+    "figures": [],
+    "answer": "(i) 1.85 mm; (ii) 3.68 mm",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 1.85",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(ii) √(3122/184 − mean²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) awrt 3.68",
+      "accept": [
+       "s gives 3.69, also allowed with correct use"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 341/184 = 1.8533",
+     "Variance = 3122/184 − 1.8533² = 13.5328",
+     "s.d. = 3.6787"
+    ],
+    "common_errors": [
+     "Using n = 155 (examiner report)",
+     "Forgetting the square root"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q03_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q03b",
+     "code_result": "(i) 1.85 mm; (ii) 3.68 mm",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 1.85 (ii) 3.68",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "blind checker: Population vs sample sd: sample (n-1) gives slightly different 3rd s.f."
+    }
+   },
+   {
+    "variation": "new station and year",
+    "command_word": "Calculate",
+    "question_text": "Kai is studying the Daily Total Rainfall, x mm, in Camborne for 1987\n\nUsing all 184 values from the large data set, Kai estimates Σx = 512 and Σx² = 5893\n\n(b) Calculate estimates for\n\n(i) the mean Daily Total Rainfall,\n\n(ii) the standard deviation of the Daily Total Rainfall.\n\n(3)",
+    "figures": [],
+    "answer": "(i) 2.78 mm; (ii) 4.93 mm",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 2.78",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(ii) √(5893/184 − mean²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) awrt 4.93",
+      "accept": [
+       "s gives 4.94, also allowed with correct use"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 512/184 = 2.7826",
+     "Variance = 5893/184 − 2.7826² = 24.2843",
+     "s.d. = 4.9279"
+    ],
+    "common_errors": [
+     "Using n = 155 (examiner report)",
+     "Forgetting the square root"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q03_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q03b",
+     "code_result": "(i) 2.78 mm; (ii) 4.93 mm",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 2.78 (ii) 4.93",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "blind checker: Population vs sample sd: sample (n-1) gives slightly different 3rd s.f."
+    }
+   },
+   {
+    "variation": "new station and year",
+    "command_word": "Calculate",
+    "question_text": "Lena is studying the Daily Total Rainfall, x mm, in Leuchars for 2015\n\nUsing all 184 values from the large data set, Lena estimates Σx = 287 and Σx² = 2391\n\n(b) Calculate estimates for\n\n(i) the mean Daily Total Rainfall,\n\n(ii) the standard deviation of the Daily Total Rainfall.\n\n(3)",
+    "figures": [],
+    "answer": "(i) 1.56 mm; (ii) 3.25 mm",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 1.56",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(ii) √(2391/184 − mean²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) awrt 3.25",
+      "accept": [
+       "s gives 3.26, also allowed with correct use"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 287/184 = 1.5598",
+     "Variance = 2391/184 − 1.5598² = 10.5616",
+     "s.d. = 3.2499"
+    ],
+    "common_errors": [
+     "Using n = 155 (examiner report)",
+     "Forgetting the square root"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q03_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q03b",
+     "code_result": "(i) 1.56 mm; (ii) 3.25 mm",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 1.56 (ii) 3.25",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "blind checker: Population vs sample sd: sample (n-1) gives slightly different 3rd s.f."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (large data set: sample bias)",
+  "method_summary": "Only May-October; compare with missing months.",
+  "original_answer": "estimate lower (winter wetter)",
+  "number_profile": {
+   "answer": "direction with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new variable and station; higher",
+    "command_word": "Give; State",
+    "question_text": "Ravi uses all the data for Heathrow in 2015 from the large data set to calculate the mean Daily Mean Temperature.\n\nRavi suggests using this to estimate the annual mean Daily Mean Temperature in Heathrow for 2015\n\n(c) Using your knowledge of the large data set,\n\n(i) give a reason why these data would not be suitable,\n\n(ii) state, giving a reason, how you would expect the estimate to differ from the actual annual mean Daily Mean Temperature in Heathrow for 2015\n\n(2)",
+    "figures": [],
+    "answer": "(i) The large data set only covers May to October, so it is not representative of the whole year; (ii) the estimate would be higher, because the winter months (November to April), which are missing, are colder",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) Data only from May to October",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) Higher, with reason: the winter months (November to April), which are missing, are colder",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Large data set: May to October only",
+     "Compare the missing months with the included ones"
+    ],
+    "common_errors": [
+     "Saying the estimate is the same",
+     "No reason"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q03_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q03c",
+     "code_result": "(i) The large data set only covers May to October, so it is not representative of the whole year; (ii) the estimate would be higher, because the winter months (November to April), which are missing, are colder",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) Data cover only May-Oct (184 days), not the whole year (ii) estimate higher than true annual mean since these are the warmer months",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new variable and station; lower",
+    "command_word": "Give; State",
+    "question_text": "Jo uses all the data for Hurn in 1987 from the large data set to calculate the mean Daily Total Rainfall.\n\nJo suggests using this to estimate the annual mean Daily Total Rainfall in Hurn for 1987\n\n(c) Using your knowledge of the large data set,\n\n(i) give a reason why these data would not be suitable,\n\n(ii) state, giving a reason, how you would expect the estimate to differ from the actual annual mean Daily Total Rainfall in Hurn for 1987\n\n(2)",
+    "figures": [],
+    "answer": "(i) The large data set only covers May to October, so it is not representative of the whole year; (ii) the estimate would be lower, because the missing winter months (November to April) are usually wetter",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) Data only from May to October",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) Lower, with reason: the missing winter months (November to April) are usually wetter",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Large data set: May to October only",
+     "Compare the missing months with the included ones"
+    ],
+    "common_errors": [
+     "Saying the estimate is the same",
+     "No reason"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q03_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q03c",
+     "code_result": "(i) The large data set only covers May to October, so it is not representative of the whole year; (ii) the estimate would be lower, because the missing winter months (November to April) are usually wetter",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) Data cover only May-Oct (184 days), not the whole year (ii) estimate probably lower than annual mean as winter months omitted are wetter",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: Direction for rainfall is less clear-cut than for temperature; relies on assuming winter is wetter than May-Oct."
+    }
+   },
+   {
+    "variation": "new variable and station; lower",
+    "command_word": "Give; State",
+    "question_text": "Mia uses all the data for Perth in 2015 from the large data set to calculate the mean Daily Mean Temperature.\n\nMia suggests using this to estimate the annual mean Daily Mean Temperature in Perth for 2015\n\n(c) Using your knowledge of the large data set,\n\n(i) give a reason why these data would not be suitable,\n\n(ii) state, giving a reason, how you would expect the estimate to differ from the actual annual mean Daily Mean Temperature in Perth for 2015\n\n(2)",
+    "figures": [],
+    "answer": "(i) The large data set only covers May to October, so it is not representative of the whole year; (ii) the estimate would be lower, because Perth is in the southern hemisphere, so May to October is its winter and the missing months are warmer",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) Data only from May to October",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) Lower, with reason: Perth is in the southern hemisphere, so May to October is its winter and the missing months are warmer",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Large data set: May to October only",
+     "Compare the missing months with the included ones"
+    ],
+    "common_errors": [
+     "Forgetting that Perth's seasons are reversed",
+     "No reason"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q03_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q03c",
+     "code_result": "(i) The large data set only covers May to October, so it is not representative of the whole year; (ii) the estimate would be lower, because Perth is in the southern hemisphere, so May to October is its winter and the missing months are warmer",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) Data cover only May-Oct (184 days), not the whole year (ii) estimate higher than true annual mean since these are the warmer months",
+     "blind_solve_match": false,
+     "blind_mark_score": "1/2",
+     "facts_checked": [],
+     "notes": "Blind checker forgot Perth is in Australia (large data set knowledge, which the question tests); shadow kept."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal)",
+  "method_summary": "Upper tail probability.",
+  "original_answer": "0.249",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A study was made of women from town A.\n\nIt was found that their heights were normally distributed with a mean of 162.3 cm and standard deviation 6.1 cm.\n\n(a) Find the proportion of these that are more than 168 cm.\n\n(1)",
+    "figures": [],
+    "answer": "0.175",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.175",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(X > 168) = 0.17504"
+    ],
+    "common_errors": [
+     "Using the lower tail"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q04_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q04a",
+     "code_result": "0.175",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.175",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A study was made of apples from orchard A.\n\nIt was found that their masses were normally distributed with a mean of 152 g and standard deviation 14.5 g.\n\n(a) Find the proportion of these that are more than 170 g.\n\n(1)",
+    "figures": [],
+    "answer": "0.107",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.107",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(X > 170) = 0.10723"
+    ],
+    "common_errors": [
+     "Using the lower tail"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q04_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q04a",
+     "code_result": "0.107",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.107",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A study was made of bolts from machine A.\n\nIt was found that their lengths were normally distributed with a mean of 48.2 mm and standard deviation 0.35 mm.\n\n(a) Find the proportion of these that are more than 48.5 mm.\n\n(1)",
+    "figures": [],
+    "answer": "0.196",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.196",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(X > 48.5) = 0.19568"
+    ],
+    "common_errors": [
+     "Using the lower tail"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q04_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q04a",
+     "code_result": "0.196",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.196",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (normal mean, two-tailed)",
+  "method_summary": "X̄ ~ N(μ, σ²/n); compare tail with 0.025; double for p-value.",
+  "original_answer": "0.0281 not significant; 0.0563",
+  "number_profile": {
+   "answer": "probability, conclusion, p-value"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context; significant (flipped)",
+    "command_word": "Use a suitable test; Find",
+    "question_text": "A study was made of women from town A.\nTheir heights are normally distributed with a mean of 162.3 cm and standard deviation 6.1 cm.\n\nA student claimed that the mean of the heights of women from town B is different from the mean for town A.\n\nA random sample of 40 women from town B had a mean of 164.4 cm\n\nThe student assumed that the standard deviation is 6.1 cm for both.\n\n(b) Use a suitable test to assess the student's claim.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)\n\n(c) Find the p-value for the test in part (b)\n\n(1)",
+    "figures": [],
+    "answer": "(b) H₀: μ = 162.3, H₁: μ ≠ 162.3; P(X̄ > 164.4) = 0.0147; 0.0147 < 0.025, reject H₀: there is evidence that the mean for town B is different; (c) p-value = 0.0295",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 162.3  H₁: μ ≠ 162.3",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(162.3, 6.1²/40)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ > 164.4) = awrt 0.015",
+      "accept": [
+       "Or z = 2.177 compared with ±1.96"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0147 < 0.025, reject H₀: there is evidence that the mean for town B is different",
+      "accept": [
+       "Use of N(164.4, …) scores A0"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) awrt 0.029 (2 × their probability)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Standard error = 6.1/√40 = 0.9645",
+     "z = 2.1773",
+     "One tail = 0.01473; two-tailed: compare with 0.025",
+     "0.0147 < 0.025, reject H₀: there is evidence that the mean for town B is different",
+     "p-value = 0.02946"
+    ],
+    "common_errors": [
+     "One-tailed hypotheses",
+     "Using σ instead of σ/√n",
+     "Forgetting to double for the p-value"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q04_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q04bc",
+     "code_result": "(b) H₀: μ = 162.3, H₁: μ ≠ 162.3; P(X̄ > 164.4) = 0.0147; 0.0147 < 0.025, reject H₀: there is evidence that the mean for town B is different; (c) p-value = 0.0295",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) H0:mu=162.3, H1:mu!=162.3; p=0.0295<0.05 so reject H0, evidence mean differs (c) p=0.0295",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; significant (flipped)",
+    "command_word": "Use a suitable test; Find",
+    "question_text": "A study was made of apples from orchard A.\nTheir masses are normally distributed with a mean of 152 g and standard deviation 14.5 g.\n\nA student claimed that the mean of the masses of apples from orchard B is different from the mean for orchard A.\n\nA random sample of 36 apples from orchard B had a mean of 147.1 g\n\nThe student assumed that the standard deviation is 14.5 g for both.\n\n(b) Use a suitable test to assess the student's claim.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)\n\n(c) Find the p-value for the test in part (b)\n\n(1)",
+    "figures": [],
+    "answer": "(b) H₀: μ = 152, H₁: μ ≠ 152; P(X̄ < 147.1) = 0.0213; 0.0213 < 0.025, reject H₀: there is evidence that the mean for orchard B is different; (c) p-value = 0.0426",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 152  H₁: μ ≠ 152",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(152, 14.5²/36)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ < 147.1) = awrt 0.021",
+      "accept": [
+       "Or z = −2.028 compared with ±1.96"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0213 < 0.025, reject H₀: there is evidence that the mean for orchard B is different",
+      "accept": [
+       "Use of N(147.1, …) scores A0"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) awrt 0.043 (2 × their probability)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Standard error = 14.5/√36 = 2.4167",
+     "z = −2.0276",
+     "One tail = 0.02130; two-tailed: compare with 0.025",
+     "0.0213 < 0.025, reject H₀: there is evidence that the mean for orchard B is different",
+     "p-value = 0.04260"
+    ],
+    "common_errors": [
+     "One-tailed hypotheses",
+     "Using σ instead of σ/√n",
+     "Forgetting to double for the p-value"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q04_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q04bc",
+     "code_result": "(b) H₀: μ = 152, H₁: μ ≠ 152; P(X̄ < 147.1) = 0.0213; 0.0213 < 0.025, reject H₀: there is evidence that the mean for orchard B is different; (c) p-value = 0.0426",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) H0:mu=152, H1:mu!=152; p=0.0426<0.05 so reject H0, evidence mean differs (c) p=0.0426",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; not significant",
+    "command_word": "Use a suitable test; Find",
+    "question_text": "A study was made of bolts from machine A.\nTheir lengths are normally distributed with a mean of 48.2 mm and standard deviation 0.35 mm.\n\nA student claimed that the mean of the lengths of bolts from machine B is different from the mean for machine A.\n\nA random sample of 60 bolts from machine B had a mean of 48.27 mm\n\nThe student assumed that the standard deviation is 0.35 mm for both.\n\n(b) Use a suitable test to assess the student's claim.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)\n\n(c) Find the p-value for the test in part (b)\n\n(1)",
+    "figures": [],
+    "answer": "(b) H₀: μ = 48.2, H₁: μ ≠ 48.2; P(X̄ > 48.27) = 0.0607; 0.0607 > 0.025, do not reject H₀: there is insufficient evidence that the mean for machine B is different; (c) p-value = 0.1213",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 48.2  H₁: μ ≠ 48.2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(48.2, 0.35²/60)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ > 48.27) = awrt 0.061",
+      "accept": [
+       "Or z = 1.549 compared with ±1.96"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0607 > 0.025, do not reject H₀: there is insufficient evidence that the mean for machine B is different",
+      "accept": [
+       "Use of N(48.27, …) scores A0"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) awrt 0.121 (2 × their probability)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Standard error = 0.35/√60 = 0.0452",
+     "z = 1.5492",
+     "One tail = 0.06067; two-tailed: compare with 0.025",
+     "0.0607 > 0.025, do not reject H₀: there is insufficient evidence that the mean for machine B is different",
+     "p-value = 0.12134"
+    ],
+    "common_errors": [
+     "One-tailed hypotheses",
+     "Using σ instead of σ/√n",
+     "Forgetting to double for the p-value"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q04_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q04bc",
+     "code_result": "(b) H₀: μ = 48.2, H₁: μ ≠ 48.2; P(X̄ > 48.27) = 0.0607; 0.0607 > 0.025, do not reject H₀: there is insufficient evidence that the mean for machine B is different; (c) p-value = 0.1213",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) H0:mu=48.2, H1:mu!=48.2; p=0.121>0.05 so do not reject H0, no evidence mean differs (c) p=0.121",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (conditional model)",
+  "method_summary": "P(S ∩ X = x) = P(X = x)k/x equal for all x.",
+  "original_answer": "c = (8/5)b",
+  "number_profile": {
+   "answer": "ratio relation"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new spinner values",
+    "command_word": "Show that",
+    "question_text": "Ola is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          10   40   60   90\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Ola then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Ola successfully throws the ball into the cup.\n\nTo model this game Ola assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nUsing Ola's model,\n\n(a) show that c = (3/2)b\n\n(2)",
+    "figures": [],
+    "answer": "c = (3/2)b",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(S ∩ {X = x}) = P(X = x) × k/x, so bk/40 = ck/60",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "c = (3/2)b",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Joint = P(X = x) × k/x",
+     "Equal for all x"
+    ],
+    "common_errors": [
+     "Multiplying by x instead of dividing"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05a",
+     "code_result": "c = (3/2)b",
+     "number_profile_match": true,
+     "blind_solve_answer": "c/b=60/40=3/2 so c=3b/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner values",
+    "command_word": "Show that",
+    "question_text": "Ben is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          25   50   75   100\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Ben then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Ben successfully throws the ball into the cup.\n\nTo model this game Ben assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nUsing Ben's model,\n\n(a) show that d = 2b\n\n(2)",
+    "figures": [],
+    "answer": "d = 2b",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(S ∩ {X = x}) = P(X = x) × k/x, so bk/50 = dk/100",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "d = 2b",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Joint = P(X = x) × k/x",
+     "Equal for all x"
+    ],
+    "common_errors": [
+     "Multiplying by x instead of dividing"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05a",
+     "code_result": "d = 2b",
+     "number_profile_match": true,
+     "blind_solve_answer": "d/b=100/50=2 so d=2b",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner values",
+    "command_word": "Show that",
+    "question_text": "Tara is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          30   45   60   120\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Tara then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Tara successfully throws the ball into the cup.\n\nTo model this game Tara assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nUsing Tara's model,\n\n(a) show that c = (4/3)b\n\n(2)",
+    "figures": [],
+    "answer": "c = (4/3)b",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(S ∩ {X = x}) = P(X = x) × k/x, so bk/45 = ck/60",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "c = (4/3)b",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Joint = P(X = x) × k/x",
+     "Equal for all x"
+    ],
+    "common_errors": [
+     "Multiplying by x instead of dividing"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05a",
+     "code_result": "c = (4/3)b",
+     "number_profile_match": true,
+     "blind_solve_answer": "c/b=60/45=4/3 so c=4b/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.2",
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (discrete distribution)",
+  "method_summary": "Probabilities ∝ x; sum to 1.",
+  "original_answer": "2/25, 1/5, 8/25, 2/5",
+  "number_profile": {
+   "answer": "fractions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new spinner values",
+    "command_word": "Find",
+    "question_text": "Ola is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          10   40   60   90\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Ola then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Ola successfully throws the ball into the cup.\n\nTo model this game Ola assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nUsing Ola's model,\n\n(b) find the probability distribution of X\n\n(5)",
+    "figures": [],
+    "answer": "P(X = 10) = 1/20, P(X = 40) = 1/5, P(X = 60) = 3/10, P(X = 90) = 9/20",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "At least one other relationship between the probabilities",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "A second correct relationship",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses sum of probabilities = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "One correct probability, eg 1/20",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "All correct: 1/20, 1/5, 3/10, 9/20",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(X = x) ∝ x",
+     "Total 200",
+     "Divide each value by the total"
+    ],
+    "common_errors": [
+     "Making the probabilities inversely proportional to x"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05b",
+     "code_result": "P(X = 10) = 1/20, P(X = 40) = 1/5, P(X = 60) = 3/10, P(X = 90) = 9/20",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(10)=0.05, P(40)=0.2, P(60)=0.3, P(90)=0.45",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner values",
+    "command_word": "Find",
+    "question_text": "Ben is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          25   50   75   100\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Ben then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Ben successfully throws the ball into the cup.\n\nTo model this game Ben assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nUsing Ben's model,\n\n(b) find the probability distribution of X\n\n(5)",
+    "figures": [],
+    "answer": "P(X = 25) = 1/10, P(X = 50) = 1/5, P(X = 75) = 3/10, P(X = 100) = 2/5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "At least one other relationship between the probabilities",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "A second correct relationship",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses sum of probabilities = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "One correct probability, eg 1/10",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "All correct: 1/10, 1/5, 3/10, 2/5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(X = x) ∝ x",
+     "Total 250",
+     "Divide each value by the total"
+    ],
+    "common_errors": [
+     "Making the probabilities inversely proportional to x"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05b",
+     "code_result": "P(X = 25) = 1/10, P(X = 50) = 1/5, P(X = 75) = 3/10, P(X = 100) = 2/5",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(25)=0.1, P(50)=0.2, P(75)=0.3, P(100)=0.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner values",
+    "command_word": "Find",
+    "question_text": "Tara is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          30   45   60   120\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Tara then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Tara successfully throws the ball into the cup.\n\nTo model this game Tara assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nUsing Tara's model,\n\n(b) find the probability distribution of X\n\n(5)",
+    "figures": [],
+    "answer": "P(X = 30) = 2/17, P(X = 45) = 3/17, P(X = 60) = 4/17, P(X = 120) = 8/17",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "At least one other relationship between the probabilities",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "A second correct relationship",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses sum of probabilities = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "One correct probability, eg 2/17",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "All correct: 2/17, 3/17, 4/17, 8/17",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(X = x) ∝ x",
+     "Total 255",
+     "Divide each value by the total"
+    ],
+    "common_errors": [
+     "Making the probabilities inversely proportional to x"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05b",
+     "code_result": "P(X = 30) = 2/17, P(X = 45) = 3/17, P(X = 60) = 4/17, P(X = 120) = 8/17",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(30)=2/17, P(45)=3/17, P(60)=4/17, P(120)=8/17",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.3"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "question_type": "probability (model criticism)",
+  "method_summary": "Find k; show a probability > 1.",
+  "original_answer": "k = 30, P = 1.5 > 1",
+  "number_profile": {
+   "answer": "reason with value"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new player data",
+    "command_word": "State",
+    "question_text": "Ola is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          10   40   60   90\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Ola then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Ola successfully throws the ball into the cup.\n\nTo model this game Ola assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nNav tries, a large number of times, to throw the ball into the cup from a distance of 90 cm.\nHe successfully gets the ball in the cup 20% of the time.\n\n(c) State, giving a reason, why Ola's model of this game is not suitable to describe Nav playing the game for all values of X\n\n(1)",
+    "figures": [],
+    "answer": "k = 18, so P(S | X = 10) = 18/10 = 1.8 > 1, which is impossible",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Deduces k = 18 and shows a probability > 1, eg P(S | X = 10) = 1.8",
+      "accept": [
+       "Or an equivalent valid contradiction, eg k ≤ 10 (so P(S | X = 10) ≤ 1) forces P(S | X = 90) ≤ 1/9, below 20%"
+      ]
+     }
+    ],
+    "method_steps": [
+     "k/90 = 0.2 ⇒ k = 18",
+     "At x = 10: 1.8 > 1"
+    ],
+    "common_errors": [
+     "A reason not based on the model's probabilities"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05c",
+     "code_result": "k = 18, so P(S | X = 10) = 18/10 = 1.8 > 1, which is impossible",
+     "number_profile_match": true,
+     "blind_solve_answer": "Model gives P(S|X=90)<=1/9 (<0.2) but Nav succeeds 20%, so model unsuitable",
+     "blind_solve_match": false,
+     "blind_mark_score": "0/1",
+     "facts_checked": [],
+     "notes": "Blind checker gave a different valid contradiction (k ≤ smallest x forces a low success rate); the scheme now accepts it too."
+    }
+   },
+   {
+    "variation": "new player data",
+    "command_word": "State",
+    "question_text": "Ben is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          25   50   75   100\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Ben then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Ben successfully throws the ball into the cup.\n\nTo model this game Ben assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nNav tries, a large number of times, to throw the ball into the cup from a distance of 75 cm.\nHe successfully gets the ball in the cup 40% of the time.\n\n(c) State, giving a reason, why Ben's model of this game is not suitable to describe Nav playing the game for all values of X\n\n(1)",
+    "figures": [],
+    "answer": "k = 30, so P(S | X = 25) = 30/25 = 1.2 > 1, which is impossible",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Deduces k = 30 and shows a probability > 1, eg P(S | X = 25) = 1.2",
+      "accept": [
+       "Or an equivalent valid contradiction, eg k ≤ 25 (so P(S | X = 25) ≤ 1) forces P(S | X = 75) ≤ 1/3, below 40%"
+      ]
+     }
+    ],
+    "method_steps": [
+     "k/75 = 0.4 ⇒ k = 30",
+     "At x = 25: 1.2 > 1"
+    ],
+    "common_errors": [
+     "A reason not based on the model's probabilities"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05c",
+     "code_result": "k = 30, so P(S | X = 25) = 30/25 = 1.2 > 1, which is impossible",
+     "number_profile_match": true,
+     "blind_solve_answer": "Model gives P(S|X=75)<=1/3 (<0.4) but Nav succeeds 40%, so unsuitable",
+     "blind_solve_match": false,
+     "blind_mark_score": "0/1",
+     "facts_checked": [],
+     "notes": "Blind checker gave a different valid contradiction (k ≤ smallest x forces a low success rate); the scheme now accepts it too."
+    }
+   },
+   {
+    "variation": "new player data",
+    "command_word": "State",
+    "question_text": "Tara is playing a game with a ball, a cup and a spinner.\n\nThe random variable X represents the number the spinner lands on when it is spun.\n\nThe probability distribution of X is given in the following table\n\nx          30   45   60   120\nP(X = x)    a    b    c    d\n\nwhere a, b, c and d are probabilities.\n\nTo play the game\n• the spinner is spun to obtain a value of x\n• Tara then stands x cm from the cup and tries to throw the ball into the cup\n\nThe event S represents the event that Tara successfully throws the ball into the cup.\n\nTo model this game Tara assumes that\n• P(S | {X = x}) = k/x where k is a constant\n• P(S ∩ {X = x}) should be the same whatever value of x is obtained from the spinner\n\nNav tries, a large number of times, to throw the ball into the cup from a distance of 120 cm.\nHe successfully gets the ball in the cup 40% of the time.\n\n(c) State, giving a reason, why Tara's model of this game is not suitable to describe Nav playing the game for all values of X\n\n(1)",
+    "figures": [],
+    "answer": "k = 48, so P(S | X = 30) = 48/30 = 1.6 > 1, which is impossible",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Deduces k = 48 and shows a probability > 1, eg P(S | X = 30) = 1.6",
+      "accept": [
+       "Or an equivalent valid contradiction, eg k ≤ 30 (so P(S | X = 30) ≤ 1) forces P(S | X = 120) ≤ 1/4, below 40%"
+      ]
+     }
+    ],
+    "method_steps": [
+     "k/120 = 0.4 ⇒ k = 48",
+     "At x = 30: 1.6 > 1"
+    ],
+    "common_errors": [
+     "A reason not based on the model's probabilities"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q05_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q05c",
+     "code_result": "k = 48, so P(S | X = 30) = 48/30 = 1.6 > 1, which is impossible",
+     "number_profile_match": true,
+     "blind_solve_answer": "Model gives P(S|X=120)<=1/4 (<0.4) but Nav succeeds 40%, so unsuitable",
+     "blind_solve_match": false,
+     "blind_mark_score": "0/1",
+     "facts_checked": [],
+     "notes": "Blind checker gave a different valid contradiction (k ≤ smallest x forces a low success rate); the scheme now accepts it too."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (histogram)",
+  "method_summary": "Frequency = fd × width.",
+  "original_answer": "0.538",
+  "number_profile": {
+   "answer": "fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Use",
+    "question_text": "A shop manager is studying the time, T minutes, that a customer spends in the shop.\n\nThe histogram summarises the results for a random sample of 120.\n\n[Histogram: 0–10: frequency density 1.2; 10–20: frequency density 2.3; 20–30: frequency density 2.4; 30–40: frequency density 2; 40–60: frequency density 1.35; 60–80: frequency density 0.7]\n\n(a) Use the histogram to estimate P(20 < T < 40)\n\n(2)",
+    "figures": [
+     {
+      "type": "histogram",
+      "x_label": "Time (minutes)",
+      "y_label": "Frequency density",
+      "bars": [
+       [
+        "0",
+        "10",
+        1.2
+       ],
+       [
+        "10",
+        "20",
+        2.3
+       ],
+       [
+        "20",
+        "30",
+        2.4
+       ],
+       [
+        "30",
+        "40",
+        2.0
+       ],
+       [
+        "40",
+        "60",
+        1.35
+       ],
+       [
+        "60",
+        "80",
+        0.7
+       ]
+      ]
+     }
+    ],
+    "answer": "44/120 = 11/30 (≈ 0.367)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Frequency = frequency density × class width for the classes inside the range",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "11/30 or awrt 0.37",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Frequencies: 12, 23, 24, 20, 27, 14",
+     "Inside: 44",
+     "44/120"
+    ],
+    "common_errors": [
+     "Using frequency densities as frequencies",
+     "Dividing by the wrong total"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06a",
+     "code_result": "44/120 = 11/30 (≈ 0.367)",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.367 (44/120)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Use",
+    "question_text": "A call centre is studying the length, T minutes, of phone calls.\n\nThe histogram summarises the results for a random sample of 150.\n\n[Histogram: 0–0.5: frequency density 80; 0.5–1: frequency density 102; 1–1.5: frequency density 64; 1.5–2: frequency density 32; 2–3: frequency density 11]\n\n(a) Use the histogram to estimate P(0.5 < T < 1.5)\n\n(2)",
+    "figures": [
+     {
+      "type": "histogram",
+      "x_label": "Time (minutes)",
+      "y_label": "Frequency density",
+      "bars": [
+       [
+        "0",
+        "0.5",
+        80.0
+       ],
+       [
+        "0.5",
+        "1",
+        102.0
+       ],
+       [
+        "1",
+        "1.5",
+        64.0
+       ],
+       [
+        "1.5",
+        "2",
+        32.0
+       ],
+       [
+        "2",
+        "3",
+        11.0
+       ]
+      ]
+     }
+    ],
+    "answer": "83/150 (≈ 0.553)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Frequency = frequency density × class width for the classes inside the range",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "83/150 or awrt 0.55",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Frequencies: 40, 51, 32, 16, 11",
+     "Inside: 83",
+     "83/150"
+    ],
+    "common_errors": [
+     "Using frequency densities as frequencies",
+     "Dividing by the wrong total"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06a",
+     "code_result": "83/150 (≈ 0.553)",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.553 (83/150)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Use",
+    "question_text": "A librarian is studying the number of days, T, that a book is kept by a borrower.\n\nThe histogram summarises the results for a random sample of 200.\n\n[Histogram: 0–2: frequency density 16; 2–4: frequency density 26.5; 4–6: frequency density 23; 6–8: frequency density 16.5; 8–12: frequency density 9]\n\n(a) Use the histogram to estimate P(2 < T < 8)\n\n(2)",
+    "figures": [
+     {
+      "type": "histogram",
+      "x_label": "Time (days)",
+      "y_label": "Frequency density",
+      "bars": [
+       [
+        "0",
+        "2",
+        16.0
+       ],
+       [
+        "2",
+        "4",
+        26.5
+       ],
+       [
+        "4",
+        "6",
+        23.0
+       ],
+       [
+        "6",
+        "8",
+        16.5
+       ],
+       [
+        "8",
+        "12",
+        9.0
+       ]
+      ]
+     }
+    ],
+    "answer": "132/200 = 33/50 (≈ 0.660)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Frequency = frequency density × class width for the classes inside the range",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "33/50 or awrt 0.66",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Frequencies: 32, 53, 46, 33, 36",
+     "Inside: 132",
+     "132/200"
+    ],
+    "common_errors": [
+     "Using frequency densities as frequencies",
+     "Dividing by the wrong total"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06a",
+     "code_result": "132/200 = 33/50 (≈ 0.660)",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.66 (132/200)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q06_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1"
+  ],
+  "question_type": "statistics (normal model suitability)",
+  "method_summary": "Symmetry of the histogram.",
+  "original_answer": "not suitable: skewed",
+  "number_profile": {
+   "answer": "judgement"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "skewed data",
+    "command_word": "State",
+    "question_text": "A shop manager is studying the time, T minutes, that a customer spends in the shop.\n\nThe histogram summarises the results for a random sample of 120.\n\n[Histogram: 0–10: frequency density 1.2; 10–20: frequency density 2.3; 20–30: frequency density 2.4; 30–40: frequency density 2; 40–60: frequency density 1.35; 60–80: frequency density 0.7]\n\nThe sample has a mean of 33.6 minutes and a standard deviation of 19.5 minutes.\n\nTomas suggests that T can be modelled by N(33.6, 19.5²)\n\n(b) With reference to the histogram, state, giving a reason, whether or not Tomas' model could be suitable.\n\n(1)",
+    "figures": [],
+    "answer": "Not suitable: the histogram is positively skewed (not symmetric), but a normal distribution is symmetric (the times in minutes have a long tail to the right)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Not suitable: the histogram is positively skewed (not symmetric), but a normal distribution is symmetric (the times in minutes have a long tail to the right)",
+      "accept": [
+       "A comment based on (lack of) symmetry or bell shape"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the shape",
+     "Normal is symmetric"
+    ],
+    "common_errors": [
+     "'Even distribution' or a diagram alone"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06b",
+     "code_result": "Not suitable: the histogram is positively skewed (not symmetric), but a normal distribution is symmetric (the times in minutes have a long tail to the right)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not suitable: histogram is positively skewed but normal is symmetric",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "symmetric data: suitable (flipped)",
+    "command_word": "State",
+    "question_text": "A sports scientist is studying the reaction time, T tenths of a second, of athletes.\n\nThe histogram summarises the results for a random sample of 100.\n\n[Histogram, class width 1: 0–1: frequency density 4; 1–2: frequency density 14; 2–3: frequency density 30; 3–4: frequency density 32; 4–5: frequency density 15; 5–6: frequency density 5; roughly symmetric]\n\nThe sample has a mean of 3.0 tenths of a second and a standard deviation of 1.2 tenths of a second.\n\nTomas suggests that T can be modelled by N(3.0, 1.2²)\n\n(b) With reference to the histogram, state, giving a reason, whether or not Tomas' model could be suitable.\n\n(1)",
+    "figures": [],
+    "answer": "Could be suitable: the histogram is roughly symmetric (bell-shaped) about the mean, like a normal distribution",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Could be suitable: the histogram is roughly symmetric (bell-shaped) about the mean, like a normal distribution",
+      "accept": [
+       "A comment based on (lack of) symmetry or bell shape"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the shape",
+     "Normal is symmetric"
+    ],
+    "common_errors": [
+     "'Even distribution' or a diagram alone"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06b",
+     "code_result": "Could be suitable: the histogram is roughly symmetric (bell-shaped) about the mean, like a normal distribution",
+     "number_profile_match": true,
+     "blind_solve_answer": "Yes, could be suitable: histogram is roughly symmetric and bell-shaped, centred near mean 3.0.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "skewed data",
+    "command_word": "State",
+    "question_text": "A librarian is studying the number of days, T, that a book is kept by a borrower.\n\nThe histogram summarises the results for a random sample of 200.\n\n[Histogram: 0–2: frequency density 16; 2–4: frequency density 26.5; 4–6: frequency density 23; 6–8: frequency density 16.5; 8–12: frequency density 9]\n\nThe sample has a mean of 5.1 days and a standard deviation of 3.0 days.\n\nTomas suggests that T can be modelled by N(5.1, 3.0²)\n\n(b) With reference to the histogram, state, giving a reason, whether or not Tomas' model could be suitable.\n\n(1)",
+    "figures": [],
+    "answer": "Not suitable: the histogram is positively skewed (not symmetric), but a normal distribution is symmetric (the times in days have a long tail to the right)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Not suitable: the histogram is positively skewed (not symmetric), but a normal distribution is symmetric (the times in days have a long tail to the right)",
+      "accept": [
+       "A comment based on (lack of) symmetry or bell shape"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the shape",
+     "Normal is symmetric"
+    ],
+    "common_errors": [
+     "'Even distribution' or a diagram alone"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06b",
+     "code_result": "Not suitable: the histogram is positively skewed (not symmetric), but a normal distribution is symmetric (the times in days have a long tail to the right)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not suitable: histogram is positively skewed but normal is symmetric",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q06_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_INT_8.5",
+   "EDX_MATH_PURE_INT_8.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "integration (by parts, definite)",
+  "method_summary": "Parts; limits.",
+  "original_answer": "1 − (n + 1)e^(−n)",
+  "number_profile": {
+   "answer": "given result"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new frequency curve",
+    "command_word": "Show that",
+    "question_text": "A shop manager is studying the time, T minutes, that a customer spends in the shop.\n\nA frequency polygon for the data could be modelled by a curve with equation y = kxe^(−(1/2)x), where x is measured in tens of minutes and k is a constant.\n\n(c) Use algebraic integration to show that\n\n∫ from 0 to n of xe^(−(1/2)x) dx = 4[1 − ((1/2)n + 1)e^(−(1/2)n)]\n\n(4)",
+    "figures": [],
+    "answer": "∫ xe^(−(1/2)x) dx = 4[1 − ((1/2)n + 1)e^(−(1/2)n)]",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integration by parts with u = x, dv = e^(−(1/2)x)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "−2xe^(−(1/2)x) + ∫ 2e^(−(1/2)x) dx",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Completes the integration and uses both limits",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "4[1 − ((1/2)n + 1)e^(−(1/2)n)]",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ xe^(−(1/2)x) dx = −2xe^(−(1/2)x) − 4e^(−(1/2)x)",
+     "Limits 0 and n",
+     "4[1 − ((1/2)n + 1)e^(−(1/2)n)]"
+    ],
+    "common_errors": [
+     "Parts the wrong way round",
+     "Sign errors with the negative exponent",
+     "Forgetting the lower limit gives a non-zero term"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06c",
+     "code_result": "∫ xe^(−(1/2)x) dx = 4[1 − ((1/2)n + 1)e^(−(1/2)n)]",
+     "number_profile_match": true,
+     "blind_solve_answer": "= -2n e^(-n/2) - 4e^(-n/2) + 4 = 4[1-(n/2+1)e^(-n/2)]",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new frequency curve",
+    "command_word": "Show that",
+    "question_text": "A call centre is studying the length, T minutes, of phone calls.\n\nA frequency polygon for the data could be modelled by a curve with equation y = kxe^(−2x), where x is measured in minutes and k is a constant.\n\n(c) Use algebraic integration to show that\n\n∫ from 0 to n of xe^(−2x) dx = (1/4)[1 − (2n + 1)e^(−2n)]\n\n(4)",
+    "figures": [],
+    "answer": "∫ xe^(−2x) dx = (1/4)[1 − (2n + 1)e^(−2n)]",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integration by parts with u = x, dv = e^(−2x)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "−1/2xe^(−2x) + ∫ 1/2e^(−2x) dx",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Completes the integration and uses both limits",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "(1/4)[1 − (2n + 1)e^(−2n)]",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ xe^(−2x) dx = −1/2xe^(−2x) − 1/4e^(−2x)",
+     "Limits 0 and n",
+     "(1/4)[1 − (2n + 1)e^(−2n)]"
+    ],
+    "common_errors": [
+     "Parts the wrong way round",
+     "Sign errors with the negative exponent",
+     "Forgetting the lower limit gives a non-zero term"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06c",
+     "code_result": "∫ xe^(−2x) dx = (1/4)[1 − (2n + 1)e^(−2n)]",
+     "number_profile_match": true,
+     "blind_solve_answer": "= -(n/2)e^(-2n) - (1/4)e^(-2n) + 1/4 = (1/4)[1-(2n+1)e^(-2n)]",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new frequency curve",
+    "command_word": "Show that",
+    "question_text": "A librarian is studying the number of days, T, that a book is kept by a borrower.\n\nA frequency polygon for the data could be modelled by a curve with equation y = kxe^(−(1/3)x), where x is measured in days and k is a constant.\n\n(c) Use algebraic integration to show that\n\n∫ from 0 to n of xe^(−(1/3)x) dx = 9[1 − ((1/3)n + 1)e^(−(1/3)n)]\n\n(4)",
+    "figures": [],
+    "answer": "∫ xe^(−(1/3)x) dx = 9[1 − ((1/3)n + 1)e^(−(1/3)n)]",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integration by parts with u = x, dv = e^(−(1/3)x)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "−3xe^(−(1/3)x) + ∫ 3e^(−(1/3)x) dx",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Completes the integration and uses both limits",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "9[1 − ((1/3)n + 1)e^(−(1/3)n)]",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ xe^(−(1/3)x) dx = −3xe^(−(1/3)x) − 9e^(−(1/3)x)",
+     "Limits 0 and n",
+     "9[1 − ((1/3)n + 1)e^(−(1/3)n)]"
+    ],
+    "common_errors": [
+     "Parts the wrong way round",
+     "Sign errors with the negative exponent",
+     "Forgetting the lower limit gives a non-zero term"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06c",
+     "code_result": "∫ xe^(−(1/3)x) dx = 9[1 − ((1/3)n + 1)e^(−(1/3)n)]",
+     "number_profile_match": true,
+     "blind_solve_answer": "= -3n e^(-n/3) - 9e^(-n/3) + 9 = 9[1-(n/3+1)e^(-n/3)]",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q06_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.3"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_INT_8.3"
+  ],
+  "question_type": "modelling (calibrate with area)",
+  "method_summary": "Area = sample size.",
+  "original_answer": "99",
+  "number_profile": {
+   "answer": "integer k"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new frequency curve",
+    "command_word": "Show that",
+    "question_text": "A shop manager is studying the time, T minutes, that a customer spends in the shop.\n\nThe results for a random sample of 120 are modelled by a curve with equation\n\ny = kxe^(−(1/2)x)     0 ≤ x ≤ 8\n\nwhere x is measured in tens of minutes and k is a constant.\n\nYou may use ∫ from 0 to n of xe^(−(1/2)x) dx = 4[1 − ((1/2)n + 1)e^(−(1/2)n)]\n\n(d) Show that k = 33 to the nearest integer.\n\n(3)",
+    "figures": [],
+    "answer": "k = 33.0243 = 33 to the nearest integer",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Area under the curve = 120",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the result with n = 8: k × 3.63369 = 120",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "k = 33 (awrt 33.0)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ from 0 to 8 = 3.63369",
+     "k = 120/3.63369 = 33.0243"
+    ],
+    "common_errors": [
+     "Setting the area equal to 1 instead of the sample size"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U04_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06d",
+     "code_result": "k = 33.0243 = 33 to the nearest integer",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=33.02 so 33",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "blind checker: Question does not state area = sample size; assumed"
+    }
+   },
+   {
+    "variation": "new frequency curve",
+    "command_word": "Show that",
+    "question_text": "A call centre is studying the length, T minutes, of phone calls.\n\nThe results for a random sample of 150 are modelled by a curve with equation\n\ny = kxe^(−2x)     0 ≤ x ≤ 3\n\nwhere x is measured in minutes and k is a constant.\n\nYou may use ∫ from 0 to n of xe^(−2x) dx = (1/4)[1 − (2n + 1)e^(−2n)]\n\n(d) Show that k = 611 to the nearest integer.\n\n(3)",
+    "figures": [],
+    "answer": "k = 610.5946 = 611 to the nearest integer",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Area under the curve = 150",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the result with n = 3: k × 0.24566 = 150",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "k = 611 (awrt 610.6)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ from 0 to 3 = 0.24566",
+     "k = 150/0.24566 = 610.5946"
+    ],
+    "common_errors": [
+     "Setting the area equal to 1 instead of the sample size"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U04_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06d",
+     "code_result": "k = 610.5946 = 611 to the nearest integer",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=610.6 so 611",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "blind checker: Area = sample size assumed"
+    }
+   },
+   {
+    "variation": "new frequency curve",
+    "command_word": "Show that",
+    "question_text": "A librarian is studying the number of days, T, that a book is kept by a borrower.\n\nThe results for a random sample of 200 are modelled by a curve with equation\n\ny = kxe^(−(1/3)x)     0 ≤ x ≤ 12\n\nwhere x is measured in days and k is a constant.\n\nYou may use ∫ from 0 to n of xe^(−(1/3)x) dx = 9[1 − ((1/3)n + 1)e^(−(1/3)n)]\n\n(d) Show that k = 24 to the nearest integer.\n\n(3)",
+    "figures": [],
+    "answer": "k = 24.4624 = 24 to the nearest integer",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Area under the curve = 200",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the result with n = 12: k × 8.17580 = 200",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "k = 24 (awrt 24.5)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ from 0 to 12 = 8.17580",
+     "k = 200/8.17580 = 24.4624"
+    ],
+    "common_errors": [
+     "Setting the area equal to 1 instead of the sample size"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U04_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06d",
+     "code_result": "k = 24.4624 = 24 to the nearest integer",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=24.46 so 24",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "blind checker: Area = sample size assumed"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q06_U05",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal)",
+  "method_summary": "Normal probability between limits.",
+  "original_answer": "0.649",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Estimate",
+    "question_text": "A shop manager is studying the time, T minutes, that a customer spends in the shop.\n\nTomas models T by N(33.6, 19.5²)\n\n(e) Estimate P(20 < T < 40) using\n\n(i) Tomas' model\n\n(1)",
+    "figures": [],
+    "answer": "0.386",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.386",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(20 < T < 40) = 0.38586"
+    ],
+    "common_errors": [
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U05_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06e1",
+     "code_result": "0.386",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.386",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Estimate",
+    "question_text": "A call centre is studying the length, T minutes, of phone calls.\n\nTomas models T by N(1.0, 0.6²)\n\n(e) Estimate P(0.5 < T < 1.5) using\n\n(i) Tomas' model\n\n(1)",
+    "figures": [],
+    "answer": "0.595",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.595",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(0.5 < T < 1.5) = 0.59534"
+    ],
+    "common_errors": [
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U05_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06e1",
+     "code_result": "0.595",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.595",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Estimate",
+    "question_text": "A librarian is studying the number of days, T, that a book is kept by a borrower.\n\nTomas models T by N(5.1, 3.0²)\n\n(e) Estimate P(2 < T < 8) using\n\n(i) Tomas' model\n\n(1)",
+    "figures": [],
+    "answer": "0.682",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.682",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(2 < T < 8) = 0.68242"
+    ],
+    "common_errors": [
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U05_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06e1",
+     "code_result": "0.682",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.682",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q06_U06",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.3",
+   "EDX_MATH_PURE_INT_8.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (probability from a frequency curve)",
+  "method_summary": "Area between limits / total.",
+  "original_answer": "0.590",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new frequency curve",
+    "command_word": "Estimate",
+    "question_text": "A shop manager is studying the time, T minutes, that a customer spends in the shop.\n\nThe results for a random sample of 120 are modelled by the curve y = 33xe^(−(1/2)x), 0 ≤ x ≤ 8, where x is measured in tens of minutes.\n\nYou may use ∫ from 0 to n of xe^(−(1/2)x) dx = 4[1 − ((1/2)n + 1)e^(−(1/2)n)]\n\n(e) (ii) Estimate P(20 < T < 40) using this curve.\n\n(2)",
+    "figures": [],
+    "answer": "0.363",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses the result with n = 4 and n = 2: 33[I(4) − I(2)]",
+      "accept": [
+       "Number ≈ 43.53"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "÷ 120: awrt 0.363",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x limits 2 and 4 (tens of minutes)",
+     "Number = 43.527",
+     "Probability = 0.36273"
+    ],
+    "common_errors": [
+     "Not converting minutes to tens of minutes",
+     "Using limits in the wrong order"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U06_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06e2",
+     "code_result": "0.363",
+     "number_profile_match": true,
+     "blind_solve_answer": "(ii) 0.363",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new frequency curve",
+    "command_word": "Estimate",
+    "question_text": "A call centre is studying the length, T minutes, of phone calls.\n\nThe results for a random sample of 150 are modelled by the curve y = 611xe^(−2x), 0 ≤ x ≤ 3, where x is measured in minutes.\n\nYou may use ∫ from 0 to n of xe^(−2x) dx = (1/4)[1 − (2n + 1)e^(−2n)]\n\n(e) (ii) Estimate P(0.5 < T < 1.5) using this curve.\n\n(2)",
+    "figures": [],
+    "answer": "0.546",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses the result with n = 1.5 and n = 0.5: 611[I(1.5) − I(0.5)]",
+      "accept": [
+       "Number ≈ 81.97"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "÷ 150: awrt 0.546",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x limits 0.5 and 1.5 (minutes)",
+     "Number = 81.967",
+     "Probability = 0.54645"
+    ],
+    "common_errors": [
+     "Forgetting to divide by 150",
+     "Using limits in the wrong order"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U06_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06e2",
+     "code_result": "0.546",
+     "number_profile_match": true,
+     "blind_solve_answer": "(ii) 0.546",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new frequency curve",
+    "command_word": "Estimate",
+    "question_text": "A librarian is studying the number of days, T, that a book is kept by a borrower.\n\nThe results for a random sample of 200 are modelled by the curve y = 24xe^(−(1/3)x), 0 ≤ x ≤ 12, where x is measured in days.\n\nYou may use ∫ from 0 to n of xe^(−(1/3)x) dx = 9[1 − ((1/3)n + 1)e^(−(1/3)n)]\n\n(e) (ii) Estimate P(2 < T < 8) using this curve.\n\n(2)",
+    "figures": [],
+    "answer": "0.649",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses the result with n = 8 and n = 2: 24[I(8) − I(2)]",
+      "accept": [
+       "Number ≈ 129.80"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "÷ 200: awrt 0.649",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x limits 2 and 8 (days)",
+     "Number = 129.799",
+     "Probability = 0.64900"
+    ],
+    "common_errors": [
+     "Forgetting to divide by 200",
+     "Using limits in the wrong order"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U06_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06e2",
+     "code_result": "0.649",
+     "number_profile_match": true,
+     "blind_solve_answer": "(ii) 0.649",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_31_Q06_U07",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (limitation)",
+  "method_summary": "Upper limit of the model.",
+  "original_answer": "stays longer than 40 hours",
+  "number_profile": {
+   "answer": "comment in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "A shop manager is studying the time, T minutes, that a customer spends in the shop.\n\nThe results are modelled by a curve y = kx e^(−(1/2)x), 0 ≤ x ≤ 8, where x is measured in tens of minutes.\n\nThe curve is used to model P(a < T < b)\n\n(f) State one limitation of this model.\n\n(1)",
+    "figures": [],
+    "answer": "The model only covers 0 ≤ x ≤ 8, so it gives no probability for times over 80 minutes; some may take longer than 80 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Comment in context about the upper limit, eg times could be longer than 80 minutes",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Check the range of x"
+    ],
+    "common_errors": [
+     "A generic comment with no context"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U07_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06f",
+     "code_result": "The model only covers 0 ≤ x ≤ 8, so it gives no probability for times over 80 minutes; some may take longer than 80 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "Model only defined for 0<=x<=8 (up to 80 minutes); cannot model times beyond 80 minutes / fixed maximum",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "A call centre is studying the length, T minutes, of phone calls.\n\nThe results are modelled by a curve y = kx e^(−(2)x), 0 ≤ x ≤ 3, where x is measured in minutes.\n\nThe curve is used to model P(a < T < b)\n\n(f) State one limitation of this model.\n\n(1)",
+    "figures": [],
+    "answer": "The model only covers 0 ≤ x ≤ 3, so it gives no probability for times over 3 minutes; some may take longer than 3 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Comment in context about the upper limit, eg times could be longer than 3 minutes",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Check the range of x"
+    ],
+    "common_errors": [
+     "A generic comment with no context"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U07_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06f",
+     "code_result": "The model only covers 0 ≤ x ≤ 3, so it gives no probability for times over 3 minutes; some may take longer than 3 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "Model only defined for 0<=x<=3; cannot model calls longer than 3 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "A librarian is studying the number of days, T, that a book is kept by a borrower.\n\nThe results are modelled by a curve y = kx e^(−(1/3)x), 0 ≤ x ≤ 12, where x is measured in days.\n\nThe curve is used to model P(a < T < b)\n\n(f) State one limitation of this model.\n\n(1)",
+    "figures": [],
+    "answer": "The model only covers 0 ≤ x ≤ 12, so it gives no probability for times over 12 days; some may take longer than 12 days",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Comment in context about the upper limit, eg times could be longer than 12 days",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Check the range of x"
+    ],
+    "common_errors": [
+     "A generic comment with no context"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_31_Q06_U07_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_31.py::q06f",
+     "code_result": "The model only covers 0 ≤ x ≤ 12, so it gives no probability for times over 12 days; some may take longer than 12 days",
+     "number_profile_match": true,
+     "blind_solve_answer": "Model only defined for 0<=x<=12 days; cannot model beyond 12 days (also T is discrete, model continuous)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,4401 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1",
+   "EDX_MATH_STATS_DATA_2.4",
+   "EDX_MATH_STATS_PROB_3.3"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall: the model depends on knowing cloud cover is recorded in oktas 0-8 (lesson 26)",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (hypothesis test for correlation)",
+  "method_summary": "One-tailed PMCC test with table critical value.",
+  "original_answer": "reject H₀ (−0.915 < −0.6215)",
+  "number_profile": {
+   "answer": "conclusion in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "Omar owns a café in a city centre. He records the weekly sales of hot drinks, £d, and the average weekly temperature, t °C, for 10 weeks.\n\nThe product moment correlation coefficient for these data is −0.834\n\n(a) Stating your hypotheses clearly and using a 5% level of significance, test whether or not the correlation between these two variables is negative.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.5494; −0.834 < −0.5494 so reject H₀: there is evidence of negative correlation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ < 0 (in terms of ρ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value −0.5494 (or 0.5494)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reject H₀; there is evidence of negative correlation between the two variables, in context",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed, n = 10: cv = 0.5494",
+     "Compare −0.834 with −0.5494",
+     "Conclude in context"
+    ],
+    "common_errors": [
+     "Hypotheses in terms of r instead of ρ",
+     "Two-tailed critical value",
+     "No conclusion in context"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02a",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.5494; −0.834 < −0.5494 so reject H₀: there is evidence of negative correlation",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: ρ=0, H1: ρ<0. Critical value (n=10, 5% one-tail) = -0.5494; -0.834 < -0.5494 so reject H0: significant evidence of negative correlation between sales and temperature",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context (flipped: not significant)",
+    "command_word": "Test",
+    "question_text": "Grace runs a shop selling winter coats. She records the weekly sales figures, £c, and the average weekly temperature, t °C, for 7 weeks.\n\nThe product moment correlation coefficient for these data is −0.582\n\n(a) Stating your hypotheses clearly and using a 5% level of significance, test whether or not the correlation between these two variables is negative.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.6694; −0.582 > −0.6694 so do not reject H₀: insufficient evidence of negative correlation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ < 0 (in terms of ρ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value −0.6694 (or 0.6694)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Do not reject H₀; there is insufficient evidence of negative correlation between the two variables, in context",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed, n = 7: cv = 0.6694",
+     "Compare −0.582 with −0.6694",
+     "Conclude in context"
+    ],
+    "common_errors": [
+     "Hypotheses in terms of r instead of ρ",
+     "Two-tailed critical value",
+     "No conclusion in context"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02a",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.6694; −0.582 > −0.6694 so do not reject H₀: insufficient evidence of negative correlation",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: ρ=0, H1: ρ<0. Critical value (n=7, 5% one-tail) = -0.6694; -0.582 is not < -0.6694 so do not reject H0: insufficient evidence of negative correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "Ravi owns an umbrella stall at a market. He records the weekly sales figures, £u, and the number of hours of sunshine in the week, s, for 12 weeks.\n\nThe product moment correlation coefficient for these data is −0.763\n\n(a) Stating your hypotheses clearly and using a 5% level of significance, test whether or not the correlation between these two variables is negative.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4973; −0.763 < −0.4973 so reject H₀: there is evidence of negative correlation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ < 0 (in terms of ρ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value −0.4973 (or 0.4973)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reject H₀; there is evidence of negative correlation between the two variables, in context",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed, n = 12: cv = 0.4973",
+     "Compare −0.763 with −0.4973",
+     "Conclude in context"
+    ],
+    "common_errors": [
+     "Hypotheses in terms of r instead of ρ",
+     "Two-tailed critical value",
+     "No conclusion in context"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02a",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4973; −0.763 < −0.4973 so reject H₀: there is evidence of negative correlation",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: ρ=0, H1: ρ<0. Critical value (n=12, 5% one-tail) = -0.4973; -0.763 < -0.4973 so reject H0: evidence of negative correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (interpreting correlation)",
+  "method_summary": "Reason in context.",
+  "original_answer": "eg hot weather, people go to the beach",
+  "number_profile": {
+   "answer": "statement"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Suggest",
+    "question_text": "Omar owns a café in a city centre. He records the weekly sales of hot drinks, £d, and the average weekly temperature, t °C, for 10 weeks.\n\nThe product moment correlation coefficient for these data is −0.834\n\n(b) Suggest a possible reason for this correlation.\n\n(1)",
+    "figures": [],
+    "answer": "eg on warmer days fewer people want hot drinks",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A sensible reason in context, eg on warmer days fewer people want hot drinks",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Link the two variables in context"
+    ],
+    "common_errors": [
+     "Restating that the correlation is negative"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02b",
+     "code_result": "eg on warmer days fewer people want hot drinks",
+     "number_profile_match": true,
+     "blind_solve_answer": "In colder weather people buy more hot drinks (lower temperature, higher sales)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Suggest",
+    "question_text": "Grace runs a shop selling winter coats. She records the weekly sales figures, £c, and the average weekly temperature, t °C, for 7 weeks.\n\nThe product moment correlation coefficient for these data is −0.582\n\n(b) Suggest a possible reason for this correlation.\n\n(1)",
+    "figures": [],
+    "answer": "eg colder weather makes people buy warm coats",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A sensible reason in context, eg colder weather makes people buy warm coats",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Link the two variables in context"
+    ],
+    "common_errors": [
+     "Restating that the correlation is negative"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02b",
+     "code_result": "eg colder weather makes people buy warm coats",
+     "number_profile_match": true,
+     "blind_solve_answer": "In colder weather more winter coats are bought (lower temperature, higher sales)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Suggest",
+    "question_text": "Ravi owns an umbrella stall at a market. He records the weekly sales figures, £u, and the number of hours of sunshine in the week, s, for 12 weeks.\n\nThe product moment correlation coefficient for these data is −0.763\n\n(b) Suggest a possible reason for this correlation.\n\n(1)",
+    "figures": [],
+    "answer": "eg when it is sunny there is less rain so fewer umbrellas are needed",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A sensible reason in context, eg when it is sunny there is less rain so fewer umbrellas are needed",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Link the two variables in context"
+    ],
+    "common_errors": [
+     "Restating that the correlation is negative"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02b",
+     "code_result": "eg when it is sunny there is less rain so fewer umbrellas are needed",
+     "number_profile_match": true,
+     "blind_solve_answer": "Fewer hours of sunshine suggests wetter weather, so more umbrellas sold",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (linear models)",
+  "method_summary": "r near ±1 supports a linear model.",
+  "original_answer": "yes, close to −1",
+  "number_profile": {
+   "answer": "yes/no with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "Omar owns a café in a city centre. He records the weekly sales of hot drinks, £d, and the average weekly temperature, t °C, for 10 weeks.\n\nThe product moment correlation coefficient for these data is −0.834\n\nA linear regression model is suggested for these data.\n\n(c) State, giving a reason, whether or not the correlation coefficient is consistent with this suggestion.\n\n(1)",
+    "figures": [],
+    "answer": "Yes: r = −0.834 is close to −1, so the points lie close to a straight line",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Consistent, since r is close to −1 (strong linear correlation)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "PMCC measures linear association"
+    ],
+    "common_errors": [
+     "Referring to the hypothesis test only"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02c",
+     "code_result": "Yes: r = −0.834 is close to −1, so the points lie close to a straight line",
+     "number_profile_match": true,
+     "blind_solve_answer": "Yes consistent: r=-0.834 is close to -1, strong negative linear correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context (flipped: not consistent)",
+    "command_word": "State",
+    "question_text": "Grace runs a shop selling winter coats. She records the weekly sales figures, £c, and the average weekly temperature, t °C, for 7 weeks.\n\nThe product moment correlation coefficient for these data is −0.415\n\nA linear regression model is suggested for these data.\n\n(c) State, giving a reason, whether or not the correlation coefficient is consistent with this suggestion.\n\n(1)",
+    "figures": [],
+    "answer": "No: r = −0.415 is not close to −1 (weak correlation), so the points do not lie close to a straight line",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Not consistent, since r is not close to −1 / correlation is weak",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "PMCC measures linear association"
+    ],
+    "common_errors": [
+     "Referring to the hypothesis test only"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02c",
+     "code_result": "No: r = −0.415 is not close to −1 (weak correlation), so the points do not lie close to a straight line",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not consistent: r=-0.415 is far from -1 (weak linear correlation), so linear model not strongly supported",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "Ravi owns an umbrella stall at a market. He records the weekly sales figures, £u, and the number of hours of sunshine in the week, s, for 12 weeks.\n\nThe product moment correlation coefficient for these data is −0.763\n\nA linear regression model is suggested for these data.\n\n(c) State, giving a reason, whether or not the correlation coefficient is consistent with this suggestion.\n\n(1)",
+    "figures": [],
+    "answer": "Yes: r = −0.763 is close to −1, so the points lie close to a straight line",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Consistent, since r is close to −1 (strong linear correlation)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "PMCC measures linear association"
+    ],
+    "common_errors": [
+     "Referring to the hypothesis test only"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02c",
+     "code_result": "Yes: r = −0.763 is close to −1, so the points lie close to a straight line",
+     "number_profile_match": true,
+     "blind_solve_answer": "Yes consistent: r=-0.763 is reasonably close to -1, fairly strong negative linear correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q02_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (regression)",
+  "method_summary": "Explanatory variable.",
+  "original_answer": "temperature",
+  "number_profile": {
+   "answer": "variable with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "Omar owns a café in a city centre. He records the weekly sales of hot drinks, £d, and the average weekly temperature, t °C, for 10 weeks.\n\nThe product moment correlation coefficient for these data is −0.834\n\nA linear regression model is suggested for these data.\n\n(d) State, giving a reason, which variable would be the explanatory variable.\n\n(1)",
+    "figures": [],
+    "answer": "The average weekly temperature (t): it may affect the sales of hot drinks, not the other way round",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "t (the average weekly temperature) with a reason, eg sales depend on it / it is not controlled by the sales",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "The explanatory variable is the one that may cause changes in the other"
+    ],
+    "common_errors": [
+     "Choosing sales"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U04_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02d",
+     "code_result": "The average weekly temperature (t): it may affect the sales of hot drinks, not the other way round",
+     "number_profile_match": true,
+     "blind_solve_answer": "Temperature t is the explanatory variable, because it is the independent variable and sales depend on temperature (weather is not affected by sales)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "Grace runs a shop selling winter coats. She records the weekly sales figures, £c, and the average weekly temperature, t °C, for 7 weeks.\n\nThe product moment correlation coefficient for these data is −0.582\n\nA linear regression model is suggested for these data.\n\n(d) State, giving a reason, which variable would be the explanatory variable.\n\n(1)",
+    "figures": [],
+    "answer": "The average weekly temperature (t): it may affect the sales of coats, not the other way round",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "t (the average weekly temperature) with a reason, eg sales depend on it / it is not controlled by the sales",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "The explanatory variable is the one that may cause changes in the other"
+    ],
+    "common_errors": [
+     "Choosing sales"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U04_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02d",
+     "code_result": "The average weekly temperature (t): it may affect the sales of coats, not the other way round",
+     "number_profile_match": true,
+     "blind_solve_answer": "Temperature t is the explanatory (independent) variable; coat sales depend on temperature",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "State",
+    "question_text": "Ravi owns an umbrella stall at a market. He records the weekly sales figures, £u, and the number of hours of sunshine in the week, s, for 12 weeks.\n\nThe product moment correlation coefficient for these data is −0.763\n\nA linear regression model is suggested for these data.\n\n(d) State, giving a reason, which variable would be the explanatory variable.\n\n(1)",
+    "figures": [],
+    "answer": "The number of hours of sunshine in the week (s): it may affect the sales of umbrellas, not the other way round",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "s (the number of hours of sunshine in the week) with a reason, eg sales depend on it / it is not controlled by the sales",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "The explanatory variable is the one that may cause changes in the other"
+    ],
+    "common_errors": [
+     "Choosing sales"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U04_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02d",
+     "code_result": "The number of hours of sunshine in the week (s): it may affect the sales of umbrellas, not the other way round",
+     "number_profile_match": true,
+     "blind_solve_answer": "Hours of sunshine s is the explanatory variable; umbrella sales depend on it",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q02_U05",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (regression interpretation)",
+  "method_summary": "Gradient in context.",
+  "original_answer": "sales fall £171 per °C",
+  "number_profile": {
+   "answer": "statement with value"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Give",
+    "question_text": "Omar owns a café in a city centre. He records the weekly sales of hot drinks, £d, and the average weekly temperature, t °C, for 10 weeks.\n\nThe product moment correlation coefficient for these data is −0.834\n\nThe linear regression equation is d = 2480 − 63t\n\n(e) Give an interpretation of the gradient of this regression equation.\n\n(1)",
+    "figures": [],
+    "answer": "for every 1 °C rise in average weekly temperature, weekly hot drink sales fall by £63",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Interpretation in context with the value: for every 1 °C rise in average weekly temperature, weekly hot drink sales fall by £63",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Gradient = change in sales per unit of the explanatory variable"
+    ],
+    "common_errors": [
+     "No units or no context",
+     "Interpreting the intercept"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U05_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02e",
+     "code_result": "for every 1 °C rise in average weekly temperature, weekly hot drink sales fall by £63",
+     "number_profile_match": true,
+     "blind_solve_answer": "For each 1°C increase in average weekly temperature, weekly hot drink sales fall by £63",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Give",
+    "question_text": "Grace runs a shop selling winter coats. She records the weekly sales figures, £c, and the average weekly temperature, t °C, for 7 weeks.\n\nThe product moment correlation coefficient for these data is −0.582\n\nThe linear regression equation is c = 6120 − 214t\n\n(e) Give an interpretation of the gradient of this regression equation.\n\n(1)",
+    "figures": [],
+    "answer": "for every 1 °C rise in average weekly temperature, weekly coat sales fall by £214",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Interpretation in context with the value: for every 1 °C rise in average weekly temperature, weekly coat sales fall by £214",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Gradient = change in sales per unit of the explanatory variable"
+    ],
+    "common_errors": [
+     "No units or no context",
+     "Interpreting the intercept"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U05_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02e",
+     "code_result": "for every 1 °C rise in average weekly temperature, weekly coat sales fall by £214",
+     "number_profile_match": true,
+     "blind_solve_answer": "For each 1°C increase in average weekly temperature, weekly coat sales fall by £214",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Give",
+    "question_text": "Ravi owns an umbrella stall at a market. He records the weekly sales figures, £u, and the number of hours of sunshine in the week, s, for 12 weeks.\n\nThe product moment correlation coefficient for these data is −0.763\n\nThe linear regression equation is u = 940 − 12.5s\n\n(e) Give an interpretation of the gradient of this regression equation.\n\n(1)",
+    "figures": [],
+    "answer": "for each extra hour of sunshine in a week, weekly umbrella sales fall by £12.50",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Interpretation in context with the value: for each extra hour of sunshine in a week, weekly umbrella sales fall by £12.50",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Gradient = change in sales per unit of the explanatory variable"
+    ],
+    "common_errors": [
+     "No units or no context",
+     "Interpreting the intercept"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q02_U05_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q02e",
+     "code_result": "for each extra hour of sunshine in a week, weekly umbrella sales fall by £12.50",
+     "number_profile_match": true,
+     "blind_solve_answer": "For each extra hour of sunshine in the week, weekly umbrella sales fall by £12.50",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (binomial assumptions)",
+  "method_summary": "Constant probability and independence, in context.",
+  "original_answer": "constant p; independent throws",
+  "number_profile": {
+   "answer": "two assumptions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new experiment",
+    "command_word": "State",
+    "question_text": "In an experiment a group of children each repeatedly throw a beanbag at a bucket.\n\nFor each child, the random variable H represents the number of times the throw lands in the bucket in the first 12 throws.\n\nPeta models H as B(12, 0.15)\n\n(a) State two assumptions Peta needs to make to use her model.\n\n(2)",
+    "figures": [],
+    "answer": "The probability that a throw lands in the bucket is constant (0.15) for every throw; the throws are independent",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The probability of success is constant (in context: probability a throw lands in the bucket is 0.15 each time)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Throws (trials) are independent",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Fixed p, independent trials (in context)"
+    ],
+    "common_errors": [
+     "Not using context",
+     "Stating 'fixed number of trials' which is given"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03a",
+     "code_result": "The probability that a throw lands in the bucket is constant (0.15) for every throw; the throws are independent",
+     "number_profile_match": true,
+     "blind_solve_answer": "Each throw is independent; the probability of landing in the bucket is constant (0.15) for each throw (fixed number of trials, two outcomes)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": "State",
+    "question_text": "In an experiment a group of students each repeatedly shoot a ball at a basketball hoop.\n\nFor each child, the random variable H represents the number of times the throw goes through the hoop in the first 8 throws.\n\nPeta models H as B(8, 0.2)\n\n(a) State two assumptions Peta needs to make to use her model.\n\n(2)",
+    "figures": [],
+    "answer": "The probability that a throw goes through the hoop is constant (0.2) for every throw; the throws are independent",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The probability of success is constant (in context: probability a throw goes through the hoop is 0.2 each time)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Throws (trials) are independent",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Fixed p, independent trials (in context)"
+    ],
+    "common_errors": [
+     "Not using context",
+     "Stating 'fixed number of trials' which is given"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03a",
+     "code_result": "The probability that a throw goes through the hoop is constant (0.2) for every throw; the throws are independent",
+     "number_profile_match": true,
+     "blind_solve_answer": "Each shot is independent; probability of success constant (0.2) for each shot",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": "State",
+    "question_text": "In an experiment a group of children each repeatedly try to throw a hoop over a peg.\n\nFor each child, the random variable H represents the number of times the throw lands over the peg in the first 15 throws.\n\nPeta models H as B(15, 0.1)\n\n(a) State two assumptions Peta needs to make to use her model.\n\n(2)",
+    "figures": [],
+    "answer": "The probability that a throw lands over the peg is constant (0.1) for every throw; the throws are independent",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The probability of success is constant (in context: probability a throw lands over the peg is 0.1 each time)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Throws (trials) are independent",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Fixed p, independent trials (in context)"
+    ],
+    "common_errors": [
+     "Not using context",
+     "Stating 'fixed number of trials' which is given"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03a",
+     "code_result": "The probability that a throw lands over the peg is constant (0.1) for every throw; the throws are independent",
+     "number_profile_match": true,
+     "blind_solve_answer": "Each throw is independent; probability of success constant (0.1) for each throw",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (binomial probabilities)",
+  "method_summary": "1 − P(H ≤ k − 1).",
+  "original_answer": "0.0128",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new experiment",
+    "command_word": "Find",
+    "question_text": "In an experiment a group of children each repeatedly throw a beanbag at a bucket.\n\nFor each child, the random variable H represents the number of times the throw lands in the bucket in the first 12 throws.\n\nPeta models H as B(12, 0.15)\n\n(b) Using Peta's model, find P(H ≥ 5)\n\n(1)",
+    "figures": [],
+    "answer": "0.0239",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0239",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "1 − P(H ≤ 4) = 0.02392"
+    ],
+    "common_errors": [
+     "Finding P(H > 5) or P(H ≤ 5)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03b",
+     "code_result": "0.0239",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0239",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": "Find",
+    "question_text": "In an experiment a group of students each repeatedly shoot a ball at a basketball hoop.\n\nFor each child, the random variable H represents the number of times the throw goes through the hoop in the first 8 throws.\n\nPeta models H as B(8, 0.2)\n\n(b) Using Peta's model, find P(H ≥ 4)\n\n(1)",
+    "figures": [],
+    "answer": "0.0563",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0563",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "1 − P(H ≤ 3) = 0.05628"
+    ],
+    "common_errors": [
+     "Finding P(H > 4) or P(H ≤ 4)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03b",
+     "code_result": "0.0563",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0563",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": "Find",
+    "question_text": "In an experiment a group of children each repeatedly try to throw a hoop over a peg.\n\nFor each child, the random variable H represents the number of times the throw lands over the peg in the first 15 throws.\n\nPeta models H as B(15, 0.1)\n\n(b) Using Peta's model, find P(H ≥ 3)\n\n(1)",
+    "figures": [],
+    "answer": "0.184",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.184",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "1 − P(H ≤ 2) = 0.18406"
+    ],
+    "common_errors": [
+     "Finding P(H > 3) or P(H ≤ 3)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03b",
+     "code_result": "0.184",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.184",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (first success)",
+  "method_summary": "(1 − p)^(m−1) p.",
+  "original_answer": "0.06561",
+  "number_profile": {
+   "answer": "exact decimal"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new experiment",
+    "command_word": "Find",
+    "question_text": "In an experiment a group of children each repeatedly throw a beanbag at a bucket.\n\nFor each child, the random variable H represents the number of times the throw lands in the bucket in the first 12 throws.\n\nPeta models H as B(12, 0.15)\n\nFor each child the random variable F represents the number of the throw on which the throw first lands in the bucket.\n\nUsing Peta's assumptions about this experiment,\n\n(c) find P(F = 6)\n\n(2)",
+    "figures": [],
+    "answer": "0.0666",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(0.85)^5 × 0.15",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.0666",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "First 5 miss, then success",
+     "(0.85)^5 × 0.15"
+    ],
+    "common_errors": [
+     "Using a binomial probability",
+     "Using power 6"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03c",
+     "code_result": "0.0666",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0666 (0.85^5×0.15=0.06656)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": "Find",
+    "question_text": "In an experiment a group of students each repeatedly shoot a ball at a basketball hoop.\n\nFor each child, the random variable H represents the number of times the throw goes through the hoop in the first 8 throws.\n\nPeta models H as B(8, 0.2)\n\nFor each child the random variable F represents the number of the throw on which the throw first goes through the hoop.\n\nUsing Peta's assumptions about this experiment,\n\n(c) find P(F = 3)\n\n(2)",
+    "figures": [],
+    "answer": "0.128",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(0.8)^2 × 0.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.128",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "First 2 miss, then success",
+     "(0.8)^2 × 0.2"
+    ],
+    "common_errors": [
+     "Using a binomial probability",
+     "Using power 3"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03c",
+     "code_result": "0.128",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.128 (0.8²×0.2)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": "Find",
+    "question_text": "In an experiment a group of children each repeatedly try to throw a hoop over a peg.\n\nFor each child, the random variable H represents the number of times the throw lands over the peg in the first 15 throws.\n\nPeta models H as B(15, 0.1)\n\nFor each child the random variable F represents the number of the throw on which the throw first lands over the peg.\n\nUsing Peta's assumptions about this experiment,\n\n(c) find P(F = 4)\n\n(2)",
+    "figures": [],
+    "answer": "0.0729",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(0.9)^3 × 0.1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.0729",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "First 3 miss, then success",
+     "(0.9)^3 × 0.1"
+    ],
+    "common_errors": [
+     "Using a binomial probability",
+     "Using power 4"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03c",
+     "code_result": "0.0729",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0729 (0.9³×0.1)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q03_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1",
+   "EDX_MATH_STATS_PROB_3.3"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_SEQ_4.4"
+  ],
+  "question_type": "probability (discrete distributions, arithmetic series)",
+  "method_summary": "Probabilities sum to 1; arithmetic series.",
+  "original_answer": "α = 0.02; 0.09",
+  "number_profile": {
+   "answer": "decimals"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new experiment",
+    "command_word": null,
+    "question_text": "In an experiment a group of children each repeatedly throw a beanbag at a bucket.\n\nFor each child, the random variable H represents the number of times the throw lands in the bucket in the first 12 throws.\n\nPeta models H as B(12, 0.15)\n\nFor each child the random variable F represents the number of the throw on which the throw first lands in the bucket.\n\nThomas assumes that in this experiment no child will need more than 8 throws for the throw to succeed for the first time. He models P(F = n) as\n\nP(F = n) = 0.02 + (n − 1) × α\n\nwhere α is a constant.\n\n(d) Find the value of α\n\n(4)\n\n(e) Using Thomas' model, find P(F = 5)\n\n(1)\n\n(f) Explain how Peta's and Thomas' models differ in describing the probability that a throw succeeds in this experiment.\n\n(1)",
+    "figures": [],
+    "answer": "(d) α = 0.03; (e) 0.14; (f) Peta: the probability of success is the same on every throw; Thomas: the probability increases with each throw",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses ∑ P(F = n) = 1 for n = 1 to 8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Forms 8 × 0.02 + α(0 + 1 + ... + 7) o.e. (arithmetic series)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 0.16 + 28α = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) α = 0.03",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) 0.02 + 4 × their α = 0.14",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(f) Peta's model has a constant probability of success on each throw; Thomas' model has the probability (of success) increasing with each throw",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sum of 8 probabilities = 1",
+     "0.16 + 28α = 1",
+     "α = 0.03",
+     "P(F = 5) = 0.14"
+    ],
+    "common_errors": [
+     "Assuming P(F = 8) = 1",
+     "Using the answer to (c) in (d)",
+     "Summing n − 1 incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U04_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03def",
+     "code_result": "(d) α = 0.03; (e) 0.14; (f) Peta: the probability of success is the same on every throw; Thomas: the probability increases with each throw",
+     "number_profile_match": true,
+     "blind_solve_answer": "(d) α=0.03; (e) 0.14; (f) Peta: probability of success is the same (constant) for every throw; Thomas: probability of success changes (increases) with each throw (e.g. children improve)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": null,
+    "question_text": "In an experiment a group of students each repeatedly shoot a ball at a basketball hoop.\n\nFor each child, the random variable H represents the number of times the throw goes through the hoop in the first 8 throws.\n\nPeta models H as B(8, 0.2)\n\nFor each child the random variable F represents the number of the throw on which the throw first goes through the hoop.\n\nThomas assumes that in this experiment no child will need more than 5 throws for the throw to succeed for the first time. He models P(F = n) as\n\nP(F = n) = 0.04 + (n − 1) × α\n\nwhere α is a constant.\n\n(d) Find the value of α\n\n(4)\n\n(e) Using Thomas' model, find P(F = 3)\n\n(1)\n\n(f) Explain how Peta's and Thomas' models differ in describing the probability that a throw succeeds in this experiment.\n\n(1)",
+    "figures": [],
+    "answer": "(d) α = 0.08; (e) 0.2; (f) Peta: the probability of success is the same on every throw; Thomas: the probability increases with each throw",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses ∑ P(F = n) = 1 for n = 1 to 5",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Forms 5 × 0.04 + α(0 + 1 + ... + 4) o.e. (arithmetic series)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 0.2 + 10α = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) α = 0.08",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) 0.04 + 2 × their α = 0.2",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(f) Peta's model has a constant probability of success on each throw; Thomas' model has the probability (of success) increasing with each throw",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sum of 5 probabilities = 1",
+     "0.2 + 10α = 1",
+     "α = 0.08",
+     "P(F = 3) = 0.2"
+    ],
+    "common_errors": [
+     "Assuming P(F = 5) = 1",
+     "Using the answer to (c) in (d)",
+     "Summing n − 1 incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U04_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03def",
+     "code_result": "(d) α = 0.08; (e) 0.2; (f) Peta: the probability of success is the same on every throw; Thomas: the probability increases with each throw",
+     "number_profile_match": true,
+     "blind_solve_answer": "(d) α=0.08; (e) 0.2; (f) Peta: constant probability of success each shot; Thomas: probability of success increases with each shot",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new experiment",
+    "command_word": null,
+    "question_text": "In an experiment a group of children each repeatedly try to throw a hoop over a peg.\n\nFor each child, the random variable H represents the number of times the throw lands over the peg in the first 15 throws.\n\nPeta models H as B(15, 0.1)\n\nFor each child the random variable F represents the number of the throw on which the throw first lands over the peg.\n\nThomas assumes that in this experiment no child will need more than 10 throws for the throw to succeed for the first time. He models P(F = n) as\n\nP(F = n) = 0.055 + (n − 1) × α\n\nwhere α is a constant.\n\n(d) Find the value of α\n\n(4)\n\n(e) Using Thomas' model, find P(F = 4)\n\n(1)\n\n(f) Explain how Peta's and Thomas' models differ in describing the probability that a throw succeeds in this experiment.\n\n(1)",
+    "figures": [],
+    "answer": "(d) α = 0.01; (e) 0.085; (f) Peta: the probability of success is the same on every throw; Thomas: the probability increases with each throw",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses ∑ P(F = n) = 1 for n = 1 to 10",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Forms 10 × 0.055 + α(0 + 1 + ... + 9) o.e. (arithmetic series)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 0.55 + 45α = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) α = 0.01",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) 0.055 + 3 × their α = 0.085",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(f) Peta's model has a constant probability of success on each throw; Thomas' model has the probability (of success) increasing with each throw",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sum of 10 probabilities = 1",
+     "0.55 + 45α = 1",
+     "α = 0.01",
+     "P(F = 4) = 0.085"
+    ],
+    "common_errors": [
+     "Assuming P(F = 10) = 1",
+     "Using the answer to (c) in (d)",
+     "Summing n − 1 incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q03_U04_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q03def",
+     "code_result": "(d) α = 0.01; (e) 0.085; (f) Peta: the probability of success is the same on every throw; Thomas: the probability increases with each throw",
+     "number_profile_match": true,
+     "blind_solve_answer": "(d) α=0.01; (e) 0.085; (f) Peta: constant probability each throw; Thomas: probability of success changes with the throw number",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_SAMP_1.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark recall: naming the sampling method (opportunity) from its description",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_SAMP_1.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Recall: state and describe a non-random sampling method (quota)",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q04_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_SAMP_1.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark recall: naming a census",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q04_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1",
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (box plots)",
+  "method_summary": "IQR = Q3 − Q1.",
+  "original_answer": "32",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Write down",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 15  Q₁ 22  median 35  Q₃ 49  upper whisker 68  outliers at 92 and 105]\n\nPriya asks every one of the students the time  x minutes  it takes them to travel to school.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 120   ∑x = 5280   ∑x² = 281 500\n\n(d) Write down the interquartile range for these data.\n\n(1)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 15,
+      "Q1": 22,
+      "median": 35,
+      "Q3": 49,
+      "max_whisker": 68,
+      "outliers": [
+       92,
+       105
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "27 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "49 − 22 = 27",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = Q₃ − Q₁"
+    ],
+    "common_errors": [
+     "Using the range"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U04_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04d",
+     "code_result": "27 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "IQR = 49-22 = 27 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Write down",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 35  Q₁ 48  median 60  Q₃ 77  upper whisker 98  outliers at 125 and 140]\n\nPriya asks every one of the employees the time  x minutes  it takes them to complete an online training course.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 80   ∑x = 4968   ∑x² = 339 400\n\n(d) Write down the interquartile range for these data.\n\n(1)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 35,
+      "Q1": 48,
+      "median": 60,
+      "Q3": 77,
+      "max_whisker": 98,
+      "outliers": [
+       125,
+       140
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "29 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "77 − 48 = 29",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = Q₃ − Q₁"
+    ],
+    "common_errors": [
+     "Using the range"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U04_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04d",
+     "code_result": "29 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "IQR = 77-48 = 29 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Write down",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 5  Q₁ 12  median 21  Q₃ 33  upper whisker 52  outliers at 68 and 75]\n\nPriya asks every one of the visitors the time  x minutes  it takes them to queue at a theme park ride.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 150   ∑x = 3420   ∑x² = 107 900\n\n(d) Write down the interquartile range for these data.\n\n(1)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 5,
+      "Q1": 12,
+      "median": 21,
+      "Q3": 33,
+      "max_whisker": 52,
+      "outliers": [
+       68,
+       75
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "21 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "33 − 12 = 21",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = Q₃ − Q₁"
+    ],
+    "common_errors": [
+     "Using the range"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U04_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04d",
+     "code_result": "21 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "IQR = 33-12 = 21 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q04_U05",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (mean and s.d. from summaries)",
+  "method_summary": "x̄ = ∑x/n, σ = √(∑x²/n − x̄²).",
+  "original_answer": "43.5, 15.4",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Calculate",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 15  Q₁ 22  median 35  Q₃ 49  upper whisker 68  outliers at 92 and 105]\n\nPriya asks every one of the students the time  x minutes  it takes them to travel to school.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 120   ∑x = 5280   ∑x² = 281 500\n\n(e) Calculate the mean and the standard deviation for these data.\n\n(3)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 15,
+      "Q1": 22,
+      "median": 35,
+      "Q3": 49,
+      "max_whisker": 68,
+      "outliers": [
+       92,
+       105
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "mean 44.0, s.d. 20.2",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "mean = 5280/120 = awrt 44.0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(281500/120 − (their mean)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 20.2",
+      "accept": [
+       "Allow s = 20.3"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x̄ = 44.0000",
+     "σ² = 281500/120 − x̄² = 409.8333",
+     "σ = 20.2443"
+    ],
+    "common_errors": [
+     "Forgetting to square the mean",
+     "Dividing ∑x² by n before subtracting incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U05_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04e",
+     "code_result": "mean 44.0, s.d. 20.2",
+     "number_profile_match": true,
+     "blind_solve_answer": "mean = 44 minutes; sd = 20.2 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Calculate",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 35  Q₁ 48  median 60  Q₃ 77  upper whisker 98  outliers at 125 and 140]\n\nPriya asks every one of the employees the time  x minutes  it takes them to complete an online training course.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 80   ∑x = 4968   ∑x² = 339 400\n\n(e) Calculate the mean and the standard deviation for these data.\n\n(3)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 35,
+      "Q1": 48,
+      "median": 60,
+      "Q3": 77,
+      "max_whisker": 98,
+      "outliers": [
+       125,
+       140
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "mean 62.1, s.d. 19.6",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "mean = 4968/80 = awrt 62.1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(339400/80 − (their mean)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 19.6",
+      "accept": [
+       "Allow s = 19.8"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x̄ = 62.1000",
+     "σ² = 339400/80 − x̄² = 386.0900",
+     "σ = 19.6492"
+    ],
+    "common_errors": [
+     "Forgetting to square the mean",
+     "Dividing ∑x² by n before subtracting incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U05_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04e",
+     "code_result": "mean 62.1, s.d. 19.6",
+     "number_profile_match": true,
+     "blind_solve_answer": "mean = 62.1 minutes; sd = 19.6 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Calculate",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 5  Q₁ 12  median 21  Q₃ 33  upper whisker 52  outliers at 68 and 75]\n\nPriya asks every one of the visitors the time  x minutes  it takes them to queue at a theme park ride.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 150   ∑x = 3420   ∑x² = 107 900\n\n(e) Calculate the mean and the standard deviation for these data.\n\n(3)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 5,
+      "Q1": 12,
+      "median": 21,
+      "Q3": 33,
+      "max_whisker": 52,
+      "outliers": [
+       68,
+       75
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "mean 22.8, s.d. 14.1",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "mean = 3420/150 = awrt 22.8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(107900/150 − (their mean)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 14.1",
+      "accept": [
+       "Allow s = 14.2"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x̄ = 22.8000",
+     "σ² = 107900/150 − x̄² = 199.4933",
+     "σ = 14.1242"
+    ],
+    "common_errors": [
+     "Forgetting to square the mean",
+     "Dividing ∑x² by n before subtracting incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U05_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04e",
+     "code_result": "mean 22.8, s.d. 14.1",
+     "number_profile_match": true,
+     "blind_solve_answer": "mean = 22.8 minutes; sd = 14.1 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q04_U06",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3",
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (choosing measures)",
+  "method_summary": "Outliers/skew → median and IQR.",
+  "original_answer": "median and IQR (outliers)",
+  "number_profile": {
+   "answer": "choice with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "State",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 15  Q₁ 22  median 35  Q₃ 49  upper whisker 68  outliers at 92 and 105]\n\nPriya asks every one of the students the time  x minutes  it takes them to travel to school.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 120   ∑x = 5280   ∑x² = 281 500\n\n(f) State, giving a reason, whether you would recommend using the mean and standard deviation or the median and interquartile range to describe these data.\n\n(2)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 15,
+      "Q1": 22,
+      "median": 35,
+      "Q3": 49,
+      "max_whisker": 68,
+      "outliers": [
+       92,
+       105
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "Median and IQR: there are outliers (92 and 105) which affect the mean and standard deviation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "There are outliers (or the data are skewed) which affect the mean and s.d.",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "Therefore use the median and IQR",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Outliers/skew distort mean and s.d."
+    ],
+    "common_errors": [
+     "Choosing median and IQR with no reason"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U06_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04f",
+     "code_result": "Median and IQR: there are outliers (92 and 105) which affect the mean and standard deviation",
+     "number_profile_match": true,
+     "blind_solve_answer": "Median and IQR: data contain outliers (92, 105) and are positively skewed (mean 44 > median 35); median and IQR are not affected by outliers/skew",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "State",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 35  Q₁ 48  median 60  Q₃ 77  upper whisker 98  outliers at 125 and 140]\n\nPriya asks every one of the employees the time  x minutes  it takes them to complete an online training course.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 80   ∑x = 4968   ∑x² = 339 400\n\n(f) State, giving a reason, whether you would recommend using the mean and standard deviation or the median and interquartile range to describe these data.\n\n(2)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 35,
+      "Q1": 48,
+      "median": 60,
+      "Q3": 77,
+      "max_whisker": 98,
+      "outliers": [
+       125,
+       140
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "Median and IQR: there are outliers (125 and 140) which affect the mean and standard deviation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "There are outliers (or the data are skewed) which affect the mean and s.d.",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "Therefore use the median and IQR",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Outliers/skew distort mean and s.d."
+    ],
+    "common_errors": [
+     "Choosing median and IQR with no reason"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U06_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04f",
+     "code_result": "Median and IQR: there are outliers (125 and 140) which affect the mean and standard deviation",
+     "number_profile_match": true,
+     "blind_solve_answer": "Median and IQR: data contain outliers (125, 140) which distort the mean and sd (mean 62.1 > median 60); median and IQR are resistant to outliers",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "flipped: symmetric, no outliers",
+    "command_word": "State",
+    "question_text": "[Box plot of the times, in minutes: lower whisker 21, Q₁ 28, median 34, Q₃ 40, upper whisker 47, no outliers]\n\nPriya asks every one of the visitors the time, x minutes, it takes them to queue at a theme park ride. The box plot of her results is shown.\n\n(f) State, giving a reason, whether you would recommend using the mean and standard deviation or the median and interquartile range to describe these data.\n\n(2)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 21,
+      "Q1": 28,
+      "median": 34,
+      "Q3": 40,
+      "max_whisker": 47,
+      "outliers": [],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "Mean and standard deviation: the data are symmetrical with no outliers, so all the data are used",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The data are (roughly) symmetric with no outliers",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "Therefore use the mean and s.d. (they use all the data)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "No skew or outliers: mean and s.d. are suitable"
+    ],
+    "common_errors": [
+     "Always choosing median and IQR"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U06_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04f",
+     "code_result": "Mean and standard deviation: the data are symmetrical with no outliers, so all the data are used",
+     "number_profile_match": true,
+     "blind_solve_answer": "Mean and standard deviation: no outliers and the data are roughly symmetric (median central in box, whiskers equal)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q04_U07",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1",
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (effect of changing data)",
+  "method_summary": "Track which quartiles move.",
+  "original_answer": "median and Q3 lower",
+  "number_profile": {
+   "answer": "median and Q3 decrease"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Explain",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 15  Q₁ 22  median 35  Q₃ 49  upper whisker 68  outliers at 92 and 105]\n\nPriya asks every one of the students the time  x minutes  it takes them to travel to school.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 120   ∑x = 5280   ∑x² = 281 500\n\nTwo of the students, Rana and David, change how they travel after Priya collected her data.\n\nRana's time has changed from 62 minutes to 30 minutes and David's time has changed from 55 minutes to 28 minutes.\n\nPriya drew her box plot again and only had to change two values.\n\n(g) Explain which two values Priya must have changed and whether each of these values has increased or decreased.\n\n(3)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 15,
+      "Q1": 22,
+      "median": 35,
+      "Q3": 49,
+      "max_whisker": 68,
+      "outliers": [
+       92,
+       105
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "The median and the upper quartile both decrease; the lower whisker 15, Q₁ 22 and the outliers do not change",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Lowest value 15, Q₁ = 22 and the outliers will not change (or states the median and Q₃ are the values that change)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Two values above Q₃ now lie below the median 35, so more values are below 35 than above: the median or Q₃ will be lower",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both the median and the upper quartile are lower",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Both times were above Q₃ = 49",
+     "Both are now below the median 35",
+     "Median and Q₃ move down"
+    ],
+    "common_errors": [
+     "Saying the whiskers change",
+     "Not saying the values decrease"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U07_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04g",
+     "code_result": "The median and the upper quartile both decrease; the lower whisker 15, Q₁ 22 and the outliers do not change",
+     "number_profile_match": true,
+     "blind_solve_answer": "Median and upper quartile Q3 must have changed, both decreased: 62 and 55 were above Q3=49 and moved to 30 and 28 (between Q1=22 and median=35), so two values moved from the top quarter to the lower half. Q1 (22), whiskers and outliers unchanged",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Explain",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 35  Q₁ 48  median 60  Q₃ 77  upper whisker 98  outliers at 125 and 140]\n\nPriya asks every one of the employees the time  x minutes  it takes them to complete an online training course.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 80   ∑x = 4968   ∑x² = 339 400\n\nTwo of the employees, Rana and David, change how they complete after Priya collected her data.\n\nRana's time has changed from 95 minutes to 55 minutes and David's time has changed from 85 minutes to 52 minutes.\n\nPriya drew her box plot again and only had to change two values.\n\n(g) Explain which two values Priya must have changed and whether each of these values has increased or decreased.\n\n(3)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 35,
+      "Q1": 48,
+      "median": 60,
+      "Q3": 77,
+      "max_whisker": 98,
+      "outliers": [
+       125,
+       140
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "The median and the upper quartile both decrease; the lower whisker 35, Q₁ 48 and the outliers do not change",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Lowest value 35, Q₁ = 48 and the outliers will not change (or states the median and Q₃ are the values that change)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Two values above Q₃ now lie below the median 60, so more values are below 60 than above: the median or Q₃ will be lower",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both the median and the upper quartile are lower",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Both times were above Q₃ = 77",
+     "Both are now below the median 60",
+     "Median and Q₃ move down"
+    ],
+    "common_errors": [
+     "Saying the whiskers change",
+     "Not saying the values decrease"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U07_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04g",
+     "code_result": "The median and the upper quartile both decrease; the lower whisker 35, Q₁ 48 and the outliers do not change",
+     "number_profile_match": true,
+     "blind_solve_answer": "Median and Q3 both decreased: 95 and 85 were above Q3=77 and became 55 and 52 (between Q1=48 and median=60). Q1, whiskers, outliers unchanged",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Explain",
+    "question_text": "[Box plot of the times  in minutes: lower whisker 5  Q₁ 12  median 21  Q₃ 33  upper whisker 52  outliers at 68 and 75]\n\nPriya asks every one of the visitors the time  x minutes  it takes them to queue at a theme park ride.\n\nPriya's results are summarised by the box plot and summary statistics below.\n\nn = 150   ∑x = 3420   ∑x² = 107 900\n\nTwo of the visitors, Rana and David, change how they queue after Priya collected her data.\n\nRana's time has changed from 40 minutes to 15 minutes and David's time has changed from 36 minutes to 18 minutes.\n\nPriya drew her box plot again and only had to change two values.\n\n(g) Explain which two values Priya must have changed and whether each of these values has increased or decreased.\n\n(3)",
+    "figures": [
+     {
+      "type": "box_plot",
+      "min_whisker": 5,
+      "Q1": 12,
+      "median": 21,
+      "Q3": 33,
+      "max_whisker": 52,
+      "outliers": [
+       68,
+       75
+      ],
+      "axis_label": "Time (minutes)"
+     }
+    ],
+    "answer": "The median and the upper quartile both decrease; the lower whisker 5, Q₁ 12 and the outliers do not change",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Lowest value 5, Q₁ = 12 and the outliers will not change (or states the median and Q₃ are the values that change)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Two values above Q₃ now lie below the median 21, so more values are below 21 than above: the median or Q₃ will be lower",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both the median and the upper quartile are lower",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Both times were above Q₃ = 33",
+     "Both are now below the median 21",
+     "Median and Q₃ move down"
+    ],
+    "common_errors": [
+     "Saying the whiskers change",
+     "Not saying the values decrease"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q04_U07_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q04g",
+     "code_result": "The median and the upper quartile both decrease; the lower whisker 5, Q₁ 12 and the outliers do not change",
+     "number_profile_match": true,
+     "blind_solve_answer": "Median and Q3 both decreased: 40 and 36 were above Q3=33 and became 15 and 18 (between Q1=12 and median=21). Q1, whiskers, outliers unchanged",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "re-checked blind after box-plot fix"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (normal distribution)",
+  "method_summary": "Normal probability.",
+  "original_answer": "0.6915",
+  "number_profile": {
+   "answer": "4 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new device",
+    "command_word": "Find",
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 20 hours and standard deviation 5 hours.\n\n(a) Find the probability that a randomly selected battery will last for longer than 18 hours.\n\n(1)",
+    "figures": [],
+    "answer": "0.6554",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.6554",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L > 18) = P(Z > −0.4)"
+    ],
+    "common_errors": [
+     "Finding P(L < 18)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05a",
+     "code_result": "0.6554",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.655",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new device",
+    "command_word": "Find",
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 15 hours and standard deviation 3 hours.\n\n(a) Find the probability that a randomly selected battery will last for longer than 12 hours.\n\n(1)",
+    "figures": [],
+    "answer": "0.8413",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.8413",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L > 12) = P(Z > −1)"
+    ],
+    "common_errors": [
+     "Finding P(L < 12)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05a",
+     "code_result": "0.8413",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.841",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new device",
+    "command_word": "Find",
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 24 hours and standard deviation 6 hours.\n\n(a) Find the probability that a randomly selected battery will last for longer than 20 hours.\n\n(1)",
+    "figures": [],
+    "answer": "0.7475",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.7475",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L > 20) = P(Z > −0.666667)"
+    ],
+    "common_errors": [
+     "Finding P(L < 20)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05a",
+     "code_result": "0.7475",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.748",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_PROB_3.2",
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (conditional normal probabilities)",
+  "method_summary": "P(L > a + b | L > a); independence; replacement batteries.",
+  "original_answer": "0.0396; 0.199",
+  "number_profile": {
+   "answer": "3 s.f.; given value"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new device",
+    "command_word": null,
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 20 hours and standard deviation 5 hours.\n\nAlex's torch requires 3 batteries and will stop working when any one battery reaches the end of its lifetime.\n\nAlex put 3 new batteries in the torch. It has been used for 18 hours and is still working, but Alex needs it for another 5 hours.\n\n(b) Find the probability that the torch will not stop working during these 5 hours.\n\n(5)\n\nAlex only has 1 new battery so, after the first 18 hours, although the torch is still working, Alex randomly selects 1 of the batteries from the torch and replaces it with the new battery.\n\n(c) Show that the probability that the torch will not stop working for the remaining 5 hours is 0.175 to 3 significant figures.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 0.0733; (c) 0.175 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Recognises conditional probability: P(L > 23 | L > 18)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) P(L > 23)/P(L > 18) = 0.2743/0.6554",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) awrt 0.418",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Raises to the power 3 (all 3 batteries)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) awrt 0.0733",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(new battery lasts more than 5 hours) = P(L > 5) = 0.99865",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) (0.4184)^2 × (0.99865)^1",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(c) = 0.17485 = 0.175 (3 s.f.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L > 23 | L > 18) = 0.4184",
+     "(0.4184)^3 = 0.0733",
+     "New: P(L > 5) = 0.99865",
+     "(0.4184)^2 × (0.99865)^1 = 0.1749"
+    ],
+    "common_errors": [
+     "Using P(L > 5) for the old batteries (ignoring the condition)",
+     "Not raising to the power",
+     "Forgetting the new batteries in (c)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U02_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05bc",
+     "code_result": "(b) 0.0733; (c) 0.175 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.0733; (c) shown, 0.1749 ≈ 0.175",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
+     "facts_checked": [],
+     "notes": "Scheme accuracy for the conditional probability relaxed to 3 d.p. after the blind check."
+    }
+   },
+   {
+    "variation": "new device",
+    "command_word": null,
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 15 hours and standard deviation 3 hours.\n\nAlex's remote-controlled car requires 4 batteries and will stop working when any one battery reaches the end of its lifetime.\n\nAlex put 4 new batteries in the remote-controlled car. It has been used for 12 hours and is still working, but Alex needs it for another 2 hours.\n\n(b) Find the probability that the remote-controlled car will not stop working during these 2 hours.\n\n(5)\n\nAlex only has 2 new batteries so, after the first 12 hours, although the remote-controlled car is still working, Alex randomly selects 2 of the batteries from the remote-controlled car and replaces these with the new batteries.\n\n(c) Show that the probability that the remote-controlled car will not stop working for the remaining 2 hours is 0.562 to 3 significant figures.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 0.316; (c) 0.562 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Recognises conditional probability: P(L > 14 | L > 12)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) P(L > 14)/P(L > 12) = 0.6306/0.8413",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) awrt 0.749",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Raises to the power 4 (all 4 batteries)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) awrt 0.316",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(new battery lasts more than 2 hours) = P(L > 2) = 0.99999",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) (0.7495)^2 × (0.99999)^2",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(c) = 0.56169 = 0.562 (3 s.f.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L > 14 | L > 12) = 0.7495",
+     "(0.7495)^4 = 0.3155",
+     "New: P(L > 2) = 0.99999",
+     "(0.7495)^2 × (0.99999)^2 = 0.5617"
+    ],
+    "common_errors": [
+     "Using P(L > 2) for the old batteries (ignoring the condition)",
+     "Not raising to the power",
+     "Forgetting the new batteries in (c)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U02_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05bc",
+     "code_result": "(b) 0.316; (c) 0.562 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.316; (c) shown 0.5617 ≈ 0.562",
+     "blind_solve_match": false,
+     "blind_mark_score": "6/8",
+     "facts_checked": [],
+     "notes": "Blind checker's own working slip; shadow fine."
+    }
+   },
+   {
+    "variation": "new device",
+    "command_word": null,
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 24 hours and standard deviation 6 hours.\n\nAlex's camera requires 2 batteries and will stop working when any one battery reaches the end of its lifetime.\n\nAlex put 2 new batteries in the camera. It has been used for 20 hours and is still working, but Alex needs it for another 6 hours.\n\n(b) Find the probability that the camera will not stop working during these 6 hours.\n\n(5)\n\nAlex only has 1 new battery so, after the first 20 hours, although the camera is still working, Alex randomly selects 1 of the batteries from the camera and replaces it with the new battery.\n\n(c) Show that the probability that the camera will not stop working for the remaining 6 hours is 0.494 to 3 significant figures.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 0.244; (c) 0.494 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Recognises conditional probability: P(L > 26 | L > 20)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) P(L > 26)/P(L > 20) = 0.3694/0.7475",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) awrt 0.494",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Raises to the power 2 (all 2 batteries)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) awrt 0.244",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(new battery lasts more than 6 hours) = P(L > 6) = 0.99865",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) (0.4942) × (0.99865)^1",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(c) = 0.49356 = 0.494 (3 s.f.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L > 26 | L > 20) = 0.4942",
+     "(0.4942)^2 = 0.2443",
+     "New: P(L > 6) = 0.99865",
+     "(0.4942)^1 × (0.99865)^1 = 0.4936"
+    ],
+    "common_errors": [
+     "Using P(L > 6) for the old batteries (ignoring the condition)",
+     "Not raising to the power",
+     "Forgetting the new batteries in (c)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U02_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05bc",
+     "code_result": "(b) 0.244; (c) 0.494 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.244; (c) shown 0.4936 ≈ 0.494",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (test for a normal mean)",
+  "method_summary": "z-test with σ/√n.",
+  "original_answer": "z = 1.34, not significant",
+  "number_profile": {
+   "answer": "conclusion in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new device and sample",
+    "command_word": "Test",
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 20 hours and standard deviation 5 hours.\n\nAlex believes that the mean lifetime of the batteries is more than 20 hours.\n\nAlex took a random sample of 30 of these batteries and found that their mean lifetime was 108/5 hours.\n\n(d) Stating your hypotheses clearly and using a 5% level of significance, test Alex's belief.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 20, H₁: μ > 20; z = 1.75 > 1.6449 (p = 0.0398); reject H₀: evidence that the mean lifetime is more than 20 hours",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 20, H₁: μ > 20",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(20, 5²/30)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises: (108/5 − 20)/(5/√30) = 1.753 or finds P(X̄ > 108/5) = 0.0398",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "z = awrt 1.75 with cv 1.6449 (or p = awrt 0.040 compared with 0.05)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reject H₀: there is sufficient evidence to support Alex's belief (in context)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "σ/√n = 0.9129",
+     "z = 1.753",
+     "Compare with 1.6449"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Two-tailed critical value",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05d",
+     "code_result": "H₀: μ = 20, H₁: μ > 20; z = 1.75 > 1.6449 (p = 0.0398); reject H₀: evidence that the mean lifetime is more than 20 hours",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: μ=20, H1: μ>20; X̄~N(20, 25/30); z=(21.6-20)/(5/√30)=1.753; p=0.0398<0.05 (or crit value 1.645) so reject H0: evidence mean lifetime > 20",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new device and sample (not significant, as the original)",
+    "command_word": "Test",
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 15 hours and standard deviation 3 hours.\n\nAlex believes that the mean lifetime of the batteries is more than 15 hours.\n\nAlex took a random sample of 25 of these batteries and found that their mean lifetime was 79/5 hours.\n\n(d) Stating your hypotheses clearly and using a 5% level of significance, test Alex's belief.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 15, H₁: μ > 15; z = 1.33 < 1.6449 (p = 0.0912); do not reject H₀: insufficient evidence that the mean lifetime is more than 15 hours",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 15, H₁: μ > 15",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(15, 3²/25)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises: (79/5 − 15)/(3/√25) = 1.333 or finds P(X̄ > 79/5) = 0.0912",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "z = awrt 1.33 with cv 1.6449 (or p = awrt 0.091 compared with 0.05)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Do not reject H₀: there is insufficient evidence to support Alex's belief (in context)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "σ/√n = 0.6000",
+     "z = 1.333",
+     "Compare with 1.6449"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Two-tailed critical value",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05d",
+     "code_result": "H₀: μ = 15, H₁: μ > 15; z = 1.33 < 1.6449 (p = 0.0912); do not reject H₀: insufficient evidence that the mean lifetime is more than 15 hours",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: μ=15, H1: μ>15; z=(15.8-15)/(3/5)=1.333; p=0.0912>0.05 so do not reject H0: insufficient evidence mean > 15",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new device and sample",
+    "command_word": "Test",
+    "question_text": "The lifetime, L hours, of a battery has a normal distribution with mean 24 hours and standard deviation 6 hours.\n\nAlex believes that the mean lifetime of the batteries is more than 24 hours.\n\nAlex took a random sample of 16 of these batteries and found that their mean lifetime was 271/10 hours.\n\n(d) Stating your hypotheses clearly and using a 5% level of significance, test Alex's belief.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 24, H₁: μ > 24; z = 2.07 > 1.6449 (p = 0.0194); reject H₀: evidence that the mean lifetime is more than 24 hours",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 24, H₁: μ > 24",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(24, 6²/16)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises: (271/10 − 24)/(6/√16) = 2.067 or finds P(X̄ > 271/10) = 0.0194",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "z = awrt 2.07 with cv 1.6449 (or p = awrt 0.019 compared with 0.05)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reject H₀: there is sufficient evidence to support Alex's belief (in context)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "σ/√n = 1.5000",
+     "z = 2.067",
+     "Compare with 1.6449"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Two-tailed critical value",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q05_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q05d",
+     "code_result": "H₀: μ = 24, H₁: μ > 24; z = 2.07 > 1.6449 (p = 0.0194); reject H₀: evidence that the mean lifetime is more than 24 hours",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: μ=24, H1: μ>24; z=(27.1-24)/1.5=2.067; p=0.0194<0.05 so reject H0: evidence mean > 24",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.4",
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (variable acceleration, vectors)",
+  "method_summary": "Integrate v, find the displacement between two times, Pythagoras.",
+  "original_answer": "2√226 m",
+  "number_profile": {
+   "answer": "simplified surd a√b"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new velocity and times",
+    "command_word": "Find",
+    "question_text": "At time t seconds, where t > 0, a particle P moves in the x-y plane in such a way that its velocity v m s⁻¹ is given by\n\nv = 3t^(−1/2) i − 2t j\n\nWhen t = 1, P is at the point A and when t = 4, P is at the point B.\n\nFind the exact distance AB.\n\n(6)",
+    "figures": [],
+    "answer": "3√29 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates v with respect to t",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 6t^(1/2) i − t² j (+ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 4 and t = 1 into their r",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "t = 4: 12i − 16j; t = 1: 6i − 1j (+ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Finds the distance: √(6² + (−15)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "3√29",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = 6√t i − t² j + C",
+     "AB = (6)i + (−15)j",
+     "|AB| = √261 = 3√29"
+    ],
+    "common_errors": [
+     "Differentiating instead of integrating",
+     "Using velocities instead of positions",
+     "Not simplifying the surd"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q06_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q06",
+     "code_result": "3√29 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "AB = 3√29 (=√261 ≈ 16.2 m)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new velocity and times",
+    "command_word": "Find",
+    "question_text": "At time t seconds, where t > 0, a particle P moves in the x-y plane in such a way that its velocity v m s⁻¹ is given by\n\nv = 6t^(−1/2) i − 2t j\n\nWhen t = 1, P is at the point A and when t = 9, P is at the point B.\n\nFind the exact distance AB.\n\n(6)",
+    "figures": [],
+    "answer": "8√109 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates v with respect to t",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 12t^(1/2) i − t² j (+ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 9 and t = 1 into their r",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "t = 9: 36i − 81j; t = 1: 12i − 1j (+ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Finds the distance: √(24² + (−80)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "8√109",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = 12√t i − t² j + C",
+     "AB = (24)i + (−80)j",
+     "|AB| = √6976 = 8√109"
+    ],
+    "common_errors": [
+     "Differentiating instead of integrating",
+     "Using velocities instead of positions",
+     "Not simplifying the surd"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q06_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q06",
+     "code_result": "8√109 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "AB = 8√109 (=√6976 ≈ 83.5 m)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new velocity and times",
+    "command_word": "Find",
+    "question_text": "At time t seconds, where t > 0, a particle P moves in the x-y plane in such a way that its velocity v m s⁻¹ is given by\n\nv = 4t^(−1/2) i − 2t j\n\nWhen t = 1, P is at the point A and when t = 9, P is at the point B.\n\nFind the exact distance AB.\n\n(6)",
+    "figures": [],
+    "answer": "16√26 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates v with respect to t",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 8t^(1/2) i − t² j (+ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 9 and t = 1 into their r",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "t = 9: 24i − 81j; t = 1: 8i − 1j (+ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Finds the distance: √(16² + (−80)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "16√26",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = 8√t i − t² j + C",
+     "AB = (16)i + (−80)j",
+     "|AB| = √6656 = 16√26"
+    ],
+    "common_errors": [
+     "Differentiating instead of integrating",
+     "Using velocities instead of positions",
+     "Not simplifying the surd"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q06_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q06",
+     "code_result": "16√26 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "AB = 16√26 (=√6656 ≈ 81.6 m)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q07_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (friction, forces at an angle)",
+  "method_summary": "Resolve both ways, F = μR, N2L; push vs pull changes R.",
+  "original_answer": "0.396 m s⁻²; pushing increases R",
+  "number_profile": {
+   "answer": "3 s.f. acceleration; explanation"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new crate and force",
+    "command_word": null,
+    "question_text": "[Figure 1: crate of mass 25 kg on a horizontal floor, handle force 60 N at angle α above the horizontal]\n\nA wooden crate of mass 25 kg is pulled in a straight line along a rough horizontal floor using a handle attached to the crate.\n\nThe handle is inclined at an angle α to the floor, as shown in Figure 1, where tan α = 5/12\n\nThe tension in the handle is 60 N.\n\nThe coefficient of friction between the crate and the floor is 0.2\n\nThe crate is modelled as a particle and the handle is modelled as a light rod.\n\nUsing the model,\n\n(a) find the acceleration of the crate.\n\n(6)\n\nThe crate is now pushed along the same floor using the handle. The handle is again inclined at the same angle α to the floor, and the thrust in the handle is 60 N as shown in Figure 2 below.\n\n(b) Explain briefly why the acceleration of the crate would now be less than the acceleration of the crate found in part (a).\n\n(2)",
+    "figures": [
+     {
+      "type": "force_diagram",
+      "mass_kg": 25,
+      "force_N": 60,
+      "angle": "tan α = 5/12",
+      "direction": "above horizontal"
+     }
+    ],
+    "answer": "(a) 0.440 m s⁻² (or 0.44); (b) Pushing increases the normal reaction R (the vertical component of the thrust now acts downwards), so the maximum friction μR increases and the acceleration is less",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolves vertically",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) R + 60 sin α = 25g, R = 221.92",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolves horizontally (N2L)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 60 cos α − F = 25a",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(a) F = 0.2R",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) a = awrt 0.440 or 0.44 m s⁻²",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) Pushing increases R which increases the (maximum) friction",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) The resultant force is less so the acceleration is less",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin α = 5/13, cos α = 12/13",
+     "R = 221.923 N",
+     "F = 44.385 N",
+     "a = (55.385 − 44.385)/25 = 0.4400"
+    ],
+    "common_errors": [
+     "Using R = mg (ignoring the vertical component)",
+     "Sign of the vertical component wrong",
+     "(b) not mentioning the normal reaction"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q07_U01_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q07",
+     "code_result": "(a) 0.440 m s⁻² (or 0.44); (b) Pushing increases the normal reaction R (the vertical component of the thrust now acts downwards), so the maximum friction μR increases and the acceleration is less",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 0.44 m s⁻²; (b) pushing: vertical component of thrust acts downward so R is larger, friction is larger, horizontal driving component unchanged -> smaller acceleration",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new crate and force",
+    "command_word": null,
+    "question_text": "[Figure 1: crate of mass 30 kg on a horizontal floor, handle force 80 N at angle α above the horizontal]\n\nA wooden crate of mass 30 kg is pulled in a straight line along a rough horizontal floor using a handle attached to the crate.\n\nThe handle is inclined at an angle α to the floor, as shown in Figure 1, where tan α = 3/4\n\nThe tension in the handle is 80 N.\n\nThe coefficient of friction between the crate and the floor is 0.25\n\nThe crate is modelled as a particle and the handle is modelled as a light rod.\n\nUsing the model,\n\n(a) find the acceleration of the crate.\n\n(6)\n\nThe crate is now pushed along the same floor using the handle. The handle is again inclined at the same angle α to the floor, and the thrust in the handle is 80 N as shown in Figure 2 below.\n\n(b) Explain briefly why the acceleration of the crate would now be less than the acceleration of the crate found in part (a).\n\n(2)",
+    "figures": [
+     {
+      "type": "force_diagram",
+      "mass_kg": 30,
+      "force_N": 80,
+      "angle": "tan α = 3/4",
+      "direction": "above horizontal"
+     }
+    ],
+    "answer": "(a) 0.0833 m s⁻² (or 0.083); (b) Pushing increases the normal reaction R (the vertical component of the thrust now acts downwards), so the maximum friction μR increases and the acceleration is less",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolves vertically",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) R + 80 sin α = 30g, R = 246.00",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolves horizontally (N2L)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 80 cos α − F = 30a",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(a) F = 0.25R",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) a = awrt 0.0833 or 0.083 m s⁻²",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) Pushing increases R which increases the (maximum) friction",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) The resultant force is less so the acceleration is less",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin α = 3/5, cos α = 4/5",
+     "R = 246.000 N",
+     "F = 61.500 N",
+     "a = (64.000 − 61.500)/30 = 0.0833"
+    ],
+    "common_errors": [
+     "Using R = mg (ignoring the vertical component)",
+     "Sign of the vertical component wrong",
+     "(b) not mentioning the normal reaction"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q07_U01_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q07",
+     "code_result": "(a) 0.0833 m s⁻² (or 0.083); (b) Pushing increases the normal reaction R (the vertical component of the thrust now acts downwards), so the maximum friction μR increases and the acceleration is less",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 1/12 ≈ 0.0833 m s⁻²; (b) thrust's vertical component acts down, so R larger, friction larger, same horizontal driving component so smaller acceleration",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new crate and force (flipped: pushed first, then pulled)",
+    "command_word": null,
+    "question_text": "[Figure 1: crate of mass 15 kg on a horizontal floor, handle force 50 N at angle α above the horizontal]\n\nA wooden crate of mass 15 kg is pushed in a straight line along a rough horizontal floor using a handle attached to the crate.\n\nThe handle is inclined at an angle α to the floor, as shown in Figure 1, where tan α = 5/12\n\nThe thrust in the handle is 50 N.\n\nThe coefficient of friction between the crate and the floor is 0.15\n\nThe crate is modelled as a particle and the handle is modelled as a light rod.\n\nUsing the model,\n\n(a) find the acceleration of the crate.\n\n(6)\n\nThe crate is now pulled along the same floor using the handle. The handle is again inclined at the same angle α to the floor, and the tension in the handle is 50 N as shown in Figure 2 below.\n\n(b) Explain briefly why the acceleration of the crate would now be greater than the acceleration of the crate found in part (a).\n\n(2)",
+    "figures": [
+     {
+      "type": "force_diagram",
+      "mass_kg": 15,
+      "force_N": 50,
+      "angle": "tan α = 5/12",
+      "direction": "below horizontal (pushing)"
+     }
+    ],
+    "answer": "(a) 1.41 m s⁻² (or 1.4); (b) Pulling decreases the normal reaction R (the vertical component of the tension now acts upwards), so the friction μR decreases and the acceleration is greater",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolves vertically",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) R − 50 sin α = 15g, R = 166.23",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolves horizontally (N2L)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 50 cos α − F = 15a",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(a) F = 0.15R",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) a = awrt 1.41 or 1.4 m s⁻²",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) Pulling decreases R which decreases the (maximum) friction",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) The resultant force is greater so the acceleration is greater",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin α = 5/13, cos α = 12/13",
+     "R = 166.231 N",
+     "F = 24.935 N",
+     "a = (46.154 − 24.935)/15 = 1.4146"
+    ],
+    "common_errors": [
+     "Using R = mg (ignoring the vertical component)",
+     "Sign of the vertical component wrong",
+     "(b) not mentioning the normal reaction"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q07_U01_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q07",
+     "code_result": "(a) 1.41 m s⁻² (or 1.4); (b) Pulling decreases the normal reaction R (the vertical component of the tension now acts upwards), so the friction μR decreases and the acceleration is greater",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 1.42 m s⁻² (1.418); (b) when pulled, vertical component of tension acts upward so R smaller, friction smaller, same horizontal component so greater acceleration",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
+     "facts_checked": [],
+     "notes": "Blind checker arithmetic slip (1.42 vs awrt 1.41); shadow fine."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q08_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3",
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (constant acceleration vectors)",
+  "method_summary": "r = ut + ½at²; v = u + at; north east means equal positive components.",
+  "original_answer": "2.5; t = 2.5 s",
+  "number_profile": {
+   "answer": "given magnitude; time"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new motion",
+    "command_word": null,
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively and position vectors are given relative to the fixed point O.]\n\nA particle P moves with constant acceleration.\n\nAt time t = 0, the particle is at O and is moving with velocity (1i + 2j) m s⁻¹\n\nAt time t = 5 seconds, P is at the point A with position vector (20i − 10j) m.\n\n(a) Show that the magnitude of the acceleration of P is 2 m s⁻²\n\n(4)\n\nAt the instant when P leaves the point A, the acceleration of P changes so that P now moves with constant acceleration (3i + 9.5j) m s⁻²\n\nAt the instant when P reaches the point B, the direction of motion of P is north east.\n\n(b) Find the time it takes for P to travel from A to B.\n\n(4)",
+    "figures": [],
+    "answer": "(a) a = (1.2i − 1.6j), |a| = 2; (b) 2 s",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses r = ut + ½at²: (20i − 10j) = 5(1i + 2j) + ½a(5)²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) a = (1.2i − 1.6j)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Finds the magnitude: √(a₁² + a₂²)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) 2 m s⁻²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses v = u + at to find the velocity at A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) v_A = (7i − 6j)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Velocity at B: (7i − 6j) + t(3i + 9.5j); equates the i and j components (north east)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) t = 2 s",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = (1.2i − 1.6j)",
+     "v_A = (7i − 6j)",
+     "7 + 3t = −6 + 9.5t",
+     "t = 2"
+    ],
+    "common_errors": [
+     "Using the position vector of A as the velocity",
+     "Equating components of position rather than velocity"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q08_U01_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q08",
+     "code_result": "(a) a = (1.2i − 1.6j), |a| = 2; (b) 2 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) a=(1.2i-1.6j), |a|=2; (b) 2 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new motion",
+    "command_word": null,
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively and position vectors are given relative to the fixed point O.]\n\nA particle P moves with constant acceleration.\n\nAt time t = 0, the particle is at O and is moving with velocity (−1i + 2j) m s⁻¹\n\nAt time t = 2 seconds, P is at the point A with position vector (4i − 4j) m.\n\n(a) Show that the magnitude of the acceleration of P is 5 m s⁻²\n\n(4)\n\nAt the instant when P leaves the point A, the acceleration of P changes so that P now moves with constant acceleration (1.25i + 4j) m s⁻²\n\nAt the instant when P reaches the point B, the direction of motion of P is north east.\n\n(b) Find the time it takes for P to travel from A to B.\n\n(4)",
+    "figures": [],
+    "answer": "(a) a = (3i − 4j), |a| = 5; (b) 4 s",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses r = ut + ½at²: (4i − 4j) = 2(−1i + 2j) + ½a(2)²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) a = (3i − 4j)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Finds the magnitude: √(a₁² + a₂²)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) 5 m s⁻²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses v = u + at to find the velocity at A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) v_A = (5i − 6j)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Velocity at B: (5i − 6j) + t(1.25i + 4j); equates the i and j components (north east)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) t = 4 s",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = (3i − 4j)",
+     "v_A = (5i − 6j)",
+     "5 + 1.25t = −6 + 4t",
+     "t = 4"
+    ],
+    "common_errors": [
+     "Using the position vector of A as the velocity",
+     "Equating components of position rather than velocity"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q08_U01_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q08",
+     "code_result": "(a) a = (3i − 4j), |a| = 5; (b) 4 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) a=(3i-4j), |a|=5; (b) 4 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new motion",
+    "command_word": null,
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively and position vectors are given relative to the fixed point O.]\n\nA particle P moves with constant acceleration.\n\nAt time t = 0, the particle is at O and is moving with velocity (2i − 1j) m s⁻¹\n\nAt time t = 5 seconds, P is at the point A with position vector (25i − 25j) m.\n\n(a) Show that the magnitude of the acceleration of P is 2 m s⁻²\n\n(4)\n\nAt the instant when P leaves the point A, the acceleration of P changes so that P now moves with constant acceleration (3i + 6.4j) m s⁻²\n\nAt the instant when P reaches the point B, the direction of motion of P is north east.\n\n(b) Find the time it takes for P to travel from A to B.\n\n(4)",
+    "figures": [],
+    "answer": "(a) a = (1.2i − 1.6j), |a| = 2; (b) 5 s",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses r = ut + ½at²: (25i − 25j) = 5(2i − 1j) + ½a(5)²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) a = (1.2i − 1.6j)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Finds the magnitude: √(a₁² + a₂²)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) 2 m s⁻²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses v = u + at to find the velocity at A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) v_A = (8i − 9j)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Velocity at B: (8i − 9j) + t(3i + 6.4j); equates the i and j components (north east)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) t = 5 s",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = (1.2i − 1.6j)",
+     "v_A = (8i − 9j)",
+     "8 + 3t = −9 + 6.4t",
+     "t = 5"
+    ],
+    "common_errors": [
+     "Using the position vector of A as the velocity",
+     "Equating components of position rather than velocity"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q08_U01_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q08",
+     "code_result": "(a) a = (1.2i − 1.6j), |a| = 2; (b) 5 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) a=(1.2i-1.6j), |a|=2; (b) 5 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q09_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2"
+  ],
+  "question_type": "mechanics (moments)",
+  "method_summary": "Moments about A.",
+  "original_answer": "5Mg(3x + a)/(6a)",
+  "number_profile": {
+   "answer": "given expression"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new plank",
+    "command_word": "Show that",
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 2M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 4/3, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\n(a) Using the model, show that the tension in the rope is 5Mg(2x + a)/(8a)\n\n(3)",
+    "figures": [
+     {
+      "type": "plank_rope",
+      "tan_alpha": "4/3"
+     }
+    ],
+    "answer": "5Mg(2x + a)/(8a)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or another complete method)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T × 2a sin α = Mga + 2Mgx",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "Uses sin α = 4/5 to get T = 5Mg(2x + a)/(8a)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A remove the wall force",
+     "sin α = 4/5",
+     "T = 5Mg(2x + a)/(8a)"
+    ],
+    "common_errors": [
+     "Using cos α instead of sin α",
+     "Missing the weight of the plank"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09a",
+     "code_result": "5Mg(2x + a)/(8a)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plank",
+    "command_word": "Show that",
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 4M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 3/4, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\n(a) Using the model, show that the tension in the rope is 5Mg(4x + a)/(6a)\n\n(3)",
+    "figures": [
+     {
+      "type": "plank_rope",
+      "tan_alpha": "3/4"
+     }
+    ],
+    "answer": "5Mg(4x + a)/(6a)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or another complete method)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T × 2a sin α = Mga + 4Mgx",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "Uses sin α = 3/5 to get T = 5Mg(4x + a)/(6a)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A remove the wall force",
+     "sin α = 3/5",
+     "T = 5Mg(4x + a)/(6a)"
+    ],
+    "common_errors": [
+     "Using cos α instead of sin α",
+     "Missing the weight of the plank"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09a",
+     "code_result": "5Mg(4x + a)/(6a)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plank",
+    "command_word": "Show that",
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 3M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 5/12, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\n(a) Using the model, show that the tension in the rope is 13Mg(3x + a)/(10a)\n\n(3)",
+    "figures": [
+     {
+      "type": "plank_rope",
+      "tan_alpha": "5/12"
+     }
+    ],
+    "answer": "13Mg(3x + a)/(10a)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or another complete method)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T × 2a sin α = Mga + 3Mgx",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "Uses sin α = 5/13 to get T = 13Mg(3x + a)/(10a)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A remove the wall force",
+     "sin α = 5/13",
+     "T = 13Mg(3x + a)/(10a)"
+    ],
+    "common_errors": [
+     "Using cos α instead of sin α",
+     "Missing the weight of the plank"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09a",
+     "code_result": "13Mg(3x + a)/(10a)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q09_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (moments and resolving)",
+  "method_summary": "Horizontal resolution gives x; vertical gives Y; tan β = Y/X.",
+  "original_answer": "x = 2a/3; tan β = 5/4",
+  "number_profile": {
+   "answer": "fractions of a; fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new plank",
+    "command_word": null,
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 2M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 4/3, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\nThe tension in the rope is 5Mg(2x + a)/(8a)\n\nThe magnitude of the horizontal component of the force exerted on the plank at A by the wall is (3/4)Mg.\n\n(b) Find x in terms of a.\n\n(2)\n\nThe force exerted on the plank at A by the wall acts in a direction which makes an angle β with the horizontal.\n\n(c) Find the value of tan β\n\n(5)",
+    "figures": [
+     {
+      "type": "plank_rope",
+      "tan_alpha": "4/3"
+     }
+    ],
+    "answer": "(b) x = (1/2)a; (c) tan β = 8/3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) T cos α = (3/4)Mg (horizontal resolution) with their T",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) x = (1/2)a",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Resolves vertically (or moments about B)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) Y + T sin α = 3Mg",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Y = 2Mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) tan β = Y/X",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) tan β = 8/3",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "T = (5/4)Mg",
+     "x = (1/2)a",
+     "Y = 3Mg − 1Mg = 2Mg",
+     "tan β = 2/3/4 = 8/3"
+    ],
+    "common_errors": [
+     "Algebra slips giving a dimensionally wrong x",
+     "Using X/Y for tan β"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U02_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09bc",
+     "code_result": "(b) x = (1/2)a; (c) tan β = 8/3",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) x=a/2; (c) tanβ=8/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plank",
+    "command_word": null,
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 4M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 3/4, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\nThe tension in the rope is 5Mg(4x + a)/(6a)\n\nThe magnitude of the horizontal component of the force exerted on the plank at A by the wall is (8/3)Mg.\n\n(b) Find x in terms of a.\n\n(2)\n\nThe force exerted on the plank at A by the wall acts in a direction which makes an angle β with the horizontal.\n\n(c) Find the value of tan β\n\n(5)",
+    "figures": [
+     {
+      "type": "plank_rope",
+      "tan_alpha": "3/4"
+     }
+    ],
+    "answer": "(b) x = (3/4)a; (c) tan β = 9/8",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) T cos α = (8/3)Mg (horizontal resolution) with their T",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) x = (3/4)a",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Resolves vertically (or moments about B)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) Y + T sin α = 5Mg",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Y = 3Mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) tan β = Y/X",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) tan β = 9/8",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "T = (10/3)Mg",
+     "x = (3/4)a",
+     "Y = 5Mg − 2Mg = 3Mg",
+     "tan β = 3/8/3 = 9/8"
+    ],
+    "common_errors": [
+     "Algebra slips giving a dimensionally wrong x",
+     "Using X/Y for tan β"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U02_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09bc",
+     "code_result": "(b) x = (3/4)a; (c) tan β = 9/8",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) x=3a/4; (c) tanβ=9/8",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plank",
+    "command_word": null,
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 3M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 5/12, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\nThe tension in the rope is 13Mg(3x + a)/(10a)\n\nThe magnitude of the horizontal component of the force exerted on the plank at A by the wall is 3Mg.\n\n(b) Find x in terms of a.\n\n(2)\n\nThe force exerted on the plank at A by the wall acts in a direction which makes an angle β with the horizontal.\n\n(c) Find the value of tan β\n\n(5)",
+    "figures": [
+     {
+      "type": "plank_rope",
+      "tan_alpha": "5/12"
+     }
+    ],
+    "answer": "(b) x = (1/2)a; (c) tan β = 11/12",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) T cos α = 3Mg (horizontal resolution) with their T",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) x = (1/2)a",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Resolves vertically (or moments about B)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) Y + T sin α = 4Mg",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Y = (11/4)Mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) tan β = Y/X",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) tan β = 11/12",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "T = (13/4)Mg",
+     "x = (1/2)a",
+     "Y = 4Mg − (5/4)Mg = (11/4)Mg",
+     "tan β = 11/4/3 = 11/12"
+    ],
+    "common_errors": [
+     "Algebra slips giving a dimensionally wrong x",
+     "Using X/Y for tan β"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U02_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09bc",
+     "code_result": "(b) x = (1/2)a; (c) tan β = 11/12",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) x=a/2; (c) tanβ=11/12",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q09_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1",
+   "EDX_MATH_MECH_FORCES_8.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (limiting tension)",
+  "method_summary": "T ≤ limit gives an inequality in x.",
+  "original_answer": "x ≤ 5a/3",
+  "number_profile": {
+   "answer": "x ≤ fraction × a"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new plank",
+    "command_word": "Explain",
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 2M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 4/3, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\nThe tension in the rope is 5Mg(2x + a)/(8a)\n\nThe rope will break if the tension in it exceeds 2Mg.\n\n(d) Explain how this will restrict the possible positions of P. You must justify your answer carefully.\n\n(3)",
+    "figures": [],
+    "answer": "5Mg(2x + a)/(8a) ≤ 2Mg ⇒ x ≤ (11/10)a, so P must be no more than (11/10)a from A (it cannot be between (11/10)a and 2a from A)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sets 5Mg(2x + a)/(8a) ≤ 2Mg and solves for x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x ≤ (11/10)a",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Explains that P cannot be more than (11/10)a from A (as (11/10)a < 2a)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(2x + a) ≤ (16/5)a",
+     "x ≤ (11/10)a"
+    ],
+    "common_errors": [
+     "Wrong inequality direction",
+     "Not relating the result to the length of the plank"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U03_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09d",
+     "code_result": "5Mg(2x + a)/(8a) ≤ 2Mg ⇒ x ≤ (11/10)a, so P must be no more than (11/10)a from A (it cannot be between (11/10)a and 2a from A)",
+     "number_profile_match": true,
+     "blind_solve_answer": "T≤2Mg -> 5(2x+a)≤16a -> x≤11a/10; T increases with x so P must be within 1.1a of A (0<x≤11a/10)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plank",
+    "command_word": "Explain",
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 4M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 3/4, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\nThe tension in the rope is 5Mg(4x + a)/(6a)\n\nThe rope will break if the tension in it exceeds 6Mg.\n\n(d) Explain how this will restrict the possible positions of P. You must justify your answer carefully.\n\n(3)",
+    "figures": [],
+    "answer": "5Mg(4x + a)/(6a) ≤ 6Mg ⇒ x ≤ (31/20)a, so P must be no more than (31/20)a from A (it cannot be between (31/20)a and 2a from A)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sets 5Mg(4x + a)/(6a) ≤ 6Mg and solves for x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x ≤ (31/20)a",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Explains that P cannot be more than (31/20)a from A (as (31/20)a < 2a)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(4x + a) ≤ (36/5)a",
+     "x ≤ (31/20)a"
+    ],
+    "common_errors": [
+     "Wrong inequality direction",
+     "Not relating the result to the length of the plank"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U03_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09d",
+     "code_result": "5Mg(4x + a)/(6a) ≤ 6Mg ⇒ x ≤ (31/20)a, so P must be no more than (31/20)a from A (it cannot be between (31/20)a and 2a from A)",
+     "number_profile_match": true,
+     "blind_solve_answer": "T≤6Mg -> 5(4x+a)≤36a -> x≤31a/20; P must be within 1.55a of A",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plank",
+    "command_word": "Explain",
+    "question_text": "[Figure 3: horizontal plank AB with end A against a vertical wall; rope from B to C on the wall above A, at angle α to the plank; block P on the plank, AP = x]\n\nA plank, AB, of mass M and length 2a, rests with its end A against a rough vertical wall.\n\nThe plank is held in a horizontal position by a rope. One end of the rope is attached to the plank at B and the other end is attached to the wall at the point C, which is vertically above A.\n\nA small block of mass 3M is placed on the plank at the point P, where AP = x.\n\nThe plank is in equilibrium in a vertical plane which is perpendicular to the wall.\n\nThe angle between the rope and the plank is α, where tan α = 5/12, as shown in Figure 3.\n\nThe plank is modelled as a uniform rod, the block is modelled as a particle and the rope is modelled as a light inextensible string.\n\nThe tension in the rope is 13Mg(3x + a)/(10a)\n\nThe rope will break if the tension in it exceeds 4Mg.\n\n(d) Explain how this will restrict the possible positions of P. You must justify your answer carefully.\n\n(3)",
+    "figures": [],
+    "answer": "13Mg(3x + a)/(10a) ≤ 4Mg ⇒ x ≤ (9/13)a, so P must be no more than (9/13)a from A (it cannot be between (9/13)a and 2a from A)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sets 13Mg(3x + a)/(10a) ≤ 4Mg and solves for x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x ≤ (9/13)a",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Explains that P cannot be more than (9/13)a from A (as (9/13)a < 2a)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(3x + a) ≤ (40/13)a",
+     "x ≤ (9/13)a"
+    ],
+    "common_errors": [
+     "Wrong inequality direction",
+     "Not relating the result to the length of the plank"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q09_U03_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q09d",
+     "code_result": "13Mg(3x + a)/(10a) ≤ 4Mg ⇒ x ≤ (9/13)a, so P must be no more than (9/13)a from A (it cannot be between (9/13)a and 2a from A)",
+     "number_profile_match": true,
+     "blind_solve_answer": "T≤4Mg -> 13(3x+a)≤40a -> x≤9a/13; P must be within 9a/13 (≈0.69a) of A",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q10_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (projectiles, maximum height)",
+  "method_summary": "v² = u² + 2as vertically to the top.",
+  "original_answer": "U² = 2g/sin²α",
+  "number_profile": {
+   "answer": "given"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new heights",
+    "command_word": "Show that",
+    "question_text": "[Figure 4: ball thrown from A, 2.2 m above horizontal ground, with speed U at angle α above the horizontal; target T]\n\nA girl throws a ball at a target. At the instant when the ball leaves her hand at the point A, the ball is 2.2 m above horizontal ground and is moving with speed U at an angle α above the horizontal.\n\nIn the subsequent motion, the highest point reached by the ball is 3.7 m above the ground.\n\nThe target is modelled as being the point T, as shown in Figure 4.\n\nThe ball is modelled as a particle moving freely under gravity.\n\nUsing the model,\n\n(a) show that U² = 3g/sin²α\n\n(2)",
+    "figures": [],
+    "answer": "U² = 3g/sin²α",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Vertical motion to the top: 0² = (U sin α)² − 2g × 1.5",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "U² = 3g/sin²α",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v² = u² + 2as vertically, s = 1.5",
+     "U² sin²α = 3g"
+    ],
+    "common_errors": [
+     "Using s = 3.7 (from the ground)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q10_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q10a",
+     "code_result": "U² = 3g/sin²α",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new heights",
+    "command_word": "Show that",
+    "question_text": "[Figure 4: ball thrown from A, 2 m above horizontal ground, with speed U at angle α above the horizontal; target T]\n\nA girl throws a ball at a target. At the instant when the ball leaves her hand at the point A, the ball is 2 m above horizontal ground and is moving with speed U at an angle α above the horizontal.\n\nIn the subsequent motion, the highest point reached by the ball is 4 m above the ground.\n\nThe target is modelled as being the point T, as shown in Figure 4.\n\nThe ball is modelled as a particle moving freely under gravity.\n\nUsing the model,\n\n(a) show that U² = 4g/sin²α\n\n(2)",
+    "figures": [],
+    "answer": "U² = 4g/sin²α",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Vertical motion to the top: 0² = (U sin α)² − 2g × 2",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "U² = 4g/sin²α",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v² = u² + 2as vertically, s = 2",
+     "U² sin²α = 4g"
+    ],
+    "common_errors": [
+     "Using s = 4 (from the ground)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q10_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q10a",
+     "code_result": "U² = 4g/sin²α",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new heights",
+    "command_word": "Show that",
+    "question_text": "[Figure 4: ball thrown from A, 1.6 m above horizontal ground, with speed U at angle α above the horizontal; target T]\n\nA girl throws a ball at a target. At the instant when the ball leaves her hand at the point A, the ball is 1.6 m above horizontal ground and is moving with speed U at an angle α above the horizontal.\n\nIn the subsequent motion, the highest point reached by the ball is 2.85 m above the ground.\n\nThe target is modelled as being the point T, as shown in Figure 4.\n\nThe ball is modelled as a particle moving freely under gravity.\n\nUsing the model,\n\n(a) show that U² = 2.5g/sin²α\n\n(2)",
+    "figures": [],
+    "answer": "U² = 2.5g/sin²α",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Vertical motion to the top: 0² = (U sin α)² − 2g × 1.25",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "U² = 2.5g/sin²α",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v² = u² + 2as vertically, s = 1.25",
+     "U² sin²α = 2.5g"
+    ],
+    "common_errors": [
+     "Using s = 2.85 (from the ground)"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q10_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q10a",
+     "code_result": "U² = 2.5g/sin²α",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2018_JUNE_03_Q10_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 13,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.5"
+  ],
+  "question_type": "mechanics (projectiles, hitting a target)",
+  "method_summary": "Eliminate t, substitute U², quadratic in tan α; then time.",
+  "original_answer": "α = 14°, t = 1.13 s",
+  "number_profile": {
+   "answer": "angle, 3 s.f. time"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new heights and target",
+    "command_word": null,
+    "question_text": "[Figure 4: ball thrown from A, 2.2 m above horizontal ground, with speed U at angle α above the horizontal; target T]\n\nA girl throws a ball at a target. At the instant when the ball leaves her hand at the point A, the ball is 2.2 m above horizontal ground and is moving with speed U at an angle α above the horizontal.\n\nIn the subsequent motion, the highest point reached by the ball is 3.7 m above the ground.\n\nThe target is modelled as being the point T, as shown in Figure 4.\n\nThe ball is modelled as a particle moving freely under gravity.\n\nUsing the model,\n\nU² = 3g/sin²α\n\nThe point T is at a horizontal distance of 18 m from A and is at a height of 0.76 m above the ground. The ball reaches T without hitting the ground.\n\n(b) Find the size of the angle α\n\n(9)\n\n(c) State one limitation of the model that could affect your answer to part (b).\n\n(1)\n\n(d) Find the time taken for the ball to travel from A to T.\n\n(3)",
+    "figures": [
+     {
+      "type": "projectile",
+      "launch_height": 2.2,
+      "max_height": 3.7,
+      "target": [
+       18,
+       0.76
+      ]
+     }
+    ],
+    "answer": "(b) α = 21.8° (tan α = 0.4); (c) eg air resistance is ignored / the ball is not a particle; (d) 1.33 s",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Horizontal motion: s = ut",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 18 = Ut cos α",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical motion: s = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) −1.44 = Ut sin α − ½gt²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Eliminates t",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) −1.44 = 18 tan α − g×324/(2U²cos²α)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Substitutes for U² to get a quadratic in tan α: 54tan²α − 18tan α − 1.44 = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) tan α = 0.4 (rejecting the negative root)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) α = awrt 22° (21.8°)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) eg air resistance; the ball has size (not a particle); spin; the target is not a point",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Finds U using their α: U = √(3g)/sin α = 14.60",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses 18 = Ut cos α",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) t = awrt 1.33 s (or 1.3)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Vertical displacement A to T = −1.44 m",
+     "54tan²α − 18tan α − 1.44 = 0",
+     "tan α = 0.4, α = 21.80°",
+     "U = 14.600, t = 1.328"
+    ],
+    "common_errors": [
+     "Using +1.44 or the height 0.76 for the displacement",
+     "Sign errors forming the quadratic",
+     "Keeping the negative root"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q10_U02_S1",
+    "marks": 13,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q10bcd",
+     "code_result": "(b) α = 21.8° (tan α = 0.4); (c) eg air resistance is ignored / the ball is not a particle; (d) 1.33 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) α=21.8°; (c) air resistance/wind ignored (or ball modelled as particle); (d) 1.33 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "13/13",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new heights and target",
+    "command_word": null,
+    "question_text": "[Figure 4: ball thrown from A, 2 m above horizontal ground, with speed U at angle α above the horizontal; target T]\n\nA girl throws a ball at a target. At the instant when the ball leaves her hand at the point A, the ball is 2 m above horizontal ground and is moving with speed U at an angle α above the horizontal.\n\nIn the subsequent motion, the highest point reached by the ball is 4 m above the ground.\n\nThe target is modelled as being the point T, as shown in Figure 4.\n\nThe ball is modelled as a particle moving freely under gravity.\n\nUsing the model,\n\nU² = 4g/sin²α\n\nThe point T is at a horizontal distance of 20 m from A and is at a height of 0.875 m above the ground. The ball reaches T without hitting the ground.\n\n(b) Find the size of the angle α\n\n(9)\n\n(c) State one limitation of the model that could affect your answer to part (b).\n\n(1)\n\n(d) Find the time taken for the ball to travel from A to T.\n\n(3)",
+    "figures": [
+     {
+      "type": "projectile",
+      "launch_height": 2.0,
+      "max_height": 4.0,
+      "target": [
+       20,
+       0.875
+      ]
+     }
+    ],
+    "answer": "(b) α = 24.2° (tan α = 0.45); (c) eg air resistance is ignored / the ball is not a particle; (d) 1.44 s",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Horizontal motion: s = ut",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 20 = Ut cos α",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical motion: s = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) −1.125 = Ut sin α − ½gt²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Eliminates t",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) −1.125 = 20 tan α − g×400/(2U²cos²α)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Substitutes for U² to get a quadratic in tan α: 50tan²α − 20tan α − 1.125 = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) tan α = 0.45 (rejecting the negative root)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) α = awrt 24° (24.2°)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) eg air resistance; the ball has size (not a particle); spin; the target is not a point",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Finds U using their α: U = √(4g)/sin α = 15.26",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses 20 = Ut cos α",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) t = awrt 1.44 s (or 1.4)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Vertical displacement A to T = −1.125 m",
+     "50tan²α − 20tan α − 1.125 = 0",
+     "tan α = 0.45, α = 24.23°",
+     "U = 15.257, t = 1.437"
+    ],
+    "common_errors": [
+     "Using +1.125 or the height 0.875 for the displacement",
+     "Sign errors forming the quadratic",
+     "Keeping the negative root"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q10_U02_S2",
+    "marks": 13,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q10bcd",
+     "code_result": "(b) α = 24.2° (tan α = 0.45); (c) eg air resistance is ignored / the ball is not a particle; (d) 1.44 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) α=24.2°; (c) air resistance/wind ignored; ball modelled as particle; (d) 1.44 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "13/13",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new heights and target",
+    "command_word": null,
+    "question_text": "[Figure 4: ball thrown from A, 1.6 m above horizontal ground, with speed U at angle α above the horizontal; target T]\n\nA girl throws a ball at a target. At the instant when the ball leaves her hand at the point A, the ball is 1.6 m above horizontal ground and is moving with speed U at an angle α above the horizontal.\n\nIn the subsequent motion, the highest point reached by the ball is 2.85 m above the ground.\n\nThe target is modelled as being the point T, as shown in Figure 4.\n\nThe ball is modelled as a particle moving freely under gravity.\n\nUsing the model,\n\nU² = 2.5g/sin²α\n\nThe point T is at a horizontal distance of 12 m from A and is at a height of 0.4 m above the ground. The ball reaches T without hitting the ground.\n\n(b) Find the size of the angle α\n\n(9)\n\n(c) State one limitation of the model that could affect your answer to part (b).\n\n(1)\n\n(d) Find the time taken for the ball to travel from A to T.\n\n(3)",
+    "figures": [
+     {
+      "type": "projectile",
+      "launch_height": 1.6,
+      "max_height": 2.85,
+      "target": [
+       12,
+       0.4
+      ]
+     }
+    ],
+    "answer": "(b) α = 26.6° (tan α = 0.5); (c) eg air resistance is ignored / the ball is not a particle; (d) 1.21 s",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Horizontal motion: s = ut",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 12 = Ut cos α",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical motion: s = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) −1.2 = Ut sin α − ½gt²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Eliminates t",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) −1.2 = 12 tan α − g×144/(2U²cos²α)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Substitutes for U² to get a quadratic in tan α: (144/5)tan²α − 12tan α − 1.2 = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) tan α = 0.5 (rejecting the negative root)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) α = awrt 27° (26.6°)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) eg air resistance; the ball has size (not a particle); spin; the target is not a point",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Finds U using their α: U = √(2.5g)/sin α = 11.07",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses 12 = Ut cos α",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) t = awrt 1.21 s (or 1.2)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Vertical displacement A to T = −1.2 m",
+     "(144/5)tan²α − 12tan α − 1.2 = 0",
+     "tan α = 0.5, α = 26.57°",
+     "U = 11.068, t = 1.212"
+    ],
+    "common_errors": [
+     "Using +1.2 or the height 0.4 for the displacement",
+     "Sign errors forming the quadratic",
+     "Keeping the negative root"
+    ],
+    "shadow_id": "EDX_9MA0_2018_JUNE_03_Q10_U02_S3",
+    "marks": 13,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2018_june_03.py::q10bcd",
+     "code_result": "(b) α = 26.6° (tan α = 0.5); (c) eg air resistance is ignored / the ball is not a particle; (d) 1.21 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) α=26.6°; (c) air resistance/wind ignored; ball modelled as particle; (d) 1.21 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "13/13",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ }
+]

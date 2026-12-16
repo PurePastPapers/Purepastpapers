@@ -1,0 +1,1179 @@
+[
+ {
+  "original_question_id": "AQA_8300_2025_JUNE_2H_Q13_U01",
+  "subject_id": "AQA_GCSE_MATH_8300",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "2H",
+  "question_type": "maths calculation",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "AQA_GCSE_MATH_R11"
+  ],
+  "crossover_spec_points": [
+   "AQA_GCSE_MATH_N2"
+  ],
+  "method_summary": "Time = distance ÷ speed for the one-speed driver; for the two-speed driver find the time for each leg (remaining distance = total − first leg) and add; compare the two times in the same units and name who is quicker.",
+  "original_solution": "Emma 154 ÷ 56 = 2.75 h (2 h 45 min). Chan 85 ÷ 50 = 1.7 h, (154 − 85) ÷ 60 = 1.15 h, total 2.85 h (2 h 51 min). Emma takes less time.",
+  "number_profile": {
+   "givens": "integers (distances, speeds)",
+   "working": "times are terminating decimals to 2 d.p. that convert to whole minutes; one leg time looks like an hours-minutes trap",
+   "answer": "a name, with two comparable times",
+   "negatives": false,
+   "rounding": "only in the average-speed route (non-integer average speed)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8300_2025_JUNE_2H_Q13_U01_S1",
+    "variation": "new numbers and context, information order changed (fast leg first), the two-speed driver now wins",
+    "marks": 4,
+    "command_word": "Show working to support your answer",
+    "question_text": "Priya and Tom each drive 185 miles from Leeds to Bristol.\n\nPriya drives the whole way at an average speed of 50 miles per hour.\n\nTom drives\n    129 miles at an average speed of 60 miles per hour\n    and then\n    the rest of the way at an average speed of 40 miles per hour.\n\nWho takes **less** time, Priya or Tom?\nShow working to support your answer.\n[4 marks]\n\nAnswer ______",
+    "figures": [],
+    "answer": "Tom (Priya 3.7 h = 3 h 42 min, Tom 3.55 h = 3 h 33 min)",
+    "mark_scheme": [
+     {
+      "mark": "Alt 1: compares total times",
+      "criterion": "",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "185 ÷ 50 or 3.7 or 3 h 42 min",
+      "accept": [
+       "oe time for Priya",
+       "eg 222 (minutes)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "129 ÷ 60 or 2.15 or 2 h 9 min",
+      "accept": [
+       "oe time for first 129 miles for Tom",
+       "eg 129 (minutes)"
+      ]
+     },
+     {
+      "mark": "M1dep",
+      "criterion": "129 ÷ 60 + (185 − 129) ÷ 40 or 2.15 + 1.4 or 3.55 or 3 h 33 min",
+      "accept": [
+       "oe total time for Tom",
+       "eg 213 (minutes)",
+       "dep on 2nd M1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "3.7 and 3.55 and Tom, or 3 h 42 min and 3 h 33 min and Tom",
+      "accept": [
+       "oe two correct times in comparable form, eg 222 and 213 and Tom"
+      ]
+     },
+     {
+      "mark": "Alt 2: compares average speeds",
+      "criterion": "",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "129 ÷ 60 or 2.15 or 2 h 9 min",
+      "accept": [
+       "oe time for first 129 miles for Tom"
+      ]
+     },
+     {
+      "mark": "M1dep",
+      "criterion": "129 ÷ 60 + (185 − 129) ÷ 40 or 2.15 + 1.4 or 3.55 or 3 h 33 min",
+      "accept": [
+       "oe total time for Tom"
+      ]
+     },
+     {
+      "mark": "M1dep",
+      "criterion": "185 ÷ their 3.55 or [52.1, 52.12]",
+      "accept": [
+       "oe calculation for Tom's average speed"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "[52.1, 52.12] and Tom",
+      "accept": []
+     },
+     {
+      "mark": "Guidance",
+      "criterion": "Up to M3 may be awarded for correct work with no answer or incorrect answer, even if this is seen amongst multiple attempts. Ignore attempts to find the difference in times or speeds after A1 awarded.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Priya: 185 ÷ 50 = 3.7 h",
+     "Tom leg 1: 129 ÷ 60 = 2.15 h",
+     "Tom leg 2: 56 ÷ 40 = 1.4 h",
+     "Tom total 3.55 h < 3.7 h, so Tom"
+    ],
+    "common_errors": [
+     "Reading 2.15 h as 2 h 15 min or 1.4 h as 1 h 40 min (examiner report: errors with units of time)",
+     "Averaging the two speeds (60 + 40) ÷ 2 = 50 and saying they take the same time",
+     "Using 185 instead of 185 − 129 for the second leg"
+    ],
+    "verification": {
+     "code_file": "verify/M_Q13.py",
+     "code": "# Shadow of AQA_8300_2025_JUNE_2H_Q13_U01: compare journey times\nfrom fractions import Fraction as F\nD, vP = 185, 50            # Priya: whole way\nd1, s1, s2 = 129, 60, 40   # Tom: first leg, then rest\ntP = F(D, vP)\nt1 = F(d1, s1); t2 = F(D - d1, s2); tT = t1 + t2\nmins = lambda t: (int(t), int((t - int(t)) * 60))\navgT = F(D) / tT\nprint(\"Priya\", float(tP), mins(tP)); print(\"Tom leg1\", float(t1), mins(t1), \"leg2\", float(t2), mins(t2), \"total\", float(tT), mins(tT))\nprint(\"Tom avg speed\", float(avgT))\nwinner = \"Tom\" if tT < tP else \"Priya\"\nprint(\"ANSWER\", winner)\n# number profile: integer givens; times terminating to 2 d.p. and whole minutes; avg speed needs rounding\nfor t in (tP, t1, t2, tT):\n    assert (t * 100).denominator == 1 and (t * 60).denominator == 1\nassert avgT.denominator != 1\nassert winner == \"Tom\" and float(tP) == 3.7 and float(tT) == 3.55\n# trap kept: 2.15 h is not 2 h 15 min, 1.4 h is not 1 h 40 min\nassert mins(t1) == (2, 9) and mins(t2) == (1, 24)\n",
+     "code_result": "Tom",
+     "number_profile_match": true,
+     "blind_solve_answer": "Tom (3.55 h vs 3.7 h)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "Trap check: averaging speeds gives 50 mph = Priya's speed, so a student who averages speeds gets 'same time' and no answer; the method still separates. Answer differs from original (Tom, not the one-speed driver).",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8300_2025_JUNE_2H_Q14_U01",
+  "subject_id": "AQA_GCSE_MATH_8300",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "2H",
+  "question_type": "algebra (identities, finding unknowns)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "AQA_GCSE_MATH_A6"
+  ],
+  "crossover_spec_points": [
+   "AQA_GCSE_MATH_A4"
+  ],
+  "method_summary": "Expand the bracket, equate coefficients of x to find a, then equate constant terms to get a linear equation in b and c and pick one pair of positive integers that satisfies it.",
+  "original_solution": "9a = 45 so a = 5; 2a = 10 = 3b + c; positive integer pairs (b, c) = (1, 7), (2, 4), (3, 1).",
+  "number_profile": {
+   "givens": "positive integers",
+   "working": "integers; a is a whole number",
+   "answer": "positive integers; exactly 3 valid (b, c) pairs",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8300_2025_JUNE_2H_Q14_U01_S1",
+    "variation": "new numbers (same structure: coefficient match then a two-variable constant equation with 3 positive-integer solutions)",
+    "marks": 3,
+    "command_word": "Work out",
+    "question_text": "$a$, $b$ and $c$ are **positive integers**.\n\n$$a(8x + 3) \\equiv 48x + 5b + c$$\n\nWork out **one** possible set of values for $a$, $b$ and $c$.\n[3 marks]\n\n$a$ = ______   $b$ = ______   $c$ = ______",
+    "figures": [],
+    "answer": "a = 6 and any one of: b = 1, c = 13; b = 2, c = 8; b = 3, c = 3",
+    "mark_scheme": [
+     {
+      "mark": "B3",
+      "criterion": "a = 6 b = 1 c = 13 or a = 6 b = 2 c = 8 or a = 6 b = 3 c = 3",
+      "accept": []
+     },
+     {
+      "mark": "B2",
+      "criterion": "5b + c = 18 oe equation, or a = 6 and values for b and c other than the correct values such that 5b + c = 18",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "a = 6, or values for b and c such that 5b + c = 3 × their a",
+      "accept": []
+     },
+     {
+      "mark": "Guidance",
+      "criterion": "The value of a letter omitted on the answer line and not evaluated in working is not taken to mean the value is zero. a = 6 b = 0 c = 18 scores B2. a = 6 b = 4 c = −2 scores B2. a = 6 b = 9/5 c = 9 scores B2. a = 60 b = 72 c = −180 (from 3a = 5b + c with a = 60) scores B1. Condone use of ≡ for =.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Expand: 8ax + 3a",
+     "x terms: 8a = 48 so a = 6",
+     "Constants: 3a = 18 = 5b + c",
+     "Choose positive integers, eg b = 2, c = 8"
+    ],
+    "common_errors": [
+     "Taking b = 0 (not positive)",
+     "Using negative c",
+     "Not expanding the bracket before comparing (eg 8a = 48 but then 3 = 5b + c)"
+    ],
+    "verification": {
+     "code_file": "verify/M_Q14.py",
+     "code": "# Shadow of Q14: a(8x + 3) = 48x + 5b + c, a, b, c positive integers\nimport sympy as sp\nx, a, b, c = sp.symbols('x a b c')\nlhs = sp.expand(a*(8*x + 3)); rhs = 48*x + 5*b + c\nA = sp.solve(sp.Eq(lhs.coeff(x), rhs.coeff(x)), a)[0]\nconst = (lhs - lhs.coeff(x)*x).subs(a, A)\nprint(\"a =\", A, \" 5b + c =\", const)\nsols = [(A, bb, const - 5*bb) for bb in range(1, 20) if const - 5*bb > 0]\nprint(\"ANSWER\", sols)\nfor s in sols:\n    assert sp.expand(lhs.subs({a: s[0]}) - rhs.subs({b: s[1], c: s[2]})) == 0\nassert A == 6 and const == 18 and len(sols) == 3   # original also had exactly 3 solutions\n",
+     "code_result": "[(6, 1, 13), (6, 2, 8), (6, 3, 3)]",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=6, b=1, c=13",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "Same count of valid answers (3) as the original. Not a copy: original a = 5.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8300_2025_JUNE_2H_Q18_U01",
+  "subject_id": "AQA_GCSE_MATH_8300",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "2H",
+  "question_type": "geometry with a diagram",
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "AQA_GCSE_MATH_G22"
+  ],
+  "crossover_spec_points": [
+   "AQA_GCSE_MATH_G3"
+  ],
+  "method_summary": "Spot that the lower triangle is isosceles (two equal marked sides), so its base angles are equal; find the angle at the crossing point (180 − 2 × base angle); use vertically opposite angles; then the cosine rule in the upper triangle.",
+  "original_solution": "Angle CXB = 180 − 2 × 32 = 116°, so angle AXD = 116°. AD² = 9.6² + 2.8² − 2 × 9.6 × 2.8 × cos 116° = 123.6..., AD = 11.1 cm.",
+  "number_profile": {
+   "givens": "lengths to 1 d.p., one whole-number angle",
+   "working": "angle at crossing is a whole number, obtuse; AD² is a non-integer decimal",
+   "answer": "decimal, accepted range from about 3 s.f.",
+   "negatives": "cos of the obtuse angle is negative",
+   "rounding": "no rounding instruction; range accepted as in original"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8300_2025_JUNE_2H_Q18_U01_S1",
+    "variation": "new numbers",
+    "marks": 4,
+    "command_word": "Work out",
+    "question_text": "Lines $AB$, $BC$, $CD$ and $AD$ form two triangles.\n\n[Figure 1: not drawn accurately]\n\nWork out the length of $AD$.\n[4 marks]\n\nAnswer ______ cm",
+    "figures": [
+     {
+      "type": "geometry_diagram",
+      "caption": "Not drawn accurately",
+      "points": {
+       "A": [
+        -6.31,
+        4.58
+       ],
+       "B": [
+        3.8,
+        -2.76
+       ],
+       "C": [
+        -3.8,
+        -2.76
+       ],
+       "D": [
+        2.91,
+        2.12
+       ]
+      },
+      "segments": [
+       {
+        "from": "A",
+        "to": "B"
+       },
+       {
+        "from": "C",
+        "to": "D"
+       },
+       {
+        "from": "C",
+        "to": "B"
+       },
+       {
+        "from": "A",
+        "to": "D"
+       }
+      ],
+      "crossing_point": {
+       "label": null,
+       "at": [
+        0,
+        0
+       ],
+       "note": "AB and CD cross here; the point is not labelled on the diagram"
+      },
+      "length_labels": [
+       {
+        "segment": "A to crossing",
+        "text": "7.8 cm"
+       },
+       {
+        "segment": "crossing to D",
+        "text": "3.6 cm"
+       },
+       {
+        "segment": "C to crossing",
+        "text": "4.7 cm"
+       },
+       {
+        "segment": "crossing to B",
+        "text": "4.7 cm"
+       }
+      ],
+      "angle_labels": [
+       {
+        "at": "C",
+        "between": [
+         "B",
+         "D"
+        ],
+        "text": "36°"
+       }
+      ]
+     }
+    ],
+    "answer": "[9.54, 9.551] cm (9.55 cm to 3 s.f.)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "108",
+      "accept": [
+       "may be seen in CXB or AXD, where X is the common vertex"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "7.8² + 3.6² − 2 × 7.8 × 3.6 × cos (their 108) or [91.1, 91.2]",
+      "accept": [
+       "oe",
+       "0 < their 108 < 180",
+       "eg 60.84 + 12.96 − 56.16 cos (their 108)",
+       "accept [−0.31, −0.309] for cos 108"
+      ]
+     },
+     {
+      "mark": "M1dep",
+      "criterion": "√their [91.1, 91.2]",
+      "accept": [
+       "oe eg √(7.8² + 3.6² − 2 × 7.8 × 3.6 × cos(their 108))",
+       "accept [−0.31, −0.309] for cos 108"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "[9.54, 9.551]",
+      "accept": [
+       "accept 9.5 with B1M2 awarded"
+      ]
+     },
+     {
+      "mark": "Guidance",
+      "criterion": "Up to B1M1 may be awarded for correct work with no answer or incorrect answer, even if this is seen amongst multiple attempts.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Lower triangle is isosceles, so angle at B = 36°",
+     "Angle at crossing = 180 − 72 = 108°",
+     "Vertically opposite, so angle AXD = 108°",
+     "AD² = 7.8² + 3.6² − 2(7.8)(3.6)cos 108° = 91.15",
+     "AD = 9.55 cm"
+    ],
+    "common_errors": [
+     "Treating the two triangles as similar (examiner report)",
+     "Not seeing the lower triangle is isosceles, so wrong angle at the crossing (examiner report)",
+     "Using the acute angle 72° in the cosine rule"
+    ],
+    "verification": {
+     "code_file": "verify/M_Q18.py",
+     "code": "# Shadow of Q18: isosceles triangle -> angle -> cosine rule\nimport math\nangC = 36; equal = 4.7; AX, XD = 7.8, 3.6\nangX = 180 - 2*angC\nsq = AX**2 + XD**2 - 2*AX*XD*math.cos(math.radians(angX))\nAD = math.sqrt(sq)\nprint(\"angle CXB = AXD =\", angX, \" AD^2 =\", round(sq, 4), \" AD =\", round(AD, 5))\n# accept range using cos108 rounded to -0.31 / -0.309\nlo = math.sqrt(AX**2 + XD**2 - 2*AX*XD*(-0.309)); hi = math.sqrt(AX**2 + XD**2 - 2*AX*XD*(-0.31))\nprint(\"range\", round(lo, 4), round(hi, 4))\nprint(\"ANSWER\", round(AD, 2))\nassert angX == 108 and isinstance(angX, int)\nassert round(AD, 2) == 9.55 and abs(AD - 11.1) > 1\n# similar-triangle misconception gives a different value (trap kept): triangles are not similar\nassert abs(AX/equal - XD/equal) > 0.1\n# triangle inequality for AXD and CXB\nassert AX + XD > AD and 2*equal > 2*equal*math.cos(math.radians(angC))\n",
+     "code_result": "9.55",
+     "number_profile_match": true,
+     "blind_solve_answer": "9.55 cm (9.5 to 9.6)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "Diagram coordinates computed from the stated lengths so the figure is to scale; the caption still says not drawn accurately, as in the original.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8300_2025_JUNE_2H_Q19_U01",
+  "subject_id": "AQA_GCSE_MATH_8300",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "2H",
+  "question_type": "statistics",
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "AQA_GCSE_MATH_S3"
+  ],
+  "crossover_spec_points": [
+   "AQA_GCSE_MATH_N2"
+  ],
+  "method_summary": "Frequency = frequency density × class width for each bar; split the bar that contains the fee boundary in proportion to width; find how many pay each fee (easiest: the small group, then 500 − it); multiply and add.",
+  "original_solution": "Aged 65 or over: 15 × 2.8 = 42, fee 42 × 129 = 5418. Under 65: 500 − 42 = 458, 458 × 275 = 125 950. Total £131 368.",
+  "number_profile": {
+   "givens": "frequency densities to 1 d.p., class boundaries whole numbers, fees whole pounds, total members a round number",
+   "working": "every frequency (including the split part of a bar) is a whole number",
+   "answer": "whole number of pounds",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8300_2025_JUNE_2H_Q19_U01_S1",
+    "variation": "new data set and context (tennis club)",
+    "marks": 4,
+    "command_word": "Use the histogram to estimate",
+    "question_text": "The histogram represents the ages of the 500 members of a tennis club.\nThe first bar represents the members aged at least 11 and under 15\n\n[Figure 1: histogram, Ages of Members]\n\nEach member pays an annual fee based on their age.\n\n| Age | Under 60 | 60 or over |\n| Annual fee | £240 | £155 |\n\nUse the histogram to estimate the **total** annual fees paid by these members.\n[4 marks]\n\nAnswer £ ______",
+    "figures": [
+     {
+      "type": "histogram",
+      "title": "Ages of Members",
+      "x_label": "Age (years)",
+      "y_label": "Frequency density",
+      "x_axis": {
+       "min": 0,
+       "max": 80,
+       "major_step": 10,
+       "minor_step": 2
+      },
+      "y_axis": {
+       "min": 0,
+       "max": 16,
+       "major_step": 1,
+       "minor_step": 0.2
+      },
+      "bars": [
+       {
+        "from": 11,
+        "to": 15,
+        "frequency_density": 9.5
+       },
+       {
+        "from": 15,
+        "to": 25,
+        "frequency_density": 12.4
+       },
+       {
+        "from": 25,
+        "to": 35,
+        "frequency_density": 15.2
+       },
+       {
+        "from": 35,
+        "to": 50,
+        "frequency_density": 6.4
+       },
+       {
+        "from": 50,
+        "to": 75,
+        "frequency_density": 3.6
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        "Age",
+        "Under 60",
+        "60 or over"
+       ],
+       [
+        "Annual fee",
+        "£240",
+        "£155"
+       ]
+      ]
+     }
+    ],
+    "answer": "£115 410",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(75 − 60) × 3.6 or 15 × 3.6, or (60 − 50) × 3.6 or 10 × 3.6",
+      "accept": [
+       "oe method for frequency ≥ age 60",
+       "or oe method for age 50 ≤ frequency < age 60"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "54 or 36",
+      "accept": [
+       "frequency ≥ age 60, or age 50 ≤ frequency < age 60",
+       "implied by 8370 or 115 410"
+      ]
+     },
+     {
+      "mark": "M1dep",
+      "criterion": "their 54 × 155 or 8370, or (4 × 9.5 + 10 × 12.4 + 10 × 15.2 + 15 × 6.4 + their 36) × 240, or (38 + 124 + 152 + 96 + their 36) × 240, or (500 − their 54) × 240, or 107 040",
+      "accept": [
+       "oe method for total fee ≥ age 60 or for total fee < age 60",
+       "8370 or 107 040 imply M1A1M1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "115 410",
+      "accept": []
+     },
+     {
+      "mark": "SC1",
+      "criterion": "38 or 124 or 152 or 96 or 90 seen in working or on diagram",
+      "accept": [
+       "implied by 9120 or 29 760 or 36 480 or 23 040"
+      ]
+     },
+     {
+      "mark": "Guidance",
+      "criterion": "Up to M1A1M1 may be awarded for correct work with no answer or incorrect answer, even if this is seen amongst multiple attempts. SC1 is for a correct frequency or total fee for any bar.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Frequency = FD × width: 38, 124, 152, 96, 90 (total 500)",
+     "60 or over: 15 × 3.6 = 54",
+     "Under 60: 500 − 54 = 446",
+     "446 × £240 + 54 × £155 = £107 040 + £8370 = £115 410"
+    ],
+    "common_errors": [
+     "Using the frequency density as the frequency",
+     "Counting the whole 50–75 bar as 60 or over",
+     "Splitting the bar 50–75 in half instead of by width (10 and 15)",
+     "Arithmetic errors working with the under-60 group (examiner report)"
+    ],
+    "verification": {
+     "code_file": "verify/M_Q19.py",
+     "code": "# Shadow of Q19: histogram -> frequencies -> split bar at fee boundary -> total fees\nfrom fractions import Fraction as F\nbars = [(11, 15, F('9.5')), (15, 25, F('12.4')), (25, 35, F('15.2')), (35, 50, F('6.4')), (50, 75, F('3.6'))]\nfreqs = [(hi - lo) * fd for lo, hi, fd in bars]\nN = sum(freqs); print(\"frequencies\", [int(f) for f in freqs], \"total\", N)\nover = (75 - 60) * F('3.6'); under = N - over\nfee_under, fee_over = 240, 155\ntotal = under * fee_under + over * fee_over\nprint(\"60 or over\", over, \" under 60\", under)\nprint(\"ANSWER\", total)\nassert N == 500 and all(f.denominator == 1 for f in freqs) and over.denominator == 1\nassert total == 115410 and total != 131368\n",
+     "code_result": "115410",
+     "number_profile_match": true,
+     "blind_solve_answer": "£115410",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "Data built so every frequency is a whole number and they total 500, like the original. Fee boundary falls inside the last bar, as in the original; the split is 10:15 years (original 5:15).",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8300_2025_JUNE_2H_Q25_U01",
+  "subject_id": "AQA_GCSE_MATH_8300",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "2H",
+  "question_type": "algebra show-that / proof",
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "AQA_GCSE_MATH_A7"
+  ],
+  "crossover_spec_points": [
+   "AQA_GCSE_MATH_A6"
+  ],
+  "method_summary": "Form the composite fg(x) by substituting g into f, find f⁻¹(x) by rearranging, substitute both into the expression keeping brackets, simplify to a multiple of the target number with no sign errors.",
+  "original_solution": "fg(x) = a((x + b)/a) + b = x + 2b; f⁻¹(x) = (x − b)/a; x + 2b − a(x − b)/a = x + 2b − x + b = 3b, a multiple of 3.",
+  "number_profile": {
+   "givens": "letters, positive integers",
+   "working": "linear expressions; the inverse subtracts a constant so a sign change is needed",
+   "answer": "an integer multiple of a single letter",
+   "negatives": "subtracting a negative term inside the bracket (the sign trap)",
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8300_2025_JUNE_2H_Q25_U01_S1",
+    "variation": "new functions and new target multiple (5 instead of 3)",
+    "marks": 4,
+    "command_word": "Prove",
+    "question_text": "$\\mathrm{f}(x) = ax + 2b$ and $\\mathrm{g}(x) = \\dfrac{x + b}{a}$ where $a$ and $b$ are positive integers.\n\nProve that $\\mathrm{fg}(x) - a\\mathrm{f}^{-1}(x)$ is always a multiple of 5\n[4 marks]",
+    "figures": [],
+    "answer": "fg(x) − af⁻¹(x) = 5b, which is a multiple of 5",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "$a\\left(\\frac{x+b}{a}\\right) + 2b$",
+      "accept": [
+       "oe expression for fg(x)",
+       "eg x + b + 2b or x + 3b",
+       "implied by 3rd B1"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "$\\frac{x-2b}{a}$",
+      "accept": [
+       "oe expression for f⁻¹(x)",
+       "eg x/a − 2b/a",
+       "implied by a((x − 2b)/a) or −a((x − 2b)/a)",
+       "implied by 3rd B1"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "$a\\left(\\frac{x+b}{a}\\right) + 2b - a\\left(\\frac{x-2b}{a}\\right)$",
+      "accept": [
+       "oe correct full expression in terms of x",
+       "eg x + b + 2b − (x − 2b) or x + 3b − x + 2b",
+       "implies B3"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "B3 awarded and 5b with no errors",
+      "accept": []
+     },
+     {
+      "mark": "Guidance",
+      "criterion": "x + b + 2b − (x − 2b) then x + b + 2b − x − 2b (error) = 5b scores B1B1B1B0. Ignore explanation about why 5b is a multiple of 5. Substitution of values for letters with no further correct work scores zero. Accept a((x + b)/a) written as a(x + b)/a. x + 3b, (x − 2b)/a, then x + 3b − x − 2b (missing brackets, no recovery) scores B1B1B0B0.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "fg(x) = a × (x + b)/a + 2b = x + 3b",
+     "f⁻¹: y = ax + 2b, so x = (y − 2b)/a, f⁻¹(x) = (x − 2b)/a",
+     "a f⁻¹(x) = x − 2b",
+     "x + 3b − (x − 2b) = 5b, a multiple of 5"
+    ],
+    "common_errors": [
+     "Sign error: x + 3b − x − 2b = b (examiner report: sign errors were common)",
+     "Wrong inverse, eg (x + 2b)/a, or 1/(ax + 2b)",
+     "Finding gf(x) instead of fg(x)",
+     "Substituting numbers instead of proving"
+    ],
+    "verification": {
+     "code_file": "verify/M_Q25.py",
+     "code": "# Shadow of Q25: f(x)=ax+2b, g(x)=(x+b)/a ; prove fg(x) - a f^-1(x) is a multiple of 5\nimport sympy as sp\nx, y, a, b = sp.symbols('x y a b', positive=True)\nf = lambda t: a*t + 2*b\ng = lambda t: (t + b)/a\nfinv = sp.solve(sp.Eq(f(y), x), y)[0]\nfg = sp.simplify(f(g(x)))\nres = sp.simplify(fg - a*finv)\nprint(\"fg(x) =\", fg, \" f^-1(x) =\", finv, \" result =\", res)\nprint(\"ANSWER\", res)\nassert sp.simplify(fg - (x + 3*b)) == 0 and sp.simplify(finv - (x - 2*b)/a) == 0\nassert sp.simplify(res - 5*b) == 0\n",
+     "code_result": "5*b",
+     "number_profile_match": true,
+     "blind_solve_answer": "fg(x) - a f^-1(x) = 5b, a multiple of 5 since b is an integer",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "A blind solver must reach 5b; the sign trap from the original is kept (subtracting a bracket that contains −2b).",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8463_2025_JUNE_1H_Q08_1",
+  "subject_id": "AQA_GCSE_PHYS_8463",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "1H",
+  "question_type": "science calculation",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "AQA_GCSE_PHYS_4.3.2.3"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Convert mass from g to kg, substitute into E = mL (Physics Equations Sheet), rearrange for L, calculate.",
+  "original_solution": "m = 0.050 kg; 9950 = 0.050 × L; L = 9950 ÷ 0.050 = 199 000 J/kg.",
+  "number_profile": {
+   "givens": "energy a 4-figure whole number of joules, mass a 2-figure whole number of grams",
+   "working": "mass in kg to 3 d.p.",
+   "answer": "a 6-figure whole number of J/kg (3 significant non-zero figures)",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8463_2025_JUNE_1H_Q08_1_S1",
+    "variation": "new substance (liquid oxygen) and new numbers",
+    "marks": 4,
+    "command_word": "Calculate",
+    "question_text": "Some liquid oxygen was at its boiling point.\n\nWhen 6390 J of thermal energy was transferred to the liquid oxygen, 30 g of the oxygen turned into a gas.\n\nCalculate the specific latent heat of vaporisation of oxygen.\n\nUse the Physics Equations Sheet.\n[4 marks]\n\nSpecific latent heat of vaporisation = ______ J/kg",
+    "figures": [],
+    "answer": "213 000 J/kg",
+    "mark_scheme": [
+     {
+      "mark": "1",
+      "criterion": "m = 0.030 (kg)",
+      "accept": [
+       "all subsequent marks can score using an incorrectly / not converted value of m"
+      ]
+     },
+     {
+      "mark": "1",
+      "criterion": "6390 = 0.030 × L",
+      "accept": []
+     },
+     {
+      "mark": "1",
+      "criterion": "L = 6390 / 0.030",
+      "accept": []
+     },
+     {
+      "mark": "1",
+      "criterion": "L = 213 000 (J/kg)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "m = 30 g = 0.030 kg",
+     "E = mL so 6390 = 0.030 × L",
+     "L = 6390 ÷ 0.030",
+     "L = 213 000 J/kg"
+    ],
+    "common_errors": [
+     "Not converting 30 g to kg, giving 213 J/kg (max 3 marks; examiner report)",
+     "Converting with 0.30 or 0.003 kg"
+    ],
+    "verification": {
+     "code_file": "verify/P_Q08_1.py",
+     "code": "# Shadow of AQA_8463_2025_JUNE_1H_Q08_1: E = m L, mass in g -> kg\nE = 6390; m_g = 30\nm = m_g / 1000\nL = E / m\nprint(\"m =\", m, \"kg  L =\", L)\nprint(\"ANSWER\", round(L))\nassert round(L) == 213000 and L == int(L) and round(L) != 199000\n# trap: not converting g gives 213 J/kg\nassert E / m_g == 213\n",
+     "code_result": "213000",
+     "number_profile_match": true,
+     "blind_solve_answer": "213000 J/kg",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [
+      {
+       "claim": "Oxygen's specific latent heat of vaporisation is about 213 000 J/kg",
+       "source": "Enthalpy of vaporisation of O2 = 6.82 kJ/mol at its boiling point (NIST / CRC data); 6820 ÷ 0.032 kg/mol = 213 000 J/kg",
+       "confirmed": true
+      },
+      {
+       "claim": "E = mL is on the AQA 8463 Physics Equations Sheet",
+       "source": "AQA GCSE Physics 8463 spec 4.3.2.3; equation listed on the Physics Equations Sheet",
+       "confirmed": true
+      },
+      {
+       "claim": "The original's value 199 000 J/kg for nitrogen is real, so a real value for oxygen keeps the same standard",
+       "source": "N2 enthalpy of vaporisation 5.57 kJ/mol ÷ 0.028 = 199 000 J/kg",
+       "confirmed": true
+      }
+     ],
+     "notes": "",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8463_2025_JUNE_1H_Q03_3",
+  "subject_id": "AQA_GCSE_PHYS_8463",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "1H",
+  "question_type": "data and graph analysis",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "AQA_GCSE_PHYS_4.2.1.3"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Read the current at the given potential difference from the I–V graph, then use V = IR, rearranged to R = V ÷ I.",
+  "original_solution": "At 3.0 V, I = 0.125 A (read from Figure 6); 3.0 = 0.125 × R; R = 3.0 ÷ 0.125 = 24 Ω.",
+  "number_profile": {
+   "givens": "p.d. to 1 d.p. (V); current read from graph to 3 d.p. (A), between grid lines",
+   "working": "",
+   "answer": "a whole number of ohms (2 figures)",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8463_2025_JUNE_1H_Q03_3_S1",
+    "variation": "new data set (an LED with a higher switch-on p.d.) and a new p.d. to read at",
+    "marks": 4,
+    "command_word": "Determine",
+    "question_text": "A student investigated how the current in a green LED varies with the potential difference across the LED.\n\nFigure 1 shows the circuit used.\n\n[Figure 1: circuit]\n\nFigure 2 shows the results.\n\n[Figure 2: graph]\n\nDetermine the resistance of the LED when the potential difference across the LED was 3.2 V.\n\nUse Figure 2.\n[4 marks]\n\nResistance = ______ Ω",
+    "figures": [
+     {
+      "type": "circuit",
+      "caption": "Figure 1",
+      "series_loop": [
+       "battery",
+       "switch (open symbol)",
+       "ammeter",
+       "LED",
+       "variable resistor"
+      ],
+      "parallel": [
+       {
+        "across": "LED",
+        "component": "voltmeter"
+       }
+      ]
+     },
+     {
+      "type": "line_graph",
+      "caption": "Figure 2",
+      "x_label": "Potential difference in volts",
+      "y_label": "Current in amps",
+      "x_axis": {
+       "min": 0,
+       "max": 4.0,
+       "major_step": 1.0,
+       "minor_step": 0.2
+      },
+      "y_axis": {
+       "min": 0,
+       "max": 0.25,
+       "major_step": 0.05,
+       "minor_step": 0.01
+      },
+      "points": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.2,
+        0.0
+       ],
+       [
+        0.4,
+        0.0
+       ],
+       [
+        0.6,
+        0.0
+       ],
+       [
+        0.8,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       [
+        1.2,
+        0.0
+       ],
+       [
+        1.4,
+        0.0
+       ],
+       [
+        1.6,
+        0.0
+       ],
+       [
+        1.8,
+        0.0
+       ],
+       [
+        2.0,
+        0.0
+       ],
+       [
+        2.2,
+        0.0
+       ],
+       [
+        2.4,
+        0.0
+       ],
+       [
+        2.6,
+        0.016
+       ],
+       [
+        2.8,
+        0.045
+       ],
+       [
+        3.0,
+        0.083
+       ],
+       [
+        3.2,
+        0.128
+       ],
+       [
+        3.4,
+        0.179
+       ],
+       [
+        3.6,
+        0.235
+       ]
+      ],
+      "point_marker": "cross",
+      "curve": "smooth line of best fit through the points"
+     }
+    ],
+    "answer": "25 Ω",
+    "mark_scheme": [
+     {
+      "mark": "1",
+      "criterion": "I = 0.128 (A)",
+      "accept": [
+       "allow a value in the range 0.125 (A) to 0.130 (A)"
+      ]
+     },
+     {
+      "mark": "1",
+      "criterion": "3.2 = 0.128 × R",
+      "accept": [
+       "allow a correct substitution using a value of current in the range 0.105 (A) to 0.150 (A)"
+      ]
+     },
+     {
+      "mark": "1",
+      "criterion": "R = 3.2 / 0.128",
+      "accept": [
+       "allow a correct rearrangement using a value of current in the range 0.105 (A) to 0.150 (A)"
+      ]
+     },
+     {
+      "mark": "1",
+      "criterion": "R = 25 (Ω)",
+      "accept": [
+       "allow a correct calculation using a value of current in the range 0.105 (A) to 0.150 (A)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Read current at 3.2 V: 0.128 A",
+     "V = IR so 3.2 = 0.128 × R",
+     "R = 3.2 ÷ 0.128 = 25 Ω"
+    ],
+    "common_errors": [
+     "Misreading the current scale (each small square is 0.01 A) (examiner report)",
+     "Using the gradient of the graph instead of V ÷ I at the point",
+     "Calculating I ÷ V"
+    ],
+    "verification": {
+     "code_file": "verify/P_Q03_3.py",
+     "code": "# Shadow of Q03.3: LED I-V graph, read I at given V, R = V / I\nth, p = 2.4, 1.5\nk = 0.128 / (3.2 - th) ** p\npts = [(round(0.2*i, 1), 0.0 if 0.2*i <= th + 1e-9 else round(k * (0.2*i - th) ** p, 3)) for i in range(0, 19)]\nprint(\"points\", pts)\nV = 3.2; I = dict(pts)[V]; R = V / I\nprint(\"I at 3.2 V =\", I, \" R =\", R)\nprint(\"ANSWER\", round(R, 3))\nassert I == 0.128 and abs(R - 25) < 1e-9 and max(i for _, i in pts) < 0.25\nprint(\"tolerance band R for I 0.125-0.130:\", round(V/0.130, 1), \"-\", round(V/0.125, 1))\n",
+     "code_result": "25.0",
+     "number_profile_match": true,
+     "blind_solve_answer": "25 Ω",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [
+      {
+       "claim": "A green LED starts to conduct at roughly 2 to 2.5 V and has an I–V graph that is zero then rises steeply",
+       "source": "AQA 8463 spec 4.2.1.4 (diode/LED I–V characteristic); typical green LED forward voltage about 2–3.5 V",
+       "confirmed": true
+      },
+      {
+       "claim": "V = IR is an equation students must recall",
+       "source": "AQA 8463 spec 4.2.1.3",
+       "confirmed": true
+      }
+     ],
+     "notes": "Data generated from I = k(V − 2.4)^1.5 above 2.4 V, as the original used a smooth LED curve. Current at 3.2 V (0.128 A) falls between grid lines like the original's 0.125 A. Tolerance bands keep the original widths around the new value: read value ±0.0025 to ±0.005 (0.125–0.130), follow-through about ±0.023 (0.105–0.150).",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8463_2025_JUNE_1H_Q06_3",
+  "subject_id": "AQA_GCSE_PHYS_8463",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "1H",
+  "question_type": "apply an idea to a new situation",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "AQA_GCSE_PHYS_4.2.2"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Adding a second branch in parallel lowers the total resistance, so the current from the battery increases; the battery p.d. stays the same, so by P = IV the power output increases.",
+  "original_solution": "Closing S2 adds the phone in parallel: total resistance decreases, so current increases, and as the battery p.d. is unchanged, P = IV gives a greater power output.",
+  "number_profile": {
+   "givens": "one battery p.d.",
+   "working": "none (qualitative)",
+   "answer": "three linked marking points",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8463_2025_JUNE_1H_Q06_3_S1",
+    "variation": "new scenario (a car battery with headlamps and a heated seat)",
+    "marks": 3,
+    "command_word": "Explain",
+    "question_text": "Figure 1 shows part of the circuit in a car.\n\nThe heated seat is represented by the resistor symbol.\n\n[Figure 1: circuit]\n\nExplain how closing both switches S1 and S2 affects the power output of the battery compared with only closing switch S1.\n[3 marks]",
+    "figures": [
+     {
+      "type": "circuit",
+      "caption": "Figure 1",
+      "supply": {
+       "component": "battery",
+       "label": "12 V"
+      },
+      "parallel_branches": [
+       {
+        "switch": "S1",
+        "component": "lamp",
+        "label": "Headlamp"
+       },
+       {
+        "switch": "S2",
+        "component": "resistor",
+        "label": "Heated seat"
+       }
+      ],
+      "note": "Both branches connected directly across the battery, each with its own switch."
+     }
+    ],
+    "answer": "Total resistance decreases, so the current from the battery increases; the battery p.d. stays the same, so (P = IV) the power output increases.",
+    "mark_scheme": [
+     {
+      "mark": "1",
+      "criterion": "(when both switches are closed) the resistance of the circuit decreases",
+      "accept": []
+     },
+     {
+      "mark": "1",
+      "criterion": "(so) current increases",
+      "accept": [
+       "MP2 dependent on MP1"
+      ]
+     },
+     {
+      "mark": "1",
+      "criterion": "(so) power output is greater as potential difference across the battery remains the same and P = IV",
+      "accept": [
+       "ignore reference to P = I²R unless a quantitative comparison is included"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Adding a parallel branch lowers total resistance",
+     "So the battery current increases",
+     "Battery p.d. unchanged, P = IV, so power output increases"
+    ],
+    "common_errors": [
+     "Thinking that adding a component always increases resistance (series thinking) (examiner report)",
+     "Saying the p.d. is shared between the branches",
+     "Stating current increases without giving the resistance reason (MP2 depends on MP1)"
+    ],
+    "verification": {
+     "code_file": null,
+     "code": "",
+     "code_result": "",
+     "number_profile_match": null,
+     "blind_solve_answer": "Power output increases: extra parallel branch lowers total resistance, total current increases, P = VI with V constant",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [
+      {
+       "claim": "Adding a resistor in parallel decreases the total resistance",
+       "source": "AQA 8463 spec 4.2.2 (series and parallel circuits)",
+       "confirmed": true
+      },
+      {
+       "claim": "Each parallel branch has the same p.d. as the supply; power P = IV",
+       "source": "AQA 8463 spec 4.2.2 and 4.2.4.1",
+       "confirmed": true
+      },
+      {
+       "claim": "A car battery is about 12 V and car headlamps and heated seats are wired in parallel with their own switches",
+       "source": "standard car electrics; 12 V lead-acid battery",
+       "confirmed": true
+      }
+     ],
+     "notes": "No numerical answer, so no code. Same idea, same 3 linked marking points, same dependency (MP2 on MP1).",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "AQA_8463_2025_JUNE_1H_Q02_4",
+  "subject_id": "AQA_GCSE_PHYS_8463",
+  "board": "AQA",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": true,
+  "paper_code": "1H",
+  "question_type": "required practical (evaluation calculation)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "AQA_GCSE_PHYS_4.1.1.3",
+   "AQA_GCSE_PHYS_4.3.2.2"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Percentage difference = (student value − actual value) ÷ actual value × 100, dividing by the actual value.",
+  "original_solution": "(4410 − 4200) ÷ 4200 × 100 = 5%.",
+  "number_profile": {
+   "givens": "two 4-figure whole numbers, student value above the actual value",
+   "working": "difference a whole number",
+   "answer": "a whole-number percentage; dividing by the wrong value gives a 2 d.p. non-integer",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "AQA_8463_2025_JUNE_1H_Q02_4_S1",
+    "variation": "new numbers within the same practical (specific heat capacity of water)",
+    "marks": 2,
+    "command_word": "Calculate",
+    "question_text": "A student used an electric immersion heater to determine the specific heat capacity of water.\n\nThe student's value for the specific heat capacity of water was 4494 J/kg °C.\n\nThe actual value for the specific heat capacity of water is 4200 J/kg °C.\n\nCalculate the percentage difference between the student's value and the actual value.\n[2 marks]\n\nPercentage difference = ______ %",
+    "figures": [],
+    "answer": "7%",
+    "mark_scheme": [
+     {
+      "mark": "1",
+      "criterion": "difference = 4494 − 4200 or difference = 294 or % difference = (4494 − 4200) / 4200 × 100",
+      "accept": []
+     },
+     {
+      "mark": "1",
+      "criterion": "% difference = 7 (%)",
+      "accept": [
+       "do not accept 6.54 (%)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Difference = 4494 − 4200 = 294",
+     "294 ÷ 4200 × 100 = 7%"
+    ],
+    "common_errors": [
+     "Dividing by the student's value: 294 ÷ 4494 × 100 = 6.54% (examiner report)",
+     "Giving 107 or 1.07 (student ÷ actual) without working (examiner report)"
+    ],
+    "verification": {
+     "code_file": "verify/P_Q02_4.py",
+     "code": "# Shadow of Q02.4: percentage difference between student's and actual SHC of water\nfrom fractions import Fraction as F\nstudent, actual = 4494, 4200\npd = F(student - actual, actual) * 100\ntrap = F(student - actual, student) * 100\nprint(\"difference\", student - actual, \" % difference\", pd, \" wrong-denominator trap\", round(float(trap), 2))\nprint(\"ANSWER\", pd)\nassert pd == 7 and pd != 5 and round(float(trap), 2) == 6.54\n",
+     "code_result": "7",
+     "number_profile_match": true,
+     "blind_solve_answer": "7 %",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [
+      {
+       "claim": "Actual specific heat capacity of water = 4200 J/kg °C",
+       "source": "Value given in the original AQA question and used throughout AQA 8463 papers",
+       "confirmed": true
+      },
+      {
+       "claim": "Heat lost to the surroundings makes the measured value higher than the actual value",
+       "source": "AQA required practical 1 (RPA1) evaluation: energy supplied is greater than energy gained by water, so c is overestimated",
+       "confirmed": true
+      }
+     ],
+     "notes": "Same practical (RPA1), same direction of error as the original.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ }
+]
