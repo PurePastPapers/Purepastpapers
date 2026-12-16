@@ -1,0 +1,1013 @@
+{
+  "format": "phase2-ocr-fix-v1",
+  "task": "Verified OCR Geography A/B marking, visual context, and clear metadata fixes for the two audited papers.",
+  "official_sources": [
+    {
+      "paper_id": "OCR_J383_2021_NOVEMBER_03",
+      "kind": "question",
+      "url": "https://www.ocr.org.uk/Images/667591-question-paper-geographical-skills.pdf",
+      "sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78",
+      "source_index_status": "hash matched"
+    },
+    {
+      "paper_id": "OCR_J383_2021_NOVEMBER_03",
+      "kind": "scheme",
+      "url": "https://www.ocr.org.uk/images/667597-mark-scheme-geographical-skills.pdf",
+      "sha256": "ae5f92527d41180ffae8f753f987176f8dee5f4b9faeda611e4c1d0b6945d1cb",
+      "source_index_status": "hash matched"
+    },
+    {
+      "paper_id": "OCR_J383_2021_NOVEMBER_03",
+      "kind": "spec",
+      "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+      "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+      "source_index_status": "edition to verify"
+    },
+    {
+      "paper_id": "OCR_J384_2022_JUNE_03",
+      "kind": "question",
+      "url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf",
+      "sha256": "5ce23275d6e217edb621bb5f71f35d667517b022c45db3bd7a8f2013d57af1ae",
+      "source_index_status": "hash matched"
+    },
+    {
+      "paper_id": "OCR_J384_2022_JUNE_03",
+      "kind": "scheme",
+      "url": "https://www.ocr.org.uk/images/677977-mark-scheme-geographical-exploration.pdf",
+      "sha256": "8b3d24f4d38d6990c49e26f5c1b36194af1ced27c56fcb474fb81e1a9c7323d7",
+      "source_index_status": "hash matched"
+    },
+    {
+      "paper_id": "OCR_J384_2022_JUNE_03",
+      "kind": "spec",
+      "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+      "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+      "source_index_status": "edition to verify"
+    }
+  ],
+  "rendering_recipe": {
+    "bbox_space": "PDF points in page.rect coordinates (origin top-left); page numbers are 1-based physical PDF pages.",
+    "render_scale": 1.65,
+    "rendering": "PyMuPDF page.get_pixmap with Matrix(1.65, 1.65), clipped to each recorded source bbox; RGB; no added text or reconstructed content.",
+    "stacking": "Vertically stack each source crop in listed order on white, with 10 px white gaps.",
+    "encoding": "Pillow WebP, lossless=True, method=4.",
+    "context_regeneration": "Regenerate from the retained context_regions after removing only the duplicate overlapping source region; retain the same source page and prompt once."
+  },
+  "mark_scheme_repairs": [
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q05",
+      "marks": 11,
+      "official_question_page": 11,
+      "official_mark_scheme": {
+        "url": "https://www.ocr.org.uk/images/667597-mark-scheme-geographical-skills.pdf",
+        "sha256": "ae5f92527d41180ffae8f753f987176f8dee5f4b9faeda611e4c1d0b6945d1cb",
+        "source_index_status": "hash matched"
+      },
+      "official_scheme_pdf_pages_in_asset": [
+        14,
+        15,
+        16
+      ],
+      "old_source_regions": [
+        {
+          "page": 14,
+          "bbox": [
+            36,
+            113.17279815673828,
+            805.5999755859375,
+            530.1727905273438
+          ]
+        }
+      ],
+      "retained_and_added_source_regions": [
+        {
+          "page": 14,
+          "bbox": [
+            36,
+            113.17279815673828,
+            805.5999755859375,
+            530.1727905273438
+          ]
+        },
+        {
+          "page": 15,
+          "bbox": [
+            36,
+            62,
+            805.6,
+            245
+          ]
+        },
+        {
+          "page": 16,
+          "bbox": [
+            36,
+            89,
+            805.6,
+            402
+          ]
+        }
+      ],
+      "evidence": "The 11-mark paper task has an 8-mark level rubric plus a separate 3-mark SPaG grid. The baseline image showed only PDF p.14; p.15 finishes Level 1 and 0 marks and points to Appendix 1, and p.16 contains the full SPaG grid.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json",
+        "catalog_key": "Q05_scheme.webp",
+        "old_sha256": "96c9802f2fea5390c44e8f06668a2be84ccdfe5fdbaafa6a2e7d73a5a7e036d5",
+        "new_sha256": "f4d91559b3e0e1d48d37c5f371b79e12c99e82fb29322c38b5493134e7ae5022",
+        "dimensions_px": [
+          1271,
+          1530
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json",
+        "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json"
+      ]
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q04",
+      "marks": 15,
+      "official_question_page": 7,
+      "official_mark_scheme": {
+        "url": "https://www.ocr.org.uk/images/677977-mark-scheme-geographical-exploration.pdf",
+        "sha256": "8b3d24f4d38d6990c49e26f5c1b36194af1ced27c56fcb474fb81e1a9c7323d7",
+        "source_index_status": "hash matched"
+      },
+      "official_scheme_pdf_pages_in_asset": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "old_source_regions": [
+        {
+          "page": 17,
+          "bbox": [
+            36,
+            87.88311004638672,
+            805.9199829101562,
+            531.8431396484375
+          ]
+        }
+      ],
+      "retained_and_added_source_regions": [
+        {
+          "page": 17,
+          "bbox": [
+            36,
+            87.88311004638672,
+            805.9199829101562,
+            531.8431396484375
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            36,
+            49,
+            805.92,
+            532
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            36,
+            0,
+            805.92,
+            420
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            36,
+            118,
+            805.92,
+            410
+          ]
+        }
+      ],
+      "evidence": "The 15-mark paper task has a 12-mark four-level rubric plus a separate 3-mark SPaG grid. The baseline image showed only PDF p.17; pp.18–19 complete Levels 3–0 and point to Appendix 1, and p.20 contains the full SPaG grid.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json",
+        "catalog_key": "Q04_scheme.webp",
+        "old_sha256": "3a8234e1e999534e686f0b27fd20e327c126ba413c40c3ae7b9c10ef389a2b34",
+        "new_sha256": "ac0ea52def3b09bd19af6c8e24b124261abf9980cfdeefa7d77d04e264261edc",
+        "dimensions_px": [
+          1271,
+          2737
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json",
+        "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json"
+      ]
+    }
+  ],
+  "visual_context_deduplications": [
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U04",
+      "question_pdf_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78",
+      "source_pages": [
+        2,
+        2,
+        2
+      ],
+      "removed_duplicate_region": {
+        "page": 2,
+        "bbox": [
+          27,
+          393.35540771484375,
+          568.2760009765625,
+          431.8004150390625
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            394.607421875,
+            568.2760009765625,
+            431.8004150390625
+          ]
+        }
+      ],
+      "same_issue_evidence": "The original displayed context image repeated the same printed lead-in because the source-region list included two near-identical overlapping crops on the same page. Regenerating from the remaining regions leaves the context line once.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json",
+        "catalog_key": "Q01_U04_context.webp",
+        "old_sha256": "63a207d21c886d928ad81673baf592a8acfb4880f3ba95822b9f9222f7b6fa81",
+        "new_sha256": "c87bbebddc5cf67f441c0c34bfc1c4811f37bf1065f1faae90cbae6f71b9c41f",
+        "dimensions_px": [
+          894,
+          114
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json",
+        "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json"
+      ]
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U06",
+      "question_pdf_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78",
+      "source_pages": [
+        2,
+        3,
+        3
+      ],
+      "removed_duplicate_region": {
+        "page": 3,
+        "bbox": [
+          27,
+          38.74691390991211,
+          568.2760009765625,
+          93.78239440917969
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        }
+      ],
+      "same_issue_evidence": "The original displayed context image repeated the same printed lead-in because the source-region list included two near-identical overlapping crops on the same page. Regenerating from the remaining regions leaves the context line once. The duplicated page number was removed with the repeated crop.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json",
+        "catalog_key": "Q01_U06_context.webp",
+        "old_sha256": "a5706c7083a5d4086e9d5ea093d83f115cd44d0fb2109f3d5d88b7d83be3a684",
+        "new_sha256": "0e723b4e422e8769331f2cb621686ca13110e974d971f02d4d05409994ab36d6",
+        "dimensions_px": [
+          894,
+          139
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json",
+        "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json"
+      ]
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q03_U04",
+      "question_pdf_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78",
+      "source_pages": [
+        7,
+        7,
+        7
+      ],
+      "removed_duplicate_region": {
+        "page": 7,
+        "bbox": [
+          27,
+          471.37139892578125,
+          568.2760009765625,
+          497.3753967285156
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        },
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            472.6234130859375,
+            568.2760009765625,
+            497.3753967285156
+          ]
+        }
+      ],
+      "same_issue_evidence": "The original displayed context image repeated the same printed lead-in because the source-region list included two near-identical overlapping crops on the same page. Regenerating from the remaining regions leaves the context line once.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json",
+        "catalog_key": "Q03_U04_context.webp",
+        "old_sha256": "d418cb5cb38a62153b82b0fa8ce137cea3875816a699e45e4e59d198c209c7d1",
+        "new_sha256": "4fc949269c16fe032c8b5f6b87e1d52cc14a9587448cf451204ad72643ab083e",
+        "dimensions_px": [
+          894,
+          139
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json",
+        "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json"
+      ]
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q01_U03",
+      "question_pdf_sha256": "5ce23275d6e217edb621bb5f71f35d667517b022c45db3bd7a8f2013d57af1ae",
+      "source_pages": [
+        2,
+        2
+      ],
+      "removed_duplicate_region": {
+        "page": 2,
+        "bbox": [
+          27,
+          328.36865234375,
+          568.2760009765625,
+          366.8136901855469
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            329.62066650390625,
+            568.2760009765625,
+            366.8136901855469
+          ]
+        }
+      ],
+      "same_issue_evidence": "The original displayed context image repeated the same printed lead-in because the source-region list included two near-identical overlapping crops on the same page. Regenerating from the remaining regions leaves the context line once.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json",
+        "catalog_key": "Q01_U03_context.webp",
+        "old_sha256": "c4397aea31f786b10449afee5ddc2dfdd73d3a2b5b8d662b4f593b6090721f17",
+        "new_sha256": "9127ae4efe3d4b0e9c5cbcb28ce550ffae7310682d8fb4f9b672102004520ce9",
+        "dimensions_px": [
+          894,
+          63
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json",
+        "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json"
+      ]
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q02_U02",
+      "question_pdf_sha256": "5ce23275d6e217edb621bb5f71f35d667517b022c45db3bd7a8f2013d57af1ae",
+      "source_pages": [
+        4,
+        4
+      ],
+      "removed_duplicate_region": {
+        "page": 4,
+        "bbox": [
+          27,
+          224.3636016845703,
+          568.2760009765625,
+          262.80865478515625
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 4,
+          "bbox": [
+            27,
+            225.61563110351562,
+            568.2760009765625,
+            262.80865478515625
+          ]
+        }
+      ],
+      "same_issue_evidence": "The original displayed context image repeated the same printed lead-in because the source-region list included two near-identical overlapping crops on the same page. Regenerating from the remaining regions leaves the context line once.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json",
+        "catalog_key": "Q02_U02_context.webp",
+        "old_sha256": "cda8b4aa6ccd4f8b41a05a273c1cd1d1d804ee9d2474639f06a5ff7a3f56ac0a",
+        "new_sha256": "f161300e71ad02993fe8ef3b4efe3736e547662ebcc3fa302f78003744fec077",
+        "dimensions_px": [
+          894,
+          62
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json",
+        "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json"
+      ]
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q03_U02",
+      "question_pdf_sha256": "5ce23275d6e217edb621bb5f71f35d667517b022c45db3bd7a8f2013d57af1ae",
+      "source_pages": [
+        6,
+        6
+      ],
+      "removed_duplicate_region": {
+        "page": 6,
+        "bbox": [
+          27,
+          172.3555450439453,
+          568.2760009765625,
+          210.8005828857422
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 6,
+          "bbox": [
+            27,
+            173.60757446289062,
+            568.2760009765625,
+            210.8005828857422
+          ]
+        }
+      ],
+      "same_issue_evidence": "The original displayed context image repeated the same printed lead-in because the source-region list included two near-identical overlapping crops on the same page. Regenerating from the remaining regions leaves the context line once.",
+      "asset": {
+        "catalog_path": "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json",
+        "catalog_key": "Q03_U02_context.webp",
+        "old_sha256": "b857a29d5fc78caf32765ea05c1d6d1de5c558ec300848a79e8d348f40797376",
+        "new_sha256": "8b0943a424decb94675e1f92f1daa68e1d60ddeab719edd639df3884a034510c",
+        "dimensions_px": [
+          894,
+          62
+        ]
+      },
+      "changed_paths": [
+        "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json",
+        "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json"
+      ]
+    }
+  ],
+  "metadata_repairs": [
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U04",
+      "paper_pages": [
+        2
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_PHYS_P2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_PHYS_P2",
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Add F2 for the map-presentation skill; keep P2 for the El Niño map context. The item asks how to improve the presentation of Fig. 2.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF pp. 19–20, §§3.1–3.4.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U05",
+      "paper_pages": [
+        2
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_PHYS_P2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_PHYS_P2",
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Add F2 for reading values/areas from the Fig. 2 map; keep P2 for the topic context.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF pp. 19–20, §§3.1–3.4.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U07",
+      "paper_pages": [
+        3
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_PHYS_L2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_PHYS_L2",
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Add F2 for calculating a mean from the river-flow table; keep L2 for the river landscape context.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF p. 20, §3.3.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q02_U01",
+      "paper_pages": [
+        5
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_HUM_U1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Replace unrelated U1 with F2: candidates identify the highest export destination from a flow-line map. The specification covers UK trade partners and principal exports at PDF p. 13, §1.2.1, but the current pack taxonomy has no exact trade point; content mapping remains open for adjudication.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF pp. 19–20, §§3.1–3.4; content reference PDF p. 13, §1.2.1.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q02_U02",
+      "paper_pages": [
+        5
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_HUM_D1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Replace D1 with F2: the task calculates a cargo-to-passenger ratio and shows working.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 numerical/statistical skills: specification PDF p. 20, §3.3 (ratio).",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q02_U03",
+      "paper_pages": [
+        5
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_HUM_U1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Replace unrelated U1 with F2: the item explains how flow lines display data.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF p. 20, §3.4.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q02_U04",
+      "paper_pages": [
+        6
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_HUM_U1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Replace unrelated U1 with F2: the item reads the export pattern from a thematic flow-line map. The specification covers UK trade partners and principal exports at PDF p. 13, §1.2.1, but no exact trade point exists in this pack taxonomy; content mapping remains open for adjudication.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF pp. 19–20, §§3.1–3.4; content reference PDF p. 13, §1.2.1.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q02_U05",
+      "paper_pages": [
+        6
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_PHYS_L3"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Replace unrelated L3 with F2: candidates choose and justify an alternative data presentation for the export data.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF p. 20, §3.4.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q03_U01",
+      "paper_pages": [
+        7
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_PHYS_P4",
+        "OCR_J383_SKILL_F2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Keep F2 and remove P4: the item estimates a mean from a Canadian climate graph; P4 is explicitly UK weather and climate.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 numerical/statistical skills: specification PDF p. 20, §3.3.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q03_U02",
+      "paper_pages": [
+        7
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_PHYS_P4"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Replace UK-specific P4 with F2: this is a reading task on the Canadian climate graph.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 geography skills: specification PDF pp. 19–20, §§3.1–3.4.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q03_U05",
+      "paper_pages": [
+        7
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_PHYS_E1",
+        "OCR_J383_HUM_R2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_PHYS_E1"
+      ],
+      "rationale": "Remove R2 (human population/migration); retain E1 because the question concerns polar-bear population decline in an ecosystem.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 ecosystem content: specification PDF p. 15, §2.1; source paper and Fig. 6 concern polar bears and ecosystem change.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q04_U04",
+      "paper_pages": [
+        10
+      ],
+      "old_primary_spec_points": [
+        "OCR_J383_HUM_R1",
+        "OCR_J383_SKILL_F2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J383_HUM_U1",
+        "OCR_J383_SKILL_F2"
+      ],
+      "rationale": "Replace R1 with U1 and retain F2: the item asks candidates to annotate an urban-regeneration photograph.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/207306-specification-accredited-gcse-geography-a-j383.pdf",
+        "sha256": "9efa0647dd90dfd5ca52dfc223b5c630bb4eaa4c24d297e4f7d8d0a3bf4465d1",
+        "pdf_pages_note": "J383 city/urban content: specification PDF p. 13, §1.2.5–1.2.6; geography skills: pp. 19–20.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json"
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q01_U01",
+      "paper_pages": [
+        2
+      ],
+      "old_primary_spec_points": [
+        "OCR_J384_HUM_R2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J384_HUM_U1",
+        "OCR_J384_SKILL_F2"
+      ],
+      "rationale": "Replace R2 with U1 plus F2: the item describes Milton Keynes’ city location from a map.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+        "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+        "pdf_pages_note": "J384 cities: specification PDF p. 18, §5.2(a); map skills: PDF p. 23, §9.1.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q01_U02",
+      "paper_pages": [
+        2
+      ],
+      "old_primary_spec_points": [
+        "OCR_J384_HUM_R2"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J384_SKILL_F2"
+      ],
+      "rationale": "Replace R2 with F2: the item measures map distance from Milton Keynes to London.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+        "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+        "pdf_pages_note": "J384 cartographic skills: specification PDF p. 23, §9.1(3) (scale and distance).",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q02_U01",
+      "paper_pages": [
+        4
+      ],
+      "old_primary_spec_points": [
+        "OCR_J384_HUM_R1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J384_HUM_U1"
+      ],
+      "rationale": "Replace R1 with U1: the item asks why people like living in Milton Keynes.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+        "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+        "pdf_pages_note": "J384 city life: specification PDF p. 18, §5.2(a).",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q02_U02",
+      "paper_pages": [
+        4
+      ],
+      "old_primary_spec_points": [
+        "OCR_J384_HUM_R1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J384_HUM_U1",
+        "OCR_J384_SKILL_F2"
+      ],
+      "rationale": "Replace R1 with U1 plus F2: the item describes the built-up pattern in a 1960 map of Milton Keynes.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+        "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+        "pdf_pages_note": "J384 urbanisation/cities: specification PDF pp. 17–18, §§5.1–5.2; map interpretation: PDF p. 23, §9.1.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q02_U03",
+      "paper_pages": [
+        4
+      ],
+      "old_primary_spec_points": [
+        "OCR_J384_HUM_R1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J384_HUM_U1"
+      ],
+      "rationale": "Replace R1 with U1: the item explicitly asks about urbanisation in Milton Keynes.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+        "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+        "pdf_pages_note": "J384 urbanisation/cities: specification PDF pp. 17–18, §§5.1–5.2.",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q03_U01",
+      "paper_pages": [
+        6
+      ],
+      "old_primary_spec_points": [
+        "OCR_J384_PHYS_P3",
+        "OCR_J384_PHYS_P4"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J384_PHYS_P3"
+      ],
+      "rationale": "Remove UK-specific P4 and retain P3: the item explains the human-enhanced greenhouse effect on global climate.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+        "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+        "pdf_pages_note": "J384 climate change: specification PDF p. 14, Topic 2.1(b).",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q04",
+      "paper_pages": [
+        7
+      ],
+      "old_primary_spec_points": [
+        "OCR_J384_HUM_R1"
+      ],
+      "new_primary_spec_points": [
+        "OCR_J384_HUM_U1",
+        "OCR_J384_HUM_R1"
+      ],
+      "rationale": "Add U1 for the city-sustainability question. R1 remains present because the task and resource booklet include sustainable energy/resource material; retain this secondary interpretation for adjudication.",
+      "official_specification": {
+        "url": "https://www.ocr.org.uk/Images/737448-specification-accredited-gcse-geography-b-j384.pdf",
+        "sha256": "dec9579347154d7d6dff5aaa4f3b2c3be719866396505a371e8b5f1529f4b2ab",
+        "pdf_pages_note": "J384 city sustainability: specification PDF p. 18, §5.2(b).",
+        "source_index_status": "edition to verify"
+      },
+      "changed_path": "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+    }
+  ],
+  "unverified_mappings": [
+    {
+      "question_ids": [
+        "OCR_J383_2021_NOVEMBER_03_Q02_U01",
+        "OCR_J383_2021_NOVEMBER_03_Q02_U04"
+      ],
+      "issue": "Official J383 §1.2.1 covers current major trading partners and principal exports (PDF p.13), but the existing pack spec-point tree has no dedicated trade point. F2 is now assigned because the actual items assess map reading; whether either also maps to HUM_D2 requires adjudication."
+    },
+    {
+      "question_id": "OCR_J384_2022_JUNE_03_Q04",
+      "issue": "U1 was added for the explicit city-sustainability objective. Existing R1 was retained because the source material includes sustainable energy/resource content; whether R1 belongs as an additional tag remains open for adjudication."
+    }
+  ],
+  "whole_paper_scan": {
+    "audited_papers": {
+      "OCR_J383_2021_NOVEMBER_03": {
+        "audited_questions": 25,
+        "booklet_total_marks": 65,
+        "confirmed_marking_defects_found": 1,
+        "confirmed_visual_context_defects_fixed": 3,
+        "blocking_visual_defects_remaining": 0
+      },
+      "OCR_J384_2022_JUNE_03": {
+        "audited_questions": 14,
+        "booklet_total_marks": 60,
+        "confirmed_marking_defects_found": 1,
+        "confirmed_visual_context_defects_fixed": 3,
+        "blocking_visual_defects_remaining": 0
+      }
+    },
+    "whole_paper_cross_check": "Both complete reviewer verdict files were scanned. Mark-scheme defects were limited to J383 Q5 and J384 Q4. All other mark-scheme verdicts passed; the six low-severity repeated-context defects were independently confirmed against overlapping provenance regions and actual app renders, then deduplicated. No additional visual blocking defect was confirmed.",
+    "identity_and_scoring": "Every question_id, printed marks, difficulty and include_in_custom_pool value was compared with immutable . IDs, question counts, totals, marks, difficulty and eligibility are unchanged."
+  },
+  "out_of_sample_pattern_scan": [
+    {
+      "question_id": "OCR_J383_2022_JUNE_03_Q05",
+      "marks": 11,
+      "app_scheme_pages": [
+        19
+      ],
+      "official_continuation_pages_missing_from_app_crop": [
+        20,
+        21
+      ],
+      "official_scheme_pdf": {
+        "url": "https://www.ocr.org.uk/images/677974-mark-scheme-geographical-skills.pdf",
+        "sha256": "f45f554b7d818442d788f3847b96c25022b0a8620fce9cd133cd1c87c58b06bf",
+        "hash_matches_pack_provenance": true
+      },
+      "existing_asset": {
+        "catalog_path": "data/ocrgcsegeoga-assets/OCR_J383_2022_JUNE_03.json",
+        "catalog_key": "Q05_scheme.webp",
+        "sha256": "25479b52f6a910fd2578424942e4ffa8c900e7cd0bf4edd0bd6de674d2539d00",
+        "dimensions_px": [
+          1271,
+          758
+        ]
+      },
+      "evidence": "App image is only PDF p.19 and cuts Level 1; official pp.20–21 provide the rubric ending, 0 marks, SPaG pointer and 3-mark Appendix 1 grid.",
+      "action": "Repaired; exact updated regions, asset hash, and preservation evidence are in ocr-extension-fix.json."
+    },
+    {
+      "question_id": "OCR_J384_2021_NOVEMBER_03_Q04",
+      "marks": 15,
+      "app_scheme_pages": [
+        15
+      ],
+      "official_continuation_pages_missing_from_app_crop": [
+        16,
+        17,
+        18
+      ],
+      "official_scheme_pdf": {
+        "url": "https://www.ocr.org.uk/Images/667607-mark-scheme-geographical-exploration.pdf",
+        "sha256": "da48129a6308b4b41e6a5bb0645702c0285a9863be1bcd3c575d8a9256d73b03",
+        "hash_matches_pack_provenance": true
+      },
+      "existing_asset": {
+        "catalog_path": "data/ocrgcsegeogb-assets/OCR_J384_2021_NOVEMBER_03.json",
+        "catalog_key": "Q04_scheme.webp",
+        "sha256": "92724a35c4df07a607a7479fc85734df4050f60a591c2795dbb4a50d19b1b3ff",
+        "dimensions_px": [
+          1271,
+          711
+        ]
+      },
+      "evidence": "App image is only PDF p.15 and cuts Level 3; official pp.16–17 complete the levels and add the SPaG pointer, and p.18 contains the 3-mark Appendix 1 grid.",
+      "action": "Repaired; exact updated regions, asset hash, and preservation evidence are in ocr-extension-fix.json."
+    },
+    {
+      "question_id": "OCR_J384_2021_NOVEMBER_01_Q05",
+      "marks": 11,
+      "app_scheme_pages": [
+        16
+      ],
+      "official_continuation_pages_missing_from_app_crop": [
+        17
+      ],
+      "official_scheme_pdf": {
+        "url": "https://www.ocr.org.uk/Images/667605-mark-scheme-our-natural-world.pdf",
+        "sha256": "99516af6fbc6e1a5bac84ab57ed191ba24bda17bfa5281cccabc41f24106cc8b",
+        "hash_matches_pack_provenance": true
+      },
+      "existing_asset": {
+        "catalog_path": "data/ocrgcsegeogb-assets/OCR_J384_2021_NOVEMBER_01.json",
+        "catalog_key": "Q05_scheme.webp",
+        "sha256": "f6a0969bb3d8ca9542575d7474a6f8219c9386a8e5eda44d90beaf5b28342005",
+        "dimensions_px": [
+          1271,
+          756
+        ]
+      },
+      "evidence": "App image contains the 8-mark level rubric from PDF p.16 only; official p.17 has the separate 3-mark SPaG grid needed for the 11-mark question.",
+      "action": "Repaired; exact updated regions, asset hash, and preservation evidence are in ocr-extension-fix.json."
+    }
+  ],
+  "changed_paths": [
+    "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json",
+    "data/ocrgcsegeogb-assets/OCR_J384_2022_JUNE_03.json",
+    "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json",
+    "data/packs/ocrgcsegeogb/OCR_J384_2022_JUNE_03.json"
+  ]
+}

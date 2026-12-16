@@ -1,0 +1,45 @@
+{
+  "task": "phase2-further",
+  "paper_id": "EDX_8FM0_2018_JUNE_23",
+  "question_id": "EDX_8FM0_2018_JUNE_23_Q04_U01",
+  "source_pdf": {
+    "path": "sources/EDX_8FM0_2018_JUNE_23-paper.pdf",
+    "sha256": "4e96bcb9017a869936a0330e0ec5b6290e55e055776b773d1849da0e7a63e73e"
+  },
+  "changed_paths": [
+    "data/packs/fmaths/EDX_8FM0_2018_JUNE_23.json",
+    "data/fmaths-assets/EDX_8FM0_2018_JUNE_23.json"
+  ],
+  "affected_display_surface": {
+    "item_id": "EDX_8FM0_2018_JUNE_23_Q04_U01",
+    "field": "content.question_image_url",
+    "asset_url": "assets/fmaths/EDX_8FM0_2018_JUNE_23/Q04_full.webp",
+    "asset_dimensions_px": [
+      964,
+      733
+    ]
+  },
+  "source_pages": {
+    "retained": [
+      14
+    ],
+    "removed_from_display": [
+      15,
+      16
+    ],
+    "boundary_note": "PDF page 14 contains the complete Q4 prompt, observed contingency table, expected-frequency table, test instruction, and 7-mark tariff. The trailing continuation/blank-answer scan and footer from pages 15-16 are omitted."
+  },
+  "pack_change": "Kept the page 14 provenance source region and removed the trailing page 16 source region.",
+  "preserved": {
+    "question_id": "EDX_8FM0_2018_JUNE_23_Q04_U01",
+    "marks": 7,
+    "include_in_custom_pool": true,
+    "other_question_metadata": "unchanged",
+    "attempt_records": "not touched"
+  },
+  "checks": [
+    "Visually confirmed the updated image includes the complete prompt and both tables and excludes the trailing answer-page/footer scans.",
+    "Confirmed the asset bundle SHA-256 matches the embedded Q04_full.webp bytes and all other bundle assets are unchanged.",
+    "Confirmed the pack differs only in Q04_U01 provenance.source_regions; IDs, marks, source counts, and other item fields are unchanged."
+  ]
+}

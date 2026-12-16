@@ -1,0 +1,418 @@
+{
+  "format": "phase2-ocr-context-follow-up-v1",
+  "paper_id": "OCR_J383_2021_NOVEMBER_03",
+  "official_question_pdf": {
+    "url": "https://www.ocr.org.uk/Images/667591-question-paper-geographical-skills.pdf",
+    "sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78",
+    "path": "sources/OCR_J383_2021_NOVEMBER_03-paper.pdf",
+    "sha256_matches_source_index": true
+  },
+  "rendering_recipe": {
+    "pdf_renderer": "PyMuPDF (fitz) get_pixmap",
+    "page_numbering": "1-based physical PDF page numbers",
+    "clip_coordinates": "PDF points in page.rect coordinates, top-left origin",
+    "scale_matrix": [
+      1.65,
+      1.65
+    ],
+    "colorspace": "RGB",
+    "alpha": false,
+    "composition": "Regenerated each context image only from retained official source regions; white RGB canvas, no gap for a single region, no resampling.",
+    "encoder": "Pillow WebP",
+    "webp_lossless": true,
+    "webp_method": 4
+  },
+  "repairs": [
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U06",
+      "old_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        }
+      ],
+      "removed_region": {
+        "page": 2,
+        "bbox": [
+          27,
+          108.59744262695312,
+          568.2760009765625,
+          133.3494415283203
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 3,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        }
+      ],
+      "page_evidence": [
+        {
+          "physical_pdf_page": 2,
+          "url": "https://www.ocr.org.uk/Images/667591-question-paper-geographical-skills.pdf#page=2",
+          "finding": "Q1(a) and the Fig. 1 El Niño prompt appear on this earlier page; this is unrelated to Q1(c)(i)."
+        },
+        {
+          "physical_pdf_page": 3,
+          "url": "https://www.ocr.org.uk/Images/667591-question-paper-geographical-skills.pdf#page=3",
+          "finding": "The retained “(c) Study Fig. 3…” river-flow prompt introduces the target Q1(c)(i)."
+        }
+      ],
+      "app_render_path": "after-repaired-components/OCR_J383_2021_NOVEMBER_03_Q01_U06/question.png",
+      "app_render_finding": "Before repair, the rendered context image showed the Q1(a) Fig. 1 prompt before the correct Q1(c) Fig. 3 lead-in. After repair, the retained context image shows only page 3 number and the Fig. 3 lead-in.",
+      "context_asset": {
+        "catalog_path": "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json",
+        "catalog_key": "Q01_U06_context.webp",
+        "old_sha256": "0e723b4e422e8769331f2cb621686ca13110e974d971f02d4d05409994ab36d6",
+        "old_dimensions_px": [
+          894,
+          139
+        ],
+        "new_sha256": "f6e368497e3a859fdc0c9ae4c50628c3084cd40e9f8716282072d933a4dcf553",
+        "new_dimensions_px": [
+          894,
+          87
+        ]
+      },
+      "preservation": {
+        "marks_unchanged": true,
+        "difficulty_unchanged": true,
+        "include_in_custom_pool_unchanged": true,
+        "question_id_and_order_unchanged": true,
+        "all_question_fields_other_than_provenance_unchanged": true,
+        "source_regions_unchanged": true
+      }
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q03_U04",
+      "old_regions": [
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        },
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            472.6234130859375,
+            568.2760009765625,
+            497.3753967285156
+          ]
+        }
+      ],
+      "removed_region": {
+        "page": 7,
+        "bbox": [
+          27,
+          41.74691390991211,
+          568.2760009765625,
+          93.78239440917969
+        ]
+      },
+      "retained_regions": [
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            472.6234130859375,
+            568.2760009765625,
+            497.3753967285156
+          ]
+        }
+      ],
+      "page_evidence": [
+        {
+          "physical_pdf_page": 7,
+          "url": "https://www.ocr.org.uk/Images/667591-question-paper-geographical-skills.pdf#page=7",
+          "finding": "The page-top Q3(c) Fig. 5 climate-graph prompt is unrelated to the target Q3(d)(i). The later (d) Fig. 6 prompt directly introduces the target."
+        }
+      ],
+      "app_render_path": "after-repaired-components/OCR_J383_2021_NOVEMBER_03_Q03_U04/question.png",
+      "app_render_finding": "Before repair, the rendered context image showed the Q3(c) Fig. 5 climate-graph prompt before the correct Q3(d) Fig. 6 lead-in. After repair, the retained context image shows only the (d) Fig. 6 prompt.",
+      "context_asset": {
+        "catalog_path": "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json",
+        "catalog_key": "Q03_U04_context.webp",
+        "old_sha256": "4fc949269c16fe032c8b5f6b87e1d52cc14a9587448cf451204ad72643ab083e",
+        "old_dimensions_px": [
+          894,
+          139
+        ],
+        "new_sha256": "4a654d6e8fa758bea7afcd254dc4cea54109dceccce241d1de27bcccb16e6dba",
+        "new_dimensions_px": [
+          894,
+          42
+        ]
+      },
+      "preservation": {
+        "marks_unchanged": true,
+        "difficulty_unchanged": true,
+        "include_in_custom_pool_unchanged": true,
+        "question_id_and_order_unchanged": true,
+        "all_question_fields_other_than_provenance_unchanged": true,
+        "source_regions_unchanged": true
+      }
+    }
+  ],
+  "verification": {
+    "official_pdf_text_and_regions_checked": true,
+    "actual_app_component_renders_inspected": true,
+    "relevant_lead_ins_retained": true,
+    "question_ids_marks_difficulty_and_eligibility_preserved": true,
+    "only_two_context_regions_removed": true,
+    "tests_run": false
+  },
+  "changed_paths": [
+    "data/packs/ocrgcsegeoga/OCR_J383_2021_NOVEMBER_03.json",
+    "data/ocrgcsegeoga-assets/OCR_J383_2021_NOVEMBER_03.json"
+  ],
+  "receipt_path": "ocr-context-follow-up.json",
+  "same_pattern_siblings": [
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U04",
+      "asset": "Q01_U04_context.webp",
+      "previous_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            394.607421875,
+            568.2760009765625,
+            431.8004150390625
+          ]
+        }
+      ],
+      "retained_region": {
+        "page": 2,
+        "bbox": [
+          27,
+          394.607421875,
+          568.2760009765625,
+          431.8004150390625
+        ]
+      },
+      "old_sha256": "c87bbebddc5cf67f441c0c34bfc1c4811f37bf1065f1faae90cbae6f71b9c41f",
+      "new_sha256": "a1ba25d6292138e3554a1b5d0ce9afb231b440bf64d9e63898410aba1d73f0de",
+      "official_question_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U05",
+      "asset": "Q01_U05_context.webp",
+      "previous_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            394.607421875,
+            568.2760009765625,
+            431.8004150390625
+          ]
+        }
+      ],
+      "retained_region": {
+        "page": 2,
+        "bbox": [
+          27,
+          394.607421875,
+          568.2760009765625,
+          431.8004150390625
+        ]
+      },
+      "old_sha256": "989baf613ff5b9e83032d679d0026c424044e95d926edf79810bf570ad12cb20",
+      "new_sha256": "a1ba25d6292138e3554a1b5d0ce9afb231b440bf64d9e63898410aba1d73f0de",
+      "official_question_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U07",
+      "removed_asset": "Q01_U07_context.webp",
+      "old_sha256": "7a0dffcd74af8c9048d796c1047c8c87345a769ced375e3ba7f49ebd200d222f",
+      "removed_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        }
+      ],
+      "reason": "The scored prompt contains its complete data table."
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U08",
+      "asset": "Q01_U08_context.webp",
+      "previous_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        }
+      ],
+      "retained_region": {
+        "page": 3,
+        "bbox": [
+          27,
+          279,
+          568.276,
+          484
+        ]
+      },
+      "old_sha256": "7a0dffcd74af8c9048d796c1047c8c87345a769ced375e3ba7f49ebd200d222f",
+      "new_sha256": "26ce878dfdb1407b6395ebdbbbf95c4e816778e4a4509cfdfac6d9cc931c8466",
+      "official_question_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q01_U09",
+      "removed_asset": "Q01_U09_context.webp",
+      "old_sha256": "ddb203a5970262f0952f3332589ea9b2db4b3b237e19707a488c98174429a396",
+      "removed_regions": [
+        {
+          "page": 2,
+          "bbox": [
+            27,
+            108.59744262695312,
+            568.2760009765625,
+            133.3494415283203
+          ]
+        }
+      ],
+      "reason": "The scored prompt contains its complete data table."
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q03_U05",
+      "asset": "Q03_U05_context.webp",
+      "previous_regions": [
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        },
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            472.6234130859375,
+            568.2760009765625,
+            497.3753967285156
+          ]
+        }
+      ],
+      "retained_region": {
+        "page": 7,
+        "bbox": [
+          27,
+          472.6234130859375,
+          568.2760009765625,
+          497.3753967285156
+        ]
+      },
+      "old_sha256": "2b501c1148d099b148814a144be4324f7f69eefe3f368f08ff146892f56c99fe",
+      "new_sha256": "4a654d6e8fa758bea7afcd254dc4cea54109dceccce241d1de27bcccb16e6dba",
+      "official_question_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78"
+    },
+    {
+      "question_id": "OCR_J383_2021_NOVEMBER_03_Q03_U06",
+      "asset": "Q03_U06_context.webp",
+      "previous_regions": [
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            41.74691390991211,
+            568.2760009765625,
+            93.78239440917969
+          ]
+        },
+        {
+          "page": 7,
+          "bbox": [
+            27,
+            472.6234130859375,
+            568.2760009765625,
+            497.3753967285156
+          ]
+        }
+      ],
+      "retained_region": {
+        "page": 7,
+        "bbox": [
+          27,
+          472.6234130859375,
+          568.2760009765625,
+          497.3753967285156
+        ]
+      },
+      "old_sha256": "2b501c1148d099b148814a144be4324f7f69eefe3f368f08ff146892f56c99fe",
+      "new_sha256": "4a654d6e8fa758bea7afcd254dc4cea54109dceccce241d1de27bcccb16e6dba",
+      "official_question_sha256": "4c8449a85ec95fe542219b5abefe0a7d12e89fd331744f77e4ac0c22d4dd0d78"
+    }
+  ]
+}
