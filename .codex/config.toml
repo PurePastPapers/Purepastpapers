@@ -1,0 +1,7 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+model_auto_compact_token_limit = 200000
+
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"
