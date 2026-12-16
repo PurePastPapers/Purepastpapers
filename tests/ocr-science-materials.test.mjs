@@ -55,3 +55,18 @@ test('OCR June 2025 resource matches use the component numbers printed on each c
     assert.deepEqual(match.map(p => p.paper_code), components, code + ' ' + number);
   }
 });
+
+test('J248/02 June 2023 keeps all 53 tasks without offering answers as the question paper', () => {
+  const id = 'OCR_J248_2023_JUNE_02';
+  const pack = read('data/packs/ocrgcsechema/' + id + '.json');
+  for (const p of [papers.find(p => p.paper_id === id), pack.papers[0]]) {
+    assert.equal(p.resources_only, false);
+    assert.ok(!p.full_paper_pdf_url);
+    assert.match(p.assessment_note, /mark scheme/);
+    assert.match(p.full_mark_scheme_pdf_url, /704982-mark-scheme-paper-2/);
+    assert.doesNotMatch(JSON.stringify(p), /704951-question-paper-paper-2/);
+  }
+  assert.equal(pack.questions.length, 53);
+  assert.equal(pack.questions.reduce((n,q) => n + q.marks, 0), 90);
+  assert.ok(pack.questions.every(q => q.content.question_image_url && q.content.mark_scheme_image_url));
+});

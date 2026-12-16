@@ -1,4 +1,4 @@
-"""Reviewed insert covers for OCR GCSE science and a misdirected question link.
+"""Reviewed insert covers for OCR GCSE science and misdirected question links.
 
 The catalogue is the shared source of these links. Packs inherit paper fields in
 the content repository. Do not attach material based on the subject alone.
@@ -26,7 +26,27 @@ ALTERNATIVE = {
 }
 
 
+# OCR download 704951 now serves the J248/02 mark scheme (SHA-256
+# eba9411248659583846e5110502ad588ef1865f52d50a28c65f2fbcb50bc5278).
+# The 704955 collection of modified papers also omits /02. Leave the
+# existing paper and its original source digest in the bank.
+CHEMISTRY_ANSWERS = 'https://www.ocr.org.uk/Images/704951-question-paper-paper-2.pdf'
+
+
+def check_paper_link(paper):
+    if (paper['paper_id'] == 'OCR_J248_2023_JUNE_02'
+            and paper.get('full_paper_pdf_url') == CHEMISTRY_ANSWERS):
+        if paper['official_paper_code'] != 'J248/02' or paper.get('total_marks') != 90:
+            raise ValueError('Review the June 2023 J248/02 paper identity')
+        paper.pop('full_paper_pdf_url')
+        paper['assessment_note'] = (
+            'OCR’s download for this question paper currently opens a mark scheme. '
+            'Use the original questions in the practice bank.'
+        )
+
+
 def attach_science_materials(paper):
+    check_paper_link(paper)
     pid = paper['paper_id']
     if pid not in BY_PAPER:
         return

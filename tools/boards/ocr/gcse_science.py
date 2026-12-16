@@ -198,6 +198,18 @@ def catalogue(code, sources):
         if 'examiner_report' in docs:
             rec['examiner_report_url'] = docs['examiner_report']
         attach_science_materials(rec)
+        # A misdirected board URL must neither replace nor hide an existing
+        # verified bank. These crops survive without a downloadable paper.
+        if rec['paper_id'] == 'OCR_J248_2023_JUNE_02' and not rec.get('full_paper_pdf_url'):
+            saved = DATA / 'packs' / q['slug'] / f"{rec['paper_id']}.json"
+            if saved.exists():
+                old = json.loads(saved.read_text())['questions']
+                if sum(item['marks'] for item in old) != marks or any(
+                        item['paper_id'] != rec['paper_id'] or item['provenance']['question_paper_sha256']
+                        != '4eeba44ecb95f686a2cff57ae79ff379d0a48dfdcc143f692c861c864bd5ad38'
+                        for item in old):
+                    raise ValueError('Review J248/02 before reusing its saved paper')
+                rec['resources_only'] = False
         papers.append(rec)
     outline = spec_outline(code, sources)
     stem = f'OCR_GCSE_{q["short"]}_{code}'
