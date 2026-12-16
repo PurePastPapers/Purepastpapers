@@ -235,11 +235,11 @@ async function loadBundle(subjectId) {
     }
   }
 
+  reconcilePaperQuestions(papersById, questionsById);
+
   // Parts that build on each other's answers are offered together as one question, and
   // only once every part's topics are learned (engine/linked-parts.js).
   linkGroups(questionsById, papersById);
-
-  reconcilePaperQuestions(papersById, questionsById);
 
   // Crossover tags may point into other subjects: load those trees too, so the
   // learned-topics gate can expand them and the UI can name them.
@@ -293,6 +293,22 @@ export function reconcilePaperQuestions(papersById, questionsById) {
       ? ids.sort((a, b) => naturalCompare(questionsById.get(a).question_number, questionsById.get(b).question_number))
       : ids;
   }
+  // An overlay can retire whole questions and append their children at the
+  // end of the pack. Both practice and dependency linking iterate this Map.
+  // Keep papers in first-seen order and all old IDs available for saved work.
+  const ordered = [];
+  const visited = new Set();
+  for (const [id, question] of questionsById) {
+    const paper = papersById.get(question.paper_id);
+    if (!paper || question.historical_only) {
+      ordered.push([id, question]);
+    } else if (!visited.has(paper.paper_id)) {
+      visited.add(paper.paper_id);
+      for (const key of paper.question_ids) ordered.push([key, questionsById.get(key)]);
+    }
+  }
+  questionsById.clear();
+  for (const [key, question] of ordered) questionsById.set(key, question);
 }
 
 /**
