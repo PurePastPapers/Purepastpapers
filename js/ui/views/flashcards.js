@@ -12,8 +12,9 @@ import { subjectColour } from '../subject-colours.js';
 import { catalogueScreen, dailyNewProgress, homePage, newCardsAvailable, setPage } from './flashcards-pages.js?v=daily-new-1';
 import * as own from './flashcards-own.js?v=daily-new-1';
 import {
-  cardsPerPoint, countInPlay, createTagMapper, describeSets, generalCount, inPlay, progressPerPoint, requestSignature, selectionRequest,
-} from '../../flashcards/spec-map.js?v=flashcard-progress-1';
+  cardsPerPoint, countInPlay, createTagMapper, describeSets, generalCount, inPlay, progressPerPoint, requestSignature, scopeTotals, selectionRequest,
+} from '../../flashcards/spec-map.js?v=option-scope-1';
+import { choiceNoun, chosenTitles, hasSetTexts, hiddenTextPoints } from '../../engine/set-texts.js';
 
 const plural = (n, singular, pluralForm = `${singular}s`) => `${n} ${n === 1 ? singular : pluralForm}`;
 const dateLabel = (value) => value ? new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
@@ -254,6 +255,31 @@ export function mount(element, context) {
     try { learned = learnedSet(); } catch { learned = new Set(); }
     return (id) => learned.has(id);
   }
+  /**
+   * Subjects with options or set texts (History, Psychology, English Literature…): a test
+   * for the spec points of the options the student chose, or null when every point counts
+   * (no options, or none chosen yet). Cards and spec points of other options are left out.
+   */
+  function scopeFor(subjectId) {
+    if (!subjectId) return null;
+    const subject = subjectById(subjectId)?.subject || { subject_id: subjectId };
+    if (!hasSetTexts(subject)) return null;
+    const hidden = hiddenTextPoints(subject, preferences().setTexts?.[subjectId]);
+    return hidden ? (id) => !hidden(id) : null;
+  }
+  /** "1H · 2H.2 · 33" for the set page note, or '' when no option is chosen. */
+  function scopeTitles(subjectId) {
+    const subject = subjectById(subjectId)?.subject || { subject_id: subjectId };
+    return scopeFor(subjectId) ? chosenTitles(subject, preferences().setTexts?.[subjectId]) : [];
+  }
+  /** The deck's card and progress totals over the chosen options only (null = whole set). */
+  function scopeCounts(deck) {
+    const inScope = scopeFor(deckSubjectId(deck));
+    const sets = specSets.get(deck?.id);
+    if (!inScope || !sets) return null;
+    const totals = scopeTotals(sets, inScope);
+    return { card_count: totals.cards, studied_count: totals.studied, known_count: totals.known };
+  }
   function mapperFor(subjectId) {
     if (!subjectId || !specIndex.hasSubject(subjectId)) return null;
     if (!mappers.has(subjectId)) mappers.set(subjectId, createTagMapper(subjectId, specIndex));
@@ -307,15 +333,19 @@ export function mount(element, context) {
     const sets = specSets.get(deck.id);
     if (!sets) return null;
     const picked = pickerFor(choice);
-    const total = sets.reduce((sum, set) => sum + set.cards, 0);
+    const inScope = scopeFor(deckSubjectId(deck));
+    const scoped = inScope ? sets.filter((set) => !set.points.some((id) => !inScope(id))) : sets;
+    const total = scoped.reduce((sum, set) => sum + set.cards, 0);
     const learnt = pickerFor({ mode: 'learnt' });
     const result = {
-      choice, total, general: generalCount(sets), inPlay: countInPlay(sets, choice, picked),
+      choice, total, general: generalCount(scoped), inPlay: countInPlay(sets, choice, picked, inScope),
       counts: {
-        learnt: countInPlay(sets, { mode: 'learnt', general: choice.general }, learnt),
-        all: total,
-        choose: countInPlay(sets, { mode: 'choose', general: choice.general }, pickerFor({ ...choice, mode: 'choose' })),
+        learnt: countInPlay(sets, { mode: 'learnt', general: choice.general }, learnt, inScope),
+        all: countInPlay(sets, { mode: 'all', general: choice.general }, learnt, inScope),
+        choose: countInPlay(sets, { mode: 'choose', general: choice.general }, pickerFor({ ...choice, mode: 'choose' }), inScope),
       },
+      scopeTitles: scopeTitles(deckSubjectId(deck)),
+      scopeNoun: choiceNoun(subjectById(deckSubjectId(deck))?.subject || { subject_id: deckSubjectId(deck) }).plural,
       topics: [],
     };
     if (view === 'set' && deck.id === selectedDeck) {
@@ -326,7 +356,7 @@ export function mount(element, context) {
       const groups = new Map();
       const bigSubject = new Set(leaves.map((id) => specIndex.topicOf(id)?.id)).size > 30;
       for (const id of leaves) {
-        if (!perPoint.has(id)) continue;
+        if (!perPoint.has(id) || (inScope && !inScope(id))) continue;
         const point = specIndex.get(id);
         let topic = specIndex.topicOf(id) || point;
         if (bigSubject && topic.parent) topic = specIndex.get(topic.parent) || topic;
@@ -347,17 +377,18 @@ export function mount(element, context) {
     const choice = choiceFor(deck);
     if (choice.mode === 'learnt') learnedSet(); // throws if progress is unreadable: never apply "nothing learnt" by accident
     const mapper = mapperFor(deckSubjectId(deck)) || (() => []);
-    const request = selectionRequest(sets, mapper, choice, pickerFor(choice));
+    const inScope = scopeFor(deckSubjectId(deck));
+    const request = selectionRequest(sets, mapper, choice, pickerFor(choice), inScope);
     const key = `ppp.flashcards.applied.${mountOwner}.${deck.id}`;
     const signature = requestSignature(request);
-    const expected = countInPlay(sets, choice, pickerFor(choice));
+    const expected = countInPlay(sets, choice, pickerFor(choice), inScope);
     const active = sets.reduce((sum, set) => sum + set.active, 0);
     let stored = null;
     try { stored = localStorage.getItem(key); } catch { /* private mode */ }
     if (!force && stored === signature && active === expected) return false;
     const result = await flashcards.applySpecSelection(deck.id, request);
     try { localStorage.setItem(key, signature); } catch { /* private mode */ }
-    for (const set of sets) set.active = inPlay(set, choice, pickerFor(choice)) ? set.cards : 0;
+    for (const set of sets) set.active = inPlay(set, choice, pickerFor(choice), inScope) ? set.cards : 0;
     deckCountsDirty = true;
     return Boolean(result?.changed);
   }
@@ -384,12 +415,15 @@ export function mount(element, context) {
       subjectFor, entryFor, choiceFor, inPlayFor, safeUrl: safeAnkiUrl,
       progressFor: (deck) => (deckProgress.deck === deck?.id ? deckProgress.data : null),
       hasSets: (id) => id === 'all' || decks.some((deck) => subjectFor(deck)?.id === id) || catalogue.entries.some((entry) => entry.subject_id === id),
+      scopeCounts,
       topicSummary: (subjectId) => {
         const learned = learnedSet();
-        return specIndex.subjectNodes(subjectId).filter((node) => node.type === 'topic' && node.leaves.length).map((node) => {
-          const done = node.leaves.filter((id) => learned.has(id)).length;
-          return { id: node.id, title: node.title.replace(/^Topic \d+:\s*/, ''), state: done === node.leaves.length ? 'all' : done ? 'part' : 'none' };
-        });
+        const inScope = scopeFor(subjectId) || (() => true);
+        return specIndex.subjectNodes(subjectId).map((node) => ({ node, leaves: node.leaves.filter(inScope) }))
+          .filter(({ node, leaves }) => node.type === 'topic' && leaves.length).map(({ node, leaves }) => {
+            const done = leaves.filter((id) => learned.has(id)).length;
+            return { id: node.id, title: node.title.replace(/^Topic \d+:\s*/, ''), state: done === leaves.length ? 'all' : done ? 'part' : 'none' };
+          });
       },
       samples: () => {
         if (sampleDeck !== selectedDeck || !sampleCards) return html`<p class="small muted" role="status">Loading cards…</p>`;
@@ -1811,7 +1845,8 @@ export function mount(element, context) {
       choice.mode = control.value;
       if (choice.mode === 'choose' && !choice.points.length) {
         const learned = learnedSet();
-        choice.points = specIndex.subjectLeaves(deckSubjectId(deck)).filter((leaf) => learned.has(leaf));
+        const inScope = scopeFor(deckSubjectId(deck)) || (() => true);
+        choice.points = specIndex.subjectLeaves(deckSubjectId(deck)).filter((leaf) => learned.has(leaf) && inScope(leaf));
       }
     } else if (control.matches('[data-choice-general]')) choice.general = control.checked;
     else {
