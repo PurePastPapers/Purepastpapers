@@ -252,7 +252,17 @@ export function linkedRef(entry, papersById) {
 }
 
 /** A part's own label: "(c)", or "Q22" for a group that spans questions. */
+/** Spelling, punctuation and grammar marks refer to an earlier response. */
+export function linkedSpagSource(part, entry) {
+  const id = part.context?.spag_for_question_id;
+  if (!id || !part.depends_on_question_ids?.includes(id)) return null;
+  const position = entry.parts.findIndex(question => question.question_id === part.question_id);
+  const earlier = entry.parts.slice(0, Math.max(0, position));
+  return earlier.find(question => question.question_id === id) || null;
+}
+
 export function linkedPartLabel(part, entry) {
+  if (linkedSpagSource(part, entry)) return 'Spelling, punctuation and grammar';
   const spans = new Set(entry.parts.map((item) => String(item.question_number))).size > 1;
   return spans ? `Q${part.question_number}${part.part_label && !/^\d/.test(part.part_label) ? part.part_label : ''}` : (part.part_label || `Q${part.question_number}`);
 }
@@ -266,6 +276,12 @@ export function linkedUses(part, entry) {
 }
 
 export function linkedNote(entry) {
+  const spag = entry.parts.find(part => linkedSpagSource(part, entry));
+  if (spag) {
+    const source = linkedSpagSource(spag, entry);
+    return html`<p class="qgroup__note">${icon('layers', { size: 18 })}<span>
+      Write one answer to ${linkedPartLabel(source, entry)}. The spelling, punctuation and grammar marks use that same answer.</span></p>`;
+  }
   const users = entry.parts.filter((part) => linkedUses(part, entry).length);
   const join = (labels) => labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0];
   const usedBy = users.map((part) => linkedPartLabel(part, entry));
