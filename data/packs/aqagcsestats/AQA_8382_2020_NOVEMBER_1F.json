@@ -1511,7 +1511,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/Q09_P19_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Home games and season ticket prices",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_season_prices.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "4ee29b4c1eca233ca3d31567035715d54e32018d3d4ac213c69e745eb429f126",
@@ -1540,7 +1547,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.68
+        "tag_confidence": 0.68,
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0604717,
+              0.0712657,
+              0.9053954,
+              0.3195078
+            ]
+          }
+        ]
       }
     },
     {
@@ -1579,7 +1597,18 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/Q09_P20_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Home games and season ticket prices",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_season_prices.webp"
+          },
+          {
+            "label": "Chance of missing a home game",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_miss_game.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "4ee29b4c1eca233ca3d31567035715d54e32018d3d4ac213c69e745eb429f126",
@@ -1608,7 +1637,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.65
+        "tag_confidence": 0.65,
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0604717,
+              0.0712657,
+              0.9053954,
+              0.3195078
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.0604717,
+              0.4406594,
+              0.9053954,
+              0.4762923
+            ]
+          }
+        ]
       }
     },
     {
@@ -1720,6 +1769,10 @@
           {
             "label": "Original football ticket price investigation",
             "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/q09_league_price_investigation.webp"
+          },
+          {
+            "label": "The comparison Poppy wants to make",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_club_study.webp"
           }
         ]
       },
@@ -1760,6 +1813,15 @@
               0.3764846,
               0.9055476,
               0.4429929
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.0604717,
+              0.3777081,
+              0.9053954,
+              0.4465983
             ]
           }
         ]
@@ -1807,6 +1869,10 @@
           {
             "label": "Original football ticket price investigation",
             "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/q09_league_price_investigation.webp"
+          },
+          {
+            "label": "The comparison Poppy wants to make",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_club_study.webp"
           }
         ]
       },
@@ -1847,6 +1913,15 @@
               0.3764846,
               0.9055476,
               0.4429929
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.0604717,
+              0.3777081,
+              0.9053954,
+              0.4465983
             ]
           }
         ]
@@ -2004,7 +2079,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2020_NOVEMBER_1F_Q09_P24"
+      ]
     },
     {
       "question_id": "AQA_8382_2020_NOVEMBER_1F_Q09_P26",
@@ -2072,7 +2150,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.68
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2020_NOVEMBER_1F_Q09_P24"
+      ]
     },
     {
       "question_id": "AQA_8382_2020_NOVEMBER_1F_Q09_P27",
@@ -2140,7 +2221,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.68
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2020_NOVEMBER_1F_Q09_P26"
+      ]
     },
     {
       "question_id": "AQA_8382_2020_NOVEMBER_1F_Q10_P28",
@@ -3386,6 +3470,10 @@
           {
             "label": "Original business features Venn diagram",
             "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/q14_business_features_venn.webp"
+          },
+          {
+            "label": "Business survey and Venn diagram",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_businesses.webp"
           }
         ]
       },
@@ -3427,6 +3515,15 @@
               0.9055476,
               0.4726841
             ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.0604717,
+              0.0712657,
+              0.9053954,
+              0.4798556
+            ]
           }
         ]
       }
@@ -3467,7 +3564,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/Q14_P44_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Business survey and Venn diagram",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_businesses.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "4ee29b4c1eca233ca3d31567035715d54e32018d3d4ac213c69e745eb429f126",
@@ -3496,7 +3600,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0604717,
+              0.0712657,
+              0.9053954,
+              0.4798556
+            ]
+          }
+        ]
       }
     },
     {
@@ -3540,6 +3655,10 @@
           {
             "label": "Original business features Venn diagram",
             "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/q14_business_features_venn.webp"
+          },
+          {
+            "label": "Business survey and Venn diagram",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1F/given_businesses.webp"
           }
         ]
       },
@@ -3580,6 +3699,15 @@
               0.0748219,
               0.9055476,
               0.4726841
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.0604717,
+              0.0712657,
+              0.9053954,
+              0.4798556
             ]
           }
         ]
@@ -3722,5 +3850,5 @@
       }
     }
   ],
-  "build_signature": "d1351cbfb01b9d88483f815c016f5a18112b00c67183b36bce9c0fb6bce3cb4d"
+  "build_signature": "d7c4459673af680c3534a0a0bdc2acefa243d879df3b91ff9187b50b379e2bb6"
 }

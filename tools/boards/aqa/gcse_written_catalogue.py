@@ -27,10 +27,10 @@ AQA = "https://www.aqa.org.uk/subjects"
 SERIES = {"JUN": "June", "NOV": "November"}
 KINDS = {"QP": "question_paper", "SQP": "question_paper", "MS": "mark_scheme", "W-MS": "mark_scheme",
          "SMS": "mark_scheme", "WRE": "examiner_report", "STR": "listening_transcript", "SSF": "listening_audio",
-         "STB": "speaking_materials", "INS": "insert", "SIN": "insert", "SINS": "insert",
+         "STB": "speaking_materials", "INS": "insert", "SIN": "insert", "SINS": "insert", "SDB": "insert",
          "TR": "listening_transcript", "SF": "listening_audio", "SOUND": "listening_audio"}
-SAMPLE_KINDS = {"SQP", "SMS", "SIN", "SINS", "STR", "SSF", "STB", "SOUND"}
-FILE = re.compile(r"^AQA-(?P<code>\d{4})-?(?P<comp>[0-9A-Z]*)-(?P<kind>W-MS|WRE|SQP|SMS|STR|SSF|STB|SINS|SIN|INS|SOUND|SF|TR|QP|MS)(?:-UNTRACKED)?"
+SAMPLE_KINDS = {"SQP", "SMS", "SIN", "SINS", "SDB", "STR", "SSF", "STB", "SOUND"}
+FILE = re.compile(r"^AQA-(?P<code>\d{4})-?(?P<comp>[0-9A-Z]*)-(?P<kind>W-MS|WRE|SQP|SMS|STR|SSF|STB|SDB|SINS|SIN|INS|SOUND|SF|TR|QP|MS)(?:-UNTRACKED)?"
                   r"(?:-(?P<mon>JUN|NOV)(?P<yy>\d\d))?(?:-[A-Z0-9]+)*\.(?:PDF|MP3)$", re.I)
 
 QUALS = {
@@ -235,7 +235,19 @@ def main(codes):
     for code in codes or QUALS:
         qual, sid = QUALS[code], QUALS[code]["sid"]
         rows = papers(code, qual, index[code]["resources"])
-        (DATA / "papers" / f"{sid}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
+        paper_file = DATA / "papers" / f"{sid}.json"
+        # The 8382 bank now has assessed topics, outside the original per-paper spec.
+        # Refresh the publisher catalogue without reverting the existing question bank.
+        reviewed_stats = code == "8382" and sid in at and paper_file.exists() and (DATA / "packs/aqagcsestats").exists()
+        if reviewed_stats:
+            previous = {p["paper_id"]: p for p in read(paper_file)}
+            for row in rows:
+                old = previous.get(row["paper_id"])
+                if old and not old.get("resources_only", True):
+                    row.update(resources_only=False, question_ids=old.get("question_ids", []))
+        paper_file.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
+        if reviewed_stats:
+            continue
         questions = DATA / "questions" / f"{sid}.json"
         if not questions.exists():
             questions.write_text("[]\n")

@@ -590,6 +590,10 @@ def build_paper(paper, sources, spec_points, subject, write):
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions],
                'choice_groups': [[[ids[l] for l in opt] for opt in g] for g in groups], 'choice_choose': choose})
     pk.pop('catalogue_verified', None)
+    if code == '8382' and write:
+        sys.path.insert(0, str(REPO))
+        from tools.boards.aqa import statistics_review
+        statistics_review.apply(pk, questions, assets, sources, render)
     return {'paper': pk, 'questions': questions, 'assets': assets, 'slug': slug}, 'ok'
 
 
@@ -607,6 +611,7 @@ def main():
     index_path = REPO / 'data/packs/index.json'
     index = json.loads(index_path.read_text())
     report = json.loads(a.report.read_text()) if a.report and a.report.exists() else {}
+    rebuilt = False
     for code in a.codes:
         sid = quals[code]['sid']
         subject = next(s for s in subjects if s['subject_id'] == sid)
@@ -614,6 +619,14 @@ def main():
         spec_points = {p['code']: p['id'] for sec in spec['sections'] for t in sec['topics'] for p in t['points']}
         papers_path = REPO / f'data/papers/{sid}.json'
         papers = json.loads(papers_path.read_text())
+        if code == '8382' and not any(p['paper_code'] in spec_points for p in papers):
+            # After topic tagging there are no component placeholder points. Running the
+            # old classifier here would import zero papers or discard the reviewed work.
+            sys.path.insert(0, str(REPO))
+            from tools.boards.aqa import statistics_review
+            done = statistics_review.replay(a.sources, a.write, available_only=True)
+            report[code] = {'subject_id': sid, 'reviewed_replays': done, 'papers': len(papers)}
+            continue
         results, rows = [], {}
         for paper in papers:
             res, why = build_paper(paper, a.sources, spec_points, subject, a.write)
@@ -624,6 +637,7 @@ def main():
         print(f"{code} {sid}: {len(results)}/{len(papers)} papers, {sum(len(r['questions']) for r in results)} units")
         if not a.write or not results or len(results) < a.min_share * len(papers):
             continue
+        rebuilt = True
         slug = results[0]['slug']
         packdir = REPO / 'data/packs' / slug
         packdir.mkdir(parents=True, exist_ok=True)
@@ -646,7 +660,7 @@ def main():
                 p['question_ids'] = []
         papers_path.write_text(json.dumps(papers, ensure_ascii=False, indent=2) + '\n')
         subject['practice_modes'] = ['picker', 'timed_test']
-    if a.write:
+    if a.write and rebuilt:
         index_path.write_text(json.dumps(index, indent=2) + '\n')
         (REPO / 'data/subjects.json').write_text(json.dumps(subjects, ensure_ascii=False, indent=2) + '\n')
     if a.report:

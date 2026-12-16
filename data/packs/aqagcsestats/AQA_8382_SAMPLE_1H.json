@@ -62,7 +62,14 @@
       "full_mark_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/b00d8db3bf1d470e9a90d8b3a01fdc220ab7e297.pdf",
       "official_source_url": "https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8382/assessment-resources",
       "choice_groups": [],
-      "choice_choose": []
+      "choice_choose": [],
+      "assessment_resources": [
+        {
+          "kind": "insert",
+          "label": "Insert (PDF)",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/da90138ff9331b0e07354413c1e6e7e8cacf9a33.pdf"
+        }
+      ]
     }
   ],
   "questions": [
@@ -724,7 +731,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q06_P10_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Travel rules and weather probabilities",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/given_weather.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "411bf515e885527762da861e1b0ef4f4c92be074f07caa618a6d0fc6f09cda27",
@@ -753,7 +767,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.1900418
+            ]
+          }
+        ]
       }
     },
     {
@@ -797,6 +822,10 @@
           {
             "label": "Imran’s printed travel rule and two given probabilities",
             "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/q06_imran_weather_rules.webp"
+          },
+          {
+            "label": "Travel rules and weather probabilities",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/given_weather.webp"
           }
         ]
       },
@@ -837,6 +866,15 @@
               0.0570125,
               0.9053954,
               0.1852908
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.1900418
             ]
           }
         ]
@@ -883,6 +921,10 @@
           {
             "label": "Imran’s printed travel rule and two given probabilities",
             "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/q06_imran_weather_rules.webp"
+          },
+          {
+            "label": "Travel rules and weather probabilities",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/given_weather.webp"
           }
         ]
       },
@@ -932,6 +974,15 @@
               0.0570125,
               0.9053954,
               0.1852908
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.1900418
             ]
           }
         ]
@@ -1036,12 +1087,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q07_P14.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q07_P14_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q07_P14_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Console sales for 2015",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/given_sales.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "411bf515e885527762da861e1b0ef4f4c92be074f07caa618a6d0fc6f09cda27",
@@ -1050,10 +1108,10 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.2469255,
-              0.9748,
-              0.78526
+              0.0604717,
+              0.6200114,
+              0.9053954,
+              0.7946123
             ]
           }
         ],
@@ -1070,7 +1128,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0604717,
+              0.054637,
+              0.9053954,
+              0.1650988
+            ]
+          }
+        ]
       }
     },
     {
@@ -1109,7 +1178,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q07_P15_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Monthly pay per console",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/given_pay.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "411bf515e885527762da861e1b0ef4f4c92be074f07caa618a6d0fc6f09cda27",
@@ -1138,8 +1214,22 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.1478197,
+              0.6200114,
+              0.9020359,
+              0.6485177
+            ]
+          }
+        ]
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_SAMPLE_1H_Q07_P13"
+      ]
     },
     {
       "question_id": "AQA_8382_SAMPLE_1H_Q07_P16",
@@ -1559,7 +1649,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_SAMPLE_1H_Q09_P19"
+      ]
     },
     {
       "question_id": "AQA_8382_SAMPLE_1H_Q09_P21",
@@ -2290,7 +2383,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q14_P30_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "official_resources": [
+          {
+            "label": "Question 14 data booklet · Discus results",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/da90138ff9331b0e07354413c1e6e7e8cacf9a33.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "411bf515e885527762da861e1b0ef4f4c92be074f07caa618a6d0fc6f09cda27",
@@ -2358,7 +2458,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q14_P31_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "official_resources": [
+          {
+            "label": "Question 14 data booklet · Discus results",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/da90138ff9331b0e07354413c1e6e7e8cacf9a33.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "411bf515e885527762da861e1b0ef4f4c92be074f07caa618a6d0fc6f09cda27",
@@ -2432,6 +2539,12 @@
             "label": "2008 qualifying-round histogram",
             "source": "question_paper",
             "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q14_P32_reviewed_context.webp"
+          }
+        ],
+        "official_resources": [
+          {
+            "label": "Question 14 data booklet · Discus results",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/da90138ff9331b0e07354413c1e6e7e8cacf9a33.pdf#page=2"
           }
         ]
       },
@@ -2517,12 +2630,25 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q14_P33.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q14_P33_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q14_P33_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "official_resources": [
+          {
+            "label": "Question 14 data booklet · 2012 qualifying round",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/da90138ff9331b0e07354413c1e6e7e8cacf9a33.pdf#page=5"
+          }
+        ],
+        "intros": [
+          {
+            "label": "2012 qualifying round · Data booklet page 5",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/given_london.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "411bf515e885527762da861e1b0ef4f4c92be074f07caa618a6d0fc6f09cda27",
@@ -2531,10 +2657,10 @@
           {
             "page": 19,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.16296
+              0.0604717,
+              0.0558248,
+              0.9053954,
+              0.9383314
             ]
           }
         ],
@@ -2560,7 +2686,20 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "insert_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.174696,
+              0.0819555,
+              0.777733,
+              0.9169517
+            ]
+          }
+        ],
+        "insert_sha256": "138063dbff20df3db627fb3dde1a99d1942c97389f85f4f7eb26ef43eb33221d",
+        "insert_url": "https://cdn.sanity.io/files/p28bar15/green/da90138ff9331b0e07354413c1e6e7e8cacf9a33.pdf"
       }
     },
     {
@@ -2600,7 +2739,20 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/Q14_P34_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "2008 qualifying-round histogram",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1H/given_beijing.webp"
+          }
+        ],
+        "official_resources": [
+          {
+            "label": "Question 14 data booklet · 2012 qualifying round",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/da90138ff9331b0e07354413c1e6e7e8cacf9a33.pdf#page=5"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "411bf515e885527762da861e1b0ef4f4c92be074f07caa618a6d0fc6f09cda27",
@@ -2629,9 +2781,24 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0604717,
+              0.3076302,
+              0.9053954,
+              0.6770239
+            ]
+          }
+        ]
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_SAMPLE_1H_Q14_P30",
+        "AQA_8382_SAMPLE_1H_Q14_P33"
+      ]
     }
   ],
-  "build_signature": "46b0f2dc5ba1c5bbe1916bea106725f15eec027afd92805880ae526cb9f2bb72"
+  "build_signature": "d2feeaeef10a4086b22bb781996278dc4f42a0f930781c690d58f048ab9968af"
 }
