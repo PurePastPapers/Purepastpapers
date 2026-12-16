@@ -26,6 +26,7 @@ from pathlib import Path
 
 from tools.boards.common.packs import ROOT, write_json, write_pack
 from tools.boards.ocr import written_bank as wb
+from tools.boards.ocr.science_materials import attach_science_materials
 
 SITE = 'https://www.ocr.org.uk'
 DATA = ROOT / 'data'
@@ -196,6 +197,7 @@ def catalogue(code, sources):
         }
         if 'examiner_report' in docs:
             rec['examiner_report_url'] = docs['examiner_report']
+        attach_science_materials(rec)
         papers.append(rec)
     outline = spec_outline(code, sources)
     stem = f'OCR_GCSE_{q["short"]}_{code}'
@@ -313,6 +315,7 @@ def bank(code, sources, write, report, index):
     cfg = {'slug': q['slug']}
     rows, results = {}, []
     for paper in papers:
+        attach_science_materials(paper)
         _, _, _, _, letters, rng = comps[paper['paper_code']]
 
         def allowed(k, letters=letters, rng=rng):

@@ -31,7 +31,7 @@ export function practiceFormulaeLinks(papers, { marking = false } = {}) {
   const includeTables = papers.some(usesPearsonTables);
   if (marking && !includeTables) return '';
   const resources = papers.flatMap(paper =>
-    (paper?.assessment_resources || []).filter(resource => resource.kind === 'formulae_sheet'));
+    (paper?.assessment_resources || []).filter(resource => ['formulae_sheet', 'science_sheet'].includes(resource.kind)));
   if (includeTables) resources.unshift(pearsonTables);
   if (papers.some(isAqaFurtherMathsPaper3Option)) resources.unshift(fmfb16);
   const links = renderResourceLinks(resources, { className: 'btn btn--sm' });
@@ -63,7 +63,7 @@ function renderResourceLinks(resources, { className, paper }) {
     return true;
   }).map(({ kind, label, url }) => {
     const formulae = url === fmfb16.url ? ' btn--fmfb16' : '';
-    const wrapLabel = url === pearsonTables.url || (kind === 'insert' && isSynergyPaper4(paper)) ? ' btn--wrap-label' : '';
+    const wrapLabel = url === pearsonTables.url || kind === 'science_sheet' || (kind === 'insert' && isSynergyPaper4(paper)) ? ' btn--wrap-label' : '';
     return html`<a class="${className}${formulae}${wrapLabel}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
   });
 }
