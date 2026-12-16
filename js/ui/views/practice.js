@@ -27,7 +27,7 @@ import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
-import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
+import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedSpagSource, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -2116,7 +2116,8 @@ export async function mount(element, context) {
             const uses = linkedUses(part, entry);
             const partId = part.question_id;
             const key = partStateKey(id, partId);
-            return html`<section class="qgroup__part" aria-label="Part ${label(part)}">
+            const spag = linkedSpagSource(part, entry);
+            return html`<section class="qgroup__part" aria-label="Part ${label(part)}" ${spag ? html`data-shared-answer="${partId}"` : ''}>
               <div class="qsplit">
                 <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
                   <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
@@ -2129,9 +2130,9 @@ export async function mount(element, context) {
                   </div>` : ''}
                 </div>
                 ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
-                  ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
+                  ${spag ? '' : html`${writingControls(id, partId, Boolean(state.inkOpen[key]))}
                   <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
-                  ${aiControlsPractice(part, id, partId)}
+                  ${aiControlsPractice(part, id, partId)}`}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>` : ''}
               </div>

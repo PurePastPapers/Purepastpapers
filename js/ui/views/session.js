@@ -25,7 +25,7 @@ import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '..
 import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
-import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
+import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedSpagSource, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=paper-ink-1';
@@ -117,7 +117,6 @@ export async function mount(element, context) {
     if (!removed) api.saveSession(session, { silent: true });
   }, 400);
   // Handwritten answers (Apple Pencil or any stylus) beside each typed answer box.
-  const answered = (id) => Boolean(session.answers[id] || session.ink_answers?.[id]);
   const ink = createSessionInk(element, session, {
     lazy: () => scrollMode,
     onChange: (id) => {
@@ -138,6 +137,14 @@ export async function mount(element, context) {
     if (item.group && !item.entry) item.group = null;
     item.questions.forEach((question) => itemIndexOf.set(question.question_id, position));
   });
+  const answerQuestion = (question) => {
+    const item = items[itemIndexOf.get(question?.question_id)];
+    return item?.group ? linkedSpagSource(question, item.entry) || question : question;
+  };
+  const answered = (id) => {
+    const source = answerQuestion(bundle.questionsById.get(id))?.question_id || id;
+    return Boolean(session.answers[source] || session.ink_answers?.[source]);
+  };
   const itemAt = (questionIndex) => itemIndexOf.get(questions[questionIndex]?.question_id) ?? 0;
   const partOf = (question) => {
     const item = items[itemIndexOf.get(question.question_id)];
@@ -827,7 +834,8 @@ export async function mount(element, context) {
   const aiMarkingNote = () => '';
 
   const savedInk = question => inkPreview(session.ink_answers?.[question.question_id], question.question_id);
-  const answerBlock = (question) => {
+  const answerBlock = (part) => {
+    const question = answerQuestion(part);
     const answer = session.answers[question.question_id];
     const pages = scriptPages(question);
     return html`${answer
@@ -837,7 +845,7 @@ export async function mount(element, context) {
       ${scriptPagesBlock(pages, question.question_id)}`;
   };
   /** The answer and its mark scheme; side by side when the answer has script pages. */
-  const answerAndScheme = (question, scheme) => html`<div class="answer-scheme${scriptPages(question).length ? ' answer-scheme--split' : ''}">
+  const answerAndScheme = (question, scheme) => html`<div class="answer-scheme${scriptPages(answerQuestion(question)).length ? ' answer-scheme--split' : ''}">
     <div class="answer-scheme__answer">${answerBlock(question)}</div>
     <div class="answer-scheme__scheme">${scheme}</div>
   </div>`;
@@ -983,13 +991,14 @@ export async function mount(element, context) {
         ${item.questions.map((part) => {
           const label = linkedPartLabel(part, entry);
           const uses = linkedUses(part, entry);
-          return html`<section class="runner__part qgroup__part" aria-label="Part ${label}">
+          const spag = linkedSpagSource(part, entry);
+          return html`<section class="runner__part qgroup__part" aria-label="Part ${label}" ${spag ? html`data-shared-answer="${part.question_id}"` : ''}>
             <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${scheme ? 'Mark scheme ' : 'Part '}${label}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length && !scheme ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span></div>
             ${scheme ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part, entry)}
             ${scheme ? answerBlock(part) : ''}
             ${scheme
               ? html`${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
-              : isChoice(part) ? choiceAnswer(part, { label: numberOf(part) }) : html`${ink.controls(part.question_id, { auto: true })}
+              : spag ? '' : isChoice(part) ? choiceAnswer(part, { label: numberOf(part) }) : html`${ink.controls(part.question_id, { auto: true })}
                 <label class="field"><span class="field__label">Your answer to ${label}</span>
                   <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>`}
           </section>`;

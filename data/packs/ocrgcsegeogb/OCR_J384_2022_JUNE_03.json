@@ -74,7 +74,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_HUM_R2"
+        "OCR_J384_HUM_U1",
+        "OCR_J384_SKILL_F2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Describe the location of Milton Keynes. ....................................................................................................................",
@@ -185,7 +186,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_HUM_R2"
+        "OCR_J384_SKILL_F2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) What is the distance from Milton Keynes to London? .................................................... km [1]",
@@ -359,15 +360,6 @@
             "bbox": [
               27,
               329.62066650390625,
-              568.2760009765625,
-              366.8136901855469
-            ]
-          },
-          {
-            "page": 2,
-            "bbox": [
-              27,
-              328.36865234375,
               568.2760009765625,
               366.8136901855469
             ]
@@ -637,7 +629,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_HUM_R1"
+        "OCR_J384_HUM_U1"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 (a) Study Fig. 3 in the separate Resource Booklet, showing different views about Milton Keynes. Give two reasons why people like living in Milton Keynes. 1 ..",
@@ -737,7 +729,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_HUM_R1"
+        "OCR_J384_HUM_U1",
+        "OCR_J384_SKILL_F2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Describe the pattern of built-up areas in Milton Keynes in 1960. ...........................................................................................",
@@ -802,15 +795,6 @@
               568.2760009765625,
               262.80865478515625
             ]
-          },
-          {
-            "page": 4,
-            "bbox": [
-              27,
-              224.3636016845703,
-              568.2760009765625,
-              262.80865478515625
-            ]
           }
         ],
         "scheme_regions": [
@@ -857,7 +841,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_HUM_R1"
+        "OCR_J384_HUM_U1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Study Fig. 5 in the separate Resource Booklet, which shows an annotated map of Milton Keynes, 2020. Figs. 4 and 5 show that urbanisation has taken place in",
@@ -1087,8 +1071,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_PHYS_P3",
-        "OCR_J384_PHYS_P4"
+        "OCR_J384_PHYS_P3"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 (a) Explain one way people have influenced global climate through the human enhanced greenhouse effect. ......................................................",
@@ -1250,15 +1233,6 @@
             "bbox": [
               27,
               173.60757446289062,
-              568.2760009765625,
-              210.8005828857422
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              27,
-              172.3555450439453,
               568.2760009765625,
               210.8005828857422
             ]
@@ -1519,6 +1493,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
+        "OCR_J384_HUM_U1",
         "OCR_J384_HUM_R1"
       ],
       "crossover_spec_points": [],
@@ -1580,6 +1555,33 @@
               87.88311004638672,
               805.9199829101562,
               531.8431396484375
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              36,
+              49,
+              805.92,
+              532
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              36,
+              0,
+              805.92,
+              420
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              36,
+              118,
+              805.92,
+              410
             ]
           }
         ],
