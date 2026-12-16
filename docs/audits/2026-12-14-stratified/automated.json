@@ -1,0 +1,347 @@
+{
+  "scope": "Catalogue automation only. No original sample credit.",
+  "baseline": {
+    "sha": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+    "packIndex": "fd253c5b42f8a0c56cc23ba9ffd8e89a31ff231a5305a524744f5af4d1013e9d",
+    "inventorySha256": "47a0633f07a347f16de56d5685b7ca93372306c595585d8211125bba6fd3320f",
+    "registered": 236,
+    "eligibleBanks": 214,
+    "enabledPacks": 5716,
+    "units": 118523,
+    "distinctPaperIds": 5671,
+    "assetCatalogues": 5666,
+    "wholeScopeCandidates": 4894,
+    "flags": 0
+  },
+  "revisedWholeScopeCandidates": 4823,
+  "reusedPromptPaths": 36,
+  "reusedIds": 270,
+  "images": {
+    "catalogues": 5666,
+    "referencedKeys": 282066,
+    "verifiedKeys": 282066,
+    "distinctIdsWithAtLeastOneKeyChecked": 117862,
+    "skippedCatalogueCount": 0,
+    "problemCount": 0,
+    "pixelDecode": false
+  },
+  "decodedBenchmarkBanks": {
+    "catalogues": 165,
+    "referencedKeys": 11989,
+    "verifiedKeys": 11989,
+    "distinctIdsWithAtLeastOneKeyChecked": 3779,
+    "skippedCatalogueCount": 5501,
+    "problemCount": 0,
+    "pixelDecode": true
+  },
+  "sessionHeader": {
+    "units": 118523,
+    "rowsWithSingleQuestionOutputMatchingStoredLevel": 118523,
+    "rowsWithLevelDifferentFromStoredIdentity": 0,
+    "levelChangedVsPreviousIndividualQuestionHeader": 14041,
+    "levelUnchangedVsPreviousIndividualQuestionHeader": 104482,
+    "rowsWithQualificationCodeAddedVsPreviousIndividualQuestionHeader": 11993,
+    "rowsWithNoQualificationCodeAdded": 106530,
+    "paperRowsResolvedAgainstCurrentCatalog": 118523,
+    "paperRowsNotResolvedAgainstCurrentCatalog": 0,
+    "paperCurrentLevelDiffersFromInventoryBaselineUnits": 0,
+    "paperCurrentOwningQualificationDiffersFromInventoryBaselineUnits": 0
+  },
+  "fallbackNotes": {
+    "original_code_only_note_changes": {
+      "The report gives feedback on the whole question. It has no separate comment for this part here. -> The examiner report comments on the whole question.": 4699,
+      "The report gives feedback on the whole question. It has no separate comment for this part here. -> The report gives feedback on the whole question. It has no separate comment for this part here.": 129,
+      "The report gives feedback on the whole question. It has no separate comment for this part here. -> The report covers the broader part that includes this one.": 66
+    },
+    "revised_render_notes": {
+      "The examiner report comments on the whole question.": 4631,
+      "The report gives feedback on the whole question. It has no separate comment for this part here.": 129,
+      "The report covers the broader part that includes this one.": 63,
+      "(no note)": 71
+    },
+    "parent_wording_changes": 63,
+    "parent_wording_cases_with_whole_and_parent": 63,
+    "whole_fallback_shortening": 4631,
+    "sample_or_summary_whole_note_preserved": 129,
+    "note_change_ids": 4765,
+    "exact_render_verification": {
+      "candidate_panels_checked": 4894,
+      "articles_match_sectionsFor": 4894,
+      "parent_badges_match_parent_relations": 4894,
+      "whole_badges_match_whole_relations": 4894,
+      "section_badges_match_section_relations": 4894,
+      "fallback_note_multisets_match_expected": 4894,
+      "fallback_note_outside_allowed_scope": 0,
+      "part_sections_hidden": 0,
+      "overview_mislabeled_as_whole_question": 0
+    },
+    "fallback_note_scope_invariants": "The current renderer emits a whole-question note only for a part-labelled unit that has a whole-question match and no own/parent match. Own and parent report sections remain in the rendered panel; general overview text is not treated as a whole-question match."
+  },
+  "scopeInputs": {
+    "inventory_rows": 118523,
+    "candidate_ids": 4894,
+    "candidate_rows_resolved": 4894,
+    "missing_inventory_ids": 0,
+    "candidate_papers": 403,
+    "candidate_strata": {
+      "full_question": 4828,
+      "parent_part": 66
+    },
+    "source_kind_candidate_ids": {
+      "unspecified_examiner_report": 4695,
+      "sample_commentary": 129,
+      "examiner_report": 70
+    },
+    "changed_report_files": [
+      {
+        "paper_id": "EDX_8BN0_2019_JUNE_02",
+        "file": "biology/EDX_8BN0_2019_JUNE_02.json",
+        "source_kind": null
+      },
+      {
+        "paper_id": "EDX_9BN0_2020_OCTOBER_03",
+        "file": "biology/EDX_9BN0_2020_OCTOBER_03.json",
+        "source_kind": null
+      }
+    ],
+    "candidate_pack_count": 403,
+    "full_pack_question_objects_loaded": 10974,
+    "candidate_pack_objects_resolved": 4894,
+    "candidate_ids_missing_from_enabled_packs": 0,
+    "full_object_identity_mismatches_against_locator": 0,
+    "one_enabled_pack_per_candidate_paper": true,
+    "sourceKinds": {
+      "unspecified_examiner_report": 389,
+      "sample_commentary": 9,
+      "examiner_report": 5
+    }
+  },
+  "savedTestRetest": {
+    "reviewer": "pinfinal",
+    "ids": [
+      "EDX_9HI0_2018_JUNE_1H_Q05_U01",
+      "EDX_9HI0_2019_JUNE_1H_Q05_U01",
+      "EDX_9HI0_2020_OCTOBER_1H_Q05_U01",
+      "EDX_9HI0_2021_OCTOBER_1H_Q05_U01",
+      "EDX_9HI0_2022_JUNE_1H_Q05_U01",
+      "EDX_9HI0_2023_JUNE_1H_Q05_U01",
+      "EDX_9HI0_2024_JUNE_1H_Q05_U01",
+      "EDX_9HI0_2025_JUNE_1H_Q05_U01",
+      "EDX_8BN0_2019_JUNE_02_Q06_U01",
+      "EDX_8BN0_2019_JUNE_02_Q06_U03",
+      "EDX_8BN0_2019_JUNE_02_Q08_U01",
+      "EDX_8BN0_2019_JUNE_02_Q08_U02",
+      "EDX_9MA0_2020_OCTOBER_01_Q11_U01",
+      "EDX_4MA1_2019_JUNE_2H_Q06_U01",
+      "EDX_4MA1_2019_JUNE_2H_Q06_U02"
+    ],
+    "results": {
+      "exactSourceRevisionMatches": 15,
+      "oldSavedResolvedOnCurrent": 15,
+      "oldSavedCropPinsAccepted": 15,
+      "marksPreserved": 15,
+      "ownSnapshotsScoreToMaxAndRejectOverCap": 15,
+      "eligibilityUnchanged": 15,
+      "failClosedTamperCases": 15,
+      "errorCount": 0
+    }
+  },
+  "allSchemesOnAsPaper": {
+    "paper": "EDX_8BN0_2019_JUNE_02",
+    "check": "Substantive rubric completeness. The page 16 heading repair was already present during this scan.",
+    "part_scheme_crops_reviewed": 34,
+    "material_findings": 1,
+    "affected_units": [
+      "8(a)",
+      "8(b)(i)"
+    ],
+    "other_units_without_material_findings": 32,
+    "status": "One localized crop-boundary error makes the 2-mark 8(b)(i) rubric unavailable in its own part-level image. The full-group image and source PDF remain complete."
+  },
+  "groupedNotes": {
+    "candidate_groups": 2026,
+    "multi_unit_groups": 1796,
+    "singleton_groups_which_use_standalone_panel": 230,
+    "eligible_ids_in_multi_unit_groups": 4664,
+    "eligible_ids_in_singleton_groups": 230,
+    "groups_with_whole_comment": 1781,
+    "old_whole_note_suppressed_due_to_parent": 63,
+    "affected_group_count": 42,
+    "old_vs_new_group_note_changes": 4549,
+    "grouped_whole_fallback_shortening": 4415,
+    "grouped_genuine_own_or_parent_units": 126,
+    "deduplicated_whole_sections_checked": 1782,
+    "deduplicated_whole_sections_once": 1782,
+    "full_sibling_group_panels_checked": 1796,
+    "full_sibling_group_articles_match_groupSections": 1796,
+    "full_sibling_group_fallback_note_checks": 1796,
+    "actual_linked_group_roots": 459,
+    "actual_linked_group_panels_checked": 572,
+    "actual_linked_group_branch_panels_checked": 113,
+    "candidate_ids_covered_by_actual_linked_groups": 872,
+    "candidate_ids_rendered_as_standalone_cards": 4022,
+    "actual_linked_group_part_appearances_checked": 1387,
+    "actual_linked_group_sections_match_groupSections": 572,
+    "actual_linked_group_fallback_note_checks": 572,
+    "actual_linked_group_shared_whole_sections_checked": 565,
+    "actual_linked_group_shared_whole_sections_rendered_once": 565,
+    "actual_linked_group_parent_badge_or_cross_reference_checks": 14,
+    "full_sibling_group_code_only_note_changes": 4478,
+    "full_sibling_group_parent_badge_or_cross_reference_signals": 75
+  },
+  "fallbackSafety": {
+    "selector_unchanged_by_fallback_change": true,
+    "revised_eligible_ids_with_own_feedback_rendered": 63,
+    "revised_eligible_ids_with_parent_feedback_rendered": 66,
+    "whole_note_only_when_no_own_or_parent": true,
+    "whole_or_parent_sections_remain_visible": true,
+    "overview_mislabeled_as_whole_question": 0,
+    "candidate_ids_without_runtime_section_match_original": 0,
+    "candidate_ids_without_runtime_section_match_revised": 8
+  },
+  "eligibleWithoutCatalogueAsset": {
+    "coverage": {
+      "eligible_inventory_rows": 118523,
+      "eligible_distinct_question_ids": 118523,
+      "distinct_ids_referenced_by_webp": 117862,
+      "distinct_webp_ids_outside_inventory": 0,
+      "eligible_ids_without_webp_reference": 661,
+      "percent_without_webp_reference": 0.5577,
+      "papers_in_subset": 66,
+      "pack_files_resolved": 66,
+      "question_records_resolved": 661,
+      "question_records_unresolved": 0,
+      "subset_papers_with_asset_ref_catalogue_line": 0,
+      "subset_papers_with_exact_named_local_asset_catalogue": 0,
+      "asset_ref_records_total": 5666,
+      "webp_asset_names_total": 282066,
+      "subset_ids_referenced_by_any_non_webp_asset_name": 0
+    },
+    "cohort_by_subject": [
+      {
+        "subject_id": "AQA_GCSE_ENGLANG_8700",
+        "board": "AQA",
+        "question_ids": 85,
+        "papers": 21,
+        "formats": {
+          "HTML": 10,
+          "resource": 75
+        }
+      },
+      {
+        "subject_id": "AQA_GCSE_RS_8062",
+        "board": "AQA",
+        "question_ids": 450,
+        "papers": 27,
+        "formats": {
+          "HTML": 450
+        }
+      },
+      {
+        "subject_id": "EDUQAS_ALEVEL_FILM_A670QS",
+        "board": "WJEC Eduqas",
+        "question_ids": 126,
+        "papers": 18,
+        "formats": {
+          "HTML": 126
+        }
+      }
+    ],
+    "record_checks": {
+      "question_html_nonempty": 586,
+      "question_html_empty": 75,
+      "preview_text_nonempty": 535,
+      "preview_text_empty": 126,
+      "mark_scheme_html_nonempty": 596,
+      "mark_scheme_html_empty": 65,
+      "empty_question_html_with_preview_and_official_resources": 75,
+      "empty_mark_scheme_html_with_question_scheme_url_and_paper_scheme_pdf": 65,
+      "question_image_url_nonempty": 0,
+      "mark_scheme_image_url_nonempty": 0,
+      "question_image_url_field_present": 576,
+      "mark_scheme_image_url_field_present": 576,
+      "embedded_html_asset_url_count": 0,
+      "scheme_scope_null_or_empty": 126,
+      "scheme_question_number_nonempty": 661,
+      "provenance_scheme_source_url_nonempty": 661,
+      "provenance_scheme_source_url_valid_http": 661,
+      "official_scheme_required_true": 661,
+      "questions_with_official_resources": 661,
+      "official_resource_url_count": 744,
+      "official_resource_urls_nonempty": 744,
+      "official_resource_urls_valid_http": 744,
+      "paper_link_fields": {
+        "full_paper_pdf_url": {
+          "populated": 66,
+          "valid_http": 66,
+          "missing_paper_ids": []
+        },
+        "full_mark_scheme_pdf_url": {
+          "populated": 66,
+          "valid_http": 66,
+          "missing_paper_ids": []
+        },
+        "official_source_url": {
+          "populated": 66,
+          "valid_http": 66,
+          "missing_paper_ids": []
+        }
+      }
+    },
+    "asset_reference_check": {
+      "cohort_ids_referenced_by_webp": 0,
+      "cohort_ids_referenced_by_other_asset_name": 0,
+      "direct_question_or_scheme_image_urls_nonempty": 0,
+      "html_embedded_src_href_or_css_url_count": 0,
+      "local_asset_paths_found_in_scanned_fields": 0,
+      "broken_local_asset_paths": 0,
+      "note": "No local image references in these fields. The follow-up probed the first 1,024 bytes at each public URL after removing fragments. Page targets, permissions and PDF contents require individual checks.",
+      "external": {
+        "distinctDestinations": 145,
+        "pdfHeaders": 144,
+        "assessmentListing": "https://www.aqa.org.uk/subjects/english/gcse/english-8700/assessment-resources",
+        "unreachable": 0
+      }
+    }
+  },
+  "localTests": {
+    "command": "PPP_BROWSER_TEST=1 npm test",
+    "node": "24",
+    "pass": 1693,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "browserProfiles": [
+      "Chromium",
+      "WebKit"
+    ],
+    "dataValidation": {
+      "subjects": 236,
+      "papers": 7194,
+      "questions": 119856,
+      "errors": 0,
+      "warnings": 795,
+      "sameOutputAsMain": true,
+      "logSha256": "7e62a6f68487df68e1bcece47f6b280865ef4fc832f4311c457868bc84022d2a"
+    },
+    "aiMarkingCatalogue": "success",
+    "cacheFiles": 689,
+    "entriesSkipped": 0,
+    "githubHead": null,
+    "base": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6"
+  },
+  "integrationChecks": {
+    "base": "0147baeee68043f600b31441ef80c7ba847015c2",
+    "unchangedPatch": true,
+    "upstreamPaths": 6,
+    "overlappingPaths": 0,
+    "passedTests": 35,
+    "skips": 0,
+    "failures": 0,
+    "validatorOutputMatched": true,
+    "desktopItems": 4,
+    "tabletItems": 4,
+    "sameImages": true,
+    "textDifferences": "Clock and elapsed-time values only"
+  }
+}

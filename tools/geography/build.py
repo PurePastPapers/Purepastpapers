@@ -74,7 +74,25 @@ def build_paper(paper, research, spec):
     insert_path = sources / paper['insert']['file_name'] if paper['insert'] else None
     if insert_path and sha(insert_path) != paper['insert']['sha256']:
         raise ValueError('Insert source revision mismatch')
+    text_alternatives = figure_review.get('text_alternatives', {})
+    scheme_pdf = text_alternatives.get('scheme_pdf')
+    if scheme_pdf and scheme_pdf['source_sha256'] != ms_sha:
+        raise ValueError('Accessible scheme link source revision mismatch')
+    insert_regions = figure_review.get('insert_regions', {})
+    if (insert_regions or text_alternatives.get('figures')) and not insert_path:
+        raise ValueError('Insert crop overrides require a checksum-matched insert')
+    if insert_regions or text_alternatives.get('figures'):
+        reviewed_insert_sha = figure_review.get('insert_source_sha256')
+        if sha(insert_path) != reviewed_insert_sha:
+            raise ValueError('Reviewed insert crop source revision mismatch')
     idx = index_insert(insert_path) if insert_path else None
+    if idx:
+        for figure, regions in insert_regions.items():
+            if figure not in idx['figures'] or idx['figures'][figure].get('removed'):
+                raise ValueError(f'Reviewed insert crop references unknown figure: {figure}')
+            if not isinstance(regions, list) or not regions:
+                raise ValueError(f'Reviewed insert crop regions are invalid: {figure}')
+            idx['figures'][figure]['regions'] = regions
     res = resolve(cand, idx)
     excluded = [u for u in cand['units'] if res[u['label']]['removed'] or res[u['label']]['text_removed']]
     ex_labels = {u['label'] for u in excluded}
@@ -157,6 +175,23 @@ def build_paper(paper, research, spec):
                            'qualification_code': qual, 'extraction_version': cand['extraction_version'],
                            **({'lead_note': rv['lead_note']} if rv.get('lead_note') else {})},
         }
+        prompt = text_alternatives.get('prompts', {}).get(u['label'])
+        if prompt:
+            record['content']['question_image_alt'] = prompt
+            for figure in figs:
+                alternative = text_alternatives.get('figures', {}).get(figure['label'])
+                if not alternative or figure['source'] != 'insert':
+                    continue
+                for field in ('alt_text', 'transcript', 'data_table'):
+                    if field in alternative:
+                        figure[field] = alternative[field]
+        if scheme_pdf and u['label'] in scheme_pdf['parts']:
+            first, last = scheme_pdf['parts'][u['label']]
+            regions = schemes[u['label']]
+            if (first, last) != (regions[0]['page'], regions[-1]['page']):
+                raise ValueError(f"Accessible scheme PDF page mismatch for {u['label']}")
+            record['provenance']['scheme_source_url'] = docs['mark_scheme']['url']
+            record['scheme_pdf_pages'] = {'grid': first, 'indicative': first, 'end': last}
         if u.get('multiple_choice_options'):
             record['multiple_choice'] = True
         if q in group_of:

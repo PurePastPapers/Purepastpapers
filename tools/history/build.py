@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'physics'))  # render.py only; schemes is ours
 from render import SourceRenderer  # noqa: E402
-from schemes import scheme_regions  # noqa: E402
+from schemes import indicative_borders, scheme_regions  # noqa: E402
 
 SUBJECT = 'EDX_ALEVEL_HIST_9HI0'
 SIGNATURE = b'history-build-v1'
@@ -153,7 +153,9 @@ def build_job(job):
     if not review.exists() or not candidate.exists():
         return {'paper_id': pid, 'status': 'awaiting_review_or_source'}
     target = repo / 'data/packs/history' / f'{pid}.json'
-    signature = hashlib.sha256(SIGNATURE + candidate.read_bytes() + review.read_bytes()).hexdigest()
+    borders = indicative_borders().get(paper['documents']['mark_scheme']['sha256'])
+    crop_key = json.dumps(borders, sort_keys=True).encode() if borders else b''
+    signature = hashlib.sha256(SIGNATURE + candidate.read_bytes() + review.read_bytes() + crop_key).hexdigest()
     try:
         if target.exists() and json.loads(target.read_text()).get('build_signature') == signature \
                 and (repo / 'assets/history' / pid).exists():

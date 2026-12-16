@@ -1,0 +1,102 @@
+{
+  "repository": "PurePastPapers/Purepastpapers",
+  "date": "2026-12-15",
+  "integrationBase": "0147baeee68043f600b31441ef80c7ba847015c2",
+  "branch": "audit/stratified-2026-12-14",
+  "baseline": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+  "status": "Blocked on provenance. Local investigation only. No PR, push, Cloudflare settings change or deployment.",
+  "original": {
+    "seed": "PPP-stratified-2026-12-14-v1",
+    "size": 11400,
+    "manifestSha256": null,
+    "catalogueSha": null,
+    "complete": 0,
+    "partial": 0,
+    "untouched": 11400,
+    "acceptedReviews": 0,
+    "requiredReviews": 22800,
+    "assigned": 0,
+    "drawReplaced": false
+  },
+  "next": "Recover original ID manifest or pinned catalogue and executable draw rules. Validate part identities before assigning A and B on a separate ledger.",
+  "orchestration": {
+    "requested": "GPT-6.3 Astra",
+    "rootVerified": false,
+    "subagents": "gpt-6-luna",
+    "effort": "max",
+    "concurrentSubagentSlots": 6
+  },
+  "benchmark": {
+    "ids": 10,
+    "affected": 8,
+    "affectedPrintedQuestions": 5,
+    "instances": 18,
+    "severity": {
+      "low": 9,
+      "medium": 8,
+      "high": 1
+    },
+    "reviews": 20,
+    "baselinePassed": 2,
+    "manifestSha256": "f9680a78ffd79976dcea9604a238b86ee4966af48d34dc883b41a16c1d412c7d"
+  },
+  "additional": {
+    "ids": 75,
+    "affected": 75,
+    "affectedPrintedQuestions": 22,
+    "instances": 79,
+    "severity": {
+      "medium": 74,
+      "low": 4,
+      "high": 1
+    }
+  },
+  "combined": {
+    "ids": 85,
+    "affected": 83,
+    "affectedPrintedQuestions": 26,
+    "instances": 97,
+    "severity": {
+      "low": 13,
+      "medium": 82,
+      "high": 2
+    },
+    "distinctIndependentlyRetested": 83,
+    "broaderChanges": 5
+  },
+  "inventory": {
+    "kind": "Automated eligible inventory only",
+    "sha": "8176aa14c3b5f433cb2c0b5290981f84c531e8b6",
+    "packIndex": "fd253c5b42f8a0c56cc23ba9ffd8e89a31ff231a5305a524744f5af4d1013e9d",
+    "inventorySha256": "47a0633f07a347f16de56d5685b7ca93372306c595585d8211125bba6fd3320f",
+    "registered": 236,
+    "eligibleBanks": 214,
+    "enabledPacks": 5716,
+    "units": 118523,
+    "distinctPaperIds": 5671,
+    "assetCatalogues": 5666,
+    "wholeScopeCandidates": 4823,
+    "flags": 0
+  },
+  "files": {
+    "README.md": "edebb255ac8a18f82f46a16b21e656556cde48240c92a6c3b73322d2ec050430",
+    "adjudications.json": "0320e62f3150845d2a77c0bc68d969c11ac2b55a65e35b441dea7f889ec7a0b6",
+    "automated.json": "7b17a46fe93a59f0a5e9caa57e76bf6e0e9c86796146ce78c6de50ac09845fe8",
+    "bank-coverage.csv": "b6175f59dde34285cf93f7d7a7c9896d815275a920332235899a3f7936230cc1",
+    "benchmark-assignments.jsonl": "f9680a78ffd79976dcea9604a238b86ee4966af48d34dc883b41a16c1d412c7d",
+    "benchmark-counts.json": "3628d8f09bd09399587109a58cd5e090f18074d833c0e88c908bc02ff88205ba",
+    "benchmark-reviews.jsonl": "3257508ffa8ef51fa67444875c1fc0cef813f879ce9f2ee2bbfb8207b704c0ca",
+    "browser-checks.jsonl": "38e726ba1f4d51816a19721ad707e555e0c24cb9fdf94cd78eec9187c3f516b6",
+    "builds-and-assets.md": "7b65b769bbe5468ac2ade795810ff6838bb86c2df9f6149c6cc26f78cdf3aa52",
+    "capture.mjs": "e03d94526d50a0b14dfdb9dbd5227b0891d7e987f7085b22159a6c705b6d4779",
+    "catalogue-counts.json": "494ebcd2a01e46eb6526d00d8307bab001a4f84d86e4be9bd6d8354e501f168f",
+    "check-assets.py": "187b922d5b36da09a31847cf4e6fdefe7b2ddd7ad2dc7026c51edf00a458b60e",
+    "findings.jsonl": "8184f35813facc1ba87429f3e51079289d5d83eb4b14ba1866bd9a85273e5e43",
+    "history-terminal-pages.json": "fdfaf1ebbd731c855fccafb352b8bb3c8644b06a34f926ec2832f4d97831ffc7",
+    "inventory.mjs": "3b0f0b4856944921b1817009bae05685c70e96a0e4c571b509758dd8fe98a3c6",
+    "region-triage.json": "ebc3c3826a929f3889a37c4467754ebd10bc722bade0642920151e0eabd861eb",
+    "retests.jsonl": "398b215c3855d8adcededd42a95ecd661ea74fed1d18d75e08d1beb4d2bf5501",
+    "sources.json": "c50ef5c92b1a10a7fb33db3688de786a99c10ac308cfa887e5a6cf4770c3f160",
+    "verify-checkpoint.py": "615d6a3328a7670c73c2a0cfb8be5370d27d54d50cbff8b5d07e9cb3fb797623"
+  }
+}

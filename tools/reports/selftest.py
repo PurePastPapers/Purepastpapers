@@ -97,6 +97,39 @@ def make_pdf(path):
 
 def run_self_test(extract):
     failures = []
+    start = dict(page=1, left=149, top=626, height=24, size=18, bold=False,
+                 text='Look at the next example for a', indent=True)
+    wrap = dict(start, top=651, text='clue.', indent=False)
+    for label, first, second, join in [
+        ('short example continuation', start, wrap, True),
+        ('ligature', dict(start, text='Round to three significant'), dict(wrap, text='ﬁgures.'), True),
+        ('Greek letter', dict(start, text='This answer uses'), dict(wrap, text='ω = 2πf.'), True),
+        ('mark point reference', dict(start, text='This response gained MP3'),
+         dict(wrap, text='– line five and MP4 – last two lines.'), True),
+        ('line range', dict(start, text='MP2 is in lines'), dict(wrap, text='4 to 7.'), True),
+        ('line numbers', dict(start, text='For lines'), dict(wrap, text='11 and 12.'), True),
+        ('unrelated numbers', start, dict(wrap, text='11 and 12.'), False),
+        ('different numbered text', dict(start, text='For lines'), dict(wrap, text='4 marks'), False),
+        ('body margin', start, dict(wrap, left=56), False),
+        ('page boundary', start, dict(wrap, page=2), False),
+        ('new paragraph', start, dict(wrap, top=800), False),
+        ('finished sentence', dict(start, text='The answer is incomplete.'), wrap, False),
+        ('changed font', start, dict(wrap, size=12), False),
+        ('existing math grouping', start, dict(wrap, math=True), True),
+        ('new example heading', start, dict(wrap, text='Example 2'), False),
+    ]:
+        result = extract.finish({'lines': [first, second], 'figures': {}})['paras']
+        expected = ([('ex', first['text'] + ' ' + second['text'])] if join
+                    else [('ex', first['text']), ('p', second['text'])])
+        if [(p['k'], p['t']) for p in result] != expected:
+            failures.append(f'Example wrapping failed for {label}')
+
+    for other in [dict(wrap, text='– line five', left=56), dict(wrap, text='– line five', page=2),
+                  dict(wrap, text='– another point')]:
+        result = extract.finish({'lines': [dict(start, text='This response gained MP3'), other], 'figures': {}})
+        if [p['k'] for p in result['paras']] != ['ex', 'li']:
+            failures.append('A separate bullet was absorbed into an example')
+
     for text, expected in HEADINGS:
         got = extract.parse_heading(text)
         if got != expected:

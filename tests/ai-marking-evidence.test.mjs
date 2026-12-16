@@ -143,3 +143,15 @@ test('Edexcel 2019 Q12 has a complete ten-mark scheme for its four combined part
   const sibling = { ...question, question_id: `${paper}_Q12_U02` };
   assert.equal(resolvePackQuestion(question, [...questions, sibling], 'maths', false), null);
 });
+
+test('9BN0/03 June 2018 restored part rows keep the previous provider eligibility', async () => {
+  const paper = 'EDX_9BN0_2018_JUNE_03';
+  const pack = JSON.parse(await readFile(new URL('../data/packs/biology/' + paper + '.json', import.meta.url)));
+  for (const part of ['Q07_U10', 'Q07_U11', 'Q07_U12']) {
+    const q = pack.questions.find(question => question.question_id === paper + '_' + part);
+    assert.equal(q.scheme_scope, 'part');
+    assert.equal(q.include_in_custom_pool, true);
+    assert.equal(aiMarkingEvidenceGap(q), 'selected scheme reviewed for self-marking only');
+    assert.equal(resolvePackQuestion(q, pack.questions, 'biology', false), null);
+  }
+});

@@ -25,7 +25,7 @@ export function questionBody(question, { contextOpen = false } = {}) {
       ${required}
       ${lead}
     </div>` : ''}
-    <div class="qcontent question-selected-part" data-question-prompt tabindex="-1">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>
+    <div class="qcontent question-selected-part" data-question-prompt tabindex="-1">${sanitizeHtml(markup)}${image(url, question.content?.question_image_alt || `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>
     ${fullQuestionContext(question, { contextOpen })}
     ${resources(question, { supplemental: true })}
     ${articleResource(question)}
@@ -72,6 +72,27 @@ function articleResource(question) {
       : html`<p class="small muted">This question uses the pre-release scientific article for its paper. Pearson has not made that article publicly available, so it is not reproduced here.</p>`;
 }
 
+function figureText({ label, transcript, data_table: table }) {
+  const text = Array.isArray(transcript) && transcript.length
+    ? html`<details class="fold" data-figure-text>
+      <summary>Read the text of ${label}</summary>
+      ${transcript.map(paragraph => html`<p>${paragraph}</p>`)}
+    </details>` : '';
+  if (!table?.columns?.length || !table?.rows?.length) return text;
+  return html`${text}<details class="fold" data-figure-text>
+    <summary>Read ${label} as a table</summary>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="${label} data">
+      <table class="table">
+        <caption>${table.caption}</caption>
+        <thead><tr>${table.columns.map(column => html`<th scope="col">${column}</th>`)}</tr></thead>
+        <tbody>${table.rows.map(([heading, ...cells]) => html`<tr>
+          <th scope="row">${heading}</th>${cells.map(cell => html`<td>${cell}</td>`)}
+        </tr>`)}</tbody>
+      </table>
+    </div>
+  </details>`;
+}
+
 /**
  * Printed resources a part needs but does not score: a question's shared stem (e.g. an
  * AQA fieldwork scenario) and figures from the insert or printed with an earlier part.
@@ -105,7 +126,8 @@ function resources(question, { supplemental = false } = {}) {
     </div>`)}
     ${figures.map((figure) => html`<figure class="qcontent">
       <figcaption class="small">${figure.label} · ${figure.source === 'insert' ? 'from the insert' : figure.source === 'resource_booklet' ? 'from the resources booklet' : 'from the question paper'}</figcaption>
-      ${image(figure.image_url, `${figure.label}, unscored resource`)}
+      ${image(figure.image_url, figure.alt_text || `${figure.label}, unscored resource`)}
+      ${figureText(figure)}
       ${/^https:\/\//i.test(figure.official_url || '') ? html`<a class="small" href="${figure.official_url}" target="_blank" rel="noopener">Open the official source for ${figure.label}</a>` : ''}
     </figure>`)}
   </section>`;
@@ -323,7 +345,7 @@ export function linkedPartBody(part, entry) {
   const lead = leadAlreadyShown ? '' : partLeadIn(part);
   return html`<div class="stack" data-question-flow>
     ${source || lead ? html`<div class="stack" data-question-required-context>${source}${lead}</div>` : ''}
-    <div class="qcontent" data-question-prompt tabindex="-1">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>
+    <div class="qcontent" data-question-prompt tabindex="-1">${sanitizeHtml(markup)}${image(url, part.content?.question_image_alt || `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>
   </div>`;
 }
 
