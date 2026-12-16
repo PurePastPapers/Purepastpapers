@@ -1,0 +1,2287 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 9,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (tree diagrams, conditional)",
+  "method_summary": "Product rule for the unknown branch; sum cases; conditional = intersection / given.",
+  "original_answer": "9/16; 17/24; 27/136",
+  "number_profile": {
+   "givens": "fractions",
+   "answer": "fractions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new bag contents",
+    "command_word": null,
+    "question_text": "Bag A contains 3 red, 5 yellow and 2 green beads.\n\nBag B only contains red and yellow beads.\n\nA bead is selected at random from bag A and a second bead is selected at random from bag B\n\nGiven that the probability that both beads selected are yellow is 3/10\n\n(a) (i) find the probability of selecting a yellow bead from bag B\n\n(2)\n\n(ii) Hence complete the tree diagram by finding the probability on each branch.\n\n(2)\n\n(b) Find the exact probability that at least one of the two beads selected is yellow.\n\n(3)\n\nThe event X is that at least one of the beads selected is yellow.\nThe event W is that a green bead is selected.\n\n(c) Find the exact value of P(W | X)\n\n(2)",
+    "figures": [
+     {
+      "type": "tree",
+      "stage1": [
+       "red",
+       "yellow",
+       "green"
+      ],
+      "stage2": [
+       "red",
+       "yellow"
+      ],
+      "probabilities": "to be completed by the student"
+     }
+    ],
+    "answer": "(a)(i) 3/5; (ii) A: red 3/10, yellow 1/2, green 1/5; B (each branch): red 2/5, yellow 3/5; (b) 4/5; (c) 3/20",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a)(i) 5/10 × p = 3/10",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a)(i) p = 3/5",
+      "accept": [
+       "Allow 0.6"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(a)(ii) Bag A column 3/10, 5/10, 2/10",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(a)(ii) Bag B column red 2/5, yellow 3/5 on every pair",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) All correct cases, eg P(RY) + P(Y) + P(GY) or 1 − P(RR) − P(GR)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) Correct expression, eg 3/10 × 3/5 + 5/10 + 2/10 × 3/5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 4/5",
+      "accept": [
+       "Exact; a recurring decimal must show the recurring digits"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(W ∩ X)/P(X) = (2/10 × 3/5)/4/5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 3/20",
+      "accept": [
+       "awrt 0.15 implies M1"
+      ]
+     }
+    ],
+    "method_steps": [
+     "p = 3/10 ÷ 5/10 = 3/5",
+     "P(X) = 5/10 + (5/10) × 3/5 = 4/5",
+     "P(W ∩ X) = 2/10 × 3/5 = 3/25",
+     "P(W | X) = 3/20"
+    ],
+    "common_errors": [
+     "Overlooking a case in 'at least one' (examiner report)",
+     "Using P(W) instead of P(W ∩ X), ie missing that only green then yellow is needed (examiner report)",
+     "Non-exact answers (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q01_U01_S1",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q01",
+     "code_result": "(a)(i) 3/5; (ii) A: red 3/10, yellow 1/2, green 1/5; B (each branch): red 2/5, yellow 3/5; (b) 4/5; (c) 3/20",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a)(i) 3/5; (ii) A: R 3/10,Y 1/2,G 1/5; B|R 2/5,Y 3/5 (same for each A branch); (b) 4/5; (c) 3/20",
+     "blind_solve_match": true,
+     "blind_mark_score": "9/9",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new bag contents",
+    "command_word": null,
+    "question_text": "Bag A contains 6 red, 3 yellow and 6 green beads.\n\nBag B only contains red and yellow beads.\n\nA bead is selected at random from bag A and a second bead is selected at random from bag B\n\nGiven that the probability that both beads selected are yellow is 1/12\n\n(a) (i) find the probability of selecting a yellow bead from bag B\n\n(2)\n\n(ii) Hence complete the tree diagram by finding the probability on each branch.\n\n(2)\n\n(b) Find the exact probability that at least one of the two beads selected is yellow.\n\n(3)\n\nThe event X is that at least one of the beads selected is yellow.\nThe event W is that a green bead is selected.\n\n(c) Find the exact value of P(W | X)\n\n(2)",
+    "figures": [
+     {
+      "type": "tree",
+      "stage1": [
+       "red",
+       "yellow",
+       "green"
+      ],
+      "stage2": [
+       "red",
+       "yellow"
+      ],
+      "probabilities": "to be completed by the student"
+     }
+    ],
+    "answer": "(a)(i) 5/12; (ii) A: red 2/5, yellow 1/5, green 2/5; B (each branch): red 7/12, yellow 5/12; (b) 8/15; (c) 5/16",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a)(i) 3/15 × p = 1/12",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a)(i) p = 5/12",
+      "accept": [
+       "Allow 0.4167"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(a)(ii) Bag A column 6/15, 3/15, 6/15",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(a)(ii) Bag B column red 7/12, yellow 5/12 on every pair",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) All correct cases, eg P(RY) + P(Y) + P(GY) or 1 − P(RR) − P(GR)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) Correct expression, eg 6/15 × 5/12 + 3/15 + 6/15 × 5/12",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 8/15",
+      "accept": [
+       "Exact; a recurring decimal must show the recurring digits"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(W ∩ X)/P(X) = (6/15 × 5/12)/8/15",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 5/16",
+      "accept": [
+       "awrt 0.312 implies M1"
+      ]
+     }
+    ],
+    "method_steps": [
+     "p = 1/12 ÷ 3/15 = 5/12",
+     "P(X) = 3/15 + (12/15) × 5/12 = 8/15",
+     "P(W ∩ X) = 6/15 × 5/12 = 1/6",
+     "P(W | X) = 5/16"
+    ],
+    "common_errors": [
+     "Overlooking a case in 'at least one' (examiner report)",
+     "Using P(W) instead of P(W ∩ X), ie missing that only green then yellow is needed (examiner report)",
+     "Non-exact answers (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q01_U01_S2",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q01",
+     "code_result": "(a)(i) 5/12; (ii) A: red 2/5, yellow 1/5, green 2/5; B (each branch): red 7/12, yellow 5/12; (b) 8/15; (c) 5/16",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a)(i) 5/12; (ii) A: R 2/5,Y 1/5,G 2/5; B: R 7/12,Y 5/12; (b) 8/15; (c) 5/16",
+     "blind_solve_match": true,
+     "blind_mark_score": "9/9",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new bag contents",
+    "command_word": null,
+    "question_text": "Bag A contains 2 red, 7 yellow and 5 green beads.\n\nBag B only contains red and yellow beads.\n\nA bead is selected at random from bag A and a second bead is selected at random from bag B\n\nGiven that the probability that both beads selected are yellow is 7/20\n\n(a) (i) find the probability of selecting a yellow bead from bag B\n\n(2)\n\n(ii) Hence complete the tree diagram by finding the probability on each branch.\n\n(2)\n\n(b) Find the exact probability that at least one of the two beads selected is yellow.\n\n(3)\n\nThe event X is that at least one of the beads selected is yellow.\nThe event W is that a green bead is selected.\n\n(c) Find the exact value of P(W | X)\n\n(2)",
+    "figures": [
+     {
+      "type": "tree",
+      "stage1": [
+       "red",
+       "yellow",
+       "green"
+      ],
+      "stage2": [
+       "red",
+       "yellow"
+      ],
+      "probabilities": "to be completed by the student"
+     }
+    ],
+    "answer": "(a)(i) 7/10; (ii) A: red 1/7, yellow 1/2, green 5/14; B (each branch): red 3/10, yellow 7/10; (b) 17/20; (c) 5/17",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a)(i) 7/14 × p = 7/20",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a)(i) p = 7/10",
+      "accept": [
+       "Allow 0.7"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(a)(ii) Bag A column 2/14, 7/14, 5/14",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(a)(ii) Bag B column red 3/10, yellow 7/10 on every pair",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) All correct cases, eg P(RY) + P(Y) + P(GY) or 1 − P(RR) − P(GR)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) Correct expression, eg 2/14 × 7/10 + 7/14 + 5/14 × 7/10",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 17/20",
+      "accept": [
+       "Exact; a recurring decimal must show the recurring digits"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(W ∩ X)/P(X) = (5/14 × 7/10)/17/20",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 5/17",
+      "accept": [
+       "awrt 0.294 implies M1"
+      ]
+     }
+    ],
+    "method_steps": [
+     "p = 7/20 ÷ 7/14 = 7/10",
+     "P(X) = 7/14 + (7/14) × 7/10 = 17/20",
+     "P(W ∩ X) = 5/14 × 7/10 = 1/4",
+     "P(W | X) = 5/17"
+    ],
+    "common_errors": [
+     "Overlooking a case in 'at least one' (examiner report)",
+     "Using P(W) instead of P(W ∩ X), ie missing that only green then yellow is needed (examiner report)",
+     "Non-exact answers (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q01_U01_S3",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q01",
+     "code_result": "(a)(i) 7/10; (ii) A: red 1/7, yellow 1/2, green 5/14; B (each branch): red 3/10, yellow 7/10; (b) 17/20; (c) 5/17",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a)(i) 7/10; (ii) A: R 1/7,Y 1/2,G 5/14; B: R 3/10,Y 7/10; (b) 17/20; (c) 5/17",
+     "blind_solve_match": true,
+     "blind_mark_score": "9/9",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (mean, s.d., interpretation)",
+  "method_summary": "Mean = Σx/n; s.d. = √(Σx²/n − mean²); compare spreads.",
+  "original_answer": "55.1; 2.2; coach B",
+  "number_profile": {
+   "givens": "integer sums",
+   "answer": "1 d.p. values; choice with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data; fastest more likely from coach B",
+    "command_word": "Calculate; State",
+    "question_text": "Athletes in a club can train with either coach A or coach B for the 50 m freestyle swim.\n\nCoach A trains 100 athletes and records the best time, x seconds, for each athlete.\n\nThe results are summarised by the following statistics\n\nΣx = 3140     Σx² = 98821\n\n(a) Calculate the mean of the best times for the athletes trained by coach A\n\n(1)\n\n(b) Calculate the standard deviation of the best times for the athletes trained by coach A\n\n(2)\n\nThe mean and standard deviation for the best times of the 90 athletes trained by coach B are 31.4 seconds and 2.1 seconds respectively.\n\nA race consists of equal numbers of the fastest athletes trained by coach A and by coach B\n\n(c) State, giving a reason, which coach is more likely to have trained the winner.\n\n(2)",
+    "figures": [],
+    "answer": "(a) 31.4; (b) 1.5; (c) Coach B: larger standard deviation (2.1 > 1.5) with the same mean, so more extreme (faster) times",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) 31.4",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) √(98821/100 − 31.4²) or √2.25",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 1.5",
+      "accept": [
+       "Allow s (n − 1 divisor) awrt 1.51"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Coach B with a comparison of standard deviations, eg 2.1 > 1.5",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(c) Reason: greater spread so more extreme values (faster times) for coach B",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Mean = 3140/100 = 31.4",
+     "Variance = 98821/100 − 31.4² = 2.25",
+     "s.d. = 1.5",
+     "Means equal; compare s.d.s: coach B"
+    ],
+    "common_errors": [
+     "Choosing a coach by the mean or by the sample size instead of the spread (examiner report)",
+     "Not linking a larger s.d. to more extreme (faster) times (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q02_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q02",
+     "code_result": "(a) 31.4; (b) 1.5; (c) Coach B: larger standard deviation (2.1 > 1.5) with the same mean, so more extreme (faster) times",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 31.4 (b) 1.5 (c) Coach B: larger sd/ more spread so fastest athletes likely faster (mean same)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "blind checker: Coach B has 90 athletes vs 100: 'equal numbers of fastest' fine; reason relies on same mean"
+    }
+   },
+   {
+    "variation": "new data; fastest more likely from coach A (flipped)",
+    "command_word": "Calculate; State",
+    "question_text": "Athletes in a club can train with either coach A or coach B for the 100 m sprint.\n\nCoach A trains 200 athletes and records the best time, x seconds, for each athlete.\n\nThe results are summarised by the following statistics\n\nΣx = 2520     Σx² = 31914\n\n(a) Calculate the mean of the best times for the athletes trained by coach A\n\n(1)\n\n(b) Calculate the standard deviation of the best times for the athletes trained by coach A\n\n(2)\n\nThe mean and standard deviation for the best times of the 150 athletes trained by coach B are 12.6 seconds and 0.6 seconds respectively.\n\nA race consists of equal numbers of the fastest athletes trained by coach A and by coach B\n\n(c) State, giving a reason, which coach is more likely to have trained the winner.\n\n(2)",
+    "figures": [],
+    "answer": "(a) 12.6; (b) 0.9; (c) Coach A: larger standard deviation (0.9 > 0.6) with the same mean, so more extreme (faster) times",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) 12.6",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) √(31914/200 − 12.6²) or √0.81",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0.9",
+      "accept": [
+       "Allow s (n − 1 divisor) awrt 0.902"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Coach A with a comparison of standard deviations, eg 0.9 > 0.6",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(c) Reason: greater spread so more extreme values (faster times) for coach A",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Mean = 2520/200 = 12.6",
+     "Variance = 31914/200 − 12.6² = 0.81",
+     "s.d. = 0.9",
+     "Means equal; compare s.d.s: coach A"
+    ],
+    "common_errors": [
+     "Choosing a coach by the mean or by the sample size instead of the spread (examiner report)",
+     "Not linking a larger s.d. to more extreme (faster) times (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q02_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q02",
+     "code_result": "(a) 12.6; (b) 0.9; (c) Coach A: larger standard deviation (0.9 > 0.6) with the same mean, so more extreme (faster) times",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 12.6 (b) 0.9 (c) Coach B: larger sd (0.6<0.9 actually A larger) -> Coach A",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data; fastest more likely from coach A (flipped)",
+    "command_word": "Calculate; State",
+    "question_text": "Athletes in a club can train with either coach A or coach B for the 2000 m rowing time trial.\n\nCoach A trains 300 athletes and records the best time, x seconds, for each athlete.\n\nThe results are summarised by the following statistics\n\nΣx = 123750     Σx² = 51068043\n\n(a) Calculate the mean of the best times for the athletes trained by coach A\n\n(1)\n\n(b) Calculate the standard deviation of the best times for the athletes trained by coach A\n\n(2)\n\nThe mean and standard deviation for the best times of the 120 athletes trained by coach B are 412.5 seconds and 6.0 seconds respectively.\n\nA race consists of equal numbers of the fastest athletes trained by coach A and by coach B\n\n(c) State, giving a reason, which coach is more likely to have trained the winner.\n\n(2)",
+    "figures": [],
+    "answer": "(a) 412.5; (b) 8.4; (c) Coach A: larger standard deviation (8.4 > 6.0) with the same mean, so more extreme (faster) times",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) 412.5",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) √(51068043/300 − 412.5²) or √70.56",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 8.4",
+      "accept": [
+       "Allow s (n − 1 divisor) awrt 8.41"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Coach A with a comparison of standard deviations, eg 8.4 > 6.0",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(c) Reason: greater spread so more extreme values (faster times) for coach A",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Mean = 123750/300 = 412.5",
+     "Variance = 51068043/300 − 412.5² = 70.56",
+     "s.d. = 8.4",
+     "Means equal; compare s.d.s: coach A"
+    ],
+    "common_errors": [
+     "Choosing a coach by the mean or by the sample size instead of the spread (examiner report)",
+     "Not linking a larger s.d. to more extreme (faster) times (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q02_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q02",
+     "code_result": "(a) 412.5; (b) 8.4; (c) Coach A: larger standard deviation (8.4 > 6.0) with the same mean, so more extreme (faster) times",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 412.5 (b) 8.4 (c) Coach A: larger sd, same mean, so more extreme fast times",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (binomial)",
+  "method_summary": "Model B(n, p); point and cumulative probabilities.",
+  "original_answer": "0.0848; 0.00203",
+  "number_profile": {
+   "givens": "percentage, integers",
+   "answer": "3 s.f. probabilities"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": null,
+    "question_text": "A factory makes light bulbs.\n\nOn average 2% of the light bulbs made are defective.\n\n(a) Using a suitable model, find the probability that in a random sample of 40 light bulbs there are\n\n(i) exactly 1 defective light bulbs,\n\n(ii) more than 2 defective light bulbs.\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.364; (ii) 0.0457",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects B(40, 0.02)",
+      "accept": [
+       "Not 'calculator speak' such as N = 40, p = 0.02"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.364",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(D ≤ 2) = awrt 0.0457",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "D ~ B(40, 0.02)",
+     "P(D = 1) = 0.36384",
+     "P(D > 2) = 1 − P(D ≤ 2) = 0.04567"
+    ],
+    "common_errors": [
+     "Truncating instead of rounding (examiner report)",
+     "Misreading 'more than' as 'at least' (examiner report)",
+     "Calculator notation instead of B(n, p)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q03_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q03a",
+     "code_result": "(i) 0.364; (ii) 0.0457",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.3638 (ii) 0.0457",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": null,
+    "question_text": "A factory makes phone screens.\n\nOn average 4% of the phone screens made are defective.\n\n(a) Using a suitable model, find the probability that in a random sample of 30 phone screens there are\n\n(i) exactly 3 defective phone screens,\n\n(ii) more than 4 defective phone screens.\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.0863; (ii) 0.00632",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects B(30, 0.04)",
+      "accept": [
+       "Not 'calculator speak' such as N = 30, p = 0.04"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.0863",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(D ≤ 4) = awrt 0.00632",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "D ~ B(30, 0.04)",
+     "P(D = 3) = 0.08630",
+     "P(D > 4) = 1 − P(D ≤ 4) = 0.00632"
+    ],
+    "common_errors": [
+     "Truncating instead of rounding (examiner report)",
+     "Misreading 'more than' as 'at least' (examiner report)",
+     "Calculator notation instead of B(n, p)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q03_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q03a",
+     "code_result": "(i) 0.0863; (ii) 0.00632",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.0863 (ii) 0.00632",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": null,
+    "question_text": "A factory makes bottle caps.\n\nOn average 3% of the bottle caps made are defective.\n\n(a) Using a suitable model, find the probability that in a random sample of 45 bottle caps there are\n\n(i) exactly 2 defective bottle caps,\n\n(ii) more than 4 defective bottle caps.\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.240; (ii) 0.0110",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects B(45, 0.03)",
+      "accept": [
+       "Not 'calculator speak' such as N = 45, p = 0.03"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.240",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(D ≤ 4) = awrt 0.0110",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "D ~ B(45, 0.03)",
+     "P(D = 2) = 0.24047",
+     "P(D > 4) = 1 − P(D ≤ 4) = 0.01095"
+    ],
+    "common_errors": [
+     "Truncating instead of rounding (examiner report)",
+     "Misreading 'more than' as 'at least' (examiner report)",
+     "Calculator notation instead of B(n, p)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q03_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q03a",
+     "code_result": "(i) 0.240; (ii) 0.0110",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.2405 (ii) 0.0110",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (two-tailed binomial)",
+  "method_summary": "Tail probability vs 2.5%; conclusion in context.",
+  "original_answer": "0.0441, not significant",
+  "number_profile": {
+   "answer": "probability to 3 s.f. and conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context (seed germination), new p, n and observed value (approved pilot shadow)",
+    "command_word": "Complete the test",
+    "question_text": "A garden centre sells packets of seeds.\nOn average 2.5% of the seeds fail to germinate.\n\nOnce a year, the garden centre tests whether the proportion of seeds that fail to germinate has changed using hypotheses H₀: p = 0.025 and H₁: p ≠ 0.025\n\nA random sample of 240 seeds is planted and 11 fail to germinate.\n\n(b) Using a 5% level of significance, complete the test. (3)",
+    "figures": [],
+    "answer": "P(X ≥ 11) = 0.0405 > 0.025, not significant: insufficient evidence that the proportion of seeds that fail to germinate has changed",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for sight of B(240, 0.025)",
+      "accept": [
+       "may be implied by probability of awrt 0.0405 or awrt 0.959 or correct CR X ≤ 1 and X ≥ 12, or P(X ≥ 11) = 0.04 or better"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for probability of awrt 0.0405 (selected if more probabilities seen)",
+      "accept": [
+       "If P(X ≥ 11) is explicitly seen allow 0.04 or better",
+       "or for the correct CR X ≤ 1 and X ≥ 12. Allow acceptance region [2, 11] (o.e.)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "dep on M1A1 for a correct conclusion in context: insufficient evidence that the proportion/probability of seeds that fail to germinate has changed (o.e.)",
+      "accept": [
+       "If a comparison is seen it must be with 0.025",
+       "Incorrect comparisons score A0",
+       "'Insufficient evidence that p ≠ 0.025' is A0, we need the words"
+      ]
+     },
+     {
+      "mark": "SC",
+      "criterion": "Poisson approximation Po(6): B2 and mark as M0A1A1; B1 for probability awrt 0.0426 or 0.04... if P(X ≥ 11) seen or CR as above; B1 for correct conclusion in context",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(240, 0.025) under H₀",
+     "P(X ≥ 11) = 1 − P(X ≤ 10) = 0.0405",
+     "Two-tailed: compare with 0.025; 0.0405 > 0.025, not significant",
+     "Insufficient evidence the proportion that fail to germinate has changed"
+    ],
+    "common_errors": [
+     "Comparing with 0.05 instead of 0.025 (examiner report) — here that would wrongly give 'significant'",
+     "Using P(X = 11) instead of P(X ≥ 11) (examiner report)",
+     "Conclusion without context"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q03_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q03b",
+     "code_result": "P(X ≥ 11) = 0.0405 > 0.025, not significant: insufficient evidence that the proportion of seeds that fail to germinate has changed",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not significant (p=0.0405>0.025): insufficient evidence that proportion has changed",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; result significant (flipped)",
+    "command_word": "Complete the test",
+    "question_text": "A courier records whether parcels are delivered late.\n\nOn average 2% of parcels are delivered late.\n\nOnce a year, a test is carried out to see whether this proportion has changed, using hypotheses H₀: p = 0.02 and H₁: p ≠ 0.02\n\nA random sample of 300 parcels is taken and 12 are found to be delivered late.\n\n(b) Using a 5% level of significance, complete the test.\n\n(3)",
+    "figures": [],
+    "answer": "P(X ≥ 12) = 0.0190 < 0.025, significant: there is evidence that the proportion of parcels delivered late has changed",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sight of B(300, 0.02)",
+      "accept": [
+       "May be implied by awrt 0.019 or the critical region"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X ≥ 12) = awrt 0.019",
+      "accept": [
+       "Or the correct critical region in this tail, X ≥ 12"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "dep on M1A1: correct conclusion in context, eg significant: there is evidence that the proportion of parcels delivered late has changed",
+      "accept": [
+       "Comparison must be with 0.025; 'reject H₀' alone is not in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(300, 0.02) under H₀",
+     "Expected 6, observed 12: upper tail",
+     "P(X ≥ 12) = 0.0190",
+     "Two-tailed: compare with 0.025",
+     "significant: there is evidence that the proportion of parcels delivered late has changed"
+    ],
+    "common_errors": [
+     "Using P(X = x) instead of the cumulative tail (examiner report)",
+     "Comparing with 0.05 in a two-tailed test (examiner report)",
+     "Critical region with only one tail (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q03_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q03b",
+     "code_result": "P(X ≥ 12) = 0.0190 < 0.025, significant: there is evidence that the proportion of parcels delivered late has changed",
+     "number_profile_match": true,
+     "blind_solve_answer": "Significant (P(X>=12)=0.0190<0.025): evidence proportion has changed",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; result significant (flipped)",
+    "command_word": "Complete the test",
+    "question_text": "A farm packs eggs into boxes.\n\nOn average 4% of the eggs are cracked.\n\nOnce a year, a test is carried out to see whether this proportion has changed, using hypotheses H₀: p = 0.04 and H₁: p ≠ 0.04\n\nA random sample of 200 eggs is taken and 2 are found to be cracked.\n\n(b) Using a 5% level of significance, complete the test.\n\n(3)",
+    "figures": [],
+    "answer": "P(X ≤ 2) = 0.0125 < 0.025, significant: there is evidence that the proportion of eggs that are cracked has changed",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sight of B(200, 0.04)",
+      "accept": [
+       "May be implied by awrt 0.0125 or the critical region"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X ≤ 2) = awrt 0.0125",
+      "accept": [
+       "Or the correct critical region in this tail, X ≤ 2"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "dep on M1A1: correct conclusion in context, eg significant: there is evidence that the proportion of eggs that are cracked has changed",
+      "accept": [
+       "Comparison must be with 0.025; 'reject H₀' alone is not in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(200, 0.04) under H₀",
+     "Expected 8, observed 2: lower tail",
+     "P(X ≤ 2) = 0.0125",
+     "Two-tailed: compare with 0.025",
+     "significant: there is evidence that the proportion of eggs that are cracked has changed"
+    ],
+    "common_errors": [
+     "Using P(X = x) instead of the cumulative tail (examiner report)",
+     "Comparing with 0.05 in a two-tailed test (examiner report)",
+     "Critical region with only one tail (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q03_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q03b",
+     "code_result": "P(X ≤ 2) = 0.0125 < 0.025, significant: there is evidence that the proportion of eggs that are cracked has changed",
+     "number_profile_match": true,
+     "blind_solve_answer": "Significant (P(X<=2)=0.0125<0.025): evidence proportion has changed (decreased)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_SAMP_1.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (sampling techniques)",
+  "method_summary": "Identify the technique from the description.",
+  "original_answer": "systematic",
+  "number_profile": {
+   "answer": "name of technique"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new sampling description",
+    "command_word": null,
+    "question_text": "Sam is studying the variables Daily Total Sunshine (x) and Daily Mean Temperature (y) from the large data set for Heathrow in 2015\n\nSam uses the 20 days that appear on the first page of the printed data set, because they are the easiest to get.\n\n(a) State the name of the sampling technique Sam uses.\n\n(1)",
+    "figures": [],
+    "answer": "Opportunity (or convenience) sampling",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Opportunity (or convenience) sampling",
+      "accept": [
+       "If two techniques are given, the final answer is marked"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Identify how days are chosen",
+     "Opportunity (or convenience) sampling"
+    ],
+    "common_errors": [
+     "Naming the wrong technique, eg stratified or quota (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04a",
+     "code_result": "Opportunity (or convenience) sampling",
+     "number_profile_match": true,
+     "blind_solve_answer": "Systematic sampling? No - consecutive days: it is not random; this is opportunity/convenience (or 'cluster'?) - answer: opportunity sampling",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Edexcel scheme likely 'opportunity'; some may argue systematic with interval 1"
+    }
+   },
+   {
+    "variation": "new sampling description",
+    "command_word": null,
+    "question_text": "Priya is studying the variables Daily Mean Relative Humidity (x) and Daily Mean Visibility (y) from the large data set for Hurn in 1987\n\nPriya numbers the days from 1 to 184 and uses a random number generator to choose 15 different days.\n\n(a) State the name of the sampling technique Priya uses.\n\n(1)",
+    "figures": [],
+    "answer": "Simple random sampling",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Simple random sampling",
+      "accept": [
+       "If two techniques are given, the final answer is marked"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Identify how days are chosen",
+     "Simple random sampling"
+    ],
+    "common_errors": [
+     "Naming the wrong technique, eg stratified or quota (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04a",
+     "code_result": "Simple random sampling",
+     "number_profile_match": true,
+     "blind_solve_answer": "Simple random sampling",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new sampling description",
+    "command_word": null,
+    "question_text": "Tom is studying the variables Daily Mean Total Cloud Cover (x) and Daily Mean Temperature (y) from the large data set for Camborne in 2015\n\nTom splits the days by month and randomly selects a number of days from each month in proportion to the number of days in that month.\n\n(a) State the name of the sampling technique Tom uses.\n\n(1)",
+    "figures": [],
+    "answer": "Stratified (random) sampling",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Stratified (random) sampling",
+      "accept": [
+       "If two techniques are given, the final answer is marked"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Identify how days are chosen",
+     "Stratified (random) sampling"
+    ],
+    "common_errors": [
+     "Naming the wrong technique, eg stratified or quota (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04a",
+     "code_result": "Stratified (random) sampling",
+     "number_profile_match": true,
+     "blind_solve_answer": "Stratified sampling",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall (which variable has 'tr' entries to clean). Changing the variable changes the fact being tested, so it is a new question, not a shadow (same rule as science recall).",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q04_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (regression interpretation, large data set)",
+  "method_summary": "Units = y per x; intercept = y when x = 0.",
+  "original_answer": "mm/h; rain when no sunshine",
+  "number_profile": {
+   "answer": "units; interpretation"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new variables",
+    "command_word": null,
+    "question_text": "Sam is studying the variables Daily Total Sunshine (x) and Daily Mean Temperature (y) from the large data set for Heathrow in 2015\n\nThe equation of the regression line of y on x is y = 11.2 + 0.384x\n\n(c) Using your knowledge of the large data set,\n\n(i) state the units of the gradient of the regression line,\n\n(ii) give an interpretation of the y-intercept of the regression line.\n\n(2)",
+    "figures": [],
+    "answer": "(i) °C per hour; (ii) when the sunshine is zero the mean temperature is (on average) 11.2 °C",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) °C per hour o.e.",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) The idea of the mean temperature when there is no sunshine (x = 0)",
+      "accept": [
+       "Do not accept 'minimum mean temperature'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient units = y units per x unit",
+     "Intercept = y when x = 0"
+    ],
+    "common_errors": [
+     "Wrong units for the gradient (examiner report)",
+     "Interpreting the intercept as a minimum (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04c",
+     "code_result": "(i) °C per hour; (ii) when the sunshine is zero the mean temperature is (on average) 11.2 °C",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) hours per day (hours) per... units: °C per hour of sunshine (°C/hour) (ii) predicted mean temperature 11.2 °C when there is no sunshine (0 hours)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new variables",
+    "command_word": null,
+    "question_text": "Priya is studying the variables Daily Mean Relative Humidity (x) and Daily Mean Visibility (y) from the large data set for Hurn in 1987\n\nThe equation of the regression line of y on x is y = 4250 − 31.6x\n\n(c) Using your knowledge of the large data set,\n\n(i) state the units of the gradient of the regression line,\n\n(ii) give an interpretation of the y-intercept of the regression line.\n\n(2)",
+    "figures": [],
+    "answer": "(i) dam per %; (ii) when the relative humidity is zero the visibility is (on average) 4250 dam",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) dam per % o.e.",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) The idea of the visibility when there is no relative humidity (x = 0)",
+      "accept": [
+       "Do not accept 'minimum visibility'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient units = y units per x unit",
+     "Intercept = y when x = 0"
+    ],
+    "common_errors": [
+     "Wrong units for the gradient (examiner report)",
+     "Interpreting the intercept as a minimum (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04c",
+     "code_result": "(i) dam per %; (ii) when the relative humidity is zero the visibility is (on average) 4250 dam",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) m (metres) of visibility per percent... Relative humidity is %, visibility in decametres: units decametres per % (dam per %) (ii) predicted visibility 4250 dam (42.5 km) when relative humidity 0%",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: Units of visibility in 1987 LDS are in dekametres, 2015 in metres; relies on LDS knowledge"
+    }
+   },
+   {
+    "variation": "new variables",
+    "command_word": null,
+    "question_text": "Tom is studying the variables Daily Mean Total Cloud Cover (x) and Daily Mean Temperature (y) from the large data set for Camborne in 2015\n\nThe equation of the regression line of y on x is y = 17.9 − 0.452x\n\n(c) Using your knowledge of the large data set,\n\n(i) state the units of the gradient of the regression line,\n\n(ii) give an interpretation of the y-intercept of the regression line.\n\n(2)",
+    "figures": [],
+    "answer": "(i) °C per okta; (ii) when the cloud cover is zero the mean temperature is (on average) 17.9 °C",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) °C per okta o.e.",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) The idea of the mean temperature when there is no cloud cover (x = 0)",
+      "accept": [
+       "Do not accept 'minimum mean temperature'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient units = y units per x unit",
+     "Intercept = y when x = 0"
+    ],
+    "common_errors": [
+     "Wrong units for the gradient (examiner report)",
+     "Interpreting the intercept as a minimum (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04c",
+     "code_result": "(i) °C per okta; (ii) when the cloud cover is zero the mean temperature is (on average) 17.9 °C",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) °C per okta (ii) predicted mean temperature 17.9 °C when cloud cover is 0 oktas",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q04_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (regression vs claim)",
+  "method_summary": "Sign of gradient vs claim.",
+  "original_answer": "not consistent",
+  "number_profile": {
+   "answer": "consistent / not with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new claim; claim consistent (flipped)",
+    "command_word": null,
+    "question_text": "Sam is studying the variables Daily Total Sunshine (x) and Daily Mean Temperature (y) from the large data set for Heathrow in 2015\n\nThe equation of the regression line Sam finds is y = 11.2 + 0.384x\n\nSam's teacher claimed that the greater the amount of sunshine in a day, the higher the mean temperature.\n\n(d) State, giving a reason, whether the teacher's claim is true for Sam's data.\n\n(1)",
+    "figures": [],
+    "answer": "Consistent: the gradient 0.384 is positive so as x increases y increases",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States consistent / true with a reason based on the sign of the gradient",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Read the sign of the gradient",
+     "Compare with the claim"
+    ],
+    "common_errors": [
+     "No reason linked to the sign of the gradient (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U04_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04d",
+     "code_result": "Consistent: the gradient 0.384 is positive so as x increases y increases",
+     "number_profile_match": true,
+     "blind_solve_answer": "True for this data: gradient positive (0.384) so higher sunshine associated with higher temperature (correlation only, not causation)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new claim; claim not consistent",
+    "command_word": null,
+    "question_text": "Priya is studying the variables Daily Mean Relative Humidity (x) and Daily Mean Visibility (y) from the large data set for Hurn in 1987\n\nThe equation of the regression line Priya finds is y = 4250 − 31.6x\n\nPriya's teacher claimed that the higher the relative humidity, the greater the visibility.\n\n(d) State, giving a reason, whether the teacher's claim is true for Priya's data.\n\n(1)",
+    "figures": [],
+    "answer": "Not consistent: the gradient −31.6 is negative so as x increases y decreases",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States not consistent / false with a reason based on the sign of the gradient",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Read the sign of the gradient",
+     "Compare with the claim"
+    ],
+    "common_errors": [
+     "No reason linked to the sign of the gradient (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U04_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04d",
+     "code_result": "Not consistent: the gradient −31.6 is negative so as x increases y decreases",
+     "number_profile_match": true,
+     "blind_solve_answer": "False: gradient negative, higher humidity associated with lower visibility",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new claim; claim consistent (flipped)",
+    "command_word": null,
+    "question_text": "Tom is studying the variables Daily Mean Total Cloud Cover (x) and Daily Mean Temperature (y) from the large data set for Camborne in 2015\n\nThe equation of the regression line Tom finds is y = 17.9 − 0.452x\n\nTom's teacher claimed that the more cloud cover in a day, the lower the mean temperature.\n\n(d) State, giving a reason, whether the teacher's claim is true for Tom's data.\n\n(1)",
+    "figures": [],
+    "answer": "Consistent: the gradient −0.452 is negative so as x increases y decreases",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States consistent / true with a reason based on the sign of the gradient",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Read the sign of the gradient",
+     "Compare with the claim"
+    ],
+    "common_errors": [
+     "No reason linked to the sign of the gradient (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U04_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04d",
+     "code_result": "Consistent: the gradient −0.452 is negative so as x increases y decreases",
+     "number_profile_match": true,
+     "blind_solve_answer": "True for this data: gradient negative so more cloud associated with lower temperature",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q04_U05",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (correlation, p-value)",
+  "method_summary": "One-tailed hypotheses in ρ; compare p-value with 5%.",
+  "original_answer": "H₁: ρ < 0; support",
+  "number_profile": {
+   "answer": "hypotheses and conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new test; significant",
+    "command_word": null,
+    "question_text": "Sam is studying the variables Daily Total Sunshine (x) and Daily Mean Temperature (y) from the large data set for Heathrow in 2015\n\nSam's teacher claimed that the greater the amount of sunshine in a day, the higher the mean temperature.\n\nThe teacher used all the data for these variables from the large data set for Heathrow in 2015, as a sample.\nThe teacher calculated the product moment correlation coefficient for x and y to be 0.162\n\nIn a suitable test to determine whether there is evidence to support the teacher's claim, the p-value was 0.014\n\n(e) Using a 5% level of significance, state the hypotheses and conclusion for this test.\n\n(2)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; p-value 0.014 < 0.05, significant: there is evidence to support the teacher's claim",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Both hypotheses in terms of ρ: H₀: ρ = 0, H₁: ρ > 0",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Correct conclusion in context: p-value 0.014 < 0.05, significant: there is evidence to support the teacher's claim",
+      "accept": [
+       "A comparison, if given, must be 0.014 < 0.05"
+      ]
+     }
+    ],
+    "method_steps": [
+     "One-tailed: direction from the claim",
+     "Compare the p-value with 0.05",
+     "p-value 0.014 < 0.05, significant: there is evidence to support the teacher's claim"
+    ],
+    "common_errors": [
+     "Wrong direction for H₁ (examiner report)",
+     "Comparing the coefficient instead of the p-value with 0.05 (examiner report)",
+     "Conclusion not in context (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U05_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04e",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; p-value 0.014 < 0.05, significant: there is evidence to support the teacher's claim",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho>0; p=0.003<0.05 reject H0: evidence of positive correlation between sunshine and temperature",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "After the blind check, r and the p-value were changed so they are consistent for about 184 days (checker flagged the old pair). Conclusion and hypotheses unchanged."
+    }
+   },
+   {
+    "variation": "new test; not significant (flipped)",
+    "command_word": null,
+    "question_text": "Priya is studying the variables Daily Mean Relative Humidity (x) and Daily Mean Visibility (y) from the large data set for Hurn in 1987\n\nPriya's teacher claimed that the higher the relative humidity, the greater the visibility.\n\nThe teacher used all the data for these variables from the large data set for Hurn in 1987, as a sample.\nThe teacher calculated the product moment correlation coefficient for x and y to be 0.054\n\nIn a suitable test to determine whether there is evidence to support the teacher's claim, the p-value was 0.23\n\n(e) Using a 5% level of significance, state the hypotheses and conclusion for this test.\n\n(2)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; p-value 0.23 > 0.05, not significant: there is insufficient evidence to support the teacher's claim",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Both hypotheses in terms of ρ: H₀: ρ = 0, H₁: ρ > 0",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Correct conclusion in context: p-value 0.23 > 0.05, not significant: there is insufficient evidence to support the teacher's claim",
+      "accept": [
+       "A comparison, if given, must be 0.23 > 0.05"
+      ]
+     }
+    ],
+    "method_steps": [
+     "One-tailed: direction from the claim",
+     "Compare the p-value with 0.05",
+     "p-value 0.23 > 0.05, not significant: there is insufficient evidence to support the teacher's claim"
+    ],
+    "common_errors": [
+     "Wrong direction for H₁ (examiner report)",
+     "Comparing the coefficient instead of the p-value with 0.05 (examiner report)",
+     "Conclusion not in context (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U05_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04e",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; p-value 0.23 > 0.05, not significant: there is insufficient evidence to support the teacher's claim",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho>0; p=0.23>0.05 do not reject: insufficient evidence of positive correlation between humidity and visibility",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new test; significant",
+    "command_word": null,
+    "question_text": "Tom is studying the variables Daily Mean Total Cloud Cover (x) and Daily Mean Temperature (y) from the large data set for Camborne in 2015\n\nTom's teacher claimed that the more cloud cover in a day, the lower the mean temperature.\n\nThe teacher used all the data for these variables from the large data set for Camborne in 2015, as a sample.\nThe teacher calculated the product moment correlation coefficient for x and y to be −0.247\n\nIn a suitable test to determine whether there is evidence to support the teacher's claim, the p-value was 0.0004\n\n(e) Using a 5% level of significance, state the hypotheses and conclusion for this test.\n\n(2)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; p-value 0.0004 < 0.05, significant: there is evidence to support the teacher's claim",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Both hypotheses in terms of ρ: H₀: ρ = 0, H₁: ρ < 0",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Correct conclusion in context: p-value 0.0004 < 0.05, significant: there is evidence to support the teacher's claim",
+      "accept": [
+       "A comparison, if given, must be 0.0004 < 0.05"
+      ]
+     }
+    ],
+    "method_steps": [
+     "One-tailed: direction from the claim",
+     "Compare the p-value with 0.05",
+     "p-value 0.0004 < 0.05, significant: there is evidence to support the teacher's claim"
+    ],
+    "common_errors": [
+     "Wrong direction for H₁ (examiner report)",
+     "Comparing the coefficient instead of the p-value with 0.05 (examiner report)",
+     "Conclusion not in context (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U05_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04e",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; p-value 0.0004 < 0.05, significant: there is evidence to support the teacher's claim",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho<0; p=0.0004<0.05 reject H0: evidence of negative correlation between cloud cover and temperature",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "After the blind check, r and the p-value were changed so they are consistent for about 184 days (checker flagged the old pair). Conclusion and hypotheses unchanged."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q04_U06",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_SAMP_1.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (sample and population)",
+  "method_summary": "Sample = data used; population = larger set containing it.",
+  "original_answer": "Leeming May–Oct 2015; e.g. other years",
+  "number_profile": {
+   "answer": "descriptions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new station and year",
+    "command_word": null,
+    "question_text": "Sam is studying the variables Daily Total Sunshine (x) and Daily Mean Temperature (y) from the large data set for Heathrow in 2015\n\nThe teacher used all the data for these variables from the large data set for Heathrow in 2015, as a sample, for a test of correlation.\n\n(f) For this test describe\n\n(i) the sample,\n\n(ii) a possible population.\n\n(2)",
+    "figures": [],
+    "answer": "(i) The sunshine and mean temperature data for Heathrow for May to October 2015; (ii) eg Heathrow for the whole of 2015, or Heathrow May to October in other years, or May to October in the UK",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) All the days of these variables for Heathrow in 2015 (May to October)",
+      "accept": [
+       "Not just 'Heathrow in 2015' (could be the population)"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) A suitable population that contains the sample, eg the whole year, other years or other UK locations",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sample: what was actually used",
+     "Population: a larger set it represents"
+    ],
+    "common_errors": [
+     "Imprecise sample description (examiner report)",
+     "A population that does not contain the sample (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U06_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04f",
+     "code_result": "(i) The sunshine and mean temperature data for Heathrow for May to October 2015; (ii) eg Heathrow for the whole of 2015, or Heathrow May to October in other years, or May to October in the UK",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) all daily sunshine and mean temperature readings at Heathrow in 2015 (May-Oct) (ii) e.g. all days at Heathrow in other years / all days across UK or in the future",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new station and year",
+    "command_word": null,
+    "question_text": "Priya is studying the variables Daily Mean Relative Humidity (x) and Daily Mean Visibility (y) from the large data set for Hurn in 1987\n\nThe teacher used all the data for these variables from the large data set for Hurn in 1987, as a sample, for a test of correlation.\n\n(f) For this test describe\n\n(i) the sample,\n\n(ii) a possible population.\n\n(2)",
+    "figures": [],
+    "answer": "(i) The relative humidity and visibility data for Hurn for May to October 1987; (ii) eg Hurn for the whole of 1987, or Hurn May to October in other years, or May to October in the UK",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) All the days of these variables for Hurn in 1987 (May to October)",
+      "accept": [
+       "Not just 'Hurn in 1987' (could be the population)"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) A suitable population that contains the sample, eg the whole year, other years or other UK locations",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sample: what was actually used",
+     "Population: a larger set it represents"
+    ],
+    "common_errors": [
+     "Imprecise sample description (examiner report)",
+     "A population that does not contain the sample (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U06_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04f",
+     "code_result": "(i) The relative humidity and visibility data for Hurn for May to October 1987; (ii) eg Hurn for the whole of 1987, or Hurn May to October in other years, or May to October in the UK",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) all daily humidity and visibility readings at Hurn in 1987 (May-Oct) (ii) e.g. all days at Hurn in other years / all days in the south of England",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: LDS covers May-October only"
+    }
+   },
+   {
+    "variation": "new station and year",
+    "command_word": null,
+    "question_text": "Tom is studying the variables Daily Mean Total Cloud Cover (x) and Daily Mean Temperature (y) from the large data set for Camborne in 2015\n\nThe teacher used all the data for these variables from the large data set for Camborne in 2015, as a sample, for a test of correlation.\n\n(f) For this test describe\n\n(i) the sample,\n\n(ii) a possible population.\n\n(2)",
+    "figures": [],
+    "answer": "(i) The cloud cover and mean temperature data for Camborne for May to October 2015; (ii) eg Camborne for the whole of 2015, or Camborne May to October in other years, or May to October in the UK",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) All the days of these variables for Camborne in 2015 (May to October)",
+      "accept": [
+       "Not just 'Camborne in 2015' (could be the population)"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) A suitable population that contains the sample, eg the whole year, other years or other UK locations",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sample: what was actually used",
+     "Population: a larger set it represents"
+    ],
+    "common_errors": [
+     "Imprecise sample description (examiner report)",
+     "A population that does not contain the sample (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q04_U06_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q04f",
+     "code_result": "(i) The cloud cover and mean temperature data for Camborne for May to October 2015; (ii) eg Camborne for the whole of 2015, or Camborne May to October in other years, or May to October in the UK",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) all daily cloud cover and temperature readings at Camborne in 2015 (May-Oct) (ii) e.g. all days at Camborne over several years / all days in Cornwall",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal distribution)",
+  "method_summary": "Normal probabilities by calculator.",
+  "original_answer": "0.270; 0.607",
+  "number_profile": {
+   "answer": "3 d.p. probabilities"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": null,
+    "question_text": "The lengths of fish of species A are normally distributed with a mean of 42 cm and a standard deviation of 3.6 cm.\n\nOne of these is selected at random.\n\n(a) Find the probability that its length is\n\n(i) more than 45 cm,\n\n(ii) between 38 cm and 44 cm.\n\n(2)",
+    "figures": [],
+    "answer": "(i) 0.202; (ii) 0.577",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 0.202",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) awrt 0.577",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ N(42, 3.6²)",
+     "P(X > 45) = 0.2023",
+     "P(38 < X < 44) = 0.5775"
+    ],
+    "common_errors": [
+     "Continuity correction or treating the variable as discrete (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q05_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q05a",
+     "code_result": "(i) 0.202; (ii) 0.577",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.2023 (ii) 0.5775",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": null,
+    "question_text": "The heights of boys in a school are normally distributed with a mean of 160 cm and a standard deviation of 6.2 cm.\n\nOne of these is selected at random.\n\n(a) Find the probability that its height is\n\n(i) more than 168 cm,\n\n(ii) between 152 cm and 165 cm.\n\n(2)",
+    "figures": [],
+    "answer": "(i) 0.0985; (ii) 0.692",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 0.0985",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) awrt 0.692",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ N(160, 6.2²)",
+     "P(X > 168) = 0.0985",
+     "P(152 < X < 165) = 0.6915"
+    ],
+    "common_errors": [
+     "Continuity correction or treating the variable as discrete (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q05_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q05a",
+     "code_result": "(i) 0.0985; (ii) 0.692",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.0985 (ii) 0.6915",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": null,
+    "question_text": "The masses of apples from orchard A are normally distributed with a mean of 150 g and a standard deviation of 12 g.\n\nOne of these is selected at random.\n\n(a) Find the probability that its mass is\n\n(i) more than 170 g,\n\n(ii) between 138 g and 165 g.\n\n(2)",
+    "figures": [],
+    "answer": "(i) 0.0478; (ii) 0.736",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 0.0478",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(ii) awrt 0.736",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ N(150, 12²)",
+     "P(X > 170) = 0.0478",
+     "P(138 < X < 165) = 0.7357"
+    ],
+    "common_errors": [
+     "Continuity correction or treating the variable as discrete (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q05_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q05a",
+     "code_result": "(i) 0.0478; (ii) 0.736",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.0478 (ii) 0.7357",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal, unknown μ and σ)",
+  "method_summary": "Inverse normal for two z values; simultaneous equations; independent product.",
+  "original_answer": "σ = 3.88, μ = 171; 0.021",
+  "number_profile": {
+   "answer": "3 s.f. parameters; 2 s.f. probability"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "The lengths of fish of species A are normally distributed with a mean of 42 cm and a standard deviation of 3.6 cm.\n\nThe lengths of fish of species B are normally distributed with a mean of μ cm and a standard deviation of σ cm.\n\nGiven that 30% of fish of species B are less than 40 cm and 20% are more than 46 cm,\n\n(b) find the value of μ and the value of σ\nShow your working clearly.\n\n(5)\n\nOne of the fish of species A and one of the fish of species B are selected at random.\n\n(c) Find the probability that both have lengths between 40 cm and 46 cm.\n\n(3)",
+    "figures": [],
+    "answer": "(b) σ = 4.39, μ = 42.3; (c) 0.29",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) (40 − μ)/σ = −0.5244",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) (46 − μ)/σ = 0.8416",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Solves: 6 = σ(0.8416 − (−0.5244))",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) σ = awrt 4.39",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) μ = awrt 42.3",
+      "accept": [
+       "(42.3033)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(40 < B < 46) = 0.50 or P(40 < A < 46) = 0.577",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) 0.50 × 0.577",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 0.29",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "z for 0.30 below: −0.5244",
+     "z for 0.20 above: 0.8416",
+     "σ = 4.3923, μ = 42.3033",
+     "P(B in range) = 1 − 0.3 − 0.2 = 0.50",
+     "P(A in range) = 0.5775",
+     "Product = 0.2887"
+    ],
+    "common_errors": [
+     "Sign errors in the z values (examiner report)",
+     "Standardising with the probability instead of the z value (examiner report)",
+     "z values not accurate enough, losing σ accuracy (examiner report)",
+     "Adding instead of multiplying in (c) (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q05_U02_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q05bc",
+     "code_result": "(b) σ = 4.39, μ = 42.3; (c) 0.29",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) mu=42.3, sigma=4.39 (c) 0.289",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "The heights of boys in a school are normally distributed with a mean of 160 cm and a standard deviation of 6.2 cm.\n\nThe heights of girls in the school are normally distributed with a mean of μ cm and a standard deviation of σ cm.\n\nGiven that 25% of girls in the school are less than 152 cm and 10% are more than 165 cm,\n\n(b) find the value of μ and the value of σ\nShow your working clearly.\n\n(5)\n\nOne of the boys in the school and one of the girls in the school are selected at random.\n\n(c) Find the probability that both have heights between 152 cm and 165 cm.\n\n(3)",
+    "figures": [],
+    "answer": "(b) σ = 6.65, μ = 156; (c) 0.45",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) (152 − μ)/σ = −0.6745",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) (165 − μ)/σ = 1.2816",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Solves: 13 = σ(1.2816 − (−0.6745))",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) σ = awrt 6.65",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) μ = awrt 156",
+      "accept": [
+       "(156.4827)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(152 < B < 165) = 0.65 or P(152 < A < 165) = 0.692",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) 0.65 × 0.692",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 0.45",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "z for 0.25 below: −0.6745",
+     "z for 0.10 above: 1.2816",
+     "σ = 6.6461, μ = 156.4827",
+     "P(B in range) = 1 − 0.25 − 0.1 = 0.65",
+     "P(A in range) = 0.6915",
+     "Product = 0.4495"
+    ],
+    "common_errors": [
+     "Sign errors in the z values (examiner report)",
+     "Standardising with the probability instead of the z value (examiner report)",
+     "z values not accurate enough, losing σ accuracy (examiner report)",
+     "Adding instead of multiplying in (c) (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q05_U02_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q05bc",
+     "code_result": "(b) σ = 6.65, μ = 156; (c) 0.45",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) mu=156.5, sigma=6.65 (c) 0.450",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": "QA 13 Dec: wording (the school); maths unchanged, blind result still applies"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "The masses of apples from orchard A are normally distributed with a mean of 150 g and a standard deviation of 12 g.\n\nThe masses of apples from orchard B are normally distributed with a mean of μ g and a standard deviation of σ g.\n\nGiven that 35% of apples from orchard B are less than 140 g and 30% are more than 152 g,\n\n(b) find the value of μ and the value of σ\nShow your working clearly.\n\n(5)\n\nOne of the apples from orchard A and one of the apples from orchard B are selected at random.\n\n(c) Find the probability that both have masses between 140 g and 152 g.\n\n(3)",
+    "figures": [],
+    "answer": "(b) σ = 13.2, μ = 145; (c) 0.13",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) (140 − μ)/σ = −0.3853",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) (152 − μ)/σ = 0.5244",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Solves: 12 = σ(0.5244 − (−0.3853))",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) σ = awrt 13.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) μ = awrt 145",
+      "accept": [
+       "(145.0827)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(140 < B < 152) = 0.35 or P(140 < A < 152) = 0.364",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) 0.35 × 0.364",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 0.13",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "z for 0.35 below: −0.3853",
+     "z for 0.30 above: 0.5244",
+     "σ = 13.1909, μ = 145.0827",
+     "P(B in range) = 1 − 0.35 − 0.3 = 0.35",
+     "P(A in range) = 0.3639",
+     "Product = 0.1273"
+    ],
+    "common_errors": [
+     "Sign errors in the z values (examiner report)",
+     "Standardising with the probability instead of the z value (examiner report)",
+     "z values not accurate enough, losing σ accuracy (examiner report)",
+     "Adding instead of multiplying in (c) (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q05_U02_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q05bc",
+     "code_result": "(b) σ = 13.2, μ = 145; (c) 0.13",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) mu=145.1, sigma=13.2 (c) 0.127",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 11,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1",
+   "EDX_MATH_PURE_SEQ_4.4",
+   "EDX_MATH_PURE_ALG_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (discrete distributions, series, discriminant)",
+  "method_summary": "Sum of probabilities = 1 with an arithmetic series; list values; discriminant < 0 gives an interval of g.",
+  "original_answer": "5/21; 3/70",
+  "number_profile": {
+   "answer": "exact fractions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "multiples of 3",
+    "command_word": "Show that; Find",
+    "question_text": "The discrete random variable R takes values that are multiples of 3 from 3 to 3n inclusive.\n\nThe probability distribution of R is given by\n\nP(R = r) = r/k     r = 3, 6, 9, ..., 3n\n\nwhere k is a constant.\n\n(a) Show that k = 3n(n + 1)/2\n\n(4)\n\nWhen n = 15\n\n(b) find the exact value of P(12 ≤ R < 24)\n\n(2)\n\nWhen n = 15, a random value g of R is taken and the quadratic equation in x\n\nx² + gx + 6g = 11\n\nis formed.\n\n(c) Find the exact probability that the equation has no real roots.\n\n(5)",
+    "figures": [],
+    "answer": "(a) shown; (b) 11/60; (c) 7/30",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Sum of probabilities = 1: (1/k)(3 + 6 + ... + 3n) = 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Arithmetic series or Σr for n terms, eg (n/2)[6 + 3(n − 1)] or 3 × n(n + 1)/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Correct equation in k and n",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) k = 3n(n + 1)/2 cso",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct values of R: 12, 15, 18, 21",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 66/360 = 11/60",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Discriminant: g² − 4(6g − 11) < 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Critical values: g² − 24g + 44 = 0 ⇒ g = 2, 22",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Inside region 2 < g < 22",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(c) g = 3, 6, 9, 12, 15, 18, 21 only",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 84/360 = 7/30",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Σ = 3n(n + 1)/2 = k",
+     "k = 360 when n = 15",
+     "(b) 66/360",
+     "(c) 2 < g < 22: g ∈ {3, 6, 9, 12, 15, 18, 21}",
+     "P = 84/360 = 7/30"
+    ],
+    "common_errors": [
+     "Wrong number of terms in the series (examiner report)",
+     "Wrong values listed for the interval (examiner report)",
+     "Wrong critical region, eg g < a and g < b (examiner report)",
+     "Including values where the discriminant is 0"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q06_U01_S1",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q06",
+     "code_result": "(a) shown; (b) 11/60; (c) 7/30",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) shown (b) 11/60 (c) 7/30",
+     "blind_solve_match": true,
+     "blind_mark_score": "11/11",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "multiples of 2",
+    "command_word": "Show that; Find",
+    "question_text": "The discrete random variable R takes values that are multiples of 2 from 2 to 2n inclusive.\n\nThe probability distribution of R is given by\n\nP(R = r) = r/k     r = 2, 4, 6, ..., 2n\n\nwhere k is a constant.\n\n(a) Show that k = n(n + 1)\n\n(4)\n\nWhen n = 25\n\n(b) find the exact value of P(20 < R ≤ 30)\n\n(2)\n\nWhen n = 25, a random value g of R is taken and the quadratic equation in x\n\nx² + gx + 5g = 16\n\nis formed.\n\n(c) Find the exact probability that the equation has no real roots.\n\n(5)",
+    "figures": [],
+    "answer": "(a) shown; (b) 1/5; (c) 1/13",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Sum of probabilities = 1: (1/k)(2 + 4 + ... + 2n) = 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Arithmetic series or Σr for n terms, eg (n/2)[4 + 2(n − 1)] or 2 × n(n + 1)/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Correct equation in k and n",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) k = n(n + 1) cso",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct values of R: 22, 24, 26, 28, 30",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 130/650 = 1/5",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Discriminant: g² − 4(5g − 16) < 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Critical values: g² − 20g + 64 = 0 ⇒ g = 4, 16",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Inside region 4 < g < 16",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(c) g = 6, 8, 10, 12, 14 only",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 50/650 = 1/13",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Σ = 2n(n + 1)/2 = k",
+     "k = 650 when n = 25",
+     "(b) 130/650",
+     "(c) 4 < g < 16: g ∈ {6, 8, 10, 12, 14}",
+     "P = 50/650 = 1/13"
+    ],
+    "common_errors": [
+     "Wrong number of terms in the series (examiner report)",
+     "Wrong values listed for the interval (examiner report)",
+     "Wrong critical region, eg g < a and g < b (examiner report)",
+     "Including values where the discriminant is 0"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q06_U01_S2",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q06",
+     "code_result": "(a) shown; (b) 1/5; (c) 1/13",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) shown (b) 1/5 (c) 1/13",
+     "blind_solve_match": true,
+     "blind_mark_score": "11/11",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "multiples of 4",
+    "command_word": "Show that; Find",
+    "question_text": "The discrete random variable R takes values that are multiples of 4 from 4 to 4n inclusive.\n\nThe probability distribution of R is given by\n\nP(R = r) = r/k     r = 4, 8, 12, ..., 4n\n\nwhere k is a constant.\n\n(a) Show that k = 2n(n + 1)\n\n(4)\n\nWhen n = 12\n\n(b) find the exact value of P(16 ≤ R ≤ 28)\n\n(2)\n\nWhen n = 12, a random value g of R is taken and the quadratic equation in x\n\nx² + gx + 9g = 45\n\nis formed.\n\n(c) Find the exact probability that the equation has no real roots.\n\n(5)",
+    "figures": [],
+    "answer": "(a) shown; (b) 11/39; (c) 9/26",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Sum of probabilities = 1: (1/k)(4 + 8 + ... + 4n) = 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Arithmetic series or Σr for n terms, eg (n/2)[8 + 4(n − 1)] or 4 × n(n + 1)/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Correct equation in k and n",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) k = 2n(n + 1) cso",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct values of R: 16, 20, 24, 28",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 88/312 = 11/39",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Discriminant: g² − 4(9g − 45) < 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Critical values: g² − 36g + 180 = 0 ⇒ g = 6, 30",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Inside region 6 < g < 30",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(c) g = 8, 12, 16, 20, 24, 28 only",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 108/312 = 9/26",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Σ = 4n(n + 1)/2 = k",
+     "k = 312 when n = 12",
+     "(b) 88/312",
+     "(c) 6 < g < 30: g ∈ {8, 12, 16, 20, 24, 28}",
+     "P = 108/312 = 9/26"
+    ],
+    "common_errors": [
+     "Wrong number of terms in the series (examiner report)",
+     "Wrong values listed for the interval (examiner report)",
+     "Wrong critical region, eg g < a and g < b (examiner report)",
+     "Including values where the discriminant is 0"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q06_U01_S3",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_31.py::q06",
+     "code_result": "(a) shown; (b) 11/39; (c) 9/26",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) shown (b) 11/39?? see working (c) 9/26",
+     "blind_solve_match": true,
+     "blind_mark_score": "11/11",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,2727 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "kinematics (suvat)",
+  "method_summary": "v = u + at.",
+  "original_answer": "23",
+  "number_profile": {
+   "givens": "decimals and integers",
+   "answer": "integer or decimal"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A car moves in a straight line along a horizontal road with constant acceleration 1.5 m s⁻²\n\nThe car is moving with speed 12 m s⁻¹ in the direction of the acceleration when it passes a signpost on the road.\n\nThe car is modelled as a particle.\n\n(a) Use the model to find the speed of the car 6 s after passing the signpost.\n\n(2)",
+    "figures": [],
+    "answer": "21 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "v = u + at: v = 12 + (1.5 × 6)",
+      "accept": [
+       "Condone sign errors; M0 if u = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "21 (m s⁻¹) cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v = 12 + 1.5 × 6",
+     "v = 21"
+    ],
+    "common_errors": [
+     "Using u = 0 or an incorrect suvat formula"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q01_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q01a",
+     "code_result": "21 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": "21 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A car moves in a straight line along a horizontal road with constant acceleration 0.8 m s⁻²\n\nThe car is moving with speed 20 m s⁻¹ in the direction of the acceleration when it passes a signpost on the road.\n\nThe car is modelled as a particle.\n\n(a) Use the model to find the speed of the car 5 s after passing the signpost.\n\n(2)",
+    "figures": [],
+    "answer": "24 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "v = u + at: v = 20 + (0.8 × 5)",
+      "accept": [
+       "Condone sign errors; M0 if u = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "24 (m s⁻¹) cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v = 20 + 0.8 × 5",
+     "v = 24"
+    ],
+    "common_errors": [
+     "Using u = 0 or an incorrect suvat formula"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q01_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q01a",
+     "code_result": "24 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": "24 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values; deceleration",
+    "command_word": null,
+    "question_text": "A car moves in a straight line along a horizontal road with constant deceleration 2.5 m s⁻²\n\nThe car is moving with speed 30 m s⁻¹ and is slowing down when it passes a signpost on the road.\n\nThe car is modelled as a particle.\n\n(a) Use the model to find the speed of the car 4 s after passing the signpost.\n\n(2)",
+    "figures": [],
+    "answer": "20 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "v = u + at: v = 30 − (2.5 × 4)",
+      "accept": [
+       "Condone sign errors; M0 if u = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "20 (m s⁻¹) cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v = 30 − 2.5 × 4",
+     "v = 20"
+    ],
+    "common_errors": [
+     "Using u = 0 or an incorrect suvat formula"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q01_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q01a",
+     "code_result": "20 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": "20 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "dynamics (F = ma)",
+  "method_summary": "Resultant force = ma.",
+  "original_answer": "2000",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A car of mass 1200 kg moves along a straight horizontal road. The car is modelled as a particle.\n\nGiven that\n• the driving force of the engine has magnitude D newtons\n• the resistance to the motion of the car has magnitude 650 N\n• the acceleration of the car is 1.5 m s⁻² in the direction of the driving force\n\n(b) use the model to find the value of D.\n\n(2)",
+    "figures": [],
+    "answer": "2450",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "F = ma: D − 650 = 1200 × 1.5",
+      "accept": [
+       "Correct number of terms; condone sign errors and g in the ma term"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "D = 2450 cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "D − 650 = 1200 × 1.5",
+     "D = 2450"
+    ],
+    "common_errors": [
+     "Subtracting the resistance from the ma term instead of adding (examiner report)",
+     "Including g in the ma term (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q01_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q01b",
+     "code_result": "2450",
+     "number_profile_match": true,
+     "blind_solve_answer": "D = 2450 N",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A car of mass 1500 kg moves along a straight horizontal road. The car is modelled as a particle.\n\nGiven that\n• the driving force of the engine has magnitude D newtons\n• the resistance to the motion of the car has magnitude 900 N\n• the acceleration of the car is 0.8 m s⁻² in the direction of the driving force\n\n(b) use the model to find the value of D.\n\n(2)",
+    "figures": [],
+    "answer": "2100",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "F = ma: D − 900 = 1500 × 0.8",
+      "accept": [
+       "Correct number of terms; condone sign errors and g in the ma term"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "D = 2100 cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "D − 900 = 1500 × 0.8",
+     "D = 2100"
+    ],
+    "common_errors": [
+     "Subtracting the resistance from the ma term instead of adding (examiner report)",
+     "Including g in the ma term (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q01_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q01b",
+     "code_result": "2100",
+     "number_profile_match": true,
+     "blind_solve_answer": "D = 2100 N",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A car of mass 950 kg moves along a straight horizontal road. The car is modelled as a particle.\n\nGiven that\n• the driving force of the engine has magnitude D newtons\n• the resistance to the motion of the car has magnitude 300 N\n• the acceleration of the car is 0.5 m s⁻² in the direction of the driving force\n\n(b) use the model to find the value of D.\n\n(2)",
+    "figures": [],
+    "answer": "775",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "F = ma: D − 300 = 950 × 0.5",
+      "accept": [
+       "Correct number of terms; condone sign errors and g in the ma term"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "D = 775 cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "D − 300 = 950 × 0.5",
+     "D = 775"
+    ],
+    "common_errors": [
+     "Subtracting the resistance from the ma term instead of adding (examiner report)",
+     "Including g in the ma term (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q01_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q01b",
+     "code_result": "775",
+     "number_profile_match": true,
+     "blind_solve_answer": "D = 775 N",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statics (resolving forces, normal reaction)",
+  "method_summary": "Resolve vertically with the force component.",
+  "original_answer": "16.6 N",
+  "number_profile": {
+   "givens": "fraction sine, decimal masses",
+   "answer": "1 d.p. force"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values; force pulled at an angle above the horizontal",
+    "command_word": "Show that",
+    "question_text": "[Figure 2: box B (3 kg) on a horizontal plane; a force of 10 N acts on it at angle α above the horizontal]\n\nA small box B of mass 3 kg is pulled in a straight line, along a rough horizontal plane, at a constant speed by a force of magnitude 10 N.\n\nThe line of action of the force makes an angle α with the plane, pointing upwards, where sin α = 4/5, as shown in Figure 2.\n\n(a) Show that the magnitude of the normal reaction of the plane on the box is 21.4 N.\n\n(3)",
+    "figures": [
+     {
+      "type": "diagram",
+      "mass_kg": 3.0,
+      "force_N": 10.0,
+      "angle": "α above horizontal, sin α = 4/5"
+     }
+    ],
+    "answer": "21.4 N (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Resolve vertically: equation in R and α with the correct number of terms",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = 3g − 10 sin α o.e.",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "R = 29.4 − 8 = 21.4 (N) with at least one line of working",
+      "accept": [
+       "Penalise g = 9.81 once"
+      ]
+     }
+    ],
+    "method_steps": [
+     "(↑) R + 10 sin α = 3g",
+     "R = 29.4 − 8 = 21.4"
+    ],
+    "common_errors": [
+     "Not resolving the applied force (examiner report)",
+     "Using g = 9.81"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02a",
+     "code_result": "21.4 N (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=21.4 N (shown)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values; force pushed at an angle below the horizontal",
+    "command_word": "Show that",
+    "question_text": "[Figure 2: box B (1.5 kg) on a horizontal plane; a force of 6.5 N acts on it at angle α below the horizontal]\n\nA small box B of mass 1.5 kg is pushed in a straight line, along a rough horizontal plane, at a constant speed by a force of magnitude 6.5 N.\n\nThe line of action of the force makes an angle α with the plane, pointing downwards into the plane, where sin α = 5/13, as shown in Figure 2.\n\n(a) Show that the magnitude of the normal reaction of the plane on the box is 17.2 N.\n\n(3)",
+    "figures": [
+     {
+      "type": "diagram",
+      "mass_kg": 1.5,
+      "force_N": 6.5,
+      "angle": "α below horizontal, sin α = 5/13"
+     }
+    ],
+    "answer": "17.2 N (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Resolve vertically: equation in R and α with the correct number of terms",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = 1.5g + 6.5 sin α o.e.",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "R = 14.7 + 2.5 = 17.2 (N) with at least one line of working",
+      "accept": [
+       "Penalise g = 9.81 once"
+      ]
+     }
+    ],
+    "method_steps": [
+     "(↑) R − 6.5 sin α = 1.5g",
+     "R = 14.7 + 2.5 = 17.2"
+    ],
+    "common_errors": [
+     "Not resolving the applied force (examiner report)",
+     "Using g = 9.81"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02a",
+     "code_result": "17.2 N (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=17.2 N (shown)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values; force pulled at an angle above the horizontal",
+    "command_word": "Show that",
+    "question_text": "[Figure 2: box B (4 kg) on a horizontal plane; a force of 12.5 N acts on it at angle α above the horizontal]\n\nA small box B of mass 4 kg is pulled in a straight line, along a rough horizontal plane, at a constant speed by a force of magnitude 12.5 N.\n\nThe line of action of the force makes an angle α with the plane, pointing upwards, where sin α = 7/25, as shown in Figure 2.\n\n(a) Show that the magnitude of the normal reaction of the plane on the box is 35.7 N.\n\n(3)",
+    "figures": [
+     {
+      "type": "diagram",
+      "mass_kg": 4.0,
+      "force_N": 12.5,
+      "angle": "α above horizontal, sin α = 7/25"
+     }
+    ],
+    "answer": "35.7 N (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Resolve vertically: equation in R and α with the correct number of terms",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = 4g − 12.5 sin α o.e.",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "R = 39.2 − 3.5 = 35.7 (N) with at least one line of working",
+      "accept": [
+       "Penalise g = 9.81 once"
+      ]
+     }
+    ],
+    "method_steps": [
+     "(↑) R + 12.5 sin α = 4g",
+     "R = 39.2 − 3.5 = 35.7"
+    ],
+    "common_errors": [
+     "Not resolving the applied force (examiner report)",
+     "Using g = 9.81"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02a",
+     "code_result": "35.7 N (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=35.7 N (shown)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "dynamics (interpreting motion)",
+  "method_summary": "Resultant force after removal.",
+  "original_answer": "decelerates / comes to rest",
+  "number_profile": {
+   "answer": "description"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new surface: smooth horizontal plane",
+    "command_word": "Describe",
+    "question_text": "A small box is pushed along a smooth horizontal plane by a horizontal force, so that it is speeding up. At the instant when the box is at the point O, the force is removed.\n\n(b) Describe the motion of the box after the force is removed.\n\n(1)",
+    "figures": [],
+    "answer": "It moves with constant speed (constant velocity) in the same direction, because there is no resultant force",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Constant speed / constant velocity / continues at the same speed",
+      "accept": [
+       "Not 'stops' or 'slows down'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Find the resultant force after removal",
+     "Describe the motion it causes"
+    ],
+    "common_errors": [
+     "Incorrect extras such as 'stops immediately'"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02b",
+     "code_result": "It moves with constant speed (constant velocity) in the same direction, because there is no resultant force",
+     "number_profile_match": true,
+     "blind_solve_answer": "Box moves in a straight line at constant speed (the speed it had at O)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new surface: rough plane inclined at 30°",
+    "command_word": "Describe",
+    "question_text": "A small box is pulled up a line of greatest slope of a rough plane inclined at 30° to the horizontal, at a constant speed, by a force acting up the slope. The coefficient of friction is 0.2. At the instant when the box is at the point O, the force is removed.\n\n(b) Describe the motion of the box after the force is removed.\n\n(1)",
+    "figures": [],
+    "answer": "It decelerates up the slope, comes to instantaneous rest, then slides back down the slope speeding up (since μ < tan 30°)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Slows down, stops momentarily, then moves back down the slope accelerating",
+      "accept": [
+       "Both stages needed; not 'stays at rest'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Find the resultant force after removal",
+     "Describe the motion it causes"
+    ],
+    "common_errors": [
+     "Incorrect extras such as 'stops immediately'"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02b",
+     "code_result": "It decelerates up the slope, comes to instantaneous rest, then slides back down the slope speeding up (since μ < tan 30°)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Box decelerates up the slope, comes momentarily to rest, then slides back down the slope accelerating (since mu<tan30)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "QA 13 Dec: removed the hint \"(so μ < tan 30°)\" that gave the reasoning away; maths unchanged, blind result still applies"
+    }
+   },
+   {
+    "variation": "new surface: smooth plane inclined at 20°",
+    "command_word": "Describe",
+    "question_text": "A small box is pulled up a line of greatest slope of a smooth plane inclined at 20° to the horizontal, at a constant speed, by a force acting up the slope. At the instant when the box is at the point O, the force is removed.\n\n(b) Describe the motion of the box after the force is removed.\n\n(1)",
+    "figures": [],
+    "answer": "It decelerates (with constant deceleration g sin 20°) until it momentarily stops, then accelerates back down the slope",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Slows down to instantaneous rest then speeds up down the slope",
+      "accept": [
+       "Not 'comes to rest' on its own"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Find the resultant force after removal",
+     "Describe the motion it causes"
+    ],
+    "common_errors": [
+     "Incorrect extras such as 'stops immediately'"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02b",
+     "code_result": "It decelerates (with constant deceleration g sin 20°) until it momentarily stops, then accelerates back down the slope",
+     "number_profile_match": true,
+     "blind_solve_answer": "Box decelerates (a=g sin20) moving up the slope, stops instantaneously, then slides back down accelerating at g sin20",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.4",
+   "EDX_MATH_MECH_FORCES_8.6",
+   "EDX_MATH_MECH_FORCES_8.2",
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "dynamics (friction, suvat)",
+  "method_summary": "R = mg; F = μR; a = μg; v² = u² + 2as.",
+  "original_answer": "19.6 N; 4.08 m",
+  "number_profile": {
+   "answer": "force; distance to 2–3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A small box of mass 3 kg moves in a straight line along a rough horizontal plane. It had been dragged by a force at an angle to the plane; at the instant when it passes the point O, this force is removed.\n\n(c) Find the magnitude of the normal reaction of the plane on the box after the force is removed.\n\n(1)\n\nGiven that after the force is removed\n• the box is modelled as a particle\n• air resistance is modelled as being negligible\n• the coefficient of friction between the box and the plane is modelled as 0.25\n• the speed of the box as it passes through O is 7 m s⁻¹\n• the box comes to rest at the point X on the plane\n\n(d) use the model to find the length OX.\n\n(4)",
+    "figures": [],
+    "answer": "(c) 29.4 N; (d) 10.0 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 29.4 (N)",
+      "accept": [
+       "Accept 3g"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Equation of motion along the plane: −F = 3a",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) F = 0.25 × 29.4",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) 0² = 7² − 2 × 2.45 × d o.e., or work–energy 7.35d = ½ × 3 × 7²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 10.0 (m)",
+      "accept": [
+       "Accept 2 s.f. (10) or 3 s.f.; not left in terms of g"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = 3g = 29.4",
+     "F = 0.25 × 29.4 = 7.35",
+     "a = −2.45",
+     "d = 7²/(2 × 2.45) = 10.0000"
+    ],
+    "common_errors": [
+     "Using the old normal reaction after the force is removed (examiner report)",
+     "Using a = μ or a = 0.4g type errors in F = ma (examiner report)",
+     "Leaving the answer as a fraction of g (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02cd",
+     "code_result": "(c) 29.4 N; (d) 10.0 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 29.4 N; (d) OX = 10 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A small box of mass 1.5 kg moves in a straight line along a rough horizontal plane. It had been dragged by a force at an angle to the plane; at the instant when it passes the point O, this force is removed.\n\n(c) Find the magnitude of the normal reaction of the plane on the box after the force is removed.\n\n(1)\n\nGiven that after the force is removed\n• the box is modelled as a particle\n• air resistance is modelled as being negligible\n• the coefficient of friction between the box and the plane is modelled as 0.35\n• the speed of the box as it passes through O is 4.2 m s⁻¹\n• the box comes to rest at the point X on the plane\n\n(d) use the model to find the length OX.\n\n(4)",
+    "figures": [],
+    "answer": "(c) 14.7 N; (d) 2.57 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 14.7 (N)",
+      "accept": [
+       "Accept 1.5g"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Equation of motion along the plane: −F = 1.5a",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) F = 0.35 × 14.7",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) 0² = 4.2² − 2 × 3.43 × d o.e., or work–energy 5.145d = ½ × 1.5 × 4.2²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 2.57 (m)",
+      "accept": [
+       "Accept 2 s.f. (2.6) or 3 s.f.; not left in terms of g"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = 1.5g = 14.7",
+     "F = 0.35 × 14.7 = 5.145",
+     "a = −3.43",
+     "d = 4.2²/(2 × 3.43) = 2.5714"
+    ],
+    "common_errors": [
+     "Using the old normal reaction after the force is removed (examiner report)",
+     "Using a = μ or a = 0.4g type errors in F = ma (examiner report)",
+     "Leaving the answer as a fraction of g (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02cd",
+     "code_result": "(c) 14.7 N; (d) 2.57 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 14.7 N; (d) OX = 2.57 m (18/7)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": null,
+    "question_text": "A small box of mass 4 kg moves in a straight line along a rough horizontal plane. It had been dragged by a force at an angle to the plane; at the instant when it passes the point O, this force is removed.\n\n(c) Find the magnitude of the normal reaction of the plane on the box after the force is removed.\n\n(1)\n\nGiven that after the force is removed\n• the box is modelled as a particle\n• air resistance is modelled as being negligible\n• the coefficient of friction between the box and the plane is modelled as 0.15\n• the speed of the box as it passes through O is 3.5 m s⁻¹\n• the box comes to rest at the point X on the plane\n\n(d) use the model to find the length OX.\n\n(4)",
+    "figures": [],
+    "answer": "(c) 39.2 N; (d) 4.17 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 39.2 (N)",
+      "accept": [
+       "Accept 4g"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Equation of motion along the plane: −F = 4a",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) F = 0.15 × 39.2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) 0² = 3.5² − 2 × 1.47 × d o.e., or work–energy 5.88d = ½ × 4 × 3.5²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 4.17 (m)",
+      "accept": [
+       "Accept 2 s.f. (4.2) or 3 s.f.; not left in terms of g"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = 4g = 39.2",
+     "F = 0.15 × 39.2 = 5.88",
+     "a = −1.47",
+     "d = 3.5²/(2 × 1.47) = 4.1667"
+    ],
+    "common_errors": [
+     "Using the old normal reaction after the force is removed (examiner report)",
+     "Using a = μ or a = 0.4g type errors in F = ma (examiner report)",
+     "Leaving the answer as a fraction of g (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02cd",
+     "code_result": "(c) 39.2 N; (d) 4.17 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 39.2 N; (d) OX = 4.17 m (25/6)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q02_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (limitations)",
+  "method_summary": "Identify a remaining assumption.",
+  "original_answer": "particle / μ may vary",
+  "number_profile": {
+   "answer": "statement"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "different exclusions",
+    "command_word": "State",
+    "question_text": "A small box slides in a straight line along a rough horizontal plane after a pulling force is removed, and comes to rest at X. The distance OX was found using a model in which the box is a particle, air resistance is negligible and the coefficient of friction is constant.\n\n(e) State one limitation of the model, apart from ignoring air resistance and modelling the box as a particle, that could affect your answer for OX.\n\n(1)",
+    "figures": [],
+    "answer": "The coefficient of friction may not be constant (it may vary along the plane)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Coefficient of friction may vary / is not exactly the stated value",
+      "accept": [
+       "B0 for: ground not horizontal, inaccurate g, wind, angle inaccurate, particle having mass"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the remaining modelling assumptions",
+     "State one with its effect"
+    ],
+    "common_errors": [
+     "Limitations not about the model, eg more accurate g or the plane not horizontal (examiner report)",
+     "Listing an incorrect extra alongside a correct answer (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U04_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02e",
+     "code_result": "The coefficient of friction may not be constant (it may vary along the plane)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Coefficient of friction may vary along the path / surface not uniform (non-constant friction)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Stem says model has constant mu, so answer is that mu may vary; mark scheme may expect something else"
+    }
+   },
+   {
+    "variation": "different exclusions",
+    "command_word": "State",
+    "question_text": "A small box slides in a straight line along a rough horizontal plane after a pulling force is removed, and comes to rest at X. The distance OX was found using a model in which the box is a particle, air resistance is negligible and the coefficient of friction is constant.\n\n(e) State one limitation of the model, apart from ignoring air resistance and assuming the coefficient of friction is constant, that could affect your answer for OX.\n\n(1)",
+    "figures": [],
+    "answer": "The box is modelled as a particle: it has size (dimensions), so it may tip or not all move together",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Box modelled as a particle / box has size or shape",
+      "accept": [
+       "B0 for: ground not horizontal, inaccurate g, wind, angle inaccurate, particle having mass"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the remaining modelling assumptions",
+     "State one with its effect"
+    ],
+    "common_errors": [
+     "Limitations not about the model, eg more accurate g or the plane not horizontal (examiner report)",
+     "Listing an incorrect extra alongside a correct answer (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U04_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02e",
+     "code_result": "The box is modelled as a particle: it has size (dimensions), so it may tip or not all move together",
+     "number_profile_match": true,
+     "blind_solve_answer": "The box is not a particle: its size/shape/rotation or point of contact could affect result (or air resistance in earlier exclusions: the box modelled as particle)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Excludes air resistance and constant mu, leaving particle model"
+    }
+   },
+   {
+    "variation": "different exclusions",
+    "command_word": "State",
+    "question_text": "A small box slides in a straight line along a rough horizontal plane after a pulling force is removed, and comes to rest at X. The distance OX was found using a model in which the box is a particle, air resistance is negligible and the coefficient of friction is constant.\n\n(e) State one limitation of the model, apart from modelling the box as a particle and assuming the coefficient of friction is constant, that could affect your answer for OX.\n\n(1)",
+    "figures": [],
+    "answer": "Air resistance has been ignored; in reality it would slow the box more, so OX would be shorter",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Air resistance ignored (with effect)",
+      "accept": [
+       "B0 for: ground not horizontal, inaccurate g, wind, angle inaccurate, particle having mass"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the remaining modelling assumptions",
+     "State one with its effect"
+    ],
+    "common_errors": [
+     "Limitations not about the model, eg more accurate g or the plane not horizontal (examiner report)",
+     "Listing an incorrect extra alongside a correct answer (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q02_U04_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q02e",
+     "code_result": "Air resistance has been ignored; in reality it would slow the box more, so OX would be shorter",
+     "number_profile_match": true,
+     "blind_solve_answer": "Air resistance is neglected; in reality it would reduce OX",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Excludes particle and constant mu, leaving air resistance"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "dynamics (F = ma with vectors)",
+  "method_summary": "F = ma.",
+  "original_answer": "i − 1.2j",
+  "number_profile": {
+   "givens": "decimal vectors",
+   "answer": "vector"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new mass and acceleration",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P of mass 0.8 kg moves with constant acceleration (−2.5i + 1.2j) m s⁻² on a smooth horizontal plane under the action of a constant horizontal force F N.\n\n(a) Find F in terms of i and j.\n\n(1)",
+    "figures": [],
+    "answer": "(−2i + 0.96j) N",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(−2i + 0.96j)",
+      "accept": [
+       "Must be in terms of i and j; not 0.8(−2.5i + 1.2j)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "F = ma = 0.8(−2.5i + 1.2j)",
+     "= −2i + 0.96j"
+    ],
+    "common_errors": [
+     "Leaving F as m × a unsimplified"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03a",
+     "code_result": "(−2i + 0.96j) N",
+     "number_profile_match": true,
+     "blind_solve_answer": "F = -2i + 0.96j",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new mass and acceleration",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P of mass 1.5 kg moves with constant acceleration (1.5i + 2.5j) m s⁻² on a smooth horizontal plane under the action of a constant horizontal force F N.\n\n(a) Find F in terms of i and j.\n\n(1)",
+    "figures": [],
+    "answer": "(2.25i + 3.75j) N",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(2.25i + 3.75j)",
+      "accept": [
+       "Must be in terms of i and j; not 1.5(1.5i + 2.5j)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "F = ma = 1.5(1.5i + 2.5j)",
+     "= 2.25i + 3.75j"
+    ],
+    "common_errors": [
+     "Leaving F as m × a unsimplified"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03a",
+     "code_result": "(2.25i + 3.75j) N",
+     "number_profile_match": true,
+     "blind_solve_answer": "F = 2.25i + 3.75j",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new mass and acceleration",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P of mass 2.5 kg moves with constant acceleration (−0.6i + 1.8j) m s⁻² on a smooth horizontal plane under the action of a constant horizontal force F N.\n\n(a) Find F in terms of i and j.\n\n(1)",
+    "figures": [],
+    "answer": "(−1.5i + 4.5j) N",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(−1.5i + 4.5j)",
+      "accept": [
+       "Must be in terms of i and j; not 2.5(−0.6i + 1.8j)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "F = ma = 2.5(−0.6i + 1.8j)",
+     "= −1.5i + 4.5j"
+    ],
+    "common_errors": [
+     "Leaving F as m × a unsimplified"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03a",
+     "code_result": "(−1.5i + 4.5j) N",
+     "number_profile_match": true,
+     "blind_solve_answer": "F = -1.5i + 4.5j",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3",
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "kinematics (vectors, bearings)",
+  "method_summary": "v = u + at; bearing from components.",
+  "original_answer": "−3i + 3j; 315°",
+  "number_profile": {
+   "answer": "vector; bearing"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new vectors and time; direction now south-west (approved pilot shadow)",
+    "command_word": "Find",
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P of mass 0.8 kg moves with constant acceleration (−2.5i + 1.2j) m s⁻² on a smooth horizontal plane under the action of a constant horizontal force F N.\n\nAt time t = 0, P is moving with velocity (5i − 9.8j) m s⁻¹\n\n(b) Find the velocity of P at time t = 4 seconds. (2)\n\n(c) Find the direction of motion of P at time t = 4 seconds, giving your answer as a bearing in degrees. (3)",
+    "figures": [],
+    "answer": "(b) (−5i − 5j) m s⁻¹; (c) 225°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Use of v = u + at or any other complete method to find an unsimplified expression for v at t = 4: (5i − 9.8j) + 4(−2.5i + 1.2j)",
+      "accept": [
+       "condone sign errors; if integrating, must use the initial velocity as the constant"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) (−5i − 5j) (m s⁻¹) cao",
+      "accept": [
+       "Ignore if they go on and find the speed"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Use trig to find an equation in a relevant angle for their v, eg tan α = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Correct equation, eg tan α = 5/5 or sin α = 5/√(5² + 5²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 225° cao, must come from a correct v",
+      "accept": [
+       "±45°, ±135°, −225°, 315° with no working scores M1A1",
+       "225° with no working scores all 3 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "v = u + at = (5 − 10)i + (−9.8 + 4.8)j = −5i − 5j",
+     "Equal components: angle 45° below the negative i axis (south-west)",
+     "Bearing = 180° + 45° = 225°"
+    ],
+    "common_errors": [
+     "Misunderstanding bearings, eg giving 45° or 135° (examiner report)",
+     "Finding the bearing of the position rather than the velocity (examiner report)",
+     "Using F instead of a in v = u + at (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03bc",
+     "code_result": "(b) (−5i − 5j) m s⁻¹; (c) 225°",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) v=(-5i-5j) m/s; (c) bearing 225",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors and time",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P of mass 1.5 kg moves with constant acceleration (1.5i + 2.5j) m s⁻² on a smooth horizontal plane.\n\nAt time t = 0, P is moving with velocity (−7i − 2j) m s⁻¹\n\n(b) Find the velocity of P at time t = 2 seconds.\n\n(2)\n\n(c) Find the direction of motion of P at time t = 2 seconds, giving your answer as a bearing in degrees.\n\n(3)",
+    "figures": [],
+    "answer": "(b) (−4i + 3j) m s⁻¹; (c) 306.9°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) v = u + at: (−7i − 2j) + 2(1.5i + 2.5j)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) (−4i + 3j) cao",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Trig for a relevant angle, eg tan θ = |−4|/|3|",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Correct equation, eg tan θ = 4/3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 307° (bearing 306.9°)",
+      "accept": [
+       "Must come from a correct v"
+      ]
+     }
+    ],
+    "method_steps": [
+     "v = (−4i + 3j)",
+     "Angle from north: tan θ = 4/3",
+     "Bearing 306.9°"
+    ],
+    "common_errors": [
+     "Wrong angle or quadrant for the bearing (examiner report)",
+     "Arithmetic slips in v (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03bc",
+     "code_result": "(b) (−4i + 3j) m s⁻¹; (c) 306.9°",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) v=(-4i+3j) m/s; (c) bearing 307 (306.87)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors and time",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P of mass 2.5 kg moves with constant acceleration (−0.6i + 1.8j) m s⁻² on a smooth horizontal plane.\n\nAt time t = 0, P is moving with velocity (6.8i + 6.6j) m s⁻¹\n\n(b) Find the velocity of P at time t = 3 seconds.\n\n(2)\n\n(c) Find the direction of motion of P at time t = 3 seconds, giving your answer as a bearing in degrees.\n\n(3)",
+    "figures": [],
+    "answer": "(b) (5i + 12j) m s⁻¹; (c) 22.6°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) v = u + at: (6.8i + 6.6j) + 3(−0.6i + 1.8j)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) (5i + 12j) cao",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Trig for a relevant angle, eg tan θ = |5|/|12|",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Correct equation, eg tan θ = 5/12",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 23° (bearing 22.6°)",
+      "accept": [
+       "Must come from a correct v"
+      ]
+     }
+    ],
+    "method_steps": [
+     "v = (5i + 12j)",
+     "Angle from north: tan θ = 5/12",
+     "Bearing 22.6°"
+    ],
+    "common_errors": [
+     "Wrong angle or quadrant for the bearing (examiner report)",
+     "Arithmetic slips in v (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03bc",
+     "code_result": "(b) (5i + 12j) m s⁻¹; (c) 22.6°",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) v=(5i+12j) m/s; (c) bearing 022.6",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "kinematics (vector displacement)",
+  "method_summary": "r = ut + ½at².",
+  "original_answer": "−10i + 9j",
+  "number_profile": {
+   "answer": "vector"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new vectors and time",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P moves with constant acceleration (−2.5i + 1.2j) m s⁻² on a smooth horizontal plane.\n\nAt time t = 0, P passes through the point O, moving with velocity (5i − 9.8j) m s⁻¹\n\nAt time t = 6 seconds, P passes through the point A.\n\n(d) Find OA→ in terms of i and j.\n\n(2)",
+    "figures": [],
+    "answer": "(−15i − 37.2j) m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "r = ut + ½at² with t = 6: 6(5i − 9.8j) + ½(−2.5i + 1.2j) × 6²",
+      "accept": [
+       "M0 if u = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(−15i − 37.2j) in terms of i and j",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "6u = 30i − 58.8j",
+     "½a × 36 = −45i + 21.6j",
+     "OA = −15i − 37.2j"
+    ],
+    "common_errors": [
+     "Using u = 0"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03d",
+     "code_result": "(−15i − 37.2j) m",
+     "number_profile_match": true,
+     "blind_solve_answer": "OA = -15i - 37.2j m",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors and time",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P moves with constant acceleration (1.5i + 2.5j) m s⁻² on a smooth horizontal plane.\n\nAt time t = 0, P passes through the point O, moving with velocity (−7i − 2j) m s⁻¹\n\nAt time t = 4 seconds, P passes through the point A.\n\n(d) Find OA→ in terms of i and j.\n\n(2)",
+    "figures": [],
+    "answer": "(−16i + 12j) m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "r = ut + ½at² with t = 4: 4(−7i − 2j) + ½(1.5i + 2.5j) × 4²",
+      "accept": [
+       "M0 if u = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(−16i + 12j) in terms of i and j",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "4u = −28i − 8j",
+     "½a × 16 = 12i + 20j",
+     "OA = −16i + 12j"
+    ],
+    "common_errors": [
+     "Using u = 0"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03d",
+     "code_result": "(−16i + 12j) m",
+     "number_profile_match": true,
+     "blind_solve_answer": "OA = -16i + 12j m",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors and time",
+    "command_word": null,
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P moves with constant acceleration (−0.6i + 1.8j) m s⁻² on a smooth horizontal plane.\n\nAt time t = 0, P passes through the point O, moving with velocity (6.8i + 6.6j) m s⁻¹\n\nAt time t = 5 seconds, P passes through the point A.\n\n(d) Find OA→ in terms of i and j.\n\n(2)",
+    "figures": [],
+    "answer": "(26.5i + 55.5j) m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "r = ut + ½at² with t = 5: 5(6.8i + 6.6j) + ½(−0.6i + 1.8j) × 5²",
+      "accept": [
+       "M0 if u = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(26.5i + 55.5j) in terms of i and j",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "5u = 34i + 33j",
+     "½a × 25 = −7.5i + 22.5j",
+     "OA = 26.5i + 55.5j"
+    ],
+    "common_errors": [
+     "Using u = 0"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q03d",
+     "code_result": "(26.5i + 55.5j) m",
+     "number_profile_match": true,
+     "blind_solve_answer": "OA = 26.5i + 55.5j m",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_VEC_10.4",
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "kinematics (position vectors)",
+  "method_summary": "Substitute t; Pythagoras.",
+  "original_answer": "32i − 16j; 16√5",
+  "number_profile": {
+   "answer": "vector; exact surd"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new position vector",
+    "command_word": null,
+    "question_text": "[In this question, position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, where t > 0, the position vector of a particle P is r metres where\n\nr = 6t^(3/2)i − 2t²j\n\n(a) Find the position vector of P at t = 9\n\n(1)\n\n(b) Find the exact distance of P from O at t = 9\n\n(2)",
+    "figures": [],
+    "answer": "(a) (162i − 162j) m; (b) 162√2 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) (162i − 162j) cao",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) √(162² + −162²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 162√2 (m)",
+      "accept": [
+       "Any exact surd equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r(9) = 162i − 162j",
+     "|r| = √(52488) = 162√2"
+    ],
+    "common_errors": [
+     "Sign error in the j term (examiner report)",
+     "Decimal instead of exact surd (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q04_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q04ab",
+     "code_result": "(a) (162i − 162j) m; (b) 162√2 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 162i-162j; (b) 162sqrt2 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new position vector",
+    "command_word": null,
+    "question_text": "[In this question, position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, where t > 0, the position vector of a particle P is r metres where\n\nr = 2t^(3/2)i + 3t²j\n\n(a) Find the position vector of P at t = 4\n\n(1)\n\n(b) Find the exact distance of P from O at t = 4\n\n(2)",
+    "figures": [],
+    "answer": "(a) (16i + 48j) m; (b) 16√10 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) (16i + 48j) cao",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) √(16² + 48²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 16√10 (m)",
+      "accept": [
+       "Any exact surd equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r(4) = 16i + 48j",
+     "|r| = √(2560) = 16√10"
+    ],
+    "common_errors": [
+     "Sign error in the j term (examiner report)",
+     "Decimal instead of exact surd (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q04_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q04ab",
+     "code_result": "(a) (16i + 48j) m; (b) 16√10 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 16i+48j; (b) 16sqrt10 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new position vector",
+    "command_word": null,
+    "question_text": "[In this question, position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, where t > 0, the position vector of a particle P is r metres where\n\nr = 9t^(3/2)i − 4t²j\n\n(a) Find the position vector of P at t = 4\n\n(1)\n\n(b) Find the exact distance of P from O at t = 4\n\n(2)",
+    "figures": [],
+    "answer": "(a) (72i − 64j) m; (b) 8√145 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) (72i − 64j) cao",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) √(72² + −64²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 8√145 (m)",
+      "accept": [
+       "Any exact surd equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r(4) = 72i − 64j",
+     "|r| = √(9280) = 8√145"
+    ],
+    "common_errors": [
+     "Sign error in the j term (examiner report)",
+     "Decimal instead of exact surd (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q04_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q04ab",
+     "code_result": "(a) (72i − 64j) m; (b) 8√145 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 72i-64j; (b) 8sqrt145 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.4",
+   "EDX_MATH_PURE_COORD_3.1",
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "kinematics (calculus with vectors, perpendicular direction)",
+  "method_summary": "Differentiate twice; perpendicular condition on components.",
+  "original_answer": "6t^(1/2)i − 2tj; 81/4",
+  "number_profile": {
+   "answer": "vector; fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new position vector and line",
+    "command_word": "Find",
+    "question_text": "[In this question, position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, where t > 0, the position vector of a particle P is r metres where\n\nr = 6t^(3/2)i − 2t²j\n\n(c) Find an expression for the velocity of P at time t seconds, where t > 0, giving your answer in terms of t, i and j\n\n(2)\n\nAt t = T, the acceleration of P is in a direction that is perpendicular to the line with equation y = (1/2)x\n\n(d) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "(c) (9t^(1/2)i − 4tj) m s⁻¹; (d) T = 81/16",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Differentiates: both powers of t reduced by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 9t^(1/2)i − 4tj in terms of t, i and j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Differentiates v: both powers reduced by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) a = 4.5t^(−1/2)i − 4j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Perpendicular to direction (1, 1/2): i component/j component = −1/2",
+      "accept": [
+       "Eg 4.5T^(−1/2) + (1/2)(−4) = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) T = 81/16",
+      "accept": [
+       "Accept 5.06"
+      ]
+     }
+    ],
+    "method_steps": [
+     "v = 9t^(1/2)i − 4tj",
+     "a = 4.5t^(−1/2)i − 4j",
+     "a · (1, 1/2) = 0",
+     "T = 81/16"
+    ],
+    "common_errors": [
+     "Not relating the line's gradient to the i and j coefficients (examiner report)",
+     "Setting an expression equal to the gradient while ignoring i and j (examiner report)",
+     "Algebra errors solving for T (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q04_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q04cd",
+     "code_result": "(c) (9t^(1/2)i − 4tj) m s⁻¹; (d) T = 81/16",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) v=9t^(1/2) i - 4t j; (d) T=81/16 (5.0625)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new position vector and line",
+    "command_word": "Find",
+    "question_text": "[In this question, position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, where t > 0, the position vector of a particle P is r metres where\n\nr = 2t^(3/2)i + 3t²j\n\n(c) Find an expression for the velocity of P at time t seconds, where t > 0, giving your answer in terms of t, i and j\n\n(2)\n\nAt t = T, the acceleration of P is in a direction that is perpendicular to the line with equation y = −(1/8)x\n\n(d) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "(c) (3t^(1/2)i + 6tj) m s⁻¹; (d) T = 4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Differentiates: both powers of t reduced by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 3t^(1/2)i + 6tj in terms of t, i and j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Differentiates v: both powers reduced by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) a = 1.5t^(−1/2)i + 6j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Perpendicular to direction (1, −1/8): i component/j component = 1/8",
+      "accept": [
+       "Eg 1.5T^(−1/2) + (−1/8)(6) = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) T = 4",
+      "accept": [
+       "Accept 4"
+      ]
+     }
+    ],
+    "method_steps": [
+     "v = 3t^(1/2)i + 6tj",
+     "a = 1.5t^(−1/2)i + 6j",
+     "a · (1, −1/8) = 0",
+     "T = 4"
+    ],
+    "common_errors": [
+     "Not relating the line's gradient to the i and j coefficients (examiner report)",
+     "Setting an expression equal to the gradient while ignoring i and j (examiner report)",
+     "Algebra errors solving for T (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q04_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q04cd",
+     "code_result": "(c) (3t^(1/2)i + 6tj) m s⁻¹; (d) T = 4",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) v=3t^(1/2) i + 6t j; (d) T=4",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new position vector and line",
+    "command_word": "Find",
+    "question_text": "[In this question, position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, where t > 0, the position vector of a particle P is r metres where\n\nr = 9t^(3/2)i − 4t²j\n\n(c) Find an expression for the velocity of P at time t seconds, where t > 0, giving your answer in terms of t, i and j\n\n(2)\n\nAt t = T, the acceleration of P is in a direction that is perpendicular to the line with equation y = (3/4)x\n\n(d) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "(c) (13.5t^(1/2)i − 8tj) m s⁻¹; (d) T = 81/64",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Differentiates: both powers of t reduced by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 13.5t^(1/2)i − 8tj in terms of t, i and j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Differentiates v: both powers reduced by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) a = 6.75t^(−1/2)i − 8j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Perpendicular to direction (1, 3/4): i component/j component = −3/4",
+      "accept": [
+       "Eg 6.75T^(−1/2) + (3/4)(−8) = 0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) T = 81/64",
+      "accept": [
+       "Accept 1.27"
+      ]
+     }
+    ],
+    "method_steps": [
+     "v = 13.5t^(1/2)i − 8tj",
+     "a = 6.75t^(−1/2)i − 8j",
+     "a · (1, 3/4) = 0",
+     "T = 81/64"
+    ],
+    "common_errors": [
+     "Not relating the line's gradient to the i and j coefficients (examiner report)",
+     "Setting an expression equal to the gradient while ignoring i and j (examiner report)",
+     "Algebra errors solving for T (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q04_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q04cd",
+     "code_result": "(c) (13.5t^(1/2)i − 8tj) m s⁻¹; (d) T = 81/64",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) v=13.5t^(1/2) i - 8t j; (d) T=81/64 (1.27)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "kinematics (projectiles)",
+  "method_summary": "Horizontal time; vertical displacement; max height from v² = u² − 2gs.",
+  "original_answer": "30; 32",
+  "number_profile": {
+   "givens": "exact trig ratio",
+   "answer": "2–3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new speed, angle and range",
+    "command_word": null,
+    "question_text": "[Figure 3: stone projected from O at the top of a cliff, H m above N on horizontal ground, at speed 17.5 m s⁻¹ and angle θ above the horizontal; it lands at A with NA = 42 m]\n\nA small stone is projected with speed 17.5 m s⁻¹ from a point O on the top of a cliff. The point O is H metres vertically above the point N.\n\nPoint N is on horizontal ground.\n\nThe stone is projected at an angle θ above the horizontal, where tan θ = 3/4\n\nThe stone strikes the horizontal ground at the point A, where NA = 42 m.\n\nThe stone is modelled as a particle moving freely under gravity.\n\nUsing this model, find\n\n(a) the value of H\n\n(5)\n\n(b) the maximum height of the stone above the horizontal ground.\n\n(3)",
+    "figures": [
+     {
+      "type": "diagram",
+      "cliff_height": "H",
+      "speed": 17.5,
+      "tan_theta": "3/4",
+      "NA_m": 42.0
+     }
+    ],
+    "answer": "(a) 12.6; (b) 18.2 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 17.5 cos θ × t = 42 (t = 3)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Vertical motion",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −H = 17.5 sin θ × t − ½gt² o.e.",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) H = 12.6",
+      "accept": [
+       "2 or 3 s.f. after g = 9.8"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical motion or energy to the top",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0² = (10.5)² − 2gh (h = 5.62)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) 18.2 (m)",
+      "accept": [
+       "their H + rise, to 2 or 3 s.f."
+      ]
+     }
+    ],
+    "method_steps": [
+     "cos θ = 4/5, sin θ = 3/5",
+     "t = 42/14 = 3",
+     "Vertical: 10.5t − 4.9t² = −12.6",
+     "H = 12.6",
+     "Rise = 10.5²/19.6 = 5.6250",
+     "Max height = 18.2250"
+    ],
+    "common_errors": [
+     "Rounding values heavily before the end (examiner report)",
+     "Sign errors when mixing up and down as positive (examiner report)",
+     "Final answer not to 2 or 3 s.f. (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q05_U01_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q05",
+     "code_result": "(a) 12.6; (b) 18.2 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) H=12.6 m; (b) 18.2 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new speed, angle and range",
+    "command_word": null,
+    "question_text": "[Figure 3: stone projected from O at the top of a cliff, H m above N on horizontal ground, at speed 26 m s⁻¹ and angle θ above the horizontal; it lands at A with NA = 96 m]\n\nA small stone is projected with speed 26 m s⁻¹ from a point O on the top of a cliff. The point O is H metres vertically above the point N.\n\nPoint N is on horizontal ground.\n\nThe stone is projected at an angle θ above the horizontal, where tan θ = 5/12\n\nThe stone strikes the horizontal ground at the point A, where NA = 96 m.\n\nThe stone is modelled as a particle moving freely under gravity.\n\nUsing this model, find\n\n(a) the value of H\n\n(5)\n\n(b) the maximum height of the stone above the horizontal ground.\n\n(3)",
+    "figures": [
+     {
+      "type": "diagram",
+      "cliff_height": "H",
+      "speed": 26.0,
+      "tan_theta": "5/12",
+      "NA_m": 96.0
+     }
+    ],
+    "answer": "(a) 38.4; (b) 43.5 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 26 cos θ × t = 96 (t = 4)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Vertical motion",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −H = 26 sin θ × t − ½gt² o.e.",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) H = 38.4",
+      "accept": [
+       "2 or 3 s.f. after g = 9.8"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical motion or energy to the top",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0² = (10)² − 2gh (h = 5.10)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) 43.5 (m)",
+      "accept": [
+       "their H + rise, to 2 or 3 s.f."
+      ]
+     }
+    ],
+    "method_steps": [
+     "cos θ = 12/13, sin θ = 5/13",
+     "t = 96/24 = 4",
+     "Vertical: 10t − 4.9t² = −38.4",
+     "H = 38.4",
+     "Rise = 10²/19.6 = 5.1020",
+     "Max height = 43.5020"
+    ],
+    "common_errors": [
+     "Rounding values heavily before the end (examiner report)",
+     "Sign errors when mixing up and down as positive (examiner report)",
+     "Final answer not to 2 or 3 s.f. (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q05_U01_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q05",
+     "code_result": "(a) 38.4; (b) 43.5 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) H=38.4 m; (b) 43.5 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new speed, angle and range",
+    "command_word": null,
+    "question_text": "[Figure 3: stone projected from O at the top of a cliff, H m above N on horizontal ground, at speed 24.5 m s⁻¹ and angle θ above the horizontal; it lands at A with NA = 73.5 m]\n\nA small stone is projected with speed 24.5 m s⁻¹ from a point O on the top of a cliff. The point O is H metres vertically above the point N.\n\nPoint N is on horizontal ground.\n\nThe stone is projected at an angle θ above the horizontal, where tan θ = 4/3\n\nThe stone strikes the horizontal ground at the point A, where NA = 73.5 m.\n\nThe stone is modelled as a particle moving freely under gravity.\n\nUsing this model, find\n\n(a) the value of H\n\n(5)\n\n(b) the maximum height of the stone above the horizontal ground.\n\n(3)",
+    "figures": [
+     {
+      "type": "diagram",
+      "cliff_height": "H",
+      "speed": 24.5,
+      "tan_theta": "4/3",
+      "NA_m": 73.5
+     }
+    ],
+    "answer": "(a) 24.5; (b) 44.1 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 24.5 cos θ × t = 73.5 (t = 5)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Vertical motion",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −H = 24.5 sin θ × t − ½gt² o.e.",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) H = 24.5",
+      "accept": [
+       "2 or 3 s.f. after g = 9.8"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical motion or energy to the top",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0² = (19.6)² − 2gh (h = 19.6)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) 44.1 (m)",
+      "accept": [
+       "their H + rise, to 2 or 3 s.f."
+      ]
+     }
+    ],
+    "method_steps": [
+     "cos θ = 3/5, sin θ = 4/5",
+     "t = 73.5/14.7 = 5",
+     "Vertical: 19.6t − 4.9t² = −24.5",
+     "H = 24.5",
+     "Rise = 19.6²/19.6 = 19.6000",
+     "Max height = 44.1000"
+    ],
+    "common_errors": [
+     "Rounding values heavily before the end (examiner report)",
+     "Sign errors when mixing up and down as positive (examiner report)",
+     "Final answer not to 2 or 3 s.f. (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q05_U01_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q05",
+     "code_result": "(a) 24.5; (b) 44.1 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) H=24.5 m; (b) 44.1 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statics (resolving)",
+  "method_summary": "Resolve vertically.",
+  "original_answer": "3Mg",
+  "number_profile": {
+   "answer": "kMg"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new particle",
+    "command_word": null,
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass 3M is attached to the rod at the point C, where AC = 1a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\nUsing the model,\n\n(a) find R in terms of M and g\n\n(1)",
+    "figures": [],
+    "answer": "R = 4Mg",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 4Mg",
+      "accept": [
+       "Must be in terms of M and g"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Resolve vertically: R = Mg + 3Mg"
+    ],
+    "common_errors": [
+     "Omitting the weight of the rod (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06a",
+     "code_result": "R = 4Mg",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=4Mg",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new particle",
+    "command_word": null,
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass M is attached to the rod at the point C, where AC = 1.5a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\nUsing the model,\n\n(a) find R in terms of M and g\n\n(1)",
+    "figures": [],
+    "answer": "R = 2Mg",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 2Mg",
+      "accept": [
+       "Must be in terms of M and g"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Resolve vertically: R = Mg + Mg"
+    ],
+    "common_errors": [
+     "Omitting the weight of the rod (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06a",
+     "code_result": "R = 2Mg",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=2Mg",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new particle",
+    "command_word": null,
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass 4M is attached to the rod at the point C, where AC = 0.5a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\nUsing the model,\n\n(a) find R in terms of M and g\n\n(1)",
+    "figures": [],
+    "answer": "R = 5Mg",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 5Mg",
+      "accept": [
+       "Must be in terms of M and g"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Resolve vertically: R = Mg + 4Mg"
+    ],
+    "common_errors": [
+     "Omitting the weight of the rod (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06a",
+     "code_result": "R = 5Mg",
+     "number_profile_match": true,
+     "blind_solve_answer": "R=5Mg",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q06_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1",
+   "EDX_MATH_MECH_FORCES_8.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statics (moments, rod against a wall)",
+  "method_summary": "Moments about A.",
+  "original_answer": "S = Mg tan α",
+  "number_profile": {
+   "answer": "fraction × Mg tan α"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new particle",
+    "command_word": "Show that",
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass 3M is attached to the rod at the point C, where AC = 1a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\n(b) show that S = 2Mg tan α\n\n(3)",
+    "figures": [],
+    "answer": "S = 2Mg tan α (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A (or B/C/G with a resolution), correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "M(A): S × 2a cos α = Mg × a sin α + 3Mg × 1a sin α",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = 2Mg tan α with an intermediate line (collect terms, divide by cos α)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "M(A): 2aS cos α = Mga sin α + 3Mga sin α",
+     "S = 2Mg tan α"
+    ],
+    "common_errors": [
+     "Omitting the rod's weight in moments (examiner report)",
+     "sin/cos confusion with the angle to the wall (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06b",
+     "code_result": "S = 2Mg tan α (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "S=2Mg tan(alpha) shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new particle",
+    "command_word": "Show that",
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass M is attached to the rod at the point C, where AC = 1.5a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\n(b) show that S = (5/4)Mg tan α\n\n(3)",
+    "figures": [],
+    "answer": "S = (5/4)Mg tan α (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A (or B/C/G with a resolution), correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "M(A): S × 2a cos α = Mg × a sin α + Mg × 1.5a sin α",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = (5/4)Mg tan α with an intermediate line (collect terms, divide by cos α)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "M(A): 2aS cos α = Mga sin α + 1.5Mga sin α",
+     "S = (5/4)Mg tan α"
+    ],
+    "common_errors": [
+     "Omitting the rod's weight in moments (examiner report)",
+     "sin/cos confusion with the angle to the wall (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06b",
+     "code_result": "S = (5/4)Mg tan α (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "S=(5/4)Mg tan(alpha) shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new particle",
+    "command_word": "Show that",
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass 4M is attached to the rod at the point C, where AC = 0.5a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\n(b) show that S = (3/2)Mg tan α\n\n(3)",
+    "figures": [],
+    "answer": "S = (3/2)Mg tan α (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A (or B/C/G with a resolution), correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "M(A): S × 2a cos α = Mg × a sin α + 4Mg × 0.5a sin α",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = (3/2)Mg tan α with an intermediate line (collect terms, divide by cos α)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "M(A): 2aS cos α = Mga sin α + 2Mga sin α",
+     "S = (3/2)Mg tan α"
+    ],
+    "common_errors": [
+     "Omitting the rod's weight in moments (examiner report)",
+     "sin/cos confusion with the angle to the wall (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06b",
+     "code_result": "S = (3/2)Mg tan α (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "S=(3/2)Mg tan(alpha) shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q06_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.6",
+   "EDX_MATH_MECH_FORCES_8.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statics (refining a model)",
+  "method_summary": "Direction and effect of wall friction.",
+  "original_answer": "R greater",
+  "number_profile": {
+   "answer": "comparison with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "asks which is greater, F or F₁",
+    "command_word": "State",
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass 3M is attached to the rod at the point C, where AC = 1a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\nIn a refined model\n• the vertical wall is modelled as being rough\n• the friction force of the ground on the rod at A is F₁ (in the initial model it is F)\n\n(c) State which is greater, F or F₁, giving a reason for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "F is greater: resolving horizontally the ground friction equals the wall's normal reaction; upward friction at the rough wall gives a moment about A that reduces the wall's normal reaction, so F₁ < F",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "F is greater: resolving horizontally the ground friction equals the wall's normal reaction; upward friction at the rough wall gives a moment about A that reduces the wall's normal reaction, so F₁ < F",
+      "accept": [
+       "B0 for 'there is no friction from the wall'; B0 with incorrect extras"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Friction at the wall acts upwards (rod tends to slip down)",
+     "It shares the load"
+    ],
+    "common_errors": [
+     "Not stating that friction at the wall acts upwards (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06c",
+     "code_result": "F is greater: resolving horizontally the ground friction equals the wall's normal reaction; upward friction at the rough wall gives a moment about A that reduces the wall's normal reaction, so F₁ < F",
+     "number_profile_match": true,
+     "blind_solve_answer": "F greater: wall friction acts upward giving extra moment about A, so S1 (=F1) < S (=F)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "asks which is smaller, R or R₁",
+    "command_word": "State",
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass M is attached to the rod at the point C, where AC = 1.5a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\nIn a refined model\n• the vertical wall is modelled as being rough\n• the magnitude of the normal reaction of the ground on the rod at A is R₁\n\n(c) State which is smaller, R or R₁, giving a reason for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "R₁ is smaller: the friction at the rough wall acts upwards and supports part of the weight, so R₁ < R",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R₁ is smaller: the friction at the rough wall acts upwards and supports part of the weight, so R₁ < R",
+      "accept": [
+       "B0 for 'there is no friction from the wall'; B0 with incorrect extras"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Friction at the wall acts upwards (rod tends to slip down)",
+     "It shares the load"
+    ],
+    "common_errors": [
+     "Not stating that friction at the wall acts upwards (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06c",
+     "code_result": "R₁ is smaller: the friction at the rough wall acts upwards and supports part of the weight, so R₁ < R",
+     "number_profile_match": true,
+     "blind_solve_answer": "R1 is smaller than R... correction: R1 < R (R1 = 2Mg - upward wall friction)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Wording: 'which is smaller' - answer R1"
+    }
+   },
+   {
+    "variation": "asks which is greater, S or S₁",
+    "command_word": "State",
+    "question_text": "[Figure 4: uniform rod AB with A on rough horizontal ground and B against a vertical wall; a particle at C on the rod; the rod makes angle α with the wall]\n\nA uniform rod AB has mass M and length 2a.\n\nA particle of mass 4M is attached to the rod at the point C, where AC = 0.5a\n\nThe rod rests with end A on rough horizontal ground and end B against a vertical wall.\n\nThe rod lies in a vertical plane which is perpendicular to the wall.\n\nThe rod is in equilibrium at an angle α to the wall.\n\nIn an initial model\n• the vertical wall is modelled as being smooth\n• the magnitude of the normal reaction of the ground on the rod at A is R\n• the magnitude of the force exerted on the rod by the wall at B is S\n\nIn a refined model\n• the vertical wall is modelled as being rough\n• the magnitude of the normal reaction of the wall on the rod at B is S₁\n\n(c) State which is greater, S or S₁, giving a reason for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "S is greater: with a rough wall, upward friction at B gives an extra moment about A opposing the weight, so less normal force is needed from the wall (S₁ < S)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "S is greater: with a rough wall, upward friction at B gives an extra moment about A opposing the weight, so less normal force is needed from the wall (S₁ < S)",
+      "accept": [
+       "B0 for 'there is no friction from the wall'; B0 with incorrect extras"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Friction at the wall acts upwards (rod tends to slip down)",
+     "It shares the load"
+    ],
+    "common_errors": [
+     "Not stating that friction at the wall acts upwards (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06c",
+     "code_result": "S is greater: with a rough wall, upward friction at B gives an extra moment about A opposing the weight, so less normal force is needed from the wall (S₁ < S)",
+     "number_profile_match": true,
+     "blind_solve_answer": "S greater: wall friction contributes upward moment, so S1<S",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q06_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1",
+   "EDX_MATH_MECH_FORCES_8.4",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statics (limiting friction, moments)",
+  "method_summary": "Moments; resolve; F = μN.",
+  "original_answer": "μ = 1/3",
+  "number_profile": {
+   "givens": "fraction tan",
+   "answer": "fraction μ"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new particles and angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 5: uniform rod AB (mass M, length 2a) with A on rough horizontal ground and B against a smooth vertical wall; particle 3M at C, AC = 1a; particle 2M at B; rod at angle β to the wall]\n\nA uniform rod AB has mass M and length 2a. A particle of mass 3M is attached to the rod at C, where AC = 1a, and a second particle of mass 2M is attached to the rod at B.\n\nThe rod rests with end A on rough horizontal ground and end B against a smooth vertical wall, in a vertical plane perpendicular to the wall.\n\nThe rod is in limiting equilibrium at an angle β to the wall.\n\nThe coefficient of friction between the rod and the ground is μ\n\nGiven that tan β = 2/5\n\n(d) use the model to show that μ = 4/15\n\n(6)",
+    "figures": [],
+    "answer": "μ = 4/15 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A (or B/D with a resolution): correct terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "M(A): P × 2a cos β = Mga sin β + 3Mg × 1a sin β + 2Mg × 2a sin β",
+      "accept": [
+       "One error allowed for the first A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Fully correct moments equation",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Resolve vertically: N = 6Mg; horizontally F = P",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Uses F = μN and tan β = 2/5 to get an equation in μ only",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "μ = 4/15 cso",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P = Mg tan β × 4 = 8/5Mg",
+     "N = 6Mg",
+     "μ = 8/5/6 = 4/15"
+    ],
+    "common_errors": [
+     "Incorrect perpendicular distances or sin/cos confusion (examiner report)",
+     "Omitting the rod's weight (examiner report)",
+     "Reusing the reaction from the earlier model (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U04_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06d",
+     "code_result": "μ = 4/15 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "mu=4/15 shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new particles and angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 5: uniform rod AB (mass M, length 2a) with A on rough horizontal ground and B against a smooth vertical wall; particle M at C, AC = 1.5a; particle M at B; rod at angle β to the wall]\n\nA uniform rod AB has mass M and length 2a. A particle of mass M is attached to the rod at C, where AC = 1.5a, and a second particle of mass M is attached to the rod at B.\n\nThe rod rests with end A on rough horizontal ground and end B against a smooth vertical wall, in a vertical plane perpendicular to the wall.\n\nThe rod is in limiting equilibrium at an angle β to the wall.\n\nThe coefficient of friction between the rod and the ground is μ\n\nGiven that tan β = 3/4\n\n(d) use the model to show that μ = 9/16\n\n(6)",
+    "figures": [],
+    "answer": "μ = 9/16 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A (or B/D with a resolution): correct terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "M(A): P × 2a cos β = Mga sin β + Mg × 1.5a sin β + Mg × 2a sin β",
+      "accept": [
+       "One error allowed for the first A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Fully correct moments equation",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Resolve vertically: N = 3Mg; horizontally F = P",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Uses F = μN and tan β = 3/4 to get an equation in μ only",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "μ = 9/16 cso",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P = Mg tan β × 9/4 = 27/16Mg",
+     "N = 3Mg",
+     "μ = 27/16/3 = 9/16"
+    ],
+    "common_errors": [
+     "Incorrect perpendicular distances or sin/cos confusion (examiner report)",
+     "Omitting the rod's weight (examiner report)",
+     "Reusing the reaction from the earlier model (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U04_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06d",
+     "code_result": "μ = 9/16 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "mu=9/16 shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new particles and angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 5: uniform rod AB (mass M, length 2a) with A on rough horizontal ground and B against a smooth vertical wall; particle 4M at C, AC = 0.5a; particle 3M at B; rod at angle β to the wall]\n\nA uniform rod AB has mass M and length 2a. A particle of mass 4M is attached to the rod at C, where AC = 0.5a, and a second particle of mass 3M is attached to the rod at B.\n\nThe rod rests with end A on rough horizontal ground and end B against a smooth vertical wall, in a vertical plane perpendicular to the wall.\n\nThe rod is in limiting equilibrium at an angle β to the wall.\n\nThe coefficient of friction between the rod and the ground is μ\n\nGiven that tan β = 1/3\n\n(d) use the model to show that μ = 3/16\n\n(6)",
+    "figures": [],
+    "answer": "μ = 3/16 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A (or B/D with a resolution): correct terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "M(A): P × 2a cos β = Mga sin β + 4Mg × 0.5a sin β + 3Mg × 2a sin β",
+      "accept": [
+       "One error allowed for the first A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Fully correct moments equation",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "Resolve vertically: N = 8Mg; horizontally F = P",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Uses F = μN and tan β = 1/3 to get an equation in μ only",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "μ = 3/16 cso",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P = Mg tan β × 9/2 = 3/2Mg",
+     "N = 8Mg",
+     "μ = 3/2/8 = 3/16"
+    ],
+    "common_errors": [
+     "Incorrect perpendicular distances or sin/cos confusion (examiner report)",
+     "Omitting the rod's weight (examiner report)",
+     "Reusing the reaction from the earlier model (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q06_U04_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2025_june_32.py::q06d",
+     "code_result": "μ = 3/16 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "mu=3/16 shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

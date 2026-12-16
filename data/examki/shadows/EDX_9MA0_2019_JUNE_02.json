@@ -1,0 +1,3992 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (laws of indices)",
+  "method_summary": "Write everything as a power of the same base; equate powers.",
+  "original_answer": "y = −(2x + 3)/4",
+  "number_profile": {
+   "answer": "linear function with fractions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new bases and power",
+    "command_word": "Express",
+    "question_text": "Given\n\n2ˣ × 8ʸ = 4√2\n\nexpress y as a function of x.\n\n(3)",
+    "figures": [],
+    "answer": "y = (5 − 2x)/6",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Writes 8ʸ = 2^(3y) or 4√2 = 2^(5/2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equates powers: x + 3y = 5/2 and rearranges to y = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = (5 − 2x)/6 o.e.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "8 = 2^3",
+     "4√2 = 2^(5/2)",
+     "x + 3y = 5/2"
+    ],
+    "common_errors": [
+     "Adding instead of multiplying powers",
+     "Sign error in the surd power"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q01_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q01",
+     "code_result": "y = (5 − 2x)/6",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=(5-2x)/6",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new bases and power",
+    "command_word": "Express",
+    "question_text": "Given\n\n3ˣ × 9ʸ = √3/27\n\nexpress y as a function of x.\n\n(3)",
+    "figures": [],
+    "answer": "y = −(2x + 5)/4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Writes 9ʸ = 3^(2y) or √3/27 = 3^(−5/2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equates powers: x + 2y = −5/2 and rearranges to y = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = (−5 − 2x)/4 o.e.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "9 = 3^2",
+     "√3/27 = 3^(−5/2)",
+     "x + 2y = −5/2"
+    ],
+    "common_errors": [
+     "Adding instead of multiplying powers",
+     "Sign error in the surd power"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q01_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q01",
+     "code_result": "y = −(2x + 5)/4",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=-(2x+5)/4",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new bases and power",
+    "command_word": "Express",
+    "question_text": "Given\n\n2ˣ × 16ʸ = 1/(8√2)\n\nexpress y as a function of x.\n\n(3)",
+    "figures": [],
+    "answer": "y = −(2x + 7)/8",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Writes 16ʸ = 2^(4y) or 1/(8√2) = 2^(−7/2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equates powers: x + 4y = −7/2 and rearranges to y = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = (−7 − 2x)/8 o.e.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "16 = 2^4",
+     "1/(8√2) = 2^(−7/2)",
+     "x + 4y = −7/2"
+    ],
+    "common_errors": [
+     "Adding instead of multiplying powers",
+     "Sign error in the surd power"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q01_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q01",
+     "code_result": "y = −(2x + 7)/8",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=-(2x+7)/8",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_NUM_9.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "numerical methods (trapezium rule in context)",
+  "method_summary": "Trapezium rule on a speed-time table; curvature decides over/under.",
+  "original_answer": "415 m; overestimate",
+  "number_profile": {
+   "answer": "integer distance; over/under"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The speed of a small jet aircraft was measured every 4 seconds.\n\nThe results are given in the table below with the time in seconds and the speed in m s⁻¹.\n\nTime (s): 0 4 8 12 16 20\nSpeed (m s⁻¹): 0 3 8 15 24 35\n\nUsing all of this information,\n\n(a) estimate the distance travelled by the aircraft in these 20 seconds.\n\n(3)\n\nGiven that the aircraft accelerated smoothly, its acceleration increasing in these 20 seconds,\n\n(b) explain whether your answer to part (a) is an underestimate or an overestimate of the distance travelled.\n\n(1)",
+    "figures": [],
+    "answer": "(a) 270 m; (b) overestimate: the speed–time graph is convex (curving upwards), so the trapezia lie above the curve",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses the trapezium rule structure (h/2)[y₀ + 2(y₁ + ... + y₄) + y₅] (or sums trapezia)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Correct h = 4 and values",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 270 m",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(b) Overestimate, with a reason: the graph curves upwards so the tops of the trapezia are above the curve",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(h/2) = 2",
+     "Sum = 0 + 35 + 2(3 + 8 + 15 + 24)",
+     "= 270"
+    ],
+    "common_errors": [
+     "Using h = 1 or the number of strips",
+     "Reason not linked to the shape of the curve"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q02_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q02",
+     "code_result": "(a) 270 m; (b) overestimate: the speed–time graph is convex (curving upwards), so the trapezia lie above the curve",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 270 m. (b) Overestimate: speed-time graph is convex (acceleration increasing) so chords lie above the curve",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data (flipped: underestimate)",
+    "command_word": null,
+    "question_text": "The speed of a car joining a motorway was measured every 3 seconds.\n\nThe results are given in the table below with the time in seconds and the speed in m s⁻¹.\n\nTime (s): 0 3 6 9 12 15\nSpeed (m s⁻¹): 0 10 18 24 28 30\n\nUsing all of this information,\n\n(a) estimate the distance travelled by the car in these 15 seconds.\n\n(3)\n\nGiven that the car accelerated smoothly, its acceleration decreasing in these 15 seconds,\n\n(b) explain whether your answer to part (a) is an underestimate or an overestimate of the distance travelled.\n\n(1)",
+    "figures": [],
+    "answer": "(a) 285 m; (b) underestimate: the speed–time graph is concave (curving downwards), so the trapezia lie below the curve",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses the trapezium rule structure (h/2)[y₀ + 2(y₁ + ... + y₄) + y₅] (or sums trapezia)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Correct h = 3 and values",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 285 m",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(b) Underestimate, with a reason: the graph curves downwards so the tops of the trapezia are below the curve",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(h/2) = 3/2",
+     "Sum = 0 + 30 + 2(10 + 18 + 24 + 28)",
+     "= 285"
+    ],
+    "common_errors": [
+     "Using h = 1 or the number of strips",
+     "Reason not linked to the shape of the curve"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q02_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q02",
+     "code_result": "(a) 285 m; (b) underestimate: the speed–time graph is concave (curving downwards), so the trapezia lie below the curve",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 285 m. (b) Underestimate: graph concave (acceleration decreasing) so trapezia lie below the curve",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The speed of a speedboat was measured every 6 seconds.\n\nThe results are given in the table below with the time in seconds and the speed in m s⁻¹.\n\nTime (s): 0 6 12 18 24 30\nSpeed (m s⁻¹): 1 3 7 13 21 31\n\nUsing all of this information,\n\n(a) estimate the distance travelled by the speedboat in these 30 seconds.\n\n(3)\n\nGiven that the speedboat accelerated smoothly, its acceleration increasing in these 30 seconds,\n\n(b) explain whether your answer to part (a) is an underestimate or an overestimate of the distance travelled.\n\n(1)",
+    "figures": [],
+    "answer": "(a) 360 m; (b) overestimate: the speed–time graph is convex (curving upwards), so the trapezia lie above the curve",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses the trapezium rule structure (h/2)[y₀ + 2(y₁ + ... + y₄) + y₅] (or sums trapezia)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Correct h = 6 and values",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 360 m",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(b) Overestimate, with a reason: the graph curves upwards so the tops of the trapezia are above the curve",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(h/2) = 3",
+     "Sum = 1 + 31 + 2(3 + 7 + 13 + 21)",
+     "= 360"
+    ],
+    "common_errors": [
+     "Using h = 1 or the number of strips",
+     "Reason not linked to the shape of the curve"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q02_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q02",
+     "code_result": "(a) 360 m; (b) overestimate: the speed–time graph is convex (curving upwards), so the trapezia lie above the curve",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) 360 m. (b) Overestimate: graph convex so trapezia lie above the curve",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "geometry (radian measure, error spotting)",
+  "method_summary": "Convert the angle to radians before using ½r²θ.",
+  "original_answer": "25π/9 ≈ 8.73 cm²",
+  "number_profile": {
+   "answer": "exact multiple of π"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new sector",
+    "command_word": null,
+    "question_text": "[Figure 1: sector AOB of a circle with centre O, radius 6 cm, angle AOB = 50°]\n\nFigure 1 shows a sector AOB of a circle with centre O, radius 6 cm and angle AOB = 50°\n\nThe attempt of a student to find the area of the sector is shown below.\n\nArea of sector = ½r²θ\n= ½ × 6² × 50\n= 900 cm²\n\n(a) Explain the error made by this student.\n\n(1)\n\n(b) Write out a correct solution.\n\n(2)",
+    "figures": [
+     {
+      "type": "sector",
+      "radius_cm": 6,
+      "angle_deg": 50
+     }
+    ],
+    "answer": "(a) The angle must be in radians (50° = 5π/18), not degrees; (b) ½ × 6² × 5π/18 = 5π ≈ 15.7 cm²",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) The angle should be in radians: θ = 5π/18, not 50",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) ½ × 6² × 5π/18",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 5π cm² or awrt 15.7 cm²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "50° = 50π/180 = 5π/18",
+     "½ × 36 × 5π/18 = 5π"
+    ],
+    "common_errors": [
+     "Using the arc length formula",
+     "Converting radians the wrong way"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q03_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q03",
+     "code_result": "(a) The angle must be in radians (50° = 5π/18), not degrees; (b) ½ × 6² × 5π/18 = 5π ≈ 15.7 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) angle was used in degrees but formula needs radians. (b) 50 deg=5pi/18 rad; area=1/2*36*5pi/18=5pi=15.7 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new sector",
+    "command_word": null,
+    "question_text": "[Figure 1: sector AOB of a circle with centre O, radius 8 cm, angle AOB = 35°]\n\nFigure 1 shows a sector AOB of a circle with centre O, radius 8 cm and angle AOB = 35°\n\nThe attempt of a student to find the area of the sector is shown below.\n\nArea of sector = ½r²θ\n= ½ × 8² × 35\n= 1120 cm²\n\n(a) Explain the error made by this student.\n\n(1)\n\n(b) Write out a correct solution.\n\n(2)",
+    "figures": [
+     {
+      "type": "sector",
+      "radius_cm": 8,
+      "angle_deg": 35
+     }
+    ],
+    "answer": "(a) The angle must be in radians (35° = 7π/36), not degrees; (b) ½ × 8² × 7π/36 = 56π/9 ≈ 19.5 cm²",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) The angle should be in radians: θ = 7π/36, not 35",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) ½ × 8² × 7π/36",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 56π/9 cm² or awrt 19.5 cm²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "35° = 35π/180 = 7π/36",
+     "½ × 64 × 7π/36 = 56π/9"
+    ],
+    "common_errors": [
+     "Using the arc length formula",
+     "Converting radians the wrong way"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q03_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q03",
+     "code_result": "(a) The angle must be in radians (35° = 7π/36), not degrees; (b) ½ × 8² × 7π/36 = 56π/9 ≈ 19.5 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) angle in degrees, needs radians. (b) 35 deg=7pi/36; area=56pi/9=19.5 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new sector",
+    "command_word": null,
+    "question_text": "[Figure 1: sector AOB of a circle with centre O, radius 4 cm, angle AOB = 75°]\n\nFigure 1 shows a sector AOB of a circle with centre O, radius 4 cm and angle AOB = 75°\n\nThe attempt of a student to find the area of the sector is shown below.\n\nArea of sector = ½r²θ\n= ½ × 4² × 75\n= 600 cm²\n\n(a) Explain the error made by this student.\n\n(1)\n\n(b) Write out a correct solution.\n\n(2)",
+    "figures": [
+     {
+      "type": "sector",
+      "radius_cm": 4,
+      "angle_deg": 75
+     }
+    ],
+    "answer": "(a) The angle must be in radians (75° = 5π/12), not degrees; (b) ½ × 4² × 5π/12 = 10π/3 ≈ 10.5 cm²",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) The angle should be in radians: θ = 5π/12, not 75",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) ½ × 4² × 5π/12",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 10π/3 cm² or awrt 10.5 cm²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "75° = 75π/180 = 5π/12",
+     "½ × 16 × 5π/12 = 10π/3"
+    ],
+    "common_errors": [
+     "Using the arc length formula",
+     "Converting radians the wrong way"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q03_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q03",
+     "code_result": "(a) The angle must be in radians (75° = 5π/12), not degrees; (b) ½ × 4² × 5π/12 = 10π/3 ≈ 10.5 cm²",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) angle in degrees, needs radians. (b) 75 deg=5pi/12; area=10pi/3=10.5 cm^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_COORD_3.3",
+   "EDX_MATH_PURE_TRIG_5.3",
+   "EDX_MATH_PURE_TRIG_5.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "parametric equations (intersection with a circle)",
+  "method_summary": "Substitute, use sin² + cos² = 1, choose the quadrant.",
+  "original_answer": "S(5√2, −4)",
+  "number_profile": {
+   "answer": "exact surd coordinates"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new curve, circle and quadrant",
+    "command_word": "Find",
+    "question_text": "[Figure 2: the curve C₁ and the circle C₂ meeting at four points, one in each quadrant]\n\nThe curve C₁ with parametric equations\n\nx = 6 cos t,   y = 2√3 sin t,   0 ≤ t < 2π\n\nmeets the circle C₂ with equation\n\nx² + y² = 30\n\nat four distinct points as shown in Figure 2.\n\nGiven that one of these points, S, lies in the 2nd quadrant, find the Cartesian coordinates of S.\n\n(6)",
+    "figures": [
+     {
+      "type": "curves",
+      "curves": [
+       "x = 6cos t, y = 2√3sin t",
+       "x² + y² = 30"
+      ]
+     }
+    ],
+    "answer": "S(−3√3, √3)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitutes the parametric equations into x² + y² = 30: 36cos²t + 12sin²t = 30",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses cos²t + sin²t = 1 to get an equation in one trig function",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "sin²t = 1/4 (or cos²t = 3/4)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Finds t (or sin t and cos t) giving a point in the 2nd quadrant",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes to find x and y",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "S = (−3√3, √3)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "36cos²t + 12sin²t = 30",
+     "sin²t = 1/4",
+     "2nd quadrant: cos t < 0, sin t > 0",
+     "S = (−3√3, √3)"
+    ],
+    "common_errors": [
+     "Wrong signs for the quadrant",
+     "Using x = a cos t with t in degrees",
+     "Not simplifying surds"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q04_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q04",
+     "code_result": "S(−3√3, √3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "S=(-3sqrt3, sqrt3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve, circle and quadrant",
+    "command_word": "Find",
+    "question_text": "[Figure 2: the curve C₁ and the circle C₂ meeting at four points, one in each quadrant]\n\nThe curve C₁ with parametric equations\n\nx = 8 cos t,   y = 4√2 sin t,   0 ≤ t < 2π\n\nmeets the circle C₂ with equation\n\nx² + y² = 56\n\nat four distinct points as shown in Figure 2.\n\nGiven that one of these points, S, lies in the 3rd quadrant, find the Cartesian coordinates of S.\n\n(6)",
+    "figures": [
+     {
+      "type": "curves",
+      "curves": [
+       "x = 8cos t, y = 4√2sin t",
+       "x² + y² = 56"
+      ]
+     }
+    ],
+    "answer": "S(−4√3, −2√2)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitutes the parametric equations into x² + y² = 56: 64cos²t + 32sin²t = 56",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses cos²t + sin²t = 1 to get an equation in one trig function",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "sin²t = 1/4 (or cos²t = 3/4)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Finds t (or sin t and cos t) giving a point in the 3rd quadrant",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes to find x and y",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "S = (−4√3, −2√2)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "64cos²t + 32sin²t = 56",
+     "sin²t = 1/4",
+     "3rd quadrant: cos t < 0, sin t < 0",
+     "S = (−4√3, −2√2)"
+    ],
+    "common_errors": [
+     "Wrong signs for the quadrant",
+     "Using x = a cos t with t in degrees",
+     "Not simplifying surds"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q04_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q04",
+     "code_result": "S(−4√3, −2√2)",
+     "number_profile_match": true,
+     "blind_solve_answer": "S=(-4sqrt3, -2sqrt2)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve, circle and quadrant",
+    "command_word": "Find",
+    "question_text": "[Figure 2: the curve C₁ and the circle C₂ meeting at four points, one in each quadrant]\n\nThe curve C₁ with parametric equations\n\nx = 12 cos t,   y = 6 sin t,   0 ≤ t < 2π\n\nmeets the circle C₂ with equation\n\nx² + y² = 117\n\nat four distinct points as shown in Figure 2.\n\nGiven that one of these points, S, lies in the 4th quadrant, find the Cartesian coordinates of S.\n\n(6)",
+    "figures": [
+     {
+      "type": "curves",
+      "curves": [
+       "x = 12cos t, y = 6sin t",
+       "x² + y² = 117"
+      ]
+     }
+    ],
+    "answer": "S(6√3, −3)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitutes the parametric equations into x² + y² = 117: 144cos²t + 36sin²t = 117",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses cos²t + sin²t = 1 to get an equation in one trig function",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "sin²t = 1/4 (or cos²t = 3/4)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Finds t (or sin t and cos t) giving a point in the 4th quadrant",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes to find x and y",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "S = (6√3, −3)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "144cos²t + 36sin²t = 117",
+     "sin²t = 1/4",
+     "4th quadrant: cos t > 0, sin t < 0",
+     "S = (6√3, −3)"
+    ],
+    "common_errors": [
+     "Wrong signs for the quadrant",
+     "Using x = a cos t with t in degrees",
+     "Not simplifying surds"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q04_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q04",
+     "code_result": "S(6√3, −3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "S=(6sqrt3, -3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_INT_8.2",
+   "EDX_MATH_PURE_INT_8.3",
+   "EDX_MATH_PURE_INT_8.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "integration (limit of a sum)",
+  "method_summary": "The limit of the sum is the definite integral.",
+  "original_answer": "38/3",
+  "number_profile": {
+   "answer": "non-integer fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new curve and limits",
+    "command_word": "Calculate",
+    "question_text": "[Figure 3: the curve y = √x with a thin rectangle of height y and width δx under it, between x = 1 and x = 9]\n\nFigure 3 shows a sketch of the curve with equation y = √x\n\nThe point P(x, y) lies on the curve.\n\nThe rectangle, shown shaded on Figure 3, has height y and width δx.\n\nCalculate\n\nlim (δx → 0) ∑ from x = 1 to 9 of √x δx\n\n(3)",
+    "figures": [],
+    "answer": "52/3",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States lim ∑ √x δx = ∫ from 1 to 9 of √x dx",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Integrates: power increased by one",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "52/3 (awrt 17.3)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "= ∫ from 1 to 9 of √x dx",
+     "= 52/3"
+    ],
+    "common_errors": [
+     "Not recognising the limit as an integral",
+     "Wrong power when integrating"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q05_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q05",
+     "code_result": "52/3",
+     "number_profile_match": true,
+     "blind_solve_answer": "52/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve and limits",
+    "command_word": "Calculate",
+    "question_text": "[Figure 3: the curve y = x√x with a thin rectangle of height y and width δx under it, between x = 1 and x = 4]\n\nFigure 3 shows a sketch of the curve with equation y = x√x\n\nThe point P(x, y) lies on the curve.\n\nThe rectangle, shown shaded on Figure 3, has height y and width δx.\n\nCalculate\n\nlim (δx → 0) ∑ from x = 1 to 4 of x√x δx\n\n(3)",
+    "figures": [],
+    "answer": "62/5",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States lim ∑ x√x δx = ∫ from 1 to 4 of x√x dx",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Integrates: power increased by one",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "62/5 (awrt 12.4)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "= ∫ from 1 to 4 of x√x dx",
+     "= 62/5"
+    ],
+    "common_errors": [
+     "Not recognising the limit as an integral",
+     "Wrong power when integrating"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q05_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q05",
+     "code_result": "62/5",
+     "number_profile_match": true,
+     "blind_solve_answer": "62/5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve and limits",
+    "command_word": "Calculate",
+    "question_text": "[Figure 3: the curve y = ∛x with a thin rectangle of height y and width δx under it, between x = 1 and x = 8]\n\nFigure 3 shows a sketch of the curve with equation y = ∛x\n\nThe point P(x, y) lies on the curve.\n\nThe rectangle, shown shaded on Figure 3, has height y and width δx.\n\nCalculate\n\nlim (δx → 0) ∑ from x = 1 to 8 of ∛x δx\n\n(3)",
+    "figures": [],
+    "answer": "45/4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States lim ∑ ∛x δx = ∫ from 1 to 8 of ∛x dx",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Integrates: power increased by one",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "45/4 (awrt 11.2)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "= ∫ from 1 to 8 of ∛x dx",
+     "= 45/4"
+    ],
+    "common_errors": [
+     "Not recognising the limit as an integral",
+     "Wrong power when integrating"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q05_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q05",
+     "code_result": "45/4",
+     "number_profile_match": true,
+     "blind_solve_answer": "45/4",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "functions (composite, piecewise)",
+  "method_summary": "Apply g twice, choosing the right piece.",
+  "original_answer": "13",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 3)² + 2   for x ≤ 3\ng(x) = 3x − 7   for x > 3\n\n(a) Find the value of gg(0).\n\n(2)",
+    "figures": [],
+    "answer": "26",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Full method: g(0) = 11, then uses the correct piece for g(11)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "gg(0) = 26",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "g(0) = 11",
+     "g(11) = 26"
+    ],
+    "common_errors": [
+     "Using the wrong piece for the second application"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06a",
+     "code_result": "26",
+     "number_profile_match": true,
+     "blind_solve_answer": "gg(0)=26",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 1)² + 3   for x ≤ 1\ng(x) = 2x + 1   for x > 1\n\n(a) Find the value of gg(0).\n\n(2)",
+    "figures": [],
+    "answer": "9",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Full method: g(0) = 4, then uses the correct piece for g(4)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "gg(0) = 9",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "g(0) = 4",
+     "g(4) = 9"
+    ],
+    "common_errors": [
+     "Using the wrong piece for the second application"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06a",
+     "code_result": "9",
+     "number_profile_match": true,
+     "blind_solve_answer": "gg(0)=9",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 4)² + 1   for x ≤ 4\ng(x) = 2x − 7   for x > 4\n\n(a) Find the value of gg(0).\n\n(2)",
+    "figures": [],
+    "answer": "27",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Full method: g(0) = 17, then uses the correct piece for g(17)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "gg(0) = 27",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "g(0) = 17",
+     "g(17) = 27"
+    ],
+    "common_errors": [
+     "Using the wrong piece for the second application"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06a",
+     "code_result": "27",
+     "number_profile_match": true,
+     "blind_solve_answer": "gg(0)=27",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q06_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.3",
+   "EDX_MATH_PURE_ALG_2.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "functions (piecewise equations)",
+  "method_summary": "Solve each piece, check its domain.",
+  "original_answer": "x = 2 − 3√3, 35/4",
+  "number_profile": {
+   "answer": "surd and fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 3)² + 2   for x ≤ 3\ng(x) = 3x − 7   for x > 3\n\n(b) Find all values of x for which\n\ng(x) = 21\n\n(4)",
+    "figures": [],
+    "answer": "x = 3 − √19, x = 28/3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Solves either (x − 3)² + 2 = 21 or 3x − 7 = 21",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "At least one correct value: x = 3 − √19 or x = 28/3",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves both equations",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 3 − √19, x = 28/3 only (rejects 3 + √19)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(x − 3)² = 19 ⇒ x = 3 ± √19; x ≤ 3 so x = 3 − √19",
+     "3x = 28 ⇒ x = 28/3"
+    ],
+    "common_errors": [
+     "Keeping x = 3 + √19 which is not in the domain",
+     "Only solving one piece"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U02_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06b",
+     "code_result": "x = 3 − √19, x = 28/3",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=3-sqrt19 or x=28/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 1)² + 3   for x ≤ 1\ng(x) = 2x + 1   for x > 1\n\n(b) Find all values of x for which\n\ng(x) = 10\n\n(4)",
+    "figures": [],
+    "answer": "x = 1 − √7, x = 9/2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Solves either (x − 1)² + 3 = 10 or 2x + 1 = 10",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "At least one correct value: x = 1 − √7 or x = 9/2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves both equations",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 1 − √7, x = 9/2 only (rejects 1 + √7)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(x − 1)² = 7 ⇒ x = 1 ± √7; x ≤ 1 so x = 1 − √7",
+     "2x = 9 ⇒ x = 9/2"
+    ],
+    "common_errors": [
+     "Keeping x = 1 + √7 which is not in the domain",
+     "Only solving one piece"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U02_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06b",
+     "code_result": "x = 1 − √7, x = 9/2",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=1-sqrt7 or x=9/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 4)² + 1   for x ≤ 4\ng(x) = 2x − 7   for x > 4\n\n(b) Find all values of x for which\n\ng(x) = 24\n\n(4)",
+    "figures": [],
+    "answer": "x = 4 − √23, x = 31/2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Solves either (x − 4)² + 1 = 24 or 2x − 7 = 24",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "At least one correct value: x = 4 − √23 or x = 31/2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves both equations",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 4 − √23, x = 31/2 only (rejects 4 + √23)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(x − 4)² = 23 ⇒ x = 4 ± √23; x ≤ 4 so x = 4 − √23",
+     "2x = 31 ⇒ x = 31/2"
+    ],
+    "common_errors": [
+     "Keeping x = 4 + √23 which is not in the domain",
+     "Only solving one piece"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U02_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06b",
+     "code_result": "x = 4 − √23, x = 31/2",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=4-sqrt23 or x=31/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q06_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "functions (inverse)",
+  "method_summary": "One-to-one; h⁻¹(x) = v means x = h(v).",
+  "original_answer": "29/4",
+  "number_profile": {
+   "answer": "fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 3)² + 2   for x ≤ 3\ng(x) = 3x − 7   for x > 3\n\nThe function h is defined by\n\nh(x) = (x − 3)² + 2   x ≤ 3\n\n(c) Explain why h has an inverse but g does not.\n\n(1)\n\n(d) Solve the equation\n\nh⁻¹(x) = −3/2\n\n(3)",
+    "figures": [],
+    "answer": "(c) h is one-to-one but g is many-to-one; (d) x = 89/4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) h is one-to-one (so has an inverse); g is many-to-one",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses x = h(−3/2) (or finds h⁻¹(x) = 3 − √(x − 2))",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) (−3/2 − 3)² + 2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) x = 89/4 only cso",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "h⁻¹(x) = −3/2 ⇔ x = h(−3/2)",
+     "x = 89/4"
+    ],
+    "common_errors": [
+     "Saying g is 'not a function'",
+     "Using the + root for h⁻¹"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06cd",
+     "code_result": "(c) h is one-to-one but g is many-to-one; (d) x = 89/4",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) h is one-one (strictly decreasing), g is many-one e.g. g(2)=g(10/3)=3. (d) x=h(-3/2)=89/4=22.25",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 1)² + 3   for x ≤ 1\ng(x) = 2x + 1   for x > 1\n\nThe function h is defined by\n\nh(x) = (x − 1)² + 3   x ≤ 1\n\n(c) Explain why h has an inverse but g does not.\n\n(1)\n\n(d) Solve the equation\n\nh⁻¹(x) = −2\n\n(3)",
+    "figures": [],
+    "answer": "(c) h is one-to-one but g is many-to-one; (d) x = 12",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) h is one-to-one (so has an inverse); g is many-to-one",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses x = h(−2) (or finds h⁻¹(x) = 1 − √(x − 3))",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) (−2 − 1)² + 3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) x = 12 only cso",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "h⁻¹(x) = −2 ⇔ x = h(−2)",
+     "x = 12"
+    ],
+    "common_errors": [
+     "Saying g is 'not a function'",
+     "Using the + root for h⁻¹"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06cd",
+     "code_result": "(c) h is one-to-one but g is many-to-one; (d) x = 12",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) h one-one; g many-one e.g. g(0)=g(1.5)=4. (d) x=h(-2)=12",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "[Figure 4: sketch of the graph of y = g(x)]\n\ng(x) = (x − 4)² + 1   for x ≤ 4\ng(x) = 2x − 7   for x > 4\n\nThe function h is defined by\n\nh(x) = (x − 4)² + 1   x ≤ 4\n\n(c) Explain why h has an inverse but g does not.\n\n(1)\n\n(d) Solve the equation\n\nh⁻¹(x) = −1/2\n\n(3)",
+    "figures": [],
+    "answer": "(c) h is one-to-one but g is many-to-one; (d) x = 85/4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) h is one-to-one (so has an inverse); g is many-to-one",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Uses x = h(−1/2) (or finds h⁻¹(x) = 4 − √(x − 1))",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) (−1/2 − 4)² + 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) x = 85/4 only cso",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "h⁻¹(x) = −1/2 ⇔ x = h(−1/2)",
+     "x = 85/4"
+    ],
+    "common_errors": [
+     "Saying g is 'not a function'",
+     "Using the + root for h⁻¹"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q06_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q06cd",
+     "code_result": "(c) h is one-to-one but g is many-to-one; (d) x = 85/4",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) h one-one; g many-one e.g. g(3)=g(4.5)=2. (d) x=h(-1/2)=85/4=21.25",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q07_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.11",
+   "EDX_MATH_PURE_COORD_3.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark: 'write down a general linear equation y = kx + c'; the answer is the same for any context, so nothing changes to practise",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q07_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.4",
+   "EDX_MATH_PURE_ALG_2.11",
+   "EDX_MATH_PURE_COORD_3.1",
+   "EDX_MATH_PURE_ALG_2.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (linear models)",
+  "method_summary": "Convert profit to cost; two points give the line; break-even.",
+  "original_answer": "0.84 = cost per bar; 369",
+  "number_profile": {
+   "answer": "given line; integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new product and data",
+    "command_word": null,
+    "question_text": "A small business makes candles.\n\nOn any day, the total cost, £y, of making x candles is modelled as a fixed cost plus a cost that is proportional to the number made that day, so y = kx + c.\n\nThe candles are sold for £3 each.\n\nOn a day when 600 candles are made and sold, the business makes a profit of £378\nOn a day when 200 candles are made and sold, the business makes a loss of £282\n\nUsing the above information,\n\n(b) show that y = 1.35x + 612\n\n(3)\n\n(c) With reference to the model, interpret the significance of the value 1.35 in the equation.\n\n(1)\n\nAssuming that each item is sold on the day it is made,\n\n(d) find the least number of candles that must be made on any given day for the business to make a profit that day.\n\n(2)",
+    "figures": [],
+    "answer": "(b) shown; (c) each extra item made costs £1.35; (d) 371",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses cost = income − profit: y = 1800 − 378 = 1422 at x = 600",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) y = 600 + 282 = 882 at x = 200; finds the gradient",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(b) y = 1.35x + 612",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) The cost of making each extra item is £1.35",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) 3x > 1.35x + 612 ⇒ x > 370.91",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 371",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Costs: £1422 and £882",
+     "k = 540/400 = 1.35",
+     "Break even at x = 370.909",
+     "Least number 371"
+    ],
+    "common_errors": [
+     "Using profit as cost",
+     "Rounding 370.91 down",
+     "Interpreting k as the price"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q07_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q07",
+     "code_result": "(b) shown; (c) each extra item made costs £1.35; (d) 371",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) shown: 3x-y=profit gives y=1422 at 600, 882 at 200; k=1.35,c=612. (c) 1.35 = variable cost (pounds) per candle. (d) 371 candles",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new product and data",
+    "command_word": null,
+    "question_text": "A small business makes jars of jam.\n\nOn any day, the total cost, £y, of making x jars of jam is modelled as a fixed cost plus a cost that is proportional to the number made that day, so y = kx + c.\n\nThe jars of jam are sold for £2.50 each.\n\nOn a day when 400 jars of jam are made and sold, the business makes a profit of £280\nOn a day when 100 jars of jam are made and sold, the business makes a loss of £185\n\nUsing the above information,\n\n(b) show that y = 0.95x + 340\n\n(3)\n\n(c) With reference to the model, interpret the significance of the value 0.95 in the equation.\n\n(1)\n\nAssuming that each item is sold on the day it is made,\n\n(d) find the least number of jars of jam that must be made on any given day for the business to make a profit that day.\n\n(2)",
+    "figures": [],
+    "answer": "(b) shown; (c) each extra item made costs £0.95; (d) 220",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses cost = income − profit: y = 1000 − 280 = 720 at x = 400",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) y = 250 + 185 = 435 at x = 100; finds the gradient",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(b) y = 0.95x + 340",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) The cost of making each extra item is £0.95",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) 2.5x > 0.95x + 340 ⇒ x > 219.35",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 220",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Costs: £720 and £435",
+     "k = 285/300 = 0.95",
+     "Break even at x = 219.355",
+     "Least number 220"
+    ],
+    "common_errors": [
+     "Using profit as cost",
+     "Rounding 219.35 down",
+     "Interpreting k as the price"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q07_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q07",
+     "code_result": "(b) shown; (c) each extra item made costs £0.95; (d) 220",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) shown: y=720 at 400, 435 at 100; k=0.95,c=340. (c) 0.95 = variable cost (pounds) per jar. (d) 220 jars",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new product and data",
+    "command_word": null,
+    "question_text": "A small business makes loaves of bread.\n\nOn any day, the total cost, £y, of making x loaves of bread is modelled as a fixed cost plus a cost that is proportional to the number made that day, so y = kx + c.\n\nThe loaves of bread are sold for £2 each.\n\nOn a day when 500 loaves of bread are made and sold, the business makes a profit of £165\nOn a day when 200 loaves of bread are made and sold, the business makes a loss of £90\n\nUsing the above information,\n\n(b) show that y = 1.15x + 260\n\n(3)\n\n(c) With reference to the model, interpret the significance of the value 1.15 in the equation.\n\n(1)\n\nAssuming that each item is sold on the day it is made,\n\n(d) find the least number of loaves of bread that must be made on any given day for the business to make a profit that day.\n\n(2)",
+    "figures": [],
+    "answer": "(b) shown; (c) each extra item made costs £1.15; (d) 306",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses cost = income − profit: y = 1000 − 165 = 835 at x = 500",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) y = 400 + 90 = 490 at x = 200; finds the gradient",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(b) y = 1.15x + 260",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) The cost of making each extra item is £1.15",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) 2x > 1.15x + 260 ⇒ x > 305.88",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 306",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Costs: £835 and £490",
+     "k = 345/300 = 1.15",
+     "Break even at x = 305.882",
+     "Least number 306"
+    ],
+    "common_errors": [
+     "Using profit as cost",
+     "Rounding 305.88 down",
+     "Interpreting k as the price"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q07_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q07",
+     "code_result": "(b) shown; (c) each extra item made costs £1.15; (d) 306",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) shown: y=835 at 500, 490 at 200; k=1.15,c=260. (c) 1.15 = variable cost (pounds) per loaf. (d) 306 loaves",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q08_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_SEQ_4.3",
+   "EDX_MATH_PURE_SEQ_4.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "sequences and series (infinite geometric)",
+  "method_summary": "First term at r = s; a/(1 − r).",
+  "original_answer": "2.5",
+  "number_profile": {
+   "answer": "non-integer fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new series",
+    "command_word": "Find",
+    "question_text": "(i) Find the value of\n\n∑ from r = 3 to ∞ of 10 × (1/3)ʳ\n\n(3)",
+    "figures": [],
+    "answer": "5/9",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "First term 10(1/3)^3 = 10/27",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses a/(1 − r) with r = 1/3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "5/9 o.e.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = 10/27",
+     "S∞ = 10/27/(1 − 1/3) = 5/9"
+    ],
+    "common_errors": [
+     "Taking the first term with r = 1",
+     "Using S∞ from r = 0 and not subtracting"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q08_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q08a",
+     "code_result": "5/9",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 5/9",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new series",
+    "command_word": "Find",
+    "question_text": "(i) Find the value of\n\n∑ from r = 2 to ∞ of 12 × (2/5)ʳ\n\n(3)",
+    "figures": [],
+    "answer": "16/5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "First term 12(2/5)^2 = 48/25",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses a/(1 − r) with r = 2/5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "16/5 o.e.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = 48/25",
+     "S∞ = 48/25/(1 − 2/5) = 16/5"
+    ],
+    "common_errors": [
+     "Taking the first term with r = 1",
+     "Using S∞ from r = 0 and not subtracting"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q08_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q08a",
+     "code_result": "16/5",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 16/5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new series",
+    "command_word": "Find",
+    "question_text": "(i) Find the value of\n\n∑ from r = 5 to ∞ of 24 × (1/2)ʳ\n\n(3)",
+    "figures": [],
+    "answer": "3/2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "First term 24(1/2)^5 = 3/4",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses a/(1 − r) with r = 1/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "3/2 o.e.",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = 3/4",
+     "S∞ = 3/4/(1 − 1/2) = 3/2"
+    ],
+    "common_errors": [
+     "Taking the first term with r = 1",
+     "Using S∞ from r = 0 and not subtracting"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q08_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q08a",
+     "code_result": "3/2",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 3/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q08_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_SEQ_4.3",
+   "EDX_MATH_PURE_EXP_6.3",
+   "EDX_MATH_PURE_EXP_6.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "sequences and series (telescoping logs)",
+  "method_summary": "Log law, terms cancel.",
+  "original_answer": "2",
+  "number_profile": {
+   "answer": "given integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new log sum",
+    "command_word": "Show that",
+    "question_text": "(ii) Show that\n\n∑ from n = 1 to 26 of log3((n + 1)/n)\n\n= 3\n\n(3)",
+    "figures": [],
+    "answer": "3 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writes out terms or uses log(a/b) = log a − log b",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Shows the cancelling (telescoping): log 27 − log 1",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "log_3(27/1) = log_3 27 = 3",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Terms cancel leaving log_3(27/1)",
+     "= log_3 27 = 3"
+    ],
+    "common_errors": [
+     "Adding the logs of the numerators only",
+     "No evidence of cancelling"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q08_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q08b",
+     "code_result": "3 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(ii) sum=log3(prod (n+1)/n)=log3(27)=3",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new log sum",
+    "command_word": "Show that",
+    "question_text": "(ii) Show that\n\n∑ from n = 1 to 30 of log2((n + 2)/(n + 1))\n\n= 4\n\n(3)",
+    "figures": [],
+    "answer": "4 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writes out terms or uses log(a/b) = log a − log b",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Shows the cancelling (telescoping): log 32 − log 2",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "log_2(32/2) = log_2 16 = 4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Terms cancel leaving log_2(32/2)",
+     "= log_2 16 = 4"
+    ],
+    "common_errors": [
+     "Adding the logs of the numerators only",
+     "No evidence of cancelling"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q08_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q08b",
+     "code_result": "4 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(ii) product telescopes to 32/2=16; log2 16=4",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new log sum",
+    "command_word": "Show that",
+    "question_text": "(ii) Show that\n\n∑ from n = 1 to 93 of log2((n + 3)/(n + 2))\n\n= 5\n\n(3)",
+    "figures": [],
+    "answer": "5 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writes out terms or uses log(a/b) = log a − log b",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Shows the cancelling (telescoping): log 96 − log 3",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "log_2(96/3) = log_2 32 = 5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Terms cancel leaving log_2(96/3)",
+     "= log_2 32 = 5"
+    ],
+    "common_errors": [
+     "Adding the logs of the numerators only",
+     "No evidence of cancelling"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q08_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q08b",
+     "code_result": "5 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(ii) product telescopes to 96/3=32; log2 32=5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q09_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_COORD_3.1",
+   "EDX_MATH_PURE_EXP_6.4",
+   "EDX_MATH_PURE_EXP_6.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (logarithmic graphs)",
+  "method_summary": "log d = log k + n log V is linear; intercept gives k.",
+  "original_answer": "k = 10^(−1.77) ≈ 0.017",
+  "number_profile": {
+   "answer": "explanation with k"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Explain",
+    "question_text": "A research engineer is testing the braking system of a car in wet conditions.\n\nThe engineer records the braking distance, d metres, when the brakes are applied from a speed of V km h⁻¹.\n\nA graph of log₁₀ d against log₁₀ V is a straight line which crosses the vertical axis at −1.52\n\n(a) Explain how this graph would lead the engineer to believe that the braking distance should be modelled by the formula\n\nd = kVⁿ   where k and n are constants\n\nwith k ≈ 0.03\n\n(3)",
+    "figures": [],
+    "answer": "log₁₀ d = n log₁₀ V + log₁₀ k is a straight line with gradient n and intercept log₁₀ k = −1.52, so k = 10^(−1.52) ≈ 0.03",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writes log₁₀ d = m log₁₀ V + c (straight line) or takes logs of d = kVⁿ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₁₀ d = log₁₀ k + n log₁₀ V, so the straight line gives d = kVⁿ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₁₀ k = −1.52 ⇒ k = 10^(−1.52) ≈ 0.03",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Take logs of d = kVⁿ",
+     "Compare with y = mx + c",
+     "k = 10^(−1.52)"
+    ],
+    "common_errors": [
+     "Saying n is the intercept",
+     "Not connecting the straight line to the model"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q09_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q09a",
+     "code_result": "log₁₀ d = n log₁₀ V + log₁₀ k is a straight line with gradient n and intercept log₁₀ k = −1.52, so k = 10^(−1.52) ≈ 0.03",
+     "number_profile_match": true,
+     "blind_solve_answer": "log d = n log V + log k is a straight line with gradient n; intercept log k=-1.52 so k=10^-1.52=0.0302 approx 0.03; so d=kV^n",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Explain",
+    "question_text": "A research engineer is testing the braking system of a car in wet conditions.\n\nThe engineer records the braking distance, d metres, when the brakes are applied from a speed of V km h⁻¹.\n\nA graph of log₁₀ d against log₁₀ V is a straight line which crosses the vertical axis at −1.92\n\n(a) Explain how this graph would lead the engineer to believe that the braking distance should be modelled by the formula\n\nd = kVⁿ   where k and n are constants\n\nwith k ≈ 0.012\n\n(3)",
+    "figures": [],
+    "answer": "log₁₀ d = n log₁₀ V + log₁₀ k is a straight line with gradient n and intercept log₁₀ k = −1.92, so k = 10^(−1.92) ≈ 0.012",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writes log₁₀ d = m log₁₀ V + c (straight line) or takes logs of d = kVⁿ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₁₀ d = log₁₀ k + n log₁₀ V, so the straight line gives d = kVⁿ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₁₀ k = −1.92 ⇒ k = 10^(−1.92) ≈ 0.012",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Take logs of d = kVⁿ",
+     "Compare with y = mx + c",
+     "k = 10^(−1.92)"
+    ],
+    "common_errors": [
+     "Saying n is the intercept",
+     "Not connecting the straight line to the model"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q09_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q09a",
+     "code_result": "log₁₀ d = n log₁₀ V + log₁₀ k is a straight line with gradient n and intercept log₁₀ k = −1.92, so k = 10^(−1.92) ≈ 0.012",
+     "number_profile_match": true,
+     "blind_solve_answer": "log d = n log V + log k linear, intercept -1.92 gives k=10^-1.92=0.0120 approx 0.012",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Explain",
+    "question_text": "A research engineer is testing the braking system of a car in wet conditions.\n\nThe engineer records the braking distance, d metres, when the brakes are applied from a speed of V km h⁻¹.\n\nA graph of log₁₀ d against log₁₀ V is a straight line which crosses the vertical axis at −1.62\n\n(a) Explain how this graph would lead the engineer to believe that the braking distance should be modelled by the formula\n\nd = kVⁿ   where k and n are constants\n\nwith k ≈ 0.024\n\n(3)",
+    "figures": [],
+    "answer": "log₁₀ d = n log₁₀ V + log₁₀ k is a straight line with gradient n and intercept log₁₀ k = −1.62, so k = 10^(−1.62) ≈ 0.024",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writes log₁₀ d = m log₁₀ V + c (straight line) or takes logs of d = kVⁿ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₁₀ d = log₁₀ k + n log₁₀ V, so the straight line gives d = kVⁿ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₁₀ k = −1.62 ⇒ k = 10^(−1.62) ≈ 0.024",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Take logs of d = kVⁿ",
+     "Compare with y = mx + c",
+     "k = 10^(−1.62)"
+    ],
+    "common_errors": [
+     "Saying n is the intercept",
+     "Not connecting the straight line to the model"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q09_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q09a",
+     "code_result": "log₁₀ d = n log₁₀ V + log₁₀ k is a straight line with gradient n and intercept log₁₀ k = −1.62, so k = 10^(−1.62) ≈ 0.024",
+     "number_profile_match": true,
+     "blind_solve_answer": "log d = n log V + log k linear, intercept -1.62 gives k=10^-1.62=0.0240 approx 0.024",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q09_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.4",
+   "EDX_MATH_PURE_EXP_6.5",
+   "EDX_MATH_PURE_ALG_2.11"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (power law, logs, in context)",
+  "method_summary": "Logs give n; total stopping distance = reaction + braking.",
+  "original_answer": "d = 0.017V^2.08; 98.2 m < 100 m, stops",
+  "number_profile": {
+   "answer": "n 3 s.f.; decision"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data (flipped: cannot stop)",
+    "command_word": null,
+    "question_text": "A research engineer models the braking distance, d metres, of a car in wet conditions from a speed of V km h⁻¹ by d = kVⁿ.\n\nA graph of d against V passes through the point (50, 60).\n\nUsing this information, with k = 0.03\n\n(b) find a complete equation for the model giving the value of n to 3 significant figures.\n\n(3)\n\nSam is driving this car at 70 km h⁻¹ in wet conditions when he notices a large puddle in the road 110 m ahead. It takes him 0.7 seconds to react before applying the brakes.\n\n(c) Use your formula to find out if Sam will be able to stop before reaching the puddle.\n\n(3)",
+    "figures": [],
+    "answer": "(b) d = 0.03V^1.94; (c) reaction 13.6 m + braking 113.9 m = 127.5 m > 110 m, so he cannot stop before the puddle",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Substitutes (50, 60): 60 = 0.03 × 50ⁿ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses logs to find n",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) d = 0.03V^1.94",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Reaction distance: 70/3.6 × 0.7 = 13.61 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Braking distance 0.03 × 70^1.94 = 113.9 m, and adds",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Total 127.5 m (or awrt 129.0 m using unrounded n) > 110 m, so he will not stop in time",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "n = log(60/0.03)/log 50 = 1.9430",
+     "Reaction: 13.61 m",
+     "Braking: 113.92 m",
+     "Total 127.5 m"
+    ],
+    "common_errors": [
+     "Not converting km h⁻¹ to m s⁻¹",
+     "Ignoring the reaction distance",
+     "Using V in m s⁻¹ in the formula"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q09_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q09bc",
+     "code_result": "(b) d = 0.03V^1.94; (c) reaction 13.6 m + braking 113.9 m = 127.5 m > 110 m, so he cannot stop before the puddle",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) d=0.03V^1.94 (n=1.94). (c) braking 115.4 m + thinking 13.6 m = 129 m > 110 m: cannot stop before puddle",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "A research engineer models the braking distance, d metres, of a car in wet conditions from a speed of V km h⁻¹ by d = kVⁿ.\n\nA graph of d against V passes through the point (40, 18).\n\nUsing this information, with k = 0.012\n\n(b) find a complete equation for the model giving the value of n to 3 significant figures.\n\n(3)\n\nSam is driving this car at 80 km h⁻¹ in wet conditions when he notices a large puddle in the road 120 m ahead. It takes him 0.9 seconds to react before applying the brakes.\n\n(c) Use your formula to find out if Sam will be able to stop before reaching the puddle.\n\n(3)",
+    "figures": [],
+    "answer": "(b) d = 0.012V^1.98; (c) reaction 20.0 m + braking 70.4 m = 90.4 m < 120 m, so he can stop before the puddle",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Substitutes (40, 18): 18 = 0.012 × 40ⁿ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses logs to find n",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) d = 0.012V^1.98",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Reaction distance: 80/3.6 × 0.9 = 20.00 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Braking distance 0.012 × 80^1.98 = 70.4 m, and adds",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Total 90.4 m (or awrt 91.1 m using unrounded n) < 120 m, so he will stop in time",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "n = log(18/0.012)/log 40 = 1.9825",
+     "Reaction: 20.00 m",
+     "Braking: 70.36 m",
+     "Total 90.4 m"
+    ],
+    "common_errors": [
+     "Not converting km h⁻¹ to m s⁻¹",
+     "Ignoring the reaction distance",
+     "Using V in m s⁻¹ in the formula"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q09_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q09bc",
+     "code_result": "(b) d = 0.012V^1.98; (c) reaction 20.0 m + braking 70.4 m = 90.4 m < 120 m, so he can stop before the puddle",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) d=0.012V^1.98 (n=1.98). (c) braking 71.1 m + thinking 20 m = 91.1 m < 120 m: can stop",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "A research engineer models the braking distance, d metres, of a car in wet conditions from a speed of V km h⁻¹ by d = kVⁿ.\n\nA graph of d against V passes through the point (30, 22).\n\nUsing this information, with k = 0.024\n\n(b) find a complete equation for the model giving the value of n to 3 significant figures.\n\n(3)\n\nSam is driving this car at 50 km h⁻¹ in wet conditions when he notices a large puddle in the road 80 m ahead. It takes him 1.0 seconds to react before applying the brakes.\n\n(c) Use your formula to find out if Sam will be able to stop before reaching the puddle.\n\n(3)",
+    "figures": [],
+    "answer": "(b) d = 0.024V^2.01; (c) reaction 13.9 m + braking 62.4 m = 76.3 m < 80 m, so he can stop before the puddle",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Substitutes (30, 22): 22 = 0.024 × 30ⁿ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses logs to find n",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) d = 0.024V^2.01",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Reaction distance: 50/3.6 × 1.0 = 13.89 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Braking distance 0.024 × 50^2.01 = 62.4 m, and adds",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Total 76.3 m (or awrt 75.2 m using unrounded n) < 80 m, so he will stop in time",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "n = log(22/0.024)/log 30 = 2.0054",
+     "Reaction: 13.89 m",
+     "Braking: 62.39 m",
+     "Total 76.3 m"
+    ],
+    "common_errors": [
+     "Not converting km h⁻¹ to m s⁻¹",
+     "Ignoring the reaction distance",
+     "Using V in m s⁻¹ in the formula"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q09_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q09bc",
+     "code_result": "(b) d = 0.024V^2.01; (c) reaction 13.9 m + braking 62.4 m = 76.3 m < 80 m, so he can stop before the puddle",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) d=0.024V^2.01 (n=2.01). (c) braking 61.3 m + thinking 13.9 m = 75.2 m < 80 m: can stop",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q10_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_VEC_10.1",
+   "EDX_MATH_PURE_VEC_10.3",
+   "EDX_MATH_PURE_VEC_10.4",
+   "EDX_MATH_PURE_VEC_10.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "vectors (proof of a ratio)",
+  "method_summary": "Express CM, write ON = OC + λCM, a-coefficient zero.",
+  "original_answer": "ON : NB = 2 : 1",
+  "number_profile": {
+   "answer": "ratio"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "[Figure 7: triangle OAB with C on OA extended, M on AB, and line CM meeting OB at N]\n\nFigure 7 shows a sketch of triangle OAB.\n\nThe point C is such that OC→ = 3OA→.\n\nThe point M is the midpoint of AB.\n\nThe straight line through C and M cuts OB at the point N.\n\nGiven OA→ = a and OB→ = b\n\n(a) Find CM→ in terms of a and b\n\n(2)\n\n(b) Show that ON→ = (3 − 5/2λ)a + 1/2λb, where λ is a scalar constant.\n\n(2)\n\n(c) Hence prove that ON : NB = 3 : 2\n\n(2)",
+    "figures": [
+     {
+      "type": "triangle_vectors",
+      "OC": "3a",
+      "M": "the midpoint of AB"
+     }
+    ],
+    "answer": "(a) CM = −(5/2)a + (1/2)b; (b) shown; (c) λ = 6/5, ON = (3/5)b, so ON : NB = 3 : 2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) CM = CO + OM with OM = (1/2)a + (1/2)b",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) CM = −(5/2)a + (1/2)b (simplified)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) ON = OC + λCM",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(b) ON = (3 − 5/2λ)a + 1/2λb",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) N lies on OB so the a coefficient is 0: λ = 6/5",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(c) ON = (3/5)b, NB = (2/5)b, so ON : NB = 3 : 2",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "OM = (1/2)a + (1/2)b",
+     "CM = −(5/2)a + (1/2)b",
+     "λ = 6/5",
+     "ON = (3/5)b"
+    ],
+    "common_errors": [
+     "Using OC = a",
+     "Direction errors (MC instead of CM)"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q10_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q10",
+     "code_result": "(a) CM = −(5/2)a + (1/2)b; (b) shown; (c) λ = 6/5, ON = (3/5)b, so ON : NB = 3 : 2",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) CM=-5/2 a+1/2 b. (b) ON=3a+lambda CM. (c) a-coefficient 0 -> lambda=6/5, ON=3/5 b so ON:NB=3:2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "[Figure 7: triangle OAB with C on OA extended, M on AB, and line CM meeting OB at N]\n\nFigure 7 shows a sketch of triangle OAB.\n\nThe point C is such that OC→ = 2OA→.\n\nThe point M is the point on AB such that AM : MB = 1 : 2.\n\nThe straight line through C and M cuts OB at the point N.\n\nGiven OA→ = a and OB→ = b\n\n(a) Find CM→ in terms of a and b\n\n(2)\n\n(b) Show that ON→ = (2 − 4/3λ)a + 1/3λb, where λ is a scalar constant.\n\n(2)\n\n(c) Hence prove that ON : NB = 1 : 1\n\n(2)",
+    "figures": [
+     {
+      "type": "triangle_vectors",
+      "OC": "2a",
+      "M": "the point on AB such that AM : MB = 1 : 2"
+     }
+    ],
+    "answer": "(a) CM = −(4/3)a + (1/3)b; (b) shown; (c) λ = 3/2, ON = (1/2)b, so ON : NB = 1 : 1",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) CM = CO + OM with OM = (2/3)a + (1/3)b",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) CM = −(4/3)a + (1/3)b (simplified)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) ON = OC + λCM",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(b) ON = (2 − 4/3λ)a + 1/3λb",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) N lies on OB so the a coefficient is 0: λ = 3/2",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(c) ON = (1/2)b, NB = (1/2)b, so ON : NB = 1 : 1",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "OM = (2/3)a + (1/3)b",
+     "CM = −(4/3)a + (1/3)b",
+     "λ = 3/2",
+     "ON = (1/2)b"
+    ],
+    "common_errors": [
+     "Using OC = a",
+     "Direction errors (MC instead of CM)"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q10_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q10",
+     "code_result": "(a) CM = −(4/3)a + (1/3)b; (b) shown; (c) λ = 3/2, ON = (1/2)b, so ON : NB = 1 : 1",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) CM=-4/3 a+1/3 b. (b) ON=2a+lambda CM. (c) lambda=3/2, ON=1/2 b so 1:1",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "[Figure 7: triangle OAB with C on OA extended, M on AB, and line CM meeting OB at N]\n\nFigure 7 shows a sketch of triangle OAB.\n\nThe point C is such that OC→ = (3/2)OA→.\n\nThe point M is the midpoint of AB.\n\nThe straight line through C and M cuts OB at the point N.\n\nGiven OA→ = a and OB→ = b\n\n(a) Find CM→ in terms of a and b\n\n(2)\n\n(b) Show that ON→ = (3/2 − λ)a + 1/2λb, where λ is a scalar constant.\n\n(2)\n\n(c) Hence prove that ON : NB = 3 : 1\n\n(2)",
+    "figures": [
+     {
+      "type": "triangle_vectors",
+      "OC": "3/2a",
+      "M": "the midpoint of AB"
+     }
+    ],
+    "answer": "(a) CM = −a + (1/2)b; (b) shown; (c) λ = 3/2, ON = (3/4)b, so ON : NB = 3 : 1",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) CM = CO + OM with OM = (1/2)a + (1/2)b",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) CM = −a + (1/2)b (simplified)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) ON = OC + λCM",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(b) ON = (3/2 − 1λ)a + 1/2λb",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) N lies on OB so the a coefficient is 0: λ = 3/2",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(c) ON = (3/4)b, NB = (1/4)b, so ON : NB = 3 : 1",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "OM = (1/2)a + (1/2)b",
+     "CM = −1a + (1/2)b",
+     "λ = 3/2",
+     "ON = (3/4)b"
+    ],
+    "common_errors": [
+     "Using OC = a",
+     "Direction errors (MC instead of CM)"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q10_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q10",
+     "code_result": "(a) CM = −a + (1/2)b; (b) shown; (c) λ = 3/2, ON = (3/4)b, so ON : NB = 3 : 1",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) CM=-a+1/2 b. (b) ON=3/2 a+lambda CM=(3/2-lambda)a+1/2 lambda b. (c) lambda=3/2, ON=3/4 b so 3:1",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q11_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.4",
+   "EDX_MATH_PURE_DIFF_7.3",
+   "EDX_MATH_PURE_DIFF_7.4",
+   "EDX_MATH_PURE_DIFF_7.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "calculus (logarithmic differentiation)",
+  "method_summary": "Take logs, differentiate implicitly, set to zero.",
+  "original_answer": "x = e⁻¹",
+  "number_profile": {
+   "answer": "exact in e"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new curve",
+    "command_word": "Find",
+    "question_text": "[Figure 8: sketch of the curve C with equation y = (2x)ˣ, x > 0]\n\nFigure 8 shows a sketch of the curve C with equation y = (2x)ˣ, x > 0\n\n(a) Find, by firstly taking logarithms, the x coordinate of the turning point of C.\n(Solutions based entirely on graphical or numerical methods are not acceptable.)\n\n(5)",
+    "figures": [],
+    "answer": "x = 1/(2e) (≈ 0.184)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "ln y = x ln(2x)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Differentiates implicitly: (1/y) dy/dx = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(1/y) dy/dx = ln(2x) + 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Sets dy/dx = 0: ln(2x) = −1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = (1/2)e⁻¹ = awrt 0.184",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "ln y = x ln(2x)",
+     "dy/dx = y(ln(2x) + 1)",
+     "ln(2x) = −1 ⇒ x = 0.1839"
+    ],
+    "common_errors": [
+     "Differentiating xˣ as x·x^(x−1)",
+     "Forgetting the + 1 from the product rule"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11a",
+     "code_result": "x = 1/(2e) (≈ 0.184)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=1/(2e) approx 0.184",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new curve",
+    "command_word": "Find",
+    "question_text": "[Figure 8: sketch of the curve C with equation y = (3x)ˣ, x > 0]\n\nFigure 8 shows a sketch of the curve C with equation y = (3x)ˣ, x > 0\n\n(a) Find, by firstly taking logarithms, the x coordinate of the turning point of C.\n(Solutions based entirely on graphical or numerical methods are not acceptable.)\n\n(5)",
+    "figures": [],
+    "answer": "x = 1/(3e) (≈ 0.123)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "ln y = x ln(3x)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Differentiates implicitly: (1/y) dy/dx = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(1/y) dy/dx = ln(3x) + 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Sets dy/dx = 0: ln(3x) = −1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = (1/3)e⁻¹ = awrt 0.123",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "ln y = x ln(3x)",
+     "dy/dx = y(ln(3x) + 1)",
+     "ln(3x) = −1 ⇒ x = 0.1226"
+    ],
+    "common_errors": [
+     "Differentiating xˣ as x·x^(x−1)",
+     "Forgetting the + 1 from the product rule"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11a",
+     "code_result": "x = 1/(3e) (≈ 0.123)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=1/(3e) approx 0.123",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new curve",
+    "command_word": "Find",
+    "question_text": "[Figure 8: sketch of the curve C with equation y = (x/2)ˣ, x > 0]\n\nFigure 8 shows a sketch of the curve C with equation y = (x/2)ˣ, x > 0\n\n(a) Find, by firstly taking logarithms, the x coordinate of the turning point of C.\n(Solutions based entirely on graphical or numerical methods are not acceptable.)\n\n(5)",
+    "figures": [],
+    "answer": "x = 2/e (≈ 0.736)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "ln y = x ln(x/2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Differentiates implicitly: (1/y) dy/dx = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(1/y) dy/dx = ln(x/2) + 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Sets dy/dx = 0: ln(x/2) = −1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 2e⁻¹ = awrt 0.736",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "ln y = x ln(x/2)",
+     "dy/dx = y(ln(x/2) + 1)",
+     "ln(x/2) = −1 ⇒ x = 0.7358"
+    ],
+    "common_errors": [
+     "Differentiating xˣ as x·x^(x−1)",
+     "Forgetting the + 1 from the product rule"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11a",
+     "code_result": "x = 2/e (≈ 0.736)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=2/e approx 0.736",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q11_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_NUM_9.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "numerical methods (sign change)",
+  "method_summary": "Sign change and continuity.",
+  "original_answer": "1.5 < α < 1.6",
+  "number_profile": {
+   "answer": "interval"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new curve",
+    "command_word": "Show that",
+    "question_text": "The curve C has equation y = (2x)ˣ, x > 0\n\nThe point P(α, 3) lies on C.\n\n(b) Show that 1.2 < α < 1.3\n\n(2)",
+    "figures": [],
+    "answer": "f(1.2) = −0.141 < 0, f(1.3) = 0.463 > 0, change of sign and continuous so 1.2 < α < 1.3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Attempts (2x)ˣ − 3 (or compares with 3) at x = 1.2 and x = 1.3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Values −0.14 and 0.46, sign change, continuity and conclusion",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(x) = (2x)ˣ − 3",
+     "Sign change"
+    ],
+    "common_errors": [
+     "No mention of continuity"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11b",
+     "code_result": "f(1.2) = −0.141 < 0, f(1.3) = 0.463 > 0, change of sign and continuous so 1.2 < α < 1.3",
+     "number_profile_match": true,
+     "blind_solve_answer": "f(x)=(2x)^x-3: f(1.2)=-0.14<0, f(1.3)=0.46>0, sign change so root in (1.2,1.3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve",
+    "command_word": "Show that",
+    "question_text": "The curve C has equation y = (3x)ˣ, x > 0\n\nThe point P(α, 4) lies on C.\n\n(b) Show that 1.1 < α < 1.2\n\n(2)",
+    "figures": [],
+    "answer": "f(1.1) = −0.282 < 0, f(1.2) = 0.651 > 0, change of sign and continuous so 1.1 < α < 1.2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Attempts (3x)ˣ − 4 (or compares with 4) at x = 1.1 and x = 1.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Values −0.28 and 0.65, sign change, continuity and conclusion",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(x) = (3x)ˣ − 4",
+     "Sign change"
+    ],
+    "common_errors": [
+     "No mention of continuity"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11b",
+     "code_result": "f(1.1) = −0.282 < 0, f(1.2) = 0.651 > 0, change of sign and continuous so 1.1 < α < 1.2",
+     "number_profile_match": true,
+     "blind_solve_answer": "f=(3x)^x-4: f(1.1)=-0.28, f(1.2)=0.65: sign change",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve",
+    "command_word": "Show that",
+    "question_text": "The curve C has equation y = (x/2)ˣ, x > 0\n\nThe point P(α, 2) lies on C.\n\n(b) Show that 2.6 < α < 2.7\n\n(2)",
+    "figures": [],
+    "answer": "f(2.6) = −0.022 < 0, f(2.7) = 0.249 > 0, change of sign and continuous so 2.6 < α < 2.7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Attempts (x/2)ˣ − 2 (or compares with 2) at x = 2.6 and x = 2.7",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Values −0.02 and 0.25, sign change, continuity and conclusion",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(x) = (x/2)ˣ − 2",
+     "Sign change"
+    ],
+    "common_errors": [
+     "No mention of continuity"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11b",
+     "code_result": "f(2.6) = −0.022 < 0, f(2.7) = 0.249 > 0, change of sign and continuous so 2.6 < α < 2.7",
+     "number_profile_match": true,
+     "blind_solve_answer": "f=(x/2)^x-2: f(2.6)=-0.022, f(2.7)=0.249: sign change",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q11_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_NUM_9.2",
+   "EDX_MATH_PURE_SEQ_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "numerical methods (iteration behaviour)",
+  "method_summary": "Iterate; describe the pattern.",
+  "original_answer": "x₄; oscillates between 1 and 2",
+  "number_profile": {
+   "answer": "3 d.p.; description"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new curve",
+    "command_word": null,
+    "question_text": "The point P(α, 3) lies on the curve y = (2x)ˣ.\n\nA possible iteration formula that could be used in an attempt to find α is\n\nxₙ₊₁ = (3/2)(2xₙ)^(1 − xₙ)\n\nUsing this formula with x₁ = 1.5\n\n(c) find x₄ to 3 decimal places,\n\n(2)\n\n(d) describe the long-term behaviour of xₙ\n\n(2)",
+    "figures": [],
+    "answer": "(c) x₄ = 0.730; (d) it oscillates, settling into a period-2 pattern between about 0.68 and 1.66, so it does not converge to α",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses the formula: x₂ = 0.8660",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) x₄ = 0.730",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Oscillates / fluctuates / does not converge",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Fully correct description, eg it oscillates, settling into a period-2 pattern between about 0.68 and 1.66, so it does not converge to α",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x₂ = 0.8660",
+     "x₃ = 1.6146",
+     "x₄ = 0.7298"
+    ],
+    "common_errors": [
+     "Calculator in degrees mode is irrelevant here, but rounding early changes x₄",
+     "Saying it converges"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11cd",
+     "code_result": "(c) x₄ = 0.730; (d) it oscillates, settling into a period-2 pattern between about 0.68 and 1.66, so it does not converge to α",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) x4=0.730 (x2=0.866,x3=1.615). (d) does not converge: oscillates (period-2 cycle) between about 0.684 and 1.656",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve",
+    "command_word": null,
+    "question_text": "The point P(α, 4) lies on the curve y = (3x)ˣ.\n\nA possible iteration formula that could be used in an attempt to find α is\n\nxₙ₊₁ = (4/3)(3xₙ)^(1 − xₙ)\n\nUsing this formula with x₁ = 1.5\n\n(c) find x₄ to 3 decimal places,\n\n(2)\n\n(d) describe the long-term behaviour of xₙ\n\n(2)",
+    "figures": [],
+    "answer": "(c) x₄ = 0.437; (d) it oscillates (goes up and down) and does not converge to α ≈ 1.133",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses the formula: x₂ = 0.6285",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) x₄ = 0.437",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Oscillates / fluctuates / does not converge",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Fully correct description, eg it oscillates (goes up and down) and does not converge to α ≈ 1.133",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x₂ = 0.6285",
+     "x₃ = 1.6876",
+     "x₄ = 0.4372"
+    ],
+    "common_errors": [
+     "Calculator in degrees mode is irrelevant here, but rounding early changes x₄",
+     "Saying it converges"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11cd",
+     "code_result": "(c) x₄ = 0.437; (d) it oscillates (goes up and down) and does not converge to α ≈ 1.133",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) x4=0.437 (x2=0.629,x3=1.688). (d) does not converge to alpha: oscillates between values about 0.45-0.5 and 1.6 (slowly drifting two-cycle)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new curve",
+    "command_word": null,
+    "question_text": "The point P(α, 2) lies on the curve y = (x/2)ˣ.\n\nA possible iteration formula that could be used in an attempt to find α is\n\nxₙ₊₁ = 4(xₙ/2)^(1 − xₙ)\n\nUsing this formula with x₁ = 2.5\n\n(c) find x₄ to 3 decimal places,\n\n(2)\n\n(d) describe the long-term behaviour of xₙ\n\n(2)",
+    "figures": [],
+    "answer": "(c) x₄ = 3.893; (d) it oscillates (goes up and down) and does not converge to α ≈ 2.609",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses the formula: x₂ = 2.8622",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) x₄ = 3.893",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Oscillates / fluctuates / does not converge",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Fully correct description, eg it oscillates (goes up and down) and does not converge to α ≈ 2.609",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x₂ = 2.8622",
+     "x₃ = 2.0520",
+     "x₄ = 3.8934"
+    ],
+    "common_errors": [
+     "Calculator in degrees mode is irrelevant here, but rounding early changes x₄",
+     "Saying it converges"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q11_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q11cd",
+     "code_result": "(c) x₄ = 3.893; (d) it oscillates (goes up and down) and does not converge to α ≈ 2.609",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) x4=3.893 (x2=2.862,x3=2.052). (d) does not converge: values bounce around irregularly (chaotic, between about 0.2 and 4.5), moving away from alpha",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q12_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.4",
+   "EDX_MATH_PURE_TRIG_5.5",
+   "EDX_MATH_PURE_TRIG_5.6",
+   "EDX_MATH_PURE_TRIG_5.8",
+   "EDX_MATH_PURE_TRIG_5.7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "trigonometry (identities and equations)",
+  "method_summary": "Common denominator, compound angle, double angle; then solve.",
+  "original_answer": "2 cot 2θ; 103.3°",
+  "number_profile": {
+   "answer": "1 solution to 1 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new identity",
+    "command_word": null,
+    "question_text": "(a) Prove\n\nsin 3θ/sin θ + cos 3θ/cos θ ≡ 4 cos 2θ,   θ ≠ (90n)°, n ∈ ℤ\n\n(4)\n\n(b) Hence solve, for 0° < θ < 90°, the equation\n\nsin 3θ/sin θ + cos 3θ/cos θ = 3\n\ngiving any solutions to one decimal place.\n\n(3)",
+    "figures": [],
+    "answer": "(a) (sin 3θ cos θ + cos 3θ sin θ)/(sin θ cos θ) = sin 4θ/(½ sin 2θ) = 2 sin 4θ/sin 2θ = 4 cos 2θ; (b) θ = 20.7°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Combines into a single fraction over sin θ cos θ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Recognises the numerator as a compound angle expansion",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(a) Uses sin 2θ = 2 sin θ cos θ (or the compound angle formula) to simplify",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) Complete proof: 4 cos 2θ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses the identity: 4 cos 2θ = 3",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(b) cos 2θ = 3/4, applies the inverse function and finds θ in range",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) θ = awrt 20.7° only",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(sin 3θ cos θ + cos 3θ sin θ)/(sin θ cos θ) = sin 4θ/(½ sin 2θ) = 2 sin 4θ/sin 2θ = 4 cos 2θ",
+     "cos 2θ = 3/4",
+     "θ = 20.7°"
+    ],
+    "common_errors": [
+     "Not combining the fractions first",
+     "Giving extra solutions outside the range",
+     "Not using the identity"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q12_U01_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q12",
+     "code_result": "(a) (sin 3θ cos θ + cos 3θ sin θ)/(sin θ cos θ) = sin 4θ/(½ sin 2θ) = 2 sin 4θ/sin 2θ = 4 cos 2θ; (b) θ = 20.7°",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) combine over sin t cos t: sin4t/(sin t cos t)=2sin4t/sin2t=4cos2t. (b) cos2t=3/4, theta=20.7 deg",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new identity",
+    "command_word": null,
+    "question_text": "(a) Prove\n\ncos 2θ/sin θ + sin 2θ/cos θ ≡ cosec θ,   θ ≠ (90n)°, n ∈ ℤ\n\n(4)\n\n(b) Hence solve, for 90° < θ < 180°, the equation\n\ncos 2θ/sin θ + sin 2θ/cos θ = 3\n\ngiving any solutions to one decimal place.\n\n(3)",
+    "figures": [],
+    "answer": "(a) (cos 2θ cos θ + sin 2θ sin θ)/(sin θ cos θ) = cos θ/(sin θ cos θ) = 1/sin θ = cosec θ; (b) θ = 160.5°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Combines into a single fraction over sin θ cos θ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Recognises the numerator as a compound angle expansion",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(a) Uses sin 2θ = 2 sin θ cos θ (or the compound angle formula) to simplify",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) Complete proof: cosec θ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses the identity: cosec θ = 3",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(b) sin θ = 1/3, applies the inverse function and finds θ in range",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) θ = awrt 160.5° only",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(cos 2θ cos θ + sin 2θ sin θ)/(sin θ cos θ) = cos θ/(sin θ cos θ) = 1/sin θ = cosec θ",
+     "sin θ = 1/3",
+     "θ = 160.5°"
+    ],
+    "common_errors": [
+     "Not combining the fractions first",
+     "Giving extra solutions outside the range",
+     "Not using the identity"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q12_U01_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q12",
+     "code_result": "(a) (cos 2θ cos θ + sin 2θ sin θ)/(sin θ cos θ) = cos θ/(sin θ cos θ) = 1/sin θ = cosec θ; (b) θ = 160.5°",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) numerator cos(2t-t)=cos t, so cosec t. (b) sin t=1/3, theta=160.5 deg",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new identity",
+    "command_word": null,
+    "question_text": "(a) Prove\n\nsin 2θ/sin θ − cos 2θ/cos θ ≡ sec θ,   θ ≠ (90n)°, n ∈ ℤ\n\n(4)\n\n(b) Hence solve, for 90° < θ < 180°, the equation\n\nsin 2θ/sin θ − cos 2θ/cos θ = −4\n\ngiving any solutions to one decimal place.\n\n(3)",
+    "figures": [],
+    "answer": "(a) (sin 2θ cos θ − cos 2θ sin θ)/(sin θ cos θ) = sin θ/(sin θ cos θ) = sec θ; (b) θ = 104.5°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Combines into a single fraction over sin θ cos θ",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Recognises the numerator as a compound angle expansion",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(a) Uses sin 2θ = 2 sin θ cos θ (or the compound angle formula) to simplify",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) Complete proof: sec θ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses the identity: sec θ = −4",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(b) cos θ = −1/4, applies the inverse function and finds θ in range",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) θ = awrt 104.5° only",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(sin 2θ cos θ − cos 2θ sin θ)/(sin θ cos θ) = sin θ/(sin θ cos θ) = sec θ",
+     "cos θ = −1/4",
+     "θ = 104.5°"
+    ],
+    "common_errors": [
+     "Not combining the fractions first",
+     "Giving extra solutions outside the range",
+     "Not using the identity"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q12_U01_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q12",
+     "code_result": "(a) (sin 2θ cos θ − cos 2θ sin θ)/(sin θ cos θ) = sin θ/(sin θ cos θ) = sec θ; (b) θ = 104.5°",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) numerator sin(2t-t)=sin t, so sec t. (b) cos t=-1/4, theta=104.5 deg",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q13_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.4",
+   "EDX_MATH_PURE_ALG_2.11"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (surface area with a volume constraint)",
+  "method_summary": "Use the volume to eliminate h.",
+  "original_answer": "12/r + (5/3)πr²",
+  "number_profile": {
+   "answer": "given"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new volume",
+    "command_word": "Show that",
+    "question_text": "[Figure 9: a water tank modelled as a hollow cylinder of radius r m and height h m, closed at one end, with a hemispherical shell of radius r m at the other end]\n\n[A sphere of radius r has volume (4/3)πr³ and surface area 4πr²]\n\nA manufacturer produces a water tank.\n\nThe water tank is modelled in the shape of a hollow circular cylinder closed at one end with a hemispherical shell at the other end as shown in Figure 9.\n\nThe walls of the water tank are assumed to have negligible thickness.\n\nThe cylinder has radius r metres and height h metres and the hemisphere has radius r metres.\n\nThe volume of the water tank is 10 m³.\n\n(a) Show that, according to the model, the surface area of the water tank, in m², is given by\n\n20/r + (5/3)πr²\n\n(4)",
+    "figures": [],
+    "answer": "20/r + (5/3)πr²",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States or uses 10 = πr²h + (2/3)πr³",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Makes h (or πrh) the subject and substitutes into the surface area",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Surface area = πr² + 2πrh + 2πr²",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "A = 20/r + (5/3)πr² with no errors",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "πr²h = 10 − (2/3)πr³",
+     "A = 3πr² + 2πrh",
+     "= 20/r + (5/3)πr²"
+    ],
+    "common_errors": [
+     "Missing the flat end",
+     "Using the full sphere surface area"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q13_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q13a",
+     "code_result": "20/r + (5/3)πr²",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown. V=pi r^2 h+2/3 pi r^3=10; A=pi r^2+2 pi r h+2 pi r^2 (closed base, curved, hemisphere); 2 pi r h=20/r-4/3 pi r^2; A=20/r+5/3 pi r^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new volume",
+    "command_word": "Show that",
+    "question_text": "[Figure 9: a fuel tank modelled as a hollow cylinder of radius r m and height h m, closed at one end, with a hemispherical shell of radius r m at the other end]\n\n[A sphere of radius r has volume (4/3)πr³ and surface area 4πr²]\n\nA manufacturer produces a fuel tank.\n\nThe fuel tank is modelled in the shape of a hollow circular cylinder closed at one end with a hemispherical shell at the other end as shown in Figure 9.\n\nThe walls of the fuel tank are assumed to have negligible thickness.\n\nThe cylinder has radius r metres and height h metres and the hemisphere has radius r metres.\n\nThe volume of the fuel tank is 4 m³.\n\n(a) Show that, according to the model, the surface area of the fuel tank, in m², is given by\n\n8/r + (5/3)πr²\n\n(4)",
+    "figures": [],
+    "answer": "8/r + (5/3)πr²",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States or uses 4 = πr²h + (2/3)πr³",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Makes h (or πrh) the subject and substitutes into the surface area",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Surface area = πr² + 2πrh + 2πr²",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "A = 8/r + (5/3)πr² with no errors",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "πr²h = 4 − (2/3)πr³",
+     "A = 3πr² + 2πrh",
+     "= 8/r + (5/3)πr²"
+    ],
+    "common_errors": [
+     "Missing the flat end",
+     "Using the full sphere surface area"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q13_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q13a",
+     "code_result": "8/r + (5/3)πr²",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown similarly with V=4: 2 pi r h=8/r-4/3 pi r^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new volume",
+    "command_word": "Show that",
+    "question_text": "[Figure 9: a grain silo modelled as a hollow cylinder of radius r m and height h m, closed at one end, with a hemispherical shell of radius r m at the other end]\n\n[A sphere of radius r has volume (4/3)πr³ and surface area 4πr²]\n\nA manufacturer produces a grain silo.\n\nThe grain silo is modelled in the shape of a hollow circular cylinder closed at one end with a hemispherical shell at the other end as shown in Figure 9.\n\nThe walls of the grain silo are assumed to have negligible thickness.\n\nThe cylinder has radius r metres and height h metres and the hemisphere has radius r metres.\n\nThe volume of the grain silo is 15 m³.\n\n(a) Show that, according to the model, the surface area of the grain silo, in m², is given by\n\n30/r + (5/3)πr²\n\n(4)",
+    "figures": [],
+    "answer": "30/r + (5/3)πr²",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States or uses 15 = πr²h + (2/3)πr³",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Makes h (or πrh) the subject and substitutes into the surface area",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Surface area = πr² + 2πrh + 2πr²",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "A = 30/r + (5/3)πr² with no errors",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "πr²h = 15 − (2/3)πr³",
+     "A = 3πr² + 2πrh",
+     "= 30/r + (5/3)πr²"
+    ],
+    "common_errors": [
+     "Missing the flat end",
+     "Using the full sphere surface area"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q13_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q13a",
+     "code_result": "30/r + (5/3)πr²",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown similarly with V=15: 2 pi r h=30/r-4/3 pi r^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q13_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_DIFF_7.2",
+   "EDX_MATH_PURE_DIFF_7.3",
+   "EDX_MATH_PURE_ALG_2.11"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "calculus (optimisation)",
+  "method_summary": "dA/dr = 0, solve; substitute.",
+  "original_answer": "r = 1.05; 17 m²",
+  "number_profile": {
+   "answer": "3 s.f.; nearest integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new volume",
+    "command_word": null,
+    "question_text": "The surface area, A m², of a water tank of radius r m is modelled by\n\nA = 20/r + (5/3)πr²\n\nThe manufacturer needs to minimise the surface area of the water tank.\n\n(b) Use calculus to find the radius of the water tank for which the surface area is a minimum.\n\n(4)\n\n(c) Calculate the minimum surface area of the water tank, giving your answer to the nearest integer.\n\n(2)",
+    "figures": [],
+    "answer": "(b) r = 1.24 m; (c) 24 m²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Differentiates: dA/dr = −20r⁻² + (10/3)πr",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Correct derivative",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Sets dA/dr = 0 and solves: r³ = 6/π",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) r = awrt 1.24 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Substitutes their r into A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 24 m²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "dA/dr = −20/r² + (10/3)πr = 0",
+     "r³ = 30/(5π)",
+     "r = 1.2407",
+     "A = 24.180"
+    ],
+    "common_errors": [
+     "Not checking it is a minimum is fine here, but using a rounded r early changes A",
+     "Differentiating 1/r as ln r"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q13_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q13bc",
+     "code_result": "(b) r = 1.24 m; (c) 24 m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) r^3=6/pi, r=1.24 m (min check A''>0). (c) A=24 m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new volume",
+    "command_word": null,
+    "question_text": "The surface area, A m², of a fuel tank of radius r m is modelled by\n\nA = 8/r + (5/3)πr²\n\nThe manufacturer needs to minimise the surface area of the fuel tank.\n\n(b) Use calculus to find the radius of the fuel tank for which the surface area is a minimum.\n\n(4)\n\n(c) Calculate the minimum surface area of the fuel tank, giving your answer to the nearest integer.\n\n(2)",
+    "figures": [],
+    "answer": "(b) r = 0.914 m; (c) 13 m²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Differentiates: dA/dr = −8r⁻² + (10/3)πr",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Correct derivative",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Sets dA/dr = 0 and solves: r³ = 12/5/π",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) r = awrt 0.914 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Substitutes their r into A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 13 m²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "dA/dr = −8/r² + (10/3)πr = 0",
+     "r³ = 12/(5π)",
+     "r = 0.9142",
+     "A = 13.127"
+    ],
+    "common_errors": [
+     "Not checking it is a minimum is fine here, but using a rounded r early changes A",
+     "Differentiating 1/r as ln r"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q13_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q13bc",
+     "code_result": "(b) r = 0.914 m; (c) 13 m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) r^3=12/(5 pi), r=0.914 m. (c) A=13 m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new volume",
+    "command_word": null,
+    "question_text": "The surface area, A m², of a grain silo of radius r m is modelled by\n\nA = 30/r + (5/3)πr²\n\nThe manufacturer needs to minimise the surface area of the grain silo.\n\n(b) Use calculus to find the radius of the grain silo for which the surface area is a minimum.\n\n(4)\n\n(c) Calculate the minimum surface area of the grain silo, giving your answer to the nearest integer.\n\n(2)",
+    "figures": [],
+    "answer": "(b) r = 1.42 m; (c) 32 m²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Differentiates: dA/dr = −30r⁻² + (10/3)πr",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Correct derivative",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Sets dA/dr = 0 and solves: r³ = 9/π",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) r = awrt 1.42 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Substitutes their r into A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 32 m²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "dA/dr = −30/r² + (10/3)πr = 0",
+     "r³ = 45/(5π)",
+     "r = 1.4202",
+     "A = 31.685"
+    ],
+    "common_errors": [
+     "Not checking it is a minimum is fine here, but using a rounded r early changes A",
+     "Differentiating 1/r as ln r"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q13_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q13bc",
+     "code_result": "(b) r = 1.42 m; (c) 32 m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) r^3=9/pi, r=1.42 m. (c) A=32 m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_02_Q14_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 15,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_INT_8.2",
+   "EDX_MATH_PURE_INT_8.5",
+   "EDX_MATH_PURE_INT_8.7",
+   "EDX_MATH_PURE_INT_8.8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "integration and differential equations (substitution, modelling)",
+  "method_summary": "Substitution u = a − √h; separate variables; initial condition.",
+  "original_answer": "0 < h < 16; 75.2 years",
+  "number_profile": {
+   "answer": "given; range; 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new model",
+    "command_word": null,
+    "question_text": "(a) Use the substitution u = 5 − √h to show that\n\n∫ dh/(5 − √h) = −10 ln|5 − √h| − 2√h + k\n\nwhere k is a constant\n\n(6)\n\nA team of scientists is studying a species of slow growing tree.\n\nThe rate of change in height of a tree in this species is modelled by the differential equation\n\ndh/dt = t^0.5(5 − √h)/10\n\nwhere h is the height in metres and t is the time, measured in years, after the tree is planted.\n\n(b) Find, according to the model, the range in heights of trees in this species.\n\n(2)\n\nOne of these trees is 4 metres high when it is first planted.\n\nAccording to the model,\n\n(c) calculate the time this tree would take to reach a height of 20 metres, giving your answer to 3 significant figures.\n\n(7)",
+    "figures": [],
+    "answer": "(a) shown; (b) 0 < h < 25; (c) 32.6 years",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) dh/du = −2(5 − u) or dh = −2√h du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Substitutes fully: ∫ −2(5 − u)/u du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Splits: ∫ (−10/u + 2) du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Integrates to ±α ln u ± βu",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −10 ln u + 2u",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) −10 ln|5 − √h| − 2√h + k (constant absorbed)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses dh/dt ≥ 0 ⇒ 5 − √h ≥ 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0 < h < 25 (or h ≤ 25)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Separates: ∫ dh/(5 − √h) = ∫ t^0.5/10 dt",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Integrates the t side: t^1.5/(15)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Correct equation with + c",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses t = 0, h = 4 to find c",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(c) Substitutes h = 20",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Solves for t (power 1/1.5)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) t = awrt 32.6 years",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ dh/(5 − √h) = −10ln|5 − √h| − 2√h",
+     "t^1.5/15 = F(20) − F(4) = 12.4310",
+     "t = 32.639"
+    ],
+    "common_errors": [
+     "Not substituting for dh",
+     "Missing the constant from the initial condition",
+     "Range h > 25"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q14_U01_S1",
+    "marks": 15,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q14",
+     "code_result": "(a) shown; (b) 0 < h < 25; (c) 32.6 years",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) shown. (b) 0<=h<25 (heights less than 25 m). (c) t=32.6 years",
+     "blind_solve_match": true,
+     "blind_mark_score": "15/15",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new model",
+    "command_word": null,
+    "question_text": "(a) Use the substitution u = 3 − √h to show that\n\n∫ dh/(3 − √h) = −6 ln|3 − √h| − 2√h + k\n\nwhere k is a constant\n\n(6)\n\nA team of scientists is studying a species of slow growing tree.\n\nThe rate of change in height of a tree in this species is modelled by the differential equation\n\ndh/dt = t^0.25(3 − √h)/25\n\nwhere h is the height in metres and t is the time, measured in years, after the tree is planted.\n\n(b) Find, according to the model, the range in heights of trees in this species.\n\n(2)\n\nOne of these trees is 1 metre high when it is first planted.\n\nAccording to the model,\n\n(c) calculate the time this tree would take to reach a height of 7 metres, giving your answer to 3 significant figures.\n\n(7)",
+    "figures": [],
+    "answer": "(a) shown; (b) 0 < h < 9; (c) 75.3 years",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) dh/du = −2(3 − u) or dh = −2√h du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Substitutes fully: ∫ −2(3 − u)/u du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Splits: ∫ (−6/u + 2) du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Integrates to ±α ln u ± βu",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −6 ln u + 2u",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) −6 ln|3 − √h| − 2√h + k (constant absorbed)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses dh/dt ≥ 0 ⇒ 3 − √h ≥ 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0 < h < 9 (or h ≤ 9)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Separates: ∫ dh/(3 − √h) = ∫ t^0.25/25 dt",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Integrates the t side: t^1.25/(31.25)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Correct equation with + c",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses t = 0, h = 1 to find c",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(c) Substitutes h = 7",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Solves for t (power 1/1.25)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) t = awrt 75.3 years",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ dh/(3 − √h) = −6ln|3 − √h| − 2√h",
+     "t^1.25/31.25 = F(7) − F(1) = 7.0939",
+     "t = 75.264"
+    ],
+    "common_errors": [
+     "Not substituting for dh",
+     "Missing the constant from the initial condition",
+     "Range h > 9"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q14_U01_S2",
+    "marks": 15,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q14",
+     "code_result": "(a) shown; (b) 0 < h < 9; (c) 75.3 years",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) shown. (b) 0<=h<9. (c) t=75.3 years",
+     "blind_solve_match": true,
+     "blind_mark_score": "15/15",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new model",
+    "command_word": null,
+    "question_text": "(a) Use the substitution u = 6 − √h to show that\n\n∫ dh/(6 − √h) = −12 ln|6 − √h| − 2√h + k\n\nwhere k is a constant\n\n(6)\n\nA team of scientists is studying a species of slow growing tree.\n\nThe rate of change in height of a tree in this species is modelled by the differential equation\n\ndh/dt = t^0.5(6 − √h)/30\n\nwhere h is the height in metres and t is the time, measured in years, after the tree is planted.\n\n(b) Find, according to the model, the range in heights of trees in this species.\n\n(2)\n\nOne of these trees is 9 metres high when it is first planted.\n\nAccording to the model,\n\n(c) calculate the time this tree would take to reach a height of 30 metres, giving your answer to 3 significant figures.\n\n(7)",
+    "figures": [],
+    "answer": "(a) shown; (b) 0 < h < 36; (c) 80.4 years",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) dh/du = −2(6 − u) or dh = −2√h du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Substitutes fully: ∫ −2(6 − u)/u du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Splits: ∫ (−12/u + 2) du",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Integrates to ±α ln u ± βu",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −12 ln u + 2u",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) −12 ln|6 − √h| − 2√h + k (constant absorbed)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Uses dh/dt ≥ 0 ⇒ 6 − √h ≥ 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0 < h < 36 (or h ≤ 36)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Separates: ∫ dh/(6 − √h) = ∫ t^0.5/30 dt",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Integrates the t side: t^1.5/(45)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Correct equation with + c",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses t = 0, h = 9 to find c",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(c) Substitutes h = 30",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Solves for t (power 1/1.5)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) t = awrt 80.4 years",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "∫ dh/(6 − √h) = −12ln|6 − √h| − 2√h",
+     "t^1.5/45 = F(30) − F(9) = 16.0122",
+     "t = 80.373"
+    ],
+    "common_errors": [
+     "Not substituting for dh",
+     "Missing the constant from the initial condition",
+     "Range h > 36"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_02_Q14_U01_S3",
+    "marks": 15,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_02.py::q14",
+     "code_result": "(a) shown; (b) 0 < h < 36; (c) 80.4 years",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) shown. (b) 0<=h<36. (c) t=80.4 years",
+     "blind_solve_match": true,
+     "blind_mark_score": "15/15",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]
