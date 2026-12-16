@@ -206,13 +206,14 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
 
 export async function loadOfficialImages(question: OfficialQuestion, fetcher: typeof fetch) {
   type Bundle = { assets?: Record<string, { base64?: string }> } | null;
-  const bundles = new Map<string, Bundle>();
+  // Read each distinct public bundle once, in parallel. Keep the original evidence
+  // order and validate every asset before any of it is sent for marking.
+  const urls = [...new Set(question.references.map(reference => reference.bundleUrl))];
+  const bundles = new Map(await Promise.all(urls.map(async url =>
+    [url, await publishedJson(url, fetcher, 12_000_000) as Bundle] as const)));
   const images = [];
   let size = 0;
   for (const { role, name, bundleUrl, sha256 } of question.references) {
-    if (!bundles.has(bundleUrl)) {
-      bundles.set(bundleUrl, await publishedJson(bundleUrl, fetcher, 12_000_000) as Bundle);
-    }
     const value = bundles.get(bundleUrl)?.assets?.[name]?.base64;
     if (!value || value.length > 2_000_000 || !/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(value)) return null;
     size += value.length;

@@ -38,7 +38,8 @@ import { questionsForScience, scienceLeaves, sciencesOf, specForScience, validSc
 import { isTiered, questionsForTier, savedTier, searchTierIntent, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { zoomButton } from '../zoom.js';
 import { hasExaminerReport, loadReportIndex, reportLabel, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
-import { observeQuestionLayouts, placeQuestion } from '../question-fit.js';
+import { observeQuestionLayouts, tidyQuestionImages } from '../question-fit.js';
+import { choiceOnlyAnswer, initialInkHeight, isChoiceOnly, writtenAnswer } from '../answer-editor.js?v=1';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
@@ -48,7 +49,7 @@ import { moduleScopeBanner } from '../module-scope.js';
 import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261211-pdflines';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=paper-ink-1';
+import { createInkEditor, inkStrokeCount, renderInkPreview, transferPencilStroke, whenInkIdle } from '../ink-editor.js?v=paper-ink-1-answer-editor-1';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
@@ -780,7 +781,6 @@ export async function mount(element, context) {
       } catch { /* the local editor remains available while storage recovers */ }
       pendingInkTargets.delete(target);
       if (!target.isConnected || target.hidden) continue;
-      target.style.minBlockSize = '';
       const localFailed = inkLocalFailures.has(valueKey);
       const cached = inkValues.get(valueKey);
       // Keep an in-flight save or sync attached to the same record when reopening the editor.
@@ -806,6 +806,7 @@ export async function mount(element, context) {
       const editor = { ...createInkEditor(target, {
         value,
         controlsBelow: true,
+        initialHeight: initialInkHeight(Number(target.dataset.answerMarks), target.clientWidth),
         historyKey: valueKey,
         onChange: (changed) => {
           invalidatePracticeAi(partId, 'Your handwriting changed. Request a new suggestion for the current answer.');
@@ -826,6 +827,9 @@ export async function mount(element, context) {
       }), valueKey, retry };
       inkEditors.set(key, editor);
       target.append(retry);
+      // Keep the answer's occupied space through the width measurement and mount.
+      // WebKit can clamp the page's scroll position if the placeholder collapses first.
+      target.style.minBlockSize = '';
       const feedback = inkFeedback.get(valueKey);
       editor.setSaveState(conflicts.length ? inkConflictMessage
         : feedback?.message || (inkHasStrokes(value) ? 'Saved on this device' : 'Ready to write'));
@@ -986,8 +990,8 @@ export async function mount(element, context) {
       ${flagged && !busy ? html`<p class="small muted">Loading your paper answer…</p>` : ''}
       ${paperPanel(record, { editable: !compare, big: compare, busy, ...(api.cloudAccountId() ? { status: 'Saved to your account' } : { note: 'Kept in this tab only. Sign in to an account to save it.' }) })}`;
   }
-  function writingControls(cardId, partId, open) {
-    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div></div>`;
+  function writingControls(cardId, partId, open, marks) {
+    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div><div data-ink-target="${partId}" data-answer-marks="${marks}" ${open ? '' : 'hidden'}></div></div>`;
   }
   function paperBoxOf(cardId, partId) {
     return [...element.querySelectorAll('.ink-answer[data-paper-card]')].find((box) => box.dataset.paperCard === cardId && box.dataset.paperPart === partId) || null;
@@ -2021,7 +2025,7 @@ export async function mount(element, context) {
         <p class="small muted">${subject.board} · ${subject.subject} · ${question.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
-        ${open ? html`${practiceFormulaeLinks([paper])}${practiceReferencePanel([paper], { questions: [question] })}<div class="qsplit" data-qfit>
+        ${open ? html`${practiceFormulaeLinks([paper])}${practiceReferencePanel([paper], { questions: [question] })}<div class="qsplit" data-qlayout="below">
           <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
             <div class="qcompare__question" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
               <div class="qsplit__head"><span class="field__label">Question</span>${zoomButton('question')}</div>
@@ -2036,8 +2040,10 @@ export async function mount(element, context) {
           </div>
           <div class="qsplit__side stack stack--sm">
             ${pupilTools ? html`${goLine(qid)}
-            ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
-            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] || hasPaper(qid, question.question_id) ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
+            ${isChoiceOnly(question) ? choiceOnlyAnswer(question, answerOf(qid), questionRef(question, bundle.papersById)) : html`
+              ${writingControls(qid, qid, Boolean(state.inkOpen[qid]), question.marks)}
+              ${writtenAnswer({ question, value: answerOf(qid), accessibleLabel: `Your answer to ${questionRef(question, bundle.papersById)}`,
+                hidden: Boolean(state.inkOpen[qid] || hasPaper(qid, qid)) })}`}
             ${draftStatusLine(qid)}
             ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
@@ -2118,7 +2124,7 @@ export async function mount(element, context) {
             const key = partStateKey(id, partId);
             const spag = linkedSpagSource(part, entry);
             return html`<section class="qgroup__part" aria-label="Part ${label(part)}" ${spag ? html`data-shared-answer="${partId}"` : ''}>
-              <div class="qsplit">
+              <div class="qsplit" data-qlayout="below">
                 <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
                   <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
                     <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses ${pupilTools ? 'your answer to' : 'the answer to'} ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
@@ -2130,8 +2136,11 @@ export async function mount(element, context) {
                   </div>` : ''}
                 </div>
                 ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
-                  ${spag ? '' : html`${writingControls(id, partId, Boolean(state.inkOpen[key]))}
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
+                  ${spag ? '' : html`${isChoiceOnly(part) ? choiceOnlyAnswer(part, answerOf(id, partId), `${label(part)} of ${ref}`) : html`
+                    ${writingControls(id, partId, Boolean(state.inkOpen[key]), part.marks)}
+                    ${writtenAnswer({ question: part, value: answerOf(id, partId), label: `Your answer to ${label(part)}`,
+                      accessibleLabel: `Your answer to ${label(part)} of ${ref}`, hidden: Boolean(state.inkOpen[key] || hasPaper(id, partId)) })}`}
+                  ${draftStatusLine(key)}
                   ${aiControlsPractice(part, id, partId)}`}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>` : ''}
@@ -2282,19 +2291,14 @@ export async function mount(element, context) {
     if (tree) tree.scrollTop = snapshot.treeScroll;
   }
 
-  // Answer box below short questions and beside long ones, each question sized to fit the
-  // screen (js/ui/question-fit.js).
   let layoutObserver;
   function fitOpenQuestions() {
     layoutObserver?.disconnect();
+    // Leave printed question geometry in place while touch users move between answers.
     if (window.matchMedia('(any-pointer: coarse)').matches) return;
-    layoutObserver = observeQuestionLayouts(element.querySelectorAll('.qsplit[data-qfit]'), grid =>
-      placeQuestion(grid, {
-        body: grid.querySelector('.qsplit__main'),
-        card: grid.querySelector('.qsplit__main'),
-        side: grid.querySelector('.qsplit__side'),
-        available: () => window.innerHeight - 110,
-      }));
+    const strokes = inkStrokeCount();
+    layoutObserver = observeQuestionLayouts(element.querySelectorAll('.qcompare__question'), body =>
+      tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes }));
   }
 
   function draw() {
@@ -3556,7 +3560,7 @@ export async function mount(element, context) {
     if (!changed) return;
     save();
     try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* not essential */ }
-    for (const area of element.querySelectorAll('textarea[data-answer]')) {
+    for (const area of element.querySelectorAll('[data-answer]')) {
       const id = partStateKey(cardOf(area), area.dataset.answer);
       if (pickedUp.has(id) && document.activeElement !== area) area.value = state.drafts[id].answer;
     }

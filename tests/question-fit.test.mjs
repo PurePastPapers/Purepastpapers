@@ -1,5 +1,4 @@
-// Browser checks for js/ui/question-fit.js: the answer box goes below short questions and
-// beside long ones, and the question fits the screen, decided from the question, not the subject.
+// Browser checks for stacked answer editors and safe trimming of the printed answer lines.
 // Needs Playwright with a Chromium browser; skipped where that is not installed.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -53,13 +52,13 @@ const boxes = (page) => page.evaluate(() => {
   return { question: box('.runner__grid .qview'), answer: box('.runner__grid .answer-card'), layout: document.querySelector('.runner__grid').dataset.qlayout };
 });
 
-test('A short essay question puts a full-width answer box below it, all on one screen', { skip }, async () => {
+test('A short essay question puts a full-width answer box below it', { skip }, async () => {
   const { page, errors } = await session({ width: 1440, height: 900 }, 'AQA_ALEVEL_POL_7152', '_Q01_');
   const { question, answer, layout } = await boxes(page);
   assert.equal(layout, 'below');
   assert.ok(question.bottom <= answer.top, 'answer box is under the question');
   assert.ok(answer.width > 1000, `answer box is ${answer.width}px wide`);
-  assert.ok(answer.bottom <= 900, 'question and answer box fit the screen');
+  assert.ok(await page.locator('.answer-editor__text').evaluate(node => node.clientHeight >= 340));
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -67,6 +66,7 @@ test('A short essay question puts a full-width answer box below it, all on one s
 test('Blank working space in a crop is shortened, so a one-line maths question stacks too', { skip }, async () => {
   const { page, errors } = await session({ width: 1440, height: 900 }, 'EDX_GCSE_MATH_1MA1', '2019_JUNE_2H_Q13_');
   const { layout } = await boxes(page);
+  await page.locator('.runner__grid .qview img[data-qfit-trimmed]').first().waitFor();
   const image = await page.evaluate(() => { const img = document.querySelector('.runner__grid .qview img'); return { shown: img.naturalHeight, trimmed: img.dataset.qfitTrimmed }; });
   assert.equal(image.trimmed, 'true');
   assert.ok(image.shown < 400, `question image is ${image.shown}px tall after trimming`);
@@ -75,11 +75,11 @@ test('Blank working space in a crop is shortened, so a one-line maths question s
   await page.close();
 });
 
-test('A tall printed setup scrolls with the page and keeps a wide answer box beside it', { skip }, async () => {
+test('A tall printed setup scrolls with the page and keeps a wide answer box below it', { skip }, async () => {
   const { page, errors } = await session({ width: 1440, height: 900 }, 'EDX_ALEVEL_HIST_9HI0', '2H_Q02_');
   const { question, answer, layout } = await boxes(page);
-  assert.equal(layout, 'beside');
-  assert.ok(question.right <= answer.left, 'answer box is to the right of the question');
+  assert.equal(layout, 'below');
+  assert.ok(question.bottom <= answer.top, 'answer box is below the question');
   assert.ok(answer.width >= 360, `answer box is ${answer.width}px wide`);
   const frame = page.locator('.runner__grid .qview');
   assert.equal(await frame.locator('[data-question-required-context]').count(), 1);

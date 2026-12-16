@@ -175,16 +175,15 @@ for (const profile of profiles) {
         assert.equal(await grid.evaluate(node => getComputedStyle(node).maxWidth), 'none', 'no tablet column on desktop');
       }
 
-      // Multiple choice: a short choice box, with working space collapsed for one mark.
-      const oneCard = page.locator(`.runner__item:has(textarea[data-answer="${mcqOne}"])`);
-      assert.equal(await oneCard.locator('textarea.answer-choice__box--short').isVisible(), true);
-      assert.equal(await oneCard.locator('[data-session-ink-toggle]').textContent(), 'Show working space');
-      assert.equal(await oneCard.locator('[data-session-ink-target]').isHidden(), true);
+      // A choice-only part keeps a compact choice input, without a writing sheet.
+      const oneCard = page.locator(`.runner__item:has(input[data-answer="${mcqOne}"])`);
+      assert.equal(await oneCard.locator('input[data-answer]').isVisible(), true);
+      assert.equal(await oneCard.locator('textarea, [data-session-ink-toggle]').count(), 0);
       const manyCard = page.locator(`.runner__item:has(textarea[data-answer="${mcqMany}"])`);
       assert.equal(await manyCard.locator('textarea.answer-choice__box').isVisible(), true);
       assert.equal(await manyCard.locator('textarea.answer-choice__box--short').count(), 0);
       assert.equal(await manyCard.locator('[data-session-ink-toggle]').textContent(), 'Show working space');
-      await oneCard.locator('textarea[data-answer]').fill('B');
+      await oneCard.locator('input[data-answer]').fill('B');
       // The linked question keeps a separate answer under each part.
       for (const part of linked) assert.equal(await page.locator(`.qgroup textarea[data-answer="${part}"]`).count(), 1);
 
@@ -206,6 +205,7 @@ for (const profile of profiles) {
       const bigger = writtenCard.getByRole('button', { name: 'Bigger pen' });
       for (let i = 0; i < 3; i += 1) await bigger.click();
       assert.equal(await writtenCard.locator('.ink-editor__thickness[data-tool="pen"]').inputValue(), '6');
+      await writtenCard.getByLabel('Pen colour').fill('#246ab0');
       await page.evaluate(() => { globalThis.qaSlowMs = 2500; });
       await area.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await frames(page);
@@ -260,7 +260,7 @@ for (const profile of profiles) {
       await writtenAgain.locator('.ink-editor__canvas').first().waitFor();
       assert.equal(await writtenAgain.locator('.ink-editor__thickness[data-tool="pen"]').inputValue(), '6');
       assert.deepEqual(await savedStrokes(page, `${sessionId}:${written}`, written), [3, 6]);
-      assert.equal(await page.locator(`textarea[data-answer="${mcqOne}"]`).inputValue(), 'B', 'the typed choice survives a reload');
+      assert.equal(await page.locator(`input[data-answer="${mcqOne}"]`).inputValue(), 'B', 'the typed choice survives a reload');
       if (profile.tablet || profile.phone) {
         // Linked parts open in the remembered Pencil mode as they come into view.
         const part = page.locator(`[data-session-ink="${linked[0]}"]`);
@@ -276,7 +276,7 @@ for (const profile of profiles) {
       const single = current.locator('.ink-editor__canvas').first();
       await stroke(single, [30, 30], [120, 40]);
       await page.locator('.runner__nav [data-go]').last().click();
-      await page.locator(`textarea[data-answer="${mcqOne}"]`).waitFor();
+      await page.locator(`input[data-answer="${mcqOne}"]`).waitFor();
       assert.equal(await page.locator('[data-session-ink-target]').isHidden(), true, 'a one-mark MCQ keeps working space closed');
       await page.locator('.runner__nav [data-go]').last().click();
       const manyBox = page.locator(`textarea[data-answer="${mcqMany}"]`);
@@ -300,12 +300,13 @@ for (const profile of profiles) {
 
       // ── Practice shares the same pen size ──
       await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
-      const card = page.locator('[data-card]').first();
+      const card = page.locator('[data-card], [data-group]').filter({ has: page.locator('[data-ink-toggle]') }).first();
       await card.waitFor();
       if (!(await card.locator('[data-ink-toggle]').first().isVisible())) await card.locator('[data-open]').click();
       await card.locator('[data-ink-toggle]').first().click();
       await card.locator('.ink-editor__canvas').first().waitFor();
       assert.equal(await card.locator('.ink-editor__thickness[data-tool="pen"]').inputValue(), '6');
+      assert.equal(await card.getByLabel('Pen colour').inputValue(), '#246ab0');
 
       assert.deepEqual(errors, []);
     } finally {
