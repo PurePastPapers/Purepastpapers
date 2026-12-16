@@ -400,7 +400,7 @@ test('Build a Test marks typed and Pencil answers together and explains which pa
     await batch.getByText(`Checked ${typedIds.length + 1} of ${typedIds.length + 1} answers.`, { exact: false }).waitFor();
     const scores = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
     assert.deepEqual(scores.map(call => call.questionId).sort(), [...typedIds, inkId].sort());
-    assert.ok(await page.evaluate(() => window.aiFixturePeak) <= 2, 'scoring overlaps within the two-request limit');
+    assert.equal(await page.evaluate(() => window.aiFixturePeak), 3, 'scoring overlaps within the three-request limit');
     const handwritten = scores.find(call => call.questionId === inkId);
     assert.match(handwritten.image.dataUrl, /^data:image\/jpeg;base64,/);
     assert.equal(Object.hasOwn(handwritten, 'answerText'), false);
@@ -466,23 +466,33 @@ test('one whole-test action stops the queue, retries only failures and keeps sug
     button.click();
     document.querySelector('[data-ai-batch-start]').click();
   });
-  await page.waitForFunction(() => window.releaseAiScores?.length === 2);
-  assert.equal(await page.evaluate(() => window.aiFixturePeak), 2);
+  await page.waitForFunction(() => window.releaseAiScores?.length === 3);
+  assert.equal(await page.evaluate(() => window.aiFixturePeak), 3);
   await batch.getByRole('button', { name: 'Stop after current answers' }).click();
+  // Release a successful score first so progress and the partial grade can be checked
+  // while the other two requests are still in flight.
+  await page.evaluate(failingId => {
+    const scores = window.aiFixtureCalls.filter(call => call.action === 'score');
+    const successIndex = scores.findIndex(call => call.questionId !== failingId);
+    window.releaseAiScores.splice(successIndex, 1)[0]();
+  }, ids[0]);
+  await batch.getByText('Stopping. 1 of 4 answers checked.').waitFor();
+  assert.equal(await batch.locator('[data-ai-batch-item]').count(), 1);
+  assert.equal((await calls()).length, 3);
   await page.evaluate(() => {
     window.holdAiScores = false;
     window.releaseAiScores.splice(0).forEach(release => release());
   });
-  await batch.getByText(/Stopped after checking 2 of 4 answers/).waitFor();
+  await batch.getByText(/Stopped after checking 3 of 4 answers/).waitFor();
   const first = await calls();
-  assert.equal(first.length, 2);
+  assert.equal(first.length, 3);
   await batch.getByRole('button', { name: 'Retry failed answers' }).click();
   await batch.getByText(/Checked 1 of 1 answers/).waitFor();
   const afterRetry = await calls();
-  assert.equal(afterRetry.length, 3);
+  assert.equal(afterRetry.length, 4);
   assert.deepEqual(afterRetry.at(-1), first.find(call => call.questionId === ids[0]), 'retry uses the same scoring identity');
   await batch.getByRole('button', { name: 'Mark remaining answers with AI' }).click();
-  await batch.getByText(/Checked 2 of 2 answers/).waitFor();
+  await batch.getByText(/Checked 1 of 1 answers/).waitFor();
   assert.equal((await calls()).length, 5);
   assert.equal(await batch.locator('[data-ai-batch-item]').count(), 4);
   assert.equal(await batch.getByRole('button', { name: /Mark .* with AI|Retry failed answers/ }).count(), 0);
