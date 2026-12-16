@@ -15,6 +15,7 @@ import { batteryChargeQuestionId, batteryEnergyQuestionId, batteryPrerequisite }
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=synergy-review-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
+import { createStudyFilters } from '../../engine/study-filters.js';
 import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/filter-engine.js';
 import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
@@ -94,6 +95,7 @@ const defaults = () => ({
   learnedOnly: null,
   coveredDefaultVersion: 1,
   search: '',
+  study: {},
   sort: 'newest',
   shuffled: false,
   markStatuses: [],
@@ -1384,7 +1386,15 @@ export async function mount(element, context) {
   const goScore = (option) => (option.complete
     ? html`<span class="tag">${option.awarded}/${option.max}</span>`
     : option.markedCount ? html`<span class="tag">Partly marked</span>` : html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`);
-  const engineContext = { specIndex, learned, latestAttempts: latest, savedAnswers: waiting, papersById: bundle.papersById };
+  const study = createStudyFilters(pool, bundle.papersById);
+  if (!state.study || typeof state.study !== 'object' || Array.isArray(state.study)) state.study = {};
+  // Discard retired filter choices when the course or student's options change.
+  const savedStudy = state.study;
+  state.study = {};
+  for (const { key, options } of study.controls(savedStudy)) {
+    if (options.some(item => item.value === savedStudy[key])) state.study[key] = savedStudy[key];
+  }
+  const engineContext = { study, specIndex, learned, latestAttempts: latest, savedAnswers: waiting, papersById: bundle.papersById };
   const PAGE_SIZE = 30;
   const timed = () => state.mode === 'timed_test';
   const sourceTypes = () => SOURCE_CHOICES.find((choice) => choice.id === state.source).types.filter((type) => enabledSourceTypes().includes(type));
@@ -1439,12 +1449,38 @@ export async function mount(element, context) {
     tiers: activeTiers(),
     paperIds: state.paper ? [state.paper] : null,
     sampleMode: state.sampleMode,
+    study: state.study,
     learnedOnly: timed() ? true : coveredOnly(),
     testTopicSelectionOnly: timed(),
     sortBy: !timed() && state.shuffled ? 'shuffle' : state.sort,
     shuffleSeed: state.seed,
     ...extra,
   });
+
+  function studyFields() {
+    const allowed = tierPool().filter(question => {
+      const paper = bundle.papersById.get(question.paper_id);
+      return (!state.paper || question.paper_id === state.paper) &&
+        (!state.years.length || state.years.includes(String(paper?.year))) &&
+        (!state.series || state.series === paper?.series);
+    });
+    return study.controls(state.study, allowed);
+  }
+
+  function studyControls() {
+    const fields = studyFields();
+    if (!fields.length) return '';
+    return html`<div class="study-filters">${fields.map(({ key, label, empty, options }) =>
+      html`<label class="field" data-study-field="${key}">
+        <span class="field__label">${label}</span>
+        <select class="select select--sm" data-study="${key}">
+          <option value="">${empty}</option>
+          ${options.map(({ value, label: text }) => html`<option value="${value}" ${state.study[key] === value ? 'selected' : ''}>${text}</option>`)}
+        </select>
+      </label>`)}
+      ${study.isFilm ? html`<p class="field__hint">Choose a film you studied. These questions allow it even if the task doesn’t name it. A second choice appears for valid combinations.</p>` : ''}
+    </div>`;
+  }
 
   function metadataControls(browser = false) {
     const papers = [...new Set(tierPool().map((question) => question.paper_id))].map((id) => bundle.papersById.get(id)).filter(Boolean);
@@ -1454,12 +1490,12 @@ export async function mount(element, context) {
     const select = (key, label, values, all) => html`<label class="field"><span class="field__label">${label}</span><select class="select" data-filter="${key}"><option value="">${all}</option>${state[key] && !values.some((value) => String(value) === String(state[key])) ? html`<option value="${state[key]}" selected>Unavailable saved filter: ${state[key]}</option>` : ''}${values.map((value) => html`<option value="${value}" ${String(state[key]) === String(value) ? 'selected' : ''}>${value}</option>`)}</select></label>`;
     const papersAndYears = html`
       ${years.length || state.years.length ? html`<fieldset class="field"><legend class="field__label">Exam years</legend><div class="chips">${[...new Set([...state.years, ...years.map(String)])].map((year) => html`<button type="button" class="chip" data-multi="years" data-value="${year}" aria-pressed="${state.years.includes(year)}">${year}${years.includes(Number(year)) ? '' : ' (unavailable)'}</button>`)}</div>${state.years.length ? html`<button type="button" class="linkbtn small" data-clear-group="years">Clear exam years</button>` : ''}</fieldset>` : ''}
-      ${series.length || state.series ? select('series', 'Exam series', series, 'Any series') : ''}
-      ${!tiered && (tiers.length || state.tier) ? select('tier', 'Tier', tiers, 'Any tier') : ''}
+      ${series.length > 1 || state.series ? select('series', 'Exam series', series, 'Any series') : ''}
+      ${!tiered && (tiers.length > 1 || state.tier) ? select('tier', 'Tier', tiers, 'Any tier') : ''}
       <label class="field"><span class="field__label">Paper</span><select class="select" data-filter="paper"><option value="">Any paper</option>${state.paper && !papers.some((paper) => paper.paper_id === state.paper) ? html`<option value="${state.paper}" selected>Saved paper unavailable — clear this filter</option>` : ''}${papers.map((paper) => html`<option value="${paper.paper_id}" ${state.paper === paper.paper_id ? 'selected' : ''}>${paperOptionLabel(paper)}</option>`)}</select></label>
     `;
     const qualifications = qualificationOptions.length > 1 ? html`<fieldset class="field"><legend class="field__label">Qualification</legend><div class="chips">${qualificationOptions.map(({code: value, label}) => html`<button type="button" class="chip" data-multi="qualifications" data-value="${value}" aria-pressed="${state.qualifications.includes(value)}">${label}</button>`)}</div><p class="field__hint">Both are included when neither is selected.</p></fieldset>` : '';
-    return browser ? html`${qualifications}<div class="browser-paper-filters">${papersAndYears}
+    return browser ? html`${qualifications}${!study.isFilm && !study.isEnglish ? studyControls() : ''}<div class="browser-paper-filters">${papersAndYears}
     </div>${sourceControl()}`
       : html`<details class="filter-details" ${state.years.length || state.series || state.tier || state.paper || (showTestQualifications && state.qualifications.length) ? 'open' : ''}><summary>Paper filters</summary><div class="stack">${showTestQualifications ? qualifications : ''}${papersAndYears}</div></details>`;
   }
@@ -1692,7 +1728,7 @@ export async function mount(element, context) {
         <button type="button" class="btn btn--sm filter-reset" data-reset-filters>Reset filters</button>
         ${coveredSwitch(true)}
         <p class="hand builder__note">${!pupilTools ? 'Starts with every topic. Add or remove topics below.' : coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
-        <div class="stack">${topicsControl()} ${metadataControls()} ${sourceControl()}</div>
+        <div class="stack">${studyControls()}${topicsControl()} ${metadataControls()} ${sourceControl()}</div>
       </div>
       ${teaching ? '' : html`<fieldset class="card ruled builder__card tilt-1">
         <i class="tape tape--c" aria-hidden="true"></i>
@@ -1934,12 +1970,13 @@ export async function mount(element, context) {
     return html`<div class="card question-filters fbar" aria-labelledby="question-filters-title">
       <i class="tape tape--c" aria-hidden="true"></i>
       <h2 class="sr-only" id="question-filters-title">Filter questions</h2>
+      ${study.isFilm || study.isEnglish ? studyControls() : ''}
       <div class="fbar__row">
         ${coveredSwitch(false)}
         ${pop('topics', 'Topics', topicsValue, topicsControl(true), true)}
-        ${pop('difficulty', 'Difficulty', difficultyValue, html`<fieldset class="field"><legend class="field__label">Difficulty</legend><div class="chips">
+        ${state.difficulties.length || new Set(base.map(q => q.difficulty)).size > 1 ? pop('difficulty', 'Difficulty', difficultyValue, html`<fieldset class="field"><legend class="field__label">Difficulty</legend><div class="chips">
           ${DIFFICULTIES.map((d) => html`<button type="button" class="chip chip--difficulty chip--difficulty-${d.id}" data-multi="difficulties" data-value="${d.id}" aria-pressed="${state.difficulties.includes(d.id)}" title="${d.description}">${d.label}<span class="chip__count">${count((q) => q.difficulty === d.id)}</span></button>`)}
-        </div>${state.difficulties.length ? html`<button type="button" class="linkbtn small" data-clear-group="difficulties">Clear difficulty</button>` : ''}</fieldset>`)}
+        </div>${state.difficulties.length ? html`<button type="button" class="linkbtn small" data-clear-group="difficulties">Clear difficulty</button>` : ''}</fieldset>`) : ''}
         ${pop('marks', exactTariffs ? 'Marks' : 'Marks', marksValue, html`<fieldset class="field"><legend class="field__label">${exactTariffs ? 'Marks (essay length)' : 'Marks'}</legend><div class="chips">
           ${bandOptions.map((band) => html`<button type="button" class="chip" data-multi="bands" data-value="${band.id}" aria-pressed="${state.bands.includes(band.id)}">${band.label}<span class="chip__count">${count((q) => q.marks >= band.min && q.marks <= band.max)}</span></button>`)}
         </div>${state.bands.length ? html`<button type="button" class="linkbtn small" data-clear-group="bands">Clear marks</button>` : ''}
@@ -1955,7 +1992,7 @@ export async function mount(element, context) {
           <option value="" disabled ${state.shuffled ? 'selected' : ''}>Sort</option>
           ${Object.entries(SORTS).map(([id, label]) => html`<option value="${id}" ${!state.shuffled && state.sort === id ? 'selected' : ''}>${label}</option>`)}
         </select></label>
-        <label class="fbar__search searchbox">${icon('search', { size: 16 })}<input class="input input--sm" type="search" placeholder="Search text or spec code" value="${state.search}" data-search aria-label="Search text or spec code" /></label>
+        <label class="fbar__search searchbox">${icon('search', { size: 16 })}<input class="input input--sm" type="search" placeholder="${study.isEnglish ? 'Try P1 Q2 or language analysis' : study.isFilm ? 'Try a film pair or essay term' : 'Search text or spec code'}" value="${state.search}" data-search aria-label="Search text or spec code" /></label>
         <button type="button" class="linkbtn small fbar__reset" data-reset-filters>Reset</button>
       </div>
     </div>`;
@@ -2193,6 +2230,9 @@ export async function mount(element, context) {
     const chosen = state.selected.map(entryOf).filter(Boolean);
     const picker = state.mode === 'picker';
     const active = [
+      ...studyFields().filter(({ key }) => state.study[key]).map(({ key, options, label }) => ({
+        key: 'study', value: key, label: label + ' · ' + (options.find(o => o.value === state.study[key])?.label || state.study[key]),
+      })),
       ...(activeFocus() !== null ? [{key: 'focus', label: `${activeFocus().length} spec points selected`}] : []),
       ...(activeTextbookFocus() !== null ? [{key: 'textbookFocus', label: `${activeTextbookFocus().length} textbook subsections selected`}] : []),
       ...(coveredOnly() ? [{key: 'learnedOnly', label: 'Topics I’ve covered'}] : []),
@@ -2342,7 +2382,7 @@ export async function mount(element, context) {
     const controls = resetControls ? null : controlSnapshot();
     const scroll = window.scrollY;
     const active = document.activeElement;
-    const focusKeys = ['open', 'scheme', 'report', 'saveMark', 'reattempt', 'undo', 'select', 'removeSelected', 'filter', 'flag', 'topicOrganisation', 'topicCoverage', 'multi', 'progress', 'sort', 'resetFilters', 'clearGroup', 'removeFocus', 'toggleTree', 'shuffleQuestions'];
+    const focusKeys = ['open', 'scheme', 'report', 'saveMark', 'reattempt', 'undo', 'select', 'removeSelected', 'filter', 'study', 'flag', 'topicOrganisation', 'topicCoverage', 'multi', 'progress', 'sort', 'resetFilters', 'clearGroup', 'removeFocus', 'toggleTree', 'shuffleQuestions'];
     const key = focusKeys.find((name) => active?.dataset?.[name] !== undefined);
     const value = key ? active.dataset[key] : null;
     const restore = () => {
@@ -2554,6 +2594,9 @@ export async function mount(element, context) {
     save();
     context.navigate(routeOf(links.practice({ ...context.query, subject: subjectId, mode, topic: null, filters: null })), { replace: true });
   });
+  on(element, 'change', '[data-study]', (event, select) => change(() => {
+    state.study = study.change(state.study, select.dataset.study, select.value);
+  }));
   on(element, 'change', '[data-filter]', (event, select) => change(() => {
     state[select.dataset.filter] = select.value;
     if (['markMin', 'markMax'].includes(select.dataset.filter)) state.bands = [];
@@ -2582,7 +2625,8 @@ export async function mount(element, context) {
   }, { resetControls: true }));
   on(element, 'click', '[data-clear-chip]', (event, button) => change(() => {
     const key = button.dataset.clearChip;
-    if (key === 'markRange') { state.markMin = ''; state.markMax = ''; }
+    if (key === 'study') state.study = study.change(state.study, button.dataset.chipValue, '');
+    else if (key === 'markRange') { state.markMin = ''; state.markMax = ''; }
     else if (key === 'focus') state.focus = null;
     else if (key === 'textbookFocus') state.textbookFocus = null;
     else if (key === 'range') { state.rangeFrom = ''; state.rangeTo = ''; }

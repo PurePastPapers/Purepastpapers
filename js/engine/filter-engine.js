@@ -6,6 +6,7 @@
 // builder may temporarily add topics explicitly selected for that test. A topic-level tag
 // counts as learned only when all of that topic's spec points are learned.
 
+import { createStudyFilters } from './study-filters.js';
 import { RAG } from '../config/app.config.js';
 import { eligibleQualificationCodes } from './paper-identity.js';
 import { hasValidMark } from './analytics.js';
@@ -199,13 +200,16 @@ export function filterQuestions(questions, criteria = {}, context) {
     criteria.specRange.subjectId, criteria.specRange.fromId, criteria.specRange.toId,
   );
   const bands = criteria.markBands?.length ? criteria.markBands : null;
-  const search = (criteria.search || '').trim().toLowerCase();
+  const study = criteria.search || Object.keys(criteria.study || {}).length
+    ? (context.study || createStudyFilters(questions, papersById)).compile(criteria.study, criteria.search) : null;
+  const search = (study?.search || '').toLowerCase();
   const poolOnly = criteria.poolOnly !== false;
   const learnedOnly = criteria.learnedOnly !== false;
 
   const matches = [];
   const locked = [];
   for (const question of questions) {
+    if (study && !study.matches(question)) continue;
     if (poolOnly && question.include_in_custom_pool === false) continue;
     if (criteria.sampleMode === 'hide' && question.is_sample === true) continue;
     if (criteria.sampleMode === 'only' && question.is_sample !== true) continue;

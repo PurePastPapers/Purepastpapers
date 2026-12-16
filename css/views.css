@@ -870,6 +870,13 @@
 
 /* ── compact filter bar (Find questions) ── */
 .fbar { position: relative; z-index: 30; padding: 14px 16px; }
+.study-filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; min-width: 0; }
+.study-filters .field { flex: 1 1 150px; min-width: 0; gap: 4px; }
+.study-filters [data-study-field="skill"] { flex: 2 1 300px; }
+.study-filters [data-study-field="film"], .study-filters [data-study-field="section"] { flex-basis: 210px; }
+.study-filters .select { width: 100%; min-height: 40px; text-overflow: ellipsis; }
+.study-filters .field__hint { flex-basis: 100%; }
+.fbar .study-filters { margin-bottom: 12px; }
 .fbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .fpop { position: static; }
 .fpop__btn {
