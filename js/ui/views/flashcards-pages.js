@@ -51,6 +51,9 @@ function inPlayLine(info) {
     <p class="small"><b>${n(info.inPlay)}</b> of ${n(info.total)} cards ${label}</p></div>`;
 }
 
+/** The deck with its totals over the student's chosen options (History, Psychology…). */
+const scoped = (model, deck) => ({ ...deck, ...(model.scopeCounts?.(deck) || {}) });
+
 /** Cards studied in a set: known (graduated to review) and still learning. */
 function progressParts(deck) {
   const total = Number(deck.card_count) || 0;
@@ -77,7 +80,7 @@ export function progressLine(deck, { key = true } = {}) {
 
 /** The set page's "Your progress on this set" panel. */
 function progressPanel(model, deck, info) {
-  const parts = progressParts(deck);
+  const parts = progressParts(scoped(model, deck));
   const history = model.progressFor(deck);
   const weeks = history?.weeks || [];
   const most = Math.max(1, ...weeks.map((week) => Number(week.reviews) || 0));
@@ -124,7 +127,7 @@ export function pppTile(model, deck, { index = 0, showSubject = false } = {}) {
     <div class="fc-ppp__body">
       ${showSubject ? html`<p class="fc-ppp__kind">${kind}</p>` : ''}
       <p class="small muted">PurePastPapers set${entry?.description ? ` · ${entry.description.replace(/\.$/, '').toLowerCase()}` : ''}</p>
-      ${progressLine(deck)}
+      ${progressLine(scoped(model, deck))}
       ${counts(deck)}
       ${dailyNewProgress(deck)}
       <footer class="fc-actions"><button class="btn btn--primary btn--sm" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button>
@@ -266,8 +269,8 @@ export function setPage(model, deck) {
         <button class="fc-more" data-action="set-menu" data-id="${deck.id}" aria-label="More options for ${deck.title}">⋯</button></div>
       <div class="fc-sethead__body">
         <div><h2 class="fc-sethead__title" tabindex="-1">${entry?.deck_type || deck.title}</h2>
-          <p class="small muted">${entry?.description || ''} ${plural(deck.card_count || 0, 'card')} in the set.</p>
-          <div class="fc-sethead__prog">${progressLine(deck, { key: false })}</div>
+          <p class="small muted">${entry?.description || ''} ${plural(deck.card_count || 0, 'card')} in the set${info?.scopeTitles?.length && info.total < (deck.card_count || 0) ? html`, ${plural(info.total, 'card')} for your ${info.scopeNoun}` : ''}.</p>
+          <div class="fc-sethead__prog">${progressLine(scoped(model, deck), { key: false })}</div>
           <div class="fc-stats"><span><b>${n(deck.due_count)}</b>due</span><span><b>${n(newCardsAvailable(deck))}</b>${Number.isInteger(deck.new_today) ? 'new available' : 'unseen'}</span><span><b>${n(deck.learning_count)}</b>learning</span><span><b data-in-play>${info ? n(info.inPlay) : '…'}</b>cards in play</span></div>${dailyNewProgress(deck)}</div>
         <div class="fc-sethead__go"><button class="btn btn--primary fc-big" data-action="study" data-id="${deck.id}">${icon('play', { size: 16 })} Study now</button>
           <p class="small muted" data-apply-status role="status">${model.applyStatus || ''}</p></div>
@@ -279,7 +282,7 @@ export function setPage(model, deck) {
         <section class="card ruled fc-which" aria-labelledby="fc-which-title"><h2 class="h3" id="fc-which-title">Which cards do you want?</h2>
           <div class="fc-opts" role="radiogroup" aria-labelledby="fc-which-title">
             ${option('learnt', 'Only what I’ve learnt', 'Spec points you’ve ticked in My subjects. Updates when you tick more.', info?.counts.learnt)}
-            ${option('all', 'Everything', 'Every card in the set', info?.counts.all)}
+            ${option('all', 'Everything', info?.scopeTitles?.length ? `Every card for your ${info.scopeNoun}` : 'Every card in the set', info?.counts.all)}
             ${option('choose', 'Choose spec points', 'Pick spec points for this set only', choice.mode === 'choose' ? info?.counts.choose : null)}
           </div>
           ${choice.mode !== 'all' && info?.general ? html`<label class="fc-check"><input type="checkbox" data-choice-general ${choice.general !== false ? raw('checked') : ''}>
@@ -288,6 +291,7 @@ export function setPage(model, deck) {
         <section class="fc-block" aria-labelledby="fc-points-title">
           <div class="section-title"><h2 id="fc-points-title">${choice.mode === 'choose' ? 'Choose spec points' : 'Spec points'}</h2>
             ${choice.mode === 'learnt' && subject ? html`<a class="hand" href="${links.subject(subject.id)}">tick spec points in My subjects →</a>` : ''}</div>
+          ${info?.scopeTitles?.length && subject ? html`<p class="small muted fc-scope">Only your ${info.scopeNoun}: ${info.scopeTitles.join(' · ')}. <button type="button" class="linkbtn" data-set-texts="${subject.id}">Change</button></p>` : ''}
           ${info ? pointList(model, info, choice) : html`<p class="small muted" role="status">Loading spec points…</p>`}
         </section>
       </div>

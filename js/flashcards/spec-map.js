@@ -89,17 +89,37 @@ export function mappedTags(sets, mapTag) {
 /**
  * Whether a card group is in play for a choice.
  * choice: { mode: 'learnt' | 'all' | 'choose', general: boolean }, picked(leafId) → boolean.
+ * inScope(leafId) → boolean, or null: in subjects with options or set texts, the student's
+ * chosen options. Cards on another option are never in play, whatever the choice, and
+ * "Everything" means every card of the chosen options (archived/optional cards stay out,
+ * as the server does once it is sent a tag list).
  */
-export function inPlay(set, choice, picked) {
-  if (choice.mode === 'all') return true;
+export function inPlay(set, choice, picked, inScope = null) {
+  if (inScope && set.points.some((id) => !inScope(id))) return false;
+  if (choice.mode === 'all') return inScope ? !set.optional : true;
   if (set.optional) return false;
   if (!set.points.length) return choice.general !== false;
   return set.points.every(picked);
 }
 
 /** Cards in play for a choice. */
-export function countInPlay(sets, choice, picked) {
-  return sets.reduce((sum, set) => sum + (inPlay(set, choice, picked) ? set.cards : 0), 0);
+export function countInPlay(sets, choice, picked, inScope = null) {
+  return sets.reduce((sum, set) => sum + (inPlay(set, choice, picked, inScope) ? set.cards : 0), 0);
+}
+
+/**
+ * Card, studied and known totals over the groups in scope (every group when inScope is
+ * null), so a set's progress only counts the student's options.
+ */
+export function scopeTotals(sets, inScope = null) {
+  const totals = { cards: 0, studied: 0, known: 0 };
+  for (const set of sets) {
+    if (inScope && set.points.some((id) => !inScope(id))) continue;
+    totals.cards += set.cards;
+    totals.studied += set.studied || 0;
+    totals.known += set.known || 0;
+  }
+  return totals;
 }
 
 /** Cards that are not tied to any spec point (exam skills), excluding optional ones. */
@@ -132,13 +152,18 @@ export function progressPerPoint(sets) {
 
 /**
  * The RPC arguments for flashcard_apply_spec_selection: the tags the browser
- * understood and the ones to keep. `everything` sends nulls (keep every card).
+ * understood and the ones to keep. `everything` sends nulls (keep every card), unless
+ * inScope leaves out another option's tags.
  */
-export function selectionRequest(sets, mapTag, choice, picked) {
-  if (choice.mode === 'all') return { mapped: null, allowed: null, general: true };
+export function selectionRequest(sets, mapTag, choice, picked, inScope = null) {
+  if (choice.mode === 'all' && !inScope) return { mapped: null, allowed: null, general: true };
   const mapped = mappedTags(sets, mapTag);
-  const allowed = mapped.filter((tag) => mapTag(tag).every(picked));
-  return { mapped, allowed, general: choice.general !== false };
+  const allowed = mapped.filter((tag) => {
+    const points = mapTag(tag);
+    if (inScope && points.some((id) => !inScope(id))) return false;
+    return choice.mode === 'all' || points.every(picked);
+  });
+  return { mapped, allowed, general: choice.mode === 'all' || choice.general !== false };
 }
 
 /** A stable signature of a request, to skip re-sending an unchanged choice. */

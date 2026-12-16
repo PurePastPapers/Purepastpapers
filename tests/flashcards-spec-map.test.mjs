@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import {
-  createTagMapper, describeSets, countInPlay, generalCount, cardsPerPoint, selectionRequest, isSpecTag,
+  createTagMapper, describeSets, countInPlay, generalCount, cardsPerPoint, selectionRequest, isSpecTag, scopeTotals,
 } from '../js/flashcards/spec-map.js';
 
 const index = createSpecIndex();
@@ -55,4 +55,23 @@ test('only what I have learnt counts and selects the right cards', () => {
   const request = selectionRequest(sets, bio, { mode: 'learnt', general: true }, picked);
   assert.deepEqual(request, { mapped: ['spec::1.1', 'spec::5.1'], allowed: ['spec::1.1'], general: true });
   assert.deepEqual(selectionRequest(sets, bio, { mode: 'all' }, picked), { mapped: null, allowed: null, general: true });
+});
+
+test('cards on options the student did not choose are never in play', () => {
+  const sets = [
+    { tags: ['a'], cards: 4, active: 0, optional: false, studied: 2, known: 1, points: ['MINE_1'] },
+    { tags: ['b'], cards: 6, active: 0, optional: false, studied: 3, known: 3, points: ['OTHER_1'] },
+    { tags: [], cards: 2, active: 0, optional: false, studied: 0, known: 0, points: [] },
+    { tags: ['a', 'arch'], cards: 1, active: 0, optional: true, studied: 0, known: 0, points: ['MINE_1'] },
+  ];
+  const inScope = (id) => !id.startsWith('OTHER_');
+  const mapTag = (tag) => ({ a: ['MINE_1'], b: ['OTHER_1'] }[tag] || []);
+  const everything = { mode: 'all', general: true };
+  assert.equal(countInPlay(sets, everything, () => true), 13);
+  assert.equal(countInPlay(sets, everything, () => true, inScope), 6);
+  assert.equal(countInPlay(sets, { mode: 'learnt', general: true }, () => true, inScope), 6);
+  assert.deepEqual(scopeTotals(sets, inScope), { cards: 7, studied: 2, known: 1 });
+  assert.deepEqual(selectionRequest(sets, mapTag, everything, () => true), { mapped: null, allowed: null, general: true });
+  assert.deepEqual(selectionRequest(sets, mapTag, everything, () => true, inScope), { mapped: ['a', 'b'], allowed: ['a'], general: true });
+  assert.deepEqual(selectionRequest(sets, mapTag, { mode: 'learnt', general: false }, () => true, inScope), { mapped: ['a', 'b'], allowed: ['a'], general: false });
 });
