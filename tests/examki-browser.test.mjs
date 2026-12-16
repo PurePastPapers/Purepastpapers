@@ -437,6 +437,15 @@ test('Home keeps all six Examki pilot shortcuts in complete rows at each breakpo
     const layout = (view) => shortcuts(view).evaluateAll((cards) => ({
       tracks: getComputedStyle(cards[0].parentElement).gridTemplateColumns.split(' ').length,
       rows: cards.map((card) => card.offsetTop),
+      cardWidths: cards.map(card => card.offsetWidth),
+      bounds: cards.map(card => {
+        const { left, right } = card.getBoundingClientRect();
+        return { left, right };
+      }),
+      titlesFit: cards.every(card => {
+        const title = card.querySelector('h2');
+        return title.scrollWidth <= title.clientWidth + 1;
+      }),
       titles: cards.map((card) => card.querySelector('h2').textContent),
       width: document.documentElement.scrollWidth,
     }));
@@ -446,14 +455,22 @@ test('Home keeps all six Examki pilot shortcuts in complete rows at each breakpo
     assert.equal(other.tracks, 5);
     assert.deepEqual(other.titles, titles.filter((title) => title !== 'Examki'));
     assert.equal(new Set(other.rows).size, 1);
-    for (const [width, tracks, rows] of [[1365, 6, 1], [1200, 6, 1], [1199, 3, 2], [900, 3, 2], [621, 3, 2], [620, 2, 3], [390, 2, 3], [320, 2, 3]]) {
+    const breakpoints = [
+      [1440, 6], [1365, 6], [1280, 6], [1200, 6],
+      [1199, 3], [900, 3], [621, 3], [620, 2], [390, 2], [375, 2], [374, 1], [320, 1],
+    ];
+    for (const [width, tracks] of breakpoints) {
       await page.setViewportSize({ width, height: 820 });
       // The shared navigation adapts after ResizeObserver and font layout.
       await page.waitForFunction(() => document.documentElement.scrollWidth <= window.innerWidth);
       const result = await layout(page);
       assert.deepEqual(result.titles, titles);
       assert.equal(result.tracks, tracks, `grid tracks at ${width}px`);
-      assert.equal(new Set(result.rows).size, rows, `rows at ${width}px`);
+      const rows = [...new Set(result.rows)].map(top => result.rows.filter(row => row === top).length);
+      assert.deepEqual(rows, Array(titles.length / tracks).fill(tracks), `complete rows at ${width}px`);
+      assert.ok(Math.max(...result.cardWidths) - Math.min(...result.cardWidths) <= 1, `equal tracks at ${width}px`);
+      assert.ok(result.bounds.every(({ left, right }) => left >= -1 && right <= width + 1), `every card visible at ${width}px`);
+      if (tracks === 1) assert.ok(result.titlesFit, `titles fit on narrow screens at ${width}px`);
       assert.ok(result.width <= width, `horizontal overflow at ${width}px: ${result.width}px`);
     }
     if (process.env.PPP_HOME_PREVIEW_DIR) {

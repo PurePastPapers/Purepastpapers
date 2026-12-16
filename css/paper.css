@@ -1077,8 +1077,7 @@ input[type='radio'] {
   gap: 28px;
   margin-top: 34px;
 }
-/* Examki adds a sixth shortcut to the signed-in Home. Never leave it
-   in a row by itself: use three pairs, two rows of three, or one row of six. */
+/* Balance the six shortcuts on the signed-in Examki Home as space allows. */
 @media (621px <= width < 1200px) {
   .dash-sections:has(> .dash-section:nth-child(6):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1228,6 +1227,11 @@ input[type='radio'] {
   .dash-section:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     min-height: 0;
+  }
+}
+@media (max-width: 374px) {
+  .dash-sections:has(> .dash-section:nth-child(6):last-child) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
