@@ -7,6 +7,7 @@ import {
   State,
 } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
 import { DAY_MS, shapeDueForExam } from './exam.js';
+import { passesMarks } from './pass.js';
 
 export const SCHEDULER_VERSION = `ts-fsrs@5.2.3/${FSRSVersion}`;
 export const DEFAULT_RETENTION = 75;
@@ -41,8 +42,9 @@ export function gradeFromMarks({ marksAwarded, maxMarks, unaided }) {
     || maxMarks <= 0 || marksAwarded < 0 || marksAwarded > maxMarks) {
     throw new RangeError('Enter a valid mark before reviewing an Examki question.');
   }
-  // FSRS treats Hard as a pass. Every missed mark is Again.
-  return marksAwarded === maxMarks && unaided === true ? Rating.Good : Rating.Again;
+  // FSRS treats Hard as a pass. Anything below the pass mark is Again. The pass mark is full
+  // marks, or 75% on a question worth 9 marks or more (js/examki/pass.js).
+  return passesMarks(marksAwarded, maxMarks) && unaided === true ? Rating.Good : Rating.Again;
 }
 
 // No minute-long steps. A retry a minute after reading the mark scheme only tests memory of the

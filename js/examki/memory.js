@@ -173,7 +173,10 @@ function replayWith(own, from, to) {
   const steps = [];
   own.forEach((review, index) => {
     const at = new Date(instant(review.reviewed_at));
-    const grade = gradeFromMarks({ marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true });
+    // The rating the server recorded at the time. The pass rule has changed since the first
+    // reviews (75% on big questions), so recomputing from marks could disagree with history.
+    const grade = review.rating === 'Good' ? Rating.Good : review.rating === 'Again' ? Rating.Again
+      : gradeFromMarks({ marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true });
     card = (index >= from && index < to ? minutes : plain).next(card ?? createEmptyCard(at), at, grade).card;
     steps.push({ at: at.getTime(), rating: Rating[grade], stability: card.stability });
   });

@@ -84,9 +84,12 @@ Tests: "question selection uses printed order and follows only the target’s ge
 ## 5. Scheduler (`scheduler.js`)
 
 - **Library:** ts-fsrs 5.2.3, FSRS-6 preset weights, fuzz off, `request_retention` = retention / 100.
-- **Rating:** full marks on the target with the unaided attestation (and full marks on every part,
-  enforced by the page) = Good; everything else = Again. `prepare_review` derives the same rating
-  and the Edge Function refuses a mismatch.
+- **Rating:** the target reaches its pass mark (`passesMarks` in `pass.js`: full marks, or
+  `marks * 4 >= max * 3` when `max >= 9`) with the unaided attestation (and every other part
+  reaching its own pass mark, enforced by the page) = Good; everything else = Again.
+  `prepare_review` derives the same rating (`20261216120000_examki_big_question_pass.sql`) and the
+  Edge Function refuses a mismatch. Reviews made before that migration keep the rating they were
+  given.
 - **Steps:** none. `LEARNING_STEPS` and `RELEARNING_STEPS` are empty. Examki used `1m` and `5m`
   steps from 12 December 2026 until the next-day change, and none before PR 517.
 - **Miss rule:** any Again is due no later than `MISS_RETRY_DAYS` = 1 day after the review
@@ -100,11 +103,15 @@ Tests: "question selection uses printed order and follows only the target’s ge
   Good about 11 days, 74, then the cap (181). A first-ever Good is 13 days, then 156, then the cap.
   A lapse on a known card is due in 1 day (FSRS alone: 11); a Good after it gives 38 days.
 - **Why a review passed or not** (`result.js`, `whyAgain`): the page names what was missing: the
-  score on this question, the other parts that were not full marks, or the unticked box. It
+  score on this question (with its pass mark), the other parts below their pass mark, or the
+  unticked box. It
   mirrors `gradeFromMarks` and is pinned to it by `tests/examki-result.test.mjs`.
 
 Tests: "no question waits much longer than 180 days, at any retention, however many Goods",
-"zero, partial and aided full marks become Again; only unaided full marks become Good",
+"zero, partial and aided full marks become Again; only unaided full marks become Good", "a question
+worth 9 marks or more passes at 75%; a smaller one still needs full marks", "the pass rule: full marks
+below 9, 75% from 9 up, exact at every boundary", "the Edge endpoint grades a 20-mark question at 75%,
+in step with the database rating", `supabase/tests/examki_big_question_pass.sql`,
 "a miss comes back tomorrow, however well the card was known, and full unaided marks push it
 out", "the miss rule only shortens" and "persisted minute-step states and day-scheduled review
 cards remain usable"; the Edge tests check the stored
@@ -167,7 +174,7 @@ Home screen only, below the due-reviews card, one subject at a time (subject chi
 | Deck | The subject's cards from `examki_queue().cards`, latest `revision` of each. Cards exist only for questions the pupil dropped marks on, so nothing here describes the whole subject |
 | Reviewed card | A card with numeric `stability` > 0 and a valid `last_review`. Cards never reviewed have no FSRS state and are counted only as "Not reviewed yet" |
 | Predicted recall today | Mean over reviewed cards of R (0 for a card whose latest review was a miss) = ts-fsrs `forgetting_curve(default_w, elapsed days, stability)`: the same FSRS-6 curve and default weights `scheduler.js` used to set each due date. Elapsed days are continuous (ts-fsrs schedules in whole days), so a card's R on its due date is within about 3 points of the target retention (test pins this at 60, 75 and 90%) |
-| Memory over time (sawtooth) | Each reviewed card's review records (`examki_queue().reviews`: `marks`, `max_marks`, `unaided`, `reviewed_at`) are replayed in time order with ts-fsrs and `gradeFromMarks`, using the scheduler's settings. Stability does not depend on the target retention, so a correct replay ends exactly at the stored `stability` and `last_review`. Because the learning steps changed in PR 517, the replay tries the current steps, the old empty steps, and every switch point between two reviews, and keeps the first that matches exactly. If none does (reviews older than the 120-day window, or a missing record) only the stored last segment is drawn and the caption says so. The chart works in days: retries on the same local day share one marker (the day's first result, with the number of tries, so a miss followed by a passed retry shows as a miss), a curve that lasted under 12 hours gets no grey line, and dates carry no times. Between reviews the line is R from that review's stability, starting at 1 after a Good; after an Again it is 0 (see above). **One question:** solid line up to now, a dashed step at each later review, a grey line continuing each superseded segment until it falls below the chart floor, and markers above (filled = full marks, hollow = missed; the first is labelled "First review", not "first learned", because the dropped-marks attempt that created the card is not an FSRS review). **Subject average (default):** at each moment, the mean R over the cards whose first review has happened, sampled every 6 hours plus exactly at each review, so the line steps at every review and when a card enters. No grey lines in the average. Window: from the first review in view (at most 56 days back) to 30 days ahead; everything after now is dotted and is a prediction assuming no more reviews. The picker lists questions by paper reference only, never topic |
+| Memory over time (sawtooth) | Each reviewed card's review records (`examki_queue().reviews`: `marks`, `max_marks`, `unaided`, `reviewed_at`) are replayed in time order with ts-fsrs, using each review's recorded `rating` (the pass rule has changed over time; `gradeFromMarks` is only the fallback for a record with no rating) and the scheduler's settings. Stability does not depend on the target retention, so a correct replay ends exactly at the stored `stability` and `last_review`. Because the learning steps changed in PR 517, the replay tries the current steps, the old empty steps, and every switch point between two reviews, and keeps the first that matches exactly. If none does (reviews older than the 120-day window, or a missing record) only the stored last segment is drawn and the caption says so. The chart works in days: retries on the same local day share one marker (the day's first result, with the number of tries, so a miss followed by a passed retry shows as a miss), a curve that lasted under 12 hours gets no grey line, and dates carry no times. Between reviews the line is R from that review's stability, starting at 1 after a Good; after an Again it is 0 (see above). **One question:** solid line up to now, a dashed step at each later review, a grey line continuing each superseded segment until it falls below the chart floor, and markers above (filled = full marks, hollow = missed; the first is labelled "First review", not "first learned", because the dropped-marks attempt that created the card is not an FSRS review). **Subject average (default):** at each moment, the mean R over the cards whose first review has happened, sampled every 6 hours plus exactly at each review, so the line steps at every review and when a card enters. No grey lines in the average. Window: from the first review in view (at most 56 days back) to 30 days ahead; everything after now is dotted and is a prediction assuming no more reviews. The picker lists questions by paper reference only, never topic |
 | Average below target | The day the subject average first falls below the pupil's target retention if nothing is reviewed |
 | How long your memory lasts | Deck by FSRS stability (days until predicted recall falls to 90%): not reviewed; under 7; 7 to under 28; 28 to under 90; 90 or more. "Memory lasts a week or more" counts the last three bands |
 | Reviews each week | Real `examki_queue().reviews`, matched to the subject through their card (reviews carry no subject), in 8 local Monday-start weeks: `rating` Good = passed, Again = not yet. Only the first review of each question per local day counts (the rule the daily goal uses), so the 1- and 5-minute retries straight after reading the scheme do not inflate the pass rate. Future-dated reviews are ignored |
@@ -201,7 +208,11 @@ PGHOST=<socket dir> PGPORT=<port> PGUSER=postgres node tools/flashcards/sql-test
 - **Next-day retries.** A miss returns tomorrow rather than in 1 or 5 minutes, which ended
   retries that only tested memory of the scheme just read. Whether tomorrow is the right gap is
   not tested; it is the shortest gap that is not the same sitting.
-- **Near misses are Again.** One mark short resets the card like a blank answer.
+- **Near misses are Again.** One mark short on a small question resets the card like a blank
+  answer. From 9 marks up the bar is 75%, which is a bar chosen to match the Mistake log, not a
+  fitted one; 9 is where "nobody gets full marks" starts to be true, not a measured line.
+- **Improving a last answer** (`BIG_QUESTION_MARKS`, `EDIT_READ_MS`): the 2 minutes and the
+  skip button are guesses, and a typed answer is the only kind that can be edited.
 - **180-day cap.** Chosen for GCSE and A-level courses of one to two years, so every question
   returns at least twice a year. Not fitted to outcomes. It is the only limit for a subject with no
   dates, and after the last date has passed (see 5a).

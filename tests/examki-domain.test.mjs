@@ -67,6 +67,18 @@ test('a miss comes back tomorrow, however well the card was known, and full unai
   assert.ok(dueIn(recovered, recovered.card.scheduled_days * day));
 });
 
+test('a question worth 9 marks or more passes at 75%; a smaller one still needs full marks', () => {
+  const big = (marksAwarded, unaided = true) => review({ marksAwarded, maxMarks: 20, unaided });
+  assert.equal(big(15).log.rating, 'Good');
+  assert.equal(big(20).log.rating, 'Good');
+  assert.equal(big(14).log.rating, 'Again');
+  assert.equal(big(15, false).log.rating, 'Again', 'the pass mark still needs the unaided tick');
+  assert.equal(review({ marksAwarded: 7, maxMarks: 9, unaided: true }).log.rating, 'Good');
+  assert.equal(review({ marksAwarded: 6, maxMarks: 9, unaided: true }).log.rating, 'Again');
+  assert.equal(review({ marksAwarded: 7, maxMarks: 8, unaided: true }).log.rating, 'Again', 'under 9 marks it is full marks');
+  assert.ok(big(15).card.scheduled_days > 1 && big(14).card.scheduled_days === 1, 'a pass schedules out, a miss is tomorrow');
+});
+
 test('the miss rule only shortens: a pass is never touched, and the memory state is the same as plain FSRS', () => {
   assert.equal(MISS_RETRY_DAYS, 1);
   assert.deepEqual(LEARNING_STEPS, []);

@@ -453,6 +453,10 @@ html.ek-focus .ek-study { padding-top: 28px; }
 /* Exam date line on a subject tile and subject header */
 .ek-exam { margin: 0; color: var(--ink); }
 .ek-why { margin: 6px 0 0; padding-left: 1.2em; }
+.ek-read { height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin: 8px 0 4px; }
+.ek-read > i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--series-1); animation: ek-read-fill linear forwards; }
+@keyframes ek-read-fill { from { width: 0; } to { width: 100%; } }
+.ek-last .examki__answer { max-height: 60vh; overflow: auto; }
 .examki__settings input[type='date'] { min-height: 40px; max-width: 100%; }
 .examki__dates { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .examki__date-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9rem); gap: 8px; }

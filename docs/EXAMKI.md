@@ -7,7 +7,7 @@ traps; `js/examki/CLAUDE.md` loads it for Claude Code).
 
 Examki is a mistakes-only review queue. When a pupil drops marks on an eligible official
 past-paper question in Practice, Build a Test or a paper, that question becomes an Examki card.
-Cards come back on a spaced-repetition schedule; full marks with no help push a card further
+Cards come back on a spaced-repetition schedule; reaching the pass mark with no help pushes a card further
 out, anything less brings it back tomorrow. A daily goal in questions (default 5) limits
 how many different questions are started each day. There is no fresh-question picking and no
 topic model.
@@ -22,6 +22,7 @@ gets "Page not found". Deploying any of this activates nobody.
 | Queue order and which questions can be shown | `js/examki/queue.js` (`orderExamkiQueue`, `selectExamkiQuestion`) |
 | Page | `js/ui/views/examki.js`, `css/examki.css`, `tests/examki-browser.test.mjs`, `tests/examki-plan-browser.test.mjs` |
 | Test and exam dates (pure, tested; the server and the page share it) | `js/examki/exam.js`, `tests/examki-exam.test.mjs` |
+| What passes (pure, tested; the server uses it too) | `js/examki/pass.js`, `tests/examki-result.test.mjs` |
 | Why a review passed or not (pure, tested) | `js/examki/result.js`, `tests/examki-result.test.mjs` |
 | Daily goal (pure, tested) | `js/examki/quota.js`, `tests/examki-quota.test.mjs` |
 | AI marking help on a review | `js/ui/examki-ai.js` |
@@ -78,16 +79,17 @@ since local midnight, across all subjects, so a question never uses up the goal 
 ts-fsrs 5.2.3 (FSRS-6 preset weights), fuzz off, target retention 60 to 90%, default 75%,
 stored on the server per pupil.
 
-- **Rating:** full marks with the "without help" box ticked is Good. Anything else, including
-  one mark short or full marks with help, is Again. The database derives the same rating and
-  the Edge Function refuses a mismatch.
+- **Rating:** reaching the pass mark with the "without help" box ticked is Good. The pass mark is
+  full marks, or **75% on a question worth 9 marks or more** (`js/examki/pass.js`). Anything else,
+  including one mark short on a small question or a pass mark with help, is Again. The database
+  derives the same rating and the Edge Function refuses a mismatch.
 - **No minute steps; a miss comes back tomorrow.** There are no learning or relearning steps
   (`LEARNING_STEPS`, `RELEARNING_STEPS` are empty), and any miss is due within a day
   (`MISS_RETRY_DAYS`). FSRS alone would send a lapsed, well-known card out for 11 days; Examki
   brings it back in 1. Examki used one-minute and five-minute steps from 12 December 2026 until
   this change, so the memory charts replay three eras of history (see ALGORITHM.md).
-- **Why it passes or not.** A review is Good only with full marks on this question, full marks
-  on every other part shown with it, and the "worked out without help" box ticked. When it
+- **Why it passes or not.** A review is Good only when this question reaches its pass mark,
+  every other part shown with it reaches its own, and the "worked out without help" box is ticked. When it
   comes back as Again the result screen says which of these was missing (`js/examki/result.js`).
   Measured at 75%: after a miss, a pass gives about 11 days, then 74, then the cap; a pass after a
   lapse on a known card gives 38.
@@ -138,6 +140,27 @@ RPCs). The Edge Function reads them from the database; the browser never sends o
 times in the last 60 days before an exam, and a topic test adds a burst in its last two weeks.
 The daily goal (5 to 10) is not raised for this, so a large deck close to a date will back up.
 
+## Big questions: improve your last answer
+
+Nobody gets 20/20 on an extended answer, so a question worth **9 marks or more** has two
+differences from a small one:
+
+- **It passes at 75%** (see Rating above), so it is not stuck coming back every day. 15 out of 20
+  passes; 14 does not, and the result screen says "pass at 15".
+- **You improve your last answer instead of starting from blank.** If you have a typed answer to
+  that question from before (`api.attemptsFor` in `js/data/api.js`), the study screen first shows
+  it, read-only, with a bar that fills over **2 minutes** (`EDIT_READ_MS` in
+  `js/ui/views/examki.js`; the bar shows no numbers). Then **Start editing** opens the answer box
+  already holding that answer, and marking works as normal. Your "what went wrong" note from the
+  Mistake log still shows on the question. **Skip reading** is always there; it is on purpose, so a
+  pupil who needs longer or less time is never blocked.
+- **The edited answer is kept.** A review now saves the typed answer on its attempt, so the next
+  round starts from your latest version. Only typed answers can be edited. A question answered by
+  hand (Pencil) or on paper has no text to edit, so it is answered as normal.
+
+The 9-mark line and the 75% are judgement calls, as is the 2 minutes. Cards store `max_marks`, so
+the rule needs no new data. Old reviews stay as they were rated.
+
 ## What the page shows
 
 - **Home:** the subject tabs, today's goal (for example "3 of 5 questions"), the due reviews
@@ -163,6 +186,8 @@ The daily goal (5 to 10) is not raised for this, so a large deck close to a date
 Merge to main; Cloudflare Workers Builds deploys the page. Redeploy the `examki-review` Edge
 Function whenever `js/examki/scheduler.js` changes, because the server imports it to compute due
 times (the 180-day cap and exam dates only take effect once it is redeployed). Apply
+`20261216120000_examki_big_question_pass.sql` and redeploy `examki-review` together: the database and
+the function must agree on the 75% rule or reviews of big questions are refused as a mismatch. Apply
 `20261214120000_examki_exam_dates.sql` before or with the page: without it the page hides the
 dates form (the queue has no `exam_dates`) and the Edge Function sees no dates. `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
 goal uses to count today's questions on every device. Without it, the goal counts this device's
@@ -179,6 +204,8 @@ Checks: `npm test`; the SQL tests against a disposable database
   good as the marks.
 - **A next-day retry can still be a memory of the scheme.** It is far better than a retry a
   minute after reading it, but a miss tomorrow tests what stuck, not whether the skill is secure.
+- **Only typed answers can be improved.** Handwriting and paper answers have no text, so a big
+  question answered that way is answered fresh. The 2-minute read is a guess and can be skipped.
 - **Dates are per subject, not per topic.** A topic test brings forward the whole subject. Examki
   cannot aim at one topic because the server does not know which topic a card is in.
 - **Removing a date does not push cards back out.**

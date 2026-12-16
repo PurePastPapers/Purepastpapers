@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
+import { passesMarks } from '../js/examki/pass.js';
 import { startTestServer } from './helpers/server.mjs';
 
 let playwright;
@@ -21,6 +22,7 @@ const questions = [
   question('prerequisite', '(a)', 'Find the starting value.'),
   question('anchor', '(b)', 'Use your answer to part (a).', { depends_on_question_ids: ['prerequisite'] }),
   question('unrelated', '(c)', 'An unrelated option.'),
+  question('essay', '(d)', 'Write an extended answer.', { marks: 20 }),
 ];
 const data = new Map([
   ['/data/subjects.json', [{ subject_id: subject, subject: 'Synthetic', level: 'A-Level' }]],
@@ -62,11 +64,11 @@ function session(id = authId) {
   };
 }
 
-async function fixture(context, base, { pilot, completion, ai = false, seen = true, id = authId, empty = false }) {
+async function fixture(context, base, { pilot, completion, ai = false, seen = true, id = authId, empty = false, cardIds = ['anchor', 'unrelated'] }) {
   const auth = session(id);
   const clock = Date.now();
-  const cards = (empty ? [] : ['anchor', 'unrelated']).map((question_id, index) => ({
-    question_id, subject_id: subject, max_marks: 1, revision: 0, due_at: new Date(clock - 2000 + index * 1000).toISOString(),
+  const cards = (empty ? [] : cardIds).map((question_id, index) => ({
+    question_id, subject_id: subject, max_marks: questions.find((entry) => entry.question_id === question_id).marks, revision: 0, due_at: new Date(clock - 2000 + index * 1000).toISOString(),
   }));
   const state = { cards, retention: 75, queueCalls: 0, writes: [], aiRequests: [], failResponse: true, examDates: {}, examCalls: [],
     progress: { enrolled_subjects: [subject], preferences: { examkiWalkthroughSeen: seen } } };
@@ -132,7 +134,7 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
       state.writes.push(body);
       if (!reviewed.has(body.requestId)) {
         const card = cards.find(({ question_id }) => question_id === body.questionId);
-        const good = body.marks === card.max_marks && body.unaided;
+        const good = passesMarks(body.marks, card.max_marks) && body.unaided;
         card.revision++;
         card.due_at = new Date(clock + (good ? 3 : 1) * 60_000).toISOString();
         reviewed.set(body.requestId, { status: 'saved', rating: good ? 'Good' : 'Again', due_at: card.due_at,
@@ -223,7 +225,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByRole('button', { name: 'Show mark scheme' }).press('Enter');
     await page.getByRole('heading', { name: 'Mark your answer' }).waitFor();
     assert.ok(await page.getByText('Official grading for (b)').isVisible());
-    assert.ok(await page.getByText('To pass, every part needs full marks and this box ticked.', { exact: false }).isVisible());
+    assert.ok(await page.getByText('To pass, every part needs full marks (75% on a part worth 9 marks or more) and this box ticked.', { exact: false }).isVisible());
     assert.ok(await page.getByText('My workings', { exact: true }).isVisible());
     assert.equal(await page.getByRole('button', { name: /with AI|for AI/ }).count(), 0);
     assert.equal(state.aiRequests.length, 0);
@@ -236,7 +238,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByText('Could not save this review. Try again.').waitFor();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByRole('heading', { name: 'Again' }).waitFor();
-    assert.ok(await page.getByText('Part (a) was not full marks. Every part has to be full marks.').isVisible(), 'the result says why a 1/1 still came back');
+    assert.ok(await page.getByText('Part (a) was below the pass mark.', { exact: false }).isVisible(), 'the result says why a 1/1 still came back');
     assert.ok(await page.getByText('comes back tomorrow', { exact: false }).isVisible());
     assert.deepEqual(state.writes[0], state.writes[1], 'an uncertain response retries the same grading request');
     assert.equal(state.writes[0].marks, 1, 'only the enrolled anchor receives an Examki grade');
@@ -478,6 +480,96 @@ test('Examki saves topic test, mock and exam dates for a subject, shows the next
   assert.deepEqual(state.examCalls.at(-1).p_dates, []);
   assert.equal(await page.getByText(/^(Topic test|Mock|Exam) in/).count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+});
+
+test('Examki shows a big question\'s last answer, waits for the pupil to read it, then opens it to improve; 75% passes', {
+  skip: !playwright && 'Playwright is not installed', timeout: 60_000,
+}, async t => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await launchExamkiBrowser();
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 1450, height: 900 } });
+  const state = await fixture(context, base, { pilot: true, completion: false, cardIds: ['essay', 'unrelated'] });
+  state.failResponse = false; // this test is about the edit flow, not a dropped response
+  state.progress.question_attempts = [{
+    attempt_id: 'att-old', question_id: 'essay', subject_id: subject, source_type: 'real_past_paper', marks_awarded: 8, max_marks: 20,
+    timestamp: '2026-12-01T10:00:00.000Z', answer: 'My first draft of the essay.',
+  }];
+  const page = await context.newPage();
+  await page.clock.install();
+  await page.goto(base + '/#/complete/examki/study');
+
+  // 1. The last answer, read-only, with a reading bar and no answer box yet.
+  await page.getByRole('heading', { name: 'Read your last answer' }).waitFor();
+  assert.ok(await page.getByText('My first draft of the essay.', { exact: true }).isVisible());
+  assert.equal(await page.getByRole('textbox').count(), 0, 'nothing to type in while reading');
+  assert.equal(await page.getByRole('button', { name: 'Start editing' }).isDisabled(), true);
+  assert.equal(await page.getByText(/minute|second/i).count(), 0, 'the reading bar shows no time');
+  assert.ok(await page.getByRole('button', { name: 'Skip reading' }).isVisible());
+
+  // 2. After the two minutes the box opens, already holding the last answer.
+  await page.clock.fastForward('02:00');
+  await page.getByRole('button', { name: 'Start editing' }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Start editing' }).isDisabled(), false);
+  assert.equal(await page.getByRole('button', { name: 'Skip reading' }).count(), 0, 'nothing left to skip');
+  await page.getByRole('button', { name: 'Start editing' }).click();
+  await page.getByRole('heading', { name: 'Improve your answer' }).waitFor();
+  const box = page.getByRole('textbox').first();
+  assert.equal(await box.inputValue(), 'My first draft of the essay.');
+  await box.fill('My first draft of the essay, now with a clear argument and evidence.');
+
+  // 3. Mark it: 15 out of 20 is 75%, which passes a big question.
+  await page.getByRole('button', { name: 'Show mark scheme' }).click();
+  await page.getByRole('heading', { name: 'Mark your answer' }).waitFor();
+  for (let mark = 0; mark < 15; mark++) await page.getByRole('button', { name: 'One mark more' }).click();
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Save review' }).click();
+  await page.getByRole('heading', { name: 'Good' }).waitFor();
+  assert.equal(state.writes[0].marks, 15);
+  assert.equal(state.writes[0].unaided, true);
+  assert.equal(await page.locator('[data-why]').count(), 0);
+
+  // 4. The improved answer is kept on the attempt, so the next round starts from it.
+  const examkiAttempts = () => (state.progress.question_attempts || []).filter(entry => entry.origin === 'examki');
+  for (let tries = 0; tries < 50 && !examkiAttempts().length; tries++) await page.waitForTimeout(100);
+  assert.equal(examkiAttempts()[0].answer, 'My first draft of the essay, now with a clear argument and evidence.');
+  assert.equal(examkiAttempts()[0].marks_awarded, 15);
+
+  // 5. A small question has no reading step.
+  await page.getByRole('button', { name: 'Next question' }).click();
+  await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+  assert.equal(await page.getByRole('heading', { name: 'Read your last answer' }).count(), 0);
+});
+
+test('Examki lets a pupil skip reading and 14 out of 20 is still a miss that says why', {
+  skip: !playwright && 'Playwright is not installed', timeout: 60_000,
+}, async t => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await launchExamkiBrowser();
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 1450, height: 900 } });
+  const state = await fixture(context, base, { pilot: true, completion: false, cardIds: ['essay'] });
+  state.failResponse = false; // this test is about the edit flow, not a dropped response
+  state.progress.question_attempts = [{
+    attempt_id: 'att-old', question_id: 'essay', subject_id: subject, source_type: 'real_past_paper', marks_awarded: 8, max_marks: 20,
+    timestamp: '2026-12-01T10:00:00.000Z', answer: 'An older answer.',
+  }];
+  const page = await context.newPage();
+  await page.goto(base + '/#/complete/examki/study');
+  await page.getByRole('heading', { name: 'Read your last answer' }).waitFor();
+  await page.getByRole('button', { name: 'Skip reading' }).click();
+  await page.getByRole('heading', { name: 'Improve your answer' }).waitFor();
+  assert.equal(await page.getByRole('textbox').first().inputValue(), 'An older answer.');
+  await page.getByRole('button', { name: 'Show mark scheme' }).click();
+  await page.getByRole('heading', { name: 'Mark your answer' }).waitFor();
+  for (let mark = 0; mark < 14; mark++) await page.getByRole('button', { name: 'One mark more' }).click();
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Save review' }).click();
+  await page.getByRole('heading', { name: 'Again' }).waitFor();
+  assert.ok(await page.getByText('You scored 14 out of 20 on this question. Questions worth 9 marks or more pass at 15.').isVisible());
+  assert.ok(await page.getByText('comes back tomorrow', { exact: false }).isVisible());
 });
 
 async function expectEventually(check, timeout = 5000) {

@@ -14,11 +14,12 @@ import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
 import { EXAM_KINDS, examListProblem, localDateString, MAX_DATES_PER_SUBJECT, MAX_EXAM_HORIZON_DAYS, nextExam } from '../../examki/exam.js?v=exam-2';
-import { whyAgain } from '../../examki/result.js?v=result-1';
+import { BIG_QUESTION_MARKS, passesMarks } from '../../examki/pass.js';
+import { whyAgain } from '../../examki/result.js?v=result-2';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-6-nextday-1';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-7-pass-1';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -38,6 +39,10 @@ function readLearned() {
   try { return typeof api.learnedSet === 'function' ? api.learnedSet() : new Set(); }
   catch { return new Set(); }
 }
+
+// Reading time before a big question's last answer opens for editing. The bar has no numbers.
+const EDIT_READ_MS = 120_000;
+const answerDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' });
 
 export async function mount(element, context) {
   const owner = api.cloudAccountId();
@@ -70,6 +75,7 @@ export async function mount(element, context) {
   let result;
   let submission;
   let reviewTimer;
+  let readTimer;
   let stage = 'loading';
   let settingBusy = false;
   const session = [];
@@ -403,7 +409,8 @@ export async function mount(element, context) {
       body: html`<ol class="stack stack--sm">
         <li>Do and mark a question in Practice or Build a Test.</li>
         <li>If you drop marks, Examki adds that question to your reviews.</li>
-        <li>A missed question comes back tomorrow. When you earn full marks on every part and tick that you worked it out without help, it comes back later each time.</li>
+        <li>A missed question comes back tomorrow. When you earn full marks on every part (75% on a part worth 9 marks or more) and tick that you worked it out without help, it comes back later each time.</li>
+        <li>On a question worth 9 marks or more, you see your last answer first, then improve it instead of starting again.</li>
         <li>Each day, work through your goal of questions. Change the goal under Daily goal.</li>
       </ol>`,
       actions: [{ label: 'Got it', value: true, variant: 'primary' }],
@@ -503,6 +510,35 @@ export async function mount(element, context) {
     })}</section>`;
   }
 
+  function lastAnswerCard() {
+    const when = question.edit.at ? new Date(question.edit.at) : null;
+    return html`<section class="card ruled tilt-3 answer-card ek-last" data-last-answer>
+      <i class="tape tape--c" aria-hidden="true"></i>
+      <span class="card__title">Your last answer${when && Number.isFinite(+when) ? html` <span class="small muted">· ${answerDate.format(when)}</span>` : ''}</span>
+      <p class="examki__answer">${question.edit.answer}</p>
+    </section>`;
+  }
+
+  // The newest typed answer to a big question, to read and then improve. Handwriting and paper
+  // answers are not text, so they cannot be edited here and the question is answered as normal.
+  function lastTypedAnswer(target) {
+    if (!(target.marks >= BIG_QUESTION_MARKS) || draft.answers[target.question_id]?.trim()) return null;
+    const go = api.attemptsFor(target.question_id).find(entry => typeof entry.answer === 'string' && entry.answer.trim());
+    return go ? { answer: go.answer, at: go.answered_at || go.timestamp } : null;
+  }
+
+  function startRead() {
+    question.readStart = Date.now();
+    question.readDone = false;
+    readTimer = setTimeout(() => {
+      if (!current() || stage !== 'read') return;
+      question.readDone = true;
+      const go = $('[data-action="start-edit"]', element);
+      if (go) go.disabled = false;
+      $('[data-action="skip-read"]', element)?.remove();
+    }, EDIT_READ_MS);
+  }
+
   function partGrid(part, index) {
     const id = part.question_id;
     const answer = draft.answers[id] || '';
@@ -510,8 +546,9 @@ export async function mount(element, context) {
     const heading = question.linked
       ? `Part ${linkedPartLabel(part, question.linked)}`
       : `Question ${part.question_number}${part.part_label ? ` ${part.part_label}` : ''}`;
-    const answerLabel = question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
-    const compare = stage !== 'answer';
+    const answerLabel = question.edit && part === question.target ? 'Your answer (edit it to make it better)'
+      : question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
+    const compare = stage !== 'answer' && stage !== 'read';
 
     return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : 'data-qfit'} aria-label="${label}">
       <article class="card ruled tilt-1 qview" data-zoom-src="${label}">
@@ -525,7 +562,8 @@ export async function mount(element, context) {
       </article>
 
       <div class="stack runner__side">
-        ${compare ? html`<article class="card ruled tilt-1 qview qview--scheme" data-zoom-src="Mark scheme · ${label}">
+        ${stage === 'read' ? (part === question.target ? lastAnswerCard() : html`<section class="card ruled tilt-3 answer-card"><p class="small muted">You answer this part after you start editing.</p></section>`)
+          : compare ? html`<article class="card ruled tilt-1 qview qview--scheme" data-zoom-src="Mark scheme · ${label}">
           <i class="tape tape--c" aria-hidden="true"></i>
           <header class="qview__head">
             <h3 class="qview__num">Official mark scheme</h3>
@@ -556,7 +594,8 @@ export async function mount(element, context) {
 
   function questionCard() {
     const again = result?.rating === 'Again';
-    const heading = stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer' : 'Answer the question';
+    const heading = stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer'
+      : stage === 'read' ? 'Read your last answer' : question.edit ? 'Improve your answer' : 'Answer the question';
     return html`<form data-review-form class="stack">
       ${stage === 'result'
         ? html`<section class="card ek-result ${again ? 'ek-result--again' : 'ek-result--good'}" role="status">
@@ -569,6 +608,8 @@ export async function mount(element, context) {
           </section>`
         : html`<div class="ek-stage-head">
             <h2 id="examki-step" tabindex="-1">${heading}</h2>
+            ${stage === 'read' ? html`<div class="ek-read" role="img" aria-label="Reading time. The bar fills as you read."><i style="animation-duration:${EDIT_READ_MS}ms;animation-delay:-${Math.min(EDIT_READ_MS, Date.now() - question.readStart)}ms"></i></div>
+              <p class="small muted">Read it through and think about how to make it better. Then you can change it.</p>` : ''}
           </div>`}
 
       ${question.linked ? html`<div class="card ruled stack stack--sm ek-linked-intro">
@@ -587,7 +628,7 @@ export async function mount(element, context) {
           <input type="checkbox" data-unaided ${submission?.unaided ? 'checked' : ''} />
           <span>I worked out my answer without help and can explain the steps that earn the marks.</span>
         </label>
-        <p class="small muted">To pass, every part needs full marks and this box ticked. Anything else brings the question back tomorrow.</p>
+        <p class="small muted">To pass, every part needs full marks (75% on a part worth ${BIG_QUESTION_MARKS} marks or more) and this box ticked. Anything else brings the question back tomorrow.</p>
         <div role="alert" data-mark-error></div>
       </section>` : html`<div role="alert" data-mark-error></div>`}
 
@@ -597,6 +638,8 @@ export async function mount(element, context) {
         <span class="spacer"></span>
         ${stage === 'result'
           ? html`<button type="button" class="btn btn--primary" data-next>Next question ${icon('chevronRight', { size: 16 })}</button>`
+          : stage === 'read'
+            ? html`${question.readDone ? '' : html`<button type="button" class="btn btn--ghost" data-action="skip-read">Skip reading</button>`}<button type="button" class="btn btn--primary" data-action="start-edit" ${question.readDone ? '' : html`disabled`}>Start editing</button>`
           : html`<button type="submit" class="btn btn--primary">${stage === 'answer' ? html`${icon('eye', { size: 16 })} Show mark scheme` : 'Save review'}</button>`}
       </footer>
     </form>`;
@@ -683,6 +726,7 @@ export async function mount(element, context) {
   async function next(focus = true) {
     if (!current() || settingBusy || stage === 'loading' && model !== undefined) return;
     clearTimeout(reviewTimer);
+    clearTimeout(readTimer);
     question = result = submission = null;
     stopAi?.();
     ink?.destroy();
@@ -695,8 +739,12 @@ export async function mount(element, context) {
       if (!model || !current()) return;
       const item = study && model.items[0];
       question = item ? presentItem(item) : null;
-      if (question) restoreDraft();
-      stage = study ? (question ? 'answer' : 'empty') : 'home';
+      if (question) {
+        restoreDraft();
+        question.edit = lastTypedAnswer(question.target);
+      }
+      stage = study ? (question ? (question.edit ? 'read' : 'answer') : 'empty') : 'home';
+      if (stage === 'read') startRead();
       const delay = model.nextDue - model.now;
       if (stage === 'empty' && delay < 2_147_000_000) reviewTimer = setTimeout(() => next(false), delay + 500);
     } catch (error) {
@@ -762,14 +810,14 @@ export async function mount(element, context) {
 
   async function saveReview(form, marks) {
     const targetIndex = question.parts.indexOf(question.target);
-    const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => marks[index] === part.marks);
+    const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => passesMarks(marks[index], part.marks));
     if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
       submission = { marks, unaided, requestId: crypto.randomUUID(), attemptId: uid('att') };
     }
     const ticked = $('[data-unaided]', form)?.checked === true;
     submission.why = whyAgain({
       marksAwarded: marks[targetIndex], maxMarks: question.target.marks, ticked,
-      shortParts: question.parts.filter((part, index) => index !== targetIndex && marks[index] !== part.marks)
+      shortParts: question.parts.filter((part, index) => index !== targetIndex && !passesMarks(marks[index], part.marks))
         .map(part => part.part_label || 'before this one'),
     });
     const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
@@ -781,7 +829,10 @@ export async function mount(element, context) {
     // part, as on the server: the card already exists, so this adds no new card. The fixed
     // attempt ID makes a retried save update this attempt rather than add a second one.
     try {
-      await api.saveQuestionMark(question.target, marks[targetIndex], { attemptId: submission.attemptId, origin: 'examki' });
+      const typed = draft.answers[question.target.question_id];
+      await api.saveQuestionMark(question.target, marks[targetIndex], {
+        attemptId: submission.attemptId, origin: 'examki', answer: typed?.trim() ? typed : null,
+      });
     } catch (error) {
       console.warn('Examki review saved; its practice attempt will sync with the next progress save.', error);
     }
@@ -803,6 +854,15 @@ export async function mount(element, context) {
     on(element, 'click', '[data-next]', () => next()),
     on(element, 'click', '[data-examki-help]', showHelp),
     on(element, 'click', '[data-action="focus-mode"]', () => setFocusMode(!focusMode)),
+    on(element, 'click', '[data-action="start-edit"], [data-action="skip-read"]', () => {
+      if (stage !== 'read' || !question?.edit) return;
+      clearTimeout(readTimer);
+      const id = question.target.question_id;
+      if (!draft.answers[id]?.trim()) draft.answers[id] = question.edit.answer;
+      persistDraft(draft);
+      stage = 'answer';
+      draw(true);
+    }),
     on(element, 'click', '[data-action="back-to-answer"]', () => {
       if (stage !== 'mark') return;
       stopAi?.();
@@ -940,7 +1000,7 @@ export async function mount(element, context) {
     }),
     on(element, 'submit', '[data-review-form]', async (event, form) => {
       event.preventDefault();
-      if (!question || !current() || stage === 'result') return;
+      if (!question || !current() || stage === 'result' || stage === 'read') return;
       const button = $('button[type="submit"]', form);
       if (button.disabled) return;
       if (stage === 'answer') {
@@ -1007,6 +1067,7 @@ export async function mount(element, context) {
     stopAi?.();
     ink?.destroy();
     clearTimeout(reviewTimer);
+    clearTimeout(readTimer);
     tintPage(null);
     document.documentElement.classList.remove('ek-focus');
     document.removeEventListener('keydown', onKeyDown);
