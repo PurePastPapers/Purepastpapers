@@ -37,7 +37,7 @@ import { createFilePicker, hydrateRecordImages } from '../paper-answer.js?v=pape
 import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-2';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
-const AI_BATCH_CONCURRENCY = 3;
+const AI_BATCH_CONCURRENCY = 4;
 
 /**
  * Qualification shown in a session header. Paper sessions keep their paper's identity;
@@ -429,15 +429,16 @@ export async function mount(element, context) {
     }
   }
 
-  async function startCapabilityChecks(retry = false) {
-    if (session.status !== 'marking' && !(session.status === 'in_progress' && each && session.timer.mode === 'off')) return;
+  async function startCapabilityChecks(retry = false, { beforeReview = false } = {}) {
+    if (!beforeReview && session.status !== 'marking' && !(session.status === 'in_progress' && each && session.timer.mode === 'off')) return;
     const accountId = api.cloudAccountId();
-    if (!accountId || (aiCatalogue && !(retry && aiCatalogue.failed)) || !element.querySelector('[data-ai-panel], [data-ai-batch]')) return;
+    if (!accountId || (aiCatalogue && !(retry && aiCatalogue.failed)) ||
+        (!beforeReview && !element.querySelector('[data-ai-panel], [data-ai-batch]'))) return;
     const catalogue = {};
     aiCatalogue = catalogue;
     if (retry) for (const panel of element.querySelectorAll('[data-ai-panel]')) refreshAiPanel(panel.dataset.aiPanel, { follow: false });
     try {
-      catalogue.result = await requestAiMarkingCatalogue();
+      catalogue.result = await requestAiMarkingCatalogue({ owner: accountId });
     } catch {
       catalogue.failed = true;
     }
@@ -815,6 +816,7 @@ export async function mount(element, context) {
     let next = 0;
     let checked = 0;
     let quota = false;
+    let progressFrame = 0;
     const progress = () => {
       batch.message = `${batch.cancelled ? 'Stopping. ' : ''}${checked} of ${total} answers checked.`;
       refreshAiBatch();
@@ -827,7 +829,10 @@ export async function mount(element, context) {
         if (!currentAiBatch(batch)) return;
         checked++;
         if (outcome === 'quota') quota = true;
-        progress();
+        progressFrame ||= requestAnimationFrame(() => {
+          progressFrame = 0;
+          if (currentAiBatch(batch)) progress();
+        });
       }
     }
     try {
@@ -838,6 +843,7 @@ export async function mount(element, context) {
         : batch.cancelled ? `Stopped after checking ${checked} of ${total} answers. Review the suggestions or mark the remaining answers.`
           : `Checked ${checked} of ${total} answers. Review the suggestions and any answers still to check.`;
     } finally {
+      if (progressFrame) cancelAnimationFrame(progressFrame);
       batch.running = false;
       if (currentAiBatch(batch)) refreshAiBatch();
     }
@@ -1678,6 +1684,7 @@ export async function mount(element, context) {
       try { await addScriptPages(picker); } finally { clearInterval(watch); picker.destroy(); refreshBox(); }
     };
     if (askScript) document.addEventListener('click', onFinishAttach);
+    if (aiBatchEligible) void startCapabilityChecks(false, { beforeReview: true });
     const proceed = await confirmDialog({
       title: wholePaper ? 'Finish the paper?' : 'Finish and mark?',
       message: wholePaper
