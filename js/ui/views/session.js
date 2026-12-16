@@ -37,6 +37,7 @@ import { createFilePicker, hydrateRecordImages } from '../paper-answer.js?v=pape
 import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-2';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
+const AI_BATCH_CONCURRENCY = 3;
 
 /**
  * Qualification shown in a session header. Paper sessions keep their paper's identity;
@@ -823,7 +824,8 @@ export async function mount(element, context) {
     }
     try {
       // Each submission goes through the same authenticated score and meter as an individual mark.
-      await Promise.all([worker(), worker()]);
+      const workerCount = Math.min(total, AI_BATCH_CONCURRENCY);
+      await Promise.all(Array.from({ length: workerCount }, () => worker()));
       batch.message = quota ? 'The AI marking limit was reached. You can self-mark the remaining answers.'
         : batch.cancelled ? `Stopped after checking ${checked} of ${total} answers. Review the suggestions or mark the remaining answers.`
           : `Checked ${checked} of ${total} answers. Review the suggestions and any answers still to check.`;
