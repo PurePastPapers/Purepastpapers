@@ -39,6 +39,7 @@ from boards_cache import fetch, path_for  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data"
 ANSWER_SPACE_REVIEWS = Path(__file__).with_name("reviewed-answer-space.json")
+INSTRUCTION_REVIEWS = Path(__file__).with_name("reviewed-instructions.json")
 QNUM = re.compile(r"^(\d{1,2})\.\s*(.*)$|^0 ?([1-9])(?:\s+|$)(.*)$|^([1-9]) ?(\d)(?:\s+|$)(.*)$")   # "1." or boxed "0 3"
 
 
@@ -279,6 +280,10 @@ def schemes(path, units):
             row["text"] = re.sub(r"^Q ?(\d{1,2})(?=\s|$)", r"Question \1", row["text"])   # English Literature: "Q1 (i)", "Q6"
             row["text"] = re.sub(r"^0 ?([1-9])(?=\s|$)", r"\1.", re.sub(r"^([1-9]) (\d)(?=\s+\(|\s+[A-Z“‘\"']|$)", r"\1\2.", row["text"]))
         for i, row in enumerate(stream):
+            # C680 component 2 has a tick-only assessment objective grid before the schemes.
+            # Its "Question" labels must not displace the numbered answers below it.
+            if re.fullmatch(r"Question\s+\d{1,2}(?:\s*✓)+", row["text"]):
+                continue
             m = HEAD.match(row["text"]) if row["x0"] < 130 else None
             if m and (row["text"].startswith("Question") or m.group(2) or re.match(r"^\d{1,2}\.\s*$|^\d{1,2}\.\s", row["text"])
                       or row["x0"] < 90 and re.match(r"^\d{1,2}\s+(?:Indicative|[A-Z][a-z]+ content|Award|Any)", row["text"])):
@@ -485,6 +490,12 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     qsha = hashlib.sha256(path_for(qp).read_bytes()).hexdigest()
     msha = hashlib.sha256(path_for(ms).read_bytes()).hexdigest()
     prompt_reviews = json.loads(ANSWER_SPACE_REVIEWS.read_text()).get(pid, {})
+    # Some tariffs precede compulsory prose, examples or a list of bullet points.
+    # Retain only reviewed continuations. Free text can also introduce the *next* question.
+    instructions = json.loads(INSTRUCTION_REVIEWS.read_text()).get(pid, {})
+    if prompt_reviews.keys() & instructions.keys():
+        raise ValueError(f"{pid}: conflicting prompt reviews")
+    prompt_reviews.update(instructions)
     reviewed_units = set()
 
     def asset(name, data):
@@ -511,9 +522,16 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
         text = " ".join(r["text"] for r in u["rows"])
         marks = u["marks"]
         prompt_regions = u["regions"]
+        name = f"{base}.webp"
         if review := prompt_reviews.get(base):
             if (review["source_sha256"], review["marks"], review["original_regions"]) != (qsha, marks, prompt_regions):
-                raise ValueError(f"{pid} {base}: answer-space review no longer matches the source crop")
+                raise ValueError(f"{pid} {base}: prompt review no longer matches the source crop")
+            if base in instructions:
+                if u["label"] != review["label"]:
+                    raise ValueError(f"{pid} {base}: reviewed prompt changed label")
+                if review.get("context"):
+                    # The earlier version still backs historical attempts.
+                    name = f"{base}_instructions.webp"
             prompt_regions = review["regions"]
             reviewed_units.add(base)
         questions.append({
@@ -526,9 +544,9 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
             "estimated_minutes": max(1, round(marks * per_minute)),
             "difficulty": "easy" if marks <= 2 else "medium" if marks <= 9 else "hard",
             "primary_spec_points": [spec_point], "crossover_spec_points": [],
-            "preview_text": re.sub(r"\s*\[\d{1,2}\]\s*$", "", re.sub(r"^(?:\d{1,2}\.\s*|\([a-h]\)\s*|\((?:i|ii|iii|iv|v|vi|vii|viii)\)\s*)+", "", text))[:160],
+            "preview_text": instructions.get(base, {}).get("preview") or re.sub(r"\s*\[\d{1,2}\]\s*$", "", re.sub(r"^(?:\d{1,2}\.\s*|\([a-h]\)\s*|\((?:i|ii|iii|iv|v|vi|vii|viii)\)\s*)+", "", text))[:160],
             "include_in_custom_pool": True, "extended_response": marks >= 10,
-            "content": {"question_html": "", "question_image_url": asset(f"{base}.webp", qr.crop(prompt_regions)),
+            "content": {"question_html": "", "question_image_url": asset(name, qr.crop(prompt_regions)),
                         "mark_scheme_html": "", "mark_scheme_image_url": scheme_url},
             "scheme_scope": scope, "scheme_question_number": u["label"] if scope == "part" else u["q"],
             "context": {**({"stem_image_url": stem} if stem else {}), **resources},
@@ -539,7 +557,7 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
                            "extraction_version": "eduqas-bank-v1"},
         })
     if prompt_reviews.keys() != reviewed_units:
-        raise ValueError(f"{pid}: answer-space review covers an unknown unit")
+        raise ValueError(f"{pid}: prompt review covers an unknown unit")
     pack_paper = {k: v for k, v in paper.items() if k not in ("resources_only", "catalogue_verified")}
     pack_paper["question_ids"] = [q["question_id"] for q in questions]
     pack = {"pack_id": pid.lower(), "papers": [pack_paper], "questions": questions,
