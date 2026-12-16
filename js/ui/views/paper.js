@@ -134,7 +134,8 @@ export async function mount(element, context) {
     : optionPractice ? fmtMinutes(practiceMinutes) : time;
   const availableMarks = Number.isFinite(paper.available_marks) ? paper.available_marks : null;
   const incomplete = !isCompletePaper(paper);
-  const canSit = canSitPaper(paper, {
+  const replacement = paper.historical_only && bundle.papersById.get(paper.replaced_by);
+  const canSit = !paper.historical_only && canSitPaper(paper, {
     hasQuestions: Boolean(practiceQuestions.length),
     hasPaperPdf: Boolean(pdf),
   });
@@ -186,7 +187,9 @@ export async function mount(element, context) {
             ${practiceQuestions.length ? html`<span class="hand">${teacherView ? 'the questions on this paper' : 'choose a question to practise'}</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
           </div>
           ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. ${teacherView ? 'Only the listed questions are on the site.' : 'Practise the listed questions or log a score from the complete source.'}`, { type: 'warn' }) : ''}
+          ${replacement ? html`<a class="btn" href="${links.paper(subject.subject_id, replacement.paper_id)}">Open ${replacement.title}</a>` : ''}
           ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
+          ${practiceQuestions.length && paper.assessment_note ? html`<p class="muted">${paper.assessment_note}</p>` : ''}
           ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
           ${hasUnavailableQuestions ? banner(`Some questions are unavailable for interactive practice. ${unavailableReason}`, { type: 'warn' }) : ''}
           ${practiceQuestions.length

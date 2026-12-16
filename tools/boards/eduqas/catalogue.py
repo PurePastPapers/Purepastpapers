@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from gcse_english_language import SITE, get, tab  # noqa: E402
+from listening import review_listening  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data"
@@ -182,6 +183,7 @@ def build(code, qual, entry):
             record["assessment_resources"] = [{"kind": "insert", "label": "Resource material (PDF)", "url": inserts[0]["url"]}]
         if (series, year) in reports:
             record["examiner_report_url"] = reports[(series, year)]
+        review_listening(record)
         papers.append(record)
     for record in papers:  # a cover that hides its time: use the time printed on the component's other papers
         if not record["duration_minutes"]:
