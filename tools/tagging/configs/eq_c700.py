@@ -15,7 +15,7 @@ SECTIONS = [
    ('R7', 'Reading: synthesise and compare the two texts', r'both texts|compare|comparison|two texts|similar|different|similarit|differen|texts? (a|b) and|in both'),
    ('W2', 'Writing: transactional and persuasive writing', r'write (a|an|the) (letter|article|speech|report|review|leaflet|guide|essay)|letter|article|speech|report|review|leaflet|your (local|school)|newspaper|magazine|blog|headteacher|council|persuad|argue|you have been asked|write a text')]}]}]
 # Every paper uses the same fixed question numbering, so the question number gives the skill
-_MAP = {('U10', '1'): 'C1_R1', ('U10', '2'): 'C1_R2', ('U10', '3'): 'C1_R2', ('U10', '4'): 'C1_R2', ('U10', '5'): 'C1_R3',
+_MAP = {('U10', '1'): 'C1_R1', ('U10', '2'): 'C1_R2', ('U10', '3'): 'C1_R2', ('U10', '4'): 'C1_R2', ('U10', '5'): 'C1_R3', ('U10', '11'): 'C1_W1',
         ('U20', '11'): 'C2_R4', ('U20', '13'): 'C2_R4', ('U20', '12'): 'C2_R5', ('U20', '14'): 'C2_R6',
         ('U20', '15'): 'C2_R7', ('U20', '16'): 'C2_R7', ('U20', '21'): 'C2_W2', ('U20', '22'): 'C2_W2'}
 FIXED_BASIS = 'question number (fixed paper structure)'
