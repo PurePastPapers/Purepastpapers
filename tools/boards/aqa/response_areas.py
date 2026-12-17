@@ -30,6 +30,30 @@ from tools.boards.common.packs import ROOT, write_json
 REVIEW = json.loads(Path(__file__).with_name('response-areas.json').read_bytes())
 
 
+def load_crops():
+    """Merge final source rectangles with the earlier answer-area reviews.
+
+    A replacement q or c is a complete ordered region list. An empty c removes
+    unrelated material. The other channel still uses its own original review.
+    Both source digests are pinned, including for a context-only replacement.
+    """
+    crops = json.loads(Path(__file__).with_name('science-crops.json').read_bytes())
+    for pid, item in crops.items():
+        paper = REVIEW.setdefault(pid, {'bank': item['bank'], 'qp': item['qp'], 'units': {}})
+        if paper['bank'] != item['bank'] or paper['qp'] != item['qp']:
+            raise ValueError(f'{pid}: conflicting paper reviews')
+        paper['ms'] = item['ms']
+        for key, crop in item['units'].items():
+            update = paper['units'].setdefault(key, {})
+            if update.get('marks', crop['marks']) != crop['marks']:
+                raise ValueError(f'{pid}_{key}: conflicting tariffs')
+            update.update(crop)
+    return crops
+
+
+CROPS = load_crops()
+
+
 def extend(uid, update, original):
     regions = deepcopy(original)
     if 'field' in update:
@@ -99,9 +123,15 @@ def extend_archive_prompts(pid, digest, units):
     for unit in units:
         key = 'Q' + unit['label'].replace('.', '_')
         update = review['units'].get(key, {})
-        if ('bottom' in update or 'field' in update) and unit['marks'] == update['marks']:
+        if unit['marks'] != update.get('marks'):
+            continue
+        if 'q' in update:
+            unit['regions'] = deepcopy(update['q'])
+        elif 'bottom' in update or 'field' in update:
             unit['regions'] = extend(pid + '_' + key, update, unit['regions'])
-        if 'cut' in update and unit['marks'] == update['marks']:
+        if 'c' in update:
+            unit['context_regions'] = deepcopy(update['c'])
+        elif 'cut' in update:
             unit['context_regions'] = reviewed_context(pid + '_' + key, update, unit['context_regions'])
 
 
@@ -117,16 +147,24 @@ def apply(pid, questions, assets, doc):
         prov = q['provenance']
         if (q['marks'], prov['question_source_sha256'], q['paper_id']) != (update['marks'], review['qp'], pid):
             raise ValueError(f'{uid}: changed tariff or source')
-        if 'bottom' in update or 'field' in update:
-            regions = extend(uid, update, prov['source_regions'])
+        if ('q' in update or 'c' in update) and prov['scheme_source_sha256'] != review['ms']:
+            raise ValueError(f'{uid}: different scheme edition')
+        for area in update.get('q', []) + update.get('c', []):
+            l, t, r, b = area['bbox']
+            if not (1 <= area['page'] <= len(doc) and 0 <= l < r <= 1 and 0 <= t < b <= 1):
+                raise ValueError(f'{uid}: invalid page or crop')
+        if 'q' in update or 'bottom' in update or 'field' in update:
+            regions = (deepcopy(update['q']) if 'q' in update
+                       else extend(uid, update, prov['source_regions']))
             prov['source_regions'] = regions
             url = q['content']['question_image_url']
             if not url.startswith(prefix):
                 raise ValueError(f'{uid}: wrong image folder')
             assets[url[len(prefix):]] = render(doc, regions)
-        if 'cut' in update:
-            regions = reviewed_context(uid, update, prov['context_regions'],
-                                       prov.get('response_context_reviewed') == review['qp'])
+        if 'cut' in update or 'c' in update:
+            regions = (deepcopy(update['c']) if 'c' in update
+                       else reviewed_context(uid, update, prov['context_regions'],
+                                             prov.get('response_context_reviewed') == review['qp']))
             prov['context_regions'] = regions
             prov['response_context_reviewed'] = review['qp']
             if regions:
@@ -139,8 +177,10 @@ def apply(pid, questions, assets, doc):
                 q['context'].pop('stem_image_url', None)
 
 
-def replay(sources, write=False):
+def replay(sources, write=False, papers=None):
     for pid, review in REVIEW.items():
+        if papers is not None and pid not in papers:
+            continue
         bank = review['bank']
         path = ROOT / 'data/packs' / bank / (pid + '.json')
         atlas = ROOT / 'data' / (bank + '-assets') / (pid + '.json')
@@ -182,5 +222,6 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('sources', type=Path)
     cli.add_argument('--write', action='store_true')
+    cli.add_argument('--paper', action='append', choices=sorted(REVIEW))
     args = cli.parse_args()
-    replay(args.sources, args.write)
+    replay(args.sources, args.write, args.paper)

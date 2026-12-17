@@ -460,7 +460,7 @@ export default {
       "AQA_8461_2023_JUNE_1H_Q05_3": {
         "assets": {
           "CTX_edabc2e3d0f01ecc.webp": "5e2d8dda40e376115a7898589e14b3a502830eca54e103dc6deaeddf617c9c97",
-          "Q05_3.webp": "4a60b2e9864d41886d4e5b064b60eaed45a0f1ca9065ad70bc236d7a2facd0f1",
+          "Q05_3.webp": "33445e509a55cc0292e1c66e5efe41a837cb3db4ed302f4dab067605a41a2090",
           "Q05_3_scheme.webp": "3a75975c957058b926dae6196c411041412eaee8e80209ccb81c2b5101e63152"
         },
         "label": "05.3",
@@ -478,7 +478,7 @@ export default {
       "AQA_8461_2023_JUNE_1H_Q05_6": {
         "assets": {
           "CTX_edabc2e3d0f01ecc.webp": "5e2d8dda40e376115a7898589e14b3a502830eca54e103dc6deaeddf617c9c97",
-          "Q05_6.webp": "f9b1637ca2b658bfde5183579b346989b4f49c127543f1e10a5041f499db342d",
+          "Q05_6.webp": "8fc027a83a564e73c27b2a1cc0c4213d686e06d0cec3fd2c1188b08bf17a8864",
           "Q05_6_scheme.webp": "cde93a24604dba8026711722345abc4abc2ccd1bf20ae86558abc99cfeb8877c"
         },
         "label": "05.6",
@@ -679,7 +679,7 @@ export default {
       "AQA_8461_2023_JUNE_2H_Q05_2": {
         "assets": {
           "CTX_61301a5ba28ae9b9.webp": "9a33ca305d0bd060a0e623c7954df878d1286e0912950c39d0b7fa1f3635a20e",
-          "Q05_2.webp": "525ccca8d05c35a00b0eb046824f36d25a617da3d73e9922eb3ae534326c47b8",
+          "Q05_2.webp": "8571673928fd58e27c96f25e1077afe2503eeb882e35d5709aa193d8ef8eb377",
           "Q05_2_scheme.webp": "4c8f70ac1c4c58534d699b0dc1329298a6d96eacb2fe26895ac31f41e526ab21"
         },
         "label": "05.2",
@@ -1604,7 +1604,7 @@ export default {
       "AQA_8464_2021_NOVEMBER_B2F_Q02_8": {
         "assets": {
           "CTX_0eb3386007fbf68d.webp": "836fbe2a365f6148f2521b3f4b3d68cd83e7d217ea0218b18244e17804abb8ed",
-          "Q02_8.webp": "6723fd95b9c232e77c52d1b8c44c20df62efc5610d0438d7130f31ec7ab04ffe",
+          "Q02_8.webp": "b6db8db8d4d8d2f8bf6684b3834df4f499e0b79a6bfb4b720e7947f7d11966e3",
           "Q02_8_scheme.webp": "0ea01583c015ddb7e2d581410375acc4822f36730c0f26361f27bcfe01abf31c"
         },
         "label": "02.8",
