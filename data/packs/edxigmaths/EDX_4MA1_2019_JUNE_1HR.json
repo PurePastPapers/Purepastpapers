@@ -330,6 +330,8 @@
           }
         ],
         "original_parts": [
+          "(i)",
+          "(ii)",
           "(iii)"
         ],
         "original_tariff_indices": [
@@ -342,9 +344,11 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "4MA1"
+        "qualification_code": "4MA1",
+        "part_display_review": "The published label must cover all the printed Roman numerals within this allocation.",
+        "part_display_review_source": "3a31bf3204a0981ba2bc935bdc5f5c4ddc37c253cefd7a30f1676db9be35ed02"
       },
-      "part_label": "(iii)"
+      "part_label": "(i)–(iii)"
     },
     {
       "question_id": "EDX_4MA1_2019_JUNE_1HR_Q04_U01",
@@ -3281,7 +3285,6 @@
       "scheme_question_number": "21(a)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1HR/Q21_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1HR/Q21_U01_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1HR/Q21_scheme.webp"
       },
       "provenance": {
@@ -3318,13 +3321,14 @@
             "page": 20,
             "bbox": [
               0.042001,
-              0.248505,
+              0.141671,
               0.957999,
               0.342336
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -3339,22 +3343,13 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 20,
-            "bbox": [
-              0.042001,
-              0.141671,
-              0.957999,
-              0.248505
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q21_stem.webp",
         "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "3a31bf3204a0981ba2bc935bdc5f5c4ddc37c253cefd7a30f1676db9be35ed02"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4MA1_2019_JUNE_1HR_Q21_U02",

@@ -123,7 +123,6 @@
       "scheme_question_number": "1(a)(iii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_U01_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_scheme.webp"
       },
       "provenance": {
@@ -151,13 +150,15 @@
             "page": 3,
             "bbox": [
               0.041997,
-              0.383519,
+              0.231147,
               0.958003,
               0.461231
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
+          "(a)(ii)",
           "(a)(iii)"
         ],
         "original_tariff_indices": [
@@ -172,22 +173,13 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 3,
-            "bbox": [
-              0.041997,
-              0.231147,
-              0.958003,
-              0.383519
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q01_stem.webp",
         "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "ae8708e95b7e627ac22d4f962faea596a4f0f5bb24b20f54a2a4f713a3cf2d3c"
       },
-      "part_label": "(a)(iii)"
+      "part_label": "(a)(i)–(iii)"
     },
     {
       "question_id": "EDX_4MA1_2022_JANUARY_1FR_Q01_U02",
@@ -232,7 +224,6 @@
       "scheme_question_number": "1(b)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_U02_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_scheme.webp"
       },
       "provenance": {
@@ -260,13 +251,14 @@
             "page": 3,
             "bbox": [
               0.041997,
-              0.721802,
+              0.600262,
               0.958003,
               0.87334
             ]
           }
         ],
         "original_parts": [
+          "(b)(i)",
           "(b)(ii)"
         ],
         "original_tariff_indices": [
@@ -281,22 +273,13 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 3,
-            "bbox": [
-              0.041997,
-              0.600262,
-              0.958003,
-              0.721802
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q01_stem.webp",
         "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "ae8708e95b7e627ac22d4f962faea596a4f0f5bb24b20f54a2a4f713a3cf2d3c"
       },
-      "part_label": "(b)(ii)"
+      "part_label": "(b)(i)–(ii)"
     },
     {
       "question_id": "EDX_4MA1_2022_JANUARY_1FR_Q02_U01",

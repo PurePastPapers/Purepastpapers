@@ -1140,7 +1140,6 @@
       "scheme_question_number": "3(a)(iii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q03_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q03_U01_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q03_scheme.webp"
       },
       "provenance": {
@@ -1168,13 +1167,15 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.724078,
+              0.573389,
               0.958003,
               0.768324
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
+          "(a)(ii)",
           "(a)(iii)"
         ],
         "original_tariff_indices": [
@@ -1189,22 +1190,13 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 5,
-            "bbox": [
-              0.041997,
-              0.573389,
-              0.958003,
-              0.724078
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q03_stem.webp",
         "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "9fef2692de58f90755a35bbee2e6a5393412a3821a4a9c2c8eb07bf6cb2f544a"
       },
-      "part_label": "(a)(iii)"
+      "part_label": "(a)(i)–(iii)"
     },
     {
       "question_id": "EDX_4MA1_2021_JANUARY_2FR_Q03_U02",
@@ -1355,10 +1347,9 @@
         "mark_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_U01_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "4(a)(i)",
+      "scheme_question_number": "4(a)(i)–(iii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_U01_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_scheme.webp"
       },
       "provenance": {
@@ -1385,15 +1376,17 @@
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.298291,
-              0.958003,
-              0.347592
+              0.04,
+              0.06,
+              0.96,
+              0.345
             ]
           }
         ],
         "original_parts": [
-          "(a)(i)"
+          "(a)(i)",
+          "(a)(ii)",
+          "(a)(iii)"
         ],
         "original_tariff_indices": [
           0
@@ -1407,33 +1400,24 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 6,
-            "bbox": [
-              0.041997,
-              0.097807,
-              0.958003,
-              0.298291
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
           {
             "page": 6,
             "bbox": [
-              0.023755,
-              0.357727,
-              0.976245,
-              0.386283
+              0.04,
+              0.356,
+              0.96,
+              0.46
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The three shapes share one three-mark tariff. Keep the diagram, response slots and all three one-mark rows together.",
+        "part_display_review_source": "9fef2692de58f90755a35bbee2e6a5393412a3821a4a9c2c8eb07bf6cb2f544a"
       },
-      "part_label": "(a)(i)"
+      "part_label": "(a)(i)–(iii)"
     },
     {
       "question_id": "EDX_4MA1_2021_JANUARY_2FR_Q04_U02",
@@ -1472,10 +1456,10 @@
         "question_html": "",
         "question_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_U02.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_scheme.webp"
+        "mark_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_U02_scheme.webp"
       },
-      "scheme_scope": "full_question",
-      "scheme_question_number": "4(b)(ii)",
+      "scheme_scope": "part",
+      "scheme_question_number": "4(b)(i)–(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q04_U02_context.webp",
@@ -1506,13 +1490,14 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.410399,
+              0.345,
               0.958003,
               0.488112
             ]
           }
         ],
         "original_parts": [
+          "(b)(i)",
           "(b)(ii)"
         ],
         "original_tariff_indices": [
@@ -1531,18 +1516,62 @@
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.348452,
-              0.958003,
-              0.410399
+              0.04,
+              0.06,
+              0.96,
+              0.094
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.04,
+              0.122,
+              0.96,
+              0.292
             ]
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "context_reasons": [
+          "Printed 3D shapes"
+        ],
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.04,
+              0.06,
+              0.96,
+              0.094
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.04,
+              0.122,
+              0.96,
+              0.292
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.04,
+              0.46,
+              0.96,
+              0.513
+            ]
+          }
+        ],
+        "part_display_review": "Show both scored shape counts together. Give the same three 3D shapes as unscored context, without part (a)’s request.",
+        "part_display_review_source": "9fef2692de58f90755a35bbee2e6a5393412a3821a4a9c2c8eb07bf6cb2f544a"
       },
-      "part_label": "(b)(ii)"
+      "part_label": "(b)(i)–(ii)"
     },
     {
       "question_id": "EDX_4MA1_2021_JANUARY_2FR_Q04_U03",
@@ -3815,7 +3844,6 @@
       "scheme_question_number": "14(a)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_U01_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_scheme.webp"
       },
       "provenance": {
@@ -3843,13 +3871,14 @@
             "page": 15,
             "bbox": [
               0.041997,
-              0.245558,
+              0.131569,
               0.958003,
               0.363674
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -3864,22 +3893,13 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 15,
-            "bbox": [
-              0.041997,
-              0.131569,
-              0.958003,
-              0.245558
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q14_stem.webp",
         "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "9fef2692de58f90755a35bbee2e6a5393412a3821a4a9c2c8eb07bf6cb2f544a"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4MA1_2021_JANUARY_2FR_Q14_U02",

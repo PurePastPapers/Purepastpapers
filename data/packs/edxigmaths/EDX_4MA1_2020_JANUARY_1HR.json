@@ -735,8 +735,7 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "4",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q04_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q04_U01_context.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q04_full.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -763,13 +762,14 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.291484,
+              0.154779,
               0.958003,
               0.4227
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -784,21 +784,12 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 5,
-            "bbox": [
-              0.041997,
-              0.154779,
-              0.958003,
-              0.291484
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4MA1_2020_JANUARY_1HR_Q04_U02",
@@ -3649,8 +3640,7 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "22",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q22_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q22_U02_context.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q22_full.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3677,13 +3667,14 @@
             "page": 23,
             "bbox": [
               0.041997,
-              0.833626,
+              0.698089,
               0.958003,
               0.942205
             ]
           }
         ],
         "original_parts": [
+          "(b)(i)",
           "(b)(ii)"
         ],
         "original_tariff_indices": [
@@ -3698,24 +3689,12 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "Another curve C has equation y = f (x) The coordinates of the minimum point of C are (4, 5)",
-        "context_regions": [
-          {
-            "page": 23,
-            "bbox": [
-              0.041997,
-              0.698089,
-              0.958003,
-              0.833626
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q22_stem.webp",
-        "context_reasons": [
-          "text printed just before this part"
-        ]
+        "context_reasons": [],
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2"
       },
-      "part_label": "(b)(ii)"
+      "part_label": "(b)(i)–(ii)"
     },
     {
       "question_id": "EDX_4MA1_2020_JANUARY_1HR_Q23_U01",

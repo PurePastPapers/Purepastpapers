@@ -117,6 +117,13 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                 if 'part_label' in entry:
                     question['part_label'] = entry['part_label']
                     pv['original_parts'] = entry['original_parts']
+                    # Further Maths stores the printed labels a second time
+                    # alongside the single mark allocation they share.
+                    if slug == 'fmaths' and 'original_tariffs' in pv:
+                        tariffs = pv['original_tariffs']
+                        if len(tariffs) != 1 or tariffs[0]['marks'] != question['marks']:
+                            raise ValueError(f'Expected one unchanged mark allocation for {qid}')
+                        tariffs[0].update(label=entry['part_label'], printed_labels=entry['original_parts'])
                 if 'source_regions' in entry:
                     if pv['source_regions'] != entry['source_regions']:
                         # Pixel dimensions from an earlier answer-space trim

@@ -239,3 +239,42 @@ test('a shared Further Maths introduction cannot leave a sibling on stale source
   assert.deepEqual(a.provenance.context_regions_refined,b.provenance.context_regions_refined);
   assert.deepEqual(a.provenance.context_regions,b.provenance.context_regions);
 });
+
+test('International GCSE shape naming and counting each show all their scored rows and the shape diagram', () => {
+  const [a,b,c] = load('packs/edxigmaths/EDX_4MA1_2021_JANUARY_2FR.json').questions.filter(q => q.question_number === '4');
+  assert.deepEqual([a,b,c].map(q => [q.part_label,q.marks]), [['(a)(i)–(iii)',3],['(b)(i)–(ii)',2],['(c)',2]]);
+  const [names,counts] = [a,b].map(q => q.provenance.part_scheme_regions[0].bbox);
+  assert.ok(names[1] < .362 && names[3] > .458);
+  assert.ok(counts[1] <= .462 && counts[3] >= .512);
+  assert.ok(b.provenance.context_regions.some(r => r.page === 6 && r.bbox[1] <= .13 && r.bbox[3] >= .28));
+  assert.ok(b.provenance.source_regions[0].bbox[1] <= .348);
+  assert.equal(c.scheme_question_number,'4(c)');
+});
+
+test('International Maths puts all scored Roman numerals in the task and leaves a single tariff intact', () => {
+  const loadUnit = (pid,ref) => load('packs/edxigmaths/EDX_4MA1_' + pid + '.json').questions.find(q => q.question_id.endsWith(ref));
+  const sets = loadUnit('2018_JUNE_1F','Q17_U01');
+  assert.equal(sets.part_label,'(a)(i)–(ii)');
+  assert.ok(sets.provenance.source_regions[0].bbox[1] <= .341);
+  for (const [paper,id] of [['2022_JUNE_2F','Q18_U01'],['2022_JUNE_2H','Q02_U01'],['2024_NOVEMBER_2F','Q23_U01'],['2024_NOVEMBER_2H','Q07_U01']]) {
+    const q = loadUnit(paper,id);
+    assert.equal(q.part_label,'(a)(i)–(iii)');
+    assert.equal(q.marks,3);
+  }
+});
+
+test('Further Maths labels include every item sharing the print allocation', () => {
+  for (const [bank,paper,part,label,marks] of [
+    ['edxigfpm','4PM1_2019_JUNE_02R','Q02_U01','(i)–(iv)',4],
+    ['edxigfpm','4PM1_2020_NOVEMBER_01','Q11_U01','(a)(i)–(iii)',5],
+    ['edxigfpm','4PM1_2023_JUNE_01R','Q03_U01','(a) + (b)(i)–(ii)',5],
+    ['fmaths','9FM0_2021_AUTUMN_P3C','Q04_U01','(i)–(ii)',8],
+    ['fmaths','9FM0_2023_JUNE_P4C','Q01_U01','(i)–(ii)',6],
+  ]) {
+    const q = load('packs/' + bank + '/EDX_' + paper + '.json').questions.find(q => q.question_id.endsWith(part));
+    assert.deepEqual([q.part_label,q.marks],[label,marks]);
+    if (bank === 'fmaths') {
+      assert.deepEqual(q.provenance.original_tariffs, [{ label, printed_labels: ['(i)', '(ii)'], marks }]);
+    }
+  }
+});

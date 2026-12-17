@@ -1051,6 +1051,8 @@
           }
         ],
         "original_parts": [
+          "(i)",
+          "(ii)",
           "(iii)"
         ],
         "original_tariff_indices": [
@@ -1063,9 +1065,11 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "4MA1"
+        "qualification_code": "4MA1",
+        "part_display_review": "The published label must cover all the printed Roman numerals within this allocation.",
+        "part_display_review_source": "415e136a2edde7331954f489a429107444c4c6b0b8961fdd56dcd4027f936d4e"
       },
-      "part_label": "(iii)"
+      "part_label": "(i)–(iii)"
     },
     {
       "question_id": "EDX_4MA1_2018_JUNE_1F_Q04_U01",
@@ -4450,8 +4454,7 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "17",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2018_JUNE_1F/Q17_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2018_JUNE_1F/Q17_U01_context.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2018_JUNE_1F/Q17_full.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -4478,13 +4481,14 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.459094,
+              0.340172,
               0.958003,
               0.565015
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -4499,21 +4503,12 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 18,
-            "bbox": [
-              0.041997,
-              0.340172,
-              0.958003,
-              0.459094
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q17_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "question_region_box": "CropBox",
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
+        "part_display_review_source": "415e136a2edde7331954f489a429107444c4c6b0b8961fdd56dcd4027f936d4e"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4MA1_2018_JUNE_1F_Q17_U02",
