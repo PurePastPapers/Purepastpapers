@@ -60,11 +60,11 @@ def combine(paper, questions, assets, qp, ms, render):
     paper['question_ids'] = [q['question_id'] for q in active]
 
 
-def apply(code, pid, questions, assets, qpath, mpath, paper=None):
+def apply(code, pid, questions, assets, qpath, mpath, paper=None, resolve_insert=None):
     entries = review(code)
     if pid in entries:
         with fitz.open(qpath) as qp, fitz.open(mpath) as ms:
-            reviewed_regions.apply(entries, pid, questions, assets, qp, ms, render)
+            reviewed_regions.apply(entries, pid, questions, assets, qp, ms, render, resolve_insert=resolve_insert)
             if 'combine' in entries[pid]:
                 combine(paper, questions, assets, qp, ms, render)
 

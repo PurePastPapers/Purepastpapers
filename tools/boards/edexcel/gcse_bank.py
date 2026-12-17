@@ -330,9 +330,18 @@ def build_paper(sid, cfg, row, cache, write):
         sys.path.insert(0, str(REPO))
     from tools.boards.common import printed_context
     printed_context.apply(pid, questions)
-    if code in ('1PS0', '1CS0', '1CP2', '1DT0', '1DR0'):
+    if code in ('1PS0', '1CS0', '1CP2', '1DT0', '1DR0', '1MU0'):
         from tools.boards.common import table_rows
-        table_rows.apply(code.lower(), pid, questions, assets, qp, ms, paper=pk)
+        spec = table_rows.review(code.lower()).get(pid, {})
+        if spec.get('missing_audio') and row.get('audio'):
+            raise ValueError(f'{pid}: recheck the newly available recording')
+        for booklet in spec.get('booklets', {}).values():
+            if 'insert' in booklet:
+                resource = {'kind': 'resource_booklet', 'label': 'Source booklet (PDF)', 'url': booklet['insert']['url']}
+                paper['assessment_resources'] = [*paper.get('assessment_resources', []), resource]
+                pk['assessment_resources'] = paper['assessment_resources']
+        table_rows.apply(code.lower(), pid, questions, assets, qp, ms, paper=pk,
+                         resolve_insert=lambda item: fetch(item['url'], cache))
     if code in ('1RA0', '1RB0'):
         from tools.boards.edexcel import gcse_rs
         gcse_rs.apply(pk, questions, assets, qp, ms)

@@ -40,6 +40,39 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('Music includes the written notes, comparison boxes and all four melodic options', () => {
+  for (const [key, n, end] of [
+    ['2020_NOVEMBER_03_Q04_P17', 7, .57], ['2021_NOVEMBER_03_Q05_P07', 8, .62],
+    ['2022_JUNE_03_Q04_P18', 6, .56], ['2022_JUNE_03_Q06_P29', 9, .61],
+    ['2023_JUNE_03_Q01_P07', 3, .46], ['2023_JUNE_03_Q05_P26', 9, .36],
+    ['2024_JUNE_03_Q01_P02', 2, .61], ['2024_JUNE_03_Q03_P11', 5, .50],
+    ['2024_JUNE_03_Q08_P35', 11, .64], ['2025_JUNE_03_Q05_P23', 6, .67],
+  ]) assert.ok(covers(part('edxmusic', 'EDX_1MU0_' + key).source_regions, n, end - .03, end), key);
+  assert.ok(paper('edxmusic', 'EDX_1MU0_2022_JUNE_03').find(q => q.part_label === '4(b)').multiple_choice);
+});
+
+test('Music uses the correct dictation score and booklet without enabling missing audio', () => {
+  const catalogue = read('data/papers/EDX_GCSE_MUSIC_1MU0.json');
+  for (const [year, n, pages] of [[2020, 11, 7], [2021, 11, 4], [2022, 11, 4], [2023, 11, 2], [2024, 9, 4], [2025, 8, 3]]) {
+    const p = catalogue.find(p => p.year === year);
+    const all = paper('edxmusic', p.paper_id);
+    const [a, b] = all.filter(q => q.question_number === '7');
+    assert.deepEqual(a.context.figures, b.context.figures);
+    assert.equal(a.context.figures[0].label, 'Dictation score');
+    assert.ok(a.context.figures[0].official_url.endsWith('#page=' + n));
+    const last = all.find(q => q.question_number === '9');
+    assert.equal(last.context.figures.length, pages);
+    if (year === 2020) {
+      const source = p.assessment_resources.find(r => r.kind === 'resource_booklet');
+      assert.ok(source.url.endsWith('/resource-booklet-paper-3-november-2020.pdf'));
+      assert.equal(last.context.figures[0].official_url, source.url + '#page=2');
+      assert.equal(last.provenance.insert_source_sha256, 'ea46795ae0b294055c3ac44e29493d55ca594ba9d93ec192b81c56babbffb2a8');
+    }
+    assert.equal(all.every(q => q.include_in_custom_pool), year < 2023);
+    if (year >= 2023) assert.ok(all.every(q => q.context.required_stimulus_unavailable && !q.include_in_custom_pool));
+  }
+});
+
 test('Each Drama question carries the extract for its play and its own complete marking notes', () => {
   const reviews = read('tools/boards/common/table-1dr0.json');
   let pages = 0, tasks = 0;

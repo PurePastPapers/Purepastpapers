@@ -6,6 +6,7 @@ coordinates (normalised unless the paper specifies PDF points).
 A new edition always needs a separate review.
 """
 from base64 import b64encode
+from contextlib import nullcontext
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -22,13 +23,19 @@ def source_hashes(q):
             v.get('scheme_source_sha256') or v.get('mark_scheme_sha256'))
 
 
-def apply(review, pid, questions, assets, qp, ms, render):
+def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None):
     """Keep the existing asset identities so earlier saved tests can resolve them."""
     paper = review.get(pid)
     if paper is None:
         return
     by_id = {q['question_id']: q for q in questions}
     prefix = 'assets/' + paper['bank'] + '/' + pid + '/'
+    if paper.get('missing_audio'):
+        for q in questions:
+            if source_hashes(q) != (paper['qp'], paper['ms']):
+                raise ValueError(f'{pid}: recheck the listening resources')
+            q['include_in_custom_pool'] = False
+            q['context']['required_stimulus_unavailable'] = paper['missing_audio']
     for key, spec in paper['units'].items():
         uid = pid + '_' + key
         q = by_id[uid]
@@ -43,21 +50,30 @@ def apply(review, pid, questions, assets, qp, ms, render):
             booklet = paper['booklet'] if tag is True else paper['booklets'][tag]
             areas = booklet['areas']
             figures = []
+            insert = booklet.get('insert')
             pdf = pv['question_source_url'].split('#')[0]
-            for i, area in enumerate(areas, 1):
-                n = area['page']
-                if not 1 <= n <= len(qp):
-                    raise ValueError(f'{uid}: invalid source booklet page')
-                name = f'Booklet_{n}.webp'
-                if name not in assets:
-                    assets[name] = render(qp, [area])
-                suffix = f' ({i} of {len(areas)})' if len(areas) > 1 else ''
-                figures.append({'label': booklet['label'] + suffix, 'source': 'question_paper',
-                                'image_url': prefix + name, 'official_url': f'{pdf}#page={n}'})
+            if insert:
+                path = resolve_insert(insert) if resolve_insert else None
+                if not path or sha256(path.read_bytes()).hexdigest() != insert['sha256']:
+                    raise ValueError(f'{uid}: missing or changed source booklet')
+                pdf = pv['insert_source_url'] = insert['url']
+                pv['insert_source_sha256'] = insert['sha256']
+            with (fitz.open(path) if insert else nullcontext(qp)) as source:
+                for i, area in enumerate(areas, 1):
+                    n = area['page']
+                    if not 1 <= n <= len(source):
+                        raise ValueError(f'{uid}: invalid source booklet page')
+                    name = f'Insert_{n}.webp' if insert else f'Booklet_{n}.webp'
+                    if name not in assets:
+                        assets[name] = render(source, [area])
+                    suffix = f' ({i} of {len(areas)})' if len(areas) > 1 else ''
+                    figures.append({'label': booklet['label'] + suffix,
+                                    'source': 'resource_booklet' if insert else 'question_paper',
+                                    'image_url': prefix + name, 'official_url': f'{pdf}#page={n}'})
             if q['context'].get('figures') not in (None, figures):
                 raise ValueError(f'{uid}: conflicting booklet figures')
             q['context']['figures'] = figures
-            pv['context_regions'] = deepcopy(areas)
+            pv['insert_regions' if insert else 'context_regions'] = deepcopy(areas)
         # A fragment attached to the wrong part can also appear in the
         # search snippet, or turn an opening "A" into a choice-only editor.
         for key_name in ('preview_text', 'multiple_choice', 'part_label',
@@ -122,7 +138,8 @@ def replay(review, sources, render, write=False, *, amend=None, indent=2):
             if sha256(file.read_bytes()).hexdigest() != file.stem:
                 raise ValueError(f'{pid}: incorrect publisher file')
         with fitz.open(files[0]) as qp, fitz.open(files[1]) as ms:
-            apply(review, pid, pack['questions'], updated, qp, ms, render)
+            apply(review, pid, pack['questions'], updated, qp, ms, render,
+                  resolve_insert=lambda item: sources / (item['sha256'] + '.pdf'))
             if amend:
                 amend(pack['papers'][0], pack['questions'], updated, qp, ms, render)
         changed = pack != old
