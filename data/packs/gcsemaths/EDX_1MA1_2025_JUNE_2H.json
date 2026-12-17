@@ -1707,7 +1707,7 @@
               0.041997,
               0.533386,
               0.958003,
-              0.752064
+              0.691395
             ]
           }
         ],
@@ -1750,7 +1750,16 @@
           }
         ],
         "part_scheme_check": "verified",
-        "context_recut_from_full": "2026-11-19"
+        "context_recut_from_full": "2026-11-19",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q12_U02.webp": "ae87e188eea4fd5d79f900058dd75c07ba189966e96ab67d9ec19a93d0aa2b71"
+        }
       },
       "part_label": "(b)"
     },
@@ -1825,7 +1834,7 @@
             "page": 11,
             "bbox": [
               0.041997,
-              0.752064,
+              0.691395,
               0.958003,
               0.94182
             ]
@@ -1870,7 +1879,16 @@
           }
         ],
         "part_scheme_check": "verified",
-        "context_recut_from_full": "2026-11-19"
+        "context_recut_from_full": "2026-11-19",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q12_U03.webp": "70efebcb879a24f133a02f874e6aa7d2ca235ac26ae074383eab8d39856e6e4a"
+        }
       },
       "part_label": "(c)"
     },
@@ -2124,7 +2142,7 @@
               0.041997,
               0.069328,
               0.958003,
-              0.814087
+              0.708457
             ]
           }
         ],
@@ -2157,7 +2175,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q15_U01.webp": "ddaea94da5353ee251c30a8b67781b6ea25a96bd292698d947e1f5cde599c86d"
+        }
       },
       "part_label": "(a)"
     },
@@ -2231,7 +2258,7 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.814087,
+              0.708457,
               0.958003,
               0.920282
             ]
@@ -2275,9 +2302,24 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [
+          "EDX_1MA1_2025_JUNE_2H_Q15_U01"
+        ],
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q15_U02.webp": "25b0b820a7ee2e71a7b6a30c91940bd2cf6480a083c4a7ceca7b40feae12d119"
+        }
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_1MA1_2025_JUNE_2H_Q15_U01"
+      ]
     },
     {
       "question_id": "EDX_1MA1_2025_JUNE_2H_Q16_U01",

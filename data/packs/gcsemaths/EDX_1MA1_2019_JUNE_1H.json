@@ -1130,7 +1130,7 @@
               0.042001,
               0.07483,
               0.957999,
-              0.367031
+              0.335312
             ]
           }
         ],
@@ -1164,7 +1164,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q08_U01.webp": "65f439d06c007bb7c1bd56ab4628381737d5e124e1724038429f84de08ffcf3c"
+        }
       },
       "part_label": "(a)"
     },
@@ -1240,7 +1249,7 @@
             "page": 9,
             "bbox": [
               0.042001,
-              0.367031,
+              0.335312,
               0.957999,
               0.563426
             ]
@@ -1285,7 +1294,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q08_U02.webp": "43637a9a05a54f1ab8190e716bebf50a4e7f0052f9639a1dc46226165ab4eb92"
+        }
       },
       "part_label": "(b)"
     },
@@ -3166,9 +3184,15 @@
           }
         ],
         "part_scheme_check": "verified",
-        "context_recut_from_full": "2026-11-19"
+        "context_recut_from_full": "2026-11-19",
+        "reviewed_dependencies": [
+          "EDX_1MA1_2019_JUNE_1H_Q19_U01"
+        ]
       },
-      "part_label": "(ii)"
+      "part_label": "(ii)",
+      "depends_on_question_ids": [
+        "EDX_1MA1_2019_JUNE_1H_Q19_U01"
+      ]
     },
     {
       "question_id": "EDX_1MA1_2019_JUNE_1H_Q20_U01",

@@ -521,3 +521,55 @@ test('Roman groups preceding lettered subparts retain the printed order and dist
   assert.equal(c.at(-1).bbox[3],d.at(-1).bbox[1]);
   assert.ok(d.at(-1).bbox[3] > .83);
 });
+
+const gcsePart = (paper,ref) => load('packs/gcsemaths/EDX_1MA1_' + paper + '.json')
+  .questions.find(q => q.question_id.endsWith('_' + ref));
+
+test('Edexcel GCSE Maths gives the grid to the graph and the claim to the decision', () => {
+  const [a,b,c] = [1,2,3].map(n => gcsePart('2020_NOVEMBER_1H','Q12_U0' + n));
+  assert.deepEqual(b.depends_on_question_ids,[a.question_id]);
+  assert.deepEqual(b.provenance.source_regions.map(r => r.page),[10,11]);
+  assert.ok(b.provenance.source_regions.at(-1).bbox[3] > .67);
+  assert.ok(b.provenance.source_regions[0].bbox[3] < .633);
+  assert.ok(c.provenance.source_regions[0].bbox[1] < .633);
+  assert.ok(c.provenance.source_regions[0].bbox[1] > .62);
+  // An interpolation method is explicitly allowed in (c).
+  assert.equal(c.depends_on_question_ids?.length ?? 0,0);
+});
+test('A shared three-mark box plot and table keep both instructions and a separate scheme for the estimate', () => {
+  const a = gcsePart('2023_NOVEMBER_1H','Q11_U01');
+  const b = gcsePart('2023_NOVEMBER_1H','Q11_U02');
+  assert.equal(a.marks,3);
+  assert.equal(a.part_label,'(a)(i)–(ii)');
+  assert.deepEqual(a.provenance.original_parts,['(a)(i)','(a)(ii)']);
+  assert.ok(a.provenance.source_regions[0].bbox[1] < .571);
+  assert.ok(a.provenance.context_regions[0].bbox[1] < .08);
+  assert.equal(a.scheme_question_number,'11(a)(i)–(ii)');
+  assert.equal(a.context.full_scheme_image_url,b.context.full_scheme_image_url);
+  assert.ok(a.provenance.part_scheme_regions.at(-1).bbox[3] <= b.provenance.part_scheme_regions.at(-1).bbox[1]);
+});
+test('Local givens stay with the task that uses them, including the second data set and the vector grid', () => {
+  for (const [paper,no,i,start,end] of [
+    ['2019_JUNE_2F','16',3,.48,.5],['2020_NOVEMBER_2F','09',2,.327,.346],
+    ['2022_NOVEMBER_3F','30',3,.439,.46],['2024_JUNE_3H','11',2,.517,.54],
+    ['2024_NOVEMBER_1F','14',2,.45,.47],['2025_JUNE_2H','15',2,.70,.72],
+  ]) {
+    const prior = gcsePart(paper,'Q' + no + '_U0' + (i - 1));
+    const q = gcsePart(paper,'Q' + no + '_U0' + i);
+    const top = q.provenance.source_regions[0].bbox[1];
+    assert.ok(top > start && top < end,q.question_id);
+    assert.equal(prior.provenance.source_regions.at(-1).bbox[3],top);
+  }
+  const sketch = gcsePart('2024_NOVEMBER_2H','Q13_U03');
+  assert.ok(sketch.provenance.context_regions.some(r => r.page === 13 && r.bbox[1] <= .40 && r.bbox[3] >= .45));
+  assert.equal(sketch.depends_on_question_ids?.length ?? 0,0);
+});
+test('Turning points follow the completed square, while interpreting a gradient needs no numerical answer', () => {
+  for (const [paper,no] of [['2019_JUNE_1H','19'],['2023_NOVEMBER_3H','17']]) {
+    const before = gcsePart(paper,'Q' + no + '_U01');
+    const q = gcsePart(paper,'Q' + no + '_U02');
+    assert.deepEqual(q.depends_on_question_ids,[before.question_id]);
+  }
+  assert.equal(gcsePart('2019_JUNE_2H','Q14_U02').depends_on_question_ids?.length ?? 0,0);
+  assert.equal(gcsePart('2023_NOVEMBER_3H','Q17_U03').depends_on_question_ids?.length ?? 0,0);
+});

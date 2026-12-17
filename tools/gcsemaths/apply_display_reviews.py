@@ -60,10 +60,34 @@ def references(unit, name, scope):
 
 def update_unit(unit, reviewed, units):
     original = json.dumps(unit, sort_keys=True)
+    if 'marks' in reviewed and reviewed['marks'] != unit['marks']:
+        raise ValueError(f"{unit['question_id']}: reviewed mark allocation has changed")
+    if 'part_label' in reviewed:
+        # One printed mark allocation can cover two numbered instructions.
+        # Keep the published id and original tariff indices unchanged.
+        unit['part_label'] = reviewed['part_label']
+        unit['provenance']['original_parts'] = reviewed['original_parts']
+    if 'scheme_reference' in reviewed:
+        ref = reviewed['scheme_reference']
+        if ref != f"{unit['question_number']}{unit['part_label']}":
+            raise ValueError(f"{unit['question_id']}: part and scheme references disagree")
+        if unit['scheme_scope'] == 'full_question':
+            unit['context']['full_scheme_image_url'] = unit['content']['mark_scheme_image_url']
+        if not unit['context'].get('full_scheme_image_url'):
+            raise ValueError(f"{unit['question_id']}: missing original full scheme")
+        paper = unit['paper_id']
+        key = unit['question_id'].removeprefix(f'{paper}_')
+        unit['content']['mark_scheme_image_url'] = f'assets/gcsemaths/{paper}/{key}_scheme.webp'
+        unit['scheme_scope'] = 'part'
+        unit['scheme_question_number'] = ref
+        unit['provenance']['part_scheme_check'] = 'verified'
     if 'preview_text' in reviewed:
         unit['preview_text'] = reviewed['preview_text']
     if 'dependencies' in reviewed:
         reviewed_ids = reviewed['dependencies']
+        if any(qid not in units or qid >= unit['question_id'] or
+               units[qid]['parent_question_id'] != unit['parent_question_id'] for qid in reviewed_ids):
+            raise ValueError(f"{unit['question_id']}: invalid earlier part")
         if reviewed_ids:
             unit['depends_on_question_ids'] = reviewed_ids
         else:
@@ -102,7 +126,7 @@ def update_asset_coverage(repo):
     samples = set(coverage['official_samples'])
     totals = Counter()
     for entry in read(repo / 'data/packs/index.json')['packs']:
-        if entry['subject_id'] != coverage['subject_id']:
+        if entry['subject_id'] != coverage['subject_id'] or not entry['file'].startswith('gcsemaths/'):
             continue
         pid = Path(entry['file']).stem
         pack = read(repo / 'data/packs' / entry['file'])
@@ -137,6 +161,11 @@ def apply_reviews(repo, sources, paper_ids=None, aliases=None):
         reviewed_units = review.get('units', {})
         if any(qid not in units for qid in reviewed_units):
             raise ValueError(f'{paper}: reviewed units do not match the current pack')
+        for qid, details in reviewed_units.items():
+            if 'scheme_reference' in details:
+                name = qid.removeprefix(f'{paper}_') + '_scheme.webp'
+                if review.get('assets', {}).get(name, {}).get('scope') != 'part_scheme':
+                    raise ValueError(f'{qid}: reviewed scheme needs its own source regions')
         hashes = {kind: review.get(f'{kind}_source_sha256') for kind in ('question', 'scheme')}
         for kind, expected in hashes.items():
             if expected and any(u['provenance'][f'{kind}_source_sha256'] != expected for u in units.values()):
@@ -173,6 +202,7 @@ def apply_reviews(repo, sources, paper_ids=None, aliases=None):
                 document.render(regions, target)
                 raw = target.read_bytes()
                 checksum = hash_bytes(raw)
+                coverage_changed |= name not in assets
                 assets[name] = {'sha256': checksum, 'base64': base64.b64encode(raw).decode()}
                 for unit in candidates:
                     if scope == 'question':
