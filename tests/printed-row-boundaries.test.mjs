@@ -1037,3 +1037,16 @@ test('AQA Further Maths keeps centred rows intact, from the first line of the in
   assert.equal(discrete('07_U03').at(-1).page, 12);
   assert.ok(covers(discrete('08_U04'), 15, .11, .56));
 });
+
+test('AQA Level 2 Further Maths keeps both alternatives for 1(b) and excludes surrounding answers', () => {
+  const s = (paperId, key) => part('aqagcsefmath', 'AQA_8365_' + paperId + '_Q' + key).scheme_regions;
+  const b = s('2023_JUNE_01', '01_P02');
+  assert.deepEqual(b.map(r => r.page), [5]);
+  assert.ok(b[0].bbox[1] > .39 && covers(b, 5, .4, .92));
+  const a = s('2025_JUNE_01', '18_P21');
+  assert.deepEqual(a.map(r => r.page), [23]);
+  assert.ok(a[0].bbox[1] > .54 && covers(a, 23, .56, .75));
+  assert.equal(s('SAMPLE_02', '16_P23').at(-1).page, 10);
+  assert.ok(covers(s('SAMPLE_02', '17_P24'), 11, .18, .39));
+  assert.deepEqual(s('2023_JUNE_01', '02_P03').map(r => r.page), [6]);
+});

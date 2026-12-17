@@ -84,6 +84,21 @@ test('assumed inserts, scope changes, incorrect bytes and unresolved graphics fa
 });
 
 test('exact prompt and rubric repairs preserve saved assessments and caps', async () => {
+  // The matrices were originally saved before the next table's headings
+  // were removed. Recreate their old scheme pins as well as their prompts.
+  const oldSchemes = new Map([
+    [matricesA, {
+      regions: [{ page: 7, bbox: [0.0252, 0.12657, 0.9748, 0.29117] }],
+      hash: '472e0a52bd7d1e42de9189b993bf54263ca8bc7deb7558aa78189f77a64684b5',
+    }],
+    [matricesB, {
+      regions: [
+        { page: 7, bbox: [0.0252, 0.28901, 0.9748, 0.64815] },
+        { page: 8, bbox: [0.0252, 0.10144, 0.9748, 0.12874] },
+      ],
+      hash: 'aebe1af5308f49db8bcf539629746c8cc5aaf6057b032674fa2947d393a84d9b',
+    }],
+  ]);
   const repairs = [
     [cuboid, 2, 'mark_scheme_image_url', '_complete_scheme.webp', '_scheme.webp', 'scheme_regions', [
       {page: 16, bbox: [0.0252, 0.10134, 0.9748, 0.68005]},
@@ -111,6 +126,8 @@ test('exact prompt and rubric repairs preserve saved assessments and caps', asyn
       content: { ...current.content, [imageKey]: oldPath },
       provenance: { ...current.provenance, [regionKey]: previousRegions },
     };
+    const oldScheme = oldSchemes.get(qid);
+    if (oldScheme) prior.provenance.scheme_regions = oldScheme.regions;
     assert.equal(aiMarkingCandidate(prior), false, qid);
     assert.equal(aiMarkingCandidate(current), qid !== expansion, qid);
     const bundle = q => ({
@@ -121,9 +138,17 @@ test('exact prompt and rubric repairs preserve saved assessments and caps', asyn
     const previous = bundle(prior);
     const snapshot = createTestSnapshot({ bundle: previous, ids: [qid], title: 'Synthetic archive' });
     const checksums = async paths => new Map(paths.map(path => [path, assets[path.split('/').at(-1)].sha256]));
-    const saved = await pinTestCrops(snapshot, resolveTestSnapshot(snapshot, previous), { checksums });
+    const saved = await pinTestCrops(snapshot, resolveTestSnapshot(snapshot, previous), {
+      checksums: async paths => {
+        const values = await checksums(paths);
+        const path = prior.content.mark_scheme_image_url;
+        if (oldScheme && values.has(path)) values.set(path, oldScheme.hash);
+        return values;
+      },
+    });
     const resolved = resolveTestSnapshot(saved, bundle(current), { sourceRevisions: sourceAuditSnapshotRevisions });
     const checked = (await verifyTestCrops(saved, resolved, { checksums })).get(qid);
+    assert.ok(checked, qid);
     assert.equal(checked.promptRevised, false, qid);
     assert.equal(checked.schemeRevised, false, qid);
     assert.equal(scoreTestSnapshot(saved, { mode: 'parts', marks: { [qid]: maxMarks } }, resolved).awarded, maxMarks);

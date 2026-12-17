@@ -60,11 +60,19 @@ def combine(paper, questions, assets, qp, ms, render):
     paper['question_ids'] = [q['question_id'] for q in active]
 
 
+def renderer_for(code):
+    if code == '8365':
+        # This cohort's AI marking review replays the original PDFium renderer.
+        from tools.boards.aqa.written_bank import render as written_render
+        return lambda doc, regions: written_render(doc.name, regions)
+    return render
+
+
 def apply(code, pid, questions, assets, qpath, mpath, paper=None, resolve_insert=None):
     entries = review(code)
     if pid in entries:
         with fitz.open(qpath) as qp, fitz.open(mpath) as ms:
-            reviewed_regions.apply(entries, pid, questions, assets, qp, ms, render, resolve_insert=resolve_insert)
+            reviewed_regions.apply(entries, pid, questions, assets, qp, ms, renderer_for(code), resolve_insert=resolve_insert)
             if 'combine' in entries[pid]:
                 combine(paper, questions, assets, qp, ms, render)
 
@@ -78,4 +86,4 @@ if __name__ == '__main__':
     entries = review(args.code)
     slug = next(iter(entries.values()))['bank']
     indent = 1 if slug.startswith(('edx', 'btec', 'wjec')) else 2
-    reviewed_regions.replay(entries, args.sources, render, args.write, amend=combine, indent=indent)
+    reviewed_regions.replay(entries, args.sources, renderer_for(args.code), args.write, amend=combine, indent=indent)

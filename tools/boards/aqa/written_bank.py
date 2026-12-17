@@ -633,7 +633,7 @@ def build_paper(paper, sources, spec_points, subject, write):
     if code in ('8136', '8236'):
         from tools.boards.common import table_rows
         table_rows.apply('aqa-writing', pid, questions, assets if write else {}, qp, ms)
-    if code in ('8552', '8572'):
+    if code in ('8365', '8552', '8572'):
         from tools.boards.common import table_rows
         table_rows.apply(code, pid, questions, assets if write else {}, qp, ms)
     printed_context.apply(pid, questions)
