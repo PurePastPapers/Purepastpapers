@@ -32,6 +32,7 @@
         "AQA_8464_2023_JUNE_B1H_Q01_7",
         "AQA_8464_2023_JUNE_B1H_Q01_8",
         "AQA_8464_2023_JUNE_B1H_Q01_9",
+        "AQA_8464_2023_JUNE_B1H_Q02_W",
         "AQA_8464_2023_JUNE_B1H_Q03_1",
         "AQA_8464_2023_JUNE_B1H_Q03_2",
         "AQA_8464_2023_JUNE_B1H_Q03_3",
@@ -41,6 +42,7 @@
         "AQA_8464_2023_JUNE_B1H_Q04_2",
         "AQA_8464_2023_JUNE_B1H_Q04_3",
         "AQA_8464_2023_JUNE_B1H_Q04_4",
+        "AQA_8464_2023_JUNE_B1H_Q05_W",
         "AQA_8464_2023_JUNE_B1H_Q06_1",
         "AQA_8464_2023_JUNE_B1H_Q06_2",
         "AQA_8464_2023_JUNE_B1H_Q06_3",
@@ -77,8 +79,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464C-PT-JUN23_PDF/f3c2a06775a7e667dc81e8806c0be937e70a9b75.pdf"
         }
       ],
-      "available_marks": 58,
-      "coverage_status": "partial"
+      "available_marks": 70,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -1022,6 +1024,112 @@
       "series": "June",
       "tier": "Higher",
       "paper_id": "AQA_8464_2023_JUNE_B1H",
+      "question_id": "AQA_8464_2023_JUNE_B1H_Q02_W",
+      "parent_question_id": "AQA_8464_2023_JUNE_B1H_Q02",
+      "question_number": "2",
+      "part_label": "02",
+      "component": "B1H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_COMBSCI_8464_4.1.1.2",
+        "AQA_GCSE_COMBSCI_8464_4.1.1.5"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Animal and plant cells",
+      "scheme_scope": "part",
+      "scheme_question_number": "02",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-QP-JUN23_PDF/0d3e0f85c203c68f4b056f828bab7010be91ec14.pdf#page=8",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-MS-JUN23_PDF/e31a1a687925134f27784ee606401ff4bf7dafd4.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqatrilogy/AQA_8464_2023_JUNE_B1H/Q02_printed.webp",
+        "mark_scheme_image_url": "assets/aqatrilogy/AQA_8464_2023_JUNE_B1H/Q02_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8464",
+        "original_parts": [
+          "02"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-QP-JUN23_PDF/0d3e0f85c203c68f4b056f828bab7010be91ec14.pdf#page=8",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-MS-JUN23_PDF/e31a1a687925134f27784ee606401ff4bf7dafd4.pdf#page=12",
+        "question_source_sha256": "75530377cb5a9e2caa34a6c2ba55e6db7b0ef123788812128d042a5c0c17675f",
+        "scheme_source_sha256": "4a68a2574a00122a52323a1ea44bb0de679369ac1b4bbaab9b8c82593963712e",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.07008,
+              0.074265,
+              0.903079,
+              0.777797
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.07008,
+              0.072911,
+              0.904829,
+              0.636156
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.078334,
+              0.163066,
+              0.935977,
+              0.346056
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.078334,
+              0.099355,
+              0.935977,
+              0.862091
+            ]
+          }
+        ],
+        "context_regions": [],
+        "official_codes": [
+          "4.1.1.2",
+          "4.1.1.5"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8464",
+      "spec_code": "8464",
+      "year": 2023,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8464_2023_JUNE_B1H",
       "question_id": "AQA_8464_2023_JUNE_B1H_Q03_1",
       "parent_question_id": "AQA_8464_2023_JUNE_B1H_Q03",
       "question_number": "3",
@@ -1909,6 +2017,105 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8464",
+      "spec_code": "8464",
+      "year": 2023,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8464_2023_JUNE_B1H",
+      "question_id": "AQA_8464_2023_JUNE_B1H_Q05_W",
+      "parent_question_id": "AQA_8464_2023_JUNE_B1H_Q05",
+      "question_number": "5",
+      "part_label": "05",
+      "component": "B1H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_COMBSCI_8464_4.4.1.1",
+        "AQA_GCSE_COMBSCI_8464_4.4.1.2",
+        "AQA_GCSE_COMBSCI_8464_4.4.2.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Photosynthetic reaction",
+      "scheme_scope": "part",
+      "scheme_question_number": "05",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-QP-JUN23_PDF/0d3e0f85c203c68f4b056f828bab7010be91ec14.pdf#page=15",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-MS-JUN23_PDF/e31a1a687925134f27784ee606401ff4bf7dafd4.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqatrilogy/AQA_8464_2023_JUNE_B1H/Q05_printed.webp",
+        "mark_scheme_image_url": "assets/aqatrilogy/AQA_8464_2023_JUNE_B1H/Q05_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8464",
+        "original_parts": [
+          "05"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-QP-JUN23_PDF/0d3e0f85c203c68f4b056f828bab7010be91ec14.pdf#page=15",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8464B1H-MS-JUN23_PDF/e31a1a687925134f27784ee606401ff4bf7dafd4.pdf#page=19",
+        "question_source_sha256": "75530377cb5a9e2caa34a6c2ba55e6db7b0ef123788812128d042a5c0c17675f",
+        "scheme_source_sha256": "4a68a2574a00122a52323a1ea44bb0de679369ac1b4bbaab9b8c82593963712e",
+        "source_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.07008,
+              0.074265,
+              0.904628,
+              0.901
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.078334,
+              0.163066,
+              0.935878,
+              0.353966
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.078334,
+              0.099355,
+              0.936078,
+              0.818904
+            ]
+          }
+        ],
+        "context_regions": [],
+        "official_codes": [
+          "4.4.1.1",
+          "4.4.1.2",
+          "4.4.2.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

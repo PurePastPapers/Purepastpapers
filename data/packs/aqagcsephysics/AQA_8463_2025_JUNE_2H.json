@@ -23,6 +23,7 @@
       "series": "June",
       "catalogue_verified": true,
       "question_ids": [
+        "AQA_8463_2025_JUNE_2H_Q01_1",
         "AQA_8463_2025_JUNE_2H_Q01_2",
         "AQA_8463_2025_JUNE_2H_Q01_3",
         "AQA_8463_2025_JUNE_2H_Q02_1",
@@ -75,11 +76,110 @@
           "url": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6RKW/f129a4d7c8cd3d148b6247f8acf9274b4f026687.pdf"
         }
       ],
-      "available_marks": 94,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2025,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2025_JUNE_2H",
+      "question_id": "AQA_8463_2025_JUNE_2H_Q01_1",
+      "parent_question_id": "AQA_8463_2025_JUNE_2H_Q01",
+      "question_number": "1",
+      "part_label": "01.1",
+      "component": "2H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.6.1",
+        "AQA_GCSE_PHYS_4.6.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Waves in air, fluids and solids",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6ScC/c7fea85a8a1fbd9c801e6f075bf3919a721d4d82.pdf#page=2",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9IwZZh/3079bd0b0bf255ac16e714fa5ce29db1a8ed5ee8.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2025_JUNE_2H/STEM_0f11272111688afa8457.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2025_JUNE_2H/Q01_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2025_JUNE_2H/Q01_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "01.1"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoL6ScC/c7fea85a8a1fbd9c801e6f075bf3919a721d4d82.pdf#page=2",
+        "scheme_source_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9IwZZh/3079bd0b0bf255ac16e714fa5ce29db1a8ed5ee8.pdf#page=7",
+        "question_source_sha256": "6036ed41c9b5e22f9f17333aa50f28f82f357b0bd77ae7f7c106b2b2c7c941a8",
+        "scheme_source_sha256": "f21d493bfa6b35367206821640c69eb1d02d5a821ceb2709d08dd2f83566db76",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.07008,
+              0.184509,
+              0.904555,
+              0.643798
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.071179,
+              0.163874,
+              0.928821,
+              0.834439
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.07008,
+              0.121653,
+              0.902977,
+              0.151073
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.6.1",
+          "4.6.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
     {
       "subject_id": "AQA_GCSE_PHYS_8463",
       "subject": "Physics (Triple / Separate Science)",

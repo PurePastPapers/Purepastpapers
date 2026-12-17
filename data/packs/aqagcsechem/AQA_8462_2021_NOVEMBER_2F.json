@@ -65,6 +65,7 @@
         "AQA_8462_2021_NOVEMBER_2F_Q07_5",
         "AQA_8462_2021_NOVEMBER_2F_Q07_6",
         "AQA_8462_2021_NOVEMBER_2F_Q08_1",
+        "AQA_8462_2021_NOVEMBER_2F_Q08_2",
         "AQA_8462_2021_NOVEMBER_2F_Q08_3",
         "AQA_8462_2021_NOVEMBER_2F_Q08_4",
         "AQA_8462_2021_NOVEMBER_2F_Q09_1",
@@ -73,6 +74,7 @@
         "AQA_8462_2021_NOVEMBER_2F_Q09_4",
         "AQA_8462_2021_NOVEMBER_2F_Q09_5",
         "AQA_8462_2021_NOVEMBER_2F_Q09_6",
+        "AQA_8462_2021_NOVEMBER_2F_Q10_1",
         "AQA_8462_2021_NOVEMBER_2F_Q10_2",
         "AQA_8462_2021_NOVEMBER_2F_Q10_3"
       ],
@@ -86,8 +88,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8462-PT-NOV21_PDF/9715d6560f3b85b3cad7ef7810568fd3ddf1d857.pdf"
         }
       ],
-      "available_marks": 88,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -4325,6 +4327,109 @@
       "series": "November",
       "tier": "Foundation",
       "paper_id": "AQA_8462_2021_NOVEMBER_2F",
+      "question_id": "AQA_8462_2021_NOVEMBER_2F_Q08_2",
+      "parent_question_id": "AQA_8462_2021_NOVEMBER_2F_Q08",
+      "question_number": "8",
+      "part_label": "08.2",
+      "component": "2F",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.9.2.2",
+        "AQA_GCSE_CHEM_4.9.2.3",
+        "AQA_GCSE_CHEM_4.9.3.1",
+        "AQA_GCSE_CHEM_4.9.3.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Human activities which contribute to an increase in greenhouse gases in the atmosphere",
+      "scheme_scope": "part",
+      "scheme_question_number": "08.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-QP-NOV21_PDF/9ef159a8327ddbe56ce6ea8de9e9b64707ad8f50.pdf#page=28",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-MS-NOV21_PDF/7067a9ebe07fa4309936ec549e8c6d30497a76a8.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_2021_NOVEMBER_2F/STEM_8f12ecb345c908e16e42.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_2021_NOVEMBER_2F/Q08_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_2021_NOVEMBER_2F/Q08_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "08.2"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-QP-NOV21_PDF/9ef159a8327ddbe56ce6ea8de9e9b64707ad8f50.pdf#page=28",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-MS-NOV21_PDF/7067a9ebe07fa4309936ec549e8c6d30497a76a8.pdf#page=21",
+        "question_source_sha256": "2b8f09ed0b07f9817b7554a8f20a4754bd8002886868b8faff0bb5d7b22b5a73",
+        "scheme_source_sha256": "d34c1779333ff557621014443dd756f39e6eee5c4a738836317fe2cd6a81f24c",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.904829,
+              0.901
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.078738,
+              0.166129,
+              0.93638,
+              0.808427
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.074407,
+              0.903079,
+              0.554649
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.9.2.2",
+          "4.9.2.3",
+          "4.9.3.1",
+          "4.9.3.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": 2021,
+      "series": "November",
+      "tier": "Foundation",
+      "paper_id": "AQA_8462_2021_NOVEMBER_2F",
       "question_id": "AQA_8462_2021_NOVEMBER_2F_Q08_3",
       "parent_question_id": "AQA_8462_2021_NOVEMBER_2F_Q08",
       "question_number": "8",
@@ -5117,6 +5222,103 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": 2021,
+      "series": "November",
+      "tier": "Foundation",
+      "paper_id": "AQA_8462_2021_NOVEMBER_2F",
+      "question_id": "AQA_8462_2021_NOVEMBER_2F_Q10_1",
+      "parent_question_id": "AQA_8462_2021_NOVEMBER_2F_Q10",
+      "question_number": "10",
+      "part_label": "10.1",
+      "component": "2F",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.8.1.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Chromatography",
+      "scheme_scope": "part",
+      "scheme_question_number": "10.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-QP-NOV21_PDF/9ef159a8327ddbe56ce6ea8de9e9b64707ad8f50.pdf#page=34",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-MS-NOV21_PDF/7067a9ebe07fa4309936ec549e8c6d30497a76a8.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_2021_NOVEMBER_2F/STEM_1f615f5c958919c37ab8.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_2021_NOVEMBER_2F/Q10_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_2021_NOVEMBER_2F/Q10_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "10.1"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-QP-NOV21_PDF/9ef159a8327ddbe56ce6ea8de9e9b64707ad8f50.pdf#page=34",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-84622F-MS-NOV21_PDF/7067a9ebe07fa4309936ec549e8c6d30497a76a8.pdf#page=24",
+        "question_source_sha256": "2b8f09ed0b07f9817b7554a8f20a4754bd8002886868b8faff0bb5d7b22b5a73",
+        "scheme_source_sha256": "d34c1779333ff557621014443dd756f39e6eee5c4a738836317fe2cd6a81f24c",
+        "source_regions": [
+          {
+            "page": 34,
+            "bbox": [
+              0.07008,
+              0.156363,
+              0.904829,
+              0.870368
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.078738,
+              0.16784,
+              0.93638,
+              0.679152
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 34,
+            "bbox": [
+              0.07008,
+              0.074407,
+              0.903079,
+              0.13627
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.8.1.3"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

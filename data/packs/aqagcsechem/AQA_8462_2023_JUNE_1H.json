@@ -48,12 +48,14 @@
         "AQA_8462_2023_JUNE_1H_Q05_5",
         "AQA_8462_2023_JUNE_1H_Q05_6",
         "AQA_8462_2023_JUNE_1H_Q05_7",
+        "AQA_8462_2023_JUNE_1H_Q06_1",
         "AQA_8462_2023_JUNE_1H_Q06_2",
         "AQA_8462_2023_JUNE_1H_Q06_3",
         "AQA_8462_2023_JUNE_1H_Q07_1",
         "AQA_8462_2023_JUNE_1H_Q07_2",
         "AQA_8462_2023_JUNE_1H_Q07_3",
         "AQA_8462_2023_JUNE_1H_Q07_4",
+        "AQA_8462_2023_JUNE_1H_Q07_5",
         "AQA_8462_2023_JUNE_1H_Q08_1",
         "AQA_8462_2023_JUNE_1H_Q08_2",
         "AQA_8462_2023_JUNE_1H_Q08_3",
@@ -79,8 +81,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8462-PT-JUN23_PDF/dc49f689fd4152b69d9523e7c03dda127bf5aac0.pdf"
         }
       ],
-      "available_marks": 95,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -2594,6 +2596,108 @@
       "series": "June",
       "tier": "Higher",
       "paper_id": "AQA_8462_2023_JUNE_1H",
+      "question_id": "AQA_8462_2023_JUNE_1H_Q06_1",
+      "parent_question_id": "AQA_8462_2023_JUNE_1H_Q06",
+      "question_number": "6",
+      "part_label": "06.1",
+      "component": "1H",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.2.2.7",
+        "AQA_GCSE_CHEM_4.2.2.8",
+        "AQA_GCSE_CHEM_4.4.1.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Properties of metals and alloys",
+      "scheme_scope": "part",
+      "scheme_question_number": "06.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-QP-JUN23_PDF/c586a6747c7a8b6c8f71bfc687df95d248b4a913.pdf#page=19",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-MS-JUN23_PDF/dd36b1e68755184bf9294f429bc1c78e72aa9836.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_2023_JUNE_1H/STEM_322a50f346aafeeae810.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_2023_JUNE_1H/Q06_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_2023_JUNE_1H/Q06_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "06.1"
+        ],
+        "printed_tariffs": [
+          4
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-QP-JUN23_PDF/c586a6747c7a8b6c8f71bfc687df95d248b4a913.pdf#page=19",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-MS-JUN23_PDF/dd36b1e68755184bf9294f429bc1c78e72aa9836.pdf#page=20",
+        "question_source_sha256": "7e4190c1267cd1b3254d233af840ed47450e16ba9ef6ff0893dc65689eef4378",
+        "scheme_source_sha256": "47c6f7f7a719993d85d469f63de04ba2d0d4b94c565a54bf3f45f318d767ae85",
+        "source_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.904829,
+              0.471993
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.078738,
+              0.167865,
+              0.936481,
+              0.817027
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.07008,
+              0.074407,
+              0.903079,
+              0.853084
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2.2.7",
+          "4.2.2.8",
+          "4.4.1.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      },
+      "scheme_source_note": "The printed level numbers are inconsistent. Use the mark ranges beside the descriptors."
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": 2023,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_2023_JUNE_1H",
       "question_id": "AQA_8462_2023_JUNE_1H_Q06_2",
       "parent_question_id": "AQA_8462_2023_JUNE_1H_Q06",
       "question_number": "6",
@@ -3198,6 +3302,103 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": 2023,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_2023_JUNE_1H",
+      "question_id": "AQA_8462_2023_JUNE_1H_Q07_5",
+      "parent_question_id": "AQA_8462_2023_JUNE_1H_Q07",
+      "question_number": "7",
+      "part_label": "07.5",
+      "component": "1H",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.3.5"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Use of amount of substance in relation to volumes of gases",
+      "scheme_scope": "part",
+      "scheme_question_number": "07.5",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-QP-JUN23_PDF/c586a6747c7a8b6c8f71bfc687df95d248b4a913.pdf#page=23",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-MS-JUN23_PDF/dd36b1e68755184bf9294f429bc1c78e72aa9836.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_2023_JUNE_1H/STEM_7f432398d73d05992126.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_2023_JUNE_1H/Q07_5_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_2023_JUNE_1H/Q07_5_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "07.5"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-QP-JUN23_PDF/c586a6747c7a8b6c8f71bfc687df95d248b4a913.pdf#page=23",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-84621H-MS-JUN23_PDF/dd36b1e68755184bf9294f429bc1c78e72aa9836.pdf#page=23",
+        "question_source_sha256": "7e4190c1267cd1b3254d233af840ed47450e16ba9ef6ff0893dc65689eef4378",
+        "scheme_source_sha256": "47c6f7f7a719993d85d469f63de04ba2d0d4b94c565a54bf3f45f318d767ae85",
+        "source_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.07008,
+              0.70967,
+              0.904829,
+              0.901
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.078378,
+              0.114833,
+              0.936942,
+              0.220425
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.165204
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.3.5"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

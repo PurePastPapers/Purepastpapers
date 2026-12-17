@@ -25,12 +25,14 @@
       "question_ids": [
         "AQA_8465_2022_JUNE_3H_Q01_1",
         "AQA_8465_2022_JUNE_3H_Q01_2",
+        "AQA_8465_2022_JUNE_3H_Q01_3",
         "AQA_8465_2022_JUNE_3H_Q01_4",
         "AQA_8465_2022_JUNE_3H_Q01_5",
         "AQA_8465_2022_JUNE_3H_Q02_1",
         "AQA_8465_2022_JUNE_3H_Q02_2",
         "AQA_8465_2022_JUNE_3H_Q02_3",
         "AQA_8465_2022_JUNE_3H_Q02_4",
+        "AQA_8465_2022_JUNE_3H_Q02_5",
         "AQA_8465_2022_JUNE_3H_Q03_1",
         "AQA_8465_2022_JUNE_3H_Q03_2",
         "AQA_8465_2022_JUNE_3H_Q03_3",
@@ -80,8 +82,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8465-PT-JUN22_PDF/778d15d29f233f597502bf49cd1118888bf46d43.pdf"
         }
       ],
-      "available_marks": 88,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -277,6 +279,105 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": 2022,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8465_2022_JUNE_3H",
+      "question_id": "AQA_8465_2022_JUNE_3H_Q01_3",
+      "parent_question_id": "AQA_8465_2022_JUNE_3H_Q01",
+      "question_number": "1",
+      "part_label": "01.3",
+      "component": "3H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.6",
+        "AQA_GCSE_SYN_4.8"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Interactions over small and large distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-QP-JUN22_PDF/1955649300366280df7395be903ad34a4b6bf4cd.pdf#page=3",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-MS-JUN22_PDF/e25978d9e776298f2c52bf3f8d45f30349e8c128.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_2022_JUNE_3H/STEM_49dfa210fe78d46ceb29.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_2022_JUNE_3H/Q01_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_2022_JUNE_3H/Q01_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.3"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-QP-JUN22_PDF/1955649300366280df7395be903ad34a4b6bf4cd.pdf#page=3",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-MS-JUN22_PDF/e25978d9e776298f2c52bf3f8d45f30349e8c128.pdf#page=8",
+        "question_source_sha256": "72404281043bf55f634a99d0615e67ea17872e8765b81e1471c85a5304d30a43",
+        "scheme_source_sha256": "518918fe8d299eb271b1058922ff83b3bcefd4f75077ff48bdfc5c4e8249689e",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.058802,
+              0.083928,
+              0.907597,
+              0.438413
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.059891,
+              0.143397,
+              0.92217,
+              0.866722
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.058802,
+              0.084769,
+              0.907597,
+              0.109049
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.6",
+          "4.8"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -904,6 +1005,103 @@
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1",
         "response_context_reviewed": "72404281043bf55f634a99d0615e67ea17872e8765b81e1471c85a5304d30a43"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": 2022,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8465_2022_JUNE_3H",
+      "question_id": "AQA_8465_2022_JUNE_3H_Q02_5",
+      "parent_question_id": "AQA_8465_2022_JUNE_3H_Q02",
+      "question_number": "2",
+      "part_label": "02.5",
+      "component": "3H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.7"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Movement and interactions",
+      "scheme_scope": "part",
+      "scheme_question_number": "02.5",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-QP-JUN22_PDF/1955649300366280df7395be903ad34a4b6bf4cd.pdf#page=8",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-MS-JUN22_PDF/e25978d9e776298f2c52bf3f8d45f30349e8c128.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_2022_JUNE_3H/STEM_24f622dcb0f0812a3f23.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_2022_JUNE_3H/Q02_5_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_2022_JUNE_3H/Q02_5_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "02.5"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-QP-JUN22_PDF/1955649300366280df7395be903ad34a4b6bf4cd.pdf#page=8",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84653H-MS-JUN22_PDF/e25978d9e776298f2c52bf3f8d45f30349e8c128.pdf#page=12",
+        "question_source_sha256": "72404281043bf55f634a99d0615e67ea17872e8765b81e1471c85a5304d30a43",
+        "scheme_source_sha256": "518918fe8d299eb271b1058922ff83b3bcefd4f75077ff48bdfc5c4e8249689e",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.058802,
+              0.083928,
+              0.907597,
+              0.479365
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.059891,
+              0.143397,
+              0.92217,
+              0.753695
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.058802,
+              0.083928,
+              0.907597,
+              0.400854
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.7"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

@@ -16,21 +16,31 @@
     "AQA_GCSE_PHYS_4.2.1.3",
     "AQA_GCSE_PHYS_4.2.1.4",
     "AQA_GCSE_PHYS_4.2.2",
+    "AQA_GCSE_PHYS_4.2.3.1",
     "AQA_GCSE_PHYS_4.2.3.2",
     "AQA_GCSE_PHYS_4.2.4.1",
     "AQA_GCSE_PHYS_4.2.4.2",
+    "AQA_GCSE_PHYS_4.2.4.3",
+    "AQA_GCSE_PHYS_4.2.5.1",
+    "AQA_GCSE_PHYS_4.2.5.2",
     "AQA_GCSE_PHYS_4.3.1.1",
     "AQA_GCSE_PHYS_4.3.1.2",
     "AQA_GCSE_PHYS_4.3.2.1",
     "AQA_GCSE_PHYS_4.3.2.2",
     "AQA_GCSE_PHYS_4.3.2.3",
     "AQA_GCSE_PHYS_4.3.3.1",
+    "AQA_GCSE_PHYS_4.3.3.2",
+    "AQA_GCSE_PHYS_4.3.3.3",
+    "AQA_GCSE_PHYS_4.4.1.1",
     "AQA_GCSE_PHYS_4.4.1.2",
     "AQA_GCSE_PHYS_4.4.1.3",
     "AQA_GCSE_PHYS_4.4.2.1",
     "AQA_GCSE_PHYS_4.4.2.2",
     "AQA_GCSE_PHYS_4.4.2.3",
     "AQA_GCSE_PHYS_4.4.2.4",
+    "AQA_GCSE_PHYS_4.4.3.1",
+    "AQA_GCSE_PHYS_4.4.3.2",
+    "AQA_GCSE_PHYS_4.4.3.3",
     "AQA_GCSE_PHYS_4.4.4.1",
     "AQA_GCSE_PHYS_4.4.4.2",
     "AQA_GCSE_PHYS_4.5.1",
@@ -47,7 +57,8 @@
     "AQA_GCSE_PHYS_4.7.2",
     "AQA_GCSE_PHYS_4.7.3",
     "AQA_GCSE_PHYS_4.8.1",
-    "AQA_GCSE_PHYS_4.8.2"
+    "AQA_GCSE_PHYS_4.8.2",
+    "AQA_GCSE_PHYS_4.9"
   ],
   "sections": [
     {
@@ -259,6 +270,25 @@
               }
             },
             {
+              "id": "AQA_GCSE_PHYS_4.2.3.1",
+              "code": "4.2.3.1",
+              "title": "Direct and alternating potential difference",
+              "official_reference": {
+                "code": "4.2.3.1",
+                "source_pages": [
+                  28
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=28",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
+              }
+            },
+            {
               "id": "AQA_GCSE_PHYS_4.2.3.2",
               "code": "4.2.3.2",
               "title": "Mains electricity",
@@ -304,6 +334,63 @@
                   "Higher"
                 ],
                 "source_url": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/electricity"
+              }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.2.4.3",
+              "code": "4.2.4.3",
+              "title": "The National Grid",
+              "official_reference": {
+                "code": "4.2.4.3",
+                "source_pages": [
+                  30
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=30",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
+              }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.2.5.1",
+              "code": "4.2.5.1",
+              "title": "Static charge",
+              "official_reference": {
+                "code": "4.2.5.1",
+                "source_pages": [
+                  31
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=31",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
+              }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.2.5.2",
+              "code": "4.2.5.2",
+              "title": "Electric fields",
+              "official_reference": {
+                "code": "4.2.5.2",
+                "source_pages": [
+                  32
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=32",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
               }
             }
           ]
@@ -408,6 +495,44 @@
                 ],
                 "source_url": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/particle-model-of-matter"
               }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.3.3.2",
+              "code": "4.3.3.2",
+              "title": "Pressure in gases",
+              "official_reference": {
+                "code": "4.3.3.2",
+                "source_pages": [
+                  36
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=36",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
+              }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.3.3.3",
+              "code": "4.3.3.3",
+              "title": "Increasing the pressure of a gas",
+              "tier": "Higher",
+              "official_reference": {
+                "code": "4.3.3.3",
+                "source_pages": [
+                  36
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=36",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Higher"
+                ]
+              }
             }
           ]
         },
@@ -416,6 +541,25 @@
           "title": "Atomic structure",
           "code": "4.4",
           "points": [
+            {
+              "id": "AQA_GCSE_PHYS_4.4.1.1",
+              "code": "4.4.1.1",
+              "title": "The structure of an atom",
+              "official_reference": {
+                "code": "4.4.1.1",
+                "source_pages": [
+                  37
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=37",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
+              }
+            },
             {
               "id": "AQA_GCSE_PHYS_4.4.1.2",
               "code": "4.4.1.2",
@@ -510,6 +654,63 @@
                   "Higher"
                 ],
                 "source_url": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/atomic-structure"
+              }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.4.3.1",
+              "code": "4.4.3.1",
+              "title": "Background radiation",
+              "official_reference": {
+                "code": "4.4.3.1",
+                "source_pages": [
+                  42
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=42",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
+              }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.4.3.2",
+              "code": "4.4.3.2",
+              "title": "Different half-lives of radioactive isotopes",
+              "official_reference": {
+                "code": "4.4.3.2",
+                "source_pages": [
+                  42
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=42",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
+              }
+            },
+            {
+              "id": "AQA_GCSE_PHYS_4.4.3.3",
+              "code": "4.4.3.3",
+              "title": "Uses of nuclear radiation",
+              "official_reference": {
+                "code": "4.4.3.3",
+                "source_pages": [
+                  42
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=42",
+                "papers": [
+                  "1"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
               }
             },
             {
@@ -816,6 +1017,39 @@
                   "Higher"
                 ],
                 "source_url": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/subject-content/space-physics"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_GCSE_PHYS_SHARED",
+      "title": "Both papers",
+      "topics": [
+        {
+          "id": "AQA_GCSE_PHYS_T4.9",
+          "code": "4.9",
+          "title": "Key ideas",
+          "points": [
+            {
+              "id": "AQA_GCSE_PHYS_4.9",
+              "code": "4.9",
+              "title": "Key ideas and scientific models",
+              "official_reference": {
+                "code": "4.9",
+                "source_pages": [
+                  76
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/e96b2cef624c0970b0f90d9678a438580aed0f65.pdf#page=76",
+                "papers": [
+                  "1",
+                  "2"
+                ],
+                "tiers": [
+                  "Foundation",
+                  "Higher"
+                ]
               }
             }
           ]

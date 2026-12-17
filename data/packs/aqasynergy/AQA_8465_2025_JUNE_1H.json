@@ -24,6 +24,8 @@
       "catalogue_verified": true,
       "question_ids": [
         "AQA_8465_2025_JUNE_1H_Q01_1",
+        "AQA_8465_2025_JUNE_1H_Q01_2",
+        "AQA_8465_2025_JUNE_1H_Q01_3",
         "AQA_8465_2025_JUNE_1H_Q01_4",
         "AQA_8465_2025_JUNE_1H_Q01_5",
         "AQA_8465_2025_JUNE_1H_Q01_6",
@@ -39,6 +41,7 @@
         "AQA_8465_2025_JUNE_1H_Q04_3",
         "AQA_8465_2025_JUNE_1H_Q04_4",
         "AQA_8465_2025_JUNE_1H_Q04_5",
+        "AQA_8465_2025_JUNE_1H_Q05_1",
         "AQA_8465_2025_JUNE_1H_Q05_2",
         "AQA_8465_2025_JUNE_1H_Q05_3",
         "AQA_8465_2025_JUNE_1H_Q05_4",
@@ -76,8 +79,8 @@
           "url": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPyMmw/aa8b018a9843bdb9bf926746ceebf74817e757a4.pdf"
         }
       ],
-      "available_marks": 89,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -176,6 +179,218 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": 2025,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8465_2025_JUNE_1H",
+      "question_id": "AQA_8465_2025_JUNE_1H_Q01_2",
+      "parent_question_id": "AQA_8465_2025_JUNE_1H_Q01",
+      "question_number": "1",
+      "part_label": "01.2",
+      "component": "1H",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Interactions with the environment",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J24v3/34fa1353d906f786c458167e502677a59132c3c6.pdf#page=3",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPyOI2/8735e5da1caf80592c448fdcace1fcde78a63cd8.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/STEM_0d9b701a64e897db407f.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/Q01_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/Q01_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.2"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J24v3/34fa1353d906f786c458167e502677a59132c3c6.pdf#page=3",
+        "scheme_source_url": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPyOI2/8735e5da1caf80592c448fdcace1fcde78a63cd8.pdf#page=7",
+        "question_source_sha256": "8989ce083aaf0b19e27dbd7a8864ee0fed9667d69c269487c8cd616f65a8682b",
+        "scheme_source_sha256": "5f78ea05de3c2d525b2e3b6bb66351773e4c69f14964f587c10c6af1cb13a985",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.058796,
+              0.082165,
+              0.907606,
+              0.172885
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.070819,
+              0.351815,
+              0.929282,
+              0.512068
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.058796,
+              0.082165,
+              0.907606,
+              0.114258
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.058796,
+              0.378618,
+              0.907606,
+              0.828843
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.3"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": 2025,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8465_2025_JUNE_1H",
+      "question_id": "AQA_8465_2025_JUNE_1H_Q01_3",
+      "parent_question_id": "AQA_8465_2025_JUNE_1H_Q01",
+      "question_number": "1",
+      "part_label": "01.3",
+      "component": "1H",
+      "marks": 3,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Interactions with the environment",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J24v3/34fa1353d906f786c458167e502677a59132c3c6.pdf#page=3",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPyOI2/8735e5da1caf80592c448fdcace1fcde78a63cd8.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/STEM_fec22172917abe4124af.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/Q01_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/Q01_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.3"
+        ],
+        "printed_tariffs": [
+          3
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J24v3/34fa1353d906f786c458167e502677a59132c3c6.pdf#page=3",
+        "scheme_source_url": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPyOI2/8735e5da1caf80592c448fdcace1fcde78a63cd8.pdf#page=7",
+        "question_source_sha256": "8989ce083aaf0b19e27dbd7a8864ee0fed9667d69c269487c8cd616f65a8682b",
+        "scheme_source_sha256": "5f78ea05de3c2d525b2e3b6bb66351773e4c69f14964f587c10c6af1cb13a985",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.058796,
+              0.348708,
+              0.907606,
+              0.841074
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.070819,
+              0.525656,
+              0.929282,
+              0.763065
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.058796,
+              0.082165,
+              0.907606,
+              0.114258
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.058796,
+              0.426904,
+              0.907606,
+              0.830989
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.3"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -1766,6 +1981,112 @@
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1",
         "response_context_reviewed": "8989ce083aaf0b19e27dbd7a8864ee0fed9667d69c269487c8cd616f65a8682b"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": 2025,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8465_2025_JUNE_1H",
+      "question_id": "AQA_8465_2025_JUNE_1H_Q05_1",
+      "parent_question_id": "AQA_8465_2025_JUNE_1H_Q05",
+      "question_number": "5",
+      "part_label": "05.1",
+      "component": "1H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Interactions with the environment",
+      "scheme_scope": "part",
+      "scheme_question_number": "05.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J24v3/34fa1353d906f786c458167e502677a59132c3c6.pdf#page=14",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPyOI2/8735e5da1caf80592c448fdcace1fcde78a63cd8.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/STEM_563f22dca0388d57b02e.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/Q05_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_2025_JUNE_1H/Q05_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "05.1"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9J24v3/34fa1353d906f786c458167e502677a59132c3c6.pdf#page=14",
+        "scheme_source_url": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPyOI2/8735e5da1caf80592c448fdcace1fcde78a63cd8.pdf#page=16",
+        "question_source_sha256": "8989ce083aaf0b19e27dbd7a8864ee0fed9667d69c269487c8cd616f65a8682b",
+        "scheme_source_sha256": "5f78ea05de3c2d525b2e3b6bb66351773e4c69f14964f587c10c6af1cb13a985",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.058796,
+              0.144168,
+              0.907606,
+              0.489215
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.058796,
+              0.073455,
+              0.907606,
+              0.148705
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.072499,
+              0.164386,
+              0.927602,
+              0.850675
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.058796,
+              0.082165,
+              0.907606,
+              0.114258
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.3"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

@@ -27,6 +27,7 @@
         "AQA_8463_2018_JUNE_2H_Q01_2",
         "AQA_8463_2018_JUNE_2H_Q01_3",
         "AQA_8463_2018_JUNE_2H_Q01_4",
+        "AQA_8463_2018_JUNE_2H_Q02_1",
         "AQA_8463_2018_JUNE_2H_Q02_2",
         "AQA_8463_2018_JUNE_2H_Q02_3",
         "AQA_8463_2018_JUNE_2H_Q02_4",
@@ -62,6 +63,9 @@
         "AQA_8463_2018_JUNE_2H_Q08_2",
         "AQA_8463_2018_JUNE_2H_Q08_3",
         "AQA_8463_2018_JUNE_2H_Q08_4",
+        "AQA_8463_2018_JUNE_2H_Q09_1",
+        "AQA_8463_2018_JUNE_2H_Q09_2",
+        "AQA_8463_2018_JUNE_2H_Q09_3",
         "AQA_8463_2018_JUNE_2H_Q09_4",
         "AQA_8463_2018_JUNE_2H_Q09_5",
         "AQA_8463_2018_JUNE_2H_Q10_1",
@@ -79,8 +83,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-INS-JUN18_PDF/269026843416aa3b12fae41888eefddd2d9d8c80.pdf"
         }
       ],
-      "available_marks": 88,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -501,6 +505,103 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2018,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2018_JUNE_2H",
+      "question_id": "AQA_8463_2018_JUNE_2H_Q02_1",
+      "parent_question_id": "AQA_8463_2018_JUNE_2H_Q02",
+      "question_number": "2",
+      "part_label": "02.1",
+      "component": "2H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.5.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Forces and elasticity",
+      "scheme_scope": "part",
+      "scheme_question_number": "02.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=4",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/STEM_611d388b659a3bdde5e3.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q02_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q02_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "02.1"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=4",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf#page=8",
+        "question_source_sha256": "36f2e4db2e4953a6d7805c81f8c4c82720f2a63380cfcbfa05c8ab788967fdb3",
+        "scheme_source_sha256": "fd5c6ab82a169b9b5761f8640d24079dded2fa46fb54ce6adfd51cf6ee4499d1",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.337373,
+              0.904757,
+              0.901
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.060294,
+              0.143681,
+              0.917332,
+              0.905633
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.073705,
+              0.902977,
+              0.3022
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.5.3"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -4178,6 +4279,315 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2018,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2018_JUNE_2H",
+      "question_id": "AQA_8463_2018_JUNE_2H_Q09_1",
+      "parent_question_id": "AQA_8463_2018_JUNE_2H_Q09",
+      "question_number": "9",
+      "part_label": "09.1",
+      "component": "2H",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.9"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Key ideas and scientific models",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=28",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/STEM_4e270c79b5375ed4cebb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q09_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q09_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "09.1"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=28",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf#page=23",
+        "question_source_sha256": "36f2e4db2e4953a6d7805c81f8c4c82720f2a63380cfcbfa05c8ab788967fdb3",
+        "scheme_source_sha256": "fd5c6ab82a169b9b5761f8640d24079dded2fa46fb54ce6adfd51cf6ee4499d1",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.1508,
+              0.904757,
+              0.357084
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.059934,
+              0.099867,
+              0.91749,
+              0.209996
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.073705,
+              0.902977,
+              0.147652
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.9"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2018,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2018_JUNE_2H",
+      "question_id": "AQA_8463_2018_JUNE_2H_Q09_2",
+      "parent_question_id": "AQA_8463_2018_JUNE_2H_Q09",
+      "question_number": "9",
+      "part_label": "09.2",
+      "component": "2H",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.9"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Key ideas and scientific models",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=28",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/STEM_4e270c79b5375ed4cebb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q09_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q09_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "09.2"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=28",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf#page=23",
+        "question_source_sha256": "36f2e4db2e4953a6d7805c81f8c4c82720f2a63380cfcbfa05c8ab788967fdb3",
+        "scheme_source_sha256": "fd5c6ab82a169b9b5761f8640d24079dded2fa46fb54ce6adfd51cf6ee4499d1",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.396539,
+              0.904757,
+              0.517104
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.059934,
+              0.099867,
+              0.91749,
+              0.135879
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.059934,
+              0.214318,
+              0.91749,
+              0.292378
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.073705,
+              0.902977,
+              0.147652
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.9"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2018,
+      "series": "June",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2018_JUNE_2H",
+      "question_id": "AQA_8463_2018_JUNE_2H_Q09_3",
+      "parent_question_id": "AQA_8463_2018_JUNE_2H_Q09",
+      "question_number": "9",
+      "part_label": "09.3",
+      "component": "2H",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.9"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Key ideas and scientific models",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=28",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/STEM_4e270c79b5375ed4cebb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q09_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2H/Q09_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "09.3"
+        ],
+        "printed_tariffs": [
+          4
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-QP-JUN18_PDF/a26bb85f09fa4a6965ce265fbfe670a57a1154a1.pdf#page=28",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632H-W-MS-JUN18_PDF/847ee349b613095b44bb6fb44b9ae6a7c3bf13e2.pdf#page=23",
+        "question_source_sha256": "36f2e4db2e4953a6d7805c81f8c4c82720f2a63380cfcbfa05c8ab788967fdb3",
+        "scheme_source_sha256": "fd5c6ab82a169b9b5761f8640d24079dded2fa46fb54ce6adfd51cf6ee4499d1",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.552183,
+              0.904757,
+              0.901
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.059934,
+              0.099867,
+              0.91749,
+              0.135879
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.059934,
+              0.296703,
+              0.91749,
+              0.675361
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.073705,
+              0.902977,
+              0.147652
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.9"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

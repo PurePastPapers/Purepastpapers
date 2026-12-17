@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools.boards.aqa import science_layout as layout  # noqa: E402
 from tools.boards.aqa import science_schemes as schemes  # noqa: E402
-from tools.boards.aqa import answer_format, response_areas
+from tools.boards.aqa import answer_format, gcse_recovery, response_areas
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 from tools.aqagcsebiojune25.build import extended_row  # noqa: E402
@@ -133,6 +133,17 @@ def printed_refs(doc, regions, leaves):
             if (leaf := resolve(code, leaves)):
                 found.append(leaf)
     return list(dict.fromkeys(found))
+
+
+def question_refs(pid, label, prompt, scheme, regions, leaves):
+    refs = printed_refs(scheme, regions, leaves)
+    if pid == 'AQA_8463_SAMPLE_1F' and label == '01.3':
+        # The specimen prints the old, broad 4.2.3. The current specification
+        # gives this exact definition its own leaf in 4.2.4.3.
+        if 'What is the National Grid?' not in prompt or '4.2.4.3' not in leaves:
+            raise ValueError('National Grid specimen or specification changed')
+        return ['4.2.4.3']
+    return refs
 
 
 def fetch(url, path):
@@ -469,6 +480,12 @@ def build_paper(paper, files, sid, slug, leaves, subject):
     tier = paper.get("tier")
     records, assets, holds = [], {}, {}
     bad_parents = {u["parent"] for u in units if u["removed"]}
+    recovery = gcse_recovery.REVIEW.get(pid, {})
+    reviewed = recovery.get("parts", {})
+    if reviewed and pid.startswith("AQA_8461_2025_"):
+        raise ValueError("Use the June 2025 Biology builder with its figure restrictions")
+    if any(label.split(".")[0] in bad_parents for label in reviewed):
+        raise ValueError(f"{pid}: a reviewed question is now redacted")
     with fitz.open(qpath) as qdoc, fitz.open(mpath) as sdoc:
         for unit in units:
             label = unit["label"]
@@ -477,9 +494,12 @@ def build_paper(paper, files, sid, slug, leaves, subject):
                     rows[label] = extended_row(sdoc, label, unit["marks"], None)
                 except Exception as error:  # levelled layout differs: keep on the PDF
                     holds[label] = f"extended scheme: {error}"
-        scored = set()
+        scored = set(reviewed)
         for unit in units:
             label, parent, marks = unit["label"], unit["parent"], unit["marks"]
+            if label in reviewed:
+                holds.pop(label, None)
+                continue
             if label in holds:
                 continue
             if parent in bad_parents:
@@ -489,7 +509,7 @@ def build_paper(paper, files, sid, slug, leaves, subject):
             if not row or row["marks"] != marks:
                 holds[label] = "official scheme row did not reconcile"
                 continue
-            refs = printed_refs(sdoc, row["regions"], leaves)
+            refs = question_refs(pid, label, unit["text"], sdoc, row["regions"], leaves)
             if not refs:
                 holds[label] = "no printed specification reference"
                 continue
@@ -546,10 +566,15 @@ def build_paper(paper, files, sid, slug, leaves, subject):
                                "extraction_version": VERSION},
             })
         response_areas.apply(pid, records, assets, qdoc)
+        if reviewed:
+            extra, images = gcse_recovery.build(paper, slug, leaves, qdoc, sdoc)
+            records = gcse_recovery.merge(paper.copy(), records, extra)
+            assets.update(images)
     total = paper.get("total_marks") or extracted["expected_marks"]
     available = sum(r["marks"] for r in records)
     coverage = {"paper": pid, "officialTotalMarks": total, "scoredMarks": available,
-                "parts": len(units), "scoredParts": len(records), "extractionIssues": extracted["issues"],
+                "parts": len(reviewed.keys() | {unit["label"] for unit in units}),
+                "scoredParts": len(records), "extractionIssues": extracted["issues"],
                 "holds": holds}
     return records, assets, coverage
 
@@ -598,6 +623,9 @@ def main():
         pack_paper = {k: v for k, v in paper.items() if k != "resources_only"}
         pack_paper.update(question_ids=[r["question_id"] for r in records], available_marks=cov["scoredMarks"],
                           coverage_status="complete" if cov["scoredMarks"] == cov["officialTotalMarks"] else "partial")
+        note = gcse_recovery.REVIEW.get(pid, {}).get("coverage_note")
+        if note and pack_paper["coverage_status"] == "partial":
+            pack_paper["practice_coverage_note"] = note
         entry = write_pack(slug, pack_paper, records, assets)
         if entry["file"] not in listed:
             index["packs"].append(entry)

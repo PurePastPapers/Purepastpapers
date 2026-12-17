@@ -29,6 +29,7 @@
         "AQA_8464_2021_NOVEMBER_B2H_Q01_4",
         "AQA_8464_2021_NOVEMBER_B2H_Q01_5",
         "AQA_8464_2021_NOVEMBER_B2H_Q01_6",
+        "AQA_8464_2021_NOVEMBER_B2H_Q01_7",
         "AQA_8464_2021_NOVEMBER_B2H_Q02_1",
         "AQA_8464_2021_NOVEMBER_B2H_Q02_2",
         "AQA_8464_2021_NOVEMBER_B2H_Q02_3",
@@ -41,6 +42,7 @@
         "AQA_8464_2021_NOVEMBER_B2H_Q03_6",
         "AQA_8464_2021_NOVEMBER_B2H_Q03_7",
         "AQA_8464_2021_NOVEMBER_B2H_Q04_1",
+        "AQA_8464_2021_NOVEMBER_B2H_Q04_2",
         "AQA_8464_2021_NOVEMBER_B2H_Q04_3",
         "AQA_8464_2021_NOVEMBER_B2H_Q04_4",
         "AQA_8464_2021_NOVEMBER_B2H_Q05_1",
@@ -70,8 +72,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464C-PT-NOV21_PDF/779fdabda2e0ec59c0f2509d4355dae476fc9a23.pdf"
         }
       ],
-      "available_marks": 58,
-      "coverage_status": "partial"
+      "available_marks": 70,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -704,6 +706,105 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8464",
+      "spec_code": "8464",
+      "year": 2021,
+      "series": "November",
+      "tier": "Higher",
+      "paper_id": "AQA_8464_2021_NOVEMBER_B2H",
+      "question_id": "AQA_8464_2021_NOVEMBER_B2H_Q01_7",
+      "parent_question_id": "AQA_8464_2021_NOVEMBER_B2H_Q01",
+      "question_number": "1",
+      "part_label": "01.7",
+      "component": "B2H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_COMBSCI_8464_4.5.3.4",
+        "AQA_GCSE_COMBSCI_8464_4.3.1.9"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Contraception",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.7",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-QP-NOV21_PDF/757a37d993cd88adf3a78312fd0b53357e898aca.pdf#page=4",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-MS-NOV21_PDF/858dd66bf501361632f2a0d1ddd55983705ecac4.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B2H/STEM_f2c9821927db0d3679bb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B2H/Q01_7_printed.webp",
+        "mark_scheme_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B2H/Q01_7_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8464",
+        "original_parts": [
+          "01.7"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-QP-NOV21_PDF/757a37d993cd88adf3a78312fd0b53357e898aca.pdf#page=4",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-MS-NOV21_PDF/858dd66bf501361632f2a0d1ddd55983705ecac4.pdf#page=8",
+        "question_source_sha256": "69334cf184a6b56f901370d4caca63a2e4ef03053f9cec6dc77e6e12d027b07d",
+        "scheme_source_sha256": "b6cbf3849074f8e692b50263c957fdcafcb7dbbf1858ff9fd22f673b82b3c4d0",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.07312,
+              0.905132,
+              0.72862
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.060596,
+              0.139691,
+              0.917433,
+              0.78441
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.07008,
+              0.073552,
+              0.903079,
+              0.427297
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.5.3.4",
+          "4.3.1.9"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -1958,6 +2059,105 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8464",
+      "spec_code": "8464",
+      "year": 2021,
+      "series": "November",
+      "tier": "Higher",
+      "paper_id": "AQA_8464_2021_NOVEMBER_B2H",
+      "question_id": "AQA_8464_2021_NOVEMBER_B2H_Q04_2",
+      "parent_question_id": "AQA_8464_2021_NOVEMBER_B2H_Q04",
+      "question_number": "4",
+      "part_label": "04.2",
+      "component": "B2H",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_COMBSCI_8464_4.6.2.1",
+        "AQA_GCSE_COMBSCI_8464_4.6.2.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Variation",
+      "scheme_scope": "part",
+      "scheme_question_number": "04.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-QP-NOV21_PDF/757a37d993cd88adf3a78312fd0b53357e898aca.pdf#page=13",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-MS-NOV21_PDF/858dd66bf501361632f2a0d1ddd55983705ecac4.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B2H/STEM_531e46a693c9c5586be1.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B2H/Q04_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B2H/Q04_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8464",
+        "original_parts": [
+          "04.2"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-QP-NOV21_PDF/757a37d993cd88adf3a78312fd0b53357e898aca.pdf#page=13",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B2H-MS-NOV21_PDF/858dd66bf501361632f2a0d1ddd55983705ecac4.pdf#page=14",
+        "question_source_sha256": "69334cf184a6b56f901370d4caca63a2e4ef03053f9cec6dc77e6e12d027b07d",
+        "scheme_source_sha256": "b6cbf3849074f8e692b50263c957fdcafcb7dbbf1858ff9fd22f673b82b3c4d0",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.07008,
+              0.407076,
+              0.905132,
+              0.880416
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.060596,
+              0.139691,
+              0.917433,
+              0.732316
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.07008,
+              0.072056,
+              0.903079,
+              0.876447
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.6.2.1",
+          "4.6.2.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

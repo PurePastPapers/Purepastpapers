@@ -64,7 +64,8 @@
         "AQA_8464_2021_NOVEMBER_B1F_Q05_6",
         "AQA_8464_2021_NOVEMBER_B1F_Q05_7",
         "AQA_8464_2021_NOVEMBER_B1F_Q05_8",
-        "AQA_8464_2021_NOVEMBER_B1F_Q05_9"
+        "AQA_8464_2021_NOVEMBER_B1F_Q05_9",
+        "AQA_8464_2021_NOVEMBER_B1F_Q06_W"
       ],
       "full_paper_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B1F-QP-NOV21_PDF/9b2d02c32b2d5b07e3913b3c981181bf0b47c8d6.pdf",
       "full_mark_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B1F-MS-NOV21_PDF/618825357451efb937be5ef58faf19d7e373d3e0.pdf",
@@ -82,8 +83,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464C-PT-NOV21_PDF/779fdabda2e0ec59c0f2509d4355dae476fc9a23.pdf"
         }
       ],
-      "available_marks": 64,
-      "coverage_status": "partial"
+      "available_marks": 70,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -4575,6 +4576,92 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8464",
+      "spec_code": "8464",
+      "year": 2021,
+      "series": "November",
+      "tier": "Foundation",
+      "paper_id": "AQA_8464_2021_NOVEMBER_B1F",
+      "question_id": "AQA_8464_2021_NOVEMBER_B1F_Q06_W",
+      "parent_question_id": "AQA_8464_2021_NOVEMBER_B1F_Q06",
+      "question_number": "6",
+      "part_label": "06",
+      "component": "B1F",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_COMBSCI_8464_4.2.2.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "The human digestive system",
+      "scheme_scope": "part",
+      "scheme_question_number": "06",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B1F-QP-NOV21_PDF/9b2d02c32b2d5b07e3913b3c981181bf0b47c8d6.pdf#page=30",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B1F-MS-NOV21_PDF/618825357451efb937be5ef58faf19d7e373d3e0.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B1F/Q06_printed.webp",
+        "mark_scheme_image_url": "assets/aqatrilogy/AQA_8464_2021_NOVEMBER_B1F/Q06_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8464",
+        "original_parts": [
+          "06"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B1F-QP-NOV21_PDF/9b2d02c32b2d5b07e3913b3c981181bf0b47c8d6.pdf#page=30",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-8464B1F-MS-NOV21_PDF/618825357451efb937be5ef58faf19d7e373d3e0.pdf#page=19",
+        "question_source_sha256": "5d0c2ecb6ef5bbeb8255e6b594b1f5f4648a044c46a1c622178202ad62341e47",
+        "scheme_source_sha256": "a29a90157ee324d6ea91ccdf4c45d192df7b815168c2a2e3ba11f8afb6cafd65",
+        "source_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.07008,
+              0.07312,
+              0.904729,
+              0.694811
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.07007,
+              0.139691,
+              0.926906,
+              0.754408
+            ]
+          }
+        ],
+        "context_regions": [],
+        "official_codes": [
+          "4.2.2.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     }
   ]

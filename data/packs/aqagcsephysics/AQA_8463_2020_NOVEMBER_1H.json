@@ -43,6 +43,7 @@
         "AQA_8463_2020_NOVEMBER_1H_Q04_2",
         "AQA_8463_2020_NOVEMBER_1H_Q04_3",
         "AQA_8463_2020_NOVEMBER_1H_Q04_4",
+        "AQA_8463_2020_NOVEMBER_1H_Q05_1",
         "AQA_8463_2020_NOVEMBER_1H_Q05_2",
         "AQA_8463_2020_NOVEMBER_1H_Q05_3",
         "AQA_8463_2020_NOVEMBER_1H_Q05_4",
@@ -59,7 +60,9 @@
         "AQA_8463_2020_NOVEMBER_1H_Q08_4",
         "AQA_8463_2020_NOVEMBER_1H_Q09_1",
         "AQA_8463_2020_NOVEMBER_1H_Q09_2",
+        "AQA_8463_2020_NOVEMBER_1H_Q09_3",
         "AQA_8463_2020_NOVEMBER_1H_Q10_1",
+        "AQA_8463_2020_NOVEMBER_1H_Q10_2",
         "AQA_8463_2020_NOVEMBER_1H_Q10_3"
       ],
       "full_paper_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-QP-NOV20_PDF/1a8bd813ea75c23e805529b24f9e89c31aa371b5.pdf",
@@ -73,8 +76,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-8463-DB-NOV20_PDF/b712a9c9a4bb28a8717704e3b382cef46194bf37.pdf"
         }
       ],
-      "available_marks": 93,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -2177,6 +2180,103 @@
       "series": "November",
       "tier": "Higher",
       "paper_id": "AQA_8463_2020_NOVEMBER_1H",
+      "question_id": "AQA_8463_2020_NOVEMBER_1H_Q05_1",
+      "parent_question_id": "AQA_8463_2020_NOVEMBER_1H_Q05",
+      "question_number": "5",
+      "part_label": "05.1",
+      "component": "1H",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.4.3.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Background radiation",
+      "scheme_scope": "part",
+      "scheme_question_number": "05.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-QP-NOV20_PDF/1a8bd813ea75c23e805529b24f9e89c31aa371b5.pdf#page=18",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-W-MS-NOV20_PDF/bf730f3e5c4a776c966f4a887e5b0da28a4be83d.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/STEM_cc1d8fd79899bcf1d767.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/Q05_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/Q05_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "05.1"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-QP-NOV20_PDF/1a8bd813ea75c23e805529b24f9e89c31aa371b5.pdf#page=18",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-W-MS-NOV20_PDF/bf730f3e5c4a776c966f4a887e5b0da28a4be83d.pdf#page=14",
+        "question_source_sha256": "53e1d8f4110a5b1232dab2625e07d80fda97d6333e4168968e370ea64c85cf37",
+        "scheme_source_sha256": "81e58f4750da4c22b55aee12ecaf6890d12ac2593c23980490f0153d60cd7fef",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.07008,
+              0.186362,
+              0.904757,
+              0.262543
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.078479,
+              0.130226,
+              0.937042,
+              0.330434
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.07008,
+              0.074475,
+              0.902977,
+              0.118619
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.4.3.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2020,
+      "series": "November",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2020_NOVEMBER_1H",
       "question_id": "AQA_8463_2020_NOVEMBER_1H_Q05_2",
       "parent_question_id": "AQA_8463_2020_NOVEMBER_1H_Q05",
       "question_number": "5",
@@ -3863,6 +3963,112 @@
       "series": "November",
       "tier": "Higher",
       "paper_id": "AQA_8463_2020_NOVEMBER_1H",
+      "question_id": "AQA_8463_2020_NOVEMBER_1H_Q09_3",
+      "parent_question_id": "AQA_8463_2020_NOVEMBER_1H_Q09",
+      "question_number": "9",
+      "part_label": "09.3",
+      "component": "1H",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.2.3.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Direct and alternating potential difference",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-QP-NOV20_PDF/1a8bd813ea75c23e805529b24f9e89c31aa371b5.pdf#page=30",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-W-MS-NOV20_PDF/bf730f3e5c4a776c966f4a887e5b0da28a4be83d.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/STEM_1787b231fdd00e9f3158.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/Q09_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/Q09_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "09.3"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-QP-NOV20_PDF/1a8bd813ea75c23e805529b24f9e89c31aa371b5.pdf#page=30",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-W-MS-NOV20_PDF/bf730f3e5c4a776c966f4a887e5b0da28a4be83d.pdf#page=19",
+        "question_source_sha256": "53e1d8f4110a5b1232dab2625e07d80fda97d6333e4168968e370ea64c85cf37",
+        "scheme_source_sha256": "81e58f4750da4c22b55aee12ecaf6890d12ac2593c23980490f0153d60cd7fef",
+        "source_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.07008,
+              0.074475,
+              0.904757,
+              0.900362
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.078479,
+              0.099867,
+              0.937042,
+              0.146285
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.078479,
+              0.353287,
+              0.937042,
+              0.459711
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.074902,
+              0.902977,
+              0.319086
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2.3.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2020,
+      "series": "November",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2020_NOVEMBER_1H",
       "question_id": "AQA_8463_2020_NOVEMBER_1H_Q10_1",
       "parent_question_id": "AQA_8463_2020_NOVEMBER_1H_Q10",
       "question_number": "10",
@@ -3947,6 +4153,121 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": 2020,
+      "series": "November",
+      "tier": "Higher",
+      "paper_id": "AQA_8463_2020_NOVEMBER_1H",
+      "question_id": "AQA_8463_2020_NOVEMBER_1H_Q10_2",
+      "parent_question_id": "AQA_8463_2020_NOVEMBER_1H_Q10",
+      "question_number": "10",
+      "part_label": "10.2",
+      "component": "1H",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.3.3.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Pressure in gases",
+      "scheme_scope": "part",
+      "scheme_question_number": "10.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-QP-NOV20_PDF/1a8bd813ea75c23e805529b24f9e89c31aa371b5.pdf#page=33",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-W-MS-NOV20_PDF/bf730f3e5c4a776c966f4a887e5b0da28a4be83d.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/STEM_806b446ab30fd6162a57.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/Q10_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2020_NOVEMBER_1H/Q10_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "10.2"
+        ],
+        "printed_tariffs": [
+          4
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-QP-NOV20_PDF/1a8bd813ea75c23e805529b24f9e89c31aa371b5.pdf#page=33",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-84631H-W-MS-NOV20_PDF/bf730f3e5c4a776c966f4a887e5b0da28a4be83d.pdf#page=20",
+        "question_source_sha256": "53e1d8f4110a5b1232dab2625e07d80fda97d6333e4168968e370ea64c85cf37",
+        "scheme_source_sha256": "81e58f4750da4c22b55aee12ecaf6890d12ac2593c23980490f0153d60cd7fef",
+        "source_regions": [
+          {
+            "page": 33,
+            "bbox": [
+              0.07008,
+              0.074902,
+              0.904757,
+              0.498893
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.078479,
+              0.130226,
+              0.937042,
+              0.181204
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.078479,
+              0.268054,
+              0.937042,
+              0.569887
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.07008,
+              0.074902,
+              0.902977,
+              0.483596
+            ]
+          },
+          {
+            "page": 32,
+            "bbox": [
+              0.07008,
+              0.56542,
+              0.902977,
+              0.811607
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.3.3.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

@@ -46,12 +46,14 @@
         "AQA_8464_2024_JUNE_C2F_Q04_6",
         "AQA_8464_2024_JUNE_C2F_Q05_1",
         "AQA_8464_2024_JUNE_C2F_Q05_2",
+        "AQA_8464_2024_JUNE_C2F_Q05_3",
         "AQA_8464_2024_JUNE_C2F_Q06_1",
         "AQA_8464_2024_JUNE_C2F_Q06_2",
         "AQA_8464_2024_JUNE_C2F_Q06_3",
         "AQA_8464_2024_JUNE_C2F_Q06_4",
         "AQA_8464_2024_JUNE_C2F_Q06_5",
         "AQA_8464_2024_JUNE_C2F_Q06_6",
+        "AQA_8464_2024_JUNE_C2F_Q07_1",
         "AQA_8464_2024_JUNE_C2F_Q07_2",
         "AQA_8464_2024_JUNE_C2F_Q07_3",
         "AQA_8464_2024_JUNE_C2F_Q07_4"
@@ -72,8 +74,8 @@
           "url": "https://www.aqa.org.uk/files/resources.science.AQA-8464-ES-INS-JUN24_PDF/062bcdf840057c395ba2ae0f97622adb06be5060.pdf"
         }
       ],
-      "available_marks": 60,
-      "coverage_status": "partial"
+      "available_marks": 70,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -2378,6 +2380,105 @@
       "series": "June",
       "tier": "Foundation",
       "paper_id": "AQA_8464_2024_JUNE_C2F",
+      "question_id": "AQA_8464_2024_JUNE_C2F_Q05_3",
+      "parent_question_id": "AQA_8464_2024_JUNE_C2F_Q05",
+      "question_number": "5",
+      "part_label": "05.3",
+      "component": "C2F",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_COMBSCI_8464_5.10.2.1",
+        "AQA_GCSE_COMBSCI_8464_5.10.2.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Life cycle assessment",
+      "scheme_scope": "part",
+      "scheme_question_number": "05.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-QP-JUN24_PDF/a0efda365918ce3e6a0d697c2917ab65b50595e4.pdf#page=20",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-MS-JUN24_PDF/0dd15b58ae5dd72d719c4c458f6d8acd1f1fbf70.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqatrilogy/AQA_8464_2024_JUNE_C2F/STEM_da29d5d76c596718231a.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqatrilogy/AQA_8464_2024_JUNE_C2F/Q05_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqatrilogy/AQA_8464_2024_JUNE_C2F/Q05_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8464",
+        "original_parts": [
+          "05.3"
+        ],
+        "printed_tariffs": [
+          4
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-QP-JUN24_PDF/a0efda365918ce3e6a0d697c2917ab65b50595e4.pdf#page=20",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-MS-JUN24_PDF/0dd15b58ae5dd72d719c4c458f6d8acd1f1fbf70.pdf#page=16",
+        "question_source_sha256": "bf822359df088452e69203374d78e21fc38085e8345f657e9319b483b4825f3d",
+        "scheme_source_sha256": "9d645f0b2c900eaacefe41bf3856b2b5ad7eb5a6049044b33dac5f0a762e4f9d",
+        "source_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.07008,
+              0.074332,
+              0.909997,
+              0.718334
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.068961,
+              0.133016,
+              0.926772,
+              0.640039
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.07008,
+              0.074332,
+              0.902977,
+              0.117764
+            ]
+          }
+        ],
+        "official_codes": [
+          "5.10.2.1",
+          "5.10.2.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8464",
+      "spec_code": "8464",
+      "year": 2024,
+      "series": "June",
+      "tier": "Foundation",
+      "paper_id": "AQA_8464_2024_JUNE_C2F",
       "question_id": "AQA_8464_2024_JUNE_C2F_Q06_1",
       "parent_question_id": "AQA_8464_2024_JUNE_C2F_Q06",
       "question_number": "6",
@@ -2960,6 +3061,103 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8464",
+      "spec_code": "8464",
+      "year": 2024,
+      "series": "June",
+      "tier": "Foundation",
+      "paper_id": "AQA_8464_2024_JUNE_C2F",
+      "question_id": "AQA_8464_2024_JUNE_C2F_Q07_1",
+      "parent_question_id": "AQA_8464_2024_JUNE_C2F_Q07",
+      "question_number": "7",
+      "part_label": "07.1",
+      "component": "C2F",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_COMBSCI_8464_5.6.1.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Factors which affect the rates of chemical reactions",
+      "scheme_scope": "part",
+      "scheme_question_number": "07.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-QP-JUN24_PDF/a0efda365918ce3e6a0d697c2917ab65b50595e4.pdf#page=25",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-MS-JUN24_PDF/0dd15b58ae5dd72d719c4c458f6d8acd1f1fbf70.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqatrilogy/AQA_8464_2024_JUNE_C2F/STEM_d548888730ac62e3f478.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqatrilogy/AQA_8464_2024_JUNE_C2F/Q07_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqatrilogy/AQA_8464_2024_JUNE_C2F/Q07_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8464",
+        "original_parts": [
+          "07.1"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-QP-JUN24_PDF/a0efda365918ce3e6a0d697c2917ab65b50595e4.pdf#page=25",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8464C2F-MS-JUN24_PDF/0dd15b58ae5dd72d719c4c458f6d8acd1f1fbf70.pdf#page=19",
+        "question_source_sha256": "bf822359df088452e69203374d78e21fc38085e8345f657e9319b483b4825f3d",
+        "scheme_source_sha256": "9d645f0b2c900eaacefe41bf3856b2b5ad7eb5a6049044b33dac5f0a762e4f9d",
+        "source_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.07008,
+              0.142747,
+              0.904555,
+              0.900784
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.069364,
+              0.16309,
+              0.927175,
+              0.798854
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.07008,
+              0.074332,
+              0.902977,
+              0.102798
+            ]
+          }
+        ],
+        "official_codes": [
+          "5.6.1.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

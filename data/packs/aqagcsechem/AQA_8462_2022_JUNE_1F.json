@@ -25,6 +25,8 @@
       "question_ids": [
         "AQA_8462_2022_JUNE_1F_Q01_1",
         "AQA_8462_2022_JUNE_1F_Q01_2",
+        "AQA_8462_2022_JUNE_1F_Q01_3",
+        "AQA_8462_2022_JUNE_1F_Q01_4",
         "AQA_8462_2022_JUNE_1F_Q01_5",
         "AQA_8462_2022_JUNE_1F_Q02_1",
         "AQA_8462_2022_JUNE_1F_Q02_2",
@@ -98,8 +100,8 @@
           "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8462-PT-JUN22_PDF/be0a7c2131c3f72d317df7706af56b9dd84591e5.pdf"
         }
       ],
-      "available_marks": 96,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -295,6 +297,200 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": 2022,
+      "series": "June",
+      "tier": "Foundation",
+      "paper_id": "AQA_8462_2022_JUNE_1F",
+      "question_id": "AQA_8462_2022_JUNE_1F_Q01_3",
+      "parent_question_id": "AQA_8462_2022_JUNE_1F_Q01",
+      "question_number": "1",
+      "part_label": "01.3",
+      "component": "1F",
+      "marks": 3,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.1.1.6"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Relative atomic mass",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-QP-JUN22_PDF/3baef3cf3687454106485d1f01419e06ce98179d.pdf#page=4",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-MS-JUN22_PDF/2f9ca2e1a220359de0436e351dcb31fde041ab6d.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_2022_JUNE_1F/STEM_324b8ef05cb5f88bda21.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_2022_JUNE_1F/Q01_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_2022_JUNE_1F/Q01_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "01.3"
+        ],
+        "printed_tariffs": [
+          3
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-QP-JUN22_PDF/3baef3cf3687454106485d1f01419e06ce98179d.pdf#page=4",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-MS-JUN22_PDF/2f9ca2e1a220359de0436e351dcb31fde041ab6d.pdf#page=8",
+        "question_source_sha256": "40bc39867b129289dd436dd0e77e527f8aafc548cb1aebfa1365f96ec267afcb",
+        "scheme_source_sha256": "3a902c094a03328a2993409ccb53ab20bb0ac5b940576ef8c08e60f16223e594",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.297612,
+              0.904729,
+              0.679695
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.078838,
+              0.143397,
+              0.941521,
+              0.395085
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.103417
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.073837,
+              0.903079,
+              0.253455
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1.1.6"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": 2022,
+      "series": "June",
+      "tier": "Foundation",
+      "paper_id": "AQA_8462_2022_JUNE_1F",
+      "question_id": "AQA_8462_2022_JUNE_1F_Q01_4",
+      "parent_question_id": "AQA_8462_2022_JUNE_1F_Q01",
+      "question_number": "1",
+      "part_label": "01.4",
+      "component": "1F",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.1.1.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Atoms, elements and compounds",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.4",
+      "depends_on_question_ids": [
+        "AQA_8462_2022_JUNE_1F_Q01_3"
+      ],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-QP-JUN22_PDF/3baef3cf3687454106485d1f01419e06ce98179d.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-MS-JUN22_PDF/2f9ca2e1a220359de0436e351dcb31fde041ab6d.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_2022_JUNE_1F/Q01_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_2022_JUNE_1F/Q01_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "01.4"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-QP-JUN22_PDF/3baef3cf3687454106485d1f01419e06ce98179d.pdf#page=5",
+        "scheme_source_url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-84621F-MS-JUN22_PDF/2f9ca2e1a220359de0436e351dcb31fde041ab6d.pdf#page=8",
+        "question_source_sha256": "40bc39867b129289dd436dd0e77e527f8aafc548cb1aebfa1365f96ec267afcb",
+        "scheme_source_sha256": "3a902c094a03328a2993409ccb53ab20bb0ac5b940576ef8c08e60f16223e594",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.904729,
+              0.180692
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.078838,
+              0.466373,
+              0.941521,
+              0.59064
+            ]
+          }
+        ],
+        "context_regions": [],
+        "official_codes": [
+          "4.1.1.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

@@ -25,6 +25,11 @@
       "question_ids": [
         "AQA_8465_SAMPLE_2F_Q01_1",
         "AQA_8465_SAMPLE_2F_Q01_2",
+        "AQA_8465_SAMPLE_2F_Q01_3",
+        "AQA_8465_SAMPLE_2F_Q01_4",
+        "AQA_8465_SAMPLE_2F_Q01_5",
+        "AQA_8465_SAMPLE_2F_Q01_6",
+        "AQA_8465_SAMPLE_2F_Q01_7",
         "AQA_8465_SAMPLE_2F_Q02_1",
         "AQA_8465_SAMPLE_2F_Q02_2",
         "AQA_8465_SAMPLE_2F_Q02_3",
@@ -35,11 +40,15 @@
         "AQA_8465_SAMPLE_2F_Q03_3",
         "AQA_8465_SAMPLE_2F_Q03_4",
         "AQA_8465_SAMPLE_2F_Q03_5",
+        "AQA_8465_SAMPLE_2F_Q04_1",
+        "AQA_8465_SAMPLE_2F_Q04_2",
         "AQA_8465_SAMPLE_2F_Q04_3",
+        "AQA_8465_SAMPLE_2F_Q04_4",
         "AQA_8465_SAMPLE_2F_Q04_5",
         "AQA_8465_SAMPLE_2F_Q05_1",
         "AQA_8465_SAMPLE_2F_Q05_2",
         "AQA_8465_SAMPLE_2F_Q05_3",
+        "AQA_8465_SAMPLE_2F_Q05_4",
         "AQA_8465_SAMPLE_2F_Q06_1",
         "AQA_8465_SAMPLE_2F_Q06_2",
         "AQA_8465_SAMPLE_2F_Q06_3",
@@ -53,8 +62,16 @@
         "AQA_8465_SAMPLE_2F_Q08_1",
         "AQA_8465_SAMPLE_2F_Q08_2",
         "AQA_8465_SAMPLE_2F_Q08_3",
+        "AQA_8465_SAMPLE_2F_Q09_1",
+        "AQA_8465_SAMPLE_2F_Q09_2",
         "AQA_8465_SAMPLE_2F_Q09_3",
-        "AQA_8465_SAMPLE_2F_Q10_2"
+        "AQA_8465_SAMPLE_2F_Q09_4",
+        "AQA_8465_SAMPLE_2F_Q09_5",
+        "AQA_8465_SAMPLE_2F_Q10_1",
+        "AQA_8465_SAMPLE_2F_Q10_2",
+        "AQA_8465_SAMPLE_2F_Q10_3",
+        "AQA_8465_SAMPLE_2F_Q10_4",
+        "AQA_8465_SAMPLE_2F_Q10_5"
       ],
       "full_paper_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf",
       "full_mark_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
@@ -71,8 +88,8 @@
           "url": "https://www.aqa.org.uk/files/resources.science.AQA-8462-8464-8465-INS-PT_PDF/b145e63e045766eb4fd00ea2bc0006bbc8928b83.pdf"
         }
       ],
-      "available_marks": 62,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -277,6 +294,572 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q01_3",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q01",
+      "question_number": "1",
+      "part_label": "01.3",
+      "component": "2F",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_756abc381ae7e4f6fc31.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.3"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=5",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=6",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.257872
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.130654,
+              0.929181,
+              0.166809
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.473868,
+              0.929181,
+              0.521141
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.559489
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.075273,
+              0.958,
+              0.802583
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q01_4",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q01",
+      "question_number": "1",
+      "part_label": "01.4",
+      "component": "2F",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.4",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=6",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_f23a4953e5521d3e0300.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.4"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=6",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=6",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.382841,
+              0.958,
+              0.866865
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.130654,
+              0.929181,
+              0.166809
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.526035,
+              0.929181,
+              0.573307
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.559489
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.075116,
+              0.958,
+              0.307857
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q01_5",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q01",
+      "question_number": "1",
+      "part_label": "01.5",
+      "component": "2F",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.5",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_99a2d09dd51cd4711567.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_5_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_5_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.5"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=7",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=6",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.264714
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.130654,
+              0.929181,
+              0.166809
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.578201,
+              0.929181,
+              0.625474
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.559489
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q01_6",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q01",
+      "question_number": "1",
+      "part_label": "01.6",
+      "component": "2F",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.6",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_de3eaac12c4942089c0e.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_6_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_6_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.6"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=7",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=6",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.328815,
+              0.958,
+              0.528079
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.130654,
+              0.929181,
+              0.166809
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.629799,
+              0.929181,
+              0.714272
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.559489
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.121438,
+              0.958,
+              0.317085
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q01_7",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q01",
+      "question_number": "1",
+      "part_label": "01.7",
+      "component": "2F",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "01.7",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_de3eaac12c4942089c0e.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_7_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q01_7_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "01.7"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=7",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=6",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.575828,
+              0.958,
+              0.782103
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.130654,
+              0.929181,
+              0.166809
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.071625,
+              0.718596,
+              0.929181,
+              0.765868
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.559489
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.121438,
+              0.958,
+              0.317085
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -1404,6 +1987,218 @@
       "series": "Sample",
       "tier": "Foundation",
       "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q04_1",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q04",
+      "question_number": "4",
+      "part_label": "04.1",
+      "component": "2F",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explaining change",
+      "scheme_scope": "part",
+      "scheme_question_number": "04.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=14",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_22ec1e1359e9d0eb83f9.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q04_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q04_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "04.1"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=14",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=9",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.576541,
+              0.958,
+              0.635822
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.071625,
+              0.132648,
+              0.929181,
+              0.227384
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.505159
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.4"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q04_2",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q04",
+      "question_number": "4",
+      "part_label": "04.2",
+      "component": "2F",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explaining change",
+      "scheme_scope": "part",
+      "scheme_question_number": "04.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=15",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_efb3142cfa9288406338.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q04_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q04_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "04.2"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=15",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=9",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.06,
+              0.074732,
+              0.958,
+              0.226062
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.071625,
+              0.132648,
+              0.929181,
+              0.168662
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.071625,
+              0.231709,
+              0.929181,
+              0.278981
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.505159
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.646396,
+              0.958,
+              0.794503
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.4"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
       "question_id": "AQA_8465_SAMPLE_2F_Q04_3",
       "parent_question_id": "AQA_8465_SAMPLE_2F_Q04",
       "question_number": "4",
@@ -1506,6 +2301,121 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q04_4",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q04",
+      "question_number": "4",
+      "part_label": "04.4",
+      "component": "2F",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explaining change",
+      "scheme_scope": "part",
+      "scheme_question_number": "04.4",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=16",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_63b0f1a7d88514405943.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q04_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q04_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "04.4"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=16",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=9",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.06,
+              0.653223,
+              0.958,
+              0.881773
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.071625,
+              0.132648,
+              0.929181,
+              0.168662
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.071625,
+              0.3349,
+              0.929181,
+              0.464415
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.505159
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.06,
+              0.075116,
+              0.958,
+              0.133826
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.4"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -1943,6 +2853,112 @@
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1",
         "response_context_reviewed": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q05_4",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q05",
+      "question_number": "5",
+      "part_label": "05.4",
+      "component": "2F",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explaining change",
+      "scheme_scope": "part",
+      "scheme_question_number": "05.4",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=21",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_1879a95aea613ab43f2a.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q05_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q05_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "05.4"
+        ],
+        "printed_tariffs": [
+          4
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=21",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=11",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.06,
+              0.328536,
+              0.958,
+              0.742047
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.071179,
+              0.171761,
+              0.928821,
+              0.626414
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.118904
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.06,
+              0.152367,
+              0.958,
+              0.488075
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.4"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -3316,6 +4332,209 @@
       "series": "Sample",
       "tier": "Foundation",
       "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q09_1",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q09",
+      "question_number": "9",
+      "part_label": "09.1",
+      "component": "2F",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=32",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_f27a63beb881d0e0e3ea.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "09.1"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=32",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=15",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.06,
+              0.746866,
+              0.958,
+              0.850945
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.071625,
+              0.13051,
+              0.929181,
+              0.225246
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.225759
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q09_2",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q09",
+      "question_number": "9",
+      "part_label": "09.2",
+      "component": "2F",
+      "marks": 3,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=33",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_f27a63beb881d0e0e3ea.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "09.2"
+        ],
+        "printed_tariffs": [
+          3
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=33",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=15",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 33,
+            "bbox": [
+              0.06,
+              0.074532,
+              0.958,
+              0.303592
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.071625,
+              0.13051,
+              0.929181,
+              0.166524
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.071625,
+              0.229571,
+              0.929181,
+              0.446598
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.225759
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
       "question_id": "AQA_8465_SAMPLE_2F_Q09_3",
       "parent_question_id": "AQA_8465_SAMPLE_2F_Q09",
       "question_number": "9",
@@ -3422,6 +4641,315 @@
       "series": "Sample",
       "tier": "Foundation",
       "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q09_4",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q09",
+      "question_number": "9",
+      "part_label": "09.4",
+      "component": "2F",
+      "marks": 3,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.4",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=33",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_f27a63beb881d0e0e3ea.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "09.4"
+        ],
+        "printed_tariffs": [
+          3
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=33",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=15",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 33,
+            "bbox": [
+              0.06,
+              0.503131,
+              0.958,
+              0.731212
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.071625,
+              0.13051,
+              0.929181,
+              0.166524
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.071625,
+              0.509645,
+              0.929181,
+              0.616353
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.225759
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q09_5",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q09",
+      "question_number": "9",
+      "part_label": "09.5",
+      "component": "2F",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Transport over larger distances",
+      "scheme_scope": "part",
+      "scheme_question_number": "09.5",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=34",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_f27a63beb881d0e0e3ea.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_5_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q09_5_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "09.5"
+        ],
+        "printed_tariffs": [
+          4
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=34",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=15",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 34,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.89608
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.071625,
+              0.13051,
+              0.929181,
+              0.166524
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.071625,
+              0.620676,
+              0.929181,
+              0.794517
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.225759
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q10_1",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q10",
+      "question_number": "10",
+      "part_label": "10.1",
+      "component": "2F",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "extended_response": true,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Building blocks",
+      "scheme_scope": "part",
+      "scheme_question_number": "10.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=36",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_1d612a3fde2645a510fb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "10.1"
+        ],
+        "printed_tariffs": [
+          6
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=36",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=16",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.06,
+              0.17332,
+              0.958,
+              0.678549
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.073305,
+              0.171131,
+              0.927501,
+              0.7328
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.103467
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
       "question_id": "AQA_8465_SAMPLE_2F_Q10_2",
       "parent_question_id": "AQA_8465_SAMPLE_2F_Q10",
       "question_number": "10",
@@ -3515,6 +5043,324 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q10_3",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q10",
+      "question_number": "10",
+      "part_label": "10.3",
+      "component": "2F",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Building blocks",
+      "scheme_scope": "part",
+      "scheme_question_number": "10.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=37",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_1d612a3fde2645a510fb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "10.3"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=37",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=17",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 37,
+            "bbox": [
+              0.06,
+              0.710093,
+              0.958,
+              0.899121
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071625,
+              0.14619,
+              0.929181,
+              0.182203
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.071625,
+              0.31965,
+              0.929181,
+              0.366923
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.103467
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q10_4",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q10",
+      "question_number": "10",
+      "part_label": "10.4",
+      "component": "2F",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Building blocks",
+      "scheme_scope": "part",
+      "scheme_question_number": "10.4",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=38",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_1d612a3fde2645a510fb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "10.4"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=38",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=17",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.06,
+              0.08324,
+              0.958,
+              0.327109
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071625,
+              0.14619,
+              0.929181,
+              0.182203
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.071625,
+              0.371245,
+              0.929181,
+              0.557345
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.103467
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_COMBSCI_8465",
+      "subject": "Combined Science (Double Award)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8465",
+      "spec_code": "8465",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8465_SAMPLE_2F",
+      "question_id": "AQA_8465_SAMPLE_2F_Q10_5",
+      "parent_question_id": "AQA_8465_SAMPLE_2F_Q10",
+      "question_number": "10",
+      "part_label": "10.5",
+      "component": "2F",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_SYN_4.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Building blocks",
+      "scheme_scope": "part",
+      "scheme_question_number": "10.5",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=38",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/STEM_1d612a3fde2645a510fb.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_5_printed.webp",
+        "mark_scheme_image_url": "assets/aqasynergy/AQA_8465_SAMPLE_2F/Q10_5_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8465",
+        "original_parts": [
+          "10.5"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SQP_PDF/446f8d585bf2ed2b34dab44ba0e1e726c7096c17.pdf#page=38",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.science.AQA-84652F-SMS_PDF/9b125ad61bfea4b9eb2998441719fb98ef224820.pdf#page=17",
+        "question_source_sha256": "753abf3ee4ec7f3f2b6c6ee4c17d780b99b78961f1a81ed0a3ff48d1518186bc",
+        "scheme_source_sha256": "8eef0045a23d13d535a7c3481add3ff31a4ec17ae5a9cec08aa6a766e1e96a7e",
+        "source_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.06,
+              0.396809,
+              0.958,
+              0.702704
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071625,
+              0.14619,
+              0.929181,
+              0.182203
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.071625,
+              0.561669,
+              0.929181,
+              0.676074
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.06,
+              0.075686,
+              0.958,
+              0.103467
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     }
   ]

@@ -261,10 +261,17 @@ test('Synergy Paper 1F admits just the five independently approved parts', async
 test('2022 Trilogy marks only checked parts across the seven reviewed papers', async () => {
   const counts = { B1F: 20, B1H: 10, B2F: 5, B2H: 2, C1F: 18, C1H: 14, C2H: 10 };
   let scored = 0;
+  let recovered = 0;
   for (const [component, count] of Object.entries(counts)) {
     const paper = 'AQA_8464_2022_JUNE_' + component;
     const { questions } = await read(packPath(paper));
     scored += questions.filter(q => Number.isSafeInteger(q.marks) && q.marks > 0).length;
+    const restored = questions.filter(q => q.provenance.extraction_version === 'aqa-gcse-source-recovery-v1');
+    recovered += restored.length;
+    for (const q of restored) {
+      assert.ok(!aiMarkingCandidate(q), q.question_id);
+      assert.equal(resolvePackQuestion(q, questions, bankFor(paper), false), null, q.question_id);
+    }
     assert.equal(questions.filter(aiMarkingCandidate).length, count, paper);
     const bundle = await read(bundlePath(paper));
     for (const q of questions.filter(aiMarkingCandidate)) {
@@ -274,7 +281,8 @@ test('2022 Trilogy marks only checked parts across the seven reviewed papers', a
         q.context.stem_image_url ? 3 : 2, q.question_id);
     }
   }
-  assert.equal(scored, 239);
+  assert.equal(scored - recovered, 239);
+  assert.equal(recovered, 13);
   for (const [component, suffix] of [['B1H', '03_3'], ['B1F', '02_8'], ['B2F', '03_5'], ['B2H', '06_3'], ['C2H', '06_5'], ['C2H', '04_1']]) {
     const paper = 'AQA_8464_2022_JUNE_' + component;
     const { questions } = await read(packPath(paper));
