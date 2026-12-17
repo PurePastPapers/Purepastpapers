@@ -1335,3 +1335,15 @@ test('PE shared introductions follow the printed parent and worked graphs remain
   assert.ok(covers(ms('2025_JUNE_02_Q06'), 5, .37, .59));
   assert.ok(covers(get('2024_JUNE_02_Q09_2').source_regions, 7, .431, .74));
 });
+
+test('Economics tables, graph paper, pie charts and response choices stay with their own task', () => {
+  const qp = ref => part('aqagcseecon', 'AQA_8136_' + ref).question_regions;
+  assert.ok(covers(qp('2020_NOVEMBER_01_Q20_P22'), 12, .17, .607));
+  assert.ok(covers(qp('2021_NOVEMBER_02_Q20_P22'), 11, .21, .52));
+  assert.ok(covers(qp('2024_JUNE_01_Q20_P22'), 13, .17, .79));
+  const spending = qp('2025_JUNE_02_Q20_P22');
+  assert.ok(covers(spending, 14, .13, .58) && covers(spending, 15, .08, .48));
+  assert.deepEqual(qp('2025_JUNE_02_Q21_P23').map(a => a.page), [16]);
+  assert.ok(covers(qp('2022_JUNE_02_Q14_P14'), 8, .57, .63));
+  assert.ok(covers(qp('2024_JUNE_02_Q23_P25'), 16, .33, .41));
+});
