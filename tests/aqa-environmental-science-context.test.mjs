@@ -56,3 +56,37 @@ test('Environmental Science excludes unrelated tables from preceding numbered qu
     }
   }
 });
+
+test('the 2023 question continues on page 27 with a separately scored prompt', () => {
+  const pack = readPaper('2023_JUNE_01');
+  const active = pack.questions.filter(q => !q.historical_only);
+  const tasks = active.filter(q => q.question_number === '10');
+  assert.deepEqual(tasks.map(q => [q.part_label, q.marks]), [['10.1',4],['10.2',2],['10.3',9]]);
+  assert.deepEqual(pack.papers[0].question_ids, active.map(q => q.question_id));
+  const [first, second] = tasks;
+  assert.deepEqual([first,second].map(q => q.provenance.source_regions.map(r => r.page)), [[26],[27]]);
+  assert.ok(second.provenance.source_regions[0].bbox[1] <= .063);
+  assert.match(second.preview_text, /^Suggest two ways/);
+  assert.equal(first.context.stem_image_url, second.context.stem_image_url);
+  assert.ok(first.provenance.scheme_regions[0].bbox[3] < second.provenance.scheme_regions[0].bbox[1]);
+  for (const q of [first,second]) {
+    assert.ok(!q.context.intros?.length);
+    assert.ok(!q.depends_on_question_ids?.length);
+    assert.equal(q.provenance.scheme_regions[0].page,21);
+  }
+  const old = part(pack, 'Q10_1');
+  assert.equal(old.historical_only, true);
+  assert.equal(old.marks,6);
+  assert.equal(old.include_in_custom_pool,false);
+});
+
+test('Environmental Science identifies missing source material and keeps the partial totals', () => {
+  for (const [edition, marks] of [['2020_NOVEMBER_01',110], ['2021_NOVEMBER_01',110],
+    ['2024_JUNE_01',114], ['2025_JUNE_01',100], ['2025_JUNE_02',107]]) {
+    const { papers: [p] } = readPaper(edition);
+    assert.equal(p.coverage_status, 'partial');
+    assert.equal(p.available_marks, marks);
+    assert.match(p.practice_coverage_note,/AQA removed/);
+    assert.match(p.practice_coverage_note,/\d+\.\d/);
+  }
+});

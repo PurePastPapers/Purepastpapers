@@ -25,7 +25,7 @@ test('Environmental Science serves only the replayed parts with exact source ima
     const pack = await read('/data/packs/' + entry.file);
     const paper = pack.papers[0].paper_id;
     const parts = review[paper]?.parts || {};
-    scored += pack.questions.filter(q => Number.isSafeInteger(q.marks) && q.marks > 0).length;
+    scored += pack.questions.filter(q => !q.historical_only && Number.isSafeInteger(q.marks) && q.marks > 0).length;
     const actual = pack.questions.filter(aiMarkingCandidate).map(q => q.question_id).sort();
     eligible += actual.length;
     assert.deepEqual(actual, Object.keys(parts).sort(), paper);
@@ -46,7 +46,7 @@ test('Environmental Science serves only the replayed parts with exact source ima
       assert.equal((await loadOfficialImages(official, fetcher))?.length, part.stem ? 3 : 2, id);
     }
   }
-  assert.equal(scored, 322);
+  assert.equal(scored, 323);
   assert.equal(eligible, 101);
 });
 

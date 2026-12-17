@@ -36,6 +36,7 @@ import fitz
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from tools.boards.aqa import environmental_tasks  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.aqa.further_maths_review import apply_review  # noqa: E402
 from tools.boards.common.packs import write_pack  # noqa: E402
@@ -167,7 +168,8 @@ def repair(slug, path, files, dry, report):
     pack = json.loads(path.read_text())
     paper = pack['papers'][0]
     pid = paper['paper_id']
-    qs = pack['questions']
+    qs = [q for q in pack['questions'] if not q.get('historical_only')]
+    archive = [q for q in pack['questions'] if q.get('historical_only')]
     cat = json.loads((ROOT / 'data' / f'{slug}-assets' / f'{pid}.json').read_text())
     assets = {name: base64.b64decode(e['base64']) for name, e in cat['assets'].items()}
     prefix = f'assets/{slug}/{pid}/'
@@ -320,6 +322,8 @@ def repair(slug, path, files, dry, report):
                 assets[Path(u['content']['mark_scheme_image_url']).name] = render(sdoc, new)
                 stats['scheme_trim'] += 1
     apply_review(paper["paper_id"], qs)
+    qs.extend(archive)
+    environmental_tasks.apply(paper, qs, assets, qdoc, sdoc)
     referenced = set()
     for q in qs:
         c = q.get('context', {})

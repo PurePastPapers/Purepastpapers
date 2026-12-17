@@ -25,6 +25,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 import alayout  # noqa: E402
+from tools.boards.aqa import environmental_tasks  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 
@@ -144,8 +145,11 @@ def build_paper(code, paper, docs, sources, subject):
     available = alayout._count([u for u in units if u['label'] in ids], groups, choose)
     if held:
         pack_paper.update(coverage_status='partial', available_marks=available)
+    if pid == environmental_tasks.EDITION or pid in environmental_tasks.EXCLUSIONS:
+        with fitz.open(qpath) as qdoc, fitz.open(mpath) as mdoc:
+            environmental_tasks.apply(pack_paper, questions, crops, qdoc, mdoc)
     entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)
-    return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(questions),
+    return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(pack_paper['question_ids']),
                                'marks': available, 'held': held, 'choice_groups': [len(g) for g in pack_groups]}
 
 

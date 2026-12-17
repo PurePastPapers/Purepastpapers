@@ -53,7 +53,8 @@
         "AQA_7447_2023_JUNE_01_Q09_2",
         "AQA_7447_2023_JUNE_01_Q09_3",
         "AQA_7447_2023_JUNE_01_Q09_4",
-        "AQA_7447_2023_JUNE_01_Q10_1",
+        "AQA_7447_2023_JUNE_01_Q10_1_PRINTED",
+        "AQA_7447_2023_JUNE_01_Q10_2",
         "AQA_7447_2023_JUNE_01_Q10_3",
         "AQA_7447_2023_JUNE_01_Q11_1",
         "AQA_7447_2023_JUNE_01_Q11_2"
@@ -3439,7 +3440,7 @@
       "parent_question_id": "AQA_7447_2023_JUNE_01_Q09"
     },
     {
-      "question_id": "AQA_7447_2023_JUNE_01_Q10_1",
+      "question_id": "AQA_7447_2023_JUNE_01_Q10_1_PRINTED",
       "subject_id": "AQA_ALEVEL_ENVSCI_7447",
       "subject": "Environmental Science",
       "board": "AQA",
@@ -3458,8 +3459,8 @@
       "question_number": "10",
       "scheme_question_number": "10.1",
       "section": "Section A",
-      "marks": 6,
-      "estimated_minutes": 9,
+      "marks": 4,
+      "estimated_minutes": 6,
       "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
@@ -3467,7 +3468,7 @@
         "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Explain how the changes to ocean currents caused by El Niño affect anchovy catches off the coast of Peru. may affect Peru. 1 2",
+      "preview_text": "Explain how the changes to ocean currents caused by El Niño affect anchovy catches off the coast of Peru.",
       "include_in_custom_pool": true,
       "context": {
         "official_resources": [
@@ -3480,19 +3481,13 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=26",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/8b604a38517e8eb43e0244d1b6ec46883421a039.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp",
-        "intros": [
-          {
-            "label": "Question 10, printed before 10.1",
-            "image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/GAP_10_1.webp"
-          }
-        ]
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp"
       },
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_1.webp",
+        "question_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_1_PRINTED.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_1_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_1_PRINTED_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
@@ -3504,7 +3499,7 @@
         "question_source_sha256": "bc3404e26abc4ea600be0ab252b8e1b6a7e8dd80a7ea0ff9814226f11a84bc5a",
         "scheme_source_sha256": "9ee5f6a6b74b09793d937bb183910450272550e8ff7a6f38315cb0b0d8572eeb",
         "printed_tariffs": [
-          6
+          4
         ],
         "original_parts": [
           "10.1"
@@ -3517,15 +3512,6 @@
               0.514544,
               0.903079,
               0.573437
-            ]
-          },
-          {
-            "page": 27,
-            "bbox": [
-              0.07008,
-              0.075471,
-              0.903079,
-              0.178673
             ]
           }
         ],
@@ -3547,27 +3533,120 @@
               0.060472,
               0.100188,
               0.946247,
-              0.538044
+              0.313
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7,
-        "between_parts_regions": [
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "tag_basis": "El Niño and the hydrosphere",
+        "tag_confidence": 0.7
+      },
+      "part_label": "10.1",
+      "parent_question_id": "AQA_7447_2023_JUNE_01_Q10"
+    },
+    {
+      "question_id": "AQA_7447_2023_JUNE_01_Q10_2",
+      "subject_id": "AQA_ALEVEL_ENVSCI_7447",
+      "subject": "Environmental Science",
+      "board": "AQA",
+      "level": "A-Level",
+      "spec_code": "7447",
+      "qualification_code": "7447",
+      "year": 2023,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "AQA_7447_2023_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "1",
+      "question_number": "10",
+      "scheme_question_number": "10.2",
+      "section": "Section A",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "AQA_7447_ENV_P2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Suggest two ways, other than the impact on the anchovy catch, that El Niño events may affect Peru.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=27"
+          }
+        ],
+        "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=27",
+        "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/8b604a38517e8eb43e0244d1b6ec46883421a039.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_2.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_2_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=27",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8b604a38517e8eb43e0244d1b6ec46883421a039.pdf#page=21",
+        "question_source_sha256": "bc3404e26abc4ea600be0ab252b8e1b6a7e8dd80a7ea0ff9814226f11a84bc5a",
+        "scheme_source_sha256": "9ee5f6a6b74b09793d937bb183910450272550e8ff7a6f38315cb0b0d8572eeb",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "10.2"
+        ],
+        "source_regions": [
           {
             "page": 27,
             "bbox": [
               0.07008,
-              0.0617165,
+              0.056,
               0.903079,
-              0.0776342
-            ],
-            "before_part": "10.1"
+              0.178673
+            ]
           }
-        ]
+        ],
+        "context_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.07008,
+              0.07455,
+              0.903079,
+              0.495523
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.060472,
+              0.326,
+              0.946247,
+              0.538044
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "tag_basis": "El Niño and the hydrosphere",
+        "tag_confidence": 0.7
       },
-      "part_label": "10.1",
+      "part_label": "10.2",
       "parent_question_id": "AQA_7447_2023_JUNE_01_Q10"
     },
     {
@@ -3953,6 +4032,139 @@
       },
       "part_label": "11.2",
       "parent_question_id": "AQA_7447_2023_JUNE_01_Q11"
+    },
+    {
+      "question_id": "AQA_7447_2023_JUNE_01_Q10_1",
+      "subject_id": "AQA_ALEVEL_ENVSCI_7447",
+      "subject": "Environmental Science",
+      "board": "AQA",
+      "level": "A-Level",
+      "spec_code": "7447",
+      "qualification_code": "7447",
+      "year": 2023,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "AQA_7447_2023_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "1",
+      "question_number": "10",
+      "scheme_question_number": "10.1",
+      "section": "Section A",
+      "marks": 6,
+      "estimated_minutes": 9,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "AQA_7447_ENV_P2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explain how the changes to ocean currents caused by El Niño affect anchovy catches off the coast of Peru. may affect Peru. 1 2",
+      "include_in_custom_pool": false,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=26"
+          }
+        ],
+        "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=26",
+        "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/8b604a38517e8eb43e0244d1b6ec46883421a039.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp",
+        "intros": [
+          {
+            "label": "Question 10, printed before 10.1",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/GAP_10_1.webp"
+          }
+        ]
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_1.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/Q10_1_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=26",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8b604a38517e8eb43e0244d1b6ec46883421a039.pdf#page=21",
+        "question_source_sha256": "bc3404e26abc4ea600be0ab252b8e1b6a7e8dd80a7ea0ff9814226f11a84bc5a",
+        "scheme_source_sha256": "9ee5f6a6b74b09793d937bb183910450272550e8ff7a6f38315cb0b0d8572eeb",
+        "printed_tariffs": [
+          6
+        ],
+        "original_parts": [
+          "10.1"
+        ],
+        "source_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.07008,
+              0.514544,
+              0.903079,
+              0.573437
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.075471,
+              0.903079,
+              0.178673
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.07008,
+              0.07455,
+              0.903079,
+              0.495523
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.060472,
+              0.100188,
+              0.946247,
+              0.538044
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7,
+        "between_parts_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.0617165,
+              0.903079,
+              0.0776342
+            ],
+            "before_part": "10.1"
+          }
+        ]
+      },
+      "part_label": "10.1",
+      "parent_question_id": "AQA_7447_2023_JUNE_01_Q10",
+      "historical_only": true
     }
   ]
 }

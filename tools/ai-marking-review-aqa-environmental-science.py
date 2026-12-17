@@ -443,6 +443,8 @@ def review_paper(cache, pid, repair=False, repair_images=False, repair_inherited
             restore_inherited_context(pack, bundle, units_by_label, qdoc, pid)
         labels = [hit for hit in alayout.label_hits(sdoc, 1) if hit[1] in units_by_label]
         for q in pack['questions']:
+            if q.get('historical_only'):
+                continue
             qid = q['question_id']
             outcome = check_unit(q, units_by_label.get(q['scheme_question_number']), paper, qdoc, sdoc, schemes, labels, bundle['assets'])
             ledger[qid] = {'marks': q['marks'], 'reason': outcome if isinstance(outcome, str) else 'verified'}
