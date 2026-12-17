@@ -447,9 +447,9 @@ def build_pack(code, paper, row, sources):
     if held:
         pack_paper.update(coverage_status='partial', available_marks=available)
     written_recoveries.finalise(pack_paper, questions, held)
-    if code == 'J560':
+    if code in ('J383', 'J384', 'J560'):
         from tools.boards.common import table_rows
-        table_rows.apply('j560', pid, questions, crops, qpath, mpath)
+        table_rows.apply(code.lower(), pid, questions, crops, qpath, mpath)
     entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)
     return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(questions),
                                'marks': pack_paper.get('available_marks', available),

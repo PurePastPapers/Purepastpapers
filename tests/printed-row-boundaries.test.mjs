@@ -668,3 +668,24 @@ test('Statistics follow-ups use the previous work once and keep both mark caps',
     assert.ok(a.provenance.question_regions.some(r => r.page === pg-1 && r.bbox[3] > .68));
   }
 });
+
+test('OCR Geography supplies all three SPaG marks and completes the case study on the last page', () => {
+  const pages = (bank, id) => part('ocrgcsegeog' + bank, 'OCR_J38' + (bank === 'a' ? '3_' : '4_') + id).scheme_regions.map(r=>r.page);
+  for (const [name,tail] of [
+    ['2021_NOVEMBER_02_Q03_U06',[13,14,15]], ['2023_JUNE_01_Q03_U05',[17,18]],
+    ['2023_JUNE_02_Q03_U08',[20,21]], ['2024_JUNE_01_Q03_U07',[18,19,20]], ['2025_JUNE_02_Q03_U07',[22,23,24]],
+    ['2025_JUNE_03_Q05_U02',[24,25,26,27]],
+  ]) assert.deepEqual(pages('a',name).slice(-tail.length),tail);
+  assert.deepEqual(pages('b','2023_JUNE_02_Q05_U05'),[23,24,25]);
+  assert.deepEqual(pages('b','2024_JUNE_03_Q04'),[25,26,27,28,29]);
+  assert.deepEqual(pages('b','2025_JUNE_01_Q05_U06'),[28,29,30,31]);
+  const row = part('ocrgcsegeogb','OCR_J384_2025_JUNE_02_Q02_U04');
+  assert.ok(covers(row.scheme_regions,15,151,541));
+  for (const bank of ['ocrgcsegeoga','ocrgcsegeogb']) {
+    for (const file of readdirSync('data/packs/' + bank).filter(n=>n.endsWith('.json'))) {
+      const tasks = paper(bank,file.slice(0,-5)).filter(q=>!q.historical_only && [11,15].includes(q.marks));
+      assert.equal(tasks.length,1,file);
+      assert.match(tasks[0].scheme_source_note,/3 marks for spelling/);
+    }
+  }
+});
