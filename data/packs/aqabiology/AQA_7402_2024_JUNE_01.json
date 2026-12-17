@@ -62,7 +62,22 @@
       "scheme_source_sha256": "5a5c696a058d13103ebfe180f61f06b35f5e975d8413d93a75ef6016dfefc9b1",
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/ec01622b8d91fa324a0ca68b44178803f2433243.pdf",
       "coverage_status": "partial",
-      "available_marks": 87
+      "available_marks": 87,
+      "excluded_questions": [
+        {
+          "question_number": "05.2",
+          "marks": 1,
+          "compulsory": true,
+          "reason": "The AQA public question paper omits required source material."
+        },
+        {
+          "question_number": "05.4",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "Figure 4 is omitted from the AQA public booklet."
+        }
+      ],
+      "practice_coverage_note": "AQA’s public booklet omits material needed for 05.2, 05.4."
     }
   ],
   "questions": [

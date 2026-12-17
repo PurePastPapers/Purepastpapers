@@ -53,7 +53,33 @@
       "question_source_sha256": "96dd06cd002d0a3dd5ebb7acd7099422bfeab39d30fccd6eafef94d23f6196ce",
       "scheme_source_sha256": "afded02d0d718b49e611a70b7c6eba2beeb2ac7cb68ce18ae1f3a2c58698b5fc",
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/cdbd01f0cf75054c47c122eb8df9ecb1222e39b6.pdf",
-      "coverage_status": "partial"
+      "choice_groups": [
+        [
+          "AQA_7402_2022_JUNE_03_Q06_1",
+          "AQA_7402_2022_JUNE_03_Q06_2"
+        ]
+      ],
+      "choice_choose": [
+        1
+      ],
+      "coverage_status": "partial",
+      "available_marks": 71,
+      "choice_note": "In Section B, answer one essay from the two listed. Each is worth 25 marks.",
+      "excluded_questions": [
+        {
+          "question_number": "05.1",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "The AQA public question paper omits required source material."
+        },
+        {
+          "question_number": "05.3",
+          "marks": 4,
+          "compulsory": true,
+          "reason": "The AQA public question paper omits required source material."
+        }
+      ],
+      "practice_coverage_note": "AQA’s public booklet omits material needed for 05.1, 05.3."
     }
   ],
   "questions": [

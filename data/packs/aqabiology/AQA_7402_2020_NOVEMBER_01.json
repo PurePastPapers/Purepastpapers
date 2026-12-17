@@ -63,7 +63,16 @@
       "scheme_source_sha256": "bdb8118e97dcca0607208bccab6e3f13e45701c94ba4a1c448e80234fda3b9e4",
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/fed3ea6c184ef287b06cc518d8c383b1fc9abeec.pdf",
       "coverage_status": "partial",
-      "available_marks": 88
+      "available_marks": 88,
+      "excluded_questions": [
+        {
+          "question_number": "07.4",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "The AQA public question paper omits required source material."
+        }
+      ],
+      "practice_coverage_note": "AQA’s public booklet omits material needed for 07.4."
     }
   ],
   "questions": [

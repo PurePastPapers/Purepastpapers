@@ -24,6 +24,54 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def partial_coverage(paper, ids, questions):
+    """Retain complete choice groups when only compulsory material is missing."""
+    partial = {**paper, "question_ids": ids, "coverage_status": "partial"}
+    groups = paper.get("choice_groups") or []
+    choose = paper.get("choice_choose", [1] * len(groups))
+    options = [item for group in groups for item in group]
+    # Shared options and choices of sets need the full route calculation.
+    # Do not infer an available total if any of those options is incomplete.
+    if groups and (paper.get("choice_rule") or len(choose) != len(groups)
+                   or not all(isinstance(item, str) and item in ids for item in options)
+                   or len(set(options)) != len(options)
+                   or any(not 1 <= n <= len(group) for group, n in zip(groups, choose))):
+        for field in ("available_marks", "choice_groups", "choice_choose", "choice_rule"):
+            partial.pop(field, None)
+        return partial
+
+    marks = sum(questions[key]["marks"] for key in ids if key not in options)
+    for group, n in zip(groups, choose):
+        marks += sum(sorted((questions[key]["marks"] for key in group), reverse=True)[:n])
+    partial["available_marks"] = marks
+    if (paper.get("spec_code") == "7402" and choose == [1] and len(options) == 2
+            and all(questions[key]["marks"] == 25 for key in options)):
+        partial["choice_note"] = "In Section B, answer one essay from the two listed. Each is worth 25 marks."
+
+    # The archived AQA packs identify individual parts for which essential
+    # figures or program files were unavailable. A pending topic review alone
+    # cannot establish that a source is missing.
+    if any(key not in questions for key in paper["question_ids"]):
+        return partial
+    withheld = [questions[key] for key in paper["question_ids"] if key not in ids]
+    if (paper.get("spec_code") in {"7402", "7517"} and not paper.get("excluded_questions")
+            and withheld and all(q.get("context", {}).get("required_stimulus_unavailable") for q in withheld)
+            and marks + sum(q["marks"] for q in withheld) == paper["total_marks"]):
+        partial["excluded_questions"] = [
+            {"question_number": q.get("part_label") or q["question_number"], "marks": q["marks"],
+             "compulsory": True, "reason": q["context"]["required_stimulus_unavailable"]}
+            for q in withheld
+        ]
+        if paper["spec_code"] == "7402":
+            labels = ", ".join(q["question_number"] for q in partial["excluded_questions"])
+            partial["practice_coverage_note"] = f"AQA’s public booklet omits material needed for {labels}."
+        else:
+            partial["practice_coverage_note"] = (
+                "Practice excludes tasks that need missing program files or figures from the original exam."
+            )
+    return partial
+
+
 def reviewed_pack(pack):
     """Filter once before the app loads content, including direct paper routes."""
     questions = {q["question_id"]: q for q in pack["questions"]
@@ -44,13 +92,7 @@ def reviewed_pack(pack):
         if ids == paper["question_ids"]:
             papers.append(paper)
             continue
-        partial = {**paper, "question_ids": ids, "coverage_status": "partial"}
-        if not paper.get("choice_groups"):
-            partial["available_marks"] = sum(questions[key]["marks"] for key in ids)
-        else:
-            partial.pop("available_marks", None)
-            for field in ("choice_groups", "choice_choose", "choice_rule"):
-                partial.pop(field, None)
+        partial = partial_coverage(paper, ids, {q["question_id"]: q for q in pack["questions"]})
         if not ids:
             partial.update(resources_only=True, catalogue_verified=True, available_marks=0)
         papers.append(partial)
