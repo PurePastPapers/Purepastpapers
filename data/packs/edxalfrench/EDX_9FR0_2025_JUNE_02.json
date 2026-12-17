@@ -39,6 +39,7 @@
         "EDX_9FR0_2025_JUNE_02_Q17_U01",
         "EDX_9FR0_2025_JUNE_02_Q18_U01",
         "EDX_9FR0_2025_JUNE_02_Q19_U01",
+        "EDX_9FR0_2025_JUNE_02_Q20_U01",
         "EDX_9FR0_2025_JUNE_02_Q21_U01",
         "EDX_9FR0_2025_JUNE_02_Q22_U01",
         "EDX_9FR0_2025_JUNE_02_Q23_U01",
@@ -64,9 +65,7 @@
           "EDX_9FR0_2025_JUNE_02_Q11_U01",
           "EDX_9FR0_2025_JUNE_02_Q12_U01",
           "EDX_9FR0_2025_JUNE_02_Q13_U01",
-          "EDX_9FR0_2025_JUNE_02_Q14_U01"
-        ],
-        [
+          "EDX_9FR0_2025_JUNE_02_Q14_U01",
           "EDX_9FR0_2025_JUNE_02_Q15_U01",
           "EDX_9FR0_2025_JUNE_02_Q16_U01",
           "EDX_9FR0_2025_JUNE_02_Q17_U01",
@@ -80,7 +79,12 @@
           "EDX_9FR0_2025_JUNE_02_Q25_U01",
           "EDX_9FR0_2025_JUNE_02_Q26_U01"
         ]
-      ]
+      ],
+      "choice_choose": [
+        2
+      ],
+      "choice_rule": "two_distinct_works",
+      "choice_note": "Question 1 is compulsory. Choose two different literary texts, or one literary text and one film. Answer one essay on each work."
     }
   ],
   "questions": [
@@ -104,13 +108,13 @@
       "component": "02",
       "question_number": "1",
       "marks": 20,
-      "estimated_minutes": 27,
+      "estimated_minutes": 30,
       "difficulty": "easy",
       "primary_spec_points": [
         "EDX_9FR0_TRANS_TL"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Traduisez ce passage en français. Sixth formers in their final year think a lot about their future. At the…",
+      "preview_text": "Translate into French",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -130,37 +134,67 @@
           {
             "page": 2,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.9249512844111228
-            ]
-          },
-          {
-            "page": 3,
-            "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.7663749481127509
+              0.044,
+              0.061667,
+              0.954,
+              0.301553
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.047,
+              0.150799,
+              0.955,
+              0.777166
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02015316404675534,
-              0.1507812945537496,
-              0.9798468359532446,
-              0.3356852960745176
+              0.047,
+              0.11202,
+              0.955,
+              0.911321
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.885378
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.888055
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.047,
+              0.078201,
+              0.955,
+              0.361224
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section A"
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q02_U01",
@@ -182,13 +216,13 @@
       "component": "02",
       "question_number": "2",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "easy",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "SECTION B Written Response To Works (Literary Texts) Respond to TWO questions in French. Choose two questions…",
+      "preview_text": "Boule de Suif et autres contes de la guerre",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -198,7 +232,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "2",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -206,39 +242,52 @@
         "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-02-rms-20250814.pdf",
         "source_regions": [
           {
-            "page": 3,
-            "bbox": [
-              0.0521497,
-              0.76489,
-              0.9478503,
-              0.9249513
-            ]
-          },
-          {
             "page": 4,
             "bbox": [
-              0.0521497,
-              0.058688,
-              0.9478503,
-              0.455772
+              0.046,
+              0.183372,
+              0.956,
+              0.45523
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 5,
+            "page": 14,
             "bbox": [
-              0.02015316404675534,
-              0.326180496150556,
-              0.9798468359532446,
-              0.4786850109305199
+              0.047,
+              0.184874,
+              0.955,
+              0.840325
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.047,
+              0.113731,
+              0.955,
+              0.767994
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-02",
+        "type": "text",
+        "title": "Boule de Suif et autres contes de la guerre"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 14,
+        "end": 15
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q03_U01",
@@ -260,13 +309,13 @@
       "component": "02",
       "question_number": "3",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "easy",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "La Place (Annie Ernaux) EITHER (a) « Ne vous donnez pas la peine de lire ce livre, il ne se passe rien et les…",
+      "preview_text": "La Place",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -276,7 +325,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "3",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -286,28 +337,50 @@
           {
             "page": 4,
             "bbox": [
-              0.0521497,
-              0.455772,
-              0.9478503,
-              0.6848583
+              0.046,
+              0.465907,
+              0.956,
+              0.704498
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 5,
+            "page": 16,
             "bbox": [
-              0.02015316404675534,
-              0.4691802110065583,
-              0.9798468359532446,
-              0.5931940880144473
+              0.047,
+              0.078064,
+              0.955,
+              0.73506
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.83947
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-03",
+        "type": "text",
+        "title": "La Place"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 16,
+        "end": 17
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q04_U01",
@@ -329,13 +402,13 @@
       "component": "02",
       "question_number": "4",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Le Blé en Herbe (Colette) EITHER (a) Analysez les réactions que pourrait avoir un lecteur envers Mme…",
+      "preview_text": "Le Blé en Herbe",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -345,7 +418,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "4",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -355,28 +430,50 @@
           {
             "page": 4,
             "bbox": [
-              0.0521497,
-              0.6959953,
-              0.9478503,
-              0.891685
+              0.046,
+              0.715175,
+              0.956,
+              0.920498
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 5,
+            "page": 18,
             "bbox": [
-              0.02015316404675534,
-              0.5836892880904857,
-              0.9798468359532446,
-              0.7492034977663721
+              0.047,
+              0.078064,
+              0.955,
+              0.910038
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.473
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-04",
+        "type": "text",
+        "title": "Le Blé en Herbe"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 18,
+        "end": 19
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q05_U01",
@@ -398,13 +495,13 @@
       "component": "02",
       "question_number": "5",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Le Château de ma Mère (Marcel Pagnol) EITHER (a) Analysez jusqu’à quel point le personnage de Lili contribue…",
+      "preview_text": "Le Château de ma Mère",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -414,7 +511,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "5",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -424,28 +523,59 @@
           {
             "page": 5,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.31338785621361637
+              0.046,
+              0.064667,
+              0.956,
+              0.303258
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 5,
+            "page": 19,
             "bbox": [
-              0.02015316404675534,
-              0.7396986978424105,
-              0.9798468359532446,
-              0.8535662009314704
+              0.047,
+              0.47761,
+              0.955,
+              0.916169
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.914173
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.416245
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-05",
+        "type": "text",
+        "title": "Le Château de ma Mère"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 19,
+        "end": 21
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q06_U01",
@@ -467,13 +597,13 @@
       "component": "02",
       "question_number": "6",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Le Gone du Chaâba (Azouz Begag) EITHER (a) À la mort de son père, Begag a déclaré « Il était le héros de mes…",
+      "preview_text": "Le Gone du Chaâba",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -483,7 +613,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "6",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -493,37 +625,50 @@
           {
             "page": 5,
             "bbox": [
-              0.052149718774972424,
-              0.31338785621361637,
-              0.9478502812250276,
-              0.5469288869253035
+              0.046,
+              0.313935,
+              0.956,
+              0.552525
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 5,
+            "page": 21,
             "bbox": [
-              0.02015316404675534,
-              0.8440614010075088,
-              0.9798468359532446,
-              0.9103412223172701
+              0.047,
+              0.419868,
+              0.955,
+              0.915159
             ]
           },
           {
-            "page": 6,
+            "page": 22,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.35593051991255575
+              0.047,
+              0.078064,
+              0.955,
+              0.863707
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-06",
+        "type": "text",
+        "title": "Le Gone du Chaâba"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 21,
+        "end": 22
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q07_U01",
@@ -545,13 +690,13 @@
       "component": "02",
       "question_number": "7",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Les Mains Sales (Jean-Paul Sartre) EITHER (a) Examinez le développement des sentiments de Jessica envers…",
+      "preview_text": "Les Mains Sales",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -561,7 +706,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -571,28 +718,50 @@
           {
             "page": 5,
             "bbox": [
-              0.052149718774972424,
-              0.5469288869253035,
-              0.9478502812250276,
-              0.7648853806493111
+              0.046,
+              0.563203,
+              0.956,
+              0.785159
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 6,
+            "page": 23,
             "bbox": [
-              0.02015316404675534,
-              0.34642571998859417,
-              0.9798468359532446,
-              0.46457038304343695
+              0.047,
+              0.078064,
+              0.955,
+              0.920588
+            ]
+          },
+          {
+            "page": 24,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.445401
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-07",
+        "type": "text",
+        "title": "Les Mains Sales"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 23,
+        "end": 24
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q08_U01",
@@ -614,13 +783,13 @@
       "component": "02",
       "question_number": "8",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Les Petits Enfants du siècle (Christiane Rochefort) EITHER (a) Examinez l’idée que Les Petits Enfants du…",
+      "preview_text": "Les Petits Enfants du siècle",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -630,7 +799,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "8",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -640,28 +811,59 @@
           {
             "page": 6,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.32897239320129584
+              0.046,
+              0.064667,
+              0.956,
+              0.319892
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 6,
+            "page": 24,
             "bbox": [
-              0.02015316404675534,
-              0.4550655831194753,
-              0.9798468359532446,
-              0.6784521433323828
+              0.047,
+              0.439401,
+              0.955,
+              0.877964
+            ]
+          },
+          {
+            "page": 25,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.905761
+            ]
+          },
+          {
+            "page": 26,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.160649
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-08",
+        "type": "text",
+        "title": "Les Petits Enfants du siècle"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 24,
+        "end": 26
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q09_U01",
@@ -683,13 +885,13 @@
       "component": "02",
       "question_number": "9",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Le Tartuffe (Molière) EITHER (a) Plusieurs personnages essaient de persuader Orgon de ne pas faire confiance…",
+      "preview_text": "Le Tartuffe",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -699,7 +901,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -709,28 +913,59 @@
           {
             "page": 6,
             "bbox": [
-              0.052149718774972424,
-              0.32897239320129584,
-              0.9478502812250276,
-              0.5469288869253035
+              0.046,
+              0.330569,
+              0.956,
+              0.552525
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 6,
+            "page": 26,
             "bbox": [
-              0.02015316404675534,
-              0.6689473434084212,
-              0.9798468359532446,
-              0.7344829388841364
+              0.047,
+              0.154649,
+              0.955,
+              0.915883
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.885378
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.207341
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-09",
+        "type": "text",
+        "title": "Le Tartuffe"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 26,
+        "end": 28
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q10_U01",
@@ -752,13 +987,13 @@
       "component": "02",
       "question_number": "10",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "L’Étranger (Albert Camus) EITHER (a) « Marie et Meursault, un couple incompatible et invraisemblable ».…",
+      "preview_text": "L’Étranger",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -768,7 +1003,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -778,28 +1015,50 @@
           {
             "page": 6,
             "bbox": [
-              0.052149718774972424,
-              0.5469288869253035,
-              0.9478502812250276,
-              0.7804699176369907
+              0.046,
+              0.563203,
+              0.956,
+              0.801793
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 6,
+            "page": 28,
             "bbox": [
-              0.02015316404675534,
-              0.7249781389601748,
-              0.9798468359532446,
-              0.9180401102556791
+              0.047,
+              0.249174,
+              0.955,
+              0.906046
+            ]
+          },
+          {
+            "page": 29,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.745289
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-10",
+        "type": "text",
+        "title": "L’Étranger"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 28,
+        "end": 29
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q11_U01",
@@ -821,13 +1080,13 @@
       "component": "02",
       "question_number": "11",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "No et Moi (Delphine de Vigan) EITHER (a) Examinez l’idée que, dans cette histoire, personne ne gagne, il n’y…",
+      "preview_text": "No et Moi",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -837,7 +1096,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "11",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -847,28 +1108,59 @@
           {
             "page": 7,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.29780331922593684
+              0.046,
+              0.064667,
+              0.956,
+              0.286624
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 29,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.1477397585780818
+              0.047,
+              0.739289,
+              0.955,
+              0.920018
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.886803
+            ]
+          },
+          {
+            "page": 31,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.549122
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-11",
+        "type": "text",
+        "title": "No et Moi"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 29,
+        "end": 31
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q12_U01",
@@ -890,13 +1182,13 @@
       "component": "02",
       "question_number": "12",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Thérèse Desqueyroux (François Mauriac) EITHER (a) Analysez la vision du mariage comme institution donnée dans…",
+      "preview_text": "Thérèse Desqueyroux",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -906,7 +1198,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "12",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -916,28 +1210,59 @@
           {
             "page": 7,
             "bbox": [
-              0.052149718774972424,
-              0.29780331922593684,
-              0.9478502812250276,
-              0.5157598129499446
+              0.046,
+              0.297301,
+              0.956,
+              0.519257
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 31,
             "bbox": [
-              0.02015316404675534,
-              0.13823495865412022,
-              0.9798468359532446,
-              0.3084184012926527
+              0.047,
+              0.552769,
+              0.955,
+              0.905761
+            ]
+          },
+          {
+            "page": 32,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.885378
+            ]
+          },
+          {
+            "page": 33,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.397283
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-12",
+        "type": "text",
+        "title": "Thérèse Desqueyroux"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 31,
+        "end": 33
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q13_U01",
@@ -959,13 +1284,13 @@
       "component": "02",
       "question_number": "13",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Une si longue lettre (Mariama Bâ) EITHER (a) Analysez les obstacles auxquels les femmes du Sénégal, telles…",
+      "preview_text": "Une si longue lettre",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -975,7 +1300,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "13",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -985,28 +1312,59 @@
           {
             "page": 7,
             "bbox": [
-              0.052149718774972424,
-              0.5157598129499446,
-              0.9478502812250276,
-              0.7648853806493111
+              0.046,
+              0.529935,
+              0.956,
+              0.785159
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 33,
             "bbox": [
-              0.02015316404675534,
-              0.2989136013686911,
-              0.9798468359532446,
-              0.36248883186008923
+              0.047,
+              0.400906,
+              0.955,
+              0.886935
+            ]
+          },
+          {
+            "page": 34,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.904335
+            ]
+          },
+          {
+            "page": 35,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.150313
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-13",
+        "type": "text",
+        "title": "Une si longue lettre"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 33,
+        "end": 35
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q14_U01",
@@ -1028,13 +1386,13 @@
       "component": "02",
       "question_number": "14",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Un Sac de Billes (Joseph Joffo) EITHER (a) Examinez l’idée qu’Un Sac de Billes est une histoire racontée par…",
+      "preview_text": "Un Sac de Billes",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1044,7 +1402,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "14",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1054,28 +1414,50 @@
           {
             "page": 8,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.32897239320129584
+              0.046,
+              0.064667,
+              0.956,
+              0.319892
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 35,
             "bbox": [
-              0.02015316404675534,
-              0.35298403193612765,
-              0.9798468359532446,
-              0.5574085163007318
+              0.047,
+              0.154078,
+              0.955,
+              0.920873
+            ]
+          },
+          {
+            "page": 36,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.548991
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9FR0-text-14",
+        "type": "text",
+        "title": "Un Sac de Billes"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 35,
+        "end": 36
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q15_U01",
@@ -1097,13 +1479,13 @@
       "component": "02",
       "question_number": "15",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "SECTION C Written Response to Works (Films) Respond to TWO questions in French. Choose two questions from…",
+      "preview_text": "Au Revoir les Enfants",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1113,7 +1495,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "15",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1121,39 +1505,52 @@
         "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-02-rms-20250814.pdf",
         "source_regions": [
           {
-            "page": 8,
-            "bbox": [
-              0.052149718774972424,
-              0.32897239320129584,
-              0.9478502812250276,
-              0.9249512844111228
-            ]
-          },
-          {
             "page": 10,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.4090184212254183
+              0.046,
+              0.183372,
+              0.956,
+              0.405328
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 36,
             "bbox": [
-              0.02015316404675534,
-              0.5479037163767703,
-              0.9798468359532446,
-              0.6429517156163863
+              0.047,
+              0.552769,
+              0.955,
+              0.896351
+            ]
+          },
+          {
+            "page": 37,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.904466
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-15",
+        "type": "film",
+        "title": "Au Revoir les Enfants"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 36,
+        "end": 37
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q16_U01",
@@ -1175,13 +1572,13 @@
       "component": "02",
       "question_number": "16",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Chocolat (Claire Denis) EITHER (a) Analysez les raisons pour lesquelles Chocolat est un film…",
+      "preview_text": "Chocolat",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1191,7 +1588,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "16",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1201,28 +1600,50 @@
           {
             "page": 10,
             "bbox": [
-              0.0521497,
-              0.4090184,
-              0.9478503,
-              0.6180653
+              0.046,
+              0.416005,
+              0.956,
+              0.637962
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 38,
             "bbox": [
-              0.02015316404675534,
-              0.6334469156924246,
-              0.9798468359532446,
-              0.8113648892690809
+              0.047,
+              0.095909,
+              0.955,
+              0.897919
+            ]
+          },
+          {
+            "page": 39,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.435207
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-16",
+        "type": "film",
+        "title": "Chocolat"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 38,
+        "end": 39
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q17_U01",
@@ -1244,13 +1665,13 @@
       "component": "02",
       "question_number": "17",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Cléo de 5 à 7 (Agnès Varda) EITHER (a) « L’action dure moins de deux heures mais Cléo à la fin est très…",
+      "preview_text": "Cléo de 5 à 7",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1260,7 +1681,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "17",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1270,37 +1693,59 @@
           {
             "page": 10,
             "bbox": [
-              0.0521497,
-              0.6292023,
-              0.9478503,
-              0.8605159
+              0.046,
+              0.648639,
+              0.956,
+              0.88723
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 39,
             "bbox": [
-              0.02015316404675534,
-              0.8018600893451193,
-              0.9798468359532446,
-              0.8871019865031841
+              0.047,
+              0.43883,
+              0.955,
+              0.886803
             ]
           },
           {
-            "page": 8,
+            "page": 40,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.15786237049710103
+              0.047,
+              0.078064,
+              0.955,
+              0.903194
+            ]
+          },
+          {
+            "page": 41,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.150313
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-17",
+        "type": "film",
+        "title": "Cléo de 5 à 7"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 39,
+        "end": 41
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q18_U01",
@@ -1322,13 +1767,13 @@
       "component": "02",
       "question_number": "18",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Deux Jours, une Nuit (Jean-Pierre Dardenne, Luc Dardenne) EITHER (a) Examinez l’idée que ce film traite…",
+      "preview_text": "Deux Jours, une Nuit",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1338,7 +1783,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "18",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1348,28 +1795,50 @@
           {
             "page": 11,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.29780331922593684
+              0.046,
+              0.064667,
+              0.956,
+              0.286624
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 8,
+            "page": 41,
             "bbox": [
-              0.02015316404675534,
-              0.14835757057313945,
-              0.9798468359532446,
-              0.22971865792225063
+              0.047,
+              0.154078,
+              0.955,
+              0.900759
+            ]
+          },
+          {
+            "page": 42,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.50243
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-18",
+        "type": "film",
+        "title": "Deux Jours, une Nuit"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 41,
+        "end": 42
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q19_U01",
@@ -1391,13 +1860,13 @@
       "component": "02",
       "question_number": "19",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Entre les Murs (Laurent Cantet) EITHER (a) Analysez l’importance du conseil de discipline qui a lieu vers la…",
+      "preview_text": "Entre les Murs",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1407,7 +1876,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "19",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1417,28 +1888,152 @@
           {
             "page": 11,
             "bbox": [
-              0.052149718774972424,
-              0.29780331922593684,
-              0.9478502812250276,
-              0.500175275962265
+              0.046,
+              0.297301,
+              0.956,
+              0.502623
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 8,
+            "page": 42,
             "bbox": [
-              0.02015316404675534,
-              0.22021385799828902,
-              0.9798468359532446,
-              0.26792795361657634
+              0.047,
+              0.49643,
+              0.955,
+              0.904905
+            ]
+          },
+          {
+            "page": 43,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.913174
+            ]
+          },
+          {
+            "page": 44,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.169417
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-19",
+        "type": "film",
+        "title": "Entre les Murs"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 42,
+        "end": 44
+      }
+    },
+    {
+      "question_id": "EDX_9FR0_2025_JUNE_02_Q20_U01",
+      "parent_question_id": "EDX_9FR0_2025_JUNE_02_Q20",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9FR0_2025_JUNE_02",
+      "subject_id": "EDX_ALEVEL_FREN_9FR0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "French",
+      "spec_code": "9FR0",
+      "qualification_code": "9FR0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Languages",
+      "year": 2025,
+      "series": "June",
+      "component": "02",
+      "question_number": "20",
+      "marks": 50,
+      "estimated_minutes": 65,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDX_9FR0_FILM"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Intouchables",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/edxalfrench/EDX_9FR0_2025_JUNE_02/Q20_full.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/edxalfrench/EDX_9FR0_2025_JUNE_02/Q20_scheme.webp"
+      },
+      "scheme_scope": "full_question",
+      "scheme_question_number": "20",
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
+      "provenance": {
+        "review_status": "machine_extracted",
+        "reviewer_type": "script",
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-02-que-20250617.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-02-rms-20250814.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.046,
+              0.513301,
+              0.956,
+              0.735257
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 44,
+            "bbox": [
+              0.047,
+              0.18245,
+              0.955,
+              0.857137
+            ]
+          },
+          {
+            "page": 45,
+            "bbox": [
+              0.047,
+              0.078064,
+              0.955,
+              0.676605
+            ]
+          }
+        ],
+        "topic_basis": "paper section",
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
+      },
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-20",
+        "type": "film",
+        "title": "Intouchables"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 44,
+        "end": 45
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q21_U01",
@@ -1460,13 +2055,13 @@
       "component": "02",
       "question_number": "21",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "La Haine (Mathieu Kassovitz) EITHER (a) Examinez les réactions que pourrait avoir un spectateur envers Saïd.…",
+      "preview_text": "La Haine",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1476,7 +2071,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "21",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1486,10 +2083,10 @@
           {
             "page": 12,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.29780331922593684
+              0.046,
+              0.064667,
+              0.956,
+              0.286624
             ]
           }
         ],
@@ -1497,26 +2094,39 @@
           {
             "page": 46,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.9176123942591009
+              0.047,
+              0.078064,
+              0.955,
+              0.919448
             ]
           },
           {
             "page": 47,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.4313986313088109
+              0.047,
+              0.078064,
+              0.955,
+              0.416245
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-21",
+        "type": "film",
+        "title": "La Haine"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 46,
+        "end": 47
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q22_U01",
@@ -1538,13 +2148,13 @@
       "component": "02",
       "question_number": "22",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "La Vie en Rose (Olivier Dahan) EITHER (a) La Vie en Rose a eu beaucoup de succès. Analysez les raisons qui…",
+      "preview_text": "La Vie en Rose",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1554,7 +2164,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "22",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1564,10 +2176,10 @@
           {
             "page": 12,
             "bbox": [
-              0.052149718774972424,
-              0.29780331922593684,
-              0.9478502812250276,
-              0.531344349937624
+              0.046,
+              0.297301,
+              0.956,
+              0.535891
             ]
           }
         ],
@@ -1575,26 +2187,39 @@
           {
             "page": 47,
             "bbox": [
-              0.02015316404675534,
-              0.4225952737382378,
-              0.9798468359532446,
-              0.8930900104552799
+              0.047,
+              0.419868,
+              0.955,
+              0.894925
             ]
           },
           {
             "page": 48,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.8154044292367645
+              0.047,
+              0.078064,
+              0.955,
+              0.790699
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-22",
+        "type": "film",
+        "title": "La Vie en Rose"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 47,
+        "end": 48
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q23_U01",
@@ -1616,13 +2241,13 @@
       "component": "02",
       "question_number": "23",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Le Dernier Métro (François Truffaut) EITHER (a) Analysez les problèmes auxquels le Théâtre Montmartre doit se…",
+      "preview_text": "Le Dernier Métro",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1632,7 +2257,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "23",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1642,10 +2269,10 @@
           {
             "page": 12,
             "bbox": [
-              0.052149718774972424,
-              0.531344349937624,
-              0.9478502812250276,
-              0.7493008436616317
+              0.046,
+              0.546569,
+              0.956,
+              0.768525
             ]
           }
         ],
@@ -1653,35 +2280,48 @@
           {
             "page": 48,
             "bbox": [
-              0.02015316404675534,
-              0.8066011073091911,
-              0.9798468359532446,
-              0.9067769223457846
+              0.047,
+              0.803874,
+              0.955,
+              0.891936
             ]
           },
           {
             "page": 49,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.8932325824541393
+              0.047,
+              0.078064,
+              0.955,
+              0.894925
             ]
           },
           {
             "page": 50,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.3839221556886226
+              0.047,
+              0.078064,
+              0.955,
+              0.359216
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-23",
+        "type": "film",
+        "title": "Le Dernier Métro"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 48,
+        "end": 50
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q24_U01",
@@ -1703,13 +2343,13 @@
       "component": "02",
       "question_number": "24",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Les Choristes (Christophe Barratier) EITHER (a) Analysez l’importance de l’excursion organisée par Clément et…",
+      "preview_text": "Les Choristes",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1719,7 +2359,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "24",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1729,10 +2371,10 @@
           {
             "page": 13,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.29780331922593684
+              0.046,
+              0.064667,
+              0.956,
+              0.286624
             ]
           }
         ],
@@ -1740,26 +2382,39 @@
           {
             "page": 50,
             "bbox": [
-              0.02015316404675534,
-              0.37511879811804955,
-              0.9798468359532446,
-              0.9133352342933182
+              0.047,
+              0.372392,
+              0.955,
+              0.91517
             ]
           },
           {
             "page": 51,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.7868900294648797
+              0.047,
+              0.078064,
+              0.955,
+              0.762149
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-24",
+        "type": "film",
+        "title": "Les Choristes"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 50,
+        "end": 51
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q25_U01",
@@ -1781,13 +2436,13 @@
       "component": "02",
       "question_number": "25",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Les 400 Coups (François Truffaut) EITHER (a) Analysez le rôle de Petite Feuille, le professeur d’Antoine dans…",
+      "preview_text": "Les 400 Coups",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1797,7 +2452,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "25",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1807,10 +2464,10 @@
           {
             "page": 13,
             "bbox": [
-              0.052149718774972424,
-              0.29780331922593684,
-              0.9478502812250276,
-              0.500175275962265
+              0.046,
+              0.297301,
+              0.956,
+              0.502623
             ]
           }
         ],
@@ -1818,35 +2475,48 @@
           {
             "page": 51,
             "bbox": [
-              0.02015316404675534,
-              0.7780867075373062,
-              0.9798468359532446,
-              0.8784098469727212
+              0.047,
+              0.77536,
+              0.955,
+              0.863564
             ]
           },
           {
             "page": 52,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.8932325824541393
+              0.047,
+              0.078064,
+              0.955,
+              0.88552
             ]
           },
           {
             "page": 53,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.46100608307195134
+              0.047,
+              0.078064,
+              0.955,
+              0.454169
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-25",
+        "type": "film",
+        "title": "Les 400 Coups"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 51,
+        "end": 53
+      }
     },
     {
       "question_id": "EDX_9FR0_2025_JUNE_02_Q26_U01",
@@ -1868,13 +2538,13 @@
       "component": "02",
       "question_number": "26",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9FR0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Un Long Dimanche de Fiançailles (Jean-Pierre Jeunet) EITHER (a) Examinez l’idée que tous les efforts…",
+      "preview_text": "Un Long Dimanche de Fiançailles",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1884,7 +2554,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "26",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in French. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1894,10 +2566,10 @@
           {
             "page": 13,
             "bbox": [
-              0.0521497,
-              0.5001753,
-              0.9478503,
-              0.7159044
+              0.046,
+              0.513301,
+              0.956,
+              0.735257
             ]
           }
         ],
@@ -1905,35 +2577,48 @@
           {
             "page": 53,
             "bbox": [
-              0.02015316404675534,
-              0.4515012831479897,
-              0.9798468359532446,
-              0.903212622374299
+              0.047,
+              0.448953,
+              0.955,
+              0.905048
             ]
           },
           {
             "page": 54,
             "bbox": [
-              0.02015316404675534,
-              0.08079079935367348,
-              0.9798468359532446,
-              0.9134892120520863
+              0.047,
+              0.078064,
+              0.955,
+              0.885509
             ]
           },
           {
             "page": 55,
             "bbox": [
-              0.02015316404675534,
-              0.07852105313183147,
-              0.9798468359532446,
-              0.9142020720463835
+              0.047,
+              0.888946,
+              0.955,
+              0.91845
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "e93c4b579ba14b341ed633a6322cc581e1443ced3b1dac93217c431a2e54bbc4",
+        "scheme_source_sha256": "4a6514711d41fb882333d84a0baeac2ef18f9a043641d01073fdc525b8dc48d4"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9FR0-film-26",
+        "type": "film",
+        "title": "Un Long Dimanche de Fiançailles"
+      },
+      "scheme_pdf_pages": {
+        "grid": 8,
+        "indicative": 53,
+        "end": 55
+      }
     }
   ]
 }

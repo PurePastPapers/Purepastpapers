@@ -65,9 +65,7 @@
           "EDX_9GN0_2022_JUNE_02_Q11_U01",
           "EDX_9GN0_2022_JUNE_02_Q12_U01",
           "EDX_9GN0_2022_JUNE_02_Q13_U01",
-          "EDX_9GN0_2022_JUNE_02_Q14_U01"
-        ],
-        [
+          "EDX_9GN0_2022_JUNE_02_Q14_U01",
           "EDX_9GN0_2022_JUNE_02_Q15_U01",
           "EDX_9GN0_2022_JUNE_02_Q16_U01",
           "EDX_9GN0_2022_JUNE_02_Q17_U01",
@@ -81,7 +79,12 @@
           "EDX_9GN0_2022_JUNE_02_Q25_U01",
           "EDX_9GN0_2022_JUNE_02_Q26_U01"
         ]
-      ]
+      ],
+      "choice_choose": [
+        2
+      ],
+      "choice_rule": "two_distinct_works",
+      "choice_note": "Question 1 is compulsory. Choose two different literary texts, or one literary text and one film. Answer one essay on each work."
     }
   ],
   "questions": [
@@ -105,13 +108,13 @@
       "component": "02",
       "question_number": "1",
       "marks": 20,
-      "estimated_minutes": 27,
+      "estimated_minutes": 30,
       "difficulty": "easy",
       "primary_spec_points": [
         "EDX_9GN0_TRANS_TL"
       ],
       "crossover_spec_points": [],
-      "preview_text": "1 Übersetzen Sie den folgenden Text ins Deutsche. Anna found her job at a Berlin newspaper interesting. The…",
+      "preview_text": "Translate into German",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -131,37 +134,49 @@
           {
             "page": 2,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.929340083219914
-            ]
-          },
-          {
-            "page": 3,
-            "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.8626595428580331
+              0.044,
+              0.061667,
+              0.954,
+              0.330032
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 4,
             "bbox": [
-              0.020161290322580645,
-              0.28927746104142915,
-              0.9798387096774194,
-              0.5687082858228811
+              0.047,
+              0.077754,
+              0.961674,
+              0.861884
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.047,
+              0.07742,
+              0.955,
+              0.869857
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.047,
+              0.07742,
+              0.970545,
+              0.509838
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section A"
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q02_U01",
@@ -183,13 +198,13 @@
       "component": "02",
       "question_number": "2",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "easy",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "SECTION B: WRITTEN RESPONSE TO WORKS (LITERARY TEXTS) Respond to TWO questions in German. Choose two…",
+      "preview_text": "Andorra",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -199,7 +214,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "2",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -207,102 +224,43 @@
         "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2016/Exam-materials/9gn0-02-rms-20220818.pdf",
         "source_regions": [
           {
-            "page": 3,
-            "bbox": [
-              0.052149718774972424,
-              0.8626595428580331,
-              0.9478502812250276,
-              0.929340083219914
-            ]
-          },
-          {
             "page": 4,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.38456658984200676
+              0.046,
+              0.154893,
+              0.956,
+              0.37923
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
-            "bbox": [
-              0.020161290322580645,
-              0.5737483846446219,
-              0.9798387096774194,
-              0.9028462561763587
-            ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.020161290322580645,
-              0.0851765488407449,
-              0.9798387096774194,
-              0.8106233371341696
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.8054922082858229
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.8902903838844545
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.020161290322580645,
-              0.0851765488407449,
-              0.9798387096774194,
-              0.8941467122767008
-            ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.9071062333713417
-            ]
-          },
-          {
             "page": 13,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.8985600532117066
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.020161290322580645,
-              0.08546161155454195,
-              0.9798387096774194,
-              0.11957753705815263
+              0.047,
+              0.078039,
+              0.955,
+              0.83786
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-02",
+        "type": "text",
+        "title": "Andorra"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 13,
+        "end": 13
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q03_U01",
@@ -324,13 +282,13 @@
       "component": "02",
       "question_number": "3",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "easy",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Der Besuch der alten Dame (Friedrich Dürrenmatt) EITHER (a) Beurteilen Sie, inwieweit Ill das Opfer ist. OR…",
+      "preview_text": "Der Besuch der alten Dame",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -340,7 +298,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "3",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -350,10 +310,10 @@
           {
             "page": 4,
             "bbox": [
-              0.0521497,
-              0.3845666,
-              0.9478503,
-              0.6077231
+              0.046,
+              0.389907,
+              0.956,
+              0.614244
             ]
           }
         ],
@@ -361,26 +321,39 @@
           {
             "page": 14,
             "bbox": [
-              0.020161290322580645,
-              0.11007544659825146,
-              0.9798387096774194,
-              0.9163816039528696
+              0.047,
+              0.106831,
+              0.955,
+              0.919678
             ]
           },
           {
             "page": 15,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.2809230330672747
+              0.047,
+              0.078315,
+              0.955,
+              0.219517
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-03",
+        "type": "text",
+        "title": "Der Besuch der alten Dame"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 14,
+        "end": 15
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q04_U01",
@@ -402,13 +375,13 @@
       "component": "02",
       "question_number": "4",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Der kaukasische Kreidekreis (Bertolt Brecht) EITHER (a) Untersuchen Sie die Wichtigkeit von Brechts…",
+      "preview_text": "Der kaukasische Kreidekreis",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -418,7 +391,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "4",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -428,10 +403,10 @@
           {
             "page": 4,
             "bbox": [
-              0.052149718774972424,
-              0.6047532615239772,
-              0.9478502812250276,
-              0.809355396218268
+              0.046,
+              0.624921,
+              0.956,
+              0.832624
             ]
           }
         ],
@@ -439,26 +414,39 @@
           {
             "page": 15,
             "bbox": [
-              0.020161290322580645,
-              0.27142094260737354,
-              0.9798387096774194,
-              0.8818890155834285
+              0.047,
+              0.268176,
+              0.955,
+              0.885421
             ]
           },
           {
             "page": 16,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.4408432155074116
+              0.047,
+              0.078315,
+              0.955,
+              0.415115
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-04",
+        "type": "text",
+        "title": "Der kaukasische Kreidekreis"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 15,
+        "end": 16
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q05_U01",
@@ -480,13 +468,13 @@
       "component": "02",
       "question_number": "5",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Der Vorleser (Bernhard Schlink) EITHER (a) Beurteilen Sie, inwieweit Michael ein glaubwürdiger Erzähler ist.…",
+      "preview_text": "Der Vorleser",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -496,7 +484,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "5",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -506,10 +496,10 @@
           {
             "page": 5,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.30003349718389954
+              0.046,
+              0.064667,
+              0.956,
+              0.289004
             ]
           }
         ],
@@ -517,26 +507,39 @@
           {
             "page": 16,
             "bbox": [
-              0.020161290322580645,
-              0.4313411250475105,
-              0.9798387096774194,
-              0.8968097681489927
+              0.047,
+              0.428096,
+              0.955,
+              0.854914
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.548311858608894
+              0.047,
+              0.078039,
+              0.955,
+              0.522531
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-05",
+        "type": "text",
+        "title": "Der Vorleser"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 16,
+        "end": 17
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q06_U01",
@@ -558,13 +561,13 @@
       "component": "02",
       "question_number": "6",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Die Entdeckung der Currywurst (Uwe Timm) EITHER (a) Analysieren Sie die Idee von Zeit in dieser Novelle. OR…",
+      "preview_text": "Die Entdeckung der Currywurst",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -574,7 +577,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "6",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -584,10 +589,10 @@
           {
             "page": 5,
             "bbox": [
-              0.052149718774972424,
-              0.30003349718389954,
-              0.9478502812250276,
-              0.5046356318781905
+              0.046,
+              0.299681,
+              0.956,
+              0.507384
             ]
           }
         ],
@@ -595,26 +600,39 @@
           {
             "page": 17,
             "bbox": [
-              0.020161290322580645,
-              0.5388097681489927,
-              0.9798387096774194,
-              0.8875902698593691
+              0.047,
+              0.535565,
+              0.955,
+              0.891117
             ]
           },
           {
             "page": 18,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.6138762827822122
+              0.047,
+              0.078315,
+              0.955,
+              0.58781
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-06",
+        "type": "text",
+        "title": "Die Entdeckung der Currywurst"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 17,
+        "end": 18
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q07_U01",
@@ -636,13 +654,13 @@
       "component": "02",
       "question_number": "7",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Die neuen Leiden des jungen W. (Ulrich Plenzdorf) EITHER (a) Beurteilen Sie, inwieweit dieses Werk eine…",
+      "preview_text": "Die neuen Leiden des jungen W.",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -652,7 +670,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -662,10 +682,10 @@
           {
             "page": 5,
             "bbox": [
-              0.0521497,
-              0.5046356,
-              0.9478503,
-              0.7062679
+              0.046,
+              0.518062,
+              0.956,
+              0.725764
             ]
           }
         ],
@@ -673,26 +693,39 @@
           {
             "page": 18,
             "bbox": [
-              0.020161290322580645,
-              0.604374192322311,
-              0.9798387096774194,
-              0.9175218548080578
+              0.047,
+              0.601129,
+              0.955,
+              0.92081
             ]
           },
           {
             "page": 19,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.7201107943747624
+              0.047,
+              0.078315,
+              0.955,
+              0.641452
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-07",
+        "type": "text",
+        "title": "Die neuen Leiden des jungen W."
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 18,
+        "end": 19
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q08_U01",
@@ -714,13 +747,13 @@
       "component": "02",
       "question_number": "8",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Die Verwandlung (Franz Kafka) EITHER (a) Beurteilen Sie, ob Grete oder der Prokurist von größerer Bedeutung…",
+      "preview_text": "Die Verwandlung",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -730,7 +763,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "8",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -740,10 +775,10 @@
           {
             "page": 6,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.30003349718389954
+              0.046,
+              0.064667,
+              0.956,
+              0.289004
             ]
           }
         ],
@@ -751,26 +786,30 @@
           {
             "page": 20,
             "bbox": [
-              0.020161290322580645,
-              0.08128411250475101,
-              0.9798387096774194,
-              0.7916581147852527
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.020161290322580645,
-              0.08546161155454195,
-              0.9798387096774194,
-              0.11957753705815263
+              0.047,
+              0.078039,
+              0.955,
+              0.748632
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-08",
+        "type": "text",
+        "title": "Die Verwandlung"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 20,
+        "end": 20
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q09_U01",
@@ -792,13 +831,13 @@
       "component": "02",
       "question_number": "9",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Die verlorene Ehre der Katharina Blum (Heinrich Böll) EITHER (a) ‚Das Hörensagen ist wichtiger in diesem Werk…",
+      "preview_text": "Die verlorene Ehre der Katharina Blum",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -808,7 +847,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -818,10 +859,10 @@
           {
             "page": 6,
             "bbox": [
-              0.052149718774972424,
-              0.30003349718389954,
-              0.9478502812250276,
-              0.52022016886587
+              0.046,
+              0.299681,
+              0.956,
+              0.524018
             ]
           }
         ],
@@ -829,26 +870,30 @@
           {
             "page": 21,
             "bbox": [
-              0.020161290322580645,
-              0.11007544659825146,
-              0.9798387096774194,
-              0.909677499049791
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.020161290322580645,
-              0.08575009502090455,
-              0.9798387096774194,
-              0.11957753705815263
+              0.047,
+              0.106831,
+              0.955,
+              0.866379
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-09",
+        "type": "text",
+        "title": "Die verlorene Ehre der Katharina Blum"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 21,
+        "end": 21
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q10_U01",
@@ -870,13 +915,13 @@
       "component": "02",
       "question_number": "10",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Ich fühl mich so fifty-fifty (Karin König) EITHER (a) ‚Sabines größtes Problem ist, dass sie nicht im Hier…",
+      "preview_text": "Ich fühl mich so fifty-fifty",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -886,7 +931,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -896,10 +943,10 @@
           {
             "page": 6,
             "bbox": [
-              0.0521497,
-              0.5202202,
-              0.9478503,
-              0.7396644
+              0.046,
+              0.534696,
+              0.956,
+              0.759032
             ]
           }
         ],
@@ -907,17 +954,30 @@
           {
             "page": 22,
             "bbox": [
-              0.020161290322580645,
-              0.11007544659825146,
-              0.9798387096774194,
-              0.8988439756746484
+              0.047,
+              0.106831,
+              0.955,
+              0.884698
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-10",
+        "type": "text",
+        "title": "Ich fühl mich so fifty-fifty"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 22,
+        "end": 22
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q11_U01",
@@ -939,13 +999,13 @@
       "component": "02",
       "question_number": "11",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Sansibar oder der letzte Grund (Alfred Andersch) EITHER (a) Beurteilen Sie, ob Selbstbestimmung die zentrale…",
+      "preview_text": "Sansibar oder der letzte Grund",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -955,7 +1015,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "11",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -965,10 +1027,10 @@
           {
             "page": 7,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.30003349718389954
+              0.046,
+              0.064667,
+              0.956,
+              0.289004
             ]
           }
         ],
@@ -976,26 +1038,30 @@
           {
             "page": 23,
             "bbox": [
-              0.020161290322580645,
-              0.08128411250475101,
-              0.9798387096774194,
-              0.9056854808057772
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.020161290322580645,
-              0.08575009502090455,
-              0.9798387096774194,
-              0.14808380843785618
+              0.047,
+              0.078039,
+              0.955,
+              0.873205
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-11",
+        "type": "text",
+        "title": "Sansibar oder der letzte Grund"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 23,
+        "end": 23
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q12_U01",
@@ -1017,13 +1083,13 @@
       "component": "02",
       "question_number": "12",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Sommerhaus, später und andere Erzählungen (Judith Hermann) EITHER (a) Beurteilen Sie, inwieweit „Sonja“ und…",
+      "preview_text": "Sommerhaus, später und andere Erzählungen",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1033,7 +1099,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "12",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1043,10 +1111,10 @@
           {
             "page": 7,
             "bbox": [
-              0.052149718774972424,
-              0.30003349718389954,
-              0.9478502812250276,
-              0.5046356318781905
+              0.046,
+              0.299681,
+              0.956,
+              0.507384
             ]
           }
         ],
@@ -1054,26 +1122,30 @@
           {
             "page": 24,
             "bbox": [
-              0.020161290322580645,
-              0.138581717977955,
-              0.9798387096774194,
-              0.9095400988217408
-            ]
-          },
-          {
-            "page": 25,
-            "bbox": [
-              0.020161290322580645,
-              0.08575009502090455,
-              0.9798387096774194,
-              0.11957753705815263
+              0.047,
+              0.135337,
+              0.955,
+              0.895166
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-12",
+        "type": "text",
+        "title": "Sommerhaus, später und andere Erzählungen"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 24,
+        "end": 24
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q13_U01",
@@ -1095,13 +1167,13 @@
       "component": "02",
       "question_number": "13",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Stern ohne Himmel (Leonie Ossowski) EITHER (a) Beurteilen Sie, wer am mutigsten ist: Antek, Willi, Ruth oder…",
+      "preview_text": "Stern ohne Himmel",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1111,7 +1183,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "13",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1121,10 +1195,10 @@
           {
             "page": 7,
             "bbox": [
-              0.0521497,
-              0.5046356,
-              0.9478503,
-              0.7225949
+              0.046,
+              0.518062,
+              0.956,
+              0.742398
             ]
           }
         ],
@@ -1132,26 +1206,39 @@
           {
             "page": 25,
             "bbox": [
-              0.020161290322580645,
-              0.11007544659825146,
-              0.9798387096774194,
-              0.9163816039528696
+              0.047,
+              0.106831,
+              0.955,
+              0.919686
             ]
           },
           {
             "page": 26,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.22733124287343204
+              0.047,
+              0.078315,
+              0.955,
+              0.18389
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-13",
+        "type": "text",
+        "title": "Stern ohne Himmel"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 25,
+        "end": 26
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q14_U01",
@@ -1173,13 +1260,13 @@
       "component": "02",
       "question_number": "14",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_LIT"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Tonio Kröger (Thomas Mann) EITHER (a) Analysieren Sie die Wirksamkeit der Leitmotive in diesem Werk. OR (b)…",
+      "preview_text": "Tonio Kröger",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1189,7 +1276,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "14",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1199,10 +1288,10 @@
           {
             "page": 8,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.30003349718389954
+              0.046,
+              0.064667,
+              0.956,
+              0.289004
             ]
           }
         ],
@@ -1210,26 +1299,39 @@
           {
             "page": 26,
             "bbox": [
-              0.020161290322580645,
-              0.21782915241353085,
-              0.9798387096774194,
-              0.8927213987077156
+              0.047,
+              0.214584,
+              0.955,
+              0.878307
             ]
           },
           {
             "page": 27,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.38753648802736607
+              0.047,
+              0.078315,
+              0.955,
+              0.343827
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section B",
+      "work": {
+        "id": "9GN0-text-14",
+        "type": "text",
+        "title": "Tonio Kröger"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 26,
+        "end": 27
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q15_U01",
@@ -1251,13 +1353,13 @@
       "component": "02",
       "question_number": "15",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "medium",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "SECTION C: WRITTEN RESPONSE TO WORKS (FILMS) Respond to TWO questions in German. Choose two questions from…",
+      "preview_text": "Almanya – Willkommen in Deutschland",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1267,7 +1369,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "15",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1275,21 +1379,12 @@
         "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2016/Exam-materials/9gn0-02-rms-20220818.pdf",
         "source_regions": [
           {
-            "page": 8,
-            "bbox": [
-              0.052149718774972424,
-              0.30003349718389954,
-              0.9478502812250276,
-              0.929340083219914
-            ]
-          },
-          {
             "page": 9,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.3689820528543272
+              0.046,
+              0.154893,
+              0.956,
+              0.362596
             ]
           }
         ],
@@ -1297,26 +1392,39 @@
           {
             "page": 27,
             "bbox": [
-              0.020161290322580645,
-              0.3780343975674649,
-              0.9798387096774194,
-              0.878847396427214
+              0.047,
+              0.37479,
+              0.955,
+              0.836955
             ]
           },
           {
             "page": 28,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.8954585708855948
+              0.047,
+              0.078039,
+              0.955,
+              0.593511
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-15",
+        "type": "film",
+        "title": "Almanya – Willkommen in Deutschland"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 27,
+        "end": 28
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q16_U01",
@@ -1338,13 +1446,13 @@
       "component": "02",
       "question_number": "16",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Das Leben der Anderen (Florian Henckel von Donnersmarck) EITHER (a) Beurteilen Sie, inwieweit Wiesler ein…",
+      "preview_text": "Das Leben der Anderen",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1354,7 +1462,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "16",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1364,10 +1474,10 @@
           {
             "page": 9,
             "bbox": [
-              0.0521497,
-              0.3689821,
-              0.9478503,
-              0.5906537
+              0.046,
+              0.373273,
+              0.956,
+              0.59761
             ]
           }
         ],
@@ -1375,26 +1485,39 @@
           {
             "page": 29,
             "bbox": [
-              0.020161290322580645,
-              0.08128411250475101,
-              0.9798387096774194,
-              0.8875902698593691
+              0.047,
+              0.078039,
+              0.955,
+              0.891117
             ]
           },
           {
             "page": 30,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.15635062713797024
+              0.047,
+              0.078315,
+              0.955,
+              0.130284
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-16",
+        "type": "film",
+        "title": "Das Leben der Anderen"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 29,
+        "end": 30
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q17_U01",
@@ -1416,13 +1539,13 @@
       "component": "02",
       "question_number": "17",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Das Wunder von Bern (Sönke Wortmann) EITHER (a) Analysieren Sie die Darstellung der Geschlechterrollen in…",
+      "preview_text": "Das Wunder von Bern",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1432,7 +1555,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "17",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1442,10 +1567,10 @@
           {
             "page": 9,
             "bbox": [
-              0.052149718774972424,
-              0.5891687245362976,
-              0.9478502812250276,
-              0.7937708592305887
+              0.046,
+              0.608287,
+              0.956,
+              0.81599
             ]
           }
         ],
@@ -1453,26 +1578,39 @@
           {
             "page": 30,
             "bbox": [
-              0.020161290322580645,
-              0.14684853667806907,
-              0.9798387096774194,
-              0.8818890155834285
+              0.047,
+              0.143604,
+              0.955,
+              0.88545
             ]
           },
           {
             "page": 31,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.26296408209806144
+              0.047,
+              0.078315,
+              0.955,
+              0.237183
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-17",
+        "type": "film",
+        "title": "Das Wunder von Bern"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 30,
+        "end": 31
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q18_U01",
@@ -1494,13 +1632,13 @@
       "component": "02",
       "question_number": "18",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Der Untergang (Oliver Hirschbiegel) EITHER (a) ‚Wer aber vor der Vergangenheit die Augen verschließt, wird…",
+      "preview_text": "Der Untergang",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1510,7 +1648,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "18",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1520,10 +1660,10 @@
           {
             "page": 10,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.30003349718389954
+              0.046,
+              0.064667,
+              0.956,
+              0.289004
             ]
           }
         ],
@@ -1531,26 +1671,39 @@
           {
             "page": 31,
             "bbox": [
-              0.020161290322580645,
-              0.2534619916381603,
-              0.9798387096774194,
-              0.9175218548080578
+              0.047,
+              0.250217,
+              0.955,
+              0.920794
             ]
           },
           {
             "page": 32,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.2809230330672747
+              0.047,
+              0.078315,
+              0.955,
+              0.255565
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-18",
+        "type": "film",
+        "title": "Der Untergang"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 31,
+        "end": 32
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q19_U01",
@@ -1572,13 +1725,13 @@
       "component": "02",
       "question_number": "19",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Der Wald vor lauter Bäumen (Maren Ade) EITHER (a) Untersuchen Sie die Bedeutung des sozialen und…",
+      "preview_text": "Der Wald vor lauter Bäumen",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1588,7 +1741,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "19",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1598,10 +1753,10 @@
           {
             "page": 10,
             "bbox": [
-              0.052149718774972424,
-              0.30003349718389954,
-              0.9478502812250276,
-              0.52022016886587
+              0.046,
+              0.299681,
+              0.956,
+              0.524018
             ]
           }
         ],
@@ -1609,26 +1764,39 @@
           {
             "page": 32,
             "bbox": [
-              0.020161290322580645,
-              0.27142094260737354,
-              0.9798387096774194,
-              0.9175218548080578
+              0.047,
+              0.268176,
+              0.955,
+              0.920802
             ]
           },
           {
             "page": 33,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.2985969213226909
+              0.047,
+              0.078315,
+              0.955,
+              0.254859
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-19",
+        "type": "film",
+        "title": "Der Wald vor lauter Bäumen"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 32,
+        "end": 33
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q20_U01",
@@ -1650,13 +1818,13 @@
       "component": "02",
       "question_number": "20",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Die fetten Jahre sind vorbei (Hans Weingartner) EITHER (a) Analysieren Sie die moralischen Prinzipien der…",
+      "preview_text": "Die fetten Jahre sind vorbei",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1666,7 +1834,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "20",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1676,10 +1846,10 @@
           {
             "page": 10,
             "bbox": [
-              0.0521497,
-              0.5202202,
-              0.9478503,
-              0.7225949
+              0.046,
+              0.534696,
+              0.956,
+              0.742398
             ]
           }
         ],
@@ -1687,26 +1857,39 @@
           {
             "page": 33,
             "bbox": [
-              0.020161290322580645,
-              0.2890948308627897,
-              0.9798387096774194,
-              0.8543365640440896
+              0.047,
+              0.28585,
+              0.955,
+              0.766059
             ]
           },
           {
             "page": 34,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.6016185860889396
+              0.047,
+              0.078039,
+              0.955,
+              0.558248
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-20",
+        "type": "film",
+        "title": "Die fetten Jahre sind vorbei"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 33,
+        "end": 34
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q21_U01",
@@ -1728,13 +1911,13 @@
       "component": "02",
       "question_number": "21",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Die Welle (Dennis Gansel) EITHER (a) Untersuchen Sie die Wirkung der Musik auf die soziale und politische…",
+      "preview_text": "Die Welle",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1744,7 +1927,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "21",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1754,10 +1939,10 @@
           {
             "page": 11,
             "bbox": [
-              0.052149718774972424,
-              0.05868684361934291,
-              0.9478502812250276,
-              0.30003349718389954
+              0.046,
+              0.064667,
+              0.956,
+              0.289004
             ]
           }
         ],
@@ -1765,26 +1950,39 @@
           {
             "page": 34,
             "bbox": [
-              0.020161290322580645,
-              0.5921164956290383,
-              0.9798387096774194,
-              0.8875902698593691
+              0.047,
+              0.588872,
+              0.955,
+              0.891117
             ]
           },
           {
             "page": 35,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.7380731660965413
+              0.047,
+              0.078315,
+              0.955,
+              0.694709
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-21",
+        "type": "film",
+        "title": "Die Welle"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 34,
+        "end": 35
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q22_U01",
@@ -1806,13 +2004,13 @@
       "component": "02",
       "question_number": "22",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Good Bye, Lenin! (Wolfgang Becker) EITHER (a) Untersuchen Sie die Idee von Parallelwelten im Film. OR (b)…",
+      "preview_text": "Good Bye, Lenin!",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1822,7 +2020,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "22",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1832,10 +2032,10 @@
           {
             "page": 11,
             "bbox": [
-              0.052149718774972424,
-              0.30003349718389954,
-              0.9478502812250276,
-              0.5046356318781905
+              0.046,
+              0.299681,
+              0.956,
+              0.507384
             ]
           }
         ],
@@ -1843,26 +2043,39 @@
           {
             "page": 36,
             "bbox": [
-              0.020161290322580645,
-              0.08128411250475101,
-              0.9798387096774194,
-              0.9163816039528696
+              0.047,
+              0.078039,
+              0.955,
+              0.919686
             ]
           },
           {
             "page": 37,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.17402451539338643
+              0.047,
+              0.078315,
+              0.955,
+              0.148243
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-22",
+        "type": "film",
+        "title": "Good Bye, Lenin!"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 36,
+        "end": 37
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q23_U01",
@@ -1884,13 +2097,13 @@
       "component": "02",
       "question_number": "23",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Lola rennt (Tom Tykwer) EITHER (a) ‚Lolas Charakter ist genauso zweidimensional wie ihre Zeichentrickfigur.‘…",
+      "preview_text": "Lola rennt",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1900,7 +2113,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "23",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1910,10 +2125,10 @@
           {
             "page": 11,
             "bbox": [
-              0.0521497,
-              0.5046356,
-              0.9478503,
-              0.7396644
+              0.046,
+              0.518062,
+              0.956,
+              0.759032
             ]
           }
         ],
@@ -1921,26 +2136,39 @@
           {
             "page": 37,
             "bbox": [
-              0.020161290322580645,
-              0.16452242493348526,
-              0.9798387096774194,
-              0.8750475104522994
+              0.047,
+              0.161278,
+              0.955,
+              0.87832
             ]
           },
           {
             "page": 38,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.38753648802736607
+              0.047,
+              0.078315,
+              0.955,
+              0.38079
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-23",
+        "type": "film",
+        "title": "Lola rennt"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 37,
+        "end": 38
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q24_U01",
@@ -1962,13 +2190,13 @@
       "component": "02",
       "question_number": "24",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Nirgendwo in Afrika (Caroline Link) EITHER (a) ‚Walter verursacht seine eigenen Probleme.‘ Erklären Sie,…",
+      "preview_text": "Nirgendwo in Afrika",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -1978,7 +2206,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "24",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -1988,10 +2218,10 @@
           {
             "page": 12,
             "bbox": [
-              0.052149718774972424,
-              0.058687956482595366,
-              0.9478502812250276,
-              0.28444896019622007
+              0.046,
+              0.064667,
+              0.956,
+              0.27237
             ]
           }
         ],
@@ -1999,26 +2229,39 @@
           {
             "page": 38,
             "bbox": [
-              0.020161290322580645,
-              0.3780343975674649,
-              0.9798387096774194,
-              0.8899728240212846
+              0.047,
+              0.37479,
+              0.955,
+              0.819281
             ]
           },
           {
             "page": 39,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.5839446978335233
+              0.047,
+              0.078039,
+              0.955,
+              0.558164
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-24",
+        "type": "film",
+        "title": "Nirgendwo in Afrika"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 38,
+        "end": 39
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q25_U01",
@@ -2040,13 +2283,13 @@
       "component": "02",
       "question_number": "25",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Rosenstraße (Margarethe von Trotta) EITHER (a) Beurteilen Sie, inwieweit es in diesem Film um Liebe geht. OR…",
+      "preview_text": "Rosenstraße",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -2056,7 +2299,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "25",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -2066,10 +2311,10 @@
           {
             "page": 12,
             "bbox": [
-              0.052149718774972424,
-              0.28444896019622007,
-              0.9478502812250276,
-              0.48905109489051096
+              0.046,
+              0.283047,
+              0.956,
+              0.49075
             ]
           }
         ],
@@ -2077,26 +2322,39 @@
           {
             "page": 39,
             "bbox": [
-              0.020161290322580645,
-              0.5744426073736222,
-              0.9798387096774194,
-              0.8875902698593691
+              0.047,
+              0.571198,
+              0.955,
+              0.891117
             ]
           },
           {
             "page": 40,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.6847664386164957
+              0.047,
+              0.078315,
+              0.955,
+              0.641402
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-25",
+        "type": "film",
+        "title": "Rosenstraße"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 39,
+        "end": 40
+      }
     },
     {
       "question_id": "EDX_9GN0_2022_JUNE_02_Q26_U01",
@@ -2118,13 +2376,13 @@
       "component": "02",
       "question_number": "26",
       "marks": 50,
-      "estimated_minutes": 67,
+      "estimated_minutes": 65,
       "difficulty": "hard",
       "primary_spec_points": [
         "EDX_9GN0_FILM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Sophie Scholl – Die letzten Tage (Marc Rothemund) EITHER (a) Beurteilen Sie, wie effektiv die Atmosphäre von…",
+      "preview_text": "Sophie Scholl – Die letzten Tage",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -2134,7 +2392,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "26",
-      "context": {},
+      "context": {
+        "shared_stem_html": "<p>Write 300–350 words in German. Answer either (a) or (b).</p>"
+      },
       "provenance": {
         "review_status": "machine_extracted",
         "reviewer_type": "script",
@@ -2144,10 +2404,10 @@
           {
             "page": 12,
             "bbox": [
-              0.0521497,
-              0.4890511,
-              0.9478503,
-              0.7062679
+              0.046,
+              0.501428,
+              0.956,
+              0.725764
             ]
           }
         ],
@@ -2155,35 +2415,48 @@
           {
             "page": 41,
             "bbox": [
-              0.020161290322580645,
-              0.08128411250475101,
-              0.9798387096774194,
-              0.9055492208285824
+              0.047,
+              0.078039,
+              0.955,
+              0.909499
             ]
           },
           {
             "page": 42,
             "bbox": [
-              0.020161290322580645,
-              0.08076658114785243,
-              0.9798387096774194,
-              0.898484226529836
+              0.047,
+              0.078315,
+              0.955,
+              0.148243
             ]
           },
           {
             "page": 43,
             "bbox": [
-              0.020161290322580645,
-              0.08428886354998098,
-              0.9798387096774194,
-              0.9190475104522995
+              0.047,
+              0.866692,
+              0.955,
+              0.8961
             ]
           }
         ],
         "topic_basis": "paper section",
-        "difficulty_basis": "position in paper and tariff (estimate)"
+        "difficulty_basis": "position in paper and tariff (estimate)",
+        "question_source_sha256": "1bd97fd6e81999a2731d8aa34b0412d9cf742941e04b1ad112478c093495587e",
+        "scheme_source_sha256": "346a0c0602c4e7e27ddee5f76fe6ee4fa77a27d73a539844a3f21bea69651ead"
       },
-      "question_type": "extended_response"
+      "question_type": "extended_response",
+      "section": "Section C",
+      "work": {
+        "id": "9GN0-film-26",
+        "type": "film",
+        "title": "Sophie Scholl – Die letzten Tage"
+      },
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 41,
+        "end": 43
+      }
     }
   ]
 }
