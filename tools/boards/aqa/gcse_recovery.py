@@ -47,13 +47,13 @@ def read_region(doc, row):
     return page.get_text('text', clip=rect)
 
 
-def check_row(pid, label, spec, qp, ms):
+def check_row(pid, label, spec, qp, ms, *, outlined=False):
     question = ' '.join(' '.join(read_region(qp, x) for x in spec['q']).split())
     scheme = ' '.join(' '.join(read_region(ms, x) for x in spec['s']).split())
     context = ' '.join(' '.join(read_region(qp, x) for x in spec.get('c', [])).split())
     if not scheme or not spec['topics']:
         raise ValueError(f'{pid} {label}: missing scheme or topic')
-    if not spec.get('outlined'):
+    if not outlined:
         tariffs = [int(x) for x in re.findall(r'\[\s*(\d+)\s*marks?\s*\]', question, re.I)]
         if tariffs != [spec['marks']] or re.search(r'\[\s*\d+\s*marks?\s*\]', context, re.I):
             raise ValueError(f'{pid} {label}: printed tariff mismatch {tariffs}')
@@ -75,6 +75,10 @@ def build(paper, slug, leaves, qp, ms):
     review = REVIEW[pid]
     check_pdf(qp, review['qp'])
     check_pdf(ms, review['ms'])
+    outlined = review.get('outlined', False)
+    if outlined:
+        from tools.boards.aqa.outlined_chemistry import verify
+        verify(qp, review['qp'], review['parts'])
     if pid.startswith('AQA_8461_2025_'):
         pilot = json.loads((ROOT / 'tools/aqagcsebiojune25/pilot.json').read_bytes())
         form = pilot['forms'][paper['paper_code']]
@@ -98,7 +102,7 @@ def build(paper, slug, leaves, qp, ms):
         return prefix + name
 
     for label, spec in sorted(review['parts'].items(), key=lambda pair: order(pair[0])):
-        check_row(pid, label, spec, qp, ms)
+        check_row(pid, label, spec, qp, ms, outlined=outlined)
         parent = label.split('.')[0]
         marks, codes = spec['marks'], spec['topics']
         points = [leaves[code] for code in codes]
@@ -248,7 +252,30 @@ def replay(pid, cache, *, write=False, check=False):
                     raise ValueError(f'{pid}: invalid existing crop {key}')
                 assets[key] = raw
         write_pack(slug, paper, questions, assets)
+    if review.get('outlined'):
+        register_pack(pid, sid, slug, check, write)
     return len(recovered), sum(q['marks'] for q in recovered), paper['coverage_status']
+
+
+def register_pack(pid, sid, slug, check, write):
+    """Make the previously resource-only paper reachable after a full rebuild."""
+    papers_path = ROOT / 'data/papers' / f'{sid}.json'
+    index_path = ROOT / 'data/packs/index.json'
+    papers = json.loads(papers_path.read_bytes())
+    entry = next(p for p in papers if p['paper_id'] == pid)
+    index = json.loads(index_path.read_bytes())
+    ref = {'file': f'{slug}/{pid}.json', 'subject_id': sid}
+    matched = [i for i in index['packs'] if i['file'] == ref['file']]
+    if matched and matched != [ref]:
+        raise ValueError(f'{pid}: duplicate or inconsistent catalogue reference')
+    if check and (not matched or entry.get('resources_only')):
+        raise ValueError(f'{pid}: unreachable paper')
+    if write:
+        if not matched:
+            index['packs'].append(ref)
+            write_json(index_path, index)
+        if entry.pop('resources_only', False):
+            write_json(papers_path, papers)
 
 
 def main():

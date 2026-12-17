@@ -103,3 +103,22 @@ test('split label glyphs do not lose parts, reuse answer areas or link an indepe
     assert.ok(has(label, 25, .09));
   }
 });
+
+test('June 2018 Chemistry 2F is selectable with the printed 58-part, 100-mark sequence', () => {
+  const pid = 'AQA_8462_2018_JUNE_2F';
+  const [entry] = read('papers/AQA_GCSE_CHEM_8462').filter(p => p.paper_id === pid);
+  assert.ok(entry && !entry.resources_only);
+  const {papers:[paper], questions} = read('packs/aqagcsechem/' + pid);
+  assert.equal(paper.available_marks, 100);
+  assert.equal(paper.tier, 'Foundation');
+  assert.equal(questions.length, 58);
+  assert.equal(questions.reduce((n, q) => n + q.marks, 0), 100);
+  const by = label => questions.find(q => q.part_label === label);
+  assert.deepEqual(by('07.4').depends_on_question_ids, [by('07.3').question_id]);
+  assert.equal(by('07.4').provenance.source_regions[0].page, 25);
+  assert.equal(by('07.4').provenance.context_regions.at(-1).page, 24);
+  const [grid] = by('06.4').provenance.scheme_regions;
+  assert.equal(grid.page, 12);
+  assert.ok(grid.bbox[3] > .758 && grid.bbox[3] < .765, 'include all guidance and stop before the parent total');
+  assert.equal(by('10.4').marks, 6);
+});
