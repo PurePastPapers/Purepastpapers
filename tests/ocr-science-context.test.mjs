@@ -38,6 +38,19 @@ test('only earlier OCR prompts appear as context, without altering saved test id
   assert.doesNotMatch(html, /_scheme\.webp/);
 });
 
+test('AQA Design and Technology supplies the earlier drawing without charging for naming its technique', () => {
+  const {get, attach} = example('aqagcsedt/AQA_8552_2023_JUNE_W');
+  attach();
+  const naming = get('26.1');
+  const completing = get('26.2');
+  assert.deepEqual(completing.depends_on_question_ids || [], []);
+  const [group] = earlierPromptGroups([completing]);
+  assert.deepEqual(group.items.map(item => item.url), [naming.content.question_image_url]);
+  assert.match(group.source, /^https:\/\/cdn\.sanity\.io\/files\/p28bar15\/green\/[a-f0-9]+\.pdf#page=22$/);
+  assert.deepEqual(earlierPromptGroups([naming, completing]), []);
+  assert.deepEqual(earlierPromptGroups([get('27')]), []);
+});
+
 test('contexts cannot cross paper, source digest, historical records or options', () => {
   for (const change of [
     p => { p.paper.choice_groups = [['a', 'b']]; },

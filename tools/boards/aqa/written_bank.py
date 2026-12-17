@@ -633,6 +633,9 @@ def build_paper(paper, sources, spec_points, subject, write):
     if code in ('8136', '8236'):
         from tools.boards.common import table_rows
         table_rows.apply('aqa-writing', pid, questions, assets if write else {}, qp, ms)
+    if code == '8552':
+        from tools.boards.common import table_rows
+        table_rows.apply(code, pid, questions, assets if write else {}, qp, ms)
     printed_context.apply(pid, questions)
     stimulus_review.apply(pk, questions)
     return {'paper': pk, 'questions': questions, 'assets': assets, 'slug': slug}, 'ok'

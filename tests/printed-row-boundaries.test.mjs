@@ -13,6 +13,30 @@ function part(bank, id) {
   return paper(bank, id.slice(0, id.lastIndexOf('_Q'))).find(q => q.question_id === id).provenance;
 }
 
+test('D&T keeps printed diagrams with the right task and includes image-only model answers', () => {
+  const tasks = key => paper('aqagcsedt', 'AQA_8552_' + key + '_W');
+  const parts = (key, name) => tasks(key).find(q => q.part_label === name).provenance;
+  for (const [key, name, page, bottom] of [
+    ['2020_NOVEMBER', '16.1', 11, .81], ['2021_NOVEMBER', '16.1', 10, .86],
+    ['2022_JUNE', '22.1', 22, .80], ['2023_JUNE', '17', 10, .73],
+    ['2024_JUNE', '14', 9, .86], ['2025_JUNE', '23.1', 18, .63],
+  ]) {
+    assert.ok(covers(parts(key, name).question_regions, page, .3, bottom), name);
+  }
+  for (const [key, name, page, bottom] of [
+    ['2020_NOVEMBER', '24.1', 33, .60], ['2021_NOVEMBER', '14.3', 9, .93],
+    ['2023_JUNE', '26.3', 28, .91], ['2024_JUNE', '23', 28, .77],
+    ['2025_JUNE', '23.2', 26, .32],
+  ]) {
+    assert.ok(covers(parts(key, name).scheme_regions, page, .2, bottom), name);
+  }
+  assert.equal(parts('2024_JUNE', '15.1').question_regions[0].page, 10);
+  assert.equal(parts('2022_JUNE', '14').scheme_regions[0].page, 9);
+  assert.equal(parts('2021_NOVEMBER', '13.2').scheme_regions.at(-1).page, 8);
+  const costs = tasks('2025_JUNE').filter(q => q.question_number === '24');
+  assert.deepEqual(costs[2].depends_on_question_ids, costs.slice(0, 2).map(q => q.question_id));
+});
+
 test('the AQA written import retains reviewed individual rows, links and signed crop bytes', () => {
   const register = read('tools/boards/common/table-aqa-writing.json');
   for (const [pid, {bank, units}] of Object.entries(register)) {
