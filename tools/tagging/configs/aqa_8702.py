@@ -1,5 +1,5 @@
 SUBJECT = 'AQA_GCSE_ENGLIT_8702'; STEM = 'AQA_8702'
-SOURCE_NOTE = 'AQA GCSE English Literature (8702): one point per set text, anthology cluster and unseen poetry; tagged by text titles, authors, characters and poem titles in the OCR text of each question (and its first part), Section C fixed as unseen poetry'
+SOURCE_NOTE = 'AQA GCSE English Literature (8702). Published tasks use the printed set text or anthology cluster and corresponding marking guidance for each sitting. Earlier choices remain searchable.'
 S = r'\s*'
 def w(*names):  # OCR text often drops spaces: allow optional whitespace between words
     return '|'.join(S.join(_n.split()) for _n in names)
@@ -32,6 +32,9 @@ SECTIONS = [{'code': 'EL', 'title': 'English Literature', 'components': None, 't
   ('AF', 'Animal Farm', w('Animal Farm', 'Orwell', 'Napoleon', 'Snowball', 'Boxer', 'Squealer')),
   ('NLMG', 'Never Let Me Go', w('Never Let Me Go', 'Ishiguro', 'Kathy', 'Ruth', 'Tommy', 'Hailsham')),
   ('AM', 'Anita and Me', w('Anita and Me', 'Syal', 'Meena', 'Anita')),
+  ('PH', 'Princess & The Hustler', w('Princess & The Hustler', 'Odimba')),
+  ('LT', 'Leave Taking', w('Leave Taking', 'Pinnock')),
+  ('MNL', 'My Name Is Leon', w('My Name Is Leon', 'Kit de Waal')),
   ('PE', 'Pigeon English', w('Pigeon English', 'Kelman', 'Harrison', 'Harri\b'))]},
  {'code': 'POE', 'title': 'Poetry', 'points': [
   ('LR', 'Poetry anthology: Love and relationships', w('When We Two Parted', "Love's Philosophy", "Porphyria", 'Sonnet 29', 'Neutral Tones', 'Letters from Yorkshire', "Farmer's Bride", 'Walking Away', 'Eden Rock', 'Follower', 'Mother, any distance', 'Before You Were Mine', 'Winter Swans', 'Singh Song', 'Climbing My Grandfather', 'Three Summers since', 'My father worked with a horse', 'We stood by a pond', "I'm ten years away", 'eighteen years ago', 'I think of thee')),

@@ -139,7 +139,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q01_P01_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -147,49 +147,62 @@
     "mark_scheme_sha256": "ac74591740795d636ee958491582c05bc8e689d38fe7a12300abe7d6846bdcd1",
     "question_regions": [
      {
-      "page": 3,
-      "bbox": [
-       0.0252,
-       0.20782,
-       0.9748,
-       0.47326
-      ]
-     },
-     {
       "page": 4,
       "bbox": [
-       0.0252,
-       0.16105,
-       0.9748,
-       0.84582
+       0.025,
+       0.055,
+       0.975,
+       0.838227
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 12,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11853,
-       0.9748,
-       0.77219
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 13,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08803,
-       0.9748,
-       0.11539
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 12,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Macbeth"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q01_P02",
@@ -210,7 +223,7 @@
    "series": "Sample",
    "component": "1",
    "question_number": "1",
-   "part_label": "1#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 7,
    "difficulty": "medium",
@@ -226,8 +239,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q01_P02_scheme.webp"
    },
-   "scheme_scope": "shared",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_SAMPLE_01_Q01_P01"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "c8a80894994a7e9fbaae6b56cd6e36b1a1e817b5c250f8d571e7b7536e12e81d",
@@ -236,38 +251,33 @@
      {
       "page": 4,
       "bbox": [
-       0.0252,
-       0.8358,
-       0.9748,
-       0.86079
+       0.025,
+       0.838227,
+       0.975,
+       0.856847
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 12,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.11853,
-       0.9748,
-       0.77219
-      ]
-     },
-     {
-      "page": 13,
-      "bbox": [
-       0.0252,
-       0.08803,
-       0.9748,
-       0.11539
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Macbeth",
+   "depends_on_question_ids": [
+    "AQA_8702_SAMPLE_01_Q01_P01"
+   ]
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q02_P03",
@@ -304,7 +314,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q02_P03_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -314,38 +324,60 @@
      {
       "page": 5,
       "bbox": [
-       0.0252,
-       0.13828,
-       0.9748,
-       0.73507
+       0.025,
+       0.055,
+       0.975,
+       0.727547
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 13,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.81218
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 14,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08688,
-       0.9748,
-       0.11425
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 13,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Romeo and Juliet"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q02_P04",
@@ -366,7 +398,7 @@
    "series": "Sample",
    "component": "1",
    "question_number": "2",
-   "part_label": "2#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 7,
    "difficulty": "medium",
@@ -382,8 +414,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q02_P04_scheme.webp"
    },
-   "scheme_scope": "shared",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_SAMPLE_01_Q02_P03"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "c8a80894994a7e9fbaae6b56cd6e36b1a1e817b5c250f8d571e7b7536e12e81d",
@@ -392,38 +426,33 @@
      {
       "page": 5,
       "bbox": [
-       0.0252,
-       0.72519,
-       0.9748,
-       0.75018
+       0.025,
+       0.727547,
+       0.975,
+       0.746239
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 13,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.81218
-      ]
-     },
-     {
-      "page": 14,
-      "bbox": [
-       0.0252,
-       0.08688,
-       0.9748,
-       0.11425
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Romeo and Juliet",
+   "depends_on_question_ids": [
+    "AQA_8702_SAMPLE_01_Q02_P03"
+   ]
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q03_P05",
@@ -460,7 +489,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q03_P05_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -470,38 +499,60 @@
      {
       "page": 6,
       "bbox": [
-       0.0252,
-       0.13828,
-       0.9748,
-       0.81061
+       0.025,
+       0.055,
+       0.975,
+       0.803233
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 14,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11767,
-       0.9748,
-       0.77215
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 15,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08803,
-       0.9748,
-       0.11539
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 14,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Tempest"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q03_P06",
@@ -522,7 +573,7 @@
    "series": "Sample",
    "component": "1",
    "question_number": "3",
-   "part_label": "3#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 7,
    "difficulty": "medium",
@@ -538,8 +589,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q03_P06_scheme.webp"
    },
-   "scheme_scope": "shared",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_SAMPLE_01_Q03_P05"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "c8a80894994a7e9fbaae6b56cd6e36b1a1e817b5c250f8d571e7b7536e12e81d",
@@ -548,38 +601,33 @@
      {
       "page": 6,
       "bbox": [
-       0.0252,
-       0.80102,
-       0.9748,
-       0.82601
+       0.025,
+       0.803233,
+       0.975,
+       0.822069
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 14,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.11767,
-       0.9748,
-       0.77215
-      ]
-     },
-     {
-      "page": 15,
-      "bbox": [
-       0.0252,
-       0.08803,
-       0.9748,
-       0.11539
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Tempest",
+   "depends_on_question_ids": [
+    "AQA_8702_SAMPLE_01_Q03_P05"
+   ]
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q04_P07",
@@ -616,7 +664,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q04_P07_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -626,38 +674,60 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.13828,
-       0.9748,
-       0.86848
+       0.025,
+       0.055,
+       0.975,
+       0.860879
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 15,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.73169
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 16,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08774,
-       0.9748,
-       0.11511
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 15,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Merchant of Venice"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q04_P08",
@@ -678,7 +748,7 @@
    "series": "Sample",
    "component": "1",
    "question_number": "4",
-   "part_label": "4#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 7,
    "difficulty": "medium",
@@ -694,8 +764,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q04_P08_scheme.webp"
    },
-   "scheme_scope": "shared",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_SAMPLE_01_Q04_P07"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "c8a80894994a7e9fbaae6b56cd6e36b1a1e817b5c250f8d571e7b7536e12e81d",
@@ -704,38 +776,33 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.85845,
-       0.9748,
-       0.88344
+       0.025,
+       0.860879,
+       0.975,
+       0.879499
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 15,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.73169
-      ]
-     },
-     {
-      "page": 16,
-      "bbox": [
-       0.0252,
-       0.08774,
-       0.9748,
-       0.11511
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Merchant of Venice",
+   "depends_on_question_ids": [
+    "AQA_8702_SAMPLE_01_Q04_P07"
+   ]
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q05_P09",
@@ -772,7 +839,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q05_P09_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -782,38 +849,60 @@
      {
       "page": 8,
       "bbox": [
-       0.0252,
-       0.13828,
-       0.9748,
-       0.88613
+       0.025,
+       0.055,
+       0.975,
+       0.878608
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 16,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11853,
-       0.9748,
-       0.8112
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 17,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08803,
-       0.9748,
-       0.1154
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 16,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Much Ado About Nothing"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q05_P10",
@@ -834,7 +923,7 @@
    "series": "Sample",
    "component": "1",
    "question_number": "5",
-   "part_label": "5#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 7,
    "difficulty": "medium",
@@ -850,8 +939,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q05_P10_scheme.webp"
    },
-   "scheme_scope": "shared",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_SAMPLE_01_Q05_P09"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "c8a80894994a7e9fbaae6b56cd6e36b1a1e817b5c250f8d571e7b7536e12e81d",
@@ -860,38 +951,33 @@
      {
       "page": 8,
       "bbox": [
-       0.0252,
-       0.87625,
-       0.9748,
-       0.90124
+       0.025,
+       0.878608,
+       0.975,
+       0.897301
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 16,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.11853,
-       0.9748,
-       0.8112
-      ]
-     },
-     {
-      "page": 17,
-      "bbox": [
-       0.0252,
-       0.08803,
-       0.9748,
-       0.1154
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Much Ado About Nothing",
+   "depends_on_question_ids": [
+    "AQA_8702_SAMPLE_01_Q05_P09"
+   ]
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q06_P11",
@@ -928,7 +1014,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q06_P11_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -938,38 +1024,60 @@
      {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.13871,
-       0.9748,
-       0.87346
+       0.025,
+       0.055,
+       0.975,
+       0.865858
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 17,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.77114
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 18,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.0876,
-       0.9748,
-       0.11497
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 17,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Julius Caesar"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q06_P12",
@@ -990,7 +1098,7 @@
    "series": "Sample",
    "component": "1",
    "question_number": "6",
-   "part_label": "6#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 7,
    "difficulty": "medium",
@@ -1006,8 +1114,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q06_P12_scheme.webp"
    },
-   "scheme_scope": "shared",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_SAMPLE_01_Q06_P11"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "c8a80894994a7e9fbaae6b56cd6e36b1a1e817b5c250f8d571e7b7536e12e81d",
@@ -1016,38 +1126,33 @@
      {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.86343,
-       0.9748,
-       0.88842
+       0.025,
+       0.865858,
+       0.975,
+       0.884479
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 17,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.77114
-      ]
-     },
-     {
-      "page": 18,
-      "bbox": [
-       0.0252,
-       0.0876,
-       0.9748,
-       0.11497
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Julius Caesar",
+   "depends_on_question_ids": [
+    "AQA_8702_SAMPLE_01_Q06_P11"
+   ]
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q07_P13",
@@ -1084,7 +1189,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q07_P13_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -1094,38 +1199,60 @@
      {
       "page": 10,
       "bbox": [
-       0.0252,
-       0.14537,
-       0.9748,
-       0.84866
+       0.025,
+       0.055,
+       0.975,
+       0.845723
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 18,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11853,
-       0.9748,
-       0.72353
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 19,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08788,
-       0.9748,
-       0.11525
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 18,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "Strange Case of Dr Jekyll and Mr Hyde"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q08_P14",
@@ -1162,7 +1289,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q08_P14_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -1172,38 +1299,60 @@
      {
       "page": 11,
       "bbox": [
-       0.0252,
-       0.15324,
-       0.9748,
-       0.7021
+       0.025,
+       0.055,
+       0.975,
+       0.699162
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 19,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.73852
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 20,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.0876,
-       0.9748,
-       0.11497
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 19,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "A Christmas Carol"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q09_P15",
@@ -1240,7 +1389,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q09_P15_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -1250,38 +1399,60 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.13871,
-       0.9748,
-       0.83925
+       0.025,
+       0.055,
+       0.975,
+       0.836311
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 20,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11853,
-       0.9748,
-       0.73776
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 21,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08788,
-       0.9748,
-       0.11525
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 20,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "Great Expectations"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q10_P16",
@@ -1318,7 +1489,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q10_P16_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -1328,38 +1499,60 @@
      {
       "page": 13,
       "bbox": [
-       0.0252,
-       0.13828,
-       0.9748,
-       0.87973
+       0.025,
+       0.055,
+       0.975,
+       0.876795
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 21,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.74904
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 22,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.0876,
-       0.9748,
-       0.11497
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 21,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "Jane Eyre"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q11_P17",
@@ -1396,7 +1589,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q11_P17_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -1406,38 +1599,60 @@
      {
       "page": 14,
       "bbox": [
-       0.0252,
-       0.13828,
-       0.9748,
-       0.83582
+       0.025,
+       0.055,
+       0.975,
+       0.832881
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 22,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11853,
-       0.9748,
-       0.76717
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 23,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08788,
-       0.9748,
-       0.11525
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 22,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "Frankenstein"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q12_P18",
@@ -1474,7 +1689,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q12_P18_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -1484,38 +1699,60 @@
      {
       "page": 15,
       "bbox": [
-       0.0252,
-       0.13828,
-       0.9748,
-       0.85792
+       0.025,
+       0.055,
+       0.975,
+       0.854984
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 23,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11882,
-       0.9748,
-       0.72172
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 24,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.08674,
-       0.9748,
-       0.11411
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 23,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "Pride and Prejudice"
   },
   {
    "question_id": "AQA_8702_SAMPLE_01_Q13_P19",
@@ -1552,7 +1789,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_SAMPLE_01/Q13_P19_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "aqa-written-bank-v1",
@@ -1562,39 +1799,61 @@
      {
       "page": 16,
       "bbox": [
-       0.0252,
-       0.09363,
-       0.9748,
-       0.86349
+       0.025,
+       0.055,
+       0.975,
+       0.860552
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 24,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.11767,
-       0.9748,
-       0.78215
-      ]
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
      },
      {
-      "page": 25,
+      "page": 10,
       "bbox": [
-       0.0252,
-       0.87725,
-       0.9748,
-       0.96437
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "rotate_clockwise": 90
+     },
+     {
+      "page": 24,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "The Sign of Four"
   }
  ],
- "build_signature": "4a8bc69a955f0ceb2c6461c41653966fe8261b13d15d0843e319ae82b4853dfc"
+ "build_signature": "2d1c83eace70645bef977117fd32ccd1bf45455c686d933628275d73596d2568"
 }

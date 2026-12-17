@@ -504,7 +504,9 @@ def render(pdf_path, regions, scale=1.6):
     for r in regions:
         im = doc[r['page'] - 1].render(scale=scale).to_pil().convert('L')
         l, t, rr, b = r['bbox']
-        pieces.append(im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height))))
+        piece = im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height)))
+        # The 8702/1 specimen prints its landscape level grids sideways.
+        pieces.append(piece.transpose(Image.Transpose.ROTATE_270) if r.get('rotate_clockwise') == 90 else piece)
     canvas = Image.new('L', (max(p.width for p in pieces), sum(p.height for p in pieces) + 12 * (len(pieces) - 1)), 255)
     y = 0
     for p in pieces:
@@ -536,10 +538,17 @@ def build_paper(paper, sources, spec_points, subject, write):
     got = choices(units, sections, paper['total_marks'])
     if got is None:
         return None, f"marks {sum(u['marks'] for u in units)} do not reconcile to {paper['total_marks']}"
-    try:
-        schemes = extract_scheme(ms, units, maths)
-    except Exception as e:  # noqa: BLE001
-        return None, f'mark scheme unreadable: {e}'
+    literature = None
+    if code == '8702':
+        sys.path.insert(0, str(REPO))
+        from tools.boards.aqa import literature_review as literature
+    if literature and paper['paper_id'] in literature.REVIEW:
+        schemes = literature.reviewed_schemes(paper['paper_id'], qp, ms, units)
+    else:
+        try:
+            schemes = extract_scheme(ms, units, maths)
+        except Exception as e:  # noqa: BLE001
+            return None, f'mark scheme unreadable: {e}'
     if not schemes:
         return None, 'mark scheme labels not found'
     if any(not schemes.get(u['label'], (None, []))[1] for u in units):
@@ -590,6 +599,8 @@ def build_paper(paper, sources, spec_points, subject, write):
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions],
                'choice_groups': [[[ids[l] for l in opt] for opt in g] for g in groups], 'choice_choose': choose})
     pk.pop('catalogue_verified', None)
+    if literature and pid in literature.REVIEW:
+        literature.apply(pk, questions)
     if code == '8382' and write:
         sys.path.insert(0, str(REPO))
         from tools.boards.aqa import statistics_review

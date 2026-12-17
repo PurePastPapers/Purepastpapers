@@ -79,6 +79,8 @@ def main():
     changed = 0
     for pack in sorted(glob.glob(str(ROOT / 'data/packs/aqagcseenglit/AQA_8702_*.json'))):
         d = json.loads(Path(pack).read_text())
+        if all(q.get('provenance', {}).get('extraction_version') == '8702-essay-grids-1' for q in d['questions']):
+            continue  # The imported anthology pages already follow the verified PDF boundaries.
         pid = d['questions'][0]['paper_id']
         cpath = ROOT / f'data/aqagcseenglit-assets/{pid}.json'
         catalogue = json.loads(cpath.read_text()); cat = catalogue['assets']

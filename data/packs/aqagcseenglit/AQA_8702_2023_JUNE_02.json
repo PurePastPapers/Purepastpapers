@@ -219,7 +219,7 @@
    "estimated_minutes": 42,
    "difficulty": "hard",
    "primary_spec_points": [
-    "AQA_8702_EL_LOF"
+    "AQA_8702_EL_AIC"
    ],
    "crossover_spec_points": [],
    "include_in_custom_pool": true,
@@ -238,49 +238,59 @@
     "mark_scheme_sha256": "08d663b31c2d6c8c46f2db449a5a8fc60a1c95038d232a9068ce7600589ec270",
     "question_regions": [
      {
-      "page": 3,
-      "bbox": [
-       0.0252,
-       0.12404,
-       0.9748,
-       0.57945
-      ]
-     },
-     {
       "page": 4,
       "bbox": [
-       0.0252,
-       0.16665,
-       0.9748,
-       0.35641
+       0.025,
+       0.055,
+       0.975,
+       0.348865
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 11,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.16532,
-       0.9748,
-       0.78175
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 12,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "An Inspector Calls"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q01_P02",
@@ -301,12 +311,12 @@
    "series": "June",
    "component": "2",
    "question_number": "1",
-   "part_label": "1#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
    "primary_spec_points": [
-    "AQA_8702_EL_LOF"
+    "AQA_8702_EL_AIC"
    ],
    "crossover_spec_points": [],
    "include_in_custom_pool": true,
@@ -317,8 +327,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q01_P02_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q01_P01"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -327,38 +339,33 @@
      {
       "page": 4,
       "bbox": [
-       0.0252,
-       0.34696,
-       0.9748,
-       0.37187
+       0.025,
+       0.348865,
+       0.975,
+       0.367936
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 11,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.16532,
-       0.9748,
-       0.78175
-      ]
-     },
-     {
-      "page": 12,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "An Inspector Calls",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q01_P01"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q02_P03",
@@ -405,38 +412,66 @@
      {
       "page": 4,
       "bbox": [
-       0.0252,
-       0.42599,
-       0.9748,
-       0.58261
+       0.025,
+       0.160958,
+       0.975,
+       0.191633
+      ]
+     },
+     {
+      "page": 4,
+      "bbox": [
+       0.025,
+       0.416258,
+       0.975,
+       0.575027
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 12,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72894
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 13,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 12,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "An Inspector Calls"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q02_P04",
@@ -457,7 +492,7 @@
    "series": "June",
    "component": "2",
    "question_number": "2",
-   "part_label": "2#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -473,8 +508,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q02_P04_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q02_P03"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -483,38 +520,33 @@
      {
       "page": 4,
       "bbox": [
-       0.0252,
-       0.57308,
-       0.9748,
-       0.598
+       0.025,
+       0.575027,
+       0.975,
+       0.594062
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 12,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72894
-      ]
-     },
-     {
-      "page": 13,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "An Inspector Calls",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q02_P03"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q03_P05",
@@ -561,38 +593,57 @@
      {
       "page": 5,
       "bbox": [
-       0.0252,
-       0.14363,
-       0.9748,
-       0.30025
+       0.025,
+       0.055,
+       0.975,
+       0.292673
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 13,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72894
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 14,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 13,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Blood Brothers"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q03_P06",
@@ -613,7 +664,7 @@
    "series": "June",
    "component": "2",
    "question_number": "3",
-   "part_label": "3#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -629,8 +680,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q03_P06_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q03_P05"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -639,38 +692,33 @@
      {
       "page": 5,
       "bbox": [
-       0.0252,
-       0.29073,
-       0.9748,
-       0.31565
+       0.025,
+       0.292673,
+       0.975,
+       0.311707
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 13,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72894
-      ]
-     },
-     {
-      "page": 14,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Blood Brothers",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q03_P05"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q04_P07",
@@ -717,38 +765,66 @@
      {
       "page": 5,
       "bbox": [
-       0.0252,
-       0.36983,
-       0.9748,
-       0.49595
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 5,
+      "bbox": [
+       0.025,
+       0.36003,
+       0.975,
+       0.488403
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 14,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 15,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 14,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Blood Brothers"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q04_P08",
@@ -769,7 +845,7 @@
    "series": "June",
    "component": "2",
    "question_number": "4",
-   "part_label": "4#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -785,8 +861,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q04_P08_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q04_P07"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -795,38 +873,33 @@
      {
       "page": 5,
       "bbox": [
-       0.0252,
-       0.48649,
-       0.9748,
-       0.51141
+       0.025,
+       0.488403,
+       0.975,
+       0.507474
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 14,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
-      ]
-     },
-     {
-      "page": 15,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Blood Brothers",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q04_P07"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q05_P09",
@@ -873,38 +946,57 @@
      {
       "page": 6,
       "bbox": [
-       0.0252,
-       0.14363,
-       0.9748,
-       0.28522
+       0.025,
+       0.055,
+       0.975,
+       0.277636
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 15,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72894
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 16,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 15,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The History Boys"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q05_P10",
@@ -925,7 +1017,7 @@
    "series": "June",
    "component": "2",
    "question_number": "5",
-   "part_label": "5#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -941,8 +1033,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q05_P10_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q05_P09"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -951,38 +1045,33 @@
      {
       "page": 6,
       "bbox": [
-       0.0252,
-       0.27569,
-       0.9748,
-       0.30061
+       0.025,
+       0.277636,
+       0.975,
+       0.29667
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 15,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72894
-      ]
-     },
-     {
-      "page": 16,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The History Boys",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q05_P09"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q06_P11",
@@ -1029,38 +1118,66 @@
      {
       "page": 6,
       "bbox": [
-       0.0252,
-       0.35479,
-       0.9748,
-       0.49595
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 6,
+      "bbox": [
+       0.025,
+       0.344993,
+       0.975,
+       0.488403
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 16,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71347
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 17,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 16,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The History Boys"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q06_P12",
@@ -1081,7 +1198,7 @@
    "series": "June",
    "component": "2",
    "question_number": "6",
-   "part_label": "6#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -1097,8 +1214,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q06_P12_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q06_P11"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -1107,38 +1226,33 @@
      {
       "page": 6,
       "bbox": [
-       0.0252,
-       0.48649,
-       0.9748,
-       0.51141
+       0.025,
+       0.488403,
+       0.975,
+       0.507474
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 16,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71347
-      ]
-     },
-     {
-      "page": 17,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The History Boys",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q06_P11"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q07_P13",
@@ -1185,38 +1299,57 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.14363,
-       0.9748,
-       0.26975
+       0.025,
+       0.055,
+       0.975,
+       0.262207
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 17,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71347
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 18,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 17,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "DNA"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q07_P14",
@@ -1237,7 +1370,7 @@
    "series": "June",
    "component": "2",
    "question_number": "7",
-   "part_label": "7#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -1253,8 +1386,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q07_P14_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q07_P13"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -1263,38 +1398,33 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.2603,
-       0.9748,
-       0.28522
+       0.025,
+       0.262207,
+       0.975,
+       0.281277
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 17,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71347
-      ]
-     },
-     {
-      "page": 18,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "DNA",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q07_P13"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q08_P15",
@@ -1341,38 +1471,66 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.33933,
-       0.9748,
-       0.46545
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 7,
+      "bbox": [
+       0.025,
+       0.329599,
+       0.975,
+       0.457901
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 18,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71347
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 19,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 18,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "DNA"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q08_P16",
@@ -1393,7 +1551,7 @@
    "series": "June",
    "component": "2",
    "question_number": "8",
-   "part_label": "8#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -1409,8 +1567,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q08_P16_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q08_P15"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -1419,38 +1579,33 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.45599,
-       0.9748,
-       0.48091
+       0.025,
+       0.457901,
+       0.975,
+       0.476972
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 18,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71347
-      ]
-     },
-     {
-      "page": 19,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "DNA",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q08_P15"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q09_P17",
@@ -1497,38 +1652,57 @@
      {
       "page": 8,
       "bbox": [
-       0.0252,
-       0.07957,
-       0.9748,
-       0.28393
+       0.025,
+       0.055,
+       0.975,
+       0.276389
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 19,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72808
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 20,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 19,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Curious Incident of the Dog in the Night-Time"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q09_P18",
@@ -1549,7 +1723,7 @@
    "series": "June",
    "component": "2",
    "question_number": "9",
-   "part_label": "9#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -1565,8 +1739,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q09_P18_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q09_P17"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -1575,38 +1751,33 @@
      {
       "page": 8,
       "bbox": [
-       0.0252,
-       0.27448,
-       0.9748,
-       0.2994
+       0.025,
+       0.276389,
+       0.975,
+       0.295458
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 19,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72808
-      ]
-     },
-     {
-      "page": 20,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Curious Incident of the Dog in the Night-Time",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q09_P17"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q10_P19",
@@ -1653,38 +1824,66 @@
      {
       "page": 8,
       "bbox": [
-       0.0252,
-       0.35299,
-       0.9748,
-       0.49431
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 8,
+      "bbox": [
+       0.025,
+       0.343781,
+       0.975,
+       0.486729
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 20,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72808
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 21,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 20,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Curious Incident of the Dog in the Night-Time"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q10_P20",
@@ -1705,7 +1904,7 @@
    "series": "June",
    "component": "2",
    "question_number": "10",
-   "part_label": "10#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -1721,8 +1920,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q10_P20_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q10_P19"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -1731,38 +1932,33 @@
      {
       "page": 8,
       "bbox": [
-       0.0252,
-       0.48478,
-       0.9748,
-       0.5097
+       0.025,
+       0.486729,
+       0.975,
+       0.505763
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 20,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72808
-      ]
-     },
-     {
-      "page": 21,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "The Curious Incident of the Dog in the Night-Time",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q10_P19"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q11_P21",
@@ -1809,38 +2005,57 @@
      {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.07957,
-       0.9748,
-       0.26932
+       0.025,
+       0.055,
+       0.975,
+       0.261779
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 21,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 22,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 21,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "A Taste of Honey"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q11_P22",
@@ -1861,7 +2076,7 @@
    "series": "June",
    "component": "2",
    "question_number": "11",
-   "part_label": "11#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -1877,8 +2092,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q11_P22_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q11_P21"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -1887,38 +2104,33 @@
      {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.25987,
-       0.9748,
-       0.28479
+       0.025,
+       0.261779,
+       0.975,
+       0.280849
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 21,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
-      ]
-     },
-     {
-      "page": 22,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "A Taste of Honey",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q11_P21"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q12_P23",
@@ -1965,38 +2177,66 @@
      {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.3389,
-       0.9748,
-       0.46466
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 9,
+      "bbox": [
+       0.025,
+       0.329172,
+       0.975,
+       0.457082
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 22,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.74398
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 23,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 22,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "A Taste of Honey"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q12_P24",
@@ -2017,7 +2257,7 @@
    "series": "June",
    "component": "2",
    "question_number": "12",
-   "part_label": "12#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -2033,8 +2273,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q12_P24_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q12_P23"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -2043,38 +2285,33 @@
      {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.45514,
-       0.9748,
-       0.48006
+       0.025,
+       0.457082,
+       0.975,
+       0.476117
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 22,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.74398
-      ]
-     },
-     {
-      "page": 23,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "A Taste of Honey",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q12_P23"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q13_P25",
@@ -2121,38 +2358,57 @@
      {
       "page": 10,
       "bbox": [
-       0.0252,
-       0.07957,
-       0.9748,
-       0.26932
+       0.025,
+       0.055,
+       0.975,
+       0.261779
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 23,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 24,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 23,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Lord of the Flies"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q13_P26",
@@ -2173,7 +2429,7 @@
    "series": "June",
    "component": "2",
    "question_number": "13",
-   "part_label": "13#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -2189,8 +2445,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q13_P26_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q13_P25"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -2199,38 +2457,33 @@
      {
       "page": 10,
       "bbox": [
-       0.0252,
-       0.25987,
-       0.9748,
-       0.28479
+       0.025,
+       0.261779,
+       0.975,
+       0.280849
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 23,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
-      ]
-     },
-     {
-      "page": 24,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Lord of the Flies",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q13_P25"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q14_P27",
@@ -2277,38 +2530,66 @@
      {
       "page": 10,
       "bbox": [
-       0.0252,
-       0.3389,
-       0.9748,
-       0.46466
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.025,
+       0.329172,
+       0.975,
+       0.457082
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 24,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 25,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 24,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Lord of the Flies"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q14_P28",
@@ -2329,7 +2610,7 @@
    "series": "June",
    "component": "2",
    "question_number": "14",
-   "part_label": "14#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -2345,8 +2626,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q14_P28_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q14_P27"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -2355,38 +2638,33 @@
      {
       "page": 10,
       "bbox": [
-       0.0252,
-       0.45514,
-       0.9748,
-       0.48006
+       0.025,
+       0.457082,
+       0.975,
+       0.476117
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 24,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
-      ]
-     },
-     {
-      "page": 25,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Lord of the Flies",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q14_P27"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q15_P29",
@@ -2433,38 +2711,57 @@
      {
       "page": 11,
       "bbox": [
-       0.0252,
-       0.14304,
-       0.9748,
-       0.28436
+       0.025,
+       0.055,
+       0.975,
+       0.276815
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 25,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.82073
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 26,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 25,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "AQA Anthology: Telling Tales"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q15_P30",
@@ -2485,7 +2782,7 @@
    "series": "June",
    "component": "2",
    "question_number": "15",
-   "part_label": "15#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -2501,8 +2798,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q15_P30_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q15_P29"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -2511,38 +2810,33 @@
      {
       "page": 11,
       "bbox": [
-       0.0252,
-       0.27491,
-       0.9748,
-       0.29982
+       0.025,
+       0.276815,
+       0.975,
+       0.295886
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 25,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.82073
-      ]
-     },
-     {
-      "page": 26,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "AQA Anthology: Telling Tales",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q15_P29"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q16_P31",
@@ -2589,38 +2883,66 @@
      {
       "page": 11,
       "bbox": [
-       0.0252,
-       0.35335,
-       0.9748,
-       0.49467
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0.025,
+       0.344209,
+       0.975,
+       0.48712
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 26,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.84418
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 27,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 26,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "AQA Anthology: Telling Tales"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q16_P32",
@@ -2641,7 +2963,7 @@
    "series": "June",
    "component": "2",
    "question_number": "16",
-   "part_label": "16#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -2657,8 +2979,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q16_P32_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q16_P31"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -2667,38 +2991,33 @@
      {
       "page": 11,
       "bbox": [
-       0.0252,
-       0.48521,
-       0.9748,
-       0.51013
+       0.025,
+       0.48712,
+       0.975,
+       0.506191
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 26,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.84418
-      ]
-     },
-     {
-      "page": 27,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "AQA Anthology: Telling Tales",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q16_P31"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q17_P33",
@@ -2745,38 +3064,57 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.14304,
-       0.9748,
-       0.26933
+       0.025,
+       0.055,
+       0.975,
+       0.26178
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 27,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 28,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 27,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Animal Farm"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q17_P34",
@@ -2797,7 +3135,7 @@
    "series": "June",
    "component": "2",
    "question_number": "17",
-   "part_label": "17#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -2813,8 +3151,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q17_P34_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q17_P33"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -2823,38 +3163,33 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.25987,
-       0.9748,
-       0.28479
+       0.025,
+       0.26178,
+       0.975,
+       0.280849
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 27,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
-      ]
-     },
-     {
-      "page": 28,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Animal Farm",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q17_P33"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q18_P35",
@@ -2901,38 +3236,66 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.3389,
-       0.9748,
-       0.4797
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 12,
+      "bbox": [
+       0.025,
+       0.329172,
+       0.975,
+       0.47212
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 28,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.75901
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 29,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 28,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Animal Farm"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q18_P36",
@@ -2953,7 +3316,7 @@
    "series": "June",
    "component": "2",
    "question_number": "18",
-   "part_label": "18#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -2969,8 +3332,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q18_P36_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q18_P35"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -2979,38 +3344,33 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.47017,
-       0.9748,
-       0.49509
+       0.025,
+       0.47212,
+       0.975,
+       0.491154
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 28,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.75901
-      ]
-     },
-     {
-      "page": 29,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Animal Farm",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q18_P35"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q19_P37",
@@ -3057,38 +3417,57 @@
      {
       "page": 13,
       "bbox": [
-       0.0252,
-       0.07957,
-       0.9748,
-       0.26932
+       0.025,
+       0.055,
+       0.975,
+       0.261779
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 29,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72851
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 30,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 29,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Never Let Me Go"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q19_P38",
@@ -3109,7 +3488,7 @@
    "series": "June",
    "component": "2",
    "question_number": "19",
-   "part_label": "19#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -3125,8 +3504,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q19_P38_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q19_P37"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -3135,38 +3516,33 @@
      {
       "page": 13,
       "bbox": [
-       0.0252,
-       0.25987,
-       0.9748,
-       0.28479
+       0.025,
+       0.261779,
+       0.975,
+       0.280849
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 29,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72851
-      ]
-     },
-     {
-      "page": 30,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Never Let Me Go",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q19_P37"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q20_P39",
@@ -3213,38 +3589,66 @@
      {
       "page": 13,
       "bbox": [
-       0.0252,
-       0.3389,
-       0.9748,
-       0.4797
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 13,
+      "bbox": [
+       0.025,
+       0.329172,
+       0.975,
+       0.47212
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 30,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 31,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 30,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Never Let Me Go"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q20_P40",
@@ -3265,7 +3669,7 @@
    "series": "June",
    "component": "2",
    "question_number": "20",
-   "part_label": "20#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -3281,8 +3685,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q20_P40_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q20_P39"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -3291,38 +3697,33 @@
      {
       "page": 13,
       "bbox": [
-       0.0252,
-       0.47017,
-       0.9748,
-       0.49509
+       0.025,
+       0.47212,
+       0.975,
+       0.491154
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 30,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
-      ]
-     },
-     {
-      "page": 31,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Never Let Me Go",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q20_P39"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q21_P41",
@@ -3369,38 +3770,57 @@
      {
       "page": 14,
       "bbox": [
-       0.0252,
-       0.14304,
-       0.9748,
-       0.28436
+       0.025,
+       0.055,
+       0.975,
+       0.276815
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 31,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 32,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 31,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Anita and Me"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q21_P42",
@@ -3421,7 +3841,7 @@
    "series": "June",
    "component": "2",
    "question_number": "21",
-   "part_label": "21#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -3437,8 +3857,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q21_P42_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q21_P41"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -3447,38 +3869,33 @@
      {
       "page": 14,
       "bbox": [
-       0.0252,
-       0.27491,
-       0.9748,
-       0.29982
+       0.025,
+       0.276815,
+       0.975,
+       0.295886
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 31,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.7206
-      ]
-     },
-     {
-      "page": 32,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Anita and Me",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q21_P41"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q22_P43",
@@ -3525,38 +3942,66 @@
      {
       "page": 14,
       "bbox": [
-       0.0252,
-       0.35335,
-       0.9748,
-       0.49467
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 14,
+      "bbox": [
+       0.025,
+       0.344209,
+       0.975,
+       0.48712
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 32,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72851
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 33,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 32,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Anita and Me"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q22_P44",
@@ -3577,7 +4022,7 @@
    "series": "June",
    "component": "2",
    "question_number": "22",
-   "part_label": "22#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -3593,8 +4038,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q22_P44_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q22_P43"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -3603,38 +4050,33 @@
      {
       "page": 14,
       "bbox": [
-       0.0252,
-       0.48521,
-       0.9748,
-       0.51013
+       0.025,
+       0.48712,
+       0.975,
+       0.506191
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 32,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.72851
-      ]
-     },
-     {
-      "page": 33,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Anita and Me",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q22_P43"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q23_P45",
@@ -3681,38 +4123,57 @@
      {
       "page": 15,
       "bbox": [
-       0.0252,
-       0.14304,
-       0.9748,
-       0.28436
+       0.025,
+       0.055,
+       0.975,
+       0.276815
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 33,
+      "page": 8,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 34,
+      "page": 9,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 33,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Pigeon English"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q23_P46",
@@ -3733,7 +4194,7 @@
    "series": "June",
    "component": "2",
    "question_number": "23",
-   "part_label": "23#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -3749,8 +4210,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q23_P46_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q23_P45"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -3759,38 +4222,33 @@
      {
       "page": 15,
       "bbox": [
-       0.0252,
-       0.27491,
-       0.9748,
-       0.29982
+       0.025,
+       0.276815,
+       0.975,
+       0.295886
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 33,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
-      ]
-     },
-     {
-      "page": 34,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Pigeon English",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q23_P45"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q24_P47",
@@ -3837,65 +4295,66 @@
      {
       "page": 15,
       "bbox": [
-       0.0252,
-       0.35335,
-       0.9748,
-       0.4797
+       0.025,
+       0.073871,
+       0.975,
+       0.104547
+      ]
+     },
+     {
+      "page": 15,
+      "bbox": [
+       0.025,
+       0.344209,
+       0.975,
+       0.47212
       ]
      }
     ],
     "scheme_regions": [
      {
+      "page": 8,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 9,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 10,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
       "page": 34,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
-      ]
-     },
-     {
-      "page": 35,
-      "bbox": [
-       0.01782,
-       0.12183,
-       0.98218,
-       0.86046
-      ]
-     },
-     {
-      "page": 36,
-      "bbox": [
-       0.01782,
-       0.15241,
-       0.98218,
-       0.789
-      ]
-     },
-     {
-      "page": 37,
-      "bbox": [
-       0.01782,
-       0.15121,
-       0.98218,
-       0.79942
-      ]
-     },
-     {
-      "page": 38,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.16233
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Pigeon English"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q24_P48",
@@ -3916,7 +4375,7 @@
    "series": "June",
    "component": "2",
    "question_number": "24",
-   "part_label": "24#1",
+   "part_label": "AO4",
    "marks": 4,
    "estimated_minutes": 6,
    "difficulty": "medium",
@@ -3932,8 +4391,10 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q24_P48_scheme.webp"
    },
-   "scheme_scope": "question",
-   "context": {},
+   "scheme_scope": "part",
+   "context": {
+    "spag_for_question_id": "AQA_8702_2023_JUNE_02_Q24_P47"
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
@@ -3942,65 +4403,33 @@
      {
       "page": 15,
       "bbox": [
-       0.0252,
-       0.47017,
-       0.9748,
-       0.49509
+       0.025,
+       0.47212,
+       0.975,
+       0.491154
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 34,
+      "page": 7,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.71312
-      ]
-     },
-     {
-      "page": 35,
-      "bbox": [
-       0.01782,
-       0.12183,
-       0.98218,
-       0.86046
-      ]
-     },
-     {
-      "page": 36,
-      "bbox": [
-       0.01782,
-       0.15241,
-       0.98218,
-       0.789
-      ]
-     },
-     {
-      "page": 37,
-      "bbox": [
-       0.01782,
-       0.15121,
-       0.98218,
-       0.79942
-      ]
-     },
-     {
-      "page": 38,
-      "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.16233
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section A"
+   "section": "Section A",
+   "study_option": "Pigeon English",
+   "depends_on_question_ids": [
+    "AQA_8702_2023_JUNE_02_Q24_P47"
+   ]
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q25_P49",
@@ -4047,47 +4476,66 @@
      {
       "page": 16,
       "bbox": [
-       0.0252,
-       0.16751,
-       0.9748,
-       0.66732
+       0.025,
+       0.055,
+       0.975,
+       0.664379
       ]
      },
      {
       "page": 17,
       "bbox": [
-       0.0252,
-       0.08007,
-       0.9748,
-       0.13634
+       0.025,
+       0.055,
+       0.975,
+       0.57038
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 38,
+      "page": 35,
       "bbox": [
-       0.0252,
-       0.16532,
-       0.9748,
-       0.84432
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      },
      {
-      "page": 39,
+      "page": 36,
       "bbox": [
-       0.0252,
-       0.10482,
-       0.9748,
-       0.13211
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 37,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 38,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "Poetry anthology: Love and relationships"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q26_P50",
@@ -4132,85 +4580,77 @@
     "mark_scheme_sha256": "08d663b31c2d6c8c46f2db449a5a8fc60a1c95038d232a9068ce7600589ec270",
     "question_regions": [
      {
-      "page": 17,
-      "bbox": [
-       0.0252,
-       0.17981,
-       0.9748,
-       0.57332
-      ]
-     },
-     {
       "page": 19,
       "bbox": [
-       0.0252,
-       0.11085,
-       0.9748,
-       0.54895
+       0.025,
+       0.055,
+       0.975,
+       0.546007
       ]
      },
      {
       "page": 20,
       "bbox": [
-       0.0252,
-       0.08125,
-       0.9748,
-       0.13734
+       0.025,
+       0.055,
+       0.975,
+       0.897632
+      ]
+     },
+     {
+      "page": 21,
+      "bbox": [
+       0.025,
+       0.055,
+       0.975,
+       0.305058
       ]
      }
     ],
     "scheme_regions": [
      {
+      "page": 35,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 36,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 37,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
       "page": 39,
       "bbox": [
-       0.0252,
-       0.13503,
-       0.9748,
-       0.76778
-      ]
-     },
-     {
-      "page": 40,
-      "bbox": [
-       0.01782,
-       0.12133,
-       0.98218,
-       0.81077
-      ]
-     },
-     {
-      "page": 41,
-      "bbox": [
-       0.01782,
-       0.15121,
-       0.98218,
-       0.75685
-      ]
-     },
-     {
-      "page": 42,
-      "bbox": [
-       0.01782,
-       0.15121,
-       0.98218,
-       0.75578
-      ]
-     },
-     {
-      "page": 43,
-      "bbox": [
-       0.0252,
-       0.1051,
-       0.9748,
-       0.54593
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "cluster named in the question",
-    "tag_confidence": 0.95
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section B"
+   "section": "Section B",
+   "study_option": "Poetry anthology: Power and conflict"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q27_P51",
@@ -4239,7 +4679,7 @@
     "AQA_8702_EL_UN"
    ],
    "crossover_spec_points": [],
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "content": {
     "question_html": "",
@@ -4248,56 +4688,68 @@
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q27_P51_scheme.webp"
    },
    "scheme_scope": "question",
-   "context": {},
+   "context": {
+    "required_stimulus_unavailable": "Question 27.1 needs a poem omitted from AQA’s public paper for copyright reasons."
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
     "mark_scheme_sha256": "08d663b31c2d6c8c46f2db449a5a8fc60a1c95038d232a9068ce7600589ec270",
     "question_regions": [
      {
-      "page": 20,
-      "bbox": [
-       0.0252,
-       0.21174,
-       0.9748,
-       0.90057
-      ]
-     },
-     {
-      "page": 21,
-      "bbox": [
-       0.0252,
-       0.08439,
-       0.9748,
-       0.308
-      ]
-     },
-     {
       "page": 22,
       "bbox": [
-       0.0252,
-       0.16117,
-       0.9748,
-       0.39596
+       0.025,
+       0.055,
+       0.975,
+       0.393023
       ]
      }
     ],
     "scheme_regions": [
      {
-      "page": 44,
+      "page": 40,
       "bbox": [
-       0.0252,
-       0.1051,
-       0.9748,
-       0.85907
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 41,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 42,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
+      ]
+     },
+     {
+      "page": 43,
+      "bbox": [
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "Section C is the unseen poetry",
-    "tag_confidence": 0.95
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section C"
+   "section": "Section C",
+   "study_option": "Unseen poetry"
   },
   {
    "question_id": "AQA_8702_2023_JUNE_02_Q27_P52",
@@ -4326,7 +4778,7 @@
     "AQA_8702_EL_UN"
    ],
    "crossover_spec_points": [],
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": false,
    "content": {
     "question_html": "",
@@ -4335,19 +4787,30 @@
     "mark_scheme_image_url": "assets/aqagcseenglit/AQA_8702_2023_JUNE_02/Q27_P52_scheme.webp"
    },
    "scheme_scope": "question",
-   "context": {},
+   "context": {
+    "required_stimulus_unavailable": "Question 27.2 needs a poem omitted from AQA’s public paper for copyright reasons."
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "366e40f7e35922b2c88de2b9397d976ee5911d645307b6473cc9bc5a54d421cc",
     "mark_scheme_sha256": "08d663b31c2d6c8c46f2db449a5a8fc60a1c95038d232a9068ce7600589ec270",
     "question_regions": [
      {
+      "page": 22,
+      "bbox": [
+       0.025,
+       0.055,
+       0.975,
+       0.198611
+      ]
+     },
+     {
       "page": 23,
       "bbox": [
-       0.0252,
-       0.08505,
-       0.9748,
-       0.36617
+       0.025,
+       0.055,
+       0.975,
+       0.363234
       ]
      }
     ],
@@ -4355,19 +4818,20 @@
      {
       "page": 44,
       "bbox": [
-       0.0252,
-       0.1051,
-       0.9748,
-       0.85907
+       0.026,
+       0.042,
+       0.974,
+       0.956
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "Section C is the unseen poetry",
-    "tag_confidence": 0.95
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed title and question-specific marking guidance",
+    "extraction_version": "8702-essay-grids-1"
    },
-   "section": "Section C"
+   "section": "Section C",
+   "study_option": "Unseen poetry"
   }
  ],
- "build_signature": "72c0e40360f29d27956b4448a531d6be7dfad62d40ca19f9510b66b32889d388"
+ "build_signature": "ac8a79e712c21954861491cc81e6a9dacdba6e9e312c8cb2e75fa9c6cdd53476"
 }
