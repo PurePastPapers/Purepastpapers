@@ -7,8 +7,11 @@ everything between two tariffs belongs to the first question. In particular
 a list can be followed by new setup on the same page.
 
 bottom = [PDF page, old lower edge, new lower edge].
+field = [PDF page, previous lower edge, field top, field bottom]. Keep the
+printed answer label and unit without duplicating a long block of ruled
+paper immediately above the input area.
 cut = [PDF page, old upper edge, old lower edge, retained upper edge or null]
-for an option list incorrectly carried into a subsequent shared introduction.
+for response content incorrectly carried into a subsequent introduction.
 The source figure in a later part can still be necessary even if its bounds
 overlap part of a restored prompt. Only named transfers are removed.
 """
@@ -29,12 +32,62 @@ REVIEW = json.loads(Path(__file__).with_name('response-areas.json').read_bytes()
 
 def extend(uid, update, original):
     regions = deepcopy(original)
+    if 'field' in update:
+        page, old, start, end = update['field']
+        if (regions[-1]['page'] == page and regions[-1]['bbox'][1::2] == [start, end]
+                and len(regions) > 1):
+            regions.pop()
+        last = regions[-1]
+        if (last['page'] != page or last['bbox'][3] not in (old, update.get('archiveBottom', old))
+                or not last['bbox'][3] < start < end <= 1):
+            raise ValueError(f'{uid}: changed response field')
+        left, _, right, _ = last['bbox']
+        regions.append({'page': page, 'bbox': [left, start, right, end]})
+        return regions
     page, old, new = update['bottom']
     last = regions[-1]
     if (last['page'] != page or last['bbox'][3] not in (old, new, update.get('archiveBottom', old))
             or not last['bbox'][1] < old < new <= 1):
         raise ValueError(f'{uid}: changed prompt bounds')
+    if 'archiveTop' in update:
+        top, retained = update['archiveTop']
+        if last['bbox'][1] not in (top, retained) or not 0 <= retained < old:
+            raise ValueError(f'{uid}: changed prompt start')
+        last['bbox'][1] = retained
     last['bbox'][3] = new
+    return regions
+
+
+def reviewed_context(uid, update, original, already=False):
+    # The archive extractor can return different edges to the other
+    # importers or to a pack with an earlier, hand-reviewed diagram.
+    # Only reconcile the exact extraction from this edition.
+    archive = update.get('archiveContext')
+    if archive and original == archive['before']:
+        return deepcopy(archive['after'])
+    regions = deepcopy(original)
+    for page, old, end, new in update['cut']:
+        matches = [r for r in regions if r['page'] == page and r['bbox'][1::2] == [old, end]]
+        if not matches and already:
+            continue
+        if len(matches) != 1:
+            raise ValueError(f'{uid}: shared material changed')
+        if new is None:
+            regions.remove(matches[0])
+        elif old < new < end:
+            matches[0]['bbox'][1] = new
+        else:
+            raise ValueError(f'{uid}: invalid retained bounds')
+    if 'archiveBlank' in update:
+        # Four ruled answer lines from the preceding part. Only the
+        # fresh archive parser includes these in the next introduction.
+        regions = [r for r in regions if
+                   [r['page'], *r['bbox'][1::2]] != update['archiveBlank']]
+    # The archive parser can drop an earlier diagram when a list of
+    # options follows. Retain the exact source-backed shared material.
+    for index, region in update.get('retain', []):
+        if region not in regions:
+            regions.insert(index, region)
     return regions
 
 
@@ -46,8 +99,10 @@ def extend_archive_prompts(pid, digest, units):
     for unit in units:
         key = 'Q' + unit['label'].replace('.', '_')
         update = review['units'].get(key, {})
-        if 'bottom' in update and unit['marks'] == update['marks']:
+        if ('bottom' in update or 'field' in update) and unit['marks'] == update['marks']:
             unit['regions'] = extend(pid + '_' + key, update, unit['regions'])
+        if 'cut' in update and unit['marks'] == update['marks']:
+            unit['context_regions'] = reviewed_context(pid + '_' + key, update, unit['context_regions'])
 
 
 def apply(pid, questions, assets, doc):
@@ -62,7 +117,7 @@ def apply(pid, questions, assets, doc):
         prov = q['provenance']
         if (q['marks'], prov['question_source_sha256'], q['paper_id']) != (update['marks'], review['qp'], pid):
             raise ValueError(f'{uid}: changed tariff or source')
-        if 'bottom' in update:
+        if 'bottom' in update or 'field' in update:
             regions = extend(uid, update, prov['source_regions'])
             prov['source_regions'] = regions
             url = q['content']['question_image_url']
@@ -70,29 +125,8 @@ def apply(pid, questions, assets, doc):
                 raise ValueError(f'{uid}: wrong image folder')
             assets[url[len(prefix):]] = render(doc, regions)
         if 'cut' in update:
-            regions = deepcopy(prov['context_regions'])
-            for page, old, end, new in update['cut']:
-                matches = [r for r in regions if r['page'] == page and r['bbox'][1::2] == [old, end]]
-                if not matches and prov.get('response_context_reviewed') == review['qp']:
-                    continue
-                if len(matches) != 1:
-                    raise ValueError(f'{uid}: shared material changed')
-                if new is None:
-                    regions.remove(matches[0])
-                elif old < new < end:
-                    matches[0]['bbox'][1] = new
-                else:
-                    raise ValueError(f'{uid}: invalid retained bounds')
-            if 'archiveBlank' in update:
-                # Four ruled answer lines from the preceding part. Only the
-                # fresh archive parser includes these in the next introduction.
-                regions = [r for r in regions if
-                           [r['page'], *r['bbox'][1::2]] != update['archiveBlank']]
-            # The archive parser can drop an earlier diagram when a list of
-            # options follows. Retain the exact source-backed shared material.
-            for index, region in update.get('retain', []):
-                if region not in regions:
-                    regions.insert(index, region)
+            regions = reviewed_context(uid, update, prov['context_regions'],
+                                       prov.get('response_context_reviewed') == review['qp'])
             prov['context_regions'] = regions
             prov['response_context_reviewed'] = review['qp']
             if regions:

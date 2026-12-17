@@ -94,3 +94,30 @@ test('every removed format-only link is pinned and reopens through its original 
     }
   }
 });
+
+test('a word bank needs its sentence, and a measurement needs all conversion steps', () => {
+  for (const [paper,task,page,end,following] of [
+    ['AQA_8464_2024_JUNE_B2F','Q04_4',21,.529,'Q04_5'],
+    ['AQA_8464_2024_JUNE_B1F','Q01_5',5,.87,'Q02_1'],
+  ]) {
+    const qs = load('aqatrilogy',paper);
+    const part = last(row(qs,task));
+    assert.equal(part.page,page);
+    assert.ok(part.bbox[3] > end,paper);
+    assert.ok(!row(qs,following).provenance.context_regions.some(r => r.page===page && r.bbox[1]<end));
+  }
+  const qs = load('aqagcsephysics','AQA_8463_2023_JUNE_2H');
+  assert.ok(last(row(qs,'Q01_1')).bbox[3] > .285);
+  const ctx = row(qs,'Q01_2').provenance.context_regions;
+  assert.ok(ctx.some(r => r.page===2 && r.bbox[1]>.45 && r.bbox[1]<.46 && r.bbox[3]>.72));
+});
+
+test('Synergy retains the numeric answer and units without duplicating ruled space in the next task', () => {
+  const qs = load('aqasynergy','AQA_8465_2021_NOVEMBER_3F');
+  const areas = row(qs,'Q01_4').provenance.source_regions;
+  assert.equal(areas.at(-1).page,4);
+  assert.ok(areas.at(-1).bbox[1]>.48 && areas.at(-1).bbox[3]>.55);
+  assert.ok(!row(qs,'Q01_5').provenance.context_regions.some(r => r.page===4 && r.bbox[1]===.342389));
+  const next = row(load('aqasynergy','AQA_8465_2022_JUNE_1F'),'Q06_3');
+  assert.ok(!next.provenance.context_regions.some(r => r.page===23 && r.bbox[1]===.559872));
+});
