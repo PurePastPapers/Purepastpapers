@@ -1053,7 +1053,7 @@
             "page": 10,
             "bbox": [
               0.038345,
-              0.492615,
+              0.494784,
               0.961655,
               0.534076
             ]
@@ -1077,7 +1077,7 @@
               0.038345,
               0.042289,
               0.961655,
-              0.492615
+              0.494784
             ]
           }
         ],
@@ -1102,7 +1102,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.494784
+            ]
+          }
+        ],
+        "part_display_review": "Keep the end of “Using the model” with its setup. Keep the full printed instruction with the model.",
+        "part_display_review_source": "92aec1ab841456e203c2309fe74c220ef26bb16afd54a5f513cca22253454c21"
       },
       "part_label": "(a)"
     },
@@ -1208,7 +1221,7 @@
               0.038345,
               0.042289,
               0.961655,
-              0.492615
+              0.494784
             ]
           },
           {
@@ -1253,7 +1266,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.494784
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.038345,
+              0.534881,
+              0.961655,
+              0.577137
+            ]
+          }
+        ],
+        "part_display_review": "Keep the full printed instruction with the model.",
+        "part_display_review_source": "92aec1ab841456e203c2309fe74c220ef26bb16afd54a5f513cca22253454c21"
       },
       "part_label": "(b)"
     },
@@ -1357,7 +1392,7 @@
               0.038345,
               0.042289,
               0.961655,
-              0.492615
+              0.494784
             ]
           }
         ],
@@ -1392,8 +1427,19 @@
           }
         ],
         "part_scheme_check": "verified",
-        "part_display_review": "Pearson mark scheme page 10 contains only the publisher footer. Keep all preceding rubric regions unchanged.",
-        "part_display_review_source": "92aec1ab841456e203c2309fe74c220ef26bb16afd54a5f513cca22253454c21"
+        "part_display_review": "Pearson mark scheme page 10 contains only the publisher footer. Keep all preceding rubric regions unchanged. Keep the full printed instruction with the model.",
+        "part_display_review_source": "92aec1ab841456e203c2309fe74c220ef26bb16afd54a5f513cca22253454c21",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.494784
+            ]
+          }
+        ]
       },
       "part_label": "(c)"
     }

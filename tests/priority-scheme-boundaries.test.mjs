@@ -204,3 +204,18 @@ test('Physics answers do not show the next multiple-choice key or administrative
     assert.equal(read(id)[0].provenance.scheme_regions[0].page, start);
   }
 });
+
+test('Pearson Maths keeps tall notation on the correct part and shares the calculator condition', () => {
+  const units = paper => load('packs/maths/EDX_' + paper + '.json').questions;
+  const composition = units('9MA0_2020_OCTOBER_01').filter(q => q.question_number === '4');
+  const [first,second] = composition.map(q => q.provenance.source_regions[0].bbox);
+  assert.ok(first[3] < .215 && second[1] < .215 && first[3] <= second[1]);
+  for (const q of units('9MA0_2018_JUNE_01').filter(q => q.question_number === '7')) {
+    assert.ok(q.provenance.source_regions[0].bbox[1] < (q.part_label === '(a)' ? .127 : .173));
+  }
+  const mechanics = units('8MA0_2020_OCTOBER_22').filter(q => q.question_number === '3');
+  assert.equal(mechanics.length, 2);
+  for (const q of mechanics) {
+    assert.ok(q.provenance.context_regions.some(x => x.page === 10 && x.bbox[1] <= .258 && x.bbox[3] >= .274));
+  }
+});
