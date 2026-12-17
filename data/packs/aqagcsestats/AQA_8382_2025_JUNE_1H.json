@@ -637,7 +637,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q05_P08.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q05_P08_task.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q05_P08_scheme.webp"
    },
@@ -651,10 +651,10 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.35422,
-       0.9748,
-       0.42621
+       0.0604717,
+       0.3468263,
+       0.9053954,
+       0.8860699
       ]
      }
     ],
@@ -672,7 +672,10 @@
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
-   }
+   },
+   "depends_on_question_ids": [
+    "AQA_8382_2025_JUNE_1H_Q05_P06"
+   ]
   },
   {
    "question_id": "AQA_8382_2025_JUNE_1H_Q06_P09",
@@ -3408,5 +3411,5 @@
    }
   }
  ],
- "build_signature": "9b7d21e9f7bf12437b73c28f75d2b95789a27bec1ef6dfe4932fb95eb65f5b06"
+ "build_signature": "2a7178c6e7a31e89bb8c2235b23c781098c77c7a11809d54654ea2c87a64c7f1"
 }

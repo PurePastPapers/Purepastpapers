@@ -2640,7 +2640,11 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2023_JUNE_1H_Q15_P28",
+        "AQA_8382_2023_JUNE_1H_Q15_P29"
+      ]
     },
     {
       "question_id": "AQA_8382_2023_JUNE_1H_Q16_P31",
@@ -3312,7 +3316,6 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "AQA_8382_ST_R3",
         "AQA_8382_ST_R5"
       ],
       "crossover_spec_points": [],
@@ -3368,7 +3371,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.7,
         "insert_source_sha256": "98147ec5575be8da9a62ddc223b750eb7aa181b7b95e450c66b66060dd6601e3",
         "insert_regions": [
@@ -3504,7 +3507,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8382_ST_C1"
+        "AQA_8382_ST_R5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -3529,6 +3532,12 @@
             "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_kazakhstan_sheet.webp",
             "source": "insert",
             "official_url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf#page=2"
+          }
+        ],
+        "intros": [
+          {
+            "label": "The forecast for Q1 2020",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/given_forecast.webp"
           }
         ]
       },
@@ -3568,7 +3577,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.5,
         "insert_source_sha256": "98147ec5575be8da9a62ddc223b750eb7aa181b7b95e450c66b66060dd6601e3",
         "insert_regions": [
@@ -3579,6 +3588,17 @@
               0.0772045,
               0.9104347,
               0.8730046
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.0604717,
+              0.0712657,
+              0.9053954,
+              0.1425314
             ]
           }
         ]
@@ -3608,7 +3628,6 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8382_ST_R3",
         "AQA_8382_ST_R5"
       ],
       "crossover_spec_points": [],
@@ -3665,7 +3684,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.7
       }
     },
@@ -3693,7 +3712,6 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8382_ST_R3",
         "AQA_8382_ST_R5"
       ],
       "crossover_spec_points": [],
@@ -3747,7 +3765,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.7,
         "context_regions": [
           {
@@ -3793,7 +3811,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q18_P43.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q18_P43_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q18_P43_scheme.webp"
       },
@@ -3814,10 +3832,10 @@
           {
             "page": 27,
             "bbox": [
-              0.0252,
-              0.07771,
-              0.9748,
-              0.15252
+              0.0604717,
+              0.0724534,
+              0.9053954,
+              0.6366401
             ]
           }
         ],
@@ -3873,7 +3891,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8382_ST_C1"
+        "AQA_8382_ST_R5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -3928,7 +3946,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.5,
         "insert_source_sha256": "98147ec5575be8da9a62ddc223b750eb7aa181b7b95e450c66b66060dd6601e3",
         "insert_regions": [
@@ -4057,5 +4075,5 @@
       }
     }
   ],
-  "build_signature": "8cfd80cd43cbca77ebc1f2f3cd12389fefff8ac1b20a9fc9fa29e73d57bc3294"
+  "build_signature": "15de07f9850549392d6faf05f0d60c475237bc27df1e56a3af981b41fab2430d"
 }

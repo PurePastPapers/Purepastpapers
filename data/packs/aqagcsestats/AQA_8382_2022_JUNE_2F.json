@@ -927,7 +927,11 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2022_JUNE_2F_Q06_P09",
+        "AQA_8382_2022_JUNE_2F_Q06_P10"
+      ]
     },
     {
       "question_id": "AQA_8382_2022_JUNE_2F_Q06_P12",
@@ -1004,7 +1008,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.5
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2022_JUNE_2F_Q06_P11"
+      ]
     },
     {
       "question_id": "AQA_8382_2022_JUNE_2F_Q06_P13",
@@ -1037,12 +1044,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_2F/Q06_P13.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_2F/Q06_P13_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_2F/Q06_P13_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Recorded mass and height of the nine dogs",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_2F/given_vizslas.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "80bd76e423e5c6e44f840d667be6dd75d926ae9deb68013ec4e9887fcfc4cd6a",
@@ -1051,10 +1065,10 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.52308,
-              0.9748,
-              0.6373222
+              0.0604717,
+              0.5202395,
+              0.9053954,
+              0.7340365
             ]
           }
         ],
@@ -1080,7 +1094,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0604717,
+              0.0724534,
+              0.9053954,
+              0.2256746
+            ]
+          }
+        ]
       }
     },
     {
@@ -1832,7 +1857,7 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8382_ST_C2"
+        "AQA_8382_ST_R2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1881,7 +1906,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.7
       }
     },
@@ -1916,7 +1941,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_2F/Q11_P24.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_2F/Q11_P24_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_2F/Q11_P24_scheme.webp"
       },
@@ -1930,10 +1955,10 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.3273044,
-              0.9748,
-              0.53923
+              0.0604717,
+              0.4881699,
+              0.9053954,
+              0.9086374
             ]
           }
         ],
@@ -1951,7 +1976,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2022_JUNE_2F_Q11_P23"
+      ]
     },
     {
       "question_id": "AQA_8382_2022_JUNE_2F_Q11_P25",
@@ -3683,5 +3711,5 @@
       }
     }
   ],
-  "build_signature": "783c0e259094e27a76abdc23d3e62af6afdf06dc8247ef523da708149079e695"
+  "build_signature": "b6b85575b180f9ca8057373fe58f0f31b4b92ae26702e8b5494eb1ed3868698c"
 }

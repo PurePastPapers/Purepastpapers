@@ -118,13 +118,13 @@ test('the 2025 Statistics probability marker requires the restored two-page sche
   assert.equal(await loadOfficialImages(verified, async () => Response.json(assets)), null);
 });
 
-test('specimen scope repairs preserve saved numbering and holds on earlier learner work', () => {
+test('specimen scope repairs preserve saved IDs and correct the printed numbering and holds on earlier learner work', () => {
   const paper = 'AQA_8382_SAMPLE_1F';
   const { questions } = JSON.parse(readFileSync(new URL('../data/packs/aqagcsestats/' + paper + '.json', import.meta.url)));
-  const mismatchedNumber = questions.find(q => q.question_id === paper + '_Q09_P28');
-  assert.equal(mismatchedNumber.part_label, '9');
-  assert.equal(mismatchedNumber.scheme_question_number, '8(d)');
-  for (const q of [mismatchedNumber, ...['Q05_P15', 'Q10_P37'].map(suffix =>
+  const restoredPart = questions.find(q => q.question_id === paper + '_Q09_P28');
+  assert.equal(restoredPart.part_label, '8(d)');
+  assert.equal(restoredPart.scheme_question_number, '8(d)');
+  for (const q of [restoredPart, ...['Q05_P15', 'Q10_P37'].map(suffix =>
     questions.find(item => item.question_id === paper + '_' + suffix))]) {
     assert.equal(q.scheme_scope, 'part');
     assert.ok(q.content.mark_scheme_image_url.endsWith('_official_scheme.webp'));

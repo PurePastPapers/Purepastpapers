@@ -136,15 +136,8 @@ MARKABLE = {
     'AQA_8382_SAMPLE_1F_Q13_P46',
     'AQA_8382_2025_JUNE_2H_Q15_P44',
 }
-# This specimen bank previously attached these printed Q8 parts to its Q9
-# group. Preserve the saved catalogue identity while scoping the scheme to Q8.
-LEGACY_PART_LABELS = {
-    'AQA_8382_SAMPLE_1F_Q09_P28': '9',
-    'AQA_8382_SAMPLE_1F_Q09_P29': '9#1',
-    'AQA_8382_SAMPLE_1F_Q09_P30': '9#2',
-    'AQA_8382_SAMPLE_1F_Q09_P31': '9#3',
-    'AQA_8382_SAMPLE_1F_Q09_P32': '9#4',
-}
+# The question prints 8(f) while the mark scheme calls it 8(f)(i).
+PRINTED_PART_LABELS = {'AQA_8382_SAMPLE_1F_Q09_P30': '8(f)'}
 LEFT_LABEL = re.compile(r'\d{1,2}(?:\([a-h]\))?(?:\([ivx]+\))?(?:\s+cont\.?)?', re.I)
 
 
@@ -205,7 +198,7 @@ def replay(cache, paper, source_question, source_scheme, targets, write):
             q = questions[qid]
             p = q['provenance']
             if (q['paper_id'] != paper or q['subject_id'] != SUBJECT or q['qualification_code'] != '8382'
-                    or q['part_label'] != LEGACY_PART_LABELS.get(qid, label) or q['marks'] != marks
+                    or q['part_label'] != PRINTED_PART_LABELS.get(qid, label) or q['marks'] != marks
                     or p['question_paper_sha256'] != source_question or p['mark_scheme_sha256'] != source_scheme):
                 raise ValueError(f'{qid}: catalogue identity or printed tariff differs')
             regions = source_regions(official, paper, label, clip_ranges)

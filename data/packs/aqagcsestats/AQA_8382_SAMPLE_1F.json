@@ -317,7 +317,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q02_P04.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q02_P04_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q02_P04_official_scheme.webp"
       },
@@ -331,10 +331,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.35523
+              0.0604717,
+              0.0558248,
+              0.9053954,
+              0.6093216
             ]
           }
         ],
@@ -564,7 +564,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P07_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Pack label and recorded numbers of bars",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_pack_contents.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -593,7 +600,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.4537248
+            ]
+          }
+        ]
       },
       "scheme_question_number": "3(b)"
     },
@@ -621,19 +639,26 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8382_ST_R3"
+        "AQA_8382_ST_R1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P08.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P08_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P08_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Pack label and recorded numbers of bars",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_pack_contents.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -642,10 +667,10 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.10323
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.4608514
             ]
           }
         ],
@@ -661,8 +686,19 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_basis": "Reviewed against the printed task and marking guidance",
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.4537248
+            ]
+          }
+        ]
       },
       "scheme_question_number": "3(c)"
     },
@@ -997,7 +1033,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q05_P13.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q05_P13_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q05_P13_official_scheme.webp"
       },
@@ -1009,21 +1045,12 @@
         "mark_scheme_sha256": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
         "question_regions": [
           {
-            "page": 6,
-            "bbox": [
-              0.0252,
-              0.63515,
-              0.9748,
-              0.7039
-            ]
-          },
-          {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.2211
+              0.0604717,
+              0.0558248,
+              0.9053954,
+              0.2244869
             ]
           }
         ],
@@ -1188,7 +1215,11 @@
         "tag_basis": "keyword rules",
         "tag_confidence": 0.5
       },
-      "scheme_question_number": "5(c)"
+      "scheme_question_number": "5(c)",
+      "depends_on_question_ids": [
+        "AQA_8382_SAMPLE_1F_Q05_P13",
+        "AQA_8382_SAMPLE_1F_Q05_P14"
+      ]
     },
     {
       "question_id": "AQA_8382_SAMPLE_1F_Q06_P16",
@@ -1221,7 +1252,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q06_P16.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q06_P16_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q06_P16_official_scheme.webp"
       },
@@ -1235,10 +1266,10 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.28082
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.4584759
             ]
           }
         ],
@@ -1295,7 +1326,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q06_P17_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Josh’s phone cover colours",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_covers.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -1324,7 +1362,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.2209236
+            ]
+          }
+        ]
       },
       "scheme_question_number": "6(b)"
     },
@@ -1967,12 +2016,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P26.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P26_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P26_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Phone brands in Samantha’s class",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_phone_brands.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -1981,10 +2037,10 @@
           {
             "page": 12,
             "bbox": [
-              0.0252,
-              0.56584,
-              0.9748,
-              0.6928634
+              0.0604717,
+              0.5594356,
+              0.9053954,
+              0.7257222
             ]
           }
         ],
@@ -2001,7 +2057,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.4002756
+            ]
+          }
+        ]
       },
       "scheme_question_number": "8(b)"
     },
@@ -2029,40 +2096,38 @@
       "estimated_minutes": 5,
       "difficulty": "medium",
       "primary_spec_points": [
-        "AQA_8382_ST_C1"
+        "AQA_8382_ST_R1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P27.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P27_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P27_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Phone brands in Samantha’s class",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_phone_brands.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
         "mark_scheme_sha256": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
         "question_regions": [
           {
-            "page": 12,
-            "bbox": [
-              0.0252,
-              0.70257,
-              0.9748,
-              0.77146
-            ]
-          },
-          {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.12532
+              0.0604717,
+              0.0558248,
+              0.9053954,
+              0.9383314
             ]
           }
         ],
@@ -2078,14 +2143,25 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_basis": "Reviewed against the printed task and marking guidance",
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.4002756
+            ]
+          }
+        ]
       },
       "scheme_question_number": "8(c)"
     },
     {
       "question_id": "AQA_8382_SAMPLE_1F_Q09_P28",
-      "parent_question_id": "AQA_8382_SAMPLE_1F_Q09",
+      "parent_question_id": "AQA_8382_SAMPLE_1F_Q08",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "AQA_8382_SAMPLE_1F",
@@ -2101,8 +2177,8 @@
       "year": null,
       "series": "Sample",
       "component": "1F",
-      "question_number": "9",
-      "part_label": "9",
+      "question_number": "8",
+      "part_label": "8(d)",
       "marks": 2,
       "estimated_minutes": 3,
       "difficulty": "easy",
@@ -2119,7 +2195,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q09_P28_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Phone brands in Samantha’s class",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_phone_brands.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -2148,13 +2231,24 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.59
+        "tag_confidence": 0.59,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.4002756
+            ]
+          }
+        ]
       },
       "scheme_question_number": "8(d)"
     },
     {
       "question_id": "AQA_8382_SAMPLE_1F_Q09_P29",
-      "parent_question_id": "AQA_8382_SAMPLE_1F_Q09",
+      "parent_question_id": "AQA_8382_SAMPLE_1F_Q08",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "AQA_8382_SAMPLE_1F",
@@ -2170,8 +2264,8 @@
       "year": null,
       "series": "Sample",
       "component": "1F",
-      "question_number": "9",
-      "part_label": "9#1",
+      "question_number": "8",
+      "part_label": "8(e)",
       "marks": 2,
       "estimated_minutes": 3,
       "difficulty": "easy",
@@ -2223,7 +2317,7 @@
     },
     {
       "question_id": "AQA_8382_SAMPLE_1F_Q09_P30",
-      "parent_question_id": "AQA_8382_SAMPLE_1F_Q09",
+      "parent_question_id": "AQA_8382_SAMPLE_1F_Q08",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "AQA_8382_SAMPLE_1F",
@@ -2239,8 +2333,8 @@
       "year": null,
       "series": "Sample",
       "component": "1F",
-      "question_number": "9",
-      "part_label": "9#2",
+      "question_number": "8",
+      "part_label": "8(f)",
       "marks": 1,
       "estimated_minutes": 1,
       "difficulty": "easy",
@@ -2292,7 +2386,7 @@
     },
     {
       "question_id": "AQA_8382_SAMPLE_1F_Q09_P31",
-      "parent_question_id": "AQA_8382_SAMPLE_1F_Q09",
+      "parent_question_id": "AQA_8382_SAMPLE_1F_Q08",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "AQA_8382_SAMPLE_1F",
@@ -2308,8 +2402,8 @@
       "year": null,
       "series": "Sample",
       "component": "1F",
-      "question_number": "9",
-      "part_label": "9#3",
+      "question_number": "8",
+      "part_label": "8(g)",
       "marks": 1,
       "estimated_minutes": 1,
       "difficulty": "easy",
@@ -2361,7 +2455,7 @@
     },
     {
       "question_id": "AQA_8382_SAMPLE_1F_Q09_P32",
-      "parent_question_id": "AQA_8382_SAMPLE_1F_Q09",
+      "parent_question_id": "AQA_8382_SAMPLE_1F_Q08",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "AQA_8382_SAMPLE_1F",
@@ -2377,13 +2471,13 @@
       "year": null,
       "series": "Sample",
       "component": "1F",
-      "question_number": "9",
-      "part_label": "9#4",
+      "question_number": "8",
+      "part_label": "8(h)",
       "marks": 1,
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8382_ST_C1"
+        "AQA_8382_ST_C2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2423,7 +2517,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.7
       },
       "scheme_question_number": "8(h)"
@@ -2541,7 +2635,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q09_P34_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "David’s proposed way of collecting data",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_interviews.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -2570,7 +2671,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.53
+        "tag_confidence": 0.53,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.1354048
+            ]
+          }
+        ]
       },
       "scheme_question_number": "9(b)"
     },
@@ -2764,7 +2876,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P37_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Weather and Imran’s journey to work",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_travel.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -2793,7 +2912,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.188854
+            ]
+          }
+        ]
       },
       "scheme_question_number": "10(b)"
     },
@@ -2833,7 +2963,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P38_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Weather and Imran’s journey to work",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_travel.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -2862,7 +2999,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.188854
+            ]
+          }
+        ]
       },
       "scheme_question_number": "10(c)"
     },
@@ -2992,7 +3140,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P40.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P40_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P40_official_scheme.webp"
       },
@@ -3004,21 +3152,12 @@
         "mark_scheme_sha256": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
         "question_regions": [
           {
-            "page": 17,
-            "bbox": [
-              0.0252,
-              0.80348,
-              0.9748,
-              0.95249
-            ]
-          },
-          {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.04911,
-              0.9748,
-              0.35466
+              0.0604717,
+              0.0558248,
+              0.9053954,
+              0.3563284
             ]
           }
         ],
@@ -3075,7 +3214,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P41_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Table of blood pressure readings",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_readings.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -3104,7 +3250,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.28
+        "tag_confidence": 0.28,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.3040669
+            ]
+          }
+        ]
       },
       "scheme_question_number": "11(b)"
     },
@@ -3144,7 +3301,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P42_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Table of blood pressure readings",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_readings.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -3173,7 +3337,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.28
+        "tag_confidence": 0.28,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0604717,
+              0.0570125,
+              0.9053954,
+              0.3040669
+            ]
+          }
+        ]
       },
       "scheme_question_number": "11(c)"
     },
@@ -3582,5 +3757,5 @@
       }
     }
   ],
-  "build_signature": "7ab6ffdb1e148f327bc4cac278d2441a5831538a530d5fb7eb7c261ce892549f"
+  "build_signature": "545bcc3c6ec4eb4db71e6239319a53f661673d2159c87e9b2f3d9097ebcdc487"
 }

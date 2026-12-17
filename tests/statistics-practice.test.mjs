@@ -50,7 +50,12 @@ test('data booklet SDB and both histograms are available in sample 1H', () => {
   asset(part('14(e)').context.intros.find(i => /2008/.test(i.label)).image_url);
   chain('14(e)', ['14(a)', '14(d)', '14(e)']);
   for (const name of ['14(b)', '14(c)']) chain(name, [name]);
-  assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, byId), paper.question_ids);
+  // The separate missing spreadsheet in Q5 prevents a full sitting.
+  assert.match(part('5(b)').context.required_stimulus_unavailable, /spreadsheet/);
+  assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, byId), []);
+  const complete = new Map([...byId].map(([id, q]) =>
+    [id, { ...q, context: { ...q.context, required_stimulus_unavailable: undefined } }]));
+  assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, complete), paper.question_ids);
   assert.equal(paper.total_marks, 80);
   assert.ok(!part('6(a)').context.official_resources?.some(r => r.url.includes('da90138')));
 });

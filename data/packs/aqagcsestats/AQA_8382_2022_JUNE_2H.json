@@ -1971,7 +1971,7 @@
    "estimated_minutes": 4,
    "difficulty": "medium",
    "primary_spec_points": [
-    "AQA_8382_ST_C1"
+    "AQA_8382_ST_R2"
    ],
    "crossover_spec_points": [],
    "include_in_custom_pool": true,
@@ -2020,7 +2020,7 @@
      }
     ],
     "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
+    "tag_basis": "Reviewed against the printed task and marking guidance",
     "tag_confidence": 0.7
    }
   },
@@ -2048,7 +2048,7 @@
    "estimated_minutes": 1,
    "difficulty": "easy",
    "primary_spec_points": [
-    "AQA_8382_ST_C1"
+    "AQA_8382_ST_R2"
    ],
    "crossover_spec_points": [],
    "include_in_custom_pool": true,
@@ -2095,7 +2095,7 @@
      }
     ],
     "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
+    "tag_basis": "Reviewed against the printed task and marking guidance",
     "tag_confidence": 0.7,
     "context_regions": [
      {
@@ -2185,7 +2185,10 @@
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
-   }
+   },
+   "depends_on_question_ids": [
+    "AQA_8382_2022_JUNE_2H_Q10_P25"
+   ]
   },
   {
    "question_id": "AQA_8382_2022_JUNE_2H_Q10_P28",
@@ -3555,5 +3558,5 @@
    }
   }
  ],
- "build_signature": "e34b4223e10a1a1a5804b620eb9d01010d4209f7fadbf4230c0ea2e95327f866"
+ "build_signature": "b82a098e47006e3887f1b4080c07eb841810068f06695e96f14c6e8a118ae173"
 }

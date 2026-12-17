@@ -1601,7 +1601,7 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "AQA_8382_ST_R3"
+        "AQA_8382_ST_R5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1648,7 +1648,7 @@
           }
         ],
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
+        "tag_basis": "Reviewed against the printed task and marking guidance",
         "tag_confidence": 0.7
       }
     },
@@ -1694,6 +1694,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9ef91fd945a27c2352e7d3a121a1c118a5b5f95a.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Quarterly sales and graph for plotting the moving averages",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2H/given_sales_graph.webp"
+          }
         ]
       },
       "provenance": {
@@ -1733,8 +1739,22 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0604717,
+              0.0712657,
+              0.9053954,
+              0.706718
+            ]
+          }
+        ]
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2021_NOVEMBER_2H_Q10_P19"
+      ]
     },
     {
       "question_id": "AQA_8382_2021_NOVEMBER_2H_Q10_P21",
@@ -1809,7 +1829,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2021_NOVEMBER_2H_Q10_P20"
+      ]
     },
     {
       "question_id": "AQA_8382_2021_NOVEMBER_2H_Q10_P22",
@@ -1884,7 +1907,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2021_NOVEMBER_2H_Q10_P21"
+      ]
     },
     {
       "question_id": "AQA_8382_2021_NOVEMBER_2H_Q10_P23",
@@ -1917,7 +1943,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2H/Q10_P23.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2H/Q10_P23_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2H/Q10_P23_scheme.webp"
       },
@@ -1938,10 +1964,10 @@
           {
             "page": 14,
             "bbox": [
-              0.0252,
-              0.0781,
-              0.9748,
-              0.15069
+              0.0604717,
+              0.0724534,
+              0.9053954,
+              0.2993158
             ]
           }
         ],
@@ -1968,7 +1994,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2021_NOVEMBER_2H_Q10_P21"
+      ]
     },
     {
       "question_id": "AQA_8382_2021_NOVEMBER_2H_Q10_P24",
@@ -2001,7 +2030,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2H/Q10_P24.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2H/Q10_P24_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2H/Q10_P24_scheme.webp"
       },
@@ -2022,10 +2051,10 @@
           {
             "page": 14,
             "bbox": [
-              0.0252,
-              0.1582,
-              0.9748,
-              0.54194
+              0.0604717,
+              0.4941087,
+              0.9053954,
+              0.5463702
             ]
           }
         ],
@@ -2043,7 +2072,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "AQA_8382_2021_NOVEMBER_2H_Q10_P23"
+      ]
     },
     {
       "question_id": "AQA_8382_2021_NOVEMBER_2H_Q11_P25",
@@ -3523,5 +3555,5 @@
       }
     }
   ],
-  "build_signature": "39f62c3e4016e86d477fdfaa92b9965945964f7bfd88986a2917dd2bc0fbf5fe"
+  "build_signature": "d3051c5e520c792160f891e9fb06e9c9d37487cdbc1cde685c0f18213662ee75"
 }
