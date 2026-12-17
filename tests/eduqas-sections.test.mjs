@@ -69,3 +69,22 @@ test('Religious Studies has all five pairs, two sections and both assessment gri
     assert.equal(pack.questions.length, 10);
   }
 });
+
+test('Sociology counts the shared compulsory item only once per selected option', () => {
+  const papers = packs('eqalsoc', /^EDUQAS_A200QS.*_[13]\.json$/);
+  assert.ok(papers.length >= 18);
+  for (const pack of papers) {
+    const first = pack.papers[0].paper_code === '1';
+    checkChoices(pack, first ? [[4, 1], [6, 1]] : [[2, 1], [8, 1]], 120);
+    const qs = pack.questions;
+    assert.equal(qs.length, first ? 17 : 15);
+    assert.equal(new Set(qs.map(q => q.part_label)).size, qs.length);
+    if (first) {
+      const item = q => q.context.stem_image_url || q.context.lead_in_image_url;
+      assert.ok(item(qs[0]));
+      assert.equal(item(qs[0]), item(qs[1]));
+      assert.equal(item(qs[2]), undefined);
+    }
+    assert.deepEqual(qs.slice(first ? 2 : 0).map(q => q.marks), Array(5).fill(first ? [15, 35, 35] : [20, 40, 40]).flat());
+  }
+});

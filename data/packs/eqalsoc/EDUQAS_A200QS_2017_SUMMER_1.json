@@ -43,7 +43,78 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/sociology-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/s17-8201-01.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/S17/s17-A200U10-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/42llaxkj/a-level-sociology-report-summer-2017.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/42llaxkj/a-level-sociology-report-summer-2017.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q02_P03",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q02_P04"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q02_P03",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q02_P05"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q03_P06",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q03_P07"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q03_P06",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q03_P08"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q04_P09",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q04_P10"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q04_P09",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q04_P11"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q05_P12",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q05_P13"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q05_P12",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q05_P14"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q06_P15",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q06_P16"
+          ],
+          [
+            "EDUQAS_A200QS_2017_SUMMER_1_Q06_P15",
+            "EDUQAS_A200QS_2017_SUMMER_1_Q06_P17"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_option_labels": [
+        [
+          "Families and Households · 2(a) + 2(b)",
+          "Families and Households · 2(a) + 2(c)",
+          "Youth Cultures · 3(a) + 3(b)",
+          "Youth Cultures · 3(a) + 3(c)"
+        ],
+        [
+          "Education · 4(a) + 4(b)",
+          "Education · 4(a) + 4(c)",
+          "Media · 5(a) + 5(b)",
+          "Media · 5(a) + 5(c)",
+          "Religion · 6(a) + 6(b)",
+          "Religion · 6(a) + 6(c)"
+        ]
+      ],
+      "choice_group_labels": [
+        "Section B · Choose one",
+        "Section C · Choose one"
+      ],
+      "choice_note": "Choose an option and one of its two essays in each section. Both parts of the opening item are included."
     }
   ],
   "questions": [
@@ -85,7 +156,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(a)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalsoc/EDUQAS_A200QS_2017_SUMMER_1/item_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -126,7 +199,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.1953,
+              0.93,
+              0.29186
+            ]
+          }
+        ]
       }
     },
     {
@@ -167,7 +251,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(b)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalsoc/EDUQAS_A200QS_2017_SUMMER_1/item_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -202,22 +288,24 @@
               0.921008,
               0.66266
             ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.136414
-            ]
           }
         ],
         "difficulty_basis": "15 marks",
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.1953,
+              0.93,
+              0.29186
+            ]
+          }
+        ]
       }
     },
     {
@@ -457,15 +545,6 @@
               0.921008,
               0.712827
             ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.106485
-            ]
           }
         ],
         "difficulty_basis": "35 marks",
@@ -702,15 +781,6 @@
               0.085202,
               0.921008,
               0.712827
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.136414
             ]
           }
         ],
@@ -958,15 +1028,6 @@
               0.921008,
               0.712827
             ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.106485
-            ]
           }
         ],
         "difficulty_basis": "35 marks",
@@ -1213,15 +1274,6 @@
               0.085202,
               0.921008,
               0.69829
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.106485
             ]
           }
         ],

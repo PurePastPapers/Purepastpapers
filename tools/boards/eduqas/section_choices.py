@@ -27,6 +27,8 @@ def correct_units(review, paper, questions, qr, mr, asset, assets):
 
     by_id = {q["question_id"]: q for q in questions}
     unused = set()
+    leads = {name: asset(f"{name}_lead.webp", qr.crop(regions))
+             for name, regions in review.get("lead", {}).items()}
     for key, rule in review.get("parts", {}).items():
         uid = f"{pid}_{key}"
         label = rule["label"]
@@ -54,6 +56,9 @@ def correct_units(review, paper, questions, qr, mr, asset, assets):
         context = q["context"]
         if rule.get("drop_stem"):
             unused.add(context.pop("stem_image_url"))
+        if "lead" in rule:
+            context["lead_in_image_url"] = leads[rule["lead"]]
+            q["provenance"]["lead_in_regions"] = review["lead"][rule["lead"]]
         if "stem_from" in rule:
             context["stem_image_url"] = by_id[f"{pid}_{rule['stem_from']}"]["context"]["stem_image_url"]
         if "preview" in rule:
@@ -115,6 +120,38 @@ def religious_studies(review, paper, questions, assets):
                  choice_note="Answer both parts of each chosen question.")
 
 
+def sociology(review, paper, questions):
+    first = paper["paper_code"] == "1"
+    ordered = questions[2:] if first else questions
+    tariffs = [15, 35, 35] if first else [20, 40, 40]
+    if [q["marks"] for q in ordered] != tariffs * 5:
+        raise ValueError(f"{paper['paper_id']}: unexpected option tariffs")
+    if first and [q["marks"] for q in questions[:2]] != [5, 15]:
+        raise ValueError("Component 1 requires both introductory tasks")
+    blocks = [ordered[i:i + 3] for i in range(0, 15, 3)]
+    # Component 3 section A and the introductory item in component 1
+    # are compulsory. Keep each option's shorter task with either essay.
+    topics = review["options"] if first else ["Social inequalities", *review["options"]]
+    groups, labels = [], []
+    split = 2 if first else 1
+    for indices in (range(split), range(split, 5)):
+        group, names = [], []
+        for i in indices:
+            short, *essays = blocks[i]
+            for essay in essays:
+                option = [short, essay] if first or i else [essay]
+                group.append([q["question_id"] for q in option])
+                numbers = " + ".join(q["part_label"] for q in option)
+                names.append(f"{topics[i]} · {numbers}")
+        groups.append(group)
+        labels.append(names)
+    sections = "BC" if first else "AB"
+    paper.update(choice_groups=groups, choice_choose=[1, 1], choice_option_labels=labels,
+                 choice_group_labels=[f"Section {s} · Choose one" for s in sections],
+                 choice_note="Choose an option and one of its two essays in each section. Both parts of the opening item are included."
+                 if first else "Answer the compulsory inequalities question and one essay in Section A. In Section B, choose a topic and one of its two essays.")
+
+
 def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
     review = reviews().get(paper["paper_id"])
     if not review:
@@ -122,3 +159,5 @@ def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
     correct_units(review, paper, questions, qr, mr, asset, assets)
     if questions[0]["spec_code"] == "A120QS":
         religious_studies(review, paper, questions, assets)
+    elif questions[0]["spec_code"] == "A200QS":
+        sociology(review, paper, questions)
