@@ -40,6 +40,19 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('PE keeps the answer under the prompt, the figure with its tasks and the last marking line', () => {
+  const p23 = paper('eqpe', 'EDUQAS_C550QS_2023_SUMMER_1');
+  assert.ok(covers(p23[21].provenance.source_regions, 10, .54, .755));
+  assert.ok(covers(p23[21].provenance.scheme_regions, 12, .69, .76), 'Specificity');
+  assert.deepEqual(p23[27].depends_on_question_ids, [p23[26].question_id]);
+  assert.deepEqual(p23.slice(26, 28).map(q => q.marks), [4, 4]);
+  const p24 = paper('eqpe', 'EDUQAS_C550QS_2024_SUMMER_1');
+  assert.deepEqual(p24.slice(15, 19).map(q => q.part_label), ['3(a)(i)', '3(a)(ii)', '3(a)(iii)', '3(a)(iv)']);
+  for (const q of p24.slice(15, 18)) assert.ok(covers(q.provenance.source_regions, 10, .12, .445));
+  assert.ok(covers(p24[32].provenance.source_regions, 17, .53, .829), 'fitness test matching rows');
+  assert.doesNotMatch(p24[37].preview_text, /coach When/);
+});
+
 test('Applied Science instructions retain the printed equation, missing words, diagrams and rows', () => {
   for (const [key, page, top, bottom] of [
     ['2023_JANUARY_U1B_Q02_P06', 4, .408, .56],
@@ -70,8 +83,10 @@ for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
       for (const [key, unit] of Object.entries(spec.units)) {
         const id = pid + '_' + key, q = questions.get(id), pv = q.provenance;
         assert.equal(q.marks, unit.marks, id);
-        if ('preview_text' in unit) assert.equal(q.preview_text, unit.preview_text, id);
-        if ('multiple_choice' in unit) assert.equal(q.multiple_choice, unit.multiple_choice, id);
+        for (const field of ['preview_text', 'multiple_choice', 'part_label', 'scheme_question_number', 'depends_on_question_ids']) {
+          if (field in unit) assert.deepEqual(q[field], unit[field], id);
+        }
+        if (unit.c) assert.deepEqual(pv.context_regions, unit.c, id);
         assert.equal(pv.question_source_sha256 || pv.question_paper_sha256, spec.qp, id);
         assert.equal(pv.scheme_source_sha256 || pv.mark_scheme_sha256, spec.ms, id);
         if (unit.q) assert.deepEqual(pv.source_regions || pv.question_regions, unit.q, id);

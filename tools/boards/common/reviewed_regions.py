@@ -39,19 +39,22 @@ def apply(review, pid, questions, assets, qp, ms, render):
             raise ValueError(f'{uid}: tariff changed')
         # A fragment attached to the wrong part can also appear in the
         # search snippet, or turn an opening "A" into a choice-only editor.
-        for key_name in ('preview_text', 'multiple_choice'):
+        for key_name in ('preview_text', 'multiple_choice', 'part_label',
+                         'scheme_question_number', 'depends_on_question_ids'):
             if key_name in spec:
-                q[key_name] = spec[key_name]
+                q[key_name] = deepcopy(spec[key_name])
         for role, source, field, region_key in (
             ('q', qp, 'question_image_url', 'source_regions' if 'source_regions' in pv else 'question_regions'),
+            ('c', qp, 'stem_image_url', 'context_regions'),
             ('s', ms, 'mark_scheme_image_url', 'part_scheme_regions' if pv.get('part_scheme_regions') else 'scheme_regions'),
         ):
             if role not in spec:
                 continue
             areas = spec[role]
-            url = q['content'][field]
+            container = 'context' if role == 'c' else 'content'
+            url = q[container][field]
             if not url.startswith(prefix) or any(
-                other is not q and other.get('content', {}).get(field) == url
+                other is not q and other.get(container, {}).get(field) == url
                 and paper['units'].get(other['question_id'][len(pid)+1:], {}).get(role) != areas
                 for other in questions
             ):

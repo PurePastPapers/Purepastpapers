@@ -573,6 +573,14 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     apply_reviewed_official_links(paper, questions, selected_numbers)
     apply_reviewed_parts(pack_paper, questions, qr, mr, asset, assets)
     apply_reviewed_sections(pack_paper, questions, qr, mr, asset, assets)
+    if slug == "eqpe":
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from tools.boards.common import table_rows
+        reviewed = {}
+        table_rows.apply("c550qs", pid, questions, reviewed, path_for(qp), path_for(ms))
+        for filename, data in reviewed.items():
+            asset(filename, data)
     pack_paper["question_ids"] = [q["question_id"] for q in questions]
     pack = {"pack_id": pid.lower(), "papers": [pack_paper], "questions": questions,
             "build_signature": hashlib.sha256(json.dumps(pack_paper["question_ids"]).encode() + qsha.encode() + msha.encode()).hexdigest()}
