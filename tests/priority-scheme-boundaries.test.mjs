@@ -40,6 +40,21 @@ test('Pearson separates the two integration methods from the preceding iteration
   assert.ok(event.provenance.part_scheme_regions[1].bbox[1] < .49);
 });
 
+test('Further Maths retains the worked decision table above the notes and separates packing from sorting', () => {
+  for (const year of [2023, 2024]) {
+    checkPaper('fmaths', 'EDX_9FM0_' + year + '_JUNE_P3D', 'part-display-overrides.json', [
+      ['Q01_U01', 1, 'scheme_regions', [6, 7]],
+    ]);
+  }
+  checkPaper('fmaths', 'EDX_9FM0_2025_JUNE_P3D', 'part-display-overrides.json', [
+    ['Q01_U01', 3, 'full_scheme_regions', [6]],
+    ['Q02_U01', 4, 'full_scheme_regions', [7, 8, 9, 10]],
+  ]);
+  checkPaper('fmaths', 'EDX_9FM0_2024_JUNE_P2', 'part-display-overrides.json', [
+    ['Q05_U01', 4, 'scheme_regions', [13, 13, 14]],
+  ]);
+});
+
 test('Further Pure marks include the printed alternatives, worked plots and independent second problem', () => {
   const paper = stem => load('packs/edxigfpm/EDX_4PM1_' + stem + '.json').questions;
   const pages = (stem, suffix, full = false) => {
