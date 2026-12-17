@@ -41,7 +41,11 @@ for (const [slug, code, papersExpected, questionsExpected] of [
       assert.equal(groups.length, ['01', '03'].includes(paper.paper_code) ? 1 : 0);
       for (let option = 0; option < (groups[0]?.options.length || 1); option++) {
         const ids = paperQuestionSelection(paper, groups, groups.length ? [[option]] : [], questionsById);
-        assert.ok(paperSessionQuestionIds(paper, ids, questionsById).length);
+        const unavailable = new Set(['OCR_H580_2024_JUNE_01_Q02', 'OCR_H580_2024_JUNE_02_Q02', 'OCR_H580_2024_JUNE_02_Q04']);
+        const blocked = ids.filter(id => unavailable.has(id));
+        assert.deepEqual(ids.filter(id => questionsById.get(id).context?.required_stimulus_unavailable), blocked);
+        const playable = paperSessionQuestionIds(paper, ids, questionsById);
+        assert.equal(playable.length, blocked.length ? 0 : ids.length, paper.paper_id);
         assert.equal(ids.reduce((sum, id) => sum + questionsById.get(id).marks, 0), paper.total_marks);
         assert.equal(new Set(ids.map(id => questionsById.get(id).route).filter(Boolean)).size, groups.length);
       }

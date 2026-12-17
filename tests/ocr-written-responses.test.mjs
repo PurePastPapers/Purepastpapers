@@ -8,6 +8,7 @@ import { testPool } from '../js/engine/practice-modes.js';
 
 const load = path => JSON.parse(readFileSync(path));
 const reviews = load('tools/boards/ocr/reviewed_written.json');
+const exclusions = load('tools/boards/common/stimulus_review.json');
 const configs = load('tools/boards/ocr/gcse_quals.json');
 
 for (const code of ['J352', 'J198', 'J282', 'J310']) {
@@ -20,6 +21,7 @@ for (const code of ['J352', 'J198', 'J282', 'J310']) {
       const papersById = new Map([[pid, paper]]);
       const bundle = { subject: { subject_id: paper.subject_id }, questionsById: map, papersById };
       linkGroups(map, papersById);
+      const selectable = new Set(testPool([...map.values()], papersById).map(q => q.question_id));
       for (const [suffix, row] of Object.entries(edition.units)) {
         const id = pid + '_' + suffix;
         const q = map.get(id);
@@ -31,7 +33,10 @@ for (const code of ['J352', 'J198', 'J282', 'J310']) {
         assert.deepEqual(q.provenance.question_regions, row.qp);
         assert.deepEqual(q.provenance.scheme_regions, row.ms);
         assert.equal(q.primary_spec_points[0].endsWith('_' + row.point), true);
-        assert.equal(testPool([q], papersById).length, row.missing ? 0 : 1, id);
+        const missing = row.missing || !!exclusions[pid]?.some(entry => entry.tasks[suffix]);
+        assert.equal(Boolean(q.context?.required_stimulus_unavailable), !!missing, id);
+        assert.equal(selectable.has(id), !missing, id);
+        if (row.link) assert.equal(testPool([q], papersById).length, 0, id + ' needs its earlier part');
         if (row.link) {
           const previous = questions[questions.findIndex(part => part.question_id === id) - 1];
           assert.deepEqual(expandLinkedIds([id], map), [previous.question_id, id]);

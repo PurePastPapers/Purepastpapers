@@ -7,6 +7,7 @@ import { filterQuestionCards } from '../js/engine/filter-engine.js';
 import { expandLinkedIds, linkGroups, restoreBranchDrafts, retiredLinkedMembers, runnerItems } from '../js/engine/linked-parts.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import { createTestSnapshot, pinTestCrops, resolveTestSnapshot, scoreTestSnapshot, verifyTestCrops } from '../js/engine/test-snapshot.js';
+import { sourceAuditSnapshotRevisions as sourceRevisions } from '../js/engine/source-audit-snapshot-revisions.js';
 import { testSnapshotRevisions } from '../js/engine/test-snapshot-revisions.js';
 
 const json = (path) => JSON.parse(readFileSync(new URL(`../data/${path}.json`, import.meta.url)));
@@ -182,7 +183,7 @@ test('frozen multipart test records keep marking against the same verified schem
       })).filter((group) => group.parts.length),
       ...(legacyStandalone ? { totalMarks: questionsById.get(id).marks } : {}),
     };
-    const resolved = resolveTestSnapshot(original, bundle);
+    const resolved = resolveTestSnapshot(original, bundle, { sourceRevisions });
     const question = questionsById.get(id);
     assert.equal(resolved.get(id)?.question, question, id);
     assert.equal(resolved.get(id)?.promptRevised, promptRevised, id);
@@ -195,7 +196,7 @@ test('frozen multipart test records keep marking against the same verified schem
     assert.equal(score.awarded, question.marks, id);
 
     questionsById.set(id, { ...question, content: { ...question.content, mark_scheme_html: 'unreviewed change' } });
-    assert.equal(resolveTestSnapshot(original, bundle).has(id), false, id);
+    assert.equal(resolveTestSnapshot(original, bundle, { sourceRevisions }).has(id), false, id);
   }
 });
 

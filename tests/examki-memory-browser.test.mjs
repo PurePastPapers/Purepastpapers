@@ -34,7 +34,7 @@ const data = new Map([
   [`/data/questions/${other}.json`, bio],
   [`/data/papers/${other}.json`, [{ paper_id: otherPaper, subject_id: other, paper_type: 'real_past_paper', year: 2024,
     series: 'June', title: 'Biology Paper', question_ids: bio.map(({ question_id }) => question_id) }]],
-  [`/data/specs/${other}.json`, { subject_id: other, sections: [{ id: 'S', title: 'Cells', topics: [
+  [`/data/specs/${other}.json`, { subject_id: other, sections: [{ id: 'S_BIO', title: 'Cells', topics: [
     { id: 'TC', title: 'Cells', points: [{ id: 'C1', code: 'C1', title: 'Cell structure' }] },
   ] }] }],
   ['/data/packs/index.json', { packs: [] }],

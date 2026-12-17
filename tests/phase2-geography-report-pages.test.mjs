@@ -15,7 +15,10 @@ function checkPaper(bank, paperId, expectedPages) {
   paper.questions.forEach((question, index) => {
     const { matches } = sectionsFor(question, report);
     assert.equal(matches.length, 1, question.question_id);
-    assert.equal(matches[0].relation, question.part_label ? 'own' : 'whole', question.question_id);
+    // The board comments on the parent answer, with no separate SPaG heading.
+    const spag = /^EDUQAS_C11[12]QS_.*_3_Q03_P24$/.test(question.question_id);
+    if (spag) assert.match(question.part_label, / SPaG$/);
+    assert.equal(matches[0].relation, spag ? 'parent' : question.part_label ? 'own' : 'whole', question.question_id);
     assert.deepEqual(matches[0].section.pages, expectedPages[index], question.question_id);
     assert.deepEqual(matches[0].section.paras, [], question.question_id);
   });
