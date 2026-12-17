@@ -1194,7 +1194,7 @@
             "page": 8,
             "bbox": [
               0.038345,
-              0.236116194,
+              0.222879,
               0.961655,
               0.319718
             ]
@@ -1339,7 +1339,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Keep the top of the printed expression with its own part, including raised symbols and fraction bars.",
+        "part_display_review_source": "53291088157bc2a17b78fe9d5c1d4500ac80c0de4cee37b26e9f71110ae55c44"
       },
       "module_id": "CP",
       "official_paper_code": "8FM0/01",
@@ -3762,7 +3764,7 @@
               0.038345,
               0.042289,
               0.961655,
-              0.207706
+              0.202712
             ]
           }
         ],
@@ -3805,7 +3807,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.202712
+            ]
+          }
+        ],
+        "part_display_review": "Stop the shared introduction before the expression belonging to the scored part.",
+        "part_display_review_source": "53291088157bc2a17b78fe9d5c1d4500ac80c0de4cee37b26e9f71110ae55c44"
       },
       "module_id": "CP",
       "official_paper_code": "8FM0/01",

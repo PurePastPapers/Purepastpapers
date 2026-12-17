@@ -75,6 +75,7 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
             assets = catalogue['assets']
             renderer = renderer_type(str(source))
             old_stems = set()
+            reviewed_stems = {}
 
             def render(name, regions, renderer, offset):
                 output_path = Path(output) / name
@@ -124,7 +125,15 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                         for field in ('context_bridge_text', 'context_includes_stem_image'):
                             pv.pop(field, None)
                     if regions:
-                        context['stem_image_url'] = render(f'{short_id}_context.webp', regions, renderer, offset)
+                        owner = entry.get('share_context_with')
+                        if owner:
+                            shared = reviewed_stems.get(owner)
+                            if not shared or shared[:2] != (question['parent_question_id'], regions):
+                                raise ValueError(f'Expected a matching earlier introduction for {qid}')
+                            context['stem_image_url'] = shared[2]
+                        else:
+                            context['stem_image_url'] = render(f'{short_id}_context.webp', regions, renderer, offset)
+                        reviewed_stems[qid] = (question['parent_question_id'], regions, context['stem_image_url'])
                         pv['context_regions'] = regions
                         pv['context_regions_refined'] = regions
                     else:
@@ -178,6 +187,11 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     pv['part_scheme_regions'] = entry['scheme_regions']
                 if 'lead_in_regions' in entry:
                     lead_in = entry['lead_in_regions']
+                    # A source-verified lead-in may already have a different
+                    # name. Retire it only if no other part still uses it.
+                    if context.get('lead_in_image_url'):
+                        old_stems.add(context['lead_in_image_url'].rsplit('/', 1)[-1])
+                    pv.pop('source_lead_in_regions', None)
                     context['lead_in_image_url'] = render(f'{short_id}_leadin.webp', lead_in, renderer, offset)
                     pv['lead_in_regions'] = lead_in
                 if 'add_dependencies' in entry:

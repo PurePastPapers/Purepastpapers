@@ -1788,7 +1788,7 @@
               0.038345,
               0.21308,
               0.961655,
-              0.254541
+              0.250695
             ]
           }
         ],
@@ -1845,7 +1845,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "64551aa36a56510912fc2979c468929dbcc07f6068fa452775ac2ad07266308a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
@@ -1970,7 +1972,7 @@
             "page": 18,
             "bbox": [
               0.038345,
-              0.256869,
+              0.250695,
               0.961655,
               0.293009
             ]
@@ -2009,7 +2011,40 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.21308
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.038345,
+              0.250695,
+              0.961655,
+              0.293009
+            ]
+          }
+        ],
+        "lead_in_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.038345,
+              0.250695,
+              0.961655,
+              0.293009
+            ]
+          }
+        ],
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "64551aa36a56510912fc2979c468929dbcc07f6068fa452775ac2ad07266308a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
@@ -2327,7 +2362,7 @@
               0.038345,
               0.042289,
               0.961655,
-              0.494575
+              0.48783
             ]
           }
         ],
@@ -2352,7 +2387,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.48783
+            ]
+          }
+        ],
+        "part_display_review": "Stop the shared introduction before the expression belonging to the scored part.",
+        "part_display_review_source": "64551aa36a56510912fc2979c468929dbcc07f6068fa452775ac2ad07266308a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",

@@ -1634,7 +1634,7 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.179495,
+              0.17322,
               0.958003,
               0.223749
             ]
@@ -1693,7 +1693,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Keep the top of the printed expression with its own part, including raised symbols and fraction bars.",
+        "part_display_review_source": "da3b1fbb0ae4cfe5d434485a9c212307e998858d0ced606b030f535caac1e82a"
       },
       "module_id": "FM1",
       "official_paper_code": "9FM0/3C",
@@ -2391,7 +2393,7 @@
         "full_question_image_url": "assets/fmaths/EDX_9FM0_SAMPLE_3C/Q08_full.webp",
         "full_scheme_image_url": "assets/fmaths/EDX_9FM0_SAMPLE_3C/Q08_scheme.webp",
         "lead_in_image_url": "assets/fmaths/EDX_9FM0_SAMPLE_3C/Q08_U02_source_lead.webp",
-        "stem_image_url": "assets/fmaths/EDX_9FM0_SAMPLE_3C/Q08_U02_source_stem.webp"
+        "stem_image_url": "assets/fmaths/EDX_9FM0_SAMPLE_3C/Q08_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2427,7 +2429,7 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.310049,
+              0.303783,
               0.958003,
               0.350216
             ]
@@ -2465,15 +2467,6 @@
               0.045137,
               0.958003,
               0.224835
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.041997,
-              0.30289,
-              0.958003,
-              0.310049
             ]
           }
         ],
@@ -2520,7 +2513,20 @@
             ],
             "page": 22
           }
-        ]
+        ],
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.041997,
+              0.045137,
+              0.958003,
+              0.224835
+            ]
+          }
+        ],
+        "part_display_review": "Keep the top of the printed expression with its own part, including raised symbols and fraction bars. Stop the shared introduction before the expression belonging to the scored part.",
+        "part_display_review_source": "da3b1fbb0ae4cfe5d434485a9c212307e998858d0ced606b030f535caac1e82a"
       },
       "module_id": "FM1",
       "official_paper_code": "9FM0/3C",

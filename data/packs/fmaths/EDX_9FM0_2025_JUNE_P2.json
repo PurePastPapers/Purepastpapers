@@ -2930,7 +2930,7 @@
               0.038345,
               0.474423,
               0.961655,
-              0.532314
+              0.523296
             ]
           }
         ],
@@ -2966,7 +2966,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.428844
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.038345,
+              0.474423,
+              0.961655,
+              0.523296
+            ]
+          }
+        ],
+        "part_display_review": "Stop the shared introduction before the expression belonging to the scored part.",
+        "part_display_review_source": "4c3d0c0578bca6da0671b4f864256e2c2a2ec3335152be432a468f5176562f3a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
@@ -3111,7 +3133,7 @@
               0.038345,
               0.474423,
               0.961655,
-              0.532314
+              0.523296
             ]
           }
         ],
@@ -3148,7 +3170,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.428844
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.038345,
+              0.474423,
+              0.961655,
+              0.523296
+            ]
+          }
+        ],
+        "part_display_review": "Use the same printed setup and source bounds as the earlier part.",
+        "part_display_review_source": "4c3d0c0578bca6da0671b4f864256e2c2a2ec3335152be432a468f5176562f3a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
@@ -3503,7 +3547,6 @@
       "scheme_question_number": "9(a)",
       "context": {
         "full_question_image_url": "assets/fmaths/EDX_9FM0_2025_JUNE_P2/Q09_full.webp",
-        "stem_image_url": "assets/fmaths/EDX_9FM0_2025_JUNE_P2/Q09_U01_context.webp",
         "full_scheme_image_url": "assets/fmaths/EDX_9FM0_2025_JUNE_P2/Q09_scheme.webp"
       },
       "provenance": {
@@ -3540,7 +3583,7 @@
             "page": 30,
             "bbox": [
               0.038345,
-              0.14467222282193187,
+              0.09,
               0.961655,
               0.199512
             ]
@@ -3567,17 +3610,6 @@
         ],
         "reviewed_dependencies": [],
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 30,
-            "bbox": [
-              0.038345,
-              0.042289,
-              0.961655,
-              0.158048
-            ]
-          }
-        ],
         "context_reasons": [],
         "part_scheme_regions": [
           {
@@ -3599,7 +3631,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "The bottom of the printed domain crosses the top of the derivative. Keep both together in (a).",
+        "part_display_review_source": "4c3d0c0578bca6da0671b4f864256e2c2a2ec3335152be432a468f5176562f3a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
@@ -3715,9 +3749,18 @@
             "page": 30,
             "bbox": [
               0.038345,
-              0.042289,
+              0.09,
               0.961655,
-              0.158048
+              0.116
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.31,
+              0.118,
+              0.89,
+              0.159
             ]
           },
           {
@@ -3762,7 +3805,38 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.038345,
+              0.09,
+              0.961655,
+              0.116
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.31,
+              0.118,
+              0.89,
+              0.159
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.038345,
+              0.227,
+              0.961655,
+              0.291766
+            ]
+          }
+        ],
+        "part_display_review": "Supply the complete domain and omit the start of the derivative from the shared setup.",
+        "part_display_review_source": "4c3d0c0578bca6da0671b4f864256e2c2a2ec3335152be432a468f5176562f3a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
@@ -3813,7 +3887,7 @@
       "scheme_question_number": "9(c)",
       "context": {
         "full_question_image_url": "assets/fmaths/EDX_9FM0_2025_JUNE_P2/Q09_full.webp",
-        "stem_image_url": "assets/fmaths/EDX_9FM0_2025_JUNE_P2/Q09_U01_context.webp",
+        "stem_image_url": "assets/fmaths/EDX_9FM0_2025_JUNE_P2/Q09_U03_context.webp",
         "full_scheme_image_url": "assets/fmaths/EDX_9FM0_2025_JUNE_P2/Q09_scheme.webp"
       },
       "provenance": {
@@ -3884,9 +3958,18 @@
             "page": 30,
             "bbox": [
               0.038345,
-              0.042289,
+              0.09,
               0.961655,
-              0.158048
+              0.116
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.31,
+              0.118,
+              0.89,
+              0.159
             ]
           }
         ],
@@ -3929,7 +4012,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.038345,
+              0.09,
+              0.961655,
+              0.116
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.31,
+              0.118,
+              0.89,
+              0.159
+            ]
+          }
+        ],
+        "part_display_review": "Supply the complete domain and omit the start of the derivative from the shared setup.",
+        "part_display_review_source": "4c3d0c0578bca6da0671b4f864256e2c2a2ec3335152be432a468f5176562f3a"
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",

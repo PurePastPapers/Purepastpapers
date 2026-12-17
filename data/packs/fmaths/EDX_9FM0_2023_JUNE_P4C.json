@@ -400,7 +400,7 @@
               0.038345,
               0.042289,
               0.961655,
-              0.257772
+              0.256259
             ]
           }
         ],
@@ -456,7 +456,20 @@
             ],
             "page": 4
           }
-        ]
+        ],
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.256259
+            ]
+          }
+        ],
+        "part_display_review": "Stop the shared introduction before the expression belonging to the scored part.",
+        "part_display_review_source": "75c35b75681062c59663871c152dfd9c5cccac526375cd841847fc73a42d3da8"
       },
       "module_id": "FM2",
       "official_paper_code": "9FM0/4C",
@@ -1828,7 +1841,7 @@
       "context": {
         "full_question_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4C/Q07_full.webp",
         "full_scheme_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4C/Q07_scheme.webp",
-        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4C/Q07_U02_source_lead.webp",
+        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4C/Q07_U02_leadin.webp",
         "stem_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4C/Q07_U02_source_stem.webp"
       },
       "provenance": {
@@ -1865,7 +1878,7 @@
             "page": 24,
             "bbox": [
               0.038345,
-              0.696841577,
+              0.695063,
               0.961655,
               0.760197
             ]
@@ -1931,17 +1944,19 @@
           }
         ],
         "part_scheme_check": "verified",
-        "source_lead_in_regions": [
+        "lead_in_regions": [
           {
             "bbox": [
               0.130813,
               0.59026,
               0.79986,
-              0.69679
+              0.695063
             ],
             "page": 24
           }
-        ]
+        ],
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff. Keep the top of the printed expression with its own part, including raised symbols and fraction bars.",
+        "part_display_review_source": "75c35b75681062c59663871c152dfd9c5cccac526375cd841847fc73a42d3da8"
       },
       "module_id": "FM2",
       "official_paper_code": "9FM0/4C",

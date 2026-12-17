@@ -3513,7 +3513,7 @@
               0.038345,
               0.311237,
               0.961655,
-              0.352691
+              0.348748
             ]
           }
         ],
@@ -3581,7 +3581,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "0edec084e84a2f7c782def303cb04312fd78d7e6af9c4393ca72e9b90a2b38b6"
       },
       "module_id": "FS2",
       "official_paper_code": "9FM0/4B",
@@ -3666,7 +3668,7 @@
               0.038345,
               0.400341,
               0.961655,
-              0.441801
+              0.437065
             ]
           }
         ],
@@ -3749,7 +3751,9 @@
             ],
             "page": 18
           }
-        ]
+        ],
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "0edec084e84a2f7c782def303cb04312fd78d7e6af9c4393ca72e9b90a2b38b6"
       },
       "module_id": "FS2",
       "official_paper_code": "9FM0/4B",
@@ -3799,7 +3803,7 @@
         "full_question_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4B/Q08_full.webp",
         "stem_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4B/Q08_U04_context.webp",
         "full_scheme_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4B/Q08_scheme.webp",
-        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4B/Q08_U04_source_lead.webp"
+        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P4B/Q08_U04_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3929,18 +3933,20 @@
           }
         ],
         "part_scheme_check": "verified",
-        "source_lead_in_regions": [
+        "source_lead_in_in_stem": true,
+        "lead_in_regions": [
           {
             "bbox": [
               0.130795,
-              0.439679,
+              0.436,
               0.669058,
               0.47273
             ],
             "page": 18
           }
         ],
-        "source_lead_in_in_stem": true
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "0edec084e84a2f7c782def303cb04312fd78d7e6af9c4393ca72e9b90a2b38b6"
       },
       "module_id": "FS2",
       "official_paper_code": "9FM0/4B",

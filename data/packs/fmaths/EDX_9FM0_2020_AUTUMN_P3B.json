@@ -2556,7 +2556,7 @@
               0.038345,
               0.187541,
               0.961655,
-              0.229002
+              0.223574
             ]
           }
         ],
@@ -2613,7 +2613,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "fd6e7292c57ad7cf9e91a5f7766279a8fbceb56396da25c55834b02a0b37df0b"
       },
       "module_id": "FS1",
       "official_paper_code": "9FM0/3B",
@@ -2729,7 +2731,7 @@
             "page": 20,
             "bbox": [
               0.038345,
-              0.229808,
+              0.223574,
               0.961655,
               0.258184
             ]
@@ -2767,7 +2769,40 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.18423
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.038345,
+              0.223574,
+              0.961655,
+              0.258184
+            ]
+          }
+        ],
+        "lead_in_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.038345,
+              0.223574,
+              0.961655,
+              0.258184
+            ]
+          }
+        ],
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "fd6e7292c57ad7cf9e91a5f7766279a8fbceb56396da25c55834b02a0b37df0b"
       },
       "module_id": "FS1",
       "official_paper_code": "9FM0/3B",
@@ -2885,7 +2920,7 @@
             "page": 20,
             "bbox": [
               0.038345,
-              0.229808,
+              0.223574,
               0.961655,
               0.258184
             ]
@@ -2923,7 +2958,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.18423
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.038345,
+              0.223574,
+              0.961655,
+              0.258184
+            ]
+          }
+        ],
+        "part_display_review": "Use the same printed setup and source bounds as the earlier part.",
+        "part_display_review_source": "fd6e7292c57ad7cf9e91a5f7766279a8fbceb56396da25c55834b02a0b37df0b"
       },
       "module_id": "FS1",
       "official_paper_code": "9FM0/3B",

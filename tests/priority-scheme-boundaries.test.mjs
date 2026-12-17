@@ -219,3 +219,23 @@ test('Pearson Maths keeps tall notation on the correct part and shares the calcu
     assert.ok(q.provenance.context_regions.some(x => x.page === 10 && x.bbox[1] <= .258 && x.bbox[3] >= .274));
   }
 });
+
+test('Further Maths includes high numerators, the printed Taylor expansion and complete initial conditions', () => {
+  const read = (pid,part) => load('packs/fmaths/EDX_' + pid + '.json').questions.find(q => q.question_id.endsWith('_' + part));
+  const taylor = read('9FM0_2020_AUTUMN_P3A','Q04_U01');
+  assert.ok(taylor.provenance.source_regions.at(-1).bbox[3] > .335);
+  const energy = read('9FM0_SAMPLE_3C','Q08_U02');
+  assert.ok(energy.provenance.source_regions[0].bbox[1] < .305);
+  const conditions = read('9FM0_2025_JUNE_P3A','Q02_U02');
+  assert.ok(conditions.provenance.lead_in_regions?.some(r => r.page === 4 && r.bbox[1] <= .386 && r.bbox[3] >= .414));
+  assert.deepEqual(conditions.depends_on_question_ids,['EDX_9FM0_2025_JUNE_P3A_Q02_U01']);
+});
+
+test('a shared Further Maths introduction cannot leave a sibling on stale source coordinates', () => {
+  const {questions} = load('packs/fmaths/EDX_8FM0_2019_JUNE_27.json');
+  const [a,b] = questions.filter(q => q.question_number === '2');
+  assert.ok(a.context.stem_image_url);
+  assert.equal(a.context.stem_image_url,b.context.stem_image_url);
+  assert.deepEqual(a.provenance.context_regions_refined,b.provenance.context_regions_refined);
+  assert.deepEqual(a.provenance.context_regions,b.provenance.context_regions);
+});

@@ -533,7 +533,7 @@
               0.038345,
               0.259911,
               0.961655,
-              0.390185
+              0.38491
             ]
           }
         ],
@@ -590,7 +590,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Give the following part its complete lead-in, separate from the preceding tariff.",
+        "part_display_review_source": "e20405c6b2ac456815f09b9f808cac8935ba105a7ef2e9ff7c91611e7076888b"
       },
       "module_id": "FP1",
       "official_paper_code": "9FM0/3A",
@@ -718,7 +720,7 @@
             "page": 4,
             "bbox": [
               0.038345,
-              0.39099,
+              0.38491,
               0.961655,
               0.423258
             ]
@@ -766,7 +768,40 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.248492
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.038345,
+              0.38491,
+              0.961655,
+              0.423258
+            ]
+          }
+        ],
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.038345,
+              0.38491,
+              0.961655,
+              0.423258
+            ]
+          }
+        ],
+        "part_display_review": "Keep the supplied initial conditions together above (b).",
+        "part_display_review_source": "e20405c6b2ac456815f09b9f808cac8935ba105a7ef2e9ff7c91611e7076888b"
       },
       "module_id": "FP1",
       "official_paper_code": "9FM0/3A",
@@ -1584,7 +1619,7 @@
             "page": 16,
             "bbox": [
               0.038345,
-              0.107024058,
+              0.102573,
               0.961655,
               0.21706
             ]
@@ -1634,7 +1669,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Keep the top of the printed expression with its own part, including raised symbols and fraction bars.",
+        "part_display_review_source": "e20405c6b2ac456815f09b9f808cac8935ba105a7ef2e9ff7c91611e7076888b"
       },
       "module_id": "FP1",
       "official_paper_code": "9FM0/3A",
