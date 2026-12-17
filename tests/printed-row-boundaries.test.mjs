@@ -853,3 +853,49 @@ test('Edexcel Politics levels end before the next essay heading and publisher ad
     assert.deepEqual(v.scheme_regions, [...v.scheme_guidance_regions, ...v.scheme_indicative_regions]);
   }
 });
+
+test('Shared OCR Physics B information stays with every MCQ including page turns', () => {
+  const alreadyShared = paper('ocrphysb', 'OCR_H557_2021_NOVEMBER_01').slice(4, 6);
+  for (const q of alreadyShared) {
+    assert.ok(covers(q.provenance.context_regions, 4, .08, .45));
+    assert.equal(q.context.intros.length, 1);
+    assert.ok(!q.context.figures?.length);
+  }
+  for (const [slot, start, end, page] of [
+    ['2018_JUNE_01', 26, 28, 17], ['2020_NOVEMBER_01', 16, 18, 10],
+    ['2025_JUNE_01', 10, 12, 6],
+  ]) {
+    const questions = paper('ocrphysb', 'OCR_H557_' + slot);
+    const urls = new Set();
+    for (let no = start; no <= end; no++) {
+      const q = questions.find(row => +row.question_number === no);
+      const [figure] = q.context.figures || [];
+      assert.ok(figure?.image_url, q.question_id);
+      assert.equal(figure.source, 'question_paper');
+      assert.ok(figure.official_url.endsWith('#page=' + page));
+      assert.ok(covers(q.provenance.context_regions, page, .08, .3));
+      urls.add(figure.image_url);
+      assert.ok(!q.depends_on_question_ids?.length);
+    }
+    assert.equal(urls.size, 1);
+  }
+});
+
+test('OCR practical graphs have working space and keep the data needed for each calculation', () => {
+  const rows = paper('ocrphysb', 'OCR_H557_2023_JUNE_03');
+  const [table, plot, gradient] = rows.slice(0, 3);
+  assert.ok(covers(plot.provenance.source_regions, 3, .10, .415));
+  assert.deepEqual(plot.depends_on_question_ids, [table.question_id]);
+  assert.deepEqual(gradient.depends_on_question_ids, [plot.question_id]);
+  assert.ok(covers(part('ocrchemb', 'OCR_H433_2021_NOVEMBER_01_Q35_a_ii').source_regions, 29, .081, .89));
+  const reagent = paper('ocrchemb', 'OCR_H433_2021_NOVEMBER_01').find(q => q.scheme_question_number === '34(e)(i)');
+  assert.ok(reagent && !reagent.depends_on_question_ids?.length);
+  for (const [key, page, top, bottom] of [
+    ['2019_JUNE_03_Q02_b_iii', 9, .08, .918],
+    ['2020_NOVEMBER_03_Q02_b_ii', 8, .08, .739],
+    ['2020_NOVEMBER_03_Q02_b_ii', 9, .09, .493],
+    ['2021_NOVEMBER_03_Q04_a_iii', 12, .08, .204],
+    ['2024_JUNE_03_Q03_b', 11, .08, .91],
+    ['2025_JUNE_03_Q04_c_i', 17, .08, .69],
+  ]) assert.ok(covers(part('ocrphysb', 'OCR_H557_' + key).source_regions, page, top, bottom), key);
+});

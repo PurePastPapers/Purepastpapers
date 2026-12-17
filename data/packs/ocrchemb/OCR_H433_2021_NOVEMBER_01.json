@@ -5283,6 +5283,14 @@
             "label": "Official data / formulae booklet",
             "url": "https://www.ocr.org.uk/Images/667286-data-booklet.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "First reaction step",
+            "source": "question_paper",
+            "image_url": "assets/ocrchemb/OCR_H433_2021_NOVEMBER_01/Booklet_26.webp",
+            "official_url": "https://www.ocr.org.uk/Images/667287-question-paper-fundamentals-of-chemistry.pdf#page=26"
+          }
         ]
       },
       "provenance": {
@@ -5318,11 +5326,20 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "legacy_ocr_table",
-        "dependency_detected": "question wording: \"Use your Data\""
+        "dependency_detected": "question wording: \"Use your Data\"",
+        "context_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.0403174,
+              0.0700804,
+              0.9596826,
+              0.2256827
+            ]
+          }
+        ]
       },
-      "depends_on_question_ids": [
-        "OCR_H433_2021_NOVEMBER_01_Q34_d"
-      ]
+      "depends_on_question_ids": []
     },
     {
       "question_id": "OCR_H433_2021_NOVEMBER_01_Q34_e_ii",
@@ -5582,6 +5599,15 @@
               0.4774419,
               0.9596826,
               0.501616
+            ]
+          },
+          {
+            "page": 29,
+            "bbox": [
+              0.0403174,
+              0.072456,
+              0.9596826,
+              0.8956039
             ]
           }
         ],

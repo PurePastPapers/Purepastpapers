@@ -197,7 +197,7 @@
             "page": 2,
             "bbox": [
               0.0403174,
-              0.6008296,
+              0.5535165,
               0.9596826,
               0.7948395
             ]
@@ -311,7 +311,8 @@
         "scheme_locator": "ruled_table_label"
       },
       "depends_on_question_ids": [
-        "OCR_H557_2018_JUNE_03_Q01_a_i"
+        "OCR_H557_2018_JUNE_03_Q01_a_i",
+        "OCR_H557_2018_JUNE_03_Q01_a_ii"
       ]
     },
     {
@@ -683,7 +684,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H557_2018_JUNE_03_Q02_b_i"
+      ]
     },
     {
       "question_id": "OCR_H557_2018_JUNE_03_Q02_b_iii",
@@ -756,7 +760,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.1102797
+              0.6057798
             ]
           }
         ],
@@ -778,7 +782,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H557_2018_JUNE_03_Q02_b_ii"
+      ]
     },
     {
       "question_id": "OCR_H557_2018_JUNE_03_Q02_b_iv",
@@ -881,7 +888,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H557_2018_JUNE_03_Q02_b_iii"
+      ]
     },
     {
       "question_id": "OCR_H557_2018_JUNE_03_Q03_a",

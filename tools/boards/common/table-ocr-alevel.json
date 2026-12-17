@@ -208,31 +208,167 @@
     "Q02_d": {"marks":4,"scheme_source_note":"The scheme labels the time calculation (e). This is part 2(d) on the paper.","s":[{"page":6,"bbox":[0.016,0.343,0.984,0.539]}],"scheme_scope":"part"}
   }},
   "OCR_H557_2018_JUNE_02": {"bank":"ocrphysb","qp":"4131d306618657f379ca6f8ce92716ce516332ffa09f793ea53accb6db7aded5","ms":"18e91a01fe2390a3cb3a3065dd094110ac0c7163ef5e67a2473d3d7bff9cb86e","units":{
-    "Q02_d": {"marks":4,"s":[{"page":6,"bbox":[0.0587704,0.4657999,0.9243753,0.893973]},{"page":7,"bbox":[0.016,0.0823,0.984,0.93194]}]}
+    "Q02_d": {"marks":4,"s":[{"page":6,"bbox":[0.0587704,0.4657999,0.9243753,0.893973]},{"page":7,"bbox":[0.016,0.0823,0.984,0.93194]}]},
+    "Q08_W": {"marks":6,"q":[{"page":20,"bbox":[0.0403174,0.0706618,0.9596826,0.4157313]}]}
   }},
-  "OCR_H557_2020_NOVEMBER_01": {"bank":"ocrphysb","qp":"189e415259be97783039cf9c63df0b7760dd149ab5ce9a31722fe300d947150d","ms":"bf8eaeace75cf48bec93aef308c3c39afbfe6fee951cc0233b4bc7b53433a034","units":{
-    "Q41_b_ii": {"marks":3,"s":[{"page":16,"bbox":[0.0651141,0.8161962,0.9339354,0.8882728]},{"page":17,"bbox":[0.016,0.0823,0.984,0.22965]}]}
+  "OCR_H557_2020_NOVEMBER_01": {"bank":"ocrphysb","qp":"189e415259be97783039cf9c63df0b7760dd149ab5ce9a31722fe300d947150d","ms":"bf8eaeace75cf48bec93aef308c3c39afbfe6fee951cc0233b4bc7b53433a034","booklets":{"p10":{"label":"Questions 16–18","url":"https://www.ocr.org.uk/Images/643606-question-paper-fundamentals-of-physics.pdf","areas":[{"page":10,"bbox":[0.0403174,0.0700804,0.9596826,0.4335483]}]},"p26":{"label":"Fig. 36.2","url":"https://www.ocr.org.uk/Images/643606-question-paper-fundamentals-of-physics.pdf","areas":[{"page":26,"bbox":[0.0403174,0.0700804,0.9596826,0.4751214]}]}},"units":{
+    "Q41_b_ii": {"marks":3,"s":[{"page":16,"bbox":[0.0651141,0.8161962,0.9339354,0.8882728]},{"page":17,"bbox":[0.016,0.0823,0.984,0.22965]}]},
+    "Q16_W": {"marks":1,"booklet":"p10"},
+    "Q17_W": {"marks":1,"booklet":"p10"},
+    "Q18_W": {"marks":1,"booklet":"p10"},
+    "Q36_b_ii": {"marks":1,"booklet":"p26"},
+    "Q36_b_iii": {"marks":1,"booklet":"p26"},
+    "Q36_b_iv": {"marks":2,"booklet":"p26"},
+    "Q40_a_iii": {"marks":2,"depends_on_question_ids":["OCR_H557_2020_NOVEMBER_01_Q40_a_i","OCR_H557_2020_NOVEMBER_01_Q40_a_ii"]},
+    "Q40_a_ii": {"marks":1,"q":[{"page":38,"bbox":[0.0403174,0.3480265,0.9596826,0.5735279]}]},
+    "Q42_a_ii": {"marks":1,"q":[{"page":43,"bbox":[0.0403174,0.4002898,0.9596826,0.725537]}]}
   }},
-  "OCR_H557_2021_NOVEMBER_03": {"bank":"ocrphysb","qp":"8cf579d0a2c913895d750cf85719aaa639f5bbb86b95d2ef89bf711bec79a0b8","ms":"7a687379d763cd528782ac3dcb0b20a5614432fce72095252909f471cf9b6682","units":{
+  "OCR_H557_2021_NOVEMBER_03": {"bank":"ocrphysb","qp":"8cf579d0a2c913895d750cf85719aaa639f5bbb86b95d2ef89bf711bec79a0b8","ms":"7a687379d763cd528782ac3dcb0b20a5614432fce72095252909f471cf9b6682","booklets":{"p9":{"label":"Fig. 3.1","url":"https://www.ocr.org.uk/Images/667306-question-paper-practical-skills-in-physics.pdf","areas":[{"page":9,"bbox":[0.0403174,0.2874485,0.9596826,0.592714]}]}},"units":{
     "Q02_c": {"marks":3,"scheme_source_note":"The scheme labels the fringe-spacing comparison (b)(iii). This is part 2(c) on the paper.","s":[{"page":9,"bbox":[0.016,0.113,0.984,0.3353]}],"scheme_scope":"part"},
     "Q03_a_i": {"marks":2,"s":[{"page":10,"bbox":[0.016,0.136,0.984,0.554]}],"scheme_scope":"part"},
     "Q03_a_ii": {"marks":1,"s":[{"page":10,"bbox":[0.016,0.554,0.984,0.597]}],"scheme_scope":"part"},
-    "Q03_b_i": {"marks":2,"s":[{"page":10,"bbox":[0.016,0.597,0.984,0.693]}],"scheme_scope":"part"},
-    "Q03_b_ii": {"marks":3,"s":[{"page":11,"bbox":[0.016,0.111,0.984,0.496]}],"scheme_scope":"part"},
-    "Q03_b_iii": {"marks":6,"s":[{"page":12,"bbox":[0.016,0.11,0.984,0.7009]}],"scheme_scope":"part"}
+    "Q03_b_i": {"marks":2,"s":[{"page":10,"bbox":[0.016,0.597,0.984,0.693]}],"scheme_scope":"part","booklet":"p9"},
+    "Q03_b_ii": {"marks":3,"s":[{"page":11,"bbox":[0.016,0.111,0.984,0.496]}],"scheme_scope":"part","booklet":"p9"},
+    "Q03_b_iii": {"marks":6,"s":[{"page":12,"bbox":[0.016,0.11,0.984,0.7009]}],"scheme_scope":"part","booklet":"p9","q":[{"page":10,"bbox":[0.0403174,0.0706618,0.9596826,0.4228581]}]},
+    "Q01_a_ii": {"marks":3,"depends_on_question_ids":["OCR_H557_2021_NOVEMBER_03_Q01_a_i"],"q":[{"page":2,"bbox":[0.0403174,0.7483842,0.9596826,0.7879555]},{"page":3,"bbox":[0.0403174,0.2102412,0.9596826,0.7162456]}]},
+    "Q01_a_iii": {"marks":2,"depends_on_question_ids":["OCR_H557_2021_NOVEMBER_03_Q01_a_ii"]},
+    "Q01_a_iv": {"marks":4,"depends_on_question_ids":["OCR_H557_2021_NOVEMBER_03_Q01_a_iii"]},
+    "Q04_a_ii": {"marks":2,"q":[{"page":11,"bbox":[0.0403174,0.5333238,0.9596826,0.8630587]}]},
+    "Q04_a_iii": {"marks":2,"q":[{"page":12,"bbox":[0.0403174,0.0700804,0.9596826,0.2161803]}]},
+    "Q04_c_i": {"marks":6,"q":[{"page":15,"bbox":[0.0403174,0.1371799,0.9596826,0.2494388]}]},
+    "Q04_c_ii": {"marks":4,"q":[{"page":16,"bbox":[0.0403174,0.0700804,0.9596826,0.5117538]},{"page":17,"bbox":[0.0403174,0.072456,0.9596826,0.780387]}]}
   }},
   "OCR_H557_2023_JUNE_01": {"bank":"ocrphysb","qp":"6c4fee79fba7631909042c607b9d2a890dc9322c9e0aa6363684fb053bdc5a98","ms":"1f22a14177a611e4bd4007cf2fabc76dbe2a8fbdb8954f29c5f0488c4b392019","units":{
     "Q38_b_iv": {"marks":2,"s":[{"page":19,"bbox":[0.048722,0.763119,0.9512781,0.8460996]},{"page":20,"bbox":[0.016,0.0823,0.984,0.92621]}]}
   }},
-  "OCR_H557_2024_JUNE_03": {"bank":"ocrphysb","qp":"9fd55fb33df89ec5046595b470d0d7086e9434756f4a47ee9d4de22b2b6a1637","ms":"77a6139b8247008c94d0f8d68c3f1e1c37822342d9643b936e1ae89d674b6267","units":{
-    "Q02_c": {"marks":2,"s":[{"page":13,"bbox":[0.048722,0.1046496,0.9227005,0.537862]},{"page":20,"bbox":[0.016,0.0823,0.984,0.945]}]}
+  "OCR_H557_2024_JUNE_03": {"bank":"ocrphysb","qp":"9fd55fb33df89ec5046595b470d0d7086e9434756f4a47ee9d4de22b2b6a1637","ms":"77a6139b8247008c94d0f8d68c3f1e1c37822342d9643b936e1ae89d674b6267","booklets":{"p5":{"label":"Fig. 1.2","url":"https://www.ocr.org.uk/Images/726714-question-paper-practical-skills-in-physics.pdf","areas":[{"page":5,"bbox":[0.0403174,0.0700804,0.9596826,0.8243357]}]}},"units":{
+    "Q02_c": {"marks":2,"s":[{"page":13,"bbox":[0.048722,0.1046496,0.9227005,0.537862]},{"page":20,"bbox":[0.016,0.0823,0.984,0.945]}]},
+    "Q01_b_i": {"marks":1,"booklet":"p5"},
+    "Q01_c_i": {"marks":2,"booklet":"p5"},
+    "Q01_b_ii": {"marks":2,"depends_on_question_ids":["OCR_H557_2024_JUNE_03_Q01_b_i"]},
+    "Q01_d": {"marks":2,"depends_on_question_ids":["OCR_H557_2024_JUNE_03_Q01_c_ii"]},
+    "Q03_b": {"marks":3,"depends_on_question_ids":["OCR_H557_2024_JUNE_03_Q03_a"],"q":[{"page":10,"bbox":[0.0403174,0.6766977,0.9596826,0.7513206]},{"page":11,"bbox":[0.0403174,0.0700804,0.9596826,0.9205478]}]},
+    "Q03_c": {"marks":3,"depends_on_question_ids":["OCR_H557_2024_JUNE_03_Q03_b"]}
   }},
-  "OCR_H557_2025_JUNE_01": {"bank":"ocrphysb","qp":"47b764c8ab37ddf1bdabc228159ef2a5030a25415d8834841e8da0fc4995a7cf","ms":"ffb6cbbeaafcb2fda6ffbc7ebff0a83b2fe5b553cff1213bb432d9e48333baf6","units":{
+  "OCR_H557_2025_JUNE_01": {"bank":"ocrphysb","qp":"47b764c8ab37ddf1bdabc228159ef2a5030a25415d8834841e8da0fc4995a7cf","ms":"ffb6cbbeaafcb2fda6ffbc7ebff0a83b2fe5b553cff1213bb432d9e48333baf6","booklets":{"p6":{"label":"Questions 10–12","url":"https://www.ocr.org.uk/Images/752385-question-paper-fundamentals-of-physics.pdf","areas":[{"page":6,"bbox":[0.0403174,0.0700804,0.9596826,0.4038532]}]}},"units":{
     "Q36_b": {"marks":6,"s":[{"page":15,"bbox":[0.016,0.326,0.984,0.895]},{"page":16,"bbox":[0.016,0.097,0.984,0.237]}]},
     "Q37_b_i": {"marks":4,"s":[{"page":17,"bbox":[0.016,0.511,0.984,0.678]}]},
-    "Q39_b_ii": {"marks":6,"s":[{"page":20,"bbox":[0.0487932,0.1416045,0.9357777,0.8830545]},{"page":21,"bbox":[0.016,0.0823,0.984,0.92621]}]}
+    "Q39_b_ii": {"marks":6,"s":[{"page":20,"bbox":[0.0487932,0.1416045,0.9357777,0.8830545]},{"page":21,"bbox":[0.016,0.0823,0.984,0.92621]}]},
+    "Q10_W": {"marks":1,"booklet":"p6"},
+    "Q11_W": {"marks":1,"booklet":"p6"},
+    "Q12_W": {"marks":1,"booklet":"p6"}
   }},
-  "OCR_H557_2025_JUNE_03": {"bank":"ocrphysb","qp":"0f3d7fcd552f492374f6c0ee56a680e624dbda6c8bfce26b58b0ad948f0dc866","ms":"ccbf9e060bd1f15dcaeda6516905e7fce3c2cbf3c936888656e2b29ab9c9580b","units":{
-    "Q04_d_ii": {"marks":3,"scheme_source_note":"The scheme prints (iii) for the three-mark mass estimate in 4(d)(ii).","scheme_scope":"part"}
+  "OCR_H557_2025_JUNE_03": {"bank":"ocrphysb","qp":"0f3d7fcd552f492374f6c0ee56a680e624dbda6c8bfce26b58b0ad948f0dc866","ms":"ccbf9e060bd1f15dcaeda6516905e7fce3c2cbf3c936888656e2b29ab9c9580b","booklets":{"p16":{"label":"Table 4.1","url":"https://www.ocr.org.uk/Images/752388-question-paper-practical-skills-in-physics.pdf","areas":[{"page":16,"bbox":[0.0403174,0.0700804,0.9596826,0.4359239]}]}},"units":{
+    "Q04_d_ii": {"marks":3,"scheme_source_note":"The scheme prints (iii) for the three-mark mass estimate in 4(d)(ii).","scheme_scope":"part"},
+    "Q04_c_i": {"marks":2,"booklet":"p16","q":[{"page":16,"bbox":[0.0403174,0.4866299,0.9596826,0.510203]},{"page":17,"bbox":[0.0403174,0.0700804,0.9596826,0.7019919]}]},
+    "Q04_c_ii": {"marks":3,"depends_on_question_ids":["OCR_H557_2025_JUNE_03_Q04_c_i"]},
+    "Q04_c_iii": {"marks":1,"depends_on_question_ids":["OCR_H557_2025_JUNE_03_Q04_c_i"]}
+  }},
+  "OCR_H557_2018_JUNE_01": {"bank":"ocrphysb","qp":"a0d1156ef00097ef0df83b138dda17d3b7c4c19ec7b583dfbdf74732dcd2d582","ms":"5caeade405f2026870a2bbcca1afe7fc12d4773b04145365644e02f5c125a7fc","booklets":{"p17":{"label":"Questions 26–28","url":"https://www.ocr.org.uk/Images/528089-question-paper-fundamentals-of-physics.pdf","areas":[{"page":17,"bbox":[0.0403174,0.0700804,0.9596826,0.320707]}]}},"units":{
+    "Q26_W": {"marks":1,"booklet":"p17"},
+    "Q27_W": {"marks":1,"booklet":"p17"},
+    "Q28_W": {"marks":1,"booklet":"p17"}
+  }},
+  "OCR_H433_2020_NOVEMBER_01": {"bank":"ocrchemb","qp":"91330ecab9655ee07764da58c5890b92de1d7b4c8a945dafe36c85dc641bb876","ms":"8ac75c66a622b65e78eede64183b75042cf0347f35556827acec730ee0c74b0b","booklets":{"p28":{"label":"Structures of dyes C and D","url":"https://www.ocr.org.uk/Images/643590-question-paper-fundamentals-of-chemistry.pdf","areas":[{"page":28,"bbox":[0.0403174,0.0700804,0.9596826,0.2755704]}]}},"units":{
+    "Q34_c_i": {"marks":3,"booklet":"p28"},
+    "Q34_c_ii": {"marks":1,"booklet":"p28"},
+    "Q34_d": {"marks":2,"booklet":"p28"}
+  }},
+  "OCR_H433_2021_NOVEMBER_01": {"bank":"ocrchemb","qp":"63f716347ca46c9a07ef9635e6f951b0f28c50e09a3bbeeb1db4ea343f4c8984","ms":"1deb096299f2ed8be065664dcae9b021a05d92d734d4a0c627da9714e0e6988b","booklets":{"p26":{"label":"First reaction step","url":"https://www.ocr.org.uk/Images/667287-question-paper-fundamentals-of-chemistry.pdf","areas":[{"page":26,"bbox":[0.0403174,0.0700804,0.9596826,0.2256827]}]}},"units":{
+    "Q34_e_i": {"marks":1,"booklet":"p26","depends_on_question_ids":[]},
+    "Q35_a_ii": {"marks":3,"q":[{"page":28,"bbox":[0.0403174,0.4774419,0.9596826,0.501616]},{"page":29,"bbox":[0.0403174,0.072456,0.9596826,0.8956039]}]}
+  }},
+  "OCR_H557_2017_JUNE_03": {"bank":"ocrphysb","qp":"572d73cfb429673a5c5a462d0d6cc28a4ef6916b312c275be2d013d69765e7d5","ms":"aecf05918177d5bd104426818c42db9502ff49dc2e8030dd19a0f089942dcb9a","booklets":{"p3":{"label":"Fig. 1.2","url":"https://www.ocr.org.uk/Images/471916-question-paper-unit-h557-03-practical-skills-in-physics.pdf","areas":[{"page":3,"bbox":[0.0403174,0.0700804,0.9596826,0.2945753]}]}},"units":{
+    "Q01_b": {"marks":1,"booklet":"p3"},
+    "Q01_c_i": {"marks":3,"booklet":"p3"},
+    "Q01_c_ii": {"marks":2,"booklet":"p3"},
+    "Q01_d": {"marks":6,"booklet":"p3"},
+    "Q03_b_iii": {"marks":2,"depends_on_question_ids":["OCR_H557_2017_JUNE_03_Q03_b_i"],"q":[{"page":13,"bbox":[0.0403174,0.0706618,0.9596826,0.5487653]}]},
+    "Q03_b_iv": {"marks":3,"depends_on_question_ids":["OCR_H557_2017_JUNE_03_Q03_b_iii"]},
+    "Q04_a_iii": {"marks":2,"depends_on_question_ids":["OCR_H557_2017_JUNE_03_Q04_a_ii"]},
+    "Q04_a_iv": {"marks":2,"depends_on_question_ids":["OCR_H557_2017_JUNE_03_Q04_a_ii","OCR_H557_2017_JUNE_03_Q04_a_iii"]},
+    "Q04_b_ii": {"marks":1,"depends_on_question_ids":["OCR_H557_2017_JUNE_03_Q04_b_i"]},
+    "Q04_a_ii": {"marks":1,"q":[{"page":16,"bbox":[0.0403174,0.0700804,0.9596826,0.654977]}]}
+  }},
+  "OCR_H557_2018_JUNE_03": {"bank":"ocrphysb","qp":"95e6208fa61f5fa776cfc221d98bce1366c8bc46ce1b517681993ea457ba87fc","ms":"a79a57570584bafed62af752d0de68f753c78ab6ec5c8ea3b43b2bd76986c5b0","units":{
+    "Q01_a_iii": {"marks":3,"depends_on_question_ids":["OCR_H557_2018_JUNE_03_Q01_a_i","OCR_H557_2018_JUNE_03_Q01_a_ii"]},
+    "Q02_b_ii": {"marks":1,"depends_on_question_ids":["OCR_H557_2018_JUNE_03_Q02_b_i"]},
+    "Q02_b_iii": {"marks":2,"depends_on_question_ids":["OCR_H557_2018_JUNE_03_Q02_b_ii"],"q":[{"page":5,"bbox":[0.0403174,0.0706618,0.9596826,0.6057798]}]},
+    "Q02_b_iv": {"marks":6,"depends_on_question_ids":["OCR_H557_2018_JUNE_03_Q02_b_iii"]},
+    "Q01_a_ii": {"marks":3,"q":[{"page":2,"bbox":[0.0403174,0.5535165,0.9596826,0.7948395]}]}
+  }},
+  "OCR_H557_2019_JUNE_03": {"bank":"ocrphysb","qp":"f82d50f7f26cb0d81aa3bf747698c8de860f2346d4a81209b364b6fa6e638008","ms":"37725ea5ef8b773dc05feb6aa95c0ba5b47767aae8fbcb52af89e62f42f03058","units":{
+    "Q02_b_iii": {"marks":4,"depends_on_question_ids":["OCR_H557_2019_JUNE_03_Q02_b_ii"],"q":[{"page":8,"bbox":[0.0403174,0.5122597,0.9596826,0.5518729]},{"page":9,"bbox":[0.0403174,0.0700804,0.9596826,0.925299]}]},
+    "Q02_b_iv": {"marks":2,"depends_on_question_ids":["OCR_H557_2019_JUNE_03_Q02_b_iii"]}
+  }},
+  "OCR_H557_2020_NOVEMBER_03": {"bank":"ocrphysb","qp":"9549a32de5749ccbb6d6c9bc2d18e4eb6f5a5fb857219bb67b70c0f09dd51a2b","ms":"b5a61a03ba2571a4756c1371da9ae81fce40b94a30c879da282baeef35d23668","booklets":{"p13":{"label":"Fig. 3.2","url":"https://www.ocr.org.uk/Images/643609-question-paper-practical-skills-in-physics.pdf","areas":[{"page":13,"bbox":[0.0403174,0.072456,0.9596826,0.7768236]}]}},"units":{
+    "Q02_c": {"marks":6,"depends_on_question_ids":["OCR_H557_2020_NOVEMBER_03_Q02_b_ii"]},
+    "Q03_b_i": {"marks":4,"booklet":"p13"},
+    "Q03_b_ii": {"marks":2,"booklet":"p13"},
+    "Q02_b_ii": {"marks":3,"q":[{"page":8,"bbox":[0.0403174,0.0700804,0.9596826,0.7892907]},{"page":9,"bbox":[0.0403174,0.0760194,0.9596826,0.5060043]}]},
+    "Q04_d_ii": {"marks":2,"q":[{"page":17,"bbox":[0.0403174,0.0700804,0.9596826,0.3042468]}]},
+    "Q04_d_iv": {"marks":6,"q":[{"page":17,"bbox":[0.0403174,0.4335483,0.9596826,0.6924895]},{"page":18,"bbox":[0.0403174,0.0706618,0.9596826,0.3504021]}]}
+  }},
+  "OCR_H557_2022_JUNE_02": {"bank":"ocrphysb","qp":"cb4b482f0b08d793c22265076e408e817793efffaaf718b4f76f29b9d9ed1d5c","ms":"babddd7aeb7e58b8428461741cd533be240ed1d83582ff99ae83da00b4eb0199","booklets":{"p14":{"label":"Fig. 5.1","url":"https://www.ocr.org.uk/Images/676912-question-paper-scientific-literacy-in-physics.pdf","areas":[{"page":14,"bbox":[0.0403174,0.0700804,0.9596826,0.3218948]}]},"p17":{"label":"Model and data for the oscillator","url":"https://www.ocr.org.uk/Images/676912-question-paper-scientific-literacy-in-physics.pdf","areas":[{"page":17,"bbox":[0.0403174,0.0700804,0.9596826,0.5416384]}]}},"units":{
+    "Q05_c_i": {"marks":3,"booklet":"p14"},
+    "Q05_c_ii": {"marks":4,"booklet":"p14"},
+    "Q05_d": {"marks":3,"booklet":"p14"},
+    "Q06_b_i": {"marks":1,"booklet":"p17"},
+    "Q06_b_ii": {"marks":3,"booklet":"p17"},
+    "Q06_b_iii": {"marks":4,"booklet":"p17","q":[{"page":18,"bbox":[0.0403174,0.0700804,0.9596826,0.803936]}]},
+    "Q02_b_i": {"marks":3,"q":[{"page":5,"bbox":[0.0403174,0.2565656,0.9596826,0.8608554]}]}
+  }},
+  "OCR_H557_2022_JUNE_03": {"bank":"ocrphysb","qp":"039cadf8fa47b3bd4fd84d0c063f0c78cc3529d7ea119f69d7372662b34738c6","ms":"481c61824a76171761dcac17f5d507f654ed337b5675dcecf42886afced12891","units":{
+    "Q03_b_ii": {"marks":2,"depends_on_question_ids":["OCR_H557_2022_JUNE_03_Q03_b_i"],"q":[{"page":9,"bbox":[0.0403174,0.0706618,0.9596826,0.4074166]}]},
+    "Q02_c": {"marks":6,"q":[{"page":6,"bbox":[0.0403174,0.0700804,0.9596826,0.725748]},{"page":7,"bbox":[0.0403174,0.0706618,0.9596826,0.8978683]}]},
+    "Q03_c_ii": {"marks":4,"q":[{"page":10,"bbox":[0.0403174,0.3486505,0.9596826,0.6971058]},{"page":11,"bbox":[0.0403174,0.0712682,0.9596826,0.7756358]}]}
+  }},
+  "OCR_H557_2023_JUNE_02": {"bank":"ocrphysb","qp":"cc7bb59816df9918b1aa5d7d84b9e8bdda91e60e36514ccc0f8e63182f75eb41","ms":"523e69f7d54bdc1f83f72987fb19bed24cdb46dc74773ecc12406a49442fdba2","booklets":{"p3":{"label":"Enzyme and Boltzmann factor","url":"https://www.ocr.org.uk/Images/703924-question-paper-scientific-literacy-in-physics.pdf","areas":[{"page":3,"bbox":[0.0403174,0.0700804,0.9596826,0.0950243]}]},"p5":{"label":"Fig. 2.2","url":"https://www.ocr.org.uk/Images/703924-question-paper-scientific-literacy-in-physics.pdf","areas":[{"page":5,"bbox":[0.0403174,0.0700804,0.9596826,0.2351851]}]},"p22":{"label":"Pipe dimensions and flow rate from part (b)(i)","url":"https://www.ocr.org.uk/Images/703924-question-paper-scientific-literacy-in-physics.pdf","areas":[{"page":22,"bbox":[0.0403174,0.344463,0.9596826,0.4216703]}]}},"units":{
+    "Q01_b_i": {"marks":3,"booklet":"p3"},
+    "Q01_b_ii": {"marks":3,"booklet":"p3"},
+    "Q02_b": {"marks":2,"booklet":"p5"},
+    "Q02_c": {"marks":3,"booklet":"p5"},
+    "Q09_b_ii": {"marks":2,"booklet":"p22","q":[{"page":22,"bbox":[0.0403174,0.5036287,0.9596826,0.8311639]}]},
+    "Q09_b_iii": {"marks":2,"booklet":"p22"},
+    "Q06_c_ii": {"marks":2,"q":[{"page":16,"bbox":[0.0403174,0.5463897,0.9596826,0.8169205]}]}
+  }},
+  "OCR_H557_2023_JUNE_03": {"bank":"ocrphysb","qp":"18ccb52ba53a296c677c50a22bba16fa39311f88d874fdfb693ca5a426a74e3c","ms":"1fdaa92af5315a9e25972f78fe381b3f26d725300fd6c0d356677801b90959fe","booklets":{"p12":{"label":"Fig. 4.2","url":"https://www.ocr.org.uk/Images/703926-question-paper-practical-skills-in-physics.pdf","areas":[{"page":12,"bbox":[0.0403174,0.6117189,0.9596826,0.8837259]}]},"p16":{"label":"Fig. 4.6","url":"https://www.ocr.org.uk/Images/703926-question-paper-practical-skills-in-physics.pdf","areas":[{"page":16,"bbox":[0.0403174,0.0700804,0.9596826,0.5760848]}]}},"units":{
+    "Q01_a_ii": {"marks":2,"depends_on_question_ids":["OCR_H557_2023_JUNE_03_Q01_a_i"],"q":[{"page":3,"bbox":[0.0403174,0.0706618,0.9596826,0.4216703]}]},
+    "Q01_a_iii": {"marks":3,"depends_on_question_ids":["OCR_H557_2023_JUNE_03_Q01_a_ii"]},
+    "Q04_a_ii": {"marks":2,"booklet":"p12","q":[{"page":13,"bbox":[0.0403174,0.0700804,0.9596826,0.5104317]}]},
+    "Q04_a_iii": {"marks":3,"booklet":"p12","q":[{"page":13,"bbox":[0.0403174,0.0700804,0.9596826,0.3230826]},{"page":13,"bbox":[0.0403174,0.5171452,0.9596826,0.7420296]}]},
+    "Q04_b_ii": {"marks":3,"booklet":"p16"},
+    "Q04_b_iii": {"marks":6,"booklet":"p16"}
+  }},
+  "OCR_H557_2024_JUNE_01": {"bank":"ocrphysb","qp":"500d18f7412960985b3dd132538a747839540f44d90a11d747df5facf94b72b9","ms":"c529b14465453275b7df7bb5edc14fcd04ce6392f0b69892e7095f634b939bdf","booklets":{"p36":{"label":"Graph of the tuning fork measurements","url":"https://www.ocr.org.uk/Images/726711-question-paper-fundamentals-of-physics.pdf","areas":[{"page":36,"bbox":[0.0403174,0.0700804,0.9596826,0.4727458]}]}},"units":{
+    "Q37_b_ii": {"marks":2,"booklet":"p36"},
+    "Q37_b_iii": {"marks":3,"booklet":"p36"},
+    "Q39_c_ii": {"marks":6,"q":[{"page":44,"bbox":[0.0403174,0.0700804,0.9596826,0.7898894]},{"page":46,"bbox":[0.0403174,0.0711403,0.9596826,0.9069421]},{"page":47,"bbox":[0.0403174,0.0864824,0.9596826,0.4876634]}]}
+  }},
+  "OCR_H557_2024_JUNE_02": {"bank":"ocrphysb","qp":"01f90b737b0c6a7455769e9768fc0244974f4d3da7b79fdbdd8d023694aa77af","ms":"e7311227e4da36e8fe53adf7c16afd3dcbdecdca88dcf22bd35b54b56db00154","booklets":{"p6":{"label":"Fig. 3.1","url":"https://www.ocr.org.uk/Images/726712-question-paper-scientific-literacy-in-physics.pdf","areas":[{"page":6,"bbox":[0.0403174,0.2708192,0.9596826,0.5737091]}]}},"units":{
+    "Q03_b_i": {"marks":2,"booklet":"p6"},
+    "Q03_b_ii": {"marks":2,"booklet":"p6"},
+    "Q05_c": {"marks":6,"q":[{"page":14,"bbox":[0.0403174,0.1639257,0.9596826,0.7625699]}]},
+    "Q06_c_i": {"marks":2,"q":[{"page":19,"bbox":[0.0403174,0.0700804,0.9596826,0.2801369]}]}
+  }},
+  "OCR_H557_2025_JUNE_02": {"bank":"ocrphysb","qp":"6a4c8dfacaadc3889c8bbc09182d6039d43f7b355f5918128e0d99e41084e80c","ms":"b7af5c485b7b187f623a73f35938e671228a82dc6d9618a4ba098b6a1321bff6","units":{
+    "Q03_b_iii": {"marks":4,"depends_on_question_ids":["OCR_H557_2025_JUNE_02_Q03_b_ii"]},
+    "Q03_b_ii": {"marks":1,"q":[{"page":7,"bbox":[0.0403174,0.0700804,0.9596826,0.2576118]}]},
+    "Q11_b": {"marks":2,"q":[{"page":27,"bbox":[0.0403174,0.4430507,0.9596826,0.7429263]}]}
+  }},
+  "OCR_H433_2017_JUNE_03": {"bank":"ocrchemb","qp":"8f37e32744480b857ea8c99d48653b3667b8dab721563c93936aec8fbb54e0ec","ms":"666b6af047b6a9aab8a1cd9429eac5732afd32083704fd1425547cff0f063dd2","units":{
+    "Q02_d": {"marks":6,"q":[{"page":8,"bbox":[0.0403174,0.0706618,0.9596826,0.3443727]},{"page":9,"bbox":[0.0403174,0.0712682,0.9596826,0.9061928]}]}
+  }},
+  "OCR_H433_2022_JUNE_03": {"bank":"ocrchemb","qp":"8e2c6cbebc5db0ed1526f28900d58d0179cf66717b120d15e354db27b180e80e","ms":"00d6c44ff6d79db92a6494b51b23ba232edb60509b7800aab37240461b2540a4","units":{
+    "Q04_b_i": {"marks":3,"q":[{"page":12,"bbox":[0.0403174,0.3331999,0.9596826,0.87066]}]}
+  }},
+  "OCR_H433_2024_JUNE_01": {"bank":"ocrchemb","qp":"6dfe367d3f33d37db9b878cc0f2cba0164fd5525bd0958857ae247e5e52753e7","ms":"d2896015be13254c6f0f933d2ebbee0190c9b54774680524905ca7cf0270e8bb","units":{
+    "Q33_d_ii": {"marks":2,"q":[{"page":26,"bbox":[0.0403174,0.2266067,0.9596826,0.6568554]}]}
+  }},
+  "OCR_H433_2024_JUNE_03": {"bank":"ocrchemb","qp":"515c44f92adf8525cfd89b26ee0a9647236cd361066b2eb4d605295b8868e8bd","ms":"bfd812aa23aa81f166085060d612f4a080eac4dd980d7492a256a4aea0938f37","units":{
+    "Q04_a": {"marks":2,"q":[{"page":14,"bbox":[0.0403174,0.1021505,0.9596826,0.725748]}]}
+  }},
+  "OCR_H557_2021_NOVEMBER_02": {"bank":"ocrphysb","qp":"b9ff275911423b486c6e2aca4fdef41f678b1803cccf983a3494eb1864b4d99f","ms":"e4253d1961bf3a9f2de1eb981b1dd23993ae713c2eabb217047100a38ed82067","units":{
+    "Q02_b": {"marks":4,"q":[{"page":5,"bbox":[0.0403174,0.0700804,0.9596826,0.6816491]}]}
   }}
 }

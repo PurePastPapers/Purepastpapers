@@ -948,9 +948,18 @@
             "page": 8,
             "bbox": [
               0.0403174,
-              0.7496727,
+              0.0700804,
               0.9596826,
               0.7892907
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.0403174,
+              0.0760194,
+              0.9596826,
+              0.5060043
             ]
           }
         ],
@@ -1071,7 +1080,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "legacy_ocr_table"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H557_2020_NOVEMBER_03_Q02_b_ii"
+      ]
     },
     {
       "question_id": "OCR_H557_2020_NOVEMBER_03_Q03_a_i",
@@ -1313,6 +1325,14 @@
             "label": "Official data / formulae booklet",
             "url": "https://www.ocr.org.uk/Images/643610-data-booklet.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "Fig. 3.2",
+            "source": "question_paper",
+            "image_url": "assets/ocrphysb/OCR_H557_2020_NOVEMBER_03/Booklet_13.webp",
+            "official_url": "https://www.ocr.org.uk/Images/643609-question-paper-practical-skills-in-physics.pdf#page=13"
+          }
         ]
       },
       "provenance": {
@@ -1347,7 +1367,18 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0403174,
+              0.072456,
+              0.9596826,
+              0.7768236
+            ]
+          }
+        ]
       }
     },
     {
@@ -1408,6 +1439,14 @@
             "label": "Official data / formulae booklet",
             "url": "https://www.ocr.org.uk/Images/643610-data-booklet.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "Fig. 3.2",
+            "source": "question_paper",
+            "image_url": "assets/ocrphysb/OCR_H557_2020_NOVEMBER_03/Booklet_13.webp",
+            "official_url": "https://www.ocr.org.uk/Images/643609-question-paper-practical-skills-in-physics.pdf#page=13"
+          }
         ]
       },
       "provenance": {
@@ -1451,7 +1490,18 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0403174,
+              0.072456,
+              0.9596826,
+              0.7768236
+            ]
+          }
+        ]
       }
     },
     {
@@ -2074,7 +2124,7 @@
             "page": 17,
             "bbox": [
               0.0403174,
-              0.1015494,
+              0.0700804,
               0.9596826,
               0.3042468
             ]
@@ -2255,12 +2305,21 @@
         "scheme_source_sha256": "b5a61a03ba2571a4756c1371da9ae81fce40b94a30c879da282baeef35d23668",
         "source_regions": [
           {
+            "page": 17,
+            "bbox": [
+              0.0403174,
+              0.4335483,
+              0.9596826,
+              0.6924895
+            ]
+          },
+          {
             "page": 18,
             "bbox": [
               0.0403174,
               0.0706618,
               0.9596826,
-              0.1257236
+              0.3504021
             ]
           }
         ],
