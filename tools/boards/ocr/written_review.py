@@ -32,6 +32,8 @@ def apply(questions, rows, points, question_url):
         if 'title' in row:
             q['study_option'] = row['title']
             q['assessment_section'] = row['task']
+            if 'poems' in row:
+                q['named_poems'] = row['poems']
             if row['label'].endswith('(b)'):
                 # 'Another' refers to the printed passage/poem, not a written response.
                 url = question_url.split('#')[0] + '#page=' + str(row['qp'][0]['page'])

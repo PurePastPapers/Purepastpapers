@@ -41,6 +41,8 @@ def apply(paper, questions):
         work = WORKS[row['point']]
         q['primary_spec_points'] = [work['id']]
         q['study_option'] = work['title']
+        if 'poems' in row:
+            q['named_poems'] = row['poems']
         q['provenance'].update(tag_review='source_reviewed',
                                tag_basis='Printed title and question-specific marking guidance',
                                extraction_version='8702-essay-grids-1')
