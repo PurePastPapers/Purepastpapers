@@ -330,11 +330,16 @@ def build_paper(sid, cfg, row, cache, write):
         sys.path.insert(0, str(REPO))
     from tools.boards.common import printed_context
     printed_context.apply(pid, questions)
-    if code in ('1PS0', '1CS0', '1CP2', '1DT0', '1DR0', '1MU0'):
+    if code in ('1PS0', '1CS0', '1CP2', '1DT0', '1DR0', '1MU0', '1AS0'):
         from tools.boards.common import table_rows
         spec = table_rows.review(code.lower()).get(pid, {})
         if spec.get('missing_audio') and row.get('audio'):
             raise ValueError(f'{pid}: recheck the newly available recording')
+        if spec.get('sheet_page'):
+            sheet = {'kind': 'formulae_sheet', 'label': 'Formulae and data sheet (PDF)',
+                     'url': qurl.split('#')[0] + '#page=' + str(spec['sheet_page'])}
+            paper['assessment_resources'] = [*paper.get('assessment_resources', []), sheet]
+            pk['assessment_resources'] = paper['assessment_resources']
         for booklet in spec.get('booklets', {}).values():
             if 'insert' in booklet:
                 resource = {'kind': 'resource_booklet', 'label': 'Source booklet (PDF)', 'url': booklet['insert']['url']}

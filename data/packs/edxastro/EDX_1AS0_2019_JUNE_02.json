@@ -48,7 +48,14 @@
    "full_mark_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf",
    "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_pef_20190822.pdf",
    "question_source_sha256": "703af02ecb42648ee1edaa23a2878d910b74cc83ba95836b435d59cebbeb4d62",
-   "scheme_source_sha256": "c8ab8a2c5a85d365bfe3d9a3013b3e9924674f85cc5c5297ba79b26b1f0c7fca"
+   "scheme_source_sha256": "c8ab8a2c5a85d365bfe3d9a3013b3e9924674f85cc5c5297ba79b26b1f0c7fca",
+   "assessment_resources": [
+    {
+     "kind": "formulae_sheet",
+     "label": "Formulae and data sheet (PDF)",
+     "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=2"
+    }
+   ]
   }
  ],
  "questions": [
@@ -80,7 +87,7 @@
     "EDX_1AS0_P2_T13"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Formulae and Data Sheet Formulae Equation of Time = Apparent Solar Time (AST) – Mean Solar Time (MST) T Kepler’s 3rd law: = a constant r f o Magnification of telescope:  f e Distance modulus formula: M = md λ − λ v Redshift formula: = λ c H",
+   "preview_text": "1 A student used binoculars to make some sketches of objects in the night sky. (a) Identify each of the following objects from the student’s sketches. (i) A circular shape on the surface of the Moon with rays around it. (1) A crater B mare ",
    "include_in_custom_pool": true,
    "extended_response": true,
    "multiple_choice": false,
@@ -96,17 +103,17 @@
      {
       "kind": "question_pdf",
       "label": "Official full question (PDF)",
-      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=2"
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=4"
      }
     ],
-    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=2",
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=4",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf",
     "official_scheme_required": true
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
     "review_status": "auto_reconciled",
-    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=2",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=4",
     "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf#page=4",
     "question_source_sha256": "703af02ecb42648ee1edaa23a2878d910b74cc83ba95836b435d59cebbeb4d62",
     "scheme_source_sha256": "c8ab8a2c5a85d365bfe3d9a3013b3e9924674f85cc5c5297ba79b26b1f0c7fca",
@@ -117,15 +124,6 @@
      "1"
     ],
     "source_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.04,
-       0.068355,
-       0.96,
-       0.870589
-      ]
-     },
      {
       "page": 4,
       "bbox": [
@@ -319,7 +317,21 @@
     ],
     "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=10",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf",
-    "official_scheme_required": true
+    "official_scheme_required": true,
+    "figures": [
+     {
+      "label": "Formulae and data sheet (1 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2019_JUNE_02/Booklet_2.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=2"
+     },
+     {
+      "label": "Formulae and data sheet (2 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2019_JUNE_02/Booklet_3.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=3"
+     }
+    ]
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
@@ -376,7 +388,28 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.045,
+       0.04,
+       0.956,
+       0.932
+      ]
+     },
+     {
+      "page": 3,
+      "bbox": [
+       0.043,
+       0.039,
+       0.959,
+       0.942
+      ],
+      "rotate_clockwise": true
+     }
+    ]
    }
   },
   {
@@ -519,7 +552,21 @@
     ],
     "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=15",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf",
-    "official_scheme_required": true
+    "official_scheme_required": true,
+    "figures": [
+     {
+      "label": "Formulae and data sheet (1 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2019_JUNE_02/Booklet_2.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=2"
+     },
+     {
+      "label": "Formulae and data sheet (2 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2019_JUNE_02/Booklet_3.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=3"
+     }
+    ]
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
@@ -558,7 +605,28 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.045,
+       0.04,
+       0.956,
+       0.932
+      ]
+     },
+     {
+      "page": 3,
+      "bbox": [
+       0.043,
+       0.039,
+       0.959,
+       0.942
+      ],
+      "rotate_clockwise": true
+     }
+    ]
    }
   },
   {
@@ -605,17 +673,17 @@
      {
       "kind": "question_pdf",
       "label": "Official full question (PDF)",
-      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=15"
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=14"
      }
     ],
-    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=15",
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=14",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf",
     "official_scheme_required": true
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
     "review_status": "auto_reconciled",
-    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=15",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=14",
     "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf#page=7",
     "question_source_sha256": "703af02ecb42648ee1edaa23a2878d910b74cc83ba95836b435d59cebbeb4d62",
     "scheme_source_sha256": "c8ab8a2c5a85d365bfe3d9a3013b3e9924674f85cc5c5297ba79b26b1f0c7fca",
@@ -627,12 +695,21 @@
     ],
     "source_regions": [
      {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.067,
+       0.96,
+       0.345
+      ]
+     },
+     {
       "page": 15,
       "bbox": [
        0.04,
        0.362975,
        0.96,
-       0.477042
+       0.892
       ]
      }
     ],
@@ -1001,7 +1078,21 @@
     ],
     "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=20",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_rms_20190822.pdf",
-    "official_scheme_required": true
+    "official_scheme_required": true,
+    "figures": [
+     {
+      "label": "Formulae and data sheet (1 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2019_JUNE_02/Booklet_2.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=2"
+     },
+     {
+      "label": "Formulae and data sheet (2 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2019_JUNE_02/Booklet_3.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_02_que_20190611.pdf#page=3"
+     }
+    ]
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
@@ -1076,7 +1167,28 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.045,
+       0.04,
+       0.956,
+       0.932
+      ]
+     },
+     {
+      "page": 3,
+      "bbox": [
+       0.043,
+       0.039,
+       0.959,
+       0.942
+      ],
+      "rotate_clockwise": true
+     }
+    ]
    }
   },
   {

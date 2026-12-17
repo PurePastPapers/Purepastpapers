@@ -47,7 +47,14 @@
    "full_mark_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-rms-20250821.pdf",
    "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-pef-20250821.pdf",
    "question_source_sha256": "8c5b1f3e7f480248e710aa56ba4276d209bd6a1128f1d8f2f9b1ed9a549b7422",
-   "scheme_source_sha256": "9738fe86f81cded158397085fc9d170a558b6f660c6ffe45a8bd400279411eea"
+   "scheme_source_sha256": "9738fe86f81cded158397085fc9d170a558b6f660c6ffe45a8bd400279411eea",
+   "assessment_resources": [
+    {
+     "kind": "formulae_sheet",
+     "label": "Formulae and data sheet (PDF)",
+     "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=2"
+    }
+   ]
   }
  ],
  "questions": [
@@ -79,7 +86,7 @@
     "EDX_1AS0_P1_T4"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Formulae and Data Sheet Formulae Equation of Time = Apparent Solar Time (AST) – Mean Solar Time (MST) T2 Kepler’s 3rd law: = a constant r3 f magnification = o Magnification of telescope: f e Distance modulus formula: M = m + 5 – 5 log d λ −",
+   "preview_text": "1 (a) A student makes a sketch of the surface of the Moon, as shown in Figure 1. B A Figure 1 (i) Identify which phase of the Moon is shown in Figure 1. (1) A crescent B full C gibbous D new (ii) Identify the small circular features labelle",
    "include_in_custom_pool": true,
    "extended_response": true,
    "multiple_choice": false,
@@ -95,17 +102,17 @@
      {
       "kind": "question_pdf",
       "label": "Official full question (PDF)",
-      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=2"
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=4"
      }
     ],
-    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=2",
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=4",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-rms-20250821.pdf",
     "official_scheme_required": true
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
     "review_status": "auto_reconciled",
-    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=2",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=4",
     "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-rms-20250821.pdf#page=4",
     "question_source_sha256": "8c5b1f3e7f480248e710aa56ba4276d209bd6a1128f1d8f2f9b1ed9a549b7422",
     "scheme_source_sha256": "9738fe86f81cded158397085fc9d170a558b6f660c6ffe45a8bd400279411eea",
@@ -116,15 +123,6 @@
      "1"
     ],
     "source_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.04,
-       0.07056,
-       0.96,
-       0.890786
-      ]
-     },
      {
       "page": 4,
       "bbox": [
@@ -149,7 +147,7 @@
        0.04,
        0.069323,
        0.96,
-       0.211783
+       0.689
       ]
      }
     ],
@@ -1091,7 +1089,21 @@
     ],
     "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=32",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-rms-20250821.pdf",
-    "official_scheme_required": true
+    "official_scheme_required": true,
+    "figures": [
+     {
+      "label": "Formulae and data sheet (1 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2025_JUNE_01/Booklet_2.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=2"
+     },
+     {
+      "label": "Formulae and data sheet (2 of 2)",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2025_JUNE_01/Booklet_3.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1as0-01-que-20250603.pdf#page=3"
+     }
+    ]
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
@@ -1139,7 +1151,28 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.045,
+       0.04,
+       0.956,
+       0.932
+      ]
+     },
+     {
+      "page": 3,
+      "bbox": [
+       0.043,
+       0.039,
+       0.959,
+       0.942
+      ],
+      "rotate_clockwise": true
+     }
+    ]
    }
   },
   {
@@ -1315,7 +1348,7 @@
        0.04,
        0.069323,
        0.96,
-       0.529664
+       0.837
       ]
      }
     ],

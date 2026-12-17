@@ -14,6 +14,8 @@ def render(doc, regions, *, scale=1.65):
         crop=fitz.Rect(x0*w,y0*h,x1*w,y1*h)
         pixels=page.get_pixmap(matrix=fitz.Matrix(scale,scale),clip=crop,alpha=False,colorspace=fitz.csRGB)
         image=Image.frombytes('RGB',(pixels.width,pixels.height),pixels.samples)
+        if region.get('rotate_clockwise'):
+            image=image.transpose(Image.Transpose.ROTATE_270)
         histogram=image.convert('L').histogram()
         if sum(histogram[:224]) < max(16,image.width*image.height//1800):
             raise ValueError(f"Blank region on p. {region['page']}")

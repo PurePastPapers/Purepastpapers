@@ -40,6 +40,33 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('Astronomy identification choices carry the correct photograph and the formula sheet has two pages', () => {
+  const tasks = paper('edxastro', 'EDX_1AS0_2023_JUNE_02');
+  for (const [i, [page, top, end]] of [[5, .25, .54], [5, .59, .927], [6, .11, .41], [6, .54, .91], [7, .1, .427], [7, .5, .82]].entries()) {
+    const q = tasks[i];
+    assert.equal(q.multiple_choice, true);
+    assert.ok(covers(q.provenance.source_regions, page, top, end));
+    assert.ok(q.provenance.source_regions.every(r => r.page > 3));
+    assert.doesNotMatch(q.preview_text, /Formulae and Data Sheet/);
+  }
+  for (const [key, n, top, end] of [
+    ['2020_NOVEMBER_01_Q01_P03', 4, .18, .508],
+    ['2020_NOVEMBER_01_Q10_P32', 30, .08, .35],
+    ['2023_JUNE_02_Q04_P12', 14, .1, .84],
+    ['2023_JUNE_02_Q05_P17', 18, .47, .74],
+    ['2023_JUNE_02_Q05_P17', 19, .1, .45],
+    ['2024_JUNE_01_Q05_P21', 12, .12, .46],
+    ['2024_JUNE_01_Q09_P37', 26, .34, .82],
+  ]) assert.ok(covers(part('edxastro', 'EDX_1AS0_' + key).source_regions, n, top, end), key);
+  const sheet = tasks.find(q => q.part_label === '7(b)(ii)');
+  assert.deepEqual(sheet.provenance.context_regions.map(r => r.page), [2, 3]);
+  assert.equal(sheet.provenance.context_regions[1].rotate_clockwise, true);
+  const resources = read('data/papers/EDX_GCSE_ASTRO_1AS0.json');
+  for (const p of resources.filter(p => !p.resources_only)) {
+    assert.ok(p.assessment_resources.some(r => r.kind === 'formulae_sheet' && r.url.endsWith('#page=2')));
+  }
+});
+
 test('Music includes the written notes, comparison boxes and all four melodic options', () => {
   for (const [key, n, end] of [
     ['2020_NOVEMBER_03_Q04_P17', 7, .57], ['2021_NOVEMBER_03_Q05_P07', 8, .62],
