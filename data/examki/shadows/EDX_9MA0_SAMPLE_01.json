@@ -2414,11 +2414,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11a",
      "code_result": "82.3 m",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "d ≈ 82.3 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2570,11 +2570,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11b",
      "code_result": "1.4 m is the height of the ball above the ground at the start (when d = 0)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "1.4 m is the height of the ball above the ground when hit (initial height at the batter).",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2725,11 +2725,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11c",
      "code_result": "(c) 13.4 − 0.0075(d − 40)²; (d) (i) 13.9 m, (ii) 40 m",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) A=13.4, B=0.0075, C=40; (d)(i) 13.9 m; (ii) 40 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2865,7 +2865,7 @@
   "crossover_spec_points": [],
   "question_type": "logarithms (linearising a power law)",
   "method_summary": "Take logs, product and power laws.",
-  "original_answer": "m = b, c = log10 a",
+  "original_answer": "m = b, c = log₁₀ a",
   "number_profile": {
    "answer": "m and c in terms of a, b"
   },
@@ -2874,25 +2874,25 @@
    {
     "variation": "new relationship",
     "command_word": "Show that",
-    "question_text": "In a controlled experiment, the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(−b),    where a and b are positive constants\n\n(a) Show that this relationship can be expressed in the form\n\nlog10 N = m log10 T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)",
+    "question_text": "In a controlled experiment, the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(−b),    where a and b are positive constants\n\n(a) Show that this relationship can be expressed in the form\n\nlog₁₀ N = m log₁₀ T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)",
     "figures": [],
-    "answer": "m = −b, c = log10 a",
+    "answer": "m = −b, c = log₁₀ a",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Takes logs of both sides and uses the addition (multiplication) law: log10 N = log10 a + log10 T^(−b)",
+      "criterion": "Takes logs of both sides and uses the addition (multiplication) law: log₁₀ N = log₁₀ a + log₁₀ T^(−b)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "Uses the power law, writes log10 N = −b log10 T + (log10 a) and states m = −b and c = log10 a",
+      "criterion": "Uses the power law, writes log₁₀ N = −b log₁₀ T + (log₁₀ a) and states m = −b and c = log₁₀ a",
       "accept": []
      }
     ],
     "method_steps": [
-     "Take log10 of both sides",
+     "Take log₁₀ of both sides",
      "Split the log of the product",
-     "Bring the power down: log10 T^n = n log10 T"
+     "Bring the power down: log₁₀ T^n = n log₁₀ T"
     ],
     "common_errors": [
      "Taking logs of each term separately (log of a sum)",
@@ -2902,7 +2902,7 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q12a",
-     "code_result": "m = −b, c = log10 a",
+     "code_result": "m = −b, c = log₁₀ a",
      "number_profile_match": true,
      "blind_solve_answer": "m=-b, c=log10 a",
      "blind_solve_match": true,
@@ -2914,25 +2914,25 @@
    {
     "variation": "new relationship",
     "command_word": "Show that",
-    "question_text": "In a controlled experiment, the number of algae cells, N, present in a pond sample T days after the sample was collected was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = 5aT^b,    where a and b are constants\n\n(a) Show that this relationship can be expressed in the form\n\nlog10 N = m log10 T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)",
+    "question_text": "In a controlled experiment, the number of algae cells, N, present in a pond sample T days after the sample was collected was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = 5aT^b,    where a and b are constants\n\n(a) Show that this relationship can be expressed in the form\n\nlog₁₀ N = m log₁₀ T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)",
     "figures": [],
-    "answer": "m = b, c = log10 5 + log10 a",
+    "answer": "m = b, c = log₁₀ 5 + log₁₀ a",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Takes logs of both sides and uses the addition (multiplication) law: log10 N = log10 5 + log10 a + log10 T^b",
+      "criterion": "Takes logs of both sides and uses the addition (multiplication) law: log₁₀ N = log₁₀ 5 + log₁₀ a + log₁₀ T^b",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "Uses the power law, writes log10 N = b log10 T + (log10 5 + log10 a) and states m = b and c = log10 5 + log10 a",
+      "criterion": "Uses the power law, writes log₁₀ N = b log₁₀ T + (log₁₀ 5 + log₁₀ a) and states m = b and c = log₁₀ 5 + log₁₀ a",
       "accept": []
      }
     ],
     "method_steps": [
-     "Take log10 of both sides",
+     "Take log₁₀ of both sides",
      "Split the log of the product",
-     "Bring the power down: log10 T^n = n log10 T"
+     "Bring the power down: log₁₀ T^n = n log₁₀ T"
     ],
     "common_errors": [
      "Taking logs of each term separately (log of a sum)",
@@ -2942,9 +2942,9 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q12a",
-     "code_result": "m = b, c = log10 5 + log10 a",
+     "code_result": "m = b, c = log₁₀ 5 + log₁₀ a",
      "number_profile_match": true,
-     "blind_solve_answer": "m=b, c=log10(5a) = log10 5 + log10 a",
+     "blind_solve_answer": "m=b, c=log10(5a)=log10 5 + log10 a",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
@@ -2954,25 +2954,25 @@
    {
     "variation": "new relationship",
     "command_word": "Show that",
-    "question_text": "In a controlled experiment, the number of fruit flies, N, present in a colony T weeks after the start of a study was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(b/2),    where a and b are constants\n\n(a) Show that this relationship can be expressed in the form\n\nlog10 N = m log10 T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)",
+    "question_text": "In a controlled experiment, the number of fruit flies, N, present in a colony T weeks after the start of a study was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(b/2),    where a and b are constants\n\n(a) Show that this relationship can be expressed in the form\n\nlog₁₀ N = m log₁₀ T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)",
     "figures": [],
-    "answer": "m = b/2, c = log10 a",
+    "answer": "m = b/2, c = log₁₀ a",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Takes logs of both sides and uses the addition (multiplication) law: log10 N = log10 a + log10 T^(b/2)",
+      "criterion": "Takes logs of both sides and uses the addition (multiplication) law: log₁₀ N = log₁₀ a + log₁₀ T^(b/2)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "Uses the power law, writes log10 N = b/2 log10 T + (log10 a) and states m = b/2 and c = log10 a",
+      "criterion": "Uses the power law, writes log₁₀ N = b/2 log₁₀ T + (log₁₀ a) and states m = b/2 and c = log₁₀ a",
       "accept": []
      }
     ],
     "method_steps": [
-     "Take log10 of both sides",
+     "Take log₁₀ of both sides",
      "Split the log of the product",
-     "Bring the power down: log10 T^n = n log10 T"
+     "Bring the power down: log₁₀ T^n = n log₁₀ T"
     ],
     "common_errors": [
      "Taking logs of each term separately (log of a sum)",
@@ -2982,7 +2982,7 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q12a",
-     "code_result": "m = b/2, c = log10 a",
+     "code_result": "m = b/2, c = log₁₀ a",
      "number_profile_match": true,
      "blind_solve_answer": "m=b/2, c=log10 a",
      "blind_solve_match": true,
@@ -3019,7 +3019,7 @@
    {
     "variation": "new relationship and data",
     "command_word": "Estimate",
-    "question_text": "In a controlled experiment, the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(−b),    where a and b are positive constants\n\nFigure 3 shows a graph of log10 N against log10 T. The values of log10 T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 4.2), (0.4, 3.56), (0.8, 2.92) and (1.2, 2.28).\n\n(b) Use the information provided to estimate the number of bacteria when T = 3.\n\n(4)",
+    "question_text": "In a controlled experiment, the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(−b),    where a and b are positive constants\n\nFigure 3 shows a graph of log₁₀ N against log₁₀ T. The values of log₁₀ T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 4.2), (0.4, 3.56), (0.8, 2.92) and (1.2, 2.28).\n\n(b) Use the information provided to estimate the number of bacteria when T = 3.\n\n(4)",
     "figures": [],
     "answer": "N ≈ 2700",
     "mark_scheme": [
@@ -3047,15 +3047,15 @@
      }
     ],
     "method_steps": [
-     "Intercept 4.2: log10(a) = 4.2",
+     "Intercept 4.2: log₁₀(a) = 4.2",
      "Gradient = (2.28 − 4.2)/1.2 = −1.6 = −b",
-     "log10 N = 4.2 + (−1.6) × log10 3 = 3.437",
+     "log₁₀ N = 4.2 + (−1.6) × log₁₀ 3 = 3.437",
      "N = 10^3.437 ≈ 2700"
     ],
     "common_errors": [
      "Taking the gradient as b when m is not b",
-     "Reading log10 N and not converting back with 10^",
-     "Using T = 3 as log10 T"
+     "Reading log₁₀ N and not converting back by raising 10 to that power",
+     "Using T = 3 as log₁₀ T"
     ],
     "shadow_id": "EDX_9MA0_SAMPLE_01_Q12_U02_S1",
     "marks": 4,
@@ -3063,7 +3063,7 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q12b",
      "code_result": "N ≈ 2700",
      "number_profile_match": true,
-     "blind_solve_answer": "N approx 2733 (about 2730)",
+     "blind_solve_answer": "N≈2730 (about 2700)",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
@@ -3073,7 +3073,7 @@
    {
     "variation": "new relationship and data",
     "command_word": "Estimate",
-    "question_text": "In a controlled experiment, the number of algae cells, N, present in a pond sample T days after the sample was collected was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = 5aT^b,    where a and b are constants\n\nFigure 3 shows a graph of log10 N against log10 T. The values of log10 T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 2.3), (0.4, 2.98), (0.8, 3.66) and (1.2, 4.34).\n\n(b) Use the information provided to estimate the number of algae cells when T = 3.\n\n(4)",
+    "question_text": "In a controlled experiment, the number of algae cells, N, present in a pond sample T days after the sample was collected was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = 5aT^b,    where a and b are constants\n\nFigure 3 shows a graph of log₁₀ N against log₁₀ T. The values of log₁₀ T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 2.3), (0.4, 2.98), (0.8, 3.66) and (1.2, 4.34).\n\n(b) Use the information provided to estimate the number of algae cells when T = 3.\n\n(4)",
     "figures": [],
     "answer": "N ≈ 1300",
     "mark_scheme": [
@@ -3101,15 +3101,15 @@
      }
     ],
     "method_steps": [
-     "Intercept 2.3: log10(5a) = 2.3",
+     "Intercept 2.3: log₁₀(5a) = 2.3",
      "Gradient = (4.34 − 2.3)/1.2 = 1.7 = b",
-     "log10 N = 2.3 + (1.7) × log10 3 = 3.111",
+     "log₁₀ N = 2.3 + (1.7) × log₁₀ 3 = 3.111",
      "N = 10^3.111 ≈ 1300"
     ],
     "common_errors": [
      "Taking the gradient as b when m is not b",
-     "Reading log10 N and not converting back with 10^",
-     "Using T = 3 as log10 T"
+     "Reading log₁₀ N and not converting back by raising 10 to that power",
+     "Using T = 3 as log₁₀ T"
     ],
     "shadow_id": "EDX_9MA0_SAMPLE_01_Q12_U02_S2",
     "marks": 4,
@@ -3117,7 +3117,7 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q12b",
      "code_result": "N ≈ 1300",
      "number_profile_match": true,
-     "blind_solve_answer": "N approx 1292 (about 1290)",
+     "blind_solve_answer": "N≈1290",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
@@ -3127,7 +3127,7 @@
    {
     "variation": "new relationship and data",
     "command_word": "Estimate",
-    "question_text": "In a controlled experiment, the number of fruit flies, N, present in a colony T weeks after the start of a study was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(b/2),    where a and b are constants\n\nFigure 3 shows a graph of log10 N against log10 T. The values of log10 T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 1.9), (0.4, 2.42), (0.8, 2.94) and (1.2, 3.46).\n\n(b) Use the information provided to estimate the number of fruit flies when T = 3.\n\n(4)",
+    "question_text": "In a controlled experiment, the number of fruit flies, N, present in a colony T weeks after the start of a study was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(b/2),    where a and b are constants\n\nFigure 3 shows a graph of log₁₀ N against log₁₀ T. The values of log₁₀ T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 1.9), (0.4, 2.42), (0.8, 2.94) and (1.2, 3.46).\n\n(b) Use the information provided to estimate the number of fruit flies when T = 3.\n\n(4)",
     "figures": [],
     "answer": "N ≈ 330",
     "mark_scheme": [
@@ -3155,15 +3155,15 @@
      }
     ],
     "method_steps": [
-     "Intercept 1.9: log10(a) = 1.9",
+     "Intercept 1.9: log₁₀(a) = 1.9",
      "Gradient = (3.46 − 1.9)/1.2 = 1.3 = b/2",
-     "log10 N = 1.9 + (1.3) × log10 3 = 2.520",
+     "log₁₀ N = 1.9 + (1.3) × log₁₀ 3 = 2.520",
      "N = 10^2.520 ≈ 330"
     ],
     "common_errors": [
      "Taking the gradient as b when m is not b",
-     "Reading log10 N and not converting back with 10^",
-     "Using T = 3 as log10 T"
+     "Reading log₁₀ N and not converting back by raising 10 to that power",
+     "Using T = 3 as log₁₀ T"
     ],
     "shadow_id": "EDX_9MA0_SAMPLE_01_Q12_U02_S3",
     "marks": 4,
@@ -3171,7 +3171,7 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q12b",
      "code_result": "N ≈ 330",
      "number_profile_match": true,
-     "blind_solve_answer": "N approx 331 (about 331)",
+     "blind_solve_answer": "N≈331",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
@@ -3196,7 +3196,7 @@
   "crossover_spec_points": [],
   "question_type": "modelling (extrapolation)",
   "method_summary": "Convert N to log N and compare with the data range.",
-  "original_answer": "log10 N = 6 lies outside the data range, so cannot extrapolate",
+  "original_answer": "log₁₀ N = 6 lies outside the data range, so cannot extrapolate",
   "number_profile": {
    "answer": "explanation"
   },
@@ -3205,38 +3205,38 @@
    {
     "variation": "new relationship and data",
     "command_word": "Explain",
-    "question_text": "In a controlled experiment, the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(−b),    where a and b are positive constants\n\nFigure 3 shows a graph of log10 N against log10 T. The values of log10 T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 4.2), (0.4, 3.56), (0.8, 2.92) and (1.2, 2.28).\n\n(c) Explain why the information provided could not reliably be used to estimate the hour when the number of bacteria first falls below 100.\n\n(2)",
+    "question_text": "In a controlled experiment, the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(−b),    where a and b are positive constants\n\nFigure 3 shows a graph of log₁₀ N against log₁₀ T. The values of log₁₀ T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 4.2), (0.4, 3.56), (0.8, 2.92) and (1.2, 2.28).\n\n(c) Explain why the information provided could not reliably be used to estimate the hour when the number of bacteria first falls below 100.\n\n(2)",
     "figures": [],
-    "answer": "N = 100 gives log10 N = 2, which needs log10 T ≈ 1.38, outside the data range (0 to 1.2): extrapolation",
+    "answer": "N = 100 gives log₁₀ N = 2, which needs log₁₀ T ≈ 1.38, outside the data range (0 to 1.2): extrapolation",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Uses N = 100 and states log10 N = 2 (or finds log10 T ≈ 1.38)",
+      "criterion": "Uses N = 100 and states log₁₀ N = 2 (or finds log₁₀ T ≈ 1.38)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "States that the data only cover log10 T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log10 T ≈ 1.38 is outside this range)",
+      "criterion": "States that the data only cover log₁₀ T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log₁₀ T ≈ 1.38 is outside this range)",
       "accept": []
      }
     ],
     "method_steps": [
-     "log10 100 = 2",
-     "log10 T = (2 − 4.2)/(−1.6) ≈ 1.38 > 1.2",
+     "log₁₀ 100 = 2",
+     "log₁₀ T = (2 − 4.2)/(−1.6) ≈ 1.38 > 1.2",
      "This is outside the range of the data, so the model may not hold there"
     ],
     "common_errors": [
      "Saying only that the graph is not accurate enough",
-     "Not linking the answer to the range of log10 T values",
+     "Not linking the answer to the range of log₁₀ T values",
      "Not mentioning that the model may stop holding"
     ],
     "shadow_id": "EDX_9MA0_SAMPLE_01_Q12_U03_S1",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q12c",
-     "code_result": "N = 100 gives log10 N = 2, which needs log10 T ≈ 1.38, outside the data range (0 to 1.2): extrapolation",
+     "code_result": "N = 100 gives log₁₀ N = 2, which needs log₁₀ T ≈ 1.38, outside the data range (0 to 1.2): extrapolation",
      "number_profile_match": true,
-     "blind_solve_answer": "It would require extrapolation: the required T lies outside the range of the data (log T 0 to 1.2), so the model may not hold there.",
+     "blind_solve_answer": "Would require extrapolation beyond the range of the data; relationship may not hold there, so unreliable",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
@@ -3246,38 +3246,38 @@
    {
     "variation": "new relationship and data",
     "command_word": "Explain",
-    "question_text": "In a controlled experiment, the number of algae cells, N, present in a pond sample T days after the sample was collected was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = 5aT^b,    where a and b are constants\n\nFigure 3 shows a graph of log10 N against log10 T. The values of log10 T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 2.3), (0.4, 2.98), (0.8, 3.66) and (1.2, 4.34).\n\n(c) Explain why the information provided could not reliably be used to estimate the day when the number of algae cells first exceeds 200 000.\n\n(2)",
+    "question_text": "In a controlled experiment, the number of algae cells, N, present in a pond sample T days after the sample was collected was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = 5aT^b,    where a and b are constants\n\nFigure 3 shows a graph of log₁₀ N against log₁₀ T. The values of log₁₀ T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 2.3), (0.4, 2.98), (0.8, 3.66) and (1.2, 4.34).\n\n(c) Explain why the information provided could not reliably be used to estimate the day when the number of algae cells first exceeds 200 000.\n\n(2)",
     "figures": [],
-    "answer": "N = 200000 gives log10 N = 5.301, which needs log10 T ≈ 1.77, outside the data range (0 to 1.2): extrapolation",
+    "answer": "N = 200000 gives log₁₀ N = 5.301, which needs log₁₀ T ≈ 1.77, outside the data range (0 to 1.2): extrapolation",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Uses N = 200000 and states log10 N = 5.301 (or finds log10 T ≈ 1.77)",
+      "criterion": "Uses N = 200000 and states log₁₀ N = 5.301 (or finds log₁₀ T ≈ 1.77)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "States that the data only cover log10 T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log10 T ≈ 1.77 is outside this range)",
+      "criterion": "States that the data only cover log₁₀ T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log₁₀ T ≈ 1.77 is outside this range)",
       "accept": []
      }
     ],
     "method_steps": [
-     "log10 200000 = 5.301",
-     "log10 T = (5.301 − 2.3)/(1.7) ≈ 1.77 > 1.2",
+     "log₁₀ 200000 = 5.301",
+     "log₁₀ T = (5.301 − 2.3)/(1.7) ≈ 1.77 > 1.2",
      "This is outside the range of the data, so the model may not hold there"
     ],
     "common_errors": [
      "Saying only that the graph is not accurate enough",
-     "Not linking the answer to the range of log10 T values",
+     "Not linking the answer to the range of log₁₀ T values",
      "Not mentioning that the model may stop holding"
     ],
     "shadow_id": "EDX_9MA0_SAMPLE_01_Q12_U03_S2",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q12c",
-     "code_result": "N = 200000 gives log10 N = 5.301, which needs log10 T ≈ 1.77, outside the data range (0 to 1.2): extrapolation",
+     "code_result": "N = 200000 gives log₁₀ N = 5.301, which needs log₁₀ T ≈ 1.77, outside the data range (0 to 1.2): extrapolation",
      "number_profile_match": true,
-     "blind_solve_answer": "Requires extrapolation beyond the range of data (log T up to 1.2); model may not continue to hold (e.g. limited growth).",
+     "blind_solve_answer": "Requires extrapolation beyond the range of the data (log T up to 1.2), so unreliable",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
@@ -3287,38 +3287,38 @@
    {
     "variation": "new relationship and data",
     "command_word": "Explain",
-    "question_text": "In a controlled experiment, the number of fruit flies, N, present in a colony T weeks after the start of a study was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(b/2),    where a and b are constants\n\nFigure 3 shows a graph of log10 N against log10 T. The values of log10 T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 1.9), (0.4, 2.42), (0.8, 2.94) and (1.2, 3.46).\n\n(c) Explain why the information provided could not reliably be used to estimate the week when the number of fruit flies first exceeds 10 000.\n\n(2)",
+    "question_text": "In a controlled experiment, the number of fruit flies, N, present in a colony T weeks after the start of a study was counted.\n\nN and T are expected to satisfy a relationship of the form\n\nN = aT^(b/2),    where a and b are constants\n\nFigure 3 shows a graph of log₁₀ N against log₁₀ T. The values of log₁₀ T range from 0 to 1.2, and the line of best fit is the straight line through the points (0, 1.9), (0.4, 2.42), (0.8, 2.94) and (1.2, 3.46).\n\n(c) Explain why the information provided could not reliably be used to estimate the week when the number of fruit flies first exceeds 10 000.\n\n(2)",
     "figures": [],
-    "answer": "N = 10000 gives log10 N = 4, which needs log10 T ≈ 1.62, outside the data range (0 to 1.2): extrapolation",
+    "answer": "N = 10000 gives log₁₀ N = 4, which needs log₁₀ T ≈ 1.62, outside the data range (0 to 1.2): extrapolation",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Uses N = 10000 and states log10 N = 4 (or finds log10 T ≈ 1.62)",
+      "criterion": "Uses N = 10000 and states log₁₀ N = 4 (or finds log₁₀ T ≈ 1.62)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "States that the data only cover log10 T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log10 T ≈ 1.62 is outside this range)",
+      "criterion": "States that the data only cover log₁₀ T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log₁₀ T ≈ 1.62 is outside this range)",
       "accept": []
      }
     ],
     "method_steps": [
-     "log10 10000 = 4",
-     "log10 T = (4 − 1.9)/(1.3) ≈ 1.62 > 1.2",
+     "log₁₀ 10000 = 4",
+     "log₁₀ T = (4 − 1.9)/(1.3) ≈ 1.62 > 1.2",
      "This is outside the range of the data, so the model may not hold there"
     ],
     "common_errors": [
      "Saying only that the graph is not accurate enough",
-     "Not linking the answer to the range of log10 T values",
+     "Not linking the answer to the range of log₁₀ T values",
      "Not mentioning that the model may stop holding"
     ],
     "shadow_id": "EDX_9MA0_SAMPLE_01_Q12_U03_S3",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q12c",
-     "code_result": "N = 10000 gives log10 N = 4, which needs log10 T ≈ 1.62, outside the data range (0 to 1.2): extrapolation",
+     "code_result": "N = 10000 gives log₁₀ N = 4, which needs log₁₀ T ≈ 1.62, outside the data range (0 to 1.2): extrapolation",
      "number_profile_match": true,
-     "blind_solve_answer": "Requires extrapolation beyond the data range; the model may not hold outside it.",
+     "blind_solve_answer": "Requires extrapolation beyond the range of the data, so unreliable",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],

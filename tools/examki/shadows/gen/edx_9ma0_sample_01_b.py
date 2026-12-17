@@ -128,27 +128,27 @@ U["Q11_U02"] = dict(type="modelling interpretation", method="Constant term is th
 U["Q11_U03"] = dict(type="completing the square in a model", method="Complete the square; adapt the constant for maximum.", profile={"givens": "decimals", "answer": "A − B(d − C)², decimals"}, gen=q11c, orig="(c) 21.8 − 0.002(d − 100)²; (d) (i) 22.1 m, (ii) 100 m")
 
 # ---------------------------------------------------------------- Q12
-Q12 = (dict(who="the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted", unit="hour", rel="N = aT^(−b)", consts="where a and b are positive constants", coef=1, fac=F(-1), c0=F(42, 10), g=F(-16, 10), N0=100, dirn="falls below", m="−b", cc="log10 a", sname="bacteria",
+Q12 = (dict(who="the number of bacteria, N, still alive on a surface T hours after a disinfectant was applied was counted", unit="hour", rel="N = aT^(−b)", consts="where a and b are positive constants", coef=1, fac=F(-1), c0=F(42, 10), g=F(-16, 10), N0=100, dirn="falls below", m="−b", cc="log₁₀ a", sname="bacteria",
             thr="the hour when the number of bacteria first falls below 100", dd="a is the number of bacteria alive 1 hour after the disinfectant was applied (when T = 1)"),
-       dict(who="the number of algae cells, N, present in a pond sample T days after the sample was collected was counted", unit="day", rel="N = 5aT^b", consts="where a and b are constants", coef=5, fac=F(1), c0=F(23, 10), g=F(17, 10), N0=200000, dirn="first exceeds", m="b", cc="log10 5 + log10 a",
+       dict(who="the number of algae cells, N, present in a pond sample T days after the sample was collected was counted", unit="day", rel="N = 5aT^b", consts="where a and b are constants", coef=5, fac=F(1), c0=F(23, 10), g=F(17, 10), N0=200000, dirn="first exceeds", m="b", cc="log₁₀ 5 + log₁₀ a",
             sname="algae cells", thr="the day when the number of algae cells first exceeds 200 000", dd="5a is the number of algae cells 1 day after the sample was collected, so a is one fifth of that number"),
-       dict(who="the number of fruit flies, N, present in a colony T weeks after the start of a study was counted", unit="week", rel="N = aT^(b/2)", consts="where a and b are constants", coef=1, fac=F(1, 2), c0=F(19, 10), g=F(13, 10), N0=10000, dirn="first exceeds", m="b/2", cc="log10 a",
+       dict(who="the number of fruit flies, N, present in a colony T weeks after the start of a study was counted", unit="week", rel="N = aT^(b/2)", consts="where a and b are constants", coef=1, fac=F(1, 2), c0=F(19, 10), g=F(13, 10), N0=10000, dirn="first exceeds", m="b/2", cc="log₁₀ a",
             sname="fruit flies", thr="the week when the number of fruit flies first exceeds 10 000", dd="a is the number of fruit flies in the colony 1 week after the start of the study (when T = 1)"))
 def q12_fig(c):
     pts = [(F(i, 10), c['c0'] + c['g']*F(i, 10)) for i in (0, 4, 8, 12)]
     assert all(F(y*100).denominator == 1 for _, y in pts)
     txt = ", ".join(f"({dec(x)}, {dec(y)})" for x, y in pts[:-1]) + f" and ({dec(pts[-1][0])}, {dec(pts[-1][1])})"
-    return f"Figure 3 shows a graph of log10 N against log10 T. The values of log10 T range from 0 to 1.2, and the line of best fit is the straight line through the points {txt}.", pts
+    return f"Figure 3 shows a graph of log₁₀ N against log₁₀ T. The values of log₁₀ T range from 0 to 1.2, and the line of best fit is the straight line through the points {txt}.", pts
 def q12_stem(c, tail=""):
     return f"In a controlled experiment, {c['who']}.\n\nN and T are expected to satisfy a relationship of the form\n\n{c['rel']},    {c['consts']}\n\n" + tail
 def q12a():
     out = []
     for c in Q12:
         pw = c['m'] if len(c['m']) == 1 else f"({c['m']})"
-        lg = "log10 N = " + ("log10 5 + " if c['coef'] == 5 else "") + f"log10 a + log10 T^{pw}"
-        out.append(sh("new relationship", q12_stem(c, "(a) Show that this relationship can be expressed in the form\n\nlog10 N = m log10 T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)"),
-          f"m = {c['m']}, c = {c['cc']}", ms(("M1", f"Takes logs of both sides and uses the addition (multiplication) law: {lg}"), ("A1", f"Uses the power law, writes log10 N = {c['m']} log10 T + ({c['cc']}) and states m = {c['m']} and c = {c['cc']}")),
-          ["Take log10 of both sides", "Split the log of the product", "Bring the power down: log10 T^n = n log10 T"], ["Taking logs of each term separately (log of a sum)", "Dropping the constant factor or the sign of the power"], cw="Show that"))
+        lg = "log₁₀ N = " + ("log₁₀ 5 + " if c['coef'] == 5 else "") + f"log₁₀ a + log₁₀ T^{pw}"
+        out.append(sh("new relationship", q12_stem(c, "(a) Show that this relationship can be expressed in the form\n\nlog₁₀ N = m log₁₀ T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)"),
+          f"m = {c['m']}, c = {c['cc']}", ms(("M1", f"Takes logs of both sides and uses the addition (multiplication) law: {lg}"), ("A1", f"Uses the power law, writes log₁₀ N = {c['m']} log₁₀ T + ({c['cc']}) and states m = {c['m']} and c = {c['cc']}")),
+          ["Take log₁₀ of both sides", "Split the log of the product", "Bring the power down: log₁₀ T^n = n log₁₀ T"], ["Taking logs of each term separately (log of a sum)", "Dropping the constant factor or the sign of the power"], cw="Show that"))
     return out
 def q12b():
     out = []
@@ -159,8 +159,8 @@ def q12b():
         gm = f"({dec(g).replace('-', '−')})"; ctxt = f"a = 10^{dec(c0)} = {asf}" if c['coef'] == 1 else f"5a = 10^{dec(c0)} = {sfig(10**float(c0), 3)} so a = {asf}"
         out.append(sh("new relationship and data", q12_stem(c, fig + "\n\n(b) Use the information provided to estimate the number of " + c['sname'] + f" present {3} {c['unit']}s after the start of the experiment.\n\n(4)").replace(f" present 3 {c['unit']}s after the start of the experiment", f" at T = 3 ({'3 ' + c['unit'] + 's after the start'})") if False else q12_stem(c, fig + f"\n\n(b) Use the information provided to estimate the number of {c['sname']} when T = 3.\n\n(4)"),
           f"N ≈ {ans}", ms(("M1", f"Uses the graph to find a or b: {ctxt}, or gradient {dec(g)} gives b = {dec(abs(bval)) if bval < 0 else dec(bval)}" + (" (b = −gradient)" if c['fac'] < 0 else (" (b = 2 × gradient)" if c['fac'] != 1 else ""))), ("M1", "Uses the graph to find both a and b (a from the intercept, b from the gradient)"), ("M1", f"Uses T = 3 in {c['rel']} with their a and b, eg {asf} × {'5 × ' if c['coef'] == 5 else ''}3^{gm}" if c['coef'] == 1 else f"Uses T = 3 in {c['rel']} with their a and b, eg 5 × {asf} × 3^{gm}"), ("A1", f"Number ≈ {ans}", f"Allow {lo} to {hi} following correct work")),
-          [f"Intercept {dec(c0)}: log10({'5a' if c['coef'] == 5 else 'a'}) = {dec(c0)}", f"Gradient = ({dec(pts[-1][1])} − {dec(pts[0][1])})/1.2 = {dec(g)} = {c['m']}", f"log10 N = {dec(c0)} + ({dec(g)}) × log10 3 = {rnd(float(c0) + float(g)*math.log10(3), 3)}", f"N = 10^{rnd(float(c0) + float(g)*math.log10(3), 3)} ≈ {ans}"],
-          ["Taking the gradient as b when m is not b", "Reading log10 N and not converting back with 10^", "Using T = 3 as log10 T"], cw="Estimate"))
+          [f"Intercept {dec(c0)}: log₁₀({'5a' if c['coef'] == 5 else 'a'}) = {dec(c0)}", f"Gradient = ({dec(pts[-1][1])} − {dec(pts[0][1])})/1.2 = {dec(g)} = {c['m']}", f"log₁₀ N = {dec(c0)} + ({dec(g)}) × log₁₀ 3 = {rnd(float(c0) + float(g)*math.log10(3), 3)}", f"N = 10^{rnd(float(c0) + float(g)*math.log10(3), 3)} ≈ {ans}"],
+          ["Taking the gradient as b when m is not b", "Reading log₁₀ N and not converting back by raising 10 to that power", "Using T = 3 as log₁₀ T"], cw="Estimate"))
         assert abs(Nm - Nv)/Nv < 0.02
     return out
 def q12c():
@@ -168,10 +168,10 @@ def q12c():
     for c in Q12:
         fig, pts = q12_fig(c); L0 = math.log10(c['N0']); lt = (L0 - float(c['c0']))/float(c['g']); assert lt > 1.2 and lt < 3
         out.append(sh("new relationship and data", q12_stem(c, fig + f"\n\n(c) Explain why the information provided could not reliably be used to estimate {c['thr']}.\n\n(2)"),
-          f"N = {c['N0']} gives log10 N = {dec(L0, 3) if L0 != int(L0) else int(L0)}, which needs log10 T ≈ {rnd(lt, 2)}, outside the data range (0 to 1.2): extrapolation",
-          ms(("M1", f"Uses N = {c['N0']} and states log10 N = {dec(L0, 3) if L0 != int(L0) else int(L0)} (or finds log10 T ≈ {rnd(lt, 2)})"), ("A1", f"States that the data only cover log10 T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log10 T ≈ {rnd(lt, 2)} is outside this range)")),
-          [f"log10 {c['N0']} = {dec(L0, 3) if L0 != int(L0) else int(L0)}", f"log10 T = ({dec(L0, 3) if L0 != int(L0) else int(L0)} − {dec(c['c0'])})/({dec(c['g'])}) ≈ {rnd(lt, 2)} > 1.2", "This is outside the range of the data, so the model may not hold there"],
-          ["Saying only that the graph is not accurate enough", "Not linking the answer to the range of log10 T values", "Not mentioning that the model may stop holding"], cw="Explain"))
+          f"N = {c['N0']} gives log₁₀ N = {dec(L0, 3) if L0 != int(L0) else int(L0)}, which needs log₁₀ T ≈ {rnd(lt, 2)}, outside the data range (0 to 1.2): extrapolation",
+          ms(("M1", f"Uses N = {c['N0']} and states log₁₀ N = {dec(L0, 3) if L0 != int(L0) else int(L0)} (or finds log₁₀ T ≈ {rnd(lt, 2)})"), ("A1", f"States that the data only cover log₁₀ T from 0 to 1.2, so we cannot extrapolate and assume that the model still holds (log₁₀ T ≈ {rnd(lt, 2)} is outside this range)")),
+          [f"log₁₀ {c['N0']} = {dec(L0, 3) if L0 != int(L0) else int(L0)}", f"log₁₀ T = ({dec(L0, 3) if L0 != int(L0) else int(L0)} − {dec(c['c0'])})/({dec(c['g'])}) ≈ {rnd(lt, 2)} > 1.2", "This is outside the range of the data, so the model may not hold there"],
+          ["Saying only that the graph is not accurate enough", "Not linking the answer to the range of log₁₀ T values", "Not mentioning that the model may stop holding"], cw="Explain"))
     return out
 def q12d():
     out = []
@@ -180,9 +180,9 @@ def q12d():
           c['dd'], ms(("B1", "States that " + c['dd'], "Allow a numerical explanation: T = 1 gives N = " + ("5a" if c['coef'] == 5 else "a"))),
           ["Put T = 1 in the model", f"N = {'5a' if c['coef'] == 5 else 'a'}"], ["Saying a is the gradient", "Saying a is the number at the start (T = 0)"], cw="Interpret"))
     return out
-U["Q12_U01"] = dict(type="logarithms (linearising a power law)", method="Take logs, product and power laws.", profile={"answer": "m and c in terms of a, b"}, gen=q12a, orig="m = b, c = log10 a")
+U["Q12_U01"] = dict(type="logarithms (linearising a power law)", method="Take logs, product and power laws.", profile={"answer": "m and c in terms of a, b"}, gen=q12a, orig="m = b, c = log₁₀ a")
 U["Q12_U02"] = dict(type="logarithmic graph (estimate from a line)", method="Intercept and gradient give a and b; substitute.", profile={"givens": "1 d.p. intercept/gradient", "answer": "2 s.f. estimate"}, gen=q12b, orig="about 800")
-U["Q12_U03"] = dict(type="modelling (extrapolation)", method="Convert N to log N and compare with the data range.", profile={"answer": "explanation"}, gen=q12c, orig="log10 N = 6 lies outside the data range, so cannot extrapolate")
+U["Q12_U03"] = dict(type="modelling (extrapolation)", method="Convert N to log N and compare with the data range.", profile={"answer": "explanation"}, gen=q12c, orig="log₁₀ N = 6 lies outside the data range, so cannot extrapolate")
 U["Q12_U04"] = dict(type="modelling interpretation", method="Put T = 1.", profile={"answer": "statement"}, gen=q12d, orig="a is the number of microbes 1 day after the start of the experiment")
 
 # ---------------------------------------------------------------- Q13

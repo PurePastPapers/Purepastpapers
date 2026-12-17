@@ -160,11 +160,11 @@ def q04():
         vxs = vecstr(c*a, a - 1, -k*b, b - 1); axs = vecstr(cxa, ea, -cya, eb)
         ans = f"(a) c = {c} (shown); (b) {sd} (≈ {sf(sv)}) m s⁻¹; (c) T = {T}"
         out.append(sh("new exponents, time and constant", txt, ans,
-          ms(("B1", f"(a) {fs(X)}i − {fs(Y)}j seen or implied, when t = {t0}"),
+          ms(("B1", f"(a) {fs(X/c) if X != c else ''}c i − {fs(Y)}j seen or implied, when t = {t0}"),
              ("M1", "Uses the bearing to form a right-angled triangle with a 45° angle (or tan 135° or an isosceles triangle), and equates the components with justification"),
              ("A1*", f"c = {c}, correct answer correctly obtained"),
              ("M1", "(b) Differentiates r with respect to t: both powers of t decrease by 1"), ("A1", f"v = {vxs}, or two correct components"),
-             ("M1", f"Substitutes t = {t0} into their v and uses Pythagoras: √(({fs(vx)})² + ({fs(-vy)})²)"), ("A1", f"{sd} or awrt {sf(sv)}", "Accept 3.1-style rounding to 3 s.f. or better"),
+             ("M1", f"Substitutes t = {t0} into their v and uses Pythagoras: √(({fs(vx)})² + ({fs(-vy)})²)"), ("A1", f"{sd} or awrt {sf(sv)}", "Accept 3 s.f. or better"),
              ("M1", "(c) Differentiates their v to obtain a: both powers of t decrease by 1"), ("A1", f"a = {axs}"),
              ("M1", f"Uses a ratio of components: ({fs(cya)}{tp(eb)}) / ({fs(-cxa)}{tp(ea)}) = {n}, forming an equation in T only", "Condone sign error or the reciprocal"), ("A1", f"T = {T}")),
           [f"t = {t0}: r = {fs(X)}i − {fs(Y)}j; bearing 135° means the components have equal size, so {c}√{t0} = {fs(Y)} gives c = {c}",

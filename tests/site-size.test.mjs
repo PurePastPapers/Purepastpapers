@@ -44,7 +44,7 @@ test('deployment excludes review inputs and preserves declared textbook runtime 
 });
 
 test('published files fit Cloudflare Workers static asset limits', (t) => {
-  const git = (args, options = {}) => execFileSync('git', args, {cwd: root, encoding: 'utf8', ...options});
+  const git = (args, options = {}) => execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options});
   const candidates = new Set(listing(git(['ls-files', '-z', '--cached', '--others', '--exclude-standard'])));
   const ignored = new Set(listing(git(
     ['-c', 'core.excludesFile=.assetsignore', 'check-ignore', '--no-index', '-z', '--stdin'],
