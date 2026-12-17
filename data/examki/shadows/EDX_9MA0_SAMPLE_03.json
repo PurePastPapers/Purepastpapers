@@ -62,11 +62,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01a",
      "code_result": "width 4 cm, height 5.4 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "Width 4 cm, height 5.4 cm",
+     "blind_solve_answer": "width 4 cm, height 5.4 cm",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -109,11 +109,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01a",
      "code_result": "width 3 cm, height 4.4 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "Width 3 cm, height 4.4 cm",
+     "blind_solve_answer": "width 3 cm, height 4.4 cm",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -156,11 +156,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01a",
      "code_result": "width 1 cm, height 10.8 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "Width 1 cm, height 10.8 cm",
+     "blind_solve_answer": "width 1 cm, height 10.8 cm",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -270,11 +270,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01b",
      "code_result": "(a) mean 5.63, s.d. 3.50; (b) Station B is north of Station A and is less consistent: so the calculations support Mia's belief; (c) 8 days; (d) 4.9 days; (e) 4.9 days (model) is less than 8 days (estimate) so the model may not be suitable",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) mean 5.63, sd 3.50; (b) yes, supports (southern A has smaller sd, 3.50<4.12, though only one comparison); (c) ≈8 days (7.7); (d) ≈5 days (4.9); (e) model predicts noticeably fewer days than the data suggests, so not a very suitable model",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: Part (b) 'supports' is weak evidence from two stations only; fine."
     }
    },
    {
@@ -358,9 +358,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01b",
      "code_result": "(a) mean 7.97, s.d. 2.49; (b) Station D is south of Station C and is less consistent: so the calculations do not support Karim's belief; (c) 2 days; (d) 4.8 days; (e) 4.8 days (model) is more than 2 days (estimate) so the model may not be suitable",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) mean 7.97, sd 2.49; (b) does not support (northern C has smaller sd 2.49 < 2.99 of southern D, i.e. C more consistent); (c) ≈2 days (1.7); (d) ≈5 days (4.8); (e) model overestimates the number of days, so not suitable",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": ""
     }
@@ -446,9 +446,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01b",
      "code_result": "(a) mean 8.65, s.d. 2.53; (b) Station F is south of Station E and is more consistent: so the calculations support Tara's belief; (c) 5 days; (d) 4.9 days; (e) 4.9 days (model) is close to 5 days (estimate) so the model is suitable",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) mean 8.65, sd 2.53; (b) yes, supports (south F has smaller sd 1.98<2.53); (c) ≈5 days; (d) ≈5 days; (e) predictions agree closely, so Luis's model is suitable",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": ""
     }
@@ -1299,11 +1299,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04a",
      "code_result": "0.64",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.64",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1429,11 +1429,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04b",
      "code_result": "P(R) × P(S) = 0.15 ≠ 0.12 = P(R ∩ S)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Independent events need P(R∩S)=P(R)P(S)=0.15, but P(R∩S)=0.12, so not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1623,11 +1623,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04c",
      "code_result": "(a) R only 0.18, R ∩ S 0.12, S only 0.28, S ∩ T 0.1, T only 0.1, outside all circles 0.22; (b) 0.4",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) R only 0.18; R∩S 0.12; S only 0.28; S∩T 0.1; T only 0.1; R∩T empty (0); outside 0.22. R and S overlap, S and T overlap, R and T do not. (b) 0.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3070,7 +3070,7 @@
    {
     "variation": "new load, angle and coefficient",
     "command_word": "Show that",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 4W\n\n(5)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 3/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 4W\n\n(5)",
     "figures": [],
     "answer": "S = 4W (shown)",
     "mark_scheme": [
@@ -3117,17 +3117,17 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09a",
      "code_result": "S = 4W (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": "shown",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new load, angle and coefficient",
     "command_word": "Show that",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 1/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 5W\n\n(5)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 5W\n\n(5)",
     "figures": [],
     "answer": "S = 5W (shown)",
     "mark_scheme": [
@@ -3174,17 +3174,17 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09a",
      "code_result": "S = 5W (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": "shown",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new load, angle and coefficient",
     "command_word": "Show that",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 6W\n\n(5)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 4/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 6W\n\n(5)",
     "figures": [],
     "answer": "S = 6W (shown)",
     "mark_scheme": [
@@ -3231,11 +3231,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09a",
      "code_result": "S = 6W (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": "shown",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3267,9 +3267,9 @@
    {
     "variation": "new load, angle and coefficient",
     "command_word": "Find",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 4W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 3/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 4W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
     "figures": [],
-    "answer": "2W ≤ P ≤ 6W",
+    "answer": "1W ≤ P ≤ 7W",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -3278,7 +3278,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Uses F = μR: F = 2/5 × 5W = 2W",
+      "criterion": "Uses F = μR: F = 3/5 × 5W = 3W",
       "accept": []
      },
      {
@@ -3288,12 +3288,12 @@
      },
      {
       "mark": "A1",
-      "criterion": "P_max = 6W or P_min = 2W",
+      "criterion": "P_max = 7W or P_min = 1W",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "2W ≤ P ≤ 6W",
+      "criterion": "1W ≤ P ≤ 7W",
       "accept": []
      }
     ],
@@ -3312,21 +3312,21 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
-     "code_result": "2W ≤ P ≤ 6W",
+     "code_result": "1W ≤ P ≤ 7W",
      "number_profile_match": true,
-     "blind_solve_answer": "2W ≤ P ≤ 6W",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new load, angle and coefficient",
     "command_word": "Find",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 1/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 5W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 5W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
     "figures": [],
-    "answer": "3W ≤ P ≤ 7W",
+    "answer": "1W ≤ P ≤ 9W",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -3335,7 +3335,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Uses F = μR: F = 1/3 × 6W = 2W",
+      "criterion": "Uses F = μR: F = 2/3 × 6W = 4W",
       "accept": []
      },
      {
@@ -3345,12 +3345,12 @@
      },
      {
       "mark": "A1",
-      "criterion": "P_max = 7W or P_min = 3W",
+      "criterion": "P_max = 9W or P_min = 1W",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "3W ≤ P ≤ 7W",
+      "criterion": "1W ≤ P ≤ 9W",
       "accept": []
      }
     ],
@@ -3369,21 +3369,21 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
-     "code_result": "3W ≤ P ≤ 7W",
+     "code_result": "1W ≤ P ≤ 9W",
      "number_profile_match": true,
-     "blind_solve_answer": "3W ≤ P ≤ 7W",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new load, angle and coefficient",
     "command_word": "Find",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 6W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 4/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 6W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
     "figures": [],
-    "answer": "4W ≤ P ≤ 8W",
+    "answer": "2W ≤ P ≤ 10W",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -3392,7 +3392,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Uses F = μR: F = 2/7 × 7W = 2W",
+      "criterion": "Uses F = μR: F = 4/7 × 7W = 4W",
       "accept": []
      },
      {
@@ -3402,12 +3402,12 @@
      },
      {
       "mark": "A1",
-      "criterion": "P_max = 8W or P_min = 4W",
+      "criterion": "P_max = 10W or P_min = 2W",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "4W ≤ P ≤ 8W",
+      "criterion": "2W ≤ P ≤ 10W",
       "accept": []
      }
     ],
@@ -3426,13 +3426,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
-     "code_result": "4W ≤ P ≤ 8W",
+     "code_result": "2W ≤ P ≤ 10W",
      "number_profile_match": true,
-     "blind_solve_answer": "4W ≤ P ≤ 8W",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3499,9 +3499,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09c",
      "code_result": "Moments about A: S is unchanged at 4W; resolving vertically R increases from 5W to 9W; the maximum friction μR increases from 3W to 5.4W, which is now greater than S, so friction can balance S and the ladder does not slip",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "The friend's weight increases the normal reaction at A to 9W, raising limiting friction to 5.4W which exceeds the 4W needed (wall reaction unchanged as the friend's weight has no moment about A), so the ladder does not slip",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -3509,9 +3509,9 @@
    {
     "variation": "new load and extra weight at the foot",
     "command_word": "Explain",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 3/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 5W. Normal reaction of the ground on the ladder at A: 6W.\n\nWith no force P applied, the greatest friction available at A is 3.6W, which is less than 5W, so the ladder would slip. Often in practice, instead of pushing, a neighbour will simply stand on the bottom of the ladder, at A. Suppose a neighbour has weight 3W and stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 5W. Normal reaction of the ground on the ladder at A: 6W.\n\nWith no force P applied, the greatest friction available at A is 4W, which is less than 5W, so the ladder would slip. Often in practice, instead of pushing, a neighbour will simply stand on the bottom of the ladder, at A. Suppose a neighbour has weight 3W and stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
     "figures": [],
-    "answer": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 3.6W to 5.4W, which is now greater than S, so friction can balance S and the ladder does not slip",
+    "answer": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 4W to 6W, which is now greater than S, so friction can balance S and the ladder does not slip",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -3525,7 +3525,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 3.6W to 5.4W, which is greater than S = 5W, so the ladder no longer slips",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 4W to 6W, which is greater than S = 5W, so the ladder no longer slips",
       "accept": []
      }
     ],
@@ -3543,21 +3543,21 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09c",
-     "code_result": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 3.6W to 5.4W, which is now greater than S, so friction can balance S and the ladder does not slip",
+     "code_result": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 4W to 6W, which is now greater than S, so friction can balance S and the ladder does not slip",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new load and extra weight at the foot",
     "command_word": "Explain",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 7/10\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 6W. Normal reaction of the ground on the ladder at A: 7W.\n\nWith no force P applied, the greatest friction available at A is 4.9W, which is less than 6W, so the ladder would slip. Often in practice, instead of pushing, a colleague will simply stand on the bottom of the ladder, at A. Suppose a colleague has weight 3W and stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 4/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 6W. Normal reaction of the ground on the ladder at A: 7W.\n\nWith no force P applied, the greatest friction available at A is 4W, which is less than 6W, so the ladder would slip. Often in practice, instead of pushing, a colleague will simply stand on the bottom of the ladder, at A. Suppose a colleague has weight 4W and stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
     "figures": [],
-    "answer": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 10W; the maximum friction μR increases from 4.9W to 7W, which is now greater than S, so friction can balance S and the ladder does not slip",
+    "answer": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 11W; the maximum friction μR increases from 4W to (44/7)W, which is now greater than S, so friction can balance S and the ladder does not slip",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -3566,12 +3566,12 @@
      },
      {
       "mark": "M1",
-      "criterion": "Resolving vertically shows R increases: R = 7W + 3W = 10W",
+      "criterion": "Resolving vertically shows R increases: R = 7W + 4W = 11W",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 4.9W to 7W, which is greater than S = 6W, so the ladder no longer slips",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 4W to (44/7)W, which is greater than S = 6W, so the ladder no longer slips",
       "accept": []
      }
     ],
@@ -3589,13 +3589,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09c",
-     "code_result": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 10W; the maximum friction μR increases from 4.9W to 7W, which is now greater than S, so friction can balance S and the ladder does not slip",
+     "code_result": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 11W; the maximum friction μR increases from 4W to (44/7)W, which is now greater than S, so friction can balance S and the ladder does not slip",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3707,11 +3707,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q10",
      "code_result": "(a) U = 26; (b) 28 m s⁻¹",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) U=26; (b) 28 m/s (2 s.f.)",
+     "blind_solve_match": true,
+     "blind_mark_score": "11/11",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3798,11 +3798,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q10",
      "code_result": "(a) U = 20; (b) 23 m s⁻¹",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) U=20; (b) 23 m/s (2 s.f.)",
+     "blind_solve_match": true,
+     "blind_mark_score": "11/11",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3889,11 +3889,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q10",
      "code_result": "(a) U = 17; (b) 22 m s⁻¹",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) U=17; (b) 22 m/s (2 s.f.)",
+     "blind_solve_match": true,
+     "blind_mark_score": "11/11",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

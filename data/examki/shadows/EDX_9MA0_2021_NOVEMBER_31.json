@@ -714,11 +714,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
      "code_result": "No correlation",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Weak negative / (very weak or no) correlation",
+     "blind_solve_match": false,
+     "blind_mark_score": "0/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Description of correlation: r computed is -0.03 so 'no correlation' appropriate; check the plotted data differ from the question 'Dev suggests' implication"
     }
    }
   ]
@@ -1072,11 +1072,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
      "code_result": "Not compatible with the suggestion: the points show no correlation, so there is no evidence that y tends to decrease as x increases (between the number of letters in a first name and the mental arithmetic score)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Suggestion not supported: the scatter shows no clear negative correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1278,11 +1278,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
      "code_result": "(c) r = −0.0321; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) r=-0.032 (d) CV -0.4259; not significant, no evidence of negative correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1387,11 +1387,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
      "code_result": "(b) 1013 hPa; (c) 7.01 hPa",
      "number_profile_match": true,
-     "blind_solve_answer": "(b) 1013.39 (c) 7.01",
+     "blind_solve_answer": "(b) 1013.4 (c) 7.01",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1453,11 +1453,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
      "code_result": "(b) 1012 hPa; (c) 7.46 hPa",
      "number_profile_match": true,
-     "blind_solve_answer": "(b) 1011.53 (c) 7.46",
+     "blind_solve_answer": "(b) 1011.5 (c) 7.46",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1519,11 +1519,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
      "code_result": "(b) 1009 hPa; (c) 8.01 hPa",
      "number_profile_match": true,
-     "blind_solve_answer": "(b) 1009.35 (c) 8.01",
+     "blind_solve_answer": "(b) 1009.4 (c) 8.01",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1542,159 +1542,9 @@
    "EDX_MATH_STATS_DATA_2.4"
   ],
   "crossover_spec_points": [],
-  "question_type": "statistics (large data set: wind and pressure)",
-  "method_summary": "Identify pressure system, circulation direction, then wind-from directions by location.",
-  "original_answer": "Heathrow NE, Hurn E, Leuchars W (high pressure, clockwise)",
-  "number_profile": {
-   "answer": "table of directions with reason"
-  },
-  "status": "ok",
-  "shadows": [
-   {
-    "variation": "low pressure region",
-    "command_word": "Place",
-    "question_text": "Stav is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1013 hPa and the standard deviation was 7.01 hPa.\n\nStav knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   C   A   B\nDaily Mean Pressure   1002   1001   1002\nCardinal Wind Direction\n\nStation A is north of station B, which is north of station C\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nThe Cardinal Wind Direction is the direction the wind blows from.\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
-    "figures": [],
-    "answer": "C W, A E, B SW (low pressure, so anticlockwise)",
-    "mark_scheme": [
-     {
-      "mark": "B1",
-      "criterion": "At least one of these reasons clearly stated: low pressure (readings are below the mean) so winds circulate anticlockwise; the locations from north to south are A, B, C",
-      "accept": [
-       "Need 'low pressure' and 'anticlockwise' to score on the first line",
-       "Contradictory statements B0, eg a correct north to south list but 'clockwise'"
-      ]
-     },
-     {
-      "mark": "B1",
-      "criterion": "The three correct directions (in the table or stated): W at C, E at A, SW at B",
-      "accept": [
-       "Independent of the first B1; if the table and the text differ, the table is marked",
-       "Cardinal Wind Direction is the direction the wind blows from"
-      ]
-     }
-    ],
-    "method_steps": [
-     "Readings of 1001, 1002, 1002 hPa are below the mean 1013 hPa by more than 1 standard deviation (7.01): low pressure",
-     "Anticlockwise circulation: the wind blows westwards north of the centre (from the east) and eastwards south of it (from the west)",
-     "From north to south: A, B, C; the remaining direction SW goes to B",
-     "A E, B SW, C W"
-    ],
-    "common_errors": [
-     "Giving the direction the wind blows towards rather than from (examiner report)",
-     "Using the wrong circulation for the type of pressure",
-     "Mixing up the north to south order of the stations"
-    ],
-    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S1",
-    "marks": 2,
-    "verification": {
-     "code_file": "gen/edx_9ma0_2021_november_31.py::q03d",
-     "code_result": "C W, A E, B SW (low pressure, so anticlockwise)",
-     "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
-     "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
-    }
-   },
-   {
-    "variation": "high pressure region (new stations)",
-    "command_word": "Place",
-    "question_text": "Maya is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1012 hPa and the standard deviation was 7.46 hPa.\n\nMaya knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   R   P   Q\nDaily Mean Pressure   1021   1022   1022\nCardinal Wind Direction\n\nStation P is north of station Q, which is north of station R\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nE   W   NE\n\nThe Cardinal Wind Direction is the direction the wind blows from.\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
-    "figures": [],
-    "answer": "R E, P W, Q NE (high pressure, so clockwise)",
-    "mark_scheme": [
-     {
-      "mark": "B1",
-      "criterion": "At least one of these reasons clearly stated: high pressure (readings are above the mean) so winds circulate clockwise; the locations from north to south are P, Q, R",
-      "accept": [
-       "Need 'high pressure' and 'clockwise' to score on the first line",
-       "Contradictory statements B0, eg a correct north to south list but 'anticlockwise'"
-      ]
-     },
-     {
-      "mark": "B1",
-      "criterion": "The three correct directions (in the table or stated): E at R, W at P, NE at Q",
-      "accept": [
-       "Independent of the first B1; if the table and the text differ, the table is marked",
-       "Cardinal Wind Direction is the direction the wind blows from"
-      ]
-     }
-    ],
-    "method_steps": [
-     "Readings of 1022, 1022, 1021 hPa are above the mean 1012 hPa by more than 1 standard deviation (7.46): high pressure",
-     "Clockwise circulation: the wind blows eastwards north of the centre (from the west) and westwards south of it (from the east)",
-     "From north to south: P, Q, R; the remaining direction NE goes to Q",
-     "P W, Q NE, R E"
-    ],
-    "common_errors": [
-     "Giving the direction the wind blows towards rather than from (examiner report)",
-     "Using the wrong circulation for the type of pressure",
-     "Mixing up the north to south order of the stations"
-    ],
-    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S2",
-    "marks": 2,
-    "verification": {
-     "code_file": "gen/edx_9ma0_2021_november_31.py::q03d",
-     "code_result": "R E, P W, Q NE (high pressure, so clockwise)",
-     "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
-     "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
-    }
-   },
-   {
-    "variation": "low pressure region",
-    "command_word": "Place",
-    "question_text": "Omar is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1009 hPa and the standard deviation was 8.01 hPa.\n\nOmar knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   Z   X   Y\nDaily Mean Pressure   994   994   995\nCardinal Wind Direction\n\nStation X is north of station Y, which is north of station Z\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nThe Cardinal Wind Direction is the direction the wind blows from.\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
-    "figures": [],
-    "answer": "Z W, X E, Y SW (low pressure, so anticlockwise)",
-    "mark_scheme": [
-     {
-      "mark": "B1",
-      "criterion": "At least one of these reasons clearly stated: low pressure (readings are below the mean) so winds circulate anticlockwise; the locations from north to south are X, Y, Z",
-      "accept": [
-       "Need 'low pressure' and 'anticlockwise' to score on the first line",
-       "Contradictory statements B0, eg a correct north to south list but 'clockwise'"
-      ]
-     },
-     {
-      "mark": "B1",
-      "criterion": "The three correct directions (in the table or stated): W at Z, E at X, SW at Y",
-      "accept": [
-       "Independent of the first B1; if the table and the text differ, the table is marked",
-       "Cardinal Wind Direction is the direction the wind blows from"
-      ]
-     }
-    ],
-    "method_steps": [
-     "Readings of 994, 995, 994 hPa are below the mean 1009 hPa by more than 1 standard deviation (8.01): low pressure",
-     "Anticlockwise circulation: the wind blows westwards north of the centre (from the east) and eastwards south of it (from the west)",
-     "From north to south: X, Y, Z; the remaining direction SW goes to Y",
-     "X E, Y SW, Z W"
-    ],
-    "common_errors": [
-     "Giving the direction the wind blows towards rather than from (examiner report)",
-     "Using the wrong circulation for the type of pressure",
-     "Mixing up the north to south order of the stations"
-    ],
-    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S3",
-    "marks": 2,
-    "verification": {
-     "code_file": "gen/edx_9ma0_2021_november_31.py::q03d",
-     "code_result": "Z W, X E, Y SW (low pressure, so anticlockwise)",
-     "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
-     "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
-    }
-   }
-  ]
+  "status": "skipped",
+  "skip_reason": "relies on large data set knowledge of wind direction around pressure systems; cannot be shadowed without the real data set",
+  "shadows": []
  },
  {
   "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01",
@@ -1751,7 +1601,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1787,7 +1637,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1823,7 +1673,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1942,7 +1792,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "10/10",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2036,7 +1886,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "10/10",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2130,7 +1980,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "10/10",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2370,7 +2220,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2426,7 +2276,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2479,10 +2329,10 @@
      "code_result": "(b) 0.908; (c) 0.827",
      "number_profile_match": true,
      "blind_solve_answer": "(b) 0.908 (c) 0.827",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_match": false,
+     "blind_mark_score": "4/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

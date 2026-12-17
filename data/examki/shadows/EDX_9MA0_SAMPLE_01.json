@@ -1018,11 +1018,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q06a",
      "code_result": "(i) 13250 barrels; (ii) V becomes negative for large t (eg V = −2500 when t = 10), which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) 13250 barrels (ii) V becomes negative for large t (t>8.9), unrealistic",
+     "blind_solve_answer": "(i) 13250 barrels (ii) the linear model gives negative amounts after 80/9≈8.9 years, which is impossible",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1060,11 +1060,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q06a",
      "code_result": "(i) 6600 cubic metres; (ii) V becomes negative for large t (eg V = −3000 when t = 10), which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) 6600 m^3 (ii) V becomes negative for t>7.5, unrealistic",
+     "blind_solve_answer": "(i) 6600 cubic metres (ii) the linear model gives negative amounts after 7.5 years, which is impossible",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1102,11 +1102,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q06a",
      "code_result": "(i) 20400 tonnes; (ii) V becomes negative for large t (eg V = −2000 when t = 10), which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) 20400 tonnes (ii) V becomes negative for t>9.4, unrealistic",
+     "blind_solve_answer": "(i) 20400 tonnes (ii) the linear model gives negative amounts after 9.375 years, which is impossible",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1185,11 +1185,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q06b",
      "code_result": "(i) V = 20000e^(−0.149t); (ii) 12800 barrels (3 s.f.)",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) V=20000e^{-0.1495t} (=20000*0.55^{t/4}) (ii) about 12800 barrels",
+     "blind_solve_answer": "(i) V=20000e^{-0.1495t} (ii) ≈12800 barrels (12773)",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1242,11 +1242,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q06b",
      "code_result": "(i) V = 9000e^(−0.170t); (ii) 6400 cubic metres (3 s.f.)",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) V=9000e^{-0.1703t} (=9000*0.6^{t/3}) (ii) about 6400 m^3",
+     "blind_solve_answer": "(i) V=9000e^{-0.1703t} (ii) ≈6400 m³",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1299,11 +1299,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q06b",
      "code_result": "(i) V = 30000e^(−0.152t); (ii) 19000 tonnes (3 s.f.)",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) V=30000e^{-0.1524t} (=30000*(7/15)^{t/5}) (ii) about 19000 tonnes",
+     "blind_solve_answer": "(i) V=30000e^{-0.1524t} (ii) ≈19000 tonnes",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2376,32 +2376,32 @@
    {
     "variation": "new context and values",
     "command_word": "Find",
-    "question_text": "A batter hits a cricket ball.\n\nThe height, H metres, of the ball above the ground is modelled by the formula\n\nH = 1.4 + 0.6d − 0.005d²,    d ≥ 0\n\nwhere d is the horizontal distance of the ball from the batter, measured in metres.\n\nGiven that the ball travels in a vertical plane until it hits the ground,\n\n(a) find the horizontal distance travelled by the ball, as given by this model.\n\n(3)",
+    "question_text": "A batter hits a cricket ball.\n\nThe height, H metres, of the ball above the ground is modelled by the formula\n\nH = 1.4 + 0.6d − 0.0075d²,    d ≥ 0\n\nwhere d is the horizontal distance of the ball from the batter, measured in metres.\n\nGiven that the ball travels in a vertical plane until it hits the ground,\n\n(a) find the horizontal distance travelled by the ball, as given by this model.\n\n(3)",
     "figures": [],
-    "answer": "122 m",
+    "answer": "82.3 m",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Sets H = 0: 1.4 + 0.6d − 0.005d² = 0",
+      "criterion": "Sets H = 0: 1.4 + 0.6d − 0.0075d² = 0",
       "accept": []
      },
      {
       "mark": "dM1",
-      "criterion": "Solves using an appropriate method, eg formula d = (−0.6 ± √(0.6² + 4 × 0.005 × 1.4))/(−2 × 0.005), or completing the square (d − 60)² = 3880, and rejects the negative root",
+      "criterion": "Solves using an appropriate method, eg formula d = (−0.6 ± √(0.6² + 4 × 0.0075 × 1.4))/(−2 × 0.0075), or completing the square (d − 40)² = 5360/3, and rejects the negative root",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "Distance = awrt 122 (m) only",
+      "criterion": "Distance = awrt 82.3 (m) only",
       "accept": [
-       "Accept 122 to 122.3"
+       "Accept 82.26 to 82.3"
       ]
      }
     ],
     "method_steps": [
-     "Set H = 0: 1.4 + 0.6d − 0.005d² = 0",
-     "(d − 60)² = 3880",
-     "d = 60 + √3880 = 122 (the negative root is rejected as d ≥ 0)"
+     "Set H = 0: 1.4 + 0.6d − 0.0075d² = 0",
+     "(d − 40)² = 5360/3",
+     "d = 40 + √5360/3 = 82.3 (the negative root is rejected as d ≥ 0)"
     ],
     "common_errors": [
      "Giving the negative root",
@@ -2412,13 +2412,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q11a",
-     "code_result": "122 m",
+     "code_result": "82.3 m",
      "number_profile_match": true,
-     "blind_solve_answer": "d = 60+2*sqrt(970) = 122.3 m (1 dp)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -2462,11 +2462,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11a",
      "code_result": "62.6 m",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "d=62.6 m (30+√1060)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2510,11 +2510,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11a",
      "code_result": "60.3 m",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "d=60.3 m (30+√920)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2544,7 +2544,7 @@
    {
     "variation": "new context",
     "command_word": "Interpret",
-    "question_text": "A batter hits a cricket ball.\n\nThe height, H metres, of the ball above the ground is modelled by the formula\n\nH = 1.4 + 0.6d − 0.005d²,    d ≥ 0\n\nwhere d is the horizontal distance of the ball from the batter, measured in metres.\n\n(b) With reference to the model, interpret the significance of the constant 1.4 in the formula.\n\n(1)",
+    "question_text": "A batter hits a cricket ball.\n\nThe height, H metres, of the ball above the ground is modelled by the formula\n\nH = 1.4 + 0.6d − 0.0075d²,    d ≥ 0\n\nwhere d is the horizontal distance of the ball from the batter, measured in metres.\n\n(b) With reference to the model, interpret the significance of the constant 1.4 in the formula.\n\n(1)",
     "figures": [],
     "answer": "1.4 m is the height of the ball above the ground at the start (when d = 0)",
     "mark_scheme": [
@@ -2570,11 +2570,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11b",
      "code_result": "1.4 m is the height of the ball above the ground at the start (when d = 0)",
      "number_profile_match": true,
-     "blind_solve_answer": "Initial height of the ball above ground (height at which it is hit) is 1.4 m",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -2606,11 +2606,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11b",
      "code_result": "1.6 m is the height of the javelin above the ground at the start (when d = 0)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "The height of the javelin at release (athlete's release height above the ground) is 1.6 m.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2642,11 +2642,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11b",
      "code_result": "0.3 m is the height of the football above the ground at the start (when d = 0)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "The height of the ball when kicked (initial height) is 0.3 m.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2678,41 +2678,41 @@
    {
     "variation": "new context and values",
     "command_word": "Write",
-    "question_text": "A batter hits a cricket ball.\n\nThe height, H metres, of the ball above the ground is modelled by the formula\n\nH = 1.4 + 0.6d − 0.005d²,    d ≥ 0\n\nwhere d is the horizontal distance of the ball from the batter, measured in metres.\n\n(c) Write 1.4 + 0.6d − 0.005d² in the form\n\nA − B(d − C)²\n\nwhere A, B and C are constants to be found.\n\n(3)\n\nIt is decided that the model should be adapted for a different batter.\n\nThe adapted formula for this batter is\n\nH = 1.9 + 0.6d − 0.005d²,    d ≥ 0\n\nHence or otherwise, find, for the adapted model,\n\n(d) (i) the maximum height of the ball above the ground\n\n(ii) the horizontal distance, from the batter, of the ball when it is at its maximum height.\n\n(2)",
+    "question_text": "A batter hits a cricket ball.\n\nThe height, H metres, of the ball above the ground is modelled by the formula\n\nH = 1.4 + 0.6d − 0.0075d²,    d ≥ 0\n\nwhere d is the horizontal distance of the ball from the batter, measured in metres.\n\n(c) Write 1.4 + 0.6d − 0.0075d² in the form\n\nA − B(d − C)²\n\nwhere A, B and C are constants to be found.\n\n(3)\n\nIt is decided that the model should be adapted for a different batter.\n\nThe adapted formula for this batter is\n\nH = 1.9 + 0.6d − 0.0075d²,    d ≥ 0\n\nHence or otherwise, find, for the adapted model,\n\n(d) (i) the maximum height of the ball above the ground\n\n(ii) the horizontal distance, from the batter, of the ball when it is at its maximum height.\n\n(2)",
     "figures": [],
-    "answer": "(c) 19.4 − 0.005(d − 60)²; (d) (i) 19.9 m, (ii) 60 m",
+    "answer": "(c) 13.4 − 0.0075(d − 40)²; (d) (i) 13.9 m, (ii) 40 m",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Takes out a common factor of −0.005 from at least the d² and d terms: −0.005(d² − 120d) + 1.4",
+      "criterion": "Takes out a common factor of −0.0075 from at least the d² and d terms: −0.0075(d² − 80d) + 1.4",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Completes the square for their (d² − 120d): −0.005((d − 60)² − 3600) + 1.4",
+      "criterion": "Completes the square for their (d² − 80d): −0.0075((d − 40)² − 1600) + 1.4",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "19.4 − 0.005(d − 60)² or exact equivalent",
+      "criterion": "13.4 − 0.0075(d − 40)² or exact equivalent",
       "accept": []
      },
      {
       "mark": "B1ft",
-      "criterion": "(d)(i) 1.9 + 18 = 19.9 m",
+      "criterion": "(d)(i) 1.9 + 12 = 13.9 m",
       "accept": []
      },
      {
       "mark": "B1ft",
-      "criterion": "(d)(ii) 60 m",
+      "criterion": "(d)(ii) 40 m",
       "accept": []
      }
     ],
     "method_steps": [
-     "1.4 + 0.6d − 0.005d² = −0.005(d² − 120d) + 1.4",
-     "= −0.005((d − 60)² − 3600) + 1.4 = 19.4 − 0.005(d − 60)²",
-     "The adapted model only changes the constant: 1.9 + 18 = 19.9",
-     "Maximum height 19.9 m when d = 60"
+     "1.4 + 0.6d − 0.0075d² = −0.0075(d² − 80d) + 1.4",
+     "= −0.0075((d − 40)² − 1600) + 1.4 = 13.4 − 0.0075(d − 40)²",
+     "The adapted model only changes the constant: 1.9 + 12 = 13.9",
+     "Maximum height 13.9 m when d = 40"
     ],
     "common_errors": [
      "Not taking out the negative factor, so the sign of B is wrong",
@@ -2723,13 +2723,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_01.py::q11c",
-     "code_result": "(c) 19.4 − 0.005(d − 60)²; (d) (i) 19.9 m, (ii) 60 m",
+     "code_result": "(c) 13.4 − 0.0075(d − 40)²; (d) (i) 13.9 m, (ii) 40 m",
      "number_profile_match": true,
-     "blind_solve_answer": "(c) A=19.4, B=0.005, C=60; (d)(i) 19.9 m (ii) 60 m",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -2782,11 +2782,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11c",
      "code_result": "(c) 10.6 − 0.01(d − 30)²; (d) (i) 10.9 m, (ii) 30 m",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 10.6-0.01(d-30)², A=10.6,B=0.01,C=30 (d)(i) 10.9 m (ii) 30 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2839,11 +2839,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q11c",
      "code_result": "(c) 13.8 − 0.015(d − 30)²; (d) (i) 14.1 m, (ii) 30 m",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 13.8-0.015(d-30)², A=13.8,B=0.015,C=30 (d)(i) 14.1 m (ii) 30 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4063,11 +4063,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q14a",
      "code_result": "5.227",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "5.227",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4189,11 +4189,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q14b",
      "code_result": "Use more strips, eg 10 strips of width 0.1, with y values at x = 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Use more strips (smaller width) / more ordinates.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4411,11 +4411,11 @@
      "code_file": "gen/edx_9ma0_sample_01.py::q14c",
      "code_result": "25/8 + ln 8",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "25/8+ln 8: a=25, b=8, c=8",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

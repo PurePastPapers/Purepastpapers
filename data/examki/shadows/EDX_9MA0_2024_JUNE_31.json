@@ -158,11 +158,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q01ab",
      "code_result": "(a)(i) 0.302; (ii) 0.678; (b) 0.343",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) 0.3020 (ii) 0.6778 (b) 0.3433",
+     "blind_solve_answer": "(a)(i) 0.302 (ii) 0.678 (b) 0.343",
      "blind_solve_match": true,
      "blind_mark_score": "6/6",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -330,7 +330,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -510,11 +510,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q01d",
      "code_result": "0.746",
      "number_profile_match": true,
-     "blind_solve_answer": "0.7465",
+     "blind_solve_answer": "0.746",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -635,11 +635,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q02a",
      "code_result": "The height of the drone above the ground decreases by about 1.15 metres for each second",
      "number_profile_match": true,
-     "blind_solve_answer": "Height decreases by 1.15 m for each extra second (rate of decrease of height is 1.15 m/s).",
+     "blind_solve_answer": "For each extra second the height of the drone decreases by 1.15 m (descends at about 1.15 m/s on average).",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -674,11 +674,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q02a",
      "code_result": "The weekly sales decrease by about 2.20 thousand units for each week",
      "number_profile_match": true,
-     "blind_solve_answer": "Weekly sales fall by 2.20 thousand units (2200) each week.",
+     "blind_solve_answer": "Each extra week, weekly sales fall by 2.20 thousand units (2200 units).",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -958,11 +958,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q02c",
      "code_result": "No: the points follow a curve (they rise to a maximum near t = 6 and then fall), but the regression line is a straight line with a negative gradient throughout",
      "number_profile_match": true,
-     "blind_solve_answer": "Not appropriate: scatter shows a curved (rise then fall) pattern, not a straight line.",
+     "blind_solve_answer": "Not appropriate: the scatter shows a non-linear (quadratic, rise then fall) pattern, not a straight line.",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1096,11 +1096,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q02d",
      "code_result": "h = 42.4 − 0.84(t − k)² with k between 4.5 and 7, for example k = 5, close to the t-value where the scatter diagram peaks",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=6, h=42.4-0.84(t-6)²",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Data not exactly symmetric so k 5.5-6 plausible"
     }
    },
    {
@@ -1134,11 +1134,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q02d",
      "code_result": "s = 61.5 − 0.74(w − k)² with k between 4 and 7, for example k = 5, close to the w-value where the scatter diagram peaks",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=6, s=61.5-0.74(w-6)²",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1172,11 +1172,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q02d",
      "code_result": "c = 8.2 − 0.29(t − k)² with k between 2 and 4, for example k = 3, close to the t-value where the scatter diagram peaks",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=3, c=8.2-0.29(t-3)²",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1266,11 +1266,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03b",
      "code_result": "mean = 14.9; standard deviation = 3.27",
      "number_profile_match": true,
-     "blind_solve_answer": "mean 14.866 (3sf 14.9), sd 3.270 (3sf 3.27)",
+     "blind_solve_answer": "mean=14.87 °C (14.866), sd=3.27 °C",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1318,11 +1318,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03b",
      "code_result": "mean = 15.5; standard deviation = 3.43",
      "number_profile_match": true,
-     "blind_solve_answer": "mean 15.467 (3sf 15.5), sd 3.430 (3sf 3.43)",
+     "blind_solve_answer": "mean=15.47 °C (15.467), sd=3.43 °C",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1370,11 +1370,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03b",
      "code_result": "mean = 15.1; standard deviation = 3.18",
      "number_profile_match": true,
-     "blind_solve_answer": "mean 15.109 (3sf 15.1), sd 3.180 (3sf 3.18)",
+     "blind_solve_answer": "mean=15.11 °C (15.109), sd=3.18 °C",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1440,9 +1440,9 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
      "code_result": "July: the mean 12.7 is lower than the overall mean 14.9, so it is a cooler month, and in the southern hemisphere July is a winter month, colder than the average of May to October, whereas October is warmer",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "July: its mean is below the overall mean 14.9 (colder winter month); October would be above.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1463,7 +1463,7 @@
      },
      {
       "mark": "A1cso",
-      "criterion": "Dep on M1: infers a single winter month, the correct month of the two (October), using that June to August are the winter months in the southern hemisphere",
+      "criterion": "Dep on M1: infers a single non-winter (warmer) month, the correct month of the two (October), using that June is a winter month in the southern hemisphere and October is not",
       "accept": [
        "Must name a month, not just a range of months; The station being in the southern hemisphere alone, without a month, scores M0A0"
       ]
@@ -1485,9 +1485,9 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
      "code_result": "October: the mean 17.6 is higher than the overall mean 15.5, so it is a warmer month, and in the southern hemisphere October is a spring month, warmer than the average of May to October, whereas June is a winter month",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "October: mean above overall mean 15.5.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1530,9 +1530,9 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
      "code_result": "August: the mean 12.9 is lower than the overall mean 15.1, so it is a cooler month, and in the southern hemisphere August is a winter month, colder than the average of May to October, whereas October is warmer",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "August: mean below overall mean 15.1.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1711,11 +1711,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q04",
      "code_result": "(a) H₀: p = 0.12, H₁: p ≠ 0.12; X ~ B(30, 0.12); P(X = 0) = 0.0216, P(X ≥ 8) = 0.0221; critical region X = 0 or X ≥ 8; (b) 0.0437; (c) 7 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of bulbs from the new supplier that produce red flowers is different from 0.12",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) X<=0 or X>=8 (b) 0.0437 (c) 7 is not in the critical region: insufficient evidence to support belief",
+     "blind_solve_answer": "(a) CR: X=0 or X>=8 (tail probs 0.0216 and 0.0221) (b) 0.0437 (c) 7 is not in the critical region: insufficient evidence to support Mira's belief that proportion differs from 12%.",
      "blind_solve_match": true,
      "blind_mark_score": "6/6",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1851,7 +1851,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1885,7 +1885,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1919,7 +1919,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1997,11 +1997,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q05bc",
      "code_result": "(b) J and T are independent; (c) 0.00607",
      "number_profile_match": true,
-     "blind_solve_answer": "Independence; 0.0061",
+     "blind_solve_answer": "(b) J and T are independent (c) 0.00607",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2054,11 +2054,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q05bc",
      "code_result": "(b) L and T are independent; (c) 0.0100",
      "number_profile_match": true,
-     "blind_solve_answer": "Independence; 0.0100",
+     "blind_solve_answer": "(b) L and T independent (c) 0.0100",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2111,11 +2111,11 @@
      "code_file": "gen/edx_9ma0_2024_june_31.py::q05bc",
      "code_result": "(b) S and T are independent; (c) 0.00959",
      "number_profile_match": true,
-     "blind_solve_answer": "Independence; 0.0096",
+     "blind_solve_answer": "(b) S and T independent (c) 0.00959",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

@@ -1148,7 +1148,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1828,11 +1828,11 @@
      "code_file": "gen/tmpmain_a.py::<lambda>",
      "code_result": "(a) (π − 3θ)/2; (c) r(4 + π + 3θ)",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) (pi-3theta)/2; (b) shown; (c) r(pi+3theta+4)",
+     "blind_solve_answer": "(a) (π-3θ)/2 (c) r(π+3θ+4)",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1987,11 +1987,11 @@
      "code_file": "gen/tmpmain_a.py::<lambda>",
      "code_result": "(π − 3θ)/2",
      "number_profile_match": true,
-     "blind_solve_answer": "(pi-3theta)/2",
+     "blind_solve_answer": "(π-3θ)/2",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2133,11 +2133,11 @@
      "code_file": "gen/tmpmain_a.py::<lambda>",
      "code_result": "½r²(π + 9θ)",
      "number_profile_match": true,
-     "blind_solve_answer": "shown",
+     "blind_solve_answer": "Shown: ½r²(π+9θ)",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2288,11 +2288,11 @@
      "code_file": "gen/tmpmain_a.py::<lambda>",
      "code_result": "r(4 + π + 3θ)",
      "number_profile_match": true,
-     "blind_solve_answer": "r(pi+3theta+4)",
+     "blind_solve_answer": "r(4+π+3θ)",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4057,11 +4057,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q10a",
      "code_result": "log₁₀ T = b log₁₀ r + log₁₀ a",
      "number_profile_match": true,
-     "blind_solve_answer": "shown",
+     "blind_solve_answer": "Shown",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4237,11 +4237,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q10b",
      "code_result": "T = 368r^1.51; a is the time, in days, to complete one orbit at a distance of 1 AU from the star",
      "number_profile_match": true,
-     "blind_solve_answer": "T=368 r^1.51; a = orbital period (days) when r=1 AU",
+     "blind_solve_answer": "T=368 r^1.51 (a=368, b=1.51; 369 if rounded b used); a = orbital time in days at distance 1 AU",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: a=368 vs 369 depending on rounding of b"
     }
    },
    {
@@ -5546,11 +5546,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q14a",
      "code_result": "400 dh/dt = 7 − 2h",
      "number_profile_match": true,
-     "blind_solve_answer": "shown",
+     "blind_solve_answer": "Shown",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -5911,11 +5911,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q15a",
      "code_result": "(a) R = √10, α = 0.322; (b)(i) 2.5 + √10 m = 5.66 m (ii) t = 14.9; (c) T = 3.30",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) √10 cos(θ+0.322); (b)(i) 2.5+√10≈5.66 m (ii) t=14.9; (c) T=3.30",
+     "blind_solve_answer": "(a) √10cos(θ+0.322) (b) 5.66 m at t=14.9 (c) T=3.30",
      "blind_solve_match": true,
      "blind_mark_score": "10/10",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6002,11 +6002,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q15a",
      "code_result": "(a) R = √34, α = 0.540; (b)(i) 4 + √34 m = 9.83 m (ii) t = 11.5; (c) T = 3.26",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) √34 cos(θ+0.540); (b)(i) 4+√34≈9.83 m (ii) t=11.5; (c) T=3.26",
+     "blind_solve_answer": "(a) √34cos(θ+0.540) (b) 9.83 m, t=11.5 (c) T=3.26",
      "blind_solve_match": true,
      "blind_mark_score": "10/10",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6093,11 +6093,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q15a",
      "code_result": "(a) R = √29, α = 0.381; (b)(i) 3.5 + √29 m = 8.89 m (ii) t = 7.4; (c) T = 2.16",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) √29 cos(θ+0.381); (b)(i) 3.5+√29≈8.89 m (ii) t=7.4; (c) T=2.16",
+     "blind_solve_answer": "(a) √29cos(θ+0.381) (b) 8.89 m, t=7.4 (c) T=2.16",
      "blind_solve_match": true,
      "blind_mark_score": "10/10",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -6150,11 +6150,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q15d",
      "code_result": "The model should be refined by replacing the constant 0.4 in 0.4t with something that varies with t (the angular speed of the wheel is not constant).",
      "number_profile_match": true,
-     "blind_solve_answer": "Replace the argument 0.4t by a term increasing faster than linearly (e.g. use t^2/ a constant multiple of t^p, p>1)",
+     "blind_solve_answer": "Replace 0.4t with a function whose rate of change increases (e.g. kt²)",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6183,11 +6183,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q15d",
      "code_result": "The model should be refined so that the amplitude (the coefficients 5 and 3 of the cosine and sine terms, so R) varies with t.",
      "number_profile_match": true,
-     "blind_solve_answer": "Replace the constant amplitude √34 with a time-dependent (slowly varying, periodic over days) amplitude",
+     "blind_solve_answer": "Make the amplitude/coefficients functions of t that vary from day to day",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6216,11 +6216,11 @@
      "code_file": "gen/edx_9ma0_2021_november_02.py::q15d",
      "code_result": "The model should be refined so that the angular speed decreases with t (for example replacing 0.8t by a function of t whose rate of change decreases).",
      "number_profile_match": true,
-     "blind_solve_answer": "Replace 0.8t with a function of t whose rate of increase decreases over time (e.g. 0.8√t)",
+     "blind_solve_answer": "Replace 0.8t with a function whose rate decreases, e.g. k√t",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

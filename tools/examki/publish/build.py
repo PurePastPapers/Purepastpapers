@@ -513,7 +513,8 @@ def main(argv):
     load_all(strict=strict)  # fail early, in this process, on a broken figure module
     index_path = os.path.join(ROOT, 'data/packs/index.json')
     index = load_json(index_path)
-    paper_ids = [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(SHADOWS, '*.json')))]
+    paper_ids = [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(SHADOWS, '*.json')))
+                 if '.blind-' not in os.path.basename(p)]
     work = [(pid, strict, allow_missing) for pid in paper_ids if not only or pid in only]
     if jobs > 1 and len(work) > 1:
         from concurrent.futures import ProcessPoolExecutor

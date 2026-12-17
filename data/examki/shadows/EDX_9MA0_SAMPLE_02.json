@@ -226,11 +226,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_a",
      "code_result": "Student A has taken cos θ/sin θ as tan θ; but tan θ = sin θ/cos θ, so should get tan θ = 1/3 (not tan θ = 3)",
      "number_profile_match": true,
-     "blind_solve_answer": "Should be tanθ=1/3 (divided wrongly; tanθ=3 inverted)",
+     "blind_solve_answer": "Error: should be tanθ=1/3 (not 3), so θ=18.4°",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -265,11 +265,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_a",
      "code_result": "Student A has taken cos θ/sin θ as tan θ; but tan θ = sin θ/cos θ, so should get tan θ = 2/5 (not tan θ = 5/2)",
      "number_profile_match": true,
-     "blind_solve_answer": "Should be tanθ=2/5 (ratio inverted)",
+     "blind_solve_answer": "Error: should be tanθ=2/5 (not 5/2), so θ=21.8°",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -304,11 +304,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_a",
      "code_result": "Student A has taken cos θ/sin θ as tan θ; but tan θ = sin θ/cos θ, so should get tan θ = 2/7 (not tan θ = 7/2)",
      "number_profile_match": true,
-     "blind_solve_answer": "Should be tanθ=2/7 (ratio inverted)",
+     "blind_solve_answer": "Student A should have tanθ = 2/7 (not 7/2); the correct solution is θ = 15.9°",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -731,11 +731,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q04",
      "code_result": "(a) gf(x) = 5x; (b) x = 5^(1/4) (= 1.50) only",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) gf(x)=5x; (b) unique solution x=5^(1/4)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -855,11 +855,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q04",
      "code_result": "(a) gf(x) = 10x; (b) x = 10^(1/9) (= 1.29) only",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) gf(x)=10x; (b) unique solution x=10^(1/9)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3101,11 +3101,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q12",
      "code_result": "(a) x = −131.41, −48.59, 23.58, 156.42; (b) θ = 5.70",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) x = -131.41, -48.59, 23.58, 156.42 ; (b) θ = 5.70",
+     "blind_solve_answer": "(a) x = -131.41°, -48.59°, 23.58°, 156.42°; (b) θ = 5.70°",
      "blind_solve_match": true,
      "blind_mark_score": "8/8",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3176,11 +3176,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q12",
      "code_result": "(a) x = −138.19, −41.81, 16.60, 163.40; (b) θ = 4.09",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) x = -138.19, -41.81, 16.60, 163.40 ; (b) θ = 4.09",
+     "blind_solve_answer": "(a) x = -138.19°, -41.81°, 16.60°, 163.40°; (b) θ = 4.09°",
      "blind_solve_match": true,
      "blind_mark_score": "8/8",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3251,11 +3251,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q12",
      "code_result": "(a) x = −126.87, −53.13, 41.81, 138.19; (b) θ = 13.43",
      "number_profile_match": true,
-     "blind_solve_answer": "(a) x = -126.87, -53.13, 41.81, 138.19 ; (b) θ = 13.43",
+     "blind_solve_answer": "(a) x = -126.87°, -53.13°, 41.81°, 138.19°; (b) θ = 13.43°",
      "blind_solve_match": true,
      "blind_mark_score": "8/8",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3523,11 +3523,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13a",
      "code_result": "(a) R = √61, α = 39.81°; (b)(i) H = 9 − 6cos(72t)° + 5sin(72t)° (ii) 9 + √61 = 16.81 m; (c) 6 minutes 57 seconds",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) √61 cos(θ+39.81°); (b)(i) H=9-6cos(72t)°+5sin(72t)°; (ii) max height 9+√61 ≈ 16.8 m; (c) 417 seconds (6.947 min)",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Part (b) is labelled (2) marks and (b)(i),(ii) both under one mark total; marks overall 8 fits 3+2+3."
     }
    }
   ]
@@ -3585,11 +3585,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13b",
      "code_result": "Decrease the 60 in the formula, for example H = 9 − 7cos(45t)° + 4sin(45t)°",
      "number_profile_match": true,
-     "blind_solve_answer": "Replace 60 in cos(60t), sin(60t) by a smaller constant (period 360/k > 6)",
+     "blind_solve_answer": "Replace 60t by a smaller multiple of t, e.g. H=9-7cos(50t)°+4sin(50t)° (any value less than 60)",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3622,11 +3622,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13b",
      "code_result": "Replace 75 by 90: H = 13 − 9cos(90t)° + 2sin(90t)°",
      "number_profile_match": true,
-     "blind_solve_answer": "Replace 75 by 90: H=13-9cos(90t)+2sin(90t)",
+     "blind_solve_answer": "H=13-9cos(90t)°+2sin(90t)°",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3659,11 +3659,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13b",
      "code_result": "Replace 72 by 60: H = 9 − 6cos(60t)° + 5sin(60t)°",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "H=9-6cos(60t)°+5sin(60t)°",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4017,11 +4017,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q14b",
      "code_result": "The height 7.99 cm is about the same as the diameter 2 × 3.99 = 7.98 cm, so the height is only about 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "The minimum surface area tin has height equal to its diameter (h≈2r), which is too short/squat to meet the customer's requirement of height at least 1.5 times diameter, so it would not stack neatly; a taller, thinner tin (with larger surface area) is needed.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {

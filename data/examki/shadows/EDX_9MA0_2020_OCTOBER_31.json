@@ -90,11 +90,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01a",
      "code_result": "Any of: A and C, A and D, B and C",
      "number_profile_match": true,
-     "blind_solve_answer": "D and A (also C and B; C and A)",
+     "blind_solve_answer": "D and A",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -301,11 +301,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01b",
      "code_result": "p = 0.15, q = 0.04, r = 0.1, s = 0.18",
      "number_profile_match": true,
-     "blind_solve_answer": "p=0.15; q=0.04; r=0.1; s=0.18",
+     "blind_solve_answer": "p=0.15, q=0.04, r=0.1, s=0.18",
      "blind_solve_match": true,
      "blind_mark_score": "7/7",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -436,11 +436,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
      "code_result": "Positive",
      "number_profile_match": true,
-     "blind_solve_answer": "Positive correlation (fairly strong)",
+     "blind_solve_answer": "Positive correlation (strong)",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -510,11 +510,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
      "code_result": "Negative (strong)",
      "number_profile_match": true,
-     "blind_solve_answer": "Negative correlation (fairly strong)",
+     "blind_solve_answer": "Negative correlation (strong)",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -673,11 +673,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02cd",
      "code_result": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.4438; r = 0.468 > 0.4438, so reject H₀: there is evidence of a correlation between Daily Mean Temperature and Daily Total Sunshine. (d) Expect higher than average: high temperature and r > 0 (warmer days tend to be sunnier)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "CV 0.4438; reject H0 (significant evidence of correlation). Expect a high number of hours (about 9-10), since 21 is within the range and correlation is positive.",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1101,11 +1101,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03c",
      "code_result": "(c) 27.2; (d) 14.1; (e) 2 outliers: 56 and 71 are more than 55.5, and no other value is; (f) e.g. a = 28.9, b = 25.5; (g) both new values are within 1 standard deviation of the mean",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 27.2 (d) 14.1 (e) 2 (f) e.g. a=29.4, b=25 (a+b=54.4, both >24) (g) new values near the mean so spread reduces",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1188,11 +1188,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03c",
      "code_result": "(c) 31.5; (d) 14.5; (e) No outliers: the largest value is 66, which is not more than 75.1; (f) e.g. a = 33.5, b = 29.5; (g) both new values are within 1 standard deviation of the mean",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 31.5 (d) 14.5 (e) 0 (f) a=35, b=28 (g) values close to the mean",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1275,11 +1275,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03c",
      "code_result": "(c) 16.5; (d) 7.07; (e) 1 outlier: 34 is more than 30.6, and no other value is; (f) e.g. a = 17, b = 16; (g) both new values are within 1 standard deviation of the mean",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 16.5 (d) 7.07 (e) 1 (f) a=17, b=16 (g) new values near mean",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2223,11 +2223,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
      "code_result": "(i) 0.187; (ii) 0.105; (iii) The model gives a non-negligible probability (0.0912) that T < 0, which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) 0.187; (ii) 0.105; (iii) about 9% of the model lies below 0 (negative times)",
+     "blind_solve_answer": "(i) 0.187 (ii) 0.105 (iii) model gives about 9% probability of negative times, impossible",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2282,11 +2282,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
      "code_result": "(i) 0.186; (ii) 0.118; (iii) The model gives a non-negligible probability (0.0766) that T < 0, which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) 0.186; (ii) 0.118; (iii) model allows negative times with probability ~7.7%",
+     "blind_solve_answer": "(i) 0.186 (ii) 0.118 (iii) model allows negative times with non-negligible probability",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2341,11 +2341,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
      "code_result": "(i) 0.159; (ii) 0.0984; (iii) The model gives a non-negligible probability (0.0668) that T < 0, which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": "(i) 0.159; (ii) 0.0984; (iii) model allows negative times with probability ~6.7%",
+     "blind_solve_answer": "(i) 0.159 (ii) 0.0984 (iii) model allows negative times",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2425,11 +2425,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
      "code_result": "7.1 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": "7.1 minutes",
+     "blind_solve_answer": "m = 7.1 minutes",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2484,11 +2484,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
      "code_result": "4.7 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": "4.7 minutes",
+     "blind_solve_answer": "m = 4.7 minutes",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2543,11 +2543,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
      "code_result": "10.2 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": "10.2 minutes",
+     "blind_solve_answer": "m = 10.2 minutes",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

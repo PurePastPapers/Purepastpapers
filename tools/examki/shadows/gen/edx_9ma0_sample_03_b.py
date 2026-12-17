@@ -110,7 +110,7 @@ def q08b():
 U["Q08_U02"] = dict(type="mechanics (constant acceleration vectors, direction vs position)", method="r = ut + ½at²; equate components of r, then of v.", profile={"givens": "1 d.p. decimals", "answer": "terminating decimal t values, r with decimal coefficients"}, gen=q08b, orig="r = 0.6t j + ½(0.7i − 0.1j)t²; t = 1.5; t = 0.75")
 
 # ---------------- Q09 ladder ----------------
-Q09P = (("A roofer", "A friend", 4, F(9, 8), F(2, 5)), ("A painter", "A neighbour", 5, F(11, 10), F(1, 3)), ("A gardener", "A colleague", 6, F(13, 12), F(2, 7)))
+Q09P = (("A roofer", "A friend", 4, F(9, 8), F(3, 5)), ("A painter", "A neighbour", 5, F(11, 10), F(2, 3)), ("A gardener", "A colleague", 6, F(13, 12), F(4, 7)))
 def q09_info(p):
     who, helper, n, t, mu = p
     S = F(1 + 2 * n, 2) / t; R = 1 + n; Fm = mu * R
@@ -152,13 +152,12 @@ def q09b():
           ["Taking R as the weight of the ladder only", "Adding F to P instead of to S, or giving only one end of the range", "Quoting P = S − F and P = S + F without stating which is the range", "Forgetting that the builder's weight acts through R"], cw="Find"))
     return out
 U["Q09_U02"] = dict(type="mechanics (statics: limiting friction range)", method="R = total weight; F = μR; P between S − F and S + F.", profile={"givens": "tan α fraction, μ fraction", "answer": "integer multiples of W, both bounds positive"}, gen=q09b, orig="W ≤ P ≤ 5W")
-Q09M = (F(3, 5), F(3, 5), F(7, 10))
-Q09K = (4, 3, 3)
+Q09K = (4, 3, 4)
 def q09c():
     out = []
-    for p, mu3, k in zip(Q09P, Q09M, Q09K):
+    for p, k in zip(Q09P, Q09K):
         who, helper, n, t, mu = p; S, R, _, _, _ = q09_info(p)
-        Fm = mu3 * R; R2 = R + k; F2 = mu3 * R2; assert Fm < S < F2 and R2 != 8
+        mu3 = mu; Fm = mu3 * R; R2 = R + k; F2 = mu3 * R2; assert Fm < S < F2 and R2 != 8 and S - Fm >= 1 and F2 > S and mu3 == p[4]
         txt = (q09_ctx((who, helper, n, t, mu3)) + f"Reaction of the wall on the ladder at B: {W(S)}. Normal reaction of the ground on the ladder at A: {W(R)}.\n\n"
                f"With no force P applied, the greatest friction available at A is {W(Fm)}, which is less than {W(S)}, so the ladder would slip. Often in practice, instead of pushing, {helper.lower()} will simply stand on the bottom of the ladder, at A. Suppose {helper.lower()} has weight {k}W and stands at A, so no force P is applied.\n\n"
                f"Explain briefly how this helps to stop the ladder from slipping.\n\n(3)")
