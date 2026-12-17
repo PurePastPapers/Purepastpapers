@@ -46,7 +46,93 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/english-literature-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-8721-01.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/a5mfrepc/a-level-english-literature-examiners-report-autumn-2020.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/a5mfrepc/a-level-english-literature-examiners-report-autumn-2020.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q01_P01",
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q01_P02"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q02_P03",
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q02_P04"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q03_P05",
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q03_P06"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q04_P07",
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q04_P08"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q05_P09",
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q05_P10"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q06_P11"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q07_P12"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q08_P13"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q09_P14"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q10_P15"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q11_P16"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q12_P17"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q13_P18"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q14_P19"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_1_Q15_P20"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_option_labels": [
+        [
+          "1 · Chaucer: The Merchant’s Prologue and Tale",
+          "2 · Donne: selected poems",
+          "3 · Milton: Paradise Lost Book IX",
+          "4 · Keats: selected poems",
+          "5 · Christina Rossetti: selected poems"
+        ],
+        [
+          "6 · Hardy and Eliot",
+          "7 · Hardy and Eliot",
+          "8 · Lawrence and Clarke",
+          "9 · Lawrence and Clarke",
+          "10 · Hughes and Plath",
+          "11 · Hughes and Plath",
+          "12 · Larkin and Duffy",
+          "13 · Larkin and Duffy",
+          "14 · Heaney and Sheers",
+          "15 · Heaney and Sheers"
+        ]
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one set text",
+        "Section B · Choose one comparison"
+      ],
+      "choice_note": "Answer both parts in Section A and one essay in Section B. Use clean copies of the prescribed poetry texts."
     }
   ],
   "questions": [
@@ -88,7 +174,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -118,9 +206,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.373385,
+              0.93,
+              0.399416
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=16"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 16,
+        "indicative": 9,
+        "end": 9
       }
     },
     {
@@ -161,7 +276,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -200,9 +317,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.373385,
+              0.93,
+              0.399416
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=17"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 17,
+        "indicative": 9,
+        "end": 10
       }
     },
     {
@@ -243,7 +387,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -273,9 +419,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.572936,
+              0.93,
+              0.598967
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=16"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 16,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
@@ -316,7 +489,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -355,9 +530,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.572936,
+              0.93,
+              0.598967
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=17"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 17,
+        "indicative": 10,
+        "end": 11
       }
     },
     {
@@ -398,7 +600,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -428,9 +632,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.772487,
+              0.93,
+              0.798518
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=16"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 16,
+        "indicative": 11,
+        "end": 11
       }
     },
     {
@@ -471,7 +702,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -519,9 +752,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.772487,
+              0.93,
+              0.798518
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=17"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 17,
+        "indicative": 11,
+        "end": 13
       }
     },
     {
@@ -562,7 +822,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -592,9 +854,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.1382,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=16"
+      },
+      "section": "Section A",
+      "study_option": "Keats: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 16,
+        "indicative": 13,
+        "end": 13
       }
     },
     {
@@ -635,7 +924,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -674,9 +965,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.1382,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=17"
+      },
+      "section": "Section A",
+      "study_option": "Keats: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 17,
+        "indicative": 13,
+        "end": 14
       }
     },
     {
@@ -717,7 +1035,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -747,9 +1067,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.323497,
+              0.93,
+              0.349528
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=16"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 16,
+        "indicative": 14,
+        "end": 14
       }
     },
     {
@@ -790,7 +1137,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -825,67 +1174,40 @@
               0.920513,
               0.238835
             ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.066596,
-              0.920513,
-              0.902746
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.042759,
-              0.078962,
-              0.650893,
-              0.923537
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.066596,
-              0.920513,
-              0.63292
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.060472,
-              0.066596,
-              0.920513,
-              0.750879
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.060472,
-              0.070587,
-              0.920513,
-              0.933747
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.060472,
-              0.077713,
-              0.920513,
-              0.239975
-            ]
           }
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.323497,
+              0.93,
+              0.349528
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=17"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 17,
+        "indicative": 14,
+        "end": 15
       }
     },
     {
@@ -926,7 +1248,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "6",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -965,9 +1289,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409019,
+              0.93,
+              0.491398
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 21,
+        "end": 22
       }
     },
     {
@@ -1008,7 +1359,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1056,9 +1409,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409019,
+              0.93,
+              0.491398
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 23,
+        "end": 25
       }
     },
     {
@@ -1099,7 +1479,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "8",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1138,9 +1520,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.178484
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Lawrence and Clarke",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 25,
+        "end": 26
       }
     },
     {
@@ -1181,7 +1590,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1229,9 +1640,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.178484
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Lawrence and Clarke",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 27,
+        "end": 29
       }
     },
     {
@@ -1272,7 +1710,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1311,9 +1751,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.45178,
+              0.93,
+              0.520572
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 29,
+        "end": 30
       }
     },
     {
@@ -1354,7 +1821,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "11",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1402,9 +1871,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.45178,
+              0.93,
+              0.520572
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 31,
+        "end": 33
       }
     },
     {
@@ -1445,7 +1941,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "12",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1484,9 +1982,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 33,
+        "end": 34
       }
     },
     {
@@ -1527,7 +2052,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "13",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1575,9 +2102,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 35,
+        "end": 37
       }
     },
     {
@@ -1618,7 +2172,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "14",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1657,9 +2213,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.16
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.45178,
+              0.93,
+              0.506318
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 37,
+        "end": 38
       }
     },
     {
@@ -1700,7 +2283,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "15",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1735,22 +2320,40 @@
               0.920513,
               0.552974
             ]
-          },
-          {
-            "page": 41,
-            "bbox": [
-              0.042759,
-              0.090272,
-              0.650893,
-              0.922831
-            ]
           }
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.15
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.45178,
+              0.93,
+              0.506318
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U10-1-ms.pdf#page=41"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 41,
+        "indicative": 39,
+        "end": 40
       }
     }
   ],

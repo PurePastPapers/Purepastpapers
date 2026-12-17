@@ -160,3 +160,32 @@ test('Media choices retain set products and the per-sitting lists for compulsory
     }
   }
 });
+
+test('Literature keeps each set-text pairing with its own tasks and points to the separate grid', () => {
+  const papers = packs('eqalenglit', /^EDUQAS_A720QS.*_[12]\.json$/);
+  assert.ok(papers.length >= 17);
+  for (const pack of papers) {
+    const { papers: [paper], questions } = pack;
+    const poetry = paper.paper_code === '1';
+    const extended = poetry && paper.year === 2022;
+    const n = extended ? 6 : 5;
+    checkChoices(pack, [[n, 1], [n * 2, 1]], 120);
+    assert.equal(questions.length, n * 4);
+    assert.equal(questions.filter(q => q.resit_only).length, extended ? 4 : 0);
+    assert.equal(paper.choice_option_labels.flat().filter(name => /resit/i.test(name)).length, extended ? 3 : 0);
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      assert.deepEqual(q.primary_spec_points, questions[i ^ 1].primary_spec_points);
+      assert.equal(q.study_option, questions[i ^ 1].study_option);
+      assert.ok(q.study_option);
+      assert.equal(q.context.lead_in_image_url, questions[i ^ 1].context.lead_in_image_url);
+      assert.ok(q.provenance.lead_in_regions.length);
+      assert.equal(q.marks, i >= 2 * n ? 60 : (poetry ? [20, 40] : [15, 45])[i % 2]);
+      if (!poetry && i < n * 2) assert.ok(q.context.stem_image_url);
+      assert.ok(q.scheme_pdf_pages.grid > q.scheme_pdf_pages.end);
+      assert.equal(questionSchemePdfLinks(q).length, 2);
+    }
+    if (poetry) assert.ok(questions[n * 2].primary_spec_points[0].endsWith('_HARDY_ELIOT'));
+    if (!poetry) assert.ok(questions[n * 2].primary_spec_points[0].endsWith('_FAUSTUS_ENRON'));
+  }
+});

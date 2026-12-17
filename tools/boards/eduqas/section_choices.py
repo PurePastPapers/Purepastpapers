@@ -76,6 +76,8 @@ def correct_units(review, paper, questions, qr, mr, asset, assets):
             q["scheme_source_note"] = rule["note"]
         if "option" in rule:
             q.update(section=rule["section"], study_option=rule["option"])
+        if rule.get("resit"):
+            q["resit_only"] = True
         if rubric := rule.get("rubric"):
             if previous := q["content"].get("mark_scheme_image_url"):
                 unused.add(previous)
@@ -211,6 +213,27 @@ def media(review, paper, questions):
                  else "Question 70 is included. Choose one product from each of its two printed groups.")
 
 
+def literature(review, paper, questions):
+    # A has one two-part question per set text. B has two alternative
+    # essays per pair of texts. Both sections are worth 60 marks.
+    n = review["count"]
+    first = [questions[i:i + 2] for i in range(0, n * 2, 2)]
+    second = [[q] for q in questions[n * 2:]]
+    if len(second) != n * 2 or any(sum(q["marks"] for q in tasks) != 60 for tasks in first + second):
+        raise ValueError("Literature requires two 60-mark sections")
+
+    def name(tasks):
+        q = tasks[0]
+        suffix = " (resit only)" if q.get("resit_only") else ""
+        return f"{q['question_number']} · {q['study_option']}{suffix}"
+
+    paper.update(choice_groups=[[[q["question_id"] for q in option] for option in group] for group in (first, second)],
+                 choice_choose=[1, 1], choice_option_labels=[[name(option) for option in group] for group in (first, second)],
+                 choice_group_labels=["Section A · Choose one set text", "Section B · Choose one comparison"],
+                 choice_note="Answer both parts in Section A and one essay in Section B."
+                 + (" Use clean copies of the prescribed poetry texts." if paper["paper_code"] == "1" else ""))
+
+
 def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
     review = reviews().get(paper["paper_id"])
     if not review:
@@ -231,3 +254,5 @@ def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
                      choice_note="Answer each chosen application in full.")
     elif questions[0]["spec_code"] == "A680QS":
         media(review, paper, questions)
+    elif questions[0]["spec_code"] == "A720QS":
+        literature(review, paper, questions)

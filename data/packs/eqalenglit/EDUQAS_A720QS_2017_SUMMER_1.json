@@ -46,7 +46,93 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/english-literature-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/s17-a720u10-1.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/3gwl2gax/eduqas-a-level-english-literature-report-summer-2017.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/3gwl2gax/eduqas-a-level-english-literature-report-summer-2017.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q01_P01",
+            "EDUQAS_A720QS_2017_SUMMER_1_Q01_P02"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q02_P03",
+            "EDUQAS_A720QS_2017_SUMMER_1_Q02_P04"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q03_P05",
+            "EDUQAS_A720QS_2017_SUMMER_1_Q03_P06"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q04_P07",
+            "EDUQAS_A720QS_2017_SUMMER_1_Q04_P08"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q05_P09",
+            "EDUQAS_A720QS_2017_SUMMER_1_Q05_P10"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q06_P11"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q07_P12"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q08_P13"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q09_P14"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q10_P15"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q11_P16"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q12_P17"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q13_P18"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q14_P19"
+          ],
+          [
+            "EDUQAS_A720QS_2017_SUMMER_1_Q15_P20"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_option_labels": [
+        [
+          "1 · Chaucer: The Merchant’s Prologue and Tale",
+          "2 · Donne: selected poems",
+          "3 · Milton: Paradise Lost Book IX",
+          "4 · Keats: selected poems",
+          "5 · Christina Rossetti: selected poems"
+        ],
+        [
+          "6 · Hardy and Eliot",
+          "7 · Hardy and Eliot",
+          "8 · Lawrence and Clarke",
+          "9 · Lawrence and Clarke",
+          "10 · Hughes and Plath",
+          "11 · Hughes and Plath",
+          "12 · Larkin and Duffy",
+          "13 · Larkin and Duffy",
+          "14 · Heaney and Sheers",
+          "15 · Heaney and Sheers"
+        ]
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one set text",
+        "Section B · Choose one comparison"
+      ],
+      "choice_note": "Answer both parts in Section A and one essay in Section B. Use clean copies of the prescribed poetry texts."
     }
   ],
   "questions": [
@@ -88,7 +174,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -118,9 +206,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.3734,
+              0.93,
+              0.399431
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 4,
+        "end": 4
       }
     },
     {
@@ -161,7 +276,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -200,9 +317,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.3734,
+              0.93,
+              0.399431
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 5,
+        "end": 6
       }
     },
     {
@@ -243,7 +387,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -273,9 +419,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.587223,
+              0.93,
+              0.613253
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 7,
+        "end": 7
       }
     },
     {
@@ -316,7 +489,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -355,9 +530,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.587223,
+              0.93,
+              0.613253
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 8,
+        "end": 9
       }
     },
     {
@@ -398,7 +600,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -428,9 +632,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.772535,
+              0.93,
+              0.798566
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
@@ -471,7 +702,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -510,9 +743,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.772535,
+              0.93,
+              0.798566
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 11,
+        "end": 12
       }
     },
     {
@@ -553,7 +813,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -583,9 +845,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.138202,
+              0.93,
+              0.164233
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Keats: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 13,
+        "end": 13
       }
     },
     {
@@ -626,7 +915,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -665,9 +956,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.138202,
+              0.93,
+              0.164233
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Keats: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 14,
+        "end": 15
       }
     },
     {
@@ -708,7 +1026,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -738,9 +1058,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.323515,
+              0.93,
+              0.349546
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 16,
+        "end": 16
       }
     },
     {
@@ -781,7 +1128,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -816,49 +1165,40 @@
               0.920328,
               0.669589
             ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.060453,
-              0.054625,
-              0.920235,
-              0.902587
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.042772,
-              0.075699,
-              0.651079,
-              0.915444
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.060459,
-              0.081448,
-              0.920328,
-              0.585258
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.060459,
-              0.088861,
-              0.920328,
-              0.289683
-            ]
           }
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335291
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.323515,
+              0.93,
+              0.349546
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 17,
+        "end": 18
       }
     },
     {
@@ -885,7 +1225,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_LARKIN_DUFFY"
+        "EDUQAS_A720QS_C1B_POST_HARDY_ELIOT"
       ],
       "crossover_spec_points": [],
       "preview_text": "“So often poetry involves an expression of disappointment with the way things are.” In the light of this comment, explore connections between the ways in which ",
@@ -899,7 +1239,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "6",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -947,9 +1289,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.19
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409044,
+              0.93,
+              0.491427
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 22,
+        "end": 24
       }
     },
     {
@@ -976,7 +1345,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_HEANEY_SHEERS"
+        "EDUQAS_A720QS_C1B_POST_HARDY_ELIOT"
       ],
       "crossover_spec_points": [],
       "preview_text": "“The use of different voices in poems allows the reader a richer insight into the poet’s world.” In the light of this comment, explore connections between the w",
@@ -990,7 +1359,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1047,9 +1418,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.28
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409044,
+              0.93,
+              0.491427
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 25,
+        "end": 28
       }
     },
     {
@@ -1076,7 +1474,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_LARKIN_DUFFY"
+        "EDUQAS_A720QS_C1B_POST_LAWRENCE_CLARKE"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Their close observation of the animal world also provides an opportunity to study mankind.” In the light of this comment, what connections have you found betwe",
@@ -1090,7 +1488,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "8",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1138,9 +1538,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.16
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.178488
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Lawrence and Clarke",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 28,
+        "end": 30
       }
     },
     {
@@ -1167,7 +1594,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_HEANEY_SHEERS"
+        "EDUQAS_A720QS_C1B_POST_LAWRENCE_CLARKE"
       ],
       "crossover_spec_points": [],
       "preview_text": "“The poet’s vision gives special significance to everyday objects and events.” In the light of this comment, explore connections between the ways in which Lawre",
@@ -1181,7 +1608,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1238,9 +1667,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.24
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.178488
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Lawrence and Clarke",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 31,
+        "end": 34
       }
     },
     {
@@ -1267,7 +1723,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_HEANEY_SHEERS"
+        "EDUQAS_A720QS_C1B_POST_HUGHES_PLATH"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Their poetry uncovers both beauty and terror in the domestic details of twentieth-century life.” In the light of this comment, what connections have you found ",
@@ -1281,7 +1737,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1329,9 +1787,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.19
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.466063,
+              0.93,
+              0.534858
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 34,
+        "end": 36
       }
     },
     {
@@ -1358,7 +1843,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_LARKIN_DUFFY"
+        "EDUQAS_A720QS_C1B_POST_HUGHES_PLATH"
       ],
       "crossover_spec_points": [],
       "preview_text": "“An uncompromising willingness to confront the pain of experience.” In the light of this comment, what connections have you found between the ways in which Hugh",
@@ -1372,7 +1857,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "11",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1429,9 +1916,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.18
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.466063,
+              0.93,
+              0.534858
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 37,
+        "end": 40
       }
     },
     {
@@ -1472,7 +1986,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "12",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1520,9 +2036,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.164233
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 40,
+        "end": 42
       }
     },
     {
@@ -1563,7 +2106,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "13",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1620,9 +2165,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.164233
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 43,
+        "end": 46
       }
     },
     {
@@ -1663,7 +2235,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "14",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1711,9 +2285,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.437553,
+              0.93,
+              0.492094
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 46,
+        "end": 48
       }
     },
     {
@@ -1754,7 +2355,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "15",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2017_SUMMER_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1798,22 +2401,40 @@
               0.920328,
               0.695823
             ]
-          },
-          {
-            "page": 52,
-            "bbox": [
-              0.042772,
-              0.07852,
-              0.651079,
-              0.906422
-            ]
           }
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.3638
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.437553,
+              0.93,
+              0.492094
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s17-english-literature---a720u10-1-eduqas-gce-1-ms.pdf#page=52"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 52,
+        "indicative": 49,
+        "end": 51
       }
     }
   ],

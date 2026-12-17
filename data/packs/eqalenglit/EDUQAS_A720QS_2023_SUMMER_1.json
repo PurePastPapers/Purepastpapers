@@ -46,7 +46,93 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/english-literature-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/yp4b13os/eduqas-a-level-english-lit-report-s23-e.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/yp4b13os/eduqas-a-level-english-lit-report-s23-e.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q01_P01",
+            "EDUQAS_A720QS_2023_SUMMER_1_Q01_P02"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q02_P03",
+            "EDUQAS_A720QS_2023_SUMMER_1_Q02_P04"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q03_P05",
+            "EDUQAS_A720QS_2023_SUMMER_1_Q03_P06"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q04_P07",
+            "EDUQAS_A720QS_2023_SUMMER_1_Q04_P08"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q05_P09",
+            "EDUQAS_A720QS_2023_SUMMER_1_Q05_P10"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q06_P11"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q07_P12"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q08_P13"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q09_P14"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q10_P15"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q11_P16"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q12_P17"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q13_P18"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q14_P19"
+          ],
+          [
+            "EDUQAS_A720QS_2023_SUMMER_1_Q15_P20"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_option_labels": [
+        [
+          "1 · Chaucer: The Merchant’s Prologue and Tale",
+          "2 · Donne: selected poems",
+          "3 · Milton: Paradise Lost Book IX",
+          "4 · Blake: Songs of Innocence and of Experience",
+          "5 · Christina Rossetti: selected poems"
+        ],
+        [
+          "6 · Hardy and Eliot",
+          "7 · Hardy and Eliot",
+          "8 · Yeats and Abse",
+          "9 · Yeats and Abse",
+          "10 · Hughes and Plath",
+          "11 · Hughes and Plath",
+          "12 · Larkin and Duffy",
+          "13 · Larkin and Duffy",
+          "14 · Heaney and Sheers",
+          "15 · Heaney and Sheers"
+        ]
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one set text",
+        "Section B · Choose one comparison"
+      ],
+      "choice_note": "Answer both parts in Section A and one essay in Section B. Use clean copies of the prescribed poetry texts."
     }
   ],
   "questions": [
@@ -88,7 +174,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -118,9 +206,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.373385,
+              0.93,
+              0.399416
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=18"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 18,
+        "indicative": 8,
+        "end": 8
       }
     },
     {
@@ -161,7 +276,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -209,9 +326,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.373385,
+              0.93,
+              0.399416
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 8,
+        "end": 10
       }
     },
     {
@@ -252,7 +396,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -282,9 +428,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.572936,
+              0.93,
+              0.598967
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=18"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 18,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
@@ -325,7 +498,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -373,9 +548,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.572936,
+              0.93,
+              0.598967
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 10,
+        "end": 12
       }
     },
     {
@@ -416,7 +618,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -446,9 +650,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.758233,
+              0.93,
+              0.784264
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=18"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 18,
+        "indicative": 12,
+        "end": 12
       }
     },
     {
@@ -489,7 +720,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -537,9 +770,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.758233,
+              0.93,
+              0.784264
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 12,
+        "end": 14
       }
     },
     {
@@ -580,7 +840,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -610,9 +872,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.1382,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=18"
+      },
+      "section": "Section A",
+      "study_option": "Blake: Songs of Innocence and of Experience",
+      "scheme_pdf_pages": {
+        "grid": 18,
+        "indicative": 14,
+        "end": 14
       }
     },
     {
@@ -653,7 +942,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -701,9 +992,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.1382,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Blake: Songs of Innocence and of Experience",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 14,
+        "end": 16
       }
     },
     {
@@ -744,7 +1062,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -774,9 +1094,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.309243,
+              0.93,
+              0.335274
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=18"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 18,
+        "indicative": 16,
+        "end": 16
       }
     },
     {
@@ -817,7 +1164,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -852,76 +1201,40 @@
               0.920513,
               0.271
             ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.081535,
-              0.920513,
-              0.906594
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.042759,
-              0.115343,
-              0.650893,
-              0.865887
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.042759,
-              0.120918,
-              0.650893,
-              0.822247
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.060472,
-              0.081535,
-              0.920513,
-              0.662873
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.060472,
-              0.081535,
-              0.920513,
-              0.76803
-            ]
-          },
-          {
-            "page": 23,
-            "bbox": [
-              0.060472,
-              0.085477,
-              0.920513,
-              0.885286
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.060472,
-              0.081535,
-              0.920513,
-              0.309269
-            ]
           }
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.309243,
+              0.93,
+              0.335274
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=19"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 19,
+        "indicative": 16,
+        "end": 17
       }
     },
     {
@@ -948,7 +1261,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HARDY_ELIOT"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Above all else, poets understand the power and importance of detailed observation.” In the light of this comment and with close reference to relevant contexts,",
@@ -962,7 +1275,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "6",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1010,9 +1325,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.25
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409019,
+              0.93,
+              0.491398
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 24,
+        "end": 26
       }
     },
     {
@@ -1039,7 +1381,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HARDY_ELIOT"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Both poets seem preoccupied by the challenges of change.” In the light of this comment and with close reference to relevant contexts, examine connections betwe",
@@ -1053,7 +1395,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1101,9 +1445,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.34
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409019,
+              0.93,
+              0.491398
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 27,
+        "end": 29
       }
     },
     {
@@ -1144,7 +1515,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "8",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1183,9 +1556,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.192738
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Yeats and Abse",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 29,
+        "end": 30
       }
     },
     {
@@ -1226,7 +1626,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1274,9 +1676,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.192738
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Yeats and Abse",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 31,
+        "end": 33
       }
     },
     {
@@ -1303,7 +1732,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HUGHES_PLATH"
       ],
       "crossover_spec_points": [],
       "preview_text": "“In both poets’ work the forces of nature seem hostile and comfortless.” In the light of this view and with close reference to relevant contexts, examine connec",
@@ -1317,7 +1746,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1356,9 +1787,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.28
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.466034,
+              0.93,
+              0.534825
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 33,
+        "end": 34
       }
     },
     {
@@ -1385,7 +1843,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HUGHES_PLATH"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Whatever the choice of subject matter, poets themselves are the primary focus of their own work.” In the light of this comment and with close reference to rele",
@@ -1399,7 +1857,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "11",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1447,9 +1907,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.21
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.466034,
+              0.93,
+              0.534825
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 35,
+        "end": 37
       }
     },
     {
@@ -1476,7 +1963,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_LARKIN_DUFFY"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Exploration of the past shapes our understanding of the present.” In the light of this comment and with close reference to relevant contexts, examine connectio",
@@ -1490,7 +1977,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "12",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1529,9 +2018,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.23
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109455,
+              0.93,
+              0.163993
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 37,
+        "end": 38
       }
     },
     {
@@ -1558,7 +2074,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_LARKIN_DUFFY"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Rigorously honest but lacking compassion.” In the light of this comment and with close reference to relevant contexts, examine connections between the ways in ",
@@ -1572,7 +2088,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "13",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1620,9 +2138,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.28
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109455,
+              0.93,
+              0.163993
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 39,
+        "end": 41
       }
     },
     {
@@ -1649,7 +2194,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HEANEY_SHEERS"
       ],
       "crossover_spec_points": [],
       "preview_text": "“An honest observation and celebration of real life.” In the light of this comment and with close reference to relevant contexts, examine connections between th",
@@ -1663,7 +2208,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "14",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1702,9 +2249,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.2
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.437289,
+              0.93,
+              0.491827
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 41,
+        "end": 42
       }
     },
     {
@@ -1731,7 +2305,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HEANEY_SHEERS"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Rather than nature, the exploration of relationships is at the heart of their poetry.” In the light of this comment and with close reference to relevant contex",
@@ -1745,7 +2319,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "15",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2023_SUMMER_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1780,31 +2356,40 @@
               0.920513,
               0.719855
             ]
-          },
-          {
-            "page": 45,
-            "bbox": [
-              0.042759,
-              0.103215,
-              0.650893,
-              0.840489
-            ]
-          },
-          {
-            "page": 46,
-            "bbox": [
-              0.042759,
-              0.108856,
-              0.650893,
-              0.837365
-            ]
           }
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.25
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.437289,
+              0.93,
+              0.491827
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S23/s23-a720u10-1-ms.pdf#page=45"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 45,
+        "indicative": 43,
+        "end": 44
       }
     }
   ],

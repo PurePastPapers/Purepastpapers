@@ -46,7 +46,93 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/english-literature-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-8721-02.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/a5mfrepc/a-level-english-literature-examiners-report-autumn-2020.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/a5mfrepc/a-level-english-literature-examiners-report-autumn-2020.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q01_P01",
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q01_P02"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q02_P03",
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q02_P04"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q03_P05",
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q03_P06"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q04_P07",
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q04_P08"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q05_P09",
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q05_P10"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q06_P11"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q07_P12"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q08_P13"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q09_P14"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q10_P15"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q11_P16"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q12_P17"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q13_P18"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q14_P19"
+          ],
+          [
+            "EDUQAS_A720QS_2020_AUTUMN_2_Q15_P20"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_option_labels": [
+        [
+          "1 · King Lear",
+          "2 · Antony and Cleopatra",
+          "3 · Hamlet",
+          "4 · Henry IV Part 1",
+          "5 · The Tempest"
+        ],
+        [
+          "6 · Doctor Faustus and Enron",
+          "7 · Doctor Faustus and Enron",
+          "8 · The Duchess of Malfi and A Streetcar Named Desire",
+          "9 · The Duchess of Malfi and A Streetcar Named Desire",
+          "10 · The Revenger’s Tragedy and Loot",
+          "11 · The Revenger’s Tragedy and Loot",
+          "12 · Lady Windermere’s Fan and Betrayal",
+          "13 · Lady Windermere’s Fan and Betrayal",
+          "14 · Measure for Measure and Murmuring Judges",
+          "15 · Measure for Measure and Murmuring Judges"
+        ]
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one set text",
+        "Section B · Choose one comparison"
+      ],
+      "choice_note": "Answer both parts in Section A and one essay in Section B."
     }
   ],
   "questions": [
@@ -89,7 +175,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "1(i)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q01_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q01_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -120,9 +207,27 @@
         ],
         "difficulty_basis": "15 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=22"
+      },
+      "section": "Section A",
+      "study_option": "King Lear",
+      "scheme_pdf_pages": {
+        "grid": 22,
+        "indicative": 7,
+        "end": 7
       }
     },
     {
@@ -164,7 +269,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "1(ii)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q01_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q01_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -204,9 +310,27 @@
         ],
         "difficulty_basis": "45 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=23"
+      },
+      "section": "Section A",
+      "study_option": "King Lear",
+      "scheme_pdf_pages": {
+        "grid": 23,
+        "indicative": 8,
+        "end": 9
       }
     },
     {
@@ -248,7 +372,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "2(i)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q02_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q02_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -279,9 +404,27 @@
         ],
         "difficulty_basis": "15 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=22"
+      },
+      "section": "Section A",
+      "study_option": "Antony and Cleopatra",
+      "scheme_pdf_pages": {
+        "grid": 22,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
@@ -323,7 +466,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "2(ii)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q02_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q02_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -363,9 +507,27 @@
         ],
         "difficulty_basis": "45 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=23"
+      },
+      "section": "Section A",
+      "study_option": "Antony and Cleopatra",
+      "scheme_pdf_pages": {
+        "grid": 23,
+        "indicative": 11,
+        "end": 12
       }
     },
     {
@@ -407,7 +569,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "3(i)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q03_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q03_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -438,9 +601,27 @@
         ],
         "difficulty_basis": "15 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=22"
+      },
+      "section": "Section A",
+      "study_option": "Hamlet",
+      "scheme_pdf_pages": {
+        "grid": 22,
+        "indicative": 13,
+        "end": 13
       }
     },
     {
@@ -482,7 +663,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "3(ii)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q03_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q03_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -522,9 +704,27 @@
         ],
         "difficulty_basis": "45 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=23"
+      },
+      "section": "Section A",
+      "study_option": "Hamlet",
+      "scheme_pdf_pages": {
+        "grid": 23,
+        "indicative": 14,
+        "end": 15
       }
     },
     {
@@ -566,7 +766,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "4(i)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q04_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q04_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -597,9 +798,27 @@
         ],
         "difficulty_basis": "15 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=22"
+      },
+      "section": "Section A",
+      "study_option": "Henry IV Part 1",
+      "scheme_pdf_pages": {
+        "grid": 22,
+        "indicative": 16,
+        "end": 16
       }
     },
     {
@@ -641,7 +860,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "4(ii)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q04_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q04_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -681,9 +901,27 @@
         ],
         "difficulty_basis": "45 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=23"
+      },
+      "section": "Section A",
+      "study_option": "Henry IV Part 1",
+      "scheme_pdf_pages": {
+        "grid": 23,
+        "indicative": 17,
+        "end": 18
       }
     },
     {
@@ -725,7 +963,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "5(i)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q05_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q05_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -756,9 +995,27 @@
         ],
         "difficulty_basis": "15 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=22"
+      },
+      "section": "Section A",
+      "study_option": "The Tempest",
+      "scheme_pdf_pages": {
+        "grid": 22,
+        "indicative": 19,
+        "end": 19
       }
     },
     {
@@ -800,7 +1057,8 @@
       "scheme_scope": "part",
       "scheme_question_number": "5(ii)",
       "context": {
-        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q05_stem.webp"
+        "stem_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/Q05_stem.webp",
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/shakespeare_lead.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -836,49 +1094,31 @@
               0.920328,
               0.704044
             ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.060459,
-              0.075169,
-              0.920328,
-              0.862513
-            ]
-          },
-          {
-            "page": 23,
-            "bbox": [
-              0.042756,
-              0.079205,
-              0.650847,
-              0.902928
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.060459,
-              0.083724,
-              0.920328,
-              0.544349
-            ]
-          },
-          {
-            "page": 25,
-            "bbox": [
-              0.060459,
-              0.087716,
-              0.920328,
-              0.18273
-            ]
           }
         ],
         "difficulty_basis": "45 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.292513
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=23"
+      },
+      "section": "Section A",
+      "study_option": "The Tempest",
+      "scheme_pdf_pages": {
+        "grid": 23,
+        "indicative": 20,
+        "end": 21
       }
     },
     {
@@ -919,7 +1159,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "6",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -967,9 +1209,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.309243,
+              0.93,
+              0.349528
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "Doctor Faustus and Enron",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 25,
+        "end": 27
       }
     },
     {
@@ -1010,7 +1279,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1067,9 +1338,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.309243,
+              0.93,
+              0.349528
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "Doctor Faustus and Enron",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 28,
+        "end": 31
       }
     },
     {
@@ -1110,7 +1408,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "8",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1158,9 +1458,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.565809,
+              0.93,
+              0.606094
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "The Duchess of Malfi and A Streetcar Named Desire",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 31,
+        "end": 33
       }
     },
     {
@@ -1201,7 +1528,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1258,9 +1587,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.565809,
+              0.93,
+              0.606094
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "The Duchess of Malfi and A Streetcar Named Desire",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 34,
+        "end": 37
       }
     },
     {
@@ -1301,7 +1657,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1349,9 +1707,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.149977
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "The Revenger’s Tragedy and Loot",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 37,
+        "end": 39
       }
     },
     {
@@ -1392,7 +1777,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "11",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1449,9 +1836,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.149977
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "The Revenger’s Tragedy and Loot",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 40,
+        "end": 43
       }
     },
     {
@@ -1492,7 +1906,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "12",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1540,9 +1956,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.380512,
+              0.93,
+              0.420796
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "Lady Windermere’s Fan and Betrayal",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 43,
+        "end": 45
       }
     },
     {
@@ -1583,7 +2026,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "13",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1640,9 +2085,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.380512,
+              0.93,
+              0.420796
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "Lady Windermere’s Fan and Betrayal",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 46,
+        "end": 49
       }
     },
     {
@@ -1683,7 +2155,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "14",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1731,9 +2205,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.679838,
+              0.93,
+              0.720123
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "Measure for Measure and Murmuring Judges",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 49,
+        "end": 51
       }
     },
     {
@@ -1774,7 +2275,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "15",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2020_AUTUMN_2/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1818,22 +2321,40 @@
               0.920328,
               0.474432
             ]
-          },
-          {
-            "page": 55,
-            "bbox": [
-              0.042756,
-              0.078598,
-              0.650847,
-              0.877819
-            ]
           }
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.27826
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.679838,
+              0.93,
+              0.720123
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A720U20-1-ms.pdf#page=55"
+      },
+      "section": "Section B",
+      "study_option": "Measure for Measure and Murmuring Judges",
+      "scheme_pdf_pages": {
+        "grid": 55,
+        "indicative": 52,
+        "end": 54
       }
     }
   ],

@@ -50,7 +50,106 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/english-literature-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/Z22/z22-8721-01.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/kchjokz4/eduqas-a-level-english-literature-report-s22-e.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/kchjokz4/eduqas-a-level-english-literature-report-s22-e.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q01_P01",
+            "EDUQAS_A720QS_2022_SUMMER_1_Q01_P02"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q02_P03",
+            "EDUQAS_A720QS_2022_SUMMER_1_Q02_P04"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q03_P05",
+            "EDUQAS_A720QS_2022_SUMMER_1_Q03_P06"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q04_P07",
+            "EDUQAS_A720QS_2022_SUMMER_1_Q04_P08"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q05_P09",
+            "EDUQAS_A720QS_2022_SUMMER_1_Q05_P10"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q06_P11",
+            "EDUQAS_A720QS_2022_SUMMER_1_Q06_P12"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q07_P13"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q08_P14"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q09_P15"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q10_P16"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q11_P17"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q12_P18"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q13_P19"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q14_P20"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q15_P21"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q16_P22"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q17_P23"
+          ],
+          [
+            "EDUQAS_A720QS_2022_SUMMER_1_Q18_P24"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_option_labels": [
+        [
+          "1 · Chaucer: The Merchant’s Prologue and Tale",
+          "2 · Donne: selected poems",
+          "3 · Milton: Paradise Lost Book IX",
+          "4 · Blake: Songs of Innocence and of Experience",
+          "5 · Keats: selected poems (resit only)",
+          "6 · Christina Rossetti: selected poems"
+        ],
+        [
+          "7 · Hardy and Eliot",
+          "8 · Hardy and Eliot",
+          "9 · Yeats and Abse",
+          "10 · Yeats and Abse",
+          "11 · Lawrence and Clarke (resit only)",
+          "12 · Lawrence and Clarke (resit only)",
+          "13 · Hughes and Plath",
+          "14 · Hughes and Plath",
+          "15 · Larkin and Duffy",
+          "16 · Larkin and Duffy",
+          "17 · Heaney and Sheers",
+          "18 · Heaney and Sheers"
+        ]
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one set text",
+        "Section B · Choose one comparison"
+      ],
+      "choice_note": "Answer both parts in Section A and one essay in Section B. Use clean copies of the prescribed poetry texts."
     }
   ],
   "questions": [
@@ -92,7 +191,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -122,9 +223,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.373385,
+              0.93,
+              0.399416
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 8,
+        "end": 8
       }
     },
     {
@@ -165,7 +293,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -213,9 +343,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.373385,
+              0.93,
+              0.399416
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=21"
+      },
+      "section": "Section A",
+      "study_option": "Chaucer: The Merchant’s Prologue and Tale",
+      "scheme_pdf_pages": {
+        "grid": 21,
+        "indicative": 8,
+        "end": 10
       }
     },
     {
@@ -256,7 +413,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -286,9 +445,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.558682,
+              0.93,
+              0.584713
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
@@ -329,7 +515,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -368,9 +556,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.558682,
+              0.93,
+              0.584713
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=21"
+      },
+      "section": "Section A",
+      "study_option": "Donne: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 21,
+        "indicative": 11,
+        "end": 12
       }
     },
     {
@@ -411,7 +626,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -441,9 +658,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.758233,
+              0.93,
+              0.784264
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 12,
+        "end": 12
       }
     },
     {
@@ -484,7 +728,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -523,9 +769,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.758233,
+              0.93,
+              0.784264
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=21"
+      },
+      "section": "Section A",
+      "study_option": "Milton: Paradise Lost Book IX",
+      "scheme_pdf_pages": {
+        "grid": 21,
+        "indicative": 13,
+        "end": 14
       }
     },
     {
@@ -566,7 +839,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -596,9 +871,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.1382,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Blake: Songs of Innocence and of Experience",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 14,
+        "end": 14
       }
     },
     {
@@ -639,7 +941,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -678,9 +982,36 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.1382,
+              0.93,
+              0.164231
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=21"
+      },
+      "section": "Section A",
+      "study_option": "Blake: Songs of Innocence and of Experience",
+      "scheme_pdf_pages": {
+        "grid": 21,
+        "indicative": 15,
+        "end": 16
       }
     },
     {
@@ -721,7 +1052,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -751,9 +1084,37 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.323471,
+              0.93,
+              0.363782
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Keats: selected poems",
+      "resit_only": true,
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 16,
+        "end": 16
       }
     },
     {
@@ -794,7 +1155,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -833,9 +1196,37 @@
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.323471,
+              0.93,
+              0.363782
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=21"
+      },
+      "section": "Section A",
+      "study_option": "Keats: selected poems",
+      "resit_only": true,
+      "scheme_pdf_pages": {
+        "grid": 21,
+        "indicative": 17,
+        "end": 18
       }
     },
     {
@@ -876,7 +1267,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "6(i)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -906,9 +1299,36 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.64
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.537302,
+              0.93,
+              0.563333
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=20"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 20,
+        "indicative": 18,
+        "end": 18
       }
     },
     {
@@ -949,7 +1369,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "6(ii)",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -975,76 +1397,40 @@
               0.920513,
               0.732682
             ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.060472,
-              0.081535,
-              0.920513,
-              0.892911
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.042759,
-              0.115343,
-              0.650893,
-              0.865887
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.042759,
-              0.120918,
-              0.650893,
-              0.822247
-            ]
-          },
-          {
-            "page": 23,
-            "bbox": [
-              0.060472,
-              0.081535,
-              0.920513,
-              0.662873
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.060472,
-              0.081535,
-              0.920513,
-              0.76803
-            ]
-          },
-          {
-            "page": 25,
-            "bbox": [
-              0.060472,
-              0.085477,
-              0.920513,
-              0.885286
-            ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.060472,
-              0.092652,
-              0.920513,
-              0.264229
-            ]
           }
         ],
         "difficulty_basis": "40 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.68
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.335274
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.537302,
+              0.93,
+              0.563333
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=21"
+      },
+      "section": "Section A",
+      "study_option": "Christina Rossetti: selected poems",
+      "scheme_pdf_pages": {
+        "grid": 21,
+        "indicative": 19,
+        "end": 19
       }
     },
     {
@@ -1071,7 +1457,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HARDY_ELIOT"
       ],
       "crossover_spec_points": [],
       "preview_text": "“In their presentations of human relationships, we find either distress or distaste rather than celebration.” In the light of this comment and with close refere",
@@ -1085,7 +1471,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1124,9 +1512,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.2
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409019,
+              0.93,
+              0.491398
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 26,
+        "end": 27
       }
     },
     {
@@ -1153,7 +1568,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HARDY_ELIOT"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Life is neither coherent nor orderly and poetry provides an ideal way of exploring our untidy lives.” In the light of this comment and with close reference to ",
@@ -1167,7 +1582,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "8",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set7_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1215,9 +1632,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.19
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.409019,
+              0.93,
+              0.491398
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Hardy and Eliot",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 28,
+        "end": 30
       }
     },
     {
@@ -1258,7 +1702,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1306,9 +1752,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.2
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.192738
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Yeats and Abse",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 30,
+        "end": 32
       }
     },
     {
@@ -1349,7 +1822,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set8_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1397,9 +1872,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.192738
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Yeats and Abse",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 33,
+        "end": 35
       }
     },
     {
@@ -1426,7 +1928,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_LAWRENCE_CLARKE"
       ],
       "crossover_spec_points": [],
       "preview_text": "“Writers are always influenced by past events.” In the light of this comment and with close reference to relevant contexts, explore connections between the ways",
@@ -1440,7 +1942,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "11",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1479,9 +1983,37 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.21
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.480261,
+              0.93,
+              0.563333
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Lawrence and Clarke",
+      "resit_only": true,
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 35,
+        "end": 36
       }
     },
     {
@@ -1522,7 +2054,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "12",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set9_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1570,9 +2104,37 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.480261,
+              0.93,
+              0.563333
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Lawrence and Clarke",
+      "resit_only": true,
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 37,
+        "end": 39
       }
     },
     {
@@ -1613,7 +2175,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "13",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1652,9 +2216,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109455,
+              0.93,
+              0.178247
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 39,
+        "end": 40
       }
     },
     {
@@ -1695,7 +2286,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "14",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set10_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1743,9 +2336,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.109455,
+              0.93,
+              0.178247
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Hughes and Plath",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 41,
+        "end": 43
       }
     },
     {
@@ -1772,7 +2392,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_LARKIN_DUFFY"
       ],
       "crossover_spec_points": [],
       "preview_text": "“While both poets seem preoccupied by relationships, neither seems to believe in love.” In the light of this comment and with close reference to relevant contex",
@@ -1786,7 +2406,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "15",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set11_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1825,9 +2447,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.34
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.465796,
+              0.93,
+              0.520335
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 43,
+        "end": 44
       }
     },
     {
@@ -1854,7 +2503,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_LARKIN_DUFFY"
       ],
       "crossover_spec_points": [],
       "preview_text": "“So many of the poems feature those who seem to have been either betrayed or let down.” In the light of this comment and with close reference to relevant contex",
@@ -1868,7 +2517,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "16",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set11_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1916,9 +2567,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.25
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.465796,
+              0.93,
+              0.520335
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Larkin and Duffy",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 45,
+        "end": 47
       }
     },
     {
@@ -1945,7 +2623,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HEANEY_SHEERS"
       ],
       "crossover_spec_points": [],
       "preview_text": "“The primary appeal of both poets is to a reader’s senses.” In the light of this comment and with close reference to relevant contexts, how far would you agree ",
@@ -1959,7 +2637,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "17",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set12_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1998,9 +2678,36 @@
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.26
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109455,
+              0.93,
+              0.163993
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 47,
+        "end": 48
       }
     },
     {
@@ -2027,7 +2734,7 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A720QS_C1B_POST_YEATS_ABSE"
+        "EDUQAS_A720QS_C1B_POST_HEANEY_SHEERS"
       ],
       "crossover_spec_points": [],
       "preview_text": "“The poet’s genius is to transform the humble into the sublime.” In the light of this comment and with close reference to relevant contexts, explore connections",
@@ -2041,7 +2748,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "18",
-      "context": {},
+      "context": {
+        "lead_in_image_url": "assets/eqalenglit/EDUQAS_A720QS_2022_SUMMER_1/set12_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -2076,31 +2785,40 @@
               0.920513,
               0.719855
             ]
-          },
-          {
-            "page": 51,
-            "bbox": [
-              0.042759,
-              0.078522,
-              0.650893,
-              0.873749
-            ]
-          },
-          {
-            "page": 52,
-            "bbox": [
-              0.042759,
-              0.08413,
-              0.650893,
-              0.870624
-            ]
           }
         ],
         "difficulty_basis": "60 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.28
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "lead_in_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.109692,
+              0.93,
+              0.363782
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.109455,
+              0.93,
+              0.163993
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S22/s22-A720U10-1-ms.pdf#page=51"
+      },
+      "section": "Section B",
+      "study_option": "Heaney and Sheers",
+      "scheme_pdf_pages": {
+        "grid": 51,
+        "indicative": 49,
+        "end": 50
       }
     }
   ],
