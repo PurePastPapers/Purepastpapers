@@ -243,6 +243,12 @@ def find_schemes(pdf, units, skip=()):
             if not candidates:
                 continue
             target = candidates[0]
+            # A lone number in the answer column can be a denominator
+            # (J560/01 November 2023, Q3). It must not advance over
+            # intervening rows. Keep indented subpart labels and the
+            # expected next row in layouts with a wider number column.
+            if m[1] and not label and r.words[0][0] >= 115 and target != order[pointer]:
+                continue
             pointer = order.index(target, pointer) + 1
             anchors.append((index, r.y - 3, target))
             current = ref if ref == target else target
@@ -447,7 +453,7 @@ def build_pack(code, paper, row, sources):
     if held:
         pack_paper.update(coverage_status='partial', available_marks=available)
     written_recoveries.finalise(pack_paper, questions, held)
-    if code in ('J204', 'J383', 'J384', 'J560'):
+    if code in ('J204', 'J205', 'J383', 'J384', 'J560', '6993'):
         from tools.boards.common import table_rows
         table_rows.apply(code.lower(), pid, questions, crops, qpath, mpath)
     entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)

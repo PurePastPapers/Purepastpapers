@@ -429,4 +429,16 @@ def repair_prompt_geometry(units, pdf):
                                    for w in pg.get_text('words')):
                             continue
                     revised.append(fragment)
-        unit['context_regions'] = revised
+        # Both the parent prefix and a bridge to the first roman numeral
+        # can capture the same lines. Preserve the wider vertical range,
+        # including a diagram above the final line, just once.
+        distinct = []
+        for area in revised:
+            if distinct and area['page'] == distinct[-1]['page']:
+                previous = distinct[-1]['bbox']
+                left, top, right, bottom = area['bbox']
+                if (left, right, bottom) == (previous[0], previous[2], previous[3]):
+                    previous[1] = min(previous[1], top)
+                    continue
+            distinct.append(area)
+        unit['context_regions'] = distinct

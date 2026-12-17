@@ -738,3 +738,27 @@ test('GCSE Business keeps real carried answers and drops empty strips and the fo
   assert.ok(closing.bbox[3] > 146 && closing.bbox[3] < 147);
   assert.ok(rows('2024_JUNE_01_Q17_U03').at(-1).bbox[3]>532);
 });
+
+test('OCR diagrams extend past the last word without swallowing the next part or repeating the same stem', () => {
+  const find = (bank,id) => paper(bank,id.split('_Q')[0]).find(q=>q.question_id===id);
+  for (const [bank,id,page,lo,hi,next] of [
+    ['ocrgcsemaths','OCR_J560_2020_NOVEMBER_02_Q05_U03',4,329,420,432.5],
+    ['ocrgcsemaths','OCR_J560_2021_NOVEMBER_01_Q01_U02',2,309,438,461.5],
+    ['ocrgcsemaths','OCR_J560_2024_JUNE_01_Q03_U03',3,406,595,614],
+    ['ocrgcsegeogb','OCR_J384_2024_JUNE_01_Q03_U04',9,152,448,461],
+    ['ocrgcsegeogb','OCR_J384_2025_JUNE_01_Q01_U01',2,154,313,336],
+  ]) {
+    const q = find(bank,id);
+    const context = q.provenance.context_regions;
+    assert.ok(q.context.stem_image_url,id);
+    assert.equal(context.length,1,id);
+    assert.ok(covers(context,page,lo,hi),id);
+    assert.ok(context[0].bbox[3] <= next,id);
+  }
+  const id = 'OCR_J560_2017_NOVEMBER_03_Q07_U02';
+  const q = find('ocrgcsemaths',id);
+  assert.deepEqual(q.provenance.context_regions.map(r=>r.page),[6,7]);
+  assert.ok(!q.depends_on_question_ids?.length);
+  const gradient = find('ocrgcsemaths','OCR_J560_2022_NOVEMBER_03_Q16_U02');
+  assert.deepEqual(gradient.depends_on_question_ids,['OCR_J560_2022_NOVEMBER_03_Q16_U01']);
+});

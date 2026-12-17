@@ -112,6 +112,10 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
                 continue
             areas = spec[role]
             container = 'context' if role == 'c' else 'content'
+            if role == 'c' and not q['context'].get(field):
+                # A text-only extraction can miss a purely graphical stem.
+                # Allocate the same name the native OCR importer would use.
+                q['context'][field] = prefix + key + '_context.webp'
             url = q[container][field]
             if not url.startswith(prefix) or any(
                 other is not q and other.get(container, {}).get(field) == url
