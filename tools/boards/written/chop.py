@@ -19,6 +19,9 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.boards.common.packs import ROOT, write_json, write_pack
+from tools.boards.common import reviewed_regions
+
+FIGURE_REVIEW = json.loads(Path(__file__).with_name('geography-figures.json').read_bytes())
 
 SUBJECTS = {
     'EDX_GCSE_GEOG_1GA0': ('edxgcsegeoga', 'pearson', 'Humanities (Essay)'),
@@ -253,13 +256,12 @@ def content(body):
     return [l for l in body if not DOTS.match(l.text) and not NOISE.match(l.text)]
 
 
-_FIGS = {}
-
-
-def figure_rects(page):
+def figure_rects(page, cache=None):
     """Clusters of vector drawing (maps, graphs, diagrams), ignoring rules, boxes and page borders."""
-    key = (id(page.parent), page.number)
-    if key not in _FIGS:
+    # A document's numeric object ID can be reused when the next paper
+    # opens. Never borrow a map or graph from the same page of another PDF.
+    figures = {} if cache is None else cache
+    if page.number not in figures:
         w, h = page.rect.width, page.rect.height
         paths = [d for d in page.get_drawings()
                  if d['rect'].height > 2.5 and d['rect'].width > 2.5 and d['rect'].width < w * .8 and d['rect'].height < h * .6
@@ -269,11 +271,11 @@ def figure_rects(page):
         except Exception:  # noqa: BLE001
             rects = [d['rect'] for d in paths]
         rects += [fitz.Rect(i['bbox']) for i in page.get_image_info() if fitz.Rect(i['bbox']).get_area() > 900]
-        _FIGS[key] = [r for r in rects if r.height > 30 and r.width > 30 and r.width < w * .85]
-    return _FIGS[key]
+        figures[page.number] = [r for r in rects if r.height > 30 and r.width > 30 and r.width < w * .85]
+    return figures[page.number]
 
 
-def regions(doc, body, *, pad=4, figures_on=True):
+def regions(doc, body, *, pad=4, figures_on=True, cache=None):
     """One region per page per vertical band of content (big empty gaps split bands)."""
     out = []
     pages = sorted({l.page for l in body})
@@ -282,7 +284,7 @@ def regions(doc, body, *, pad=4, figures_on=True):
         w, h = page.rect.width, page.rect.height
         ls = sorted((l for l in body if l.page == p), key=lambda l: l.y0)
         bands, cur = [], [ls[0].y0, ls[0].y1]
-        figures = figure_rects(page) if figures_on else []
+        figures = figure_rects(page, cache) if figures_on else []
         for l in ls[1:]:
             gap = (cur[1], l.y0)
             if gap[1] - gap[0] > 40 and not any(f.y1 > gap[0] + 5 and f.y0 < gap[1] - 5 for f in figures):
@@ -394,7 +396,7 @@ def build_paper(paper, board, slug, category, cache, report):
     msegs = dict(segments(ma, mlines, len(ms)))
     qsegs = segments(qa, qlines, len(qp))
     totals = {int(m[1]): int(m[2]) for l in qlines for m in [re.match(r'^\(Total for Question (\d+) = (\d+) marks?\)', l.text)] if m}
-    stems = {}
+    stems, figures = {}, {}
     questions, assets, skipped = [], {}, []
     for key, body in qsegs:
         has_parts = isinstance(key, tuple) and not key[1] and any(k == (key[0], p) for k, _ in qa for p in 'abcdefgh')
@@ -410,7 +412,7 @@ def build_paper(paper, board, slug, category, cache, report):
             if last is not None:
                 kept, bottom = text[:last + 1], text[last]
                 for l in text[last + 1:]:
-                    figs = figure_rects(qp[l.page])
+                    figs = figure_rects(qp[l.page], figures)
                     bridged = any(f.y0 < l.y0 + 2 and f.y1 > bottom.y1 - 2 for f in figs)
                     if l.page != bottom.page or (l.y0 - bottom.y1 > 45 and not bridged) or re.match(r'^(?:EITHER|OR|Answer EITHER|Chosen question)', l.text):
                         break
@@ -444,7 +446,8 @@ def build_paper(paper, board, slug, category, cache, report):
             skipped.append((key, 'scheme entry over 6 pages')); continue
         code, qnum, part = name_of(board, key)
         stem = stems.get(key[0]) if isinstance(key, tuple) else None
-        q_regions = regions(qp, (stem or []) + text) if stem and key[1] == 'a' else regions(qp, text)
+        prompt_lines = (stem or []) + text if stem and key[1] == 'a' else text
+        q_regions = regions(qp, prompt_lines, cache=figures)
         try:
             prompt = render(qp, q_regions)
             scheme = render(ms, regions(ms, mbody, figures_on=False))
@@ -483,7 +486,7 @@ def build_paper(paper, board, slug, category, cache, report):
         if stem and key[1] != 'a':
             unit['context']['stem_image_url'] = f'assets/{slug}/{pid}/Q{int(qnum):02d}_stem.webp'
             if f'Q{int(qnum):02d}_stem.webp' not in assets:
-                assets[f'Q{int(qnum):02d}_stem.webp'] = render(qp, regions(qp, stem))
+                assets[f'Q{int(qnum):02d}_stem.webp'] = render(qp, regions(qp, stem, cache=figures))
         resources = [{'label': 'Official question paper', 'url': paper['full_paper_pdf_url']}]
         for field, label in (('resource_booklet_pdf_url', 'Resource booklet'), ('insert_pdf_url', 'Insert')):
             if paper.get(field):
@@ -492,6 +495,7 @@ def build_paper(paper, board, slug, category, cache, report):
         questions.append(unit)
         assets[f'Q{code}_prompt.webp'] = prompt
         assets[f'Q{code}_scheme.webp'] = scheme
+    reviewed_regions.apply(FIGURE_REVIEW, pid, questions, assets, qp, ms, render)
     report[pid] = {'units': len(questions), 'marks': sum(q['marks'] for q in questions),
                    'paper_marks': paper['total_marks'], 'skipped': [f'{k}: {why}' for k, why in skipped]}
     return questions, assets

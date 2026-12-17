@@ -1,0 +1,86 @@
+"""Replay source-checked part boundaries in a builder or against packed assets.
+
+A review is indexed by paper and stable part key. Both publisher digests and
+the part tariff must match. Areas are page numbers and the original builder's
+normalised coordinates. A new edition always needs a separate review.
+"""
+from base64 import b64encode
+from copy import deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import fitz
+
+from tools.boards.common.packs import ROOT, write_json
+
+
+def source_hashes(q):
+    v = q['provenance']
+    return (v.get('question_source_sha256') or v.get('question_paper_sha256'),
+            v.get('scheme_source_sha256') or v.get('mark_scheme_sha256'))
+
+
+def apply(review, pid, questions, assets, qp, ms, render):
+    """Keep the existing asset identities so earlier saved tests can resolve them."""
+    paper = review.get(pid)
+    if paper is None:
+        return
+    by_id = {q['question_id']: q for q in questions}
+    prefix = 'assets/' + paper['bank'] + '/' + pid + '/'
+    for key, spec in paper['units'].items():
+        uid = pid + '_' + key
+        q = by_id[uid]
+        pv = q['provenance']
+        if q['paper_id'] != pid or source_hashes(q) != (paper['qp'], paper['ms']):
+            raise ValueError(f'{uid}: source changed')
+        if q['marks'] != spec['marks']:
+            raise ValueError(f'{uid}: tariff changed')
+        for role, source, field, region_key in (
+            ('q', qp, 'question_image_url', 'source_regions' if 'source_regions' in pv else 'question_regions'),
+            ('s', ms, 'mark_scheme_image_url', 'part_scheme_regions' if pv.get('part_scheme_regions') else 'scheme_regions'),
+        ):
+            if role not in spec:
+                continue
+            areas = spec[role]
+            url = q['content'][field]
+            if not url.startswith(prefix) or any(
+                other is not q and other.get('content', {}).get(field) == url
+                and paper['units'].get(other['question_id'][len(pid)+1:], {}).get(role) != areas
+                for other in questions
+            ):
+                raise ValueError(f'{uid}: ambiguous asset {url}')
+            for area in areas:
+                left, top, right, bottom = area['bbox']
+                if not (1 <= area['page'] <= len(source) and 0 <= left < right <= 1 and 0 <= top < bottom <= 1):
+                    raise ValueError(f'{uid}: invalid source region')
+            pv[region_key] = deepcopy(areas)
+            assets[url[len(prefix):]] = render(source, areas)
+
+
+def replay(review, sources, render, write=False):
+    for pid, spec in review.items():
+        slug = spec['bank']
+        path = ROOT / 'data/packs' / slug / (pid + '.json')
+        images = ROOT / 'data' / (slug + '-assets') / (pid + '.json')
+        pack = json.loads(path.read_bytes())
+        table = json.loads(images.read_bytes())
+        old = deepcopy(pack)
+        updated = {}
+        files = [sources / (spec[role] + '.pdf') for role in ('qp', 'ms')]
+        for file in files:
+            if sha256(file.read_bytes()).hexdigest() != file.stem:
+                raise ValueError(f'{pid}: incorrect publisher file')
+        with fitz.open(files[0]) as qp, fitz.open(files[1]) as ms:
+            apply(review, pid, pack['questions'], updated, qp, ms, render)
+        changed = pack != old
+        for name, raw in updated.items():
+            entry = {'sha256': sha256(raw).hexdigest(), 'base64': b64encode(raw).decode()}
+            changed |= entry != table['assets'][name]
+            table['assets'][name] = entry
+        if changed:
+            if not write:
+                raise ValueError(f'{pid}: stale reviewed crops')
+            write_json(images, table, compact=True)
+            write_json(path, pack)
+        print(pid, len(updated), 'updated' if changed else 'verified', flush=True)
