@@ -38,5 +38,23 @@ test('OCR maths crops stop on table rules and do not borrow another answer', () 
       previous=rows.at(-1);
     }
   }
-  assert.equal(parts,1173);
+  assert.equal(parts,1347);
+});
+
+test('OCR worked examples stay with the matching task even when an appendix uses another number', () => {
+  function question(pid, label) {
+    const q = pack('OCR_J560_' + pid).questions.find(q => q.scheme_question_number === label);
+    assert.ok(q, pid + ' ' + label);
+    return q;
+  }
+  const pages = (pid,label) => question(pid,label).provenance.scheme_regions.map(r=>r.page);
+  assert.deepEqual(pages('2022_JUNE_06','21'),[24,25,26]);
+  assert.deepEqual(pages('2024_NOVEMBER_03','25'),[22]);
+  assert.equal(pages('2024_NOVEMBER_03','6(b)').at(-1),23);
+  assert.equal(pages('2024_NOVEMBER_03','11(b)').at(-1),24);
+  assert.equal(pages('2017_JUNE_02','7').at(-1),18);
+  assert.equal(pages('2017_NOVEMBER_04','3(b)').at(-1),16);
+  assert.equal(pages('2017_NOVEMBER_04','10(b)').at(-1),16);
+  assert.match(question('2017_NOVEMBER_04','3(b)').scheme_source_note,/garden/);
+  assert.match(question('2017_NOVEMBER_04','10(b)').scheme_source_note,/40–50/);
 });
