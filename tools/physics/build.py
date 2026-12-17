@@ -163,7 +163,12 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids):
                     'context_basis': unit['context_basis'], 'qualification_code': paper['qualification_code']},
             }
             if label: record['part_label'] = label
-            if any(p.get('source') == 'total_line' for p in chosen): record['question_type'] = 'multiple_choice'
+            # Only Section A of Papers 1 and 2 is multiple choice. A printed total
+            # also supplies the tariff on unparted written problems in Section B.
+            last_choice = {'8PH0': 8, '9PH0': 10}[paper['qualification_code']]
+            if (paper['component'] in ('01', '02') and 1 <= int(question['number']) <= last_choice
+                    and marks == 1 and any(p.get('source') == 'total_line' for p in chosen)):
+                record['question_type'] = 'multiple_choice'
             unit_prefix = prefix
             if not whole and (unit.get('context_basis') != 'independent' or unit.get('shared_source_parts')):
                 first_chosen = min(chosen, key=lambda part: (part['page'], part['top']))

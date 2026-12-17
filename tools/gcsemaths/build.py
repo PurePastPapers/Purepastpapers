@@ -160,7 +160,9 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
                     'context_basis': unit['context_basis'], 'qualification_code': paper['qualification_code']},
             }
             if label: record['part_label'] = label
-            if any(p.get('source') == 'total_line' for p in chosen): record['question_type'] = 'multiple_choice'
+            # The total line supplies marks for any unparted question, including written work.
+            if unit.get('multiple_choice') is True:
+                record['question_type'] = 'multiple_choice'
             unit_prefix = prefix
             if not whole and (unit.get('context_basis') != 'independent' or unit.get('shared_source_parts')):
                 first_chosen = min(chosen, key=lambda part: (part['page'], part['top']))

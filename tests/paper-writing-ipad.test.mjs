@@ -17,7 +17,9 @@ try { playwright = createRequire(import.meta.url)('playwright'); } catch { /* sk
 const subject = 'EDX_ALEVEL_PHYS_9PH0';
 const paper = 'EDX_9PH0_2025_JUNE_02';
 const mcqOne = paper + '_Q01_U01'; // 1 mark, multiple choice
-const mcqMany = paper + '_Q11_U01'; // 3 marks, multiple choice
+const calculation = paper + '_Q11_U01'; // Section B, a written wavelength calculation
+const business = { subject: 'EDX_GCSE_BUS_1BS0', paper: 'EDX_1BS0_2019_JUNE_P2' };
+const mcqMany = business.paper + '_Q2A'; // Select two answers
 const linked = [paper + '_Q17_U01', paper + '_Q17_U02']; // linked parts with the shared diagram
 const written = paper + '_Q16_U02'; // 3-mark written response
 const iPad = 'Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)';
@@ -40,13 +42,16 @@ const profiles = [
 async function mockAccount(page) {
   await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
   await page.route('**/data/packs/index.json', route => route.fulfill({
-    json: { packs: [{ file: 'physics/' + paper + '.json', subject_id: subject }] },
+    json: { packs: [
+      { file: 'physics/' + paper + '.json', subject_id: subject },
+      { file: 'gcsebus/' + business.paper + '.json', subject_id: business.subject },
+    ] },
   }));
   await page.route('**/js/vendor/supabase/supabase-js-*.mjs', route => route.fulfill({
     contentType: 'application/javascript',
     body: `
       const user = { id: 'qa-ipad', email: 'qa-ipad@example.test', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
-      let progress = JSON.parse(localStorage.getItem('qa-progress') || 'null') || { enrolled_subjects: ['${subject}'] };
+      let progress = JSON.parse(localStorage.getItem('qa-progress') || 'null') || { enrolled_subjects: ['${subject}', '${business.subject}'] };
       let stamp = localStorage.getItem('qa-stamp') || '2026-12-01T10:00:00Z';
       const slow = () => new Promise(resolve => setTimeout(resolve, globalThis.qaSlowMs || 0));
       export function createClient() {
@@ -114,7 +119,7 @@ async function savedStrokes(page, responseId, partId) {
   }, { responseId, partId });
 }
 
-async function openSession(page, ids, markMode) {
+async function openSession(page, ids, markMode, course = { subject, paper }) {
   return page.evaluate(async ({ subject, paper, ids, markMode }) => {
     const { createSession } = await import('/js/data/sessions.js');
     const api = await import('/js/data/api.js');
@@ -123,7 +128,7 @@ async function openSession(page, ids, markMode) {
     await api.saveSession(session, { silent: true });
     location.hash = '#/session/' + session.session_id;
     return session.session_id;
-  }, { subject, paper, ids, markMode });
+  }, { ...course, ids, markMode });
 }
 
 for (const profile of profiles) {
@@ -154,7 +159,7 @@ for (const profile of profiles) {
       let releaseCrop;
       const cropHeld = new Promise(resolve => { releaseCrop = resolve; });
       await page.route(`**/Q16_U02.webp`, async route => { await cropHeld; await route.continue(); });
-      await openSession(page, [mcqOne, mcqMany, ...linked, written], 'end');
+      await openSession(page, [mcqOne, calculation, ...linked, written], 'end');
       const writtenCard = page.locator(`.runner__item:has(textarea[data-answer="${written}"])`);
       await writtenCard.waitFor();
       const grid = writtenCard.locator('.runner__grid');
@@ -179,10 +184,9 @@ for (const profile of profiles) {
       const oneCard = page.locator(`.runner__item:has(input[data-answer="${mcqOne}"])`);
       assert.equal(await oneCard.locator('input[data-answer]').isVisible(), true);
       assert.equal(await oneCard.locator('textarea, [data-session-ink-toggle]').count(), 0);
-      const manyCard = page.locator(`.runner__item:has(textarea[data-answer="${mcqMany}"])`);
-      assert.equal(await manyCard.locator('textarea.answer-choice__box').isVisible(), true);
-      assert.equal(await manyCard.locator('textarea.answer-choice__box--short').count(), 0);
-      assert.equal(await manyCard.locator('[data-session-ink-toggle]').textContent(), 'Show working space');
+      const calc = page.locator(`.runner__item:has(textarea[data-answer="${calculation}"])`);
+      assert.equal(await calc.locator('textarea.answer-editor__text').isVisible(), true);
+      assert.equal(await calc.locator('.answer-choice').count(), 0);
       await oneCard.locator('input[data-answer]').fill('B');
       // The linked question keeps a separate answer under each part.
       for (const part of linked) assert.equal(await page.locator(`.qgroup textarea[data-answer="${part}"]`).count(), 1);
@@ -269,7 +273,7 @@ for (const profile of profiles) {
       }
 
       // ── Individual Questions: one at a time, switching questions ──
-      await openSession(page, [written, mcqOne, mcqMany], 'each');
+      await openSession(page, [written, mcqOne, calculation], 'each');
       const current = page.locator('.runner__grid');
       await current.locator('.ink-editor__canvas').first().waitFor(); // opens in the Pencil mode
       assert.equal(await current.locator('.ink-editor__thickness[data-tool="pen"]').inputValue(), '6');
@@ -279,10 +283,8 @@ for (const profile of profiles) {
       await page.locator(`input[data-answer="${mcqOne}"]`).waitFor();
       assert.equal(await page.locator('[data-session-ink-target]').isHidden(), true, 'a one-mark MCQ keeps working space closed');
       await page.locator('.runner__nav [data-go]').last().click();
-      const manyBox = page.locator(`textarea[data-answer="${mcqMany}"]`);
-      await manyBox.waitFor();
-      await page.locator('[data-session-ink-target] .ink-editor__canvas').first().waitFor(); // multi-mark: working space opens
-      assert.equal(await manyBox.isVisible(), true, 'the choice box stays beside the working space');
+      await page.locator('[data-session-ink-target] .ink-editor__canvas').first().waitFor();
+      assert.equal(await current.locator(`textarea[data-answer="${calculation}"].answer-editor__text`).count(), 1);
       await page.locator('.runner__nav [data-go]').first().click(); // Previous
       await page.locator('.runner__nav [data-go]').first().click();
       await current.locator('.ink-editor__canvas').first().waitFor();
@@ -308,6 +310,20 @@ for (const profile of profiles) {
       assert.equal(await card.locator('.ink-editor__thickness[data-tool="pen"]').inputValue(), '6');
       assert.equal(await card.getByLabel('Pen colour').inputValue(), '#246ab0');
 
+      // The business paper has a genuine multi-select question. Exercise both
+      // modes separately so the written Physics problem never becomes a fake MCQ.
+      await openSession(page, [mcqMany], 'end', business);
+      await page.locator(`textarea[data-answer="${mcqMany}"]`).waitFor();
+      const manyCard = page.locator(`.runner__item:has(textarea[data-answer="${mcqMany}"])`);
+      assert.equal(await manyCard.locator('textarea.answer-choice__box').isVisible(), true);
+      assert.equal(await manyCard.locator('textarea.answer-choice__box--short').count(), 0);
+      assert.equal(await manyCard.locator('[data-session-ink-toggle]').textContent(), 'Show working space');
+      await page.evaluate(() => localStorage.setItem('ppp:answer-mode', 'ink'));
+      await openSession(page, [mcqMany], 'each', business);
+      const manyBox = page.locator(`textarea[data-answer="${mcqMany}"]`);
+      await manyBox.waitFor();
+      await page.locator('[data-session-ink-target] .ink-editor__canvas').first().waitFor(); // multi-mark: working space opens
+      assert.equal(await manyBox.isVisible(), true, 'the choice box stays beside the working space');
       assert.deepEqual(errors, []);
     } finally {
       await browser.close();
