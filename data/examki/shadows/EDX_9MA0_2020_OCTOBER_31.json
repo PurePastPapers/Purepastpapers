@@ -52,9 +52,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01a",
      "code_result": "Any of: A and B, A and D, B and C",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "A and B (also valid: A and D; C and B)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -90,9 +90,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01a",
      "code_result": "Any of: A and C, A and D, B and C",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "D and A (also C and B; C and A)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -128,9 +128,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01a",
      "code_result": "Any of: A and D, B and C, C and D",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "B and C (also D and A; D and C)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -227,9 +227,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01b",
      "code_result": "p = 0.2, q = 0.05, r = 0.3, s = 0.05",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "p=0.2; q=0.05; r=0.3; s=0.05",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -301,9 +301,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01b",
      "code_result": "p = 0.15, q = 0.04, r = 0.1, s = 0.18",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "p=0.15; q=0.04; r=0.1; s=0.18",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -375,9 +375,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q01b",
      "code_result": "p = 0.12, q = 0.1, r = 0.18, s = 0.12",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "p=0.12; q=0.1; r=0.18; s=0.12",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -436,9 +436,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
      "code_result": "Positive",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Positive correlation (fairly strong)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -473,11 +473,11 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
      "code_result": "No correlation",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "No (very weak) correlation; r≈0.09",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Unclear if intended answer is 'weak positive' vs 'no correlation'."
     }
    },
    {
@@ -510,9 +510,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
      "code_result": "Negative (strong)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Negative correlation (fairly strong)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -613,9 +613,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02cd",
      "code_result": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.3961; r = −0.431 < −0.3961, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Total Sunshine. (d) Expect lower than average: high cloud cover and r < 0 (more cloud, less sunshine)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "CV ±0.3961, reject H0, evidence of correlation; expect few hours of sunshine since correlation is negative",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -623,7 +623,7 @@
    {
     "variation": "new variables; two-tailed; positive r",
     "command_word": "Carry out; Comment",
-    "question_text": "Maya believes that there is a correlation between Daily Mean Temperature and Daily Total Sunshine at Heathrow.\n\nShe calculates the product moment correlation coefficient between these two variables for a random sample of 20 days and obtains r = 0.468\n\n(c) Carry out a suitable test to investigate Maya's belief at a 5% level of significance.\nState clearly\n• your hypotheses\n• your critical value\n\n(3)\n\nOn a random day at Heathrow the Daily Mean Temperature was 24 °C\n\n(d) Comment on the number of hours of sunshine you would expect on that day, giving a reason for your answer.\n\n(1)",
+    "question_text": "Maya believes that there is a correlation between Daily Mean Temperature and Daily Total Sunshine at Heathrow.\n\nShe calculates the product moment correlation coefficient between these two variables for a random sample of 20 days and obtains r = 0.468\n\n(c) Carry out a suitable test to investigate Maya's belief at a 5% level of significance.\nState clearly\n• your hypotheses\n• your critical value\n\n(3)\n\nOn a random day at Heathrow the Daily Mean Temperature was 21 °C\n\n(d) Comment on the number of hours of sunshine you would expect on that day, giving a reason for your answer.\n\n(1)",
     "figures": [],
     "answer": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.4438; r = 0.468 > 0.4438, so reject H₀: there is evidence of a correlation between Daily Mean Temperature and Daily Total Sunshine. (d) Expect higher than average: high temperature and r > 0 (warmer days tend to be sunnier)",
     "mark_scheme": [
@@ -733,9 +733,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02cd",
      "code_result": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.3120; r = 0.352 > 0.3120, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Maximum Relative Humidity. (d) Expect higher than average: high cloud cover and r > 0 (more cloud, higher humidity)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "CV ±0.312, reject H0; expect high (above average) humidity since correlation is positive",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -793,9 +793,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03a",
      "code_result": "62 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "62 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -828,9 +828,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03a",
      "code_result": "54 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "54 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -863,9 +863,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03a",
      "code_result": "27 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "27 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -921,9 +921,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03b",
      "code_result": "14 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "14 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -954,9 +954,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03b",
      "code_result": "15 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "15 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -987,9 +987,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q03b",
      "code_result": "6 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "6 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1024,7 +1024,7 @@
    {
     "variation": "new data; outlier rule 2σ gives 2",
     "command_word": "calculate; State; Suggest",
-    "question_text": "Each member of a group of 25 people was timed when assembling a flat-pack shelf.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 9; the lower quartile is 17; the median is 24; the upper quartile is 31; the right whisker ends at 47; the 2 outliers are marked with a cross at 56 and 71.]\n\nFor these 25 people Σx = 680 and Σx² = 23497.5\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nPriya defines an outlier as a value more than 2 standard deviations above the mean.\n\n(e) State how many outliers Priya would say there are in these data, giving a reason for your answer.\n\n(1)\n\nSam and Dev also completed the task in a minutes and b minutes respectively, where a > b.\nWhen their times are included with the data of the other 25 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 27 times will be lower than your answer to part (d).\n\n(1)",
+    "question_text": "Each member of a group of 25 people was timed when assembling a flat-pack shelf.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 9; the lower quartile is 17; the median is 24; the upper quartile is 31; the right whisker ends at 47; the 2 outliers are marked with a cross at 56 and 71.]\n\nFor these 25 people Σx = 680 and Σx² = 23497.5\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nPriya defines an outlier as a value more than 2 standard deviations above the mean.\n\n(e) State how many outliers Priya would say there are in these data, giving a reason for your answer.\n\n(1)\n\nSam and Dev also completed the task in a minutes and b minutes respectively, where a > b.\nThe median of the other 25 times is 24 minutes and the next largest time after the median is 26.5 minutes.\nWhen their times are included with the data of the other 25 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 27 times will be lower than your answer to part (d).\n\n(1)",
     "figures": [],
     "answer": "(c) 27.2; (d) 14.1; (e) 2 outliers: 56 and 71 are more than 55.5, and no other value is; (f) e.g. a = 28.9, b = 25.5; (g) both new values are within 1 standard deviation of the mean",
     "mark_scheme": [
@@ -1058,7 +1058,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "(f) Median increases, so both values must be greater than 24",
+      "criterion": "(f) The new median is the smaller of 26.5 and b, so the median increases only if b > 24; both values must be greater than 24",
       "accept": []
      },
      {
@@ -1085,7 +1085,7 @@
      "Mean = 680/25 = 27.2",
      "Standard deviation = √(23497.5/25 − 27.2²) = 14.1443",
      "Outlier boundary: 27.2 + 2 × 14.1443 = 55.489",
-     "Median 24 increases only if both new values are above 24",
+     "New median is the smaller of 26.5 and b: it increases only if both new values are above 24",
      "Mean unchanged: a + b = 54.4",
      "Choose a = 28.9, b = 25.5: both within 14.1 of the mean 27.2"
     ],
@@ -1111,7 +1111,7 @@
    {
     "variation": "new data; outlier rule 3σ gives 0",
     "command_word": "calculate; State; Suggest",
-    "question_text": "Each member of a group of 29 people was timed when solving a jigsaw puzzle.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 12; the lower quartile is 21; the median is 27; the upper quartile is 36; the right whisker ends at 55; the 2 outliers are marked with a cross at 60 and 66.]\n\nFor these 29 people Σx = 913.5 and Σx² = 34911.25\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nOmar defines an outlier as a value more than 3 standard deviations above the mean.\n\n(e) State how many outliers Omar would say there are in these data, giving a reason for your answer.\n\n(1)\n\nLucy and Raj also completed the task in a minutes and b minutes respectively, where a > b.\nWhen their times are included with the data of the other 29 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 31 times will be lower than your answer to part (d).\n\n(1)",
+    "question_text": "Each member of a group of 29 people was timed when solving a jigsaw puzzle.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 12; the lower quartile is 21; the median is 27; the upper quartile is 36; the right whisker ends at 55; the 2 outliers are marked with a cross at 60 and 66.]\n\nFor these 29 people Σx = 913.5 and Σx² = 34911.25\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nOmar defines an outlier as a value more than 3 standard deviations above the mean.\n\n(e) State how many outliers Omar would say there are in these data, giving a reason for your answer.\n\n(1)\n\nLucy and Raj also completed the task in a minutes and b minutes respectively, where a > b.\nThe median of the other 29 times is 27 minutes and the next largest time after the median is 28.5 minutes.\nWhen their times are included with the data of the other 29 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 31 times will be lower than your answer to part (d).\n\n(1)",
     "figures": [],
     "answer": "(c) 31.5; (d) 14.5; (e) No outliers: the largest value is 66, which is not more than 75.1; (f) e.g. a = 33.5, b = 29.5; (g) both new values are within 1 standard deviation of the mean",
     "mark_scheme": [
@@ -1145,7 +1145,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "(f) Median increases, so both values must be greater than 27",
+      "criterion": "(f) The new median is the smaller of 28.5 and b, so the median increases only if b > 27; both values must be greater than 27",
       "accept": []
      },
      {
@@ -1172,7 +1172,7 @@
      "Mean = 913.5/29 = 31.5",
      "Standard deviation = √(34911.25/29 − 31.5²) = 14.5460",
      "Outlier boundary: 31.5 + 3 × 14.5460 = 75.138",
-     "Median 27 increases only if both new values are above 27",
+     "New median is the smaller of 28.5 and b: it increases only if both new values are above 27",
      "Mean unchanged: a + b = 63",
      "Choose a = 33.5, b = 29.5: both within 14.5 of the mean 31.5"
     ],
@@ -1198,7 +1198,7 @@
    {
     "variation": "new data; outlier rule 2σ gives 1",
     "command_word": "calculate; State; Suggest",
-    "question_text": "Each member of a group of 23 people was timed when completing an online quiz.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 7; the lower quartile is 12; the median is 15; the upper quartile is 18; the right whisker ends at 24; the 3 outliers are marked with a cross at 28, 30 and 34.]\n\nFor these 23 people Σx = 379.5 and Σx² = 7411.25\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nInes defines an outlier as a value more than 2 standard deviations above the mean.\n\n(e) State how many outliers Ines would say there are in these data, giving a reason for your answer.\n\n(1)\n\nTom and Zoe also completed the task in a minutes and b minutes respectively, where a > b.\nWhen their times are included with the data of the other 23 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 25 times will be lower than your answer to part (d).\n\n(1)",
+    "question_text": "Each member of a group of 23 people was timed when completing an online quiz.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 7; the lower quartile is 12; the median is 15; the upper quartile is 18; the right whisker ends at 24; the 3 outliers are marked with a cross at 28, 30 and 34.]\n\nFor these 23 people Σx = 379.5 and Σx² = 7411.25\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nInes defines an outlier as a value more than 2 standard deviations above the mean.\n\n(e) State how many outliers Ines would say there are in these data, giving a reason for your answer.\n\n(1)\n\nTom and Zoe also completed the task in a minutes and b minutes respectively, where a > b.\nThe median of the other 23 times is 15 minutes and the next largest time after the median is 16.5 minutes.\nWhen their times are included with the data of the other 23 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 25 times will be lower than your answer to part (d).\n\n(1)",
     "figures": [],
     "answer": "(c) 16.5; (d) 7.07; (e) 1 outlier: 34 is more than 30.6, and no other value is; (f) e.g. a = 17, b = 16; (g) both new values are within 1 standard deviation of the mean",
     "mark_scheme": [
@@ -1232,7 +1232,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "(f) Median increases, so both values must be greater than 15",
+      "criterion": "(f) The new median is the smaller of 16.5 and b, so the median increases only if b > 15; both values must be greater than 15",
       "accept": []
      },
      {
@@ -1259,7 +1259,7 @@
      "Mean = 379.5/23 = 16.5",
      "Standard deviation = √(7411.25/23 − 16.5²) = 7.0695",
      "Outlier boundary: 16.5 + 2 × 7.0695 = 30.639",
-     "Median 15 increases only if both new values are above 15",
+     "New median is the smaller of 16.5 and b: it increases only if both new values are above 15",
      "Mean unchanged: a + b = 33",
      "Choose a = 17, b = 16: both within 7.1 of the mean 16.5"
     ],
@@ -1341,9 +1341,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04a",
      "code_result": "k = 60/19",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=60/19",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1383,9 +1383,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04a",
      "code_result": "k = 30/7",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=30/7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1425,9 +1425,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04a",
      "code_result": "k = 160/39",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=160/39",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1502,9 +1502,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04b",
      "code_result": "0.0360 (exact value 13/361)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0360",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -1554,9 +1554,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04b",
      "code_result": "0.0663 (exact value 13/196)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0663",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -1606,9 +1606,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04b",
      "code_result": "0.0950 (exact value 100/1053)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0950",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -1692,9 +1692,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04c",
      "code_result": "25/38",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "25/38",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -1753,9 +1753,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04c",
      "code_result": "4/7",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "4/7",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -1814,9 +1814,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q04c",
      "code_result": "70/117",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "70/117",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -1874,9 +1874,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05a",
      "code_result": "0.0548",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0548",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1910,9 +1910,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05a",
      "code_result": "0.0912",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0912",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1946,9 +1946,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05a",
      "code_result": "0.0478",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0478",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -2026,9 +2026,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05b",
      "code_result": "H₀: μ = 12, H₁: μ > 12; X̄ ~ N(12, 5²/25); P(X̄ > 13.9) = 0.0287; 0.0287 < 0.05, so there is evidence to support the complaint that the mean time a physiotherapist spends with a patient is more than 12 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Reject H0; evidence mean time is more than 12 min",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2082,9 +2082,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05b",
      "code_result": "H₀: μ = 8, H₁: μ > 8; X̄ ~ N(8, 3²/16); P(X̄ > 8.9) = 0.1151; 0.1151 > 0.05, so there is insufficient evidence to support the complaint that the mean time is more than 8 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Do not reject H0; insufficient evidence mean >8 min",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2138,9 +2138,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05b",
      "code_result": "H₀: μ = 15, H₁: μ > 15; X̄ ~ N(15, 6²/30); P(X̄ > 17.2) = 0.0223; 0.0223 < 0.05, so there is evidence to support the complaint that the mean time a vet spends with a pet owner is more than 15 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Reject H0; evidence mean time is more than 15 min",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2223,9 +2223,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
      "code_result": "(i) 0.187; (ii) 0.105; (iii) The model gives a non-negligible probability (0.0912) that T < 0, which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) 0.187; (ii) 0.105; (iii) about 9% of the model lies below 0 (negative times)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2282,9 +2282,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
      "code_result": "(i) 0.186; (ii) 0.118; (iii) The model gives a non-negligible probability (0.0766) that T < 0, which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) 0.186; (ii) 0.118; (iii) model allows negative times with probability ~7.7%",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2341,9 +2341,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
      "code_result": "(i) 0.159; (ii) 0.0984; (iii) The model gives a non-negligible probability (0.0668) that T < 0, which is impossible",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) 0.159; (ii) 0.0984; (iii) model allows negative times with probability ~6.7%",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2425,9 +2425,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
      "code_result": "7.1 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "7.1 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2484,9 +2484,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
      "code_result": "4.7 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "4.7 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2543,9 +2543,9 @@
      "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
      "code_result": "10.2 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "10.2 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }

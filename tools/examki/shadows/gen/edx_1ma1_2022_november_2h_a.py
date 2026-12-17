@@ -9,7 +9,7 @@ def money(x):
     if len(i) > 4: i = i[:-3] + " " + i[-3:]
     return f"£{i}.{d}"
 def num(x):
-    s = f"{float(x):.2f}".rstrip("0").rstrip("."); return s
+    s = f"{float(x):.4f}".rstrip("0").rstrip("."); return s
 def rng3(v):
     a = round(v, 3); b = float(s3(v)); return min(a, b), max(a, b)
 

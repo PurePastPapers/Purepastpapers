@@ -120,8 +120,8 @@ def q02c():
 def q02d():
     out = []
     for d in Q02P:
-        t, y, sl, ic, rr, (c2, c1, c0) = q02_data(d); kf = -c1/(2*c2); Af = c0 - c1*c1/(4*c2); Bf = -c2; lo, hi = round(kf - 0.75, 1), round(kf + 0.75, 1)
-        assert c2 < 0 and lo < kf < hi and lo < d['k0'] < hi and Bf > 0
+        t, y, sl, ic, rr, (c2, c1, c0) = q02_data(d); kf = -c1/(2*c2); Af = c0 - c1*c1/(4*c2); Bf = -c2; tpk = t[y.index(max(y))]; lo, hi = math.floor((min(kf, tpk) - 0.75)*2)/2, math.ceil((max(kf, tpk) + 0.75)*2)/2
+        assert c2 < 0 and lo < kf < hi and lo < d['k0'] < hi and lo < tpk < hi and lo < round(kf) < hi and Bf > 0
         A = f"{Af:.1f}"; Bs = f"{Bf:.2f}"; v, tn = d['var'], d['tname']; ans = f"{v} = {A} {M} {Bs}({tn} {M} k)² with k between {lo:g} and {hi:g}, for example k = {round(kf):g}, close to the {tn}-value where the scatter diagram peaks"
         out.append(sh("new context and data", q02_head(d) + f"{d['nm']} draws a scatter diagram of the data.\n\n" + q02_table(d) + f"{d['jane']} suggests an improved model using the variable u = ({tn} {M} k)², where k is a constant.\n\n{'He' if d['jane'] == 'Marc' else 'She'} obtains the equation {v} = {A} {M} {Bs}u\n\n(d) Choose a suitable value for k to write {d['jane']}'s improved model for {v} in terms of {tn} only.\n\n(1)", ans,
           ms(("B1", f"A suitable value of k in the range [{lo:g}, {hi:g}], eg k = {round(kf):g}", f"Do not need k = …; accept a value embedded in the model {v} = {A} {M} {Bs}({tn} {M} k)²; isw errors in expanding the bracket")),
@@ -134,7 +134,7 @@ U["Q02_U04"] = dict(type="regression (transformed variable)", method="k is the t
 
 # ---------------------------------------------------------------- Q03 large data set (Perth 2015)
 SKIP["Q03_U01"] = "Large data set recall (which variable has mean 5.3, sd 12.4). Changing it tests a different fact, so it is a new question, not a shadow (lesson 26)."
-Q03P = (("Dev", 2735.4, 2.31, 12.7, "July", 3.27), ("Nia", 2846.0, 3.28, 13.4, "June", 3.43), ("Rhys", 2780.0, 3.05, 12.9, "August", 3.18))
+Q03P = (("Dev", 2735.4, 2.31, 12.7, "July", 3.27), ("Nia", 2846.0, 3.28, 17.6, "October", 3.43), ("Rhys", 2780.0, 3.05, 12.9, "August", 3.18))
 def q03_stats(Sx, sd_t):
     n = 184; m = Sx/n; Sxx = round(n*(sd_t**2 + m*m), 1); return n, m, Sxx
 def q03b():
@@ -149,11 +149,11 @@ def q03b():
 def q03c():
     out = []
     for nm, Sx, sdm, mm, mon, sdt in Q03P:
-        n = 184; m = Sx/n; ma = {"Dev": "June, July or August", "Nia": "June, July or August", "Rhys": "June, July or August"}[nm]; assert mm < m - 1.5 and a3(m) != "15.2"
-        out.append(sh(f"new month data; colder month (flipped)", f"Some weather data for a weather station in the southern hemisphere were recorded on each of the {n} days from May to October.\n\n{nm} finds that the daily mean air temperature, x °C, over all {n} days has mean {a3(m)}.\n\nOne of the months from May to October has\n• mean x̄ = {mm}\n• standard deviation σₓ = {sdm}\n\nfor the daily mean air temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
-          f"{mon} (June, July or August are all acceptable): the mean {mm} is lower than the overall mean {a3(m)}, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
-          ms(("M1", f"A reason mentioning that the mean is lower than {a3(m)} (a colder month), or suggesting a winter month", "Ignore irrelevant statements; incorrect statements that contradict score M0"), ("A1cso", f"Dep on M1: infers a single winter month, one of {ma} (southern hemisphere)", "Must name a month, not just a range of months; The station being in the southern hemisphere alone, without a month, scores M0A0")),
-          [f"Compare {mm} with the overall mean {a3(m)}", "Lower, so a colder month", "The station is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"], ["Choosing a month in the northern-hemisphere summer because it is colder (forgetting the station is in the southern hemisphere)", "Saying 'a cold month' with no month named", "Naming September or October, which are warmer"], cw="Suggest"))
+        n = 184; m = Sx/n; pair = {"Dev": ("July", "October"), "Nia": ("June", "October"), "Rhys": ("August", "October")}[nm]; assert abs(mm - m) > 1.5 and a3(m) != "15.2" and mon in pair; cold = mm < m; oth = pair[0] if pair[1] == mon else pair[1]; assert cold == (mon != "October")
+        out.append(sh(f"new month data; colder month (flipped)", f"Some weather data for a weather station in the southern hemisphere were recorded on each of the {n} days from May to October.\n\n{nm} finds that the daily mean air temperature, x °C, over all {n} days has mean {a3(m)}.\n\nOne of the months from May to October has\n• mean x̄ = {mm}\n• standard deviation σₓ = {sdm}\n\nfor the daily mean air temperature.\n\n{nm} knows that the data for this month came from either {pair[0]} or {pair[1]}.\n\n(c) Deduce, giving a reason, which of these two months the data came from.\n\n(2)",
+          f"{mon}: the mean {mm} is {'lower' if cold else 'higher'} than the overall mean {a3(m)}, so it is a {'cooler' if cold else 'warmer'} month, and in the southern hemisphere {mon} is {f'a winter month, colder than the average of May to October, whereas {oth} is warmer' if cold else f'a spring month, warmer than the average of May to October, whereas {oth} is a winter month'}",
+          ms(("M1", (f"A reason mentioning that the mean is lower than {a3(m)} (a colder month), or suggesting a winter month" if cold else f"A reason mentioning that the mean is higher than {a3(m)} (a warmer month), so not a winter month"), "Ignore irrelevant statements; incorrect statements that contradict score M0"), ("A1cso", f"Dep on M1: infers a single winter month, the correct month of the two ({mon}), using that June to August are the winter months in the southern hemisphere", "Must name a month, not just a range of months; The station being in the southern hemisphere alone, without a month, scores M0A0")),
+          [f"Compare {mm} with the overall mean {a3(m)}", ("Lower, so a colder month" if cold else "Higher, so a warmer month"), "The station is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"], ["Forgetting that the station is in the southern hemisphere, so reversing the seasons", "Saying 'a warm month' or 'a cold month' with no month named", "Choosing the month whose mean is on the wrong side of the overall mean"], cw="Suggest"))
     return out
 U["Q03_U02"] = dict(type="statistics (mean and sd from sums)", method="Σx/n; √(Σx²/n − mean²).", profile={"answer": "3 s.f."}, gen=q03b, orig="15.2; 3.34")
 U["Q03_U03"] = dict(type="statistics (large data set: identify month)", method="Compare month mean with overall mean; use southern hemisphere seasons.", profile={"answer": "month with reason"}, gen=q03c, orig="October")

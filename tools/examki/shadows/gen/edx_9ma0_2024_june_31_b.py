@@ -107,7 +107,7 @@ def q06a():
     out = []
     for v in Q06V:
         st, x = q06_stem(v); pr = q06_pairs(v); ans = "; ".join(f"{a} and {b}" for a, b in sorted(pr)); assert set(pr) != {("A", "C"), ("A", "D"), ("B", "D")}
-        out.append(sh("new diagram and event letters", st + "(a) State any pair of mutually exclusive events from A, B, C and D\n\n(1)", ans, ms(("B1", "Any correct pair: " + ", ".join(f"{a}, {b}" for a, b in sorted(pr)), "If more than one pair is given all must be correct; condone A ∩ B = ∅")),
+        out.append(sh("new diagram and event letters", st + "(a) State any pair of mutually exclusive events from A, B, C and D\n\n(1)", ans, ms(("B1", "Any correct pair: " + ", ".join(f"{a}, {b}" for a, b in sorted(pr)), "If more than one pair is given all must be correct")),
           ["Mutually exclusive circles do not overlap", "Check each pair of circles"], ["Naming circles that overlap", "Writing P(A) and P(B) or P(A ∩ B) = 0 without the events"], cw="State"))
     return out
 def q06b():

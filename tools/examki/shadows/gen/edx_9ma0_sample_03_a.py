@@ -45,9 +45,9 @@ def est_above(cl, lim):
             return float((hi - lim) / F(hi - lo) * f if False else (hi - lim) / (hi - lo) * f) + sum(g for l2, _, g in cl if l2 >= hi)
     raise ValueError
 Q01B = dict(
- S1=dict(cls=[(0, 4), (4, 7), (7, 10), (10, 11), (11, 13)], n=31, month="August", site="Cambridge", other="Leeming", north=True, osd=None, mode="big", bel="Mia", mod="Owen", mood="dayone"),
- S2=dict(cls=[(0, 2), (2, 6), (6, 9), (9, 10), (10, 13)], n=30, month="June", site="Leuchars", other="Camborne", north=False, osd=None, mode="small", bel="Karim", mod="Priya"),
- S3=dict(cls=[(0, 5), (5, 8), (8, 10), (10, 12), (12, 14)], n=31, month="July", site="Waddington", other="Hurn", north=False, osd=None, mode="close", bel="Tara", mod="Luis"))
+ S1=dict(cls=[(0, 4), (4, 7), (7, 10), (10, 11), (11, 13)], n=31, month="August", site="Station A", other="Station B", north=True, osd=None, mode="big", bel="Mia", mod="Owen", mood="dayone"),
+ S2=dict(cls=[(0, 2), (2, 6), (6, 9), (9, 10), (10, 13)], n=30, month="June", site="Station C", other="Station D", north=False, osd=None, mode="small", bel="Karim", mod="Priya"),
+ S3=dict(cls=[(0, 5), (5, 8), (8, 10), (10, 12), (12, 14)], n=31, month="July", site="Station E", other="Station F", north=False, osd=None, mode="close", bel="Tara", mod="Luis"))
 def q01b_data(key):
     c = Q01B[key]; rng = random.Random({"S1": 11, "S2": 22, "S3": 33}[key]); pred = c['n'] * (1 - Phi(1))
     for _ in range(400000):
@@ -62,9 +62,9 @@ def q01b_data(key):
         e = est_above(cl, lim); e2 = est_above(cl, m + s) if any(lo < m + s < hi for lo, hi, _ in cl) else None
         if e2 is None or round(e) != round(e2) or not (0.3 < e - int(e) < 0.4 or e - int(e) < 0.3 or e - int(e) > 0.7 or True): continue
         if 0.4 <= e - int(e) <= 0.6: continue
-        if c['mode'] == "big" and not (e - pred > 1.5): continue
-        if c['mode'] == "small" and not (pred - e > 1.5 and e >= 1.5): continue
-        if c['mode'] == "close" and not (abs(e - pred) < 0.35): continue
+        if c['mode'] == "big" and not (round(e) - pred >= 3): continue
+        if c['mode'] == "small" and not (pred - round(e) >= 2.5 and round(e) >= 1): continue
+        if c['mode'] == "close" and not (abs(round(e) - round(pred, 1)) <= 0.5 and abs(round(e) - round(pred, 1)) > 0.05): continue
         if sg(m) == "6.63" or sg(s) == "3.69": continue
         return cl, n, sx, sxx, m, s, m3, s3, lim, e, pred
     raise RuntimeError(key)
@@ -93,18 +93,18 @@ def q01b():
         eexp = f"({e_cls[1]} − {dec(lim)})/{e_cls[1] - e_cls[0]} × {e_cls[2]}" + (f" + {above}" if above else "")
         assert abs(float((e_cls[1] - lim) / (e_cls[1] - e_cls[0]) * e_cls[2]) + above - e) < 1e-9
         er = round(e)
-        suit = abs(e - pred) < 0.35
-        fcmt = (f"{dec(round(pred, 1))} days (model) is {'close to' if suit else 'less than' if pred < e else 'more than'} {dec(round(e, 1))} days (estimate) so the model {'is suitable' if suit else 'may not be suitable'}")
-        text = (f"The number of hours of sunshine each day, y, for the month of {c['month']} at {c['site']} are summarised in the table below.\n\n{tab}\n\n"
-                f"(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month of {c['month']} at {c['site']}.\nGive your answers to 3 significant figures.\n\n(3)\n\n"
-                f"The mean and standard deviation for the number of hours of daily sunshine for the same month at {c['other']} are {omean} hours and {osd} hours respectively.\n{c['bel']} believes that {belief}.\n\n"
+        suit = abs(er - round(pred, 1)) <= 0.5
+        fcmt = (f"{dec(round(pred, 1))} days (model) is {'close to' if suit else 'less than' if pred < er else 'more than'} {er} days (estimate) so the model {'is suitable' if suit else 'may not be suitable'}")
+        text = (f"Some weather data are given for {c['site'].replace('Station', 'weather station')}. The number of hours of sunshine each day, y, for one month at {c['site']} are summarised in the table below.\n\n{tab}\n\n"
+                f"(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month at {c['site']}.\nGive your answers to 3 significant figures.\n\n(3)\n\n"
+                f"The mean and standard deviation for the number of hours of daily sunshine for the same month at {c['other']} are {omean} hours and {osd} hours respectively.\n{c['other']} is {pos} of {c['site']}.\n{c['bel']} believes that {belief}.\n\n"
                 f"(b) State, giving a reason, whether or not the calculations in part (a) support {c['bel']}'s belief.\n\n(2)\n\n"
-                f"(c) Estimate the number of days in {c['month']} at {c['site']} where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n"
-                f"{c['mod']} models the number of hours of sunshine each day, for the month of {c['month']} at {c['site']}, by N({dec(mm)}, {dec(sm)}²).\n\n"
-                f"(d) Use {c['mod']}'s model to predict the number of days in {c['month']} at {c['site']} when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n"
+                f"(c) Estimate the number of days in the month at {c['site']} where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n"
+                f"{c['mod']} models the number of hours of sunshine each day, for the month at {c['site']}, by N({dec(mm)}, {dec(sm)}²).\n\n"
+                f"(d) Use {c['mod']}'s model to predict the number of days in the month at {c['site']} when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n"
                 f"(e) Use your answers to part (c) and part (d) to comment on the suitability of {c['mod']}'s model.\n\n(1)")
         if key == "S1": text = text.replace("(a) Use", "(a) Use")
-        ans = (f"(a) mean {sg(m)}, s.d. {sg(s)}; (b) {concl}; (c) {er} days; (d) {sg(pred, 2)} days; (e) {fcmt}")
+        ans = (f"(a) mean {sg(m)}, s.d. {sg(s)}; (b) {concl}; (c) {er} days; (d) {dec(round(pred, 1))} days; (e) {fcmt}")
         sch = ms(("B1cao", f"(a) mean = {dec(sx)}/{n} = awrt {sg(m)}"),
                  ("M1", f"(a) σ = √({dec(sxx)}/{n} − (their mean)²) = √({dec(float(sxx / n - (sx / n) ** 2))[:7]}...) (can ft their mean), or s = √(({dec(sxx)} − {n} × (their mean)²)/{n - 1})"),
                  ("A1", f"(a) awrt {sg(s)}", f"allow s = awrt {sg(ss)}"),
@@ -236,7 +236,7 @@ U["Q03_U02"] = dict(type="statistics (hypothesis test for a normal mean)", metho
 
 # ---------------- Q04 probability ----------------
 Q04D = (dict(L=("E", "F", "G"), pa=F("0.45"), pb=F("0.40"), pab=F("0.15"), pc=F("0.25"), ind=False),
-        dict(L=("R", "S", "T"), pa=F("0.30"), pb=F("0.50"), pab=F("0.15"), pc=F("0.20"), ind=True),
+        dict(L=("R", "S", "T"), pa=F("0.30"), pb=F("0.50"), pab=F("0.12"), pc=F("0.20"), ind=False),
         dict(L=("K", "L", "M"), pa=F("0.50"), pb=F("0.20"), pab=F("0.06"), pc=F("0.30"), ind=False))
 def q04_calc(d):
     pa, pb, pab, pc = d['pa'], d['pb'], d['pab'], d['pc']; assert (pa * pb == pab) == d['ind']

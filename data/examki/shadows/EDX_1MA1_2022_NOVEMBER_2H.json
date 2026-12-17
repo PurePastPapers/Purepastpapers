@@ -1653,14 +1653,14 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a correct first step, eg working out the increase for one year, 5200 × (100 + 2) ÷ 100 (= 5304) oe, or 5200 × 2 ÷ 100, or finding the multiplier for both years, eg 1.02 × 1.01 (= 1.0353)",
+      "criterion": "for a correct first step, eg working out the increase for one year, 5200 × (100 + 2) ÷ 100 (= 5304) oe, or 5200 × 2 ÷ 100, or finding the multiplier for both years, eg 1.02 × 1.015 (= 1.0353)",
       "accept": [
        "5304 or 104 implies M1"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a compound method, eg 5200 × 1.02 × 1.01 oe or \"5304\" × 1.5 ÷ 100 (= 79.56)",
+      "criterion": "for a compound method, eg 5200 × 1.02 × 1.015 oe or \"5304\" × 1.5 ÷ 100 (= 79.56)",
       "accept": [
        "183.56 implies M1M1A0"
       ]
@@ -1673,7 +1673,7 @@
     ],
     "method_steps": [
      "Year 1: 5200 × 1.02 = 5304",
-     "Year 2: 5304 × 1.01 = 5383.56",
+     "Year 2: 5304 × 1.015 = 5383.56",
      "£5383.56"
     ],
     "common_errors": [
@@ -1687,11 +1687,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q06",
      "code_result": "£5383.56",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "£5383.56",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1703,14 +1703,14 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a correct first step, eg working out the increase for one year, 6400 × (100 + 2.5) ÷ 100 (= 6560) oe, or 6400 × 2.5 ÷ 100, or finding the multiplier for both years, eg 1.02 × 1.01 (= 1.04038)",
+      "criterion": "for a correct first step, eg working out the increase for one year, 6400 × (100 + 2.5) ÷ 100 (= 6560) oe, or 6400 × 2.5 ÷ 100, or finding the multiplier for both years, eg 1.025 × 1.015 (= 1.04038)",
       "accept": [
        "6560 or 160 implies M1"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a compound method, eg 6400 × 1.02 × 1.01 oe or \"6560\" × 1.5 ÷ 100 (= 98.4)",
+      "criterion": "for a compound method, eg 6400 × 1.025 × 1.015 oe or \"6560\" × 1.5 ÷ 100 (= 98.4)",
       "accept": [
        "258.4 implies M1M1A0"
       ]
@@ -1722,8 +1722,8 @@
      }
     ],
     "method_steps": [
-     "Year 1: 6400 × 1.02 = 6560",
-     "Year 2: 6560 × 1.01 = 6658.4",
+     "Year 1: 6400 × 1.025 = 6560",
+     "Year 2: 6560 × 1.015 = 6658.4",
      "£6658.40"
     ],
     "common_errors": [
@@ -1753,14 +1753,14 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a correct first step, eg working out the increase for one year, 4800 × (100 + 4) ÷ 100 (= 4992) oe, or 4800 × 4 ÷ 100, or finding the multiplier for both years, eg 1.04 × 1.01 (= 1.0556)",
+      "criterion": "for a correct first step, eg working out the increase for one year, 4800 × (100 + 4) ÷ 100 (= 4992) oe, or 4800 × 4 ÷ 100, or finding the multiplier for both years, eg 1.04 × 1.015 (= 1.0556)",
       "accept": [
        "4992 or 192 implies M1"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a compound method, eg 4800 × 1.04 × 1.01 oe or \"4992\" × 1.5 ÷ 100 (= 74.88)",
+      "criterion": "for a compound method, eg 4800 × 1.04 × 1.015 oe or \"4992\" × 1.5 ÷ 100 (= 74.88)",
       "accept": [
        "266.88 implies M1M1A0"
       ]
@@ -1773,7 +1773,7 @@
     ],
     "method_steps": [
      "Year 1: 4800 × 1.04 = 4992",
-     "Year 2: 4992 × 1.01 = 5066.88",
+     "Year 2: 4992 × 1.015 = 5066.88",
      "£5066.88"
     ],
     "common_errors": [
@@ -3050,11 +3050,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q09",
      "code_result": "No: the gradients are 1/3 and 1/2, which are different",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "No, 1/3 ≠ 1/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3092,11 +3092,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q09",
      "code_result": "Yes: both lines have gradient 3/4",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Yes, both gradient 3/4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3134,11 +3134,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q09",
      "code_result": "No: the gradients are 2/5 and 3/5, which are different",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "No",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3866,11 +3866,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q12b",
      "code_result": "It will take longer than 5 years to double (the answer increases)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "It takes longer (more years)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3903,11 +3903,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q12b",
      "code_result": "It will take longer than 9 years to double (the answer increases)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "It takes longer (more years)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3940,11 +3940,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q12b",
      "code_result": "It will take longer than 11 years to double (the answer increases)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "It takes longer (more years)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4027,9 +4027,9 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q13",
      "code_result": "17.8 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "17.8 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -4085,9 +4085,9 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q13",
      "code_result": "20.1 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "20.1 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -4143,9 +4143,9 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q13",
      "code_result": "16.3 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "16.3 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -4223,11 +4223,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q14",
      "code_result": "Shown: 1.048̇ = 1 11/225",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4275,11 +4275,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q14",
      "code_result": "Shown: 2.157̇ = 2 71/450",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4327,11 +4327,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q14",
      "code_result": "Shown: 3.074̇ = 3 67/900",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4504,7 +4504,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4561,11 +4561,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q15b",
      "code_result": "The estimate (52) is less than the number caught (61), so the population must be at least 61",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "The population must be at least 61, so 52 is impossible.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4597,11 +4597,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q15b",
      "code_result": "The estimate (51) is less than the number caught (70), so the population must be at least 70",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Population must be at least 70, so 51 is impossible.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4633,11 +4633,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q15b",
      "code_result": "The estimate (55) is less than the 60 deer already tagged, so the population must be more than 60",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "55 is less than the 60 tagged deer, so impossible.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -5415,11 +5415,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q19",
      "code_result": "x = −5/2, x = 3/5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x = 0.6 (3/5) or x = -2.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -5846,11 +5846,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21a",
      "code_result": "1.03",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "about 1.03 (litres per second)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Graph not shown; tangent at the point estimated, here via chord; no graph so tangent method can't be replicated; accepted range unknown"
     }
    },
    {
@@ -5898,11 +5898,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21a",
      "code_result": "5.76",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "about 5.75 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Graph not shown; tangent at the point estimated, here via chord"
     }
    },
    {
@@ -5950,11 +5950,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21a",
      "code_result": "5.47",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "about 5.47 thousand bacteria per hour",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Graph not shown; tangent at the point estimated, here via chord"
     }
    }
   ]
@@ -6012,11 +6012,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21b",
      "code_result": "The rate of change of volume of water in the container, in litres per second, at t = 12.5 seconds",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "At t=12.5 s the container is filling at a rate of 1.03 litres per second",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6049,11 +6049,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21b",
      "code_result": "The speed of the cyclist, in metres per second, at t = 7.5 seconds",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "At t=7.5 s the cyclist's speed is 5.76 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6086,11 +6086,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21b",
      "code_result": "The rate of growth of the bacteria, in thousands per hour, at t = 2.5 hours",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "At t=2.5 h the number of bacteria is increasing at 5.47 thousand per hour",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -6358,11 +6358,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q23",
      "code_result": "8",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "V = 8 km/h (both bounds round to 8 to 1 s.f.)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6423,11 +6423,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q23",
      "code_result": "10",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "V = 10 km/h",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -6488,11 +6488,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q23",
      "code_result": "30",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "V = 30 km/h",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

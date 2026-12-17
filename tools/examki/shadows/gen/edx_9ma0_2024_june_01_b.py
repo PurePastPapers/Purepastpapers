@@ -155,7 +155,7 @@ def q12():
         out.append(sh("new numbers and context", stem, ans,
           ms(("B1", f"K = {K}"), ("M1", f"tan α = {q}/{p} = {q/p:.4f}... (or sin α = {q}/{K}, cos α = {p}/{K})"), ("A1", f"α = awrt {alr:.2f}"),
             ("B1ft", f"R = {A} + {K}cos(30t + {alr:.2f})° (or R = {A} + {p}cos(30t)° − {q}sin(30t)°), from A + {K} = {M}"), ("B1ft", f"Rmin = {Rmin}"),
-            ("M1", f"Substitute t = {t0} into the model: R = {A} + {K}cos(30 × {t0} + {alr:.2f})°"), ("A1", f"R = awrt {R0:.1f} compared with the minimum {Rmin}: {verdict}"),
+            ("M1", f"Substitute t = {t0} (condone any t from {t0 - 0.5} to {t0 + 1}) into the model: R = {A} + {K}cos(30 × {t0} + {alr:.2f})°. Alternatively: solve {A} + {K}cos(30t + {alr:.2f})° = {Rmin}, i.e. 30t + {alr:.2f} = 180, to find t (or use sin(30t + {alr:.2f})° = 0)"), ("A1", f"R = awrt {R0:.1f} compared with the minimum {Rmin}: {verdict}. Alternatively: t = {tmin:.2f} compared with t = {t0}: {verdict}"),
             ("M1", f"sin(30t + {phi}) = −1 so 30t + {phi} = 270 and solve for t"), ("A1", f"30t = {270 - phi}, T = {fs(T)} (= {Tf:.3f}...)"), ("dM1", f"Substitute T into the model for R: {A} + {K}cos(30T + {alr:.2f})°"), ("A1", f"R = {Rd} (accept values from rounding T or α if within 1 of {Rd})")),
           [f"K = √({p}² + {q}²) = {K}, tan α = {q}/{p}, α = {alr:.2f}°", f"Max = A + K = {M} so A = {A}; min = A − K = {Rmin}", f"t = {t0}: {why}", f"Minimum of {n2}: 30T + {phi} = 270, T = {fs(T)}; R(T) = {Rd}"],
           [f"Using arctan({p}/{q}) instead of arctan({q}/{p})", "Working in radians", f"Setting R = {M}, cos(30t) = −1 and sin(30t) = 0 together to find A", "Adding A and K to get the minimum", f"Using sin(30t + {phi}) = 1 or 0 instead of −1 for the minimum", "Rounding the final answer to 3 s.f. instead of the nearest whole number"], cw="Express"))
@@ -229,6 +229,7 @@ def find15():
         for b in range(2, 6):
             for c in range(2, 5):
                 for d in range(2, 7):
+                    if a < c: continue
                     for N in (24, 30, 36, 40, 42, 45, 54, 56, 60):
                         De = a*d + b*c
                         if De < 11 or (a, b) == (c, d) or abs(a-c)+abs(b-d) < 2 or math.gcd(a, b) != 1 or math.gcd(c, d) != 1 or (a, b, c, d, N) == (3, 2, 2, 5, 28): continue
@@ -236,8 +237,8 @@ def find15():
                         sol = [(F(d*u + b*v, De), F(c*u - a*v, De)) for u, v in pr]
                         if any(X.denominator == 1 and Y.denominator == 1 and X > 0 and Y > 0 for X, Y in sol): continue
                         if not 5 <= len(pr) <= 8: continue
-                        start = [i for i, (u, v) in enumerate(pr) if u >= a + b and not (sol[i][0].denominator == 1 and sol[i][1].denominator == 1)]
-                        if not start: continue
+                        start = [i for i, (u, v) in enumerate(pr) if u > v and u >= a + b and not (sol[i][0].denominator == 1 and sol[i][1].denominator == 1)]
+                        if not start or sum(1 for u, v in pr if u > v) < 3: continue
                         cands.append((a, b, c, d, N, De))
     pick = []; seenD = set(); seenN = set()
     for cnd in cands[::max(1, len(cands)//9)]:
@@ -251,19 +252,21 @@ def q15b():
     for a, b, c, d, N, De in find15():
         pr = [(u, N//u) for u in divs(N)]
         sol = [(F(d*u + b*v, De), F(c*u - a*v, De)) for u, v in pr]
-        si = [i for i, (u, v) in enumerate(pr) if u >= a + b and not (sol[i][0].denominator == 1 and sol[i][1].denominator == 1)][len(pr)//2 % 1 or 0]
+        si = [i for i, (u, v) in enumerate(pr) if u > v and u >= a + b and not (sol[i][0].denominator == 1 and sol[i][1].denominator == 1)][len(pr)//2 % 1 or 0]
         u0, v0 = pr[si]; X0, Y0 = sol[si]
         for X, Y in sol: assert not (X.denominator == 1 and Y.denominator == 1 and X > 0 and Y > 0)
         def row(i):
             (u, v), (X, Y) = pr[i], sol[i]
             why = "not integers" if X.denominator > 1 or Y.denominator > 1 else "not positive"
             return f"{a}x + {b}y = {u}, {c}x − {d}y = {v}: x = {fs(X)}, y = {fs(Y)}, {why}"
-        rest = [i for i in range(len(pr)) if i != si]
+        assert a >= c
+        rest = [i for i in range(len(pr)) if i != si and pr[i][0] > pr[i][1]]
+        allrest = [i for i in range(len(pr)) if i != si]
         ex = [row(i) for i in rest]
         f1 = f"({a}x + {b}y)({c}x − {d}y) = {N}"
         out.append(sh("new factor pairs", f"(ii) A student was asked to prove by contradiction that\n\n\"There are no positive integers x and y such that ({a}x + {b}y)({c}x − {d}y) = {N}\"\n\nThe start of the student's proof is shown below.\n\nAssume that positive integers x and y exist such that\n\n{f1}\n\nIf {a}x + {b}y = {u0} and {c}x − {d}y = {v0}\n\nthen x = {fs(X0)} and y = {fs(Y0)}, which are not integers.\n\nShow the calculations and statements needed to complete the proof.\n\n(4)", f"No positive integers x and y satisfy {f1}",
-          ms(("M1", f"Attempt to solve one of the other pairs of simultaneous equations, e.g. {ex[0]}"), ("dM1", f"Solve at least two of the other pairs and correctly reject both, e.g. {ex[0]}; {ex[1]}"), ("ddM1", f"Attempt all other factor pairs with positive right-hand sides (as x, y > 0 means {a}x + {b}y > 0, so both factors are positive), {len(rest)} pairs in all"), ("A1", f"All cases considered with correct values and reasons ({'; '.join(ex)}), then a conclusion: contradiction, so no such positive integers exist")),
-          [f"{a}x + {b}y > 0 so both factors are positive: the factor pairs of {N} are {', '.join(f'{u} × {v}' for u, v in pr)}"] + ex + ["Each case is not integers or not positive, contradicting the assumption"],
+          ms(("M1", f"Attempt to solve one of the other pairs of simultaneous equations, e.g. {ex[0]}"), ("dM1", f"Solve at least two of the other pairs and correctly reject both, e.g. {ex[0]}; {ex[1]}"), ("ddM1", f"Attempt all other factor pairs with the first factor larger than the second ({len(rest)} other pairs; valid because {a}x + {b}y > {c}x − {d}y when x, y > 0 and {a} ≥ {c}), or all {len(allrest)} other pairs with positive right-hand sides (both factors are positive as {a}x + {b}y > 0); both approaches are accepted"), ("A1", f"All necessary cases considered with correct values and reasons ({'; '.join(ex)}), then a conclusion: contradiction, so no such positive integers exist")),
+          [f"{a}x + {b}y > 0 so both factors are positive: the factor pairs of {N} with the first factor larger than the second (as {a}x + {b}y > {c}x − {d}y) are {', '.join(f'{pr[i][0]} × {pr[i][1]}' for i in sorted(set(rest) | {si}))}"] + ex + ["Each case is not integers or not positive, contradicting the assumption"],
           ["Considering only one or two factor pairs", "Including only the pair in the student's start", "Not giving a reason (not integers / not positive) for each case", "Not stating the conclusion (contradiction, hence proved)"], cw="Show"))
     return out
 U["Q15_U02"] = dict(type="proof by contradiction", method="Factor pairs, solve simultaneous equations, reject each case.", profile={"fractions": True}, gen=q15b, orig="No positive integers x and y satisfy (3x + 2y)(2x − 5y) = 28")

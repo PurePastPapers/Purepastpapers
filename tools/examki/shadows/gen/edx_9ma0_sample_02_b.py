@@ -185,7 +185,7 @@ def q12():
 U["Q12_U01"] = dict(type="trigonometry (quadratic in sin x, transformed argument)", method="Replace cos² with 1 − sin², factorise, four solutions in range, then solve 2θ − φ = least suitable angle.", profile={"answer": "four 2 d.p. angles incl. two negative; one 2 d.p. angle"}, gen=q12, orig="(a) x = 14.48, 165.52, −19.47, −160.53; (b) θ = 5.26")
 
 # ---------------------------------------------------------------- Q13 R cos(theta + alpha) modelling
-Q13P = ((7, 4, 60, 2, "a passenger on a seaside observation wheel"), (9, 2, 75, 4, "a passenger in a cabin on a giant city wheel"), (6, 5, 72, 3, "a rider on a funfair big wheel"))
+Q13P = ((7, 4, 60, 2, "a passenger on a seaside observation wheel"), (9, 2, 75, 4, "a passenger in a cabin on a giant city wheel"), (6, 5, 72, 3, "a passenger on a funfair big wheel"))
 def q13_vals(p, q, w, h0):
     R2 = p*p + q*q; assert math.isqrt(R2)**2 != R2 and R2 != 109
     al = math.degrees(math.atan(q/p)); assert 0 < al < 90
@@ -275,8 +275,9 @@ def q14b():
         assert ok
         art = lambda w: ("an " if w[0] in "aeiou" else "a ") + w
         stem = (f"A company is to manufacture {art(nm)} with a capacity of {V} ml. The company models the {nm} as a closed right circular cylinder of radius r cm and height h cm, made from metal of negligible thickness.\n\nThe model with minimum total surface area has r = {rr} and h = {hh}.\n\n{cond}\n\n(c) With reference to the shape of the {nm}, suggest a reason why the company may choose not to manufacture a {nm} with minimum surface area.\n\n(1)")
-        if V == 350: reason = f"The diameter is 2 × {rr} = {asn(d, 2)} cm, which is more than 7 cm, so it breaks the vending machine condition"
-        elif V == 400: reason = f"The height {hh} cm is equal to the diameter {asn(d, 2)} cm, so the height is only 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement"
+        dm = f"{2*float(rr):.2f}"; assert float(dm) > 7 if V == 350 else True
+        if V == 350: reason = f"The diameter is 2 × {rr} = {dm} cm, which is more than 7 cm, so it breaks the vending machine condition"
+        elif V == 400: reason = f"The height {hh} cm is about the same as the diameter 2 × {rr} = {dm} cm, so the height is only about 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement"
         else: reason = f"The height {hh} cm is less than 12 cm, so the machine cannot seal it"
         out.append(sh("new context", stem, reason, ms(("B1", "A valid reason referring to the shape and the stated condition", reason)),
           [f"The model has h = 2r, so the {nm} is as tall as it is wide", f"Compare the dimensions with the condition given", reason],

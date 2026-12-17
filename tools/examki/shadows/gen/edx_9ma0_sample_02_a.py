@@ -90,15 +90,22 @@ Q04P = ((1, 5), (1, 7), (2, 5))   # f = e^(px), g = q ln x
 def q04():
     out = []
     for p, q in Q04P:
-        v = p*q; root_pow = q - 1; assert q % 2 == 1 and root_pow % 2 == 0
+        v = p*q; root_pow = v - 1
+        xs = sp.symbols('x', positive=True)
+        gf_ = sp.simplify(q*sp.log(sp.exp(p*xs))); fg_ = sp.simplify(sp.exp(p*q*sp.log(xs)))
+        assert gf_ == v*xs and fg_ == xs**v
         val = v**(1/root_pow); rt = sp.Integer(v)**sp.Rational(1, root_pow); assert not rt.is_rational
+        assert abs(val**root_pow - v) < 1e-9 and abs(v*val - val**v) < 1e-6
+        pm = "±" if root_pow % 2 == 0 else ""
+        rej = "as ln x is not defined at x = 0 and x < 0" if root_pow % 2 == 0 else "as ln x is not defined at x = 0"
+        fgtxt = f"e^({q} ln x)" if p == 1 else f"e^({p} × {q} ln x) = e^({v} ln x)"
         fx = "eˣ" if p == 1 else f"e^({p}x)"
         out.append(sh("new functions", f"Given\n\nf(x) = {fx},   x ∈ ℝ\n\ng(x) = {q} ln x,   x > 0, x ∈ ℝ\n\n(a) find an expression for gf(x), simplifying your answer.\n\n(2)\n\n(b) Show that there is only one real value of x for which gf(x) = fg(x)\n\n(3)",
-          f"(a) gf(x) = {v}x; (b) x = {v}^(1/{root_pow}) (= {val:.3g}) only",
+          f"(a) gf(x) = {v}x; (b) x = {v}^(1/{root_pow}) (= {val:.2f}) only",
           ms(("M1", f"Applies the functions in the correct order: gf(x) = {q} ln {fx}"), ("A1", f"gf(x) = {v}x (not left as {q} ln {fx})"),
-             ("M1", f"Sets gf(x) = fg(x): {v}x = x^{q} (fg(x) = e^({q} ln x) = x^{q}) or equivalent", ), ("M1", f"Solves the equation x({'x' + sup(root_pow) if root_pow > 1 else 'x'} − {v}) = 0 obtaining at least one solution", f"Solutions x = 0, x = ±{v}^(1/{root_pow})"),
-             ("A1", f"States x = {v}^(1/{root_pow}) only, as ln x is not defined at x = 0 and x < 0", f"Or: {v}x = x^{q} has three real solutions but ln x requires x > 0, so only one")),
-          [(f"gf(x) = {q} ln {fx} = {q}x = {v}x" if p == 1 else f"gf(x) = {q} ln {fx} = {q} × {p}x = {v}x"), f"fg(x) = e^({q} ln x) = x^{q}", f"x^{q} = {v}x ⇒ x(x^{root_pow} − {v}) = 0", f"x = 0 or x = ±{v}^(1/{root_pow})", f"ln x needs x > 0, so only x = {v}^(1/{root_pow})"],
+             ("M1", f"Sets gf(x) = fg(x): {v}x = x^{v} (fg(x) = {fgtxt} = x^{v}) or equivalent", ), ("M1", f"Solves the equation x({'x' + sup(root_pow) if root_pow > 1 else 'x'} − {v}) = 0 obtaining at least one solution", f"Solutions x = 0, x = {pm}{v}^(1/{root_pow})"),
+             ("A1", f"States x = {v}^(1/{root_pow}) only, {rej}", f"Or: {v}x = x^{v} has the solution x = 0 but ln x requires x > 0, so only one positive solution remains")),
+          [(f"gf(x) = {q} ln {fx} = {q}x = {v}x" if p == 1 else f"gf(x) = {q} ln {fx} = {q} × {p}x = {v}x"), f"fg(x) = {fgtxt} = x^{v}", f"x^{v} = {v}x ⇒ x(x^{root_pow} − {v}) = 0", f"x = 0 or x = {pm}{v}^(1/{root_pow})", f"ln x needs x > 0, so only x = {v}^(1/{root_pow})"],
           ["Leaving gf(x) as a ln expression without simplifying", "Mixing up fg(x) and gf(x)", "Not rejecting x = 0 and the negative root because of the domain of g"], cw="Show that"))
     return out
 U["Q04_U01"] = dict(type="functions (composite, exponential and log)", method="Compose, equate, solve and reject roots outside the domain.", profile={"answer": "linear expression; one irrational root"}, gen=q04, orig="gf(x) = 3x; x = √3")

@@ -27,6 +27,8 @@ def cof(c, body):
     c = F(c); sg = "−" if c < 0 else ""; c = abs(c)
     if c == 1: return f"{sg}{body}"
     return f"{sg}{fs(c)}{body}" if c.denominator == 1 else f"{sg}({fs(c)}){body}"
+_dec0 = dec
+def dec(x, dp=None): return _dec0(x, dp).replace("-", "−")
 def art(w): return "an" if w[0].lower() in "aeiou" else "a"
 
 # ---------------------------------------------------------------- Q09
@@ -83,8 +85,8 @@ U["Q10_U01"] = dict(type="differentiation from first principles (proof)", method
 
 # ---------------------------------------------------------------- Q11
 Q11 = (dict(h=F(14, 10), b=F(6, 10), c=F(5, 1000), h2=F(19, 10), intro="A batter hits a cricket ball.\n\nThe height, H metres, of the ball above the ground is modelled by the formula", who="the ball", mid="until it hits the ground", what="batter", unit_d="of the ball from the batter", ad="a different batter", cst="the ball is hit", obj="ball"),
-       dict(h=F(16, 10), b=F(6, 10), c=F(6, 1000), h2=F(19, 10), intro="An athlete throws a javelin.\n\nThe height, H metres, of the javelin above the ground is modelled by the formula", who="the javelin", mid="until it lands on the ground", what="athlete", unit_d="of the javelin from the athlete", ad="a different athlete", cst="the javelin is thrown", obj="javelin"),
-       dict(h=F(3, 10), b=F(9, 10), c=F(15, 1000), h2=F(6, 10), intro="A goalkeeper kicks a football from the ground.\n\nThe height, H metres, of the football above the ground is modelled by the formula", who="the football", mid="until it lands on the ground", what="goalkeeper", unit_d="of the football from the goalkeeper", ad="a different goalkeeper", cst="the football is kicked", obj="football"))
+       dict(h=F(16, 10), b=F(6, 10), c=F(1, 100), h2=F(19, 10), intro="An athlete throws a javelin.\n\nThe height, H metres, of the javelin above the ground is modelled by the formula", who="the javelin", mid="until it lands on the ground", what="athlete", unit_d="of the javelin from the athlete", ad="a different athlete", cst="the javelin is thrown", obj="javelin"),
+       dict(h=F(3, 10), b=F(9, 10), c=F(15, 1000), h2=F(6, 10), intro="A goalkeeper kicks a football.\n\nThe height, H metres, of the football above the ground is modelled by the formula", who="the football", mid="until it lands on the ground", what="goalkeeper", unit_d="of the football from the goalkeeper", ad="a different goalkeeper", cst="the football is kicked", obj="football"))
 def q11_vals(c):
     h, b, cc = c['h'], c['b'], c['c']; C = b/(2*cc); assert C.denominator == 1
     A = h + cc*C*C; d0 = float(C) + math.sqrt(float(C*C + h/cc)); return C, A, d0
@@ -142,7 +144,8 @@ def q12_stem(c, tail=""):
 def q12a():
     out = []
     for c in Q12:
-        lg = {1: "log10 N = log10 a + log10 T^(−b)", 5: "log10 N = log10 5 + log10 a + log10 T^b"}.get(c['coef'], "log10 N = log10 a + log10 T^(b/2)")
+        pw = c['m'] if len(c['m']) == 1 else f"({c['m']})"
+        lg = "log10 N = " + ("log10 5 + " if c['coef'] == 5 else "") + f"log10 a + log10 T^{pw}"
         out.append(sh("new relationship", q12_stem(c, "(a) Show that this relationship can be expressed in the form\n\nlog10 N = m log10 T + c\n\ngiving m and c in terms of the constants a and/or b.\n\n(2)"),
           f"m = {c['m']}, c = {c['cc']}", ms(("M1", f"Takes logs of both sides and uses the addition (multiplication) law: {lg}"), ("A1", f"Uses the power law, writes log10 N = {c['m']} log10 T + ({c['cc']}) and states m = {c['m']} and c = {c['cc']}")),
           ["Take log10 of both sides", "Split the log of the product", "Bring the power down: log10 T^n = n log10 T"], ["Taking logs of each term separately (log of a sum)", "Dropping the constant factor or the sign of the power"], cw="Show that"))
@@ -153,9 +156,9 @@ def q12b():
         fig, pts = q12_fig(c); c0 = c['c0']; g = c['g']; asn = 10**float(c0)/c['coef']; bval = float(g/c['fac']); Nv = 10**(float(c0) + float(g)*math.log10(3))
         ans = sfig(Nv, 2); lo, hi = sfig(Nv*0.81, 2), sfig(Nv*1.19, 2); assert float(lo) < float(ans) < float(hi)
         asf = sfig(asn, 3); Nm = float(asf)*c['coef']*3**float(g)
-        ctxt = f"a = 10^{dec(c0)} = {asf}" if c['coef'] == 1 else f"5a = 10^{dec(c0)} = {sfig(10**float(c0), 3)} so a = {asf}"
+        gm = f"({dec(g).replace('-', '−')})"; ctxt = f"a = 10^{dec(c0)} = {asf}" if c['coef'] == 1 else f"5a = 10^{dec(c0)} = {sfig(10**float(c0), 3)} so a = {asf}"
         out.append(sh("new relationship and data", q12_stem(c, fig + "\n\n(b) Use the information provided to estimate the number of " + c['sname'] + f" present {3} {c['unit']}s after the start of the experiment.\n\n(4)").replace(f" present 3 {c['unit']}s after the start of the experiment", f" at T = 3 ({'3 ' + c['unit'] + 's after the start'})") if False else q12_stem(c, fig + f"\n\n(b) Use the information provided to estimate the number of {c['sname']} when T = 3.\n\n(4)"),
-          f"N ≈ {ans}", ms(("M1", f"Uses the graph to find a or b: {ctxt}, or gradient {dec(g)} gives b = {dec(abs(bval)) if bval < 0 else dec(bval)}" + (" (b = −gradient)" if c['fac'] < 0 else (" (b = 2 × gradient)" if c['fac'] != 1 else ""))), ("M1", "Uses the graph to find both a and b (a from the intercept, b from the gradient)"), ("M1", f"Uses T = 3 in {c['rel']} with their a and b, eg {asf} × {'5 × ' if c['coef'] == 5 else ''}3^{dec(g)}" if c['coef'] == 1 else f"Uses T = 3 in {c['rel']} with their a and b, eg 5 × {asf} × 3^{dec(g)}"), ("A1", f"Number ≈ {ans}", f"Allow {lo} to {hi} following correct work")),
+          f"N ≈ {ans}", ms(("M1", f"Uses the graph to find a or b: {ctxt}, or gradient {dec(g)} gives b = {dec(abs(bval)) if bval < 0 else dec(bval)}" + (" (b = −gradient)" if c['fac'] < 0 else (" (b = 2 × gradient)" if c['fac'] != 1 else ""))), ("M1", "Uses the graph to find both a and b (a from the intercept, b from the gradient)"), ("M1", f"Uses T = 3 in {c['rel']} with their a and b, eg {asf} × {'5 × ' if c['coef'] == 5 else ''}3^{gm}" if c['coef'] == 1 else f"Uses T = 3 in {c['rel']} with their a and b, eg 5 × {asf} × 3^{gm}"), ("A1", f"Number ≈ {ans}", f"Allow {lo} to {hi} following correct work")),
           [f"Intercept {dec(c0)}: log10({'5a' if c['coef'] == 5 else 'a'}) = {dec(c0)}", f"Gradient = ({dec(pts[-1][1])} − {dec(pts[0][1])})/1.2 = {dec(g)} = {c['m']}", f"log10 N = {dec(c0)} + ({dec(g)}) × log10 3 = {rnd(float(c0) + float(g)*math.log10(3), 3)}", f"N = 10^{rnd(float(c0) + float(g)*math.log10(3), 3)} ≈ {ans}"],
           ["Taking the gradient as b when m is not b", "Reading log10 N and not converting back with 10^", "Using T = 3 as log10 T"], cw="Estimate"))
         assert abs(Nm - Nv)/Nv < 0.02
@@ -174,7 +177,7 @@ def q12d():
     out = []
     for c in Q12:
         out.append(sh("new relationship", q12_stem(c, "(d) With reference to the model, interpret the value of the constant a.\n\n(1)"),
-          c['dd'], ms(("B1", c['dd'].replace("a is ", "States that a is ").replace("5a is", "States that 5a is"), "Allow a numerical explanation: T = 1 gives N = " + ("5a" if c['coef'] == 5 else "a"))),
+          c['dd'], ms(("B1", "States that " + c['dd'], "Allow a numerical explanation: T = 1 gives N = " + ("5a" if c['coef'] == 5 else "a"))),
           ["Put T = 1 in the model", f"N = {'5a' if c['coef'] == 5 else 'a'}"], ["Saying a is the gradient", "Saying a is the number at the start (T = 0)"], cw="Interpret"))
     return out
 U["Q12_U01"] = dict(type="logarithms (linearising a power law)", method="Take logs, product and power laws.", profile={"answer": "m and c in terms of a, b"}, gen=q12a, orig="m = b, c = log10 a")
@@ -235,7 +238,7 @@ U["Q13_U01"] = dict(type="parametric differentiation and normal (show that)", me
 U["Q13_U02"] = dict(type="parametric curve and line intersection", method="Substitute, use cos 2t identity, quadratic in cos t, reject P.", profile={"answer": "exact surd coordinates"}, gen=q13b, orig="Q = (5/3, 7√3/18)")
 
 # ---------------------------------------------------------------- Q14
-Q14 = (dict(n=3, K=F(3, 2), q=3, r=8, L=2), dict(n=1, K=F(1, 4), q=1, r=6, L=4), dict(n=2, K=F(9, 8), q=3, r=8, L=2))
+Q14 = (dict(n=3, K=F(3, 2), q=3, r=8, L=2), dict(n=1, K=F(1, 4), q=1, r=6, L=4), dict(n=2, K=F(9, 8), q=2, r=7, L=2))
 def q14_fn(c):
     n, K = c['n'], c['K']; num = (str(K.numerator) if K.numerator != 1 else "") + f"x{sup(n) if n > 1 else ''} ln x"
     t = num if K.denominator == 1 else f"({num})/{K.denominator}"

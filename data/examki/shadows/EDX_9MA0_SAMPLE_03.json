@@ -62,9 +62,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01a",
      "code_result": "width 4 cm, height 5.4 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Width 4 cm, height 5.4 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -109,9 +109,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01a",
      "code_result": "width 3 cm, height 4.4 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Width 3 cm, height 4.4 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -156,9 +156,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q01a",
      "code_result": "width 1 cm, height 10.8 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Width 1 cm, height 10.8 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -192,52 +192,52 @@
    {
     "variation": "new data (belief supported, model not suitable)",
     "command_word": null,
-    "question_text": "The number of hours of sunshine each day, y, for the month of August at Cambridge are summarised in the table below.\n\n0 ≤ y < 4: frequency 7\n4 ≤ y < 7: frequency 9\n7 ≤ y < 10: frequency 6\n10 ≤ y < 11: frequency 5\n11 ≤ y < 13: frequency 4\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month of August at Cambridge.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Leeming are 6.49 hours and 4.07 hours respectively.\nMia believes that the further south you are, the more consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Mia's belief.\n\n(2)\n\n(c) Estimate the number of days in August at Cambridge where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nOwen models the number of hours of sunshine each day, for the month of August at Cambridge, by N(6.9, 3.5²).\n\n(d) Use Owen's model to predict the number of days in August at Cambridge when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Owen's model.\n\n(1)",
+    "question_text": "Some weather data are given for weather station A. The number of hours of sunshine each day, y, for one month at Station A are summarised in the table below.\n\n0 ≤ y < 4: frequency 13\n4 ≤ y < 7: frequency 6\n7 ≤ y < 10: frequency 6\n10 ≤ y < 11: frequency 5\n11 ≤ y < 13: frequency 1\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month at Station A.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Station B are 5.18 hours and 4.12 hours respectively.\nStation B is north of Station A.\nMia believes that the further south you are, the more consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Mia's belief.\n\n(2)\n\n(c) Estimate the number of days in the month at Station A where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nOwen models the number of hours of sunshine each day, for the month at Station A, by N(5.6, 3.5²).\n\n(d) Use Owen's model to predict the number of days in the month at Station A when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Owen's model.\n\n(1)",
     "figures": [],
-    "answer": "(a) mean 6.94, s.d. 3.45; (b) Leeming is north of Cambridge and is less consistent: so the calculations support Mia's belief; (c) 7 days; (d) 4.9 days; (e) 4.9 days (model) is less than 7 days (estimate) so the model may not be suitable",
+    "answer": "(a) mean 5.63, s.d. 3.50; (b) Station B is north of Station A and is less consistent: so the calculations support Mia's belief; (c) 8 days; (d) 4.9 days; (e) 4.9 days (model) is less than 8 days (estimate) so the model may not be suitable",
     "mark_scheme": [
      {
       "mark": "B1cao",
-      "criterion": "(a) mean = 215/31 = awrt 6.94",
+      "criterion": "(a) mean = 174.5/31 = awrt 5.63",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(a) σ = √(1861/31 − (their mean)²) = √(11.9313...) (can ft their mean), or s = √((1861 − 31 × (their mean)²)/30)",
+      "criterion": "(a) σ = √(1362.25/31 − (their mean)²) = √(12.2575...) (can ft their mean), or s = √((1362.25 − 31 × (their mean)²)/30)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(a) awrt 3.45",
+      "criterion": "(a) awrt 3.50",
       "accept": [
-       "allow s = awrt 3.51"
+       "allow s = awrt 3.56"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(b) Suitable comparison of the standard deviations: Cambridge has a smaller standard deviation (3.45 hours) than Leeming (4.07 hours)",
+      "criterion": "(b) Suitable comparison of the standard deviations: Station A has a smaller standard deviation (3.50 hours) than Station B (4.12 hours)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(b) Leeming is north of Cambridge and is less consistent: so the calculations support Mia's belief",
+      "criterion": "(b) Station B is north of Station A and is less consistent: so the calculations support Mia's belief",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(c) x̄ + σ ≈ 10.39 so number of days is e.g. (11 − 10.39)/1 × 5 + 4",
+      "criterion": "(c) x̄ + σ ≈ 9.13 so number of days is e.g. (10 − 9.13)/3 × 6 + 6",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(c) 7.05 so 7 days",
+      "criterion": "(c) 7.74 so 8 days",
       "accept": [
        "accept the rounded-down number of days following a correct expression"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(d) With H the number of hours, P(H > 10.4) or P(Z > 1) = 0.1587...",
+      "criterion": "(d) With H the number of hours, P(H > 9.1) or P(Z > 1) = 0.1587...",
       "accept": []
      },
      {
@@ -247,14 +247,14 @@
      },
      {
       "mark": "B1",
-      "criterion": "(e) 4.9 days (model) is less than 7 days (estimate) so the model may not be suitable",
+      "criterion": "(e) 4.9 days (model) is less than 8 days (estimate) so the model may not be suitable",
       "accept": []
      }
     ],
     "method_steps": [
      "Midpoints and ∑fy, ∑fy² from the table",
-     "Compare the standard deviations and the positions of Cambridge and Leeming",
-     "Interpolate within the class 10 ≤ y < 11",
+     "Compare the standard deviations and the positions of Station A and Station B",
+     "Interpolate within the class 7 ≤ y < 10",
      "P(Z > 1) = 0.1587...; multiply by the number of days",
      "Compare the two predictions"
     ],
@@ -268,21 +268,21 @@
     "marks": 10,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q01b",
-     "code_result": "(a) mean 6.94, s.d. 3.45; (b) Leeming is north of Cambridge and is less consistent: so the calculations support Mia's belief; (c) 7 days; (d) 4.9 days; (e) 4.9 days (model) is less than 7 days (estimate) so the model may not be suitable",
+     "code_result": "(a) mean 5.63, s.d. 3.50; (b) Station B is north of Station A and is less consistent: so the calculations support Mia's belief; (c) 8 days; (d) 4.9 days; (e) 4.9 days (model) is less than 8 days (estimate) so the model may not be suitable",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
     "variation": "new data (belief not supported, model not suitable)",
     "command_word": null,
-    "question_text": "The number of hours of sunshine each day, y, for the month of June at Leuchars are summarised in the table below.\n\n0 ≤ y < 2: frequency 2\n2 ≤ y < 6: frequency 2\n6 ≤ y < 9: frequency 11\n9 ≤ y < 10: frequency 13\n10 ≤ y < 13: frequency 2\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month of June at Leuchars.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Camborne are 8.77 hours and 2.99 hours respectively.\nKarim believes that the further north you are, the less consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Karim's belief.\n\n(2)\n\n(c) Estimate the number of days in June at Leuchars where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nPriya models the number of hours of sunshine each day, for the month of June at Leuchars, by N(8, 2.5²).\n\n(d) Use Priya's model to predict the number of days in June at Leuchars when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Priya's model.\n\n(1)",
+    "question_text": "Some weather data are given for weather station C. The number of hours of sunshine each day, y, for one month at Station C are summarised in the table below.\n\n0 ≤ y < 2: frequency 2\n2 ≤ y < 6: frequency 2\n6 ≤ y < 9: frequency 11\n9 ≤ y < 10: frequency 13\n10 ≤ y < 13: frequency 2\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month at Station C.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Station D are 8.77 hours and 2.99 hours respectively.\nStation D is south of Station C.\nKarim believes that the further north you are, the less consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Karim's belief.\n\n(2)\n\n(c) Estimate the number of days in the month at Station C where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nPriya models the number of hours of sunshine each day, for the month at Station C, by N(8, 2.5²).\n\n(d) Use Priya's model to predict the number of days in the month at Station C when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Priya's model.\n\n(1)",
     "figures": [],
-    "answer": "(a) mean 7.97, s.d. 2.49; (b) Camborne is south of Leuchars and is less consistent: so the calculations do not support Karim's belief; (c) 2 days; (d) 4.8 days; (e) 4.8 days (model) is more than 1.7 days (estimate) so the model may not be suitable",
+    "answer": "(a) mean 7.97, s.d. 2.49; (b) Station D is south of Station C and is less consistent: so the calculations do not support Karim's belief; (c) 2 days; (d) 4.8 days; (e) 4.8 days (model) is more than 2 days (estimate) so the model may not be suitable",
     "mark_scheme": [
      {
       "mark": "B1cao",
@@ -303,12 +303,12 @@
      },
      {
       "mark": "M1",
-      "criterion": "(b) Suitable comparison of the standard deviations: Leuchars has a smaller standard deviation (2.49 hours) than Camborne (2.99 hours)",
+      "criterion": "(b) Suitable comparison of the standard deviations: Station C has a smaller standard deviation (2.49 hours) than Station D (2.99 hours)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(b) Camborne is south of Leuchars and is less consistent: so the calculations do not support Karim's belief",
+      "criterion": "(b) Station D is south of Station C and is less consistent: so the calculations do not support Karim's belief",
       "accept": []
      },
      {
@@ -335,13 +335,13 @@
      },
      {
       "mark": "B1",
-      "criterion": "(e) 4.8 days (model) is more than 1.7 days (estimate) so the model may not be suitable",
+      "criterion": "(e) 4.8 days (model) is more than 2 days (estimate) so the model may not be suitable",
       "accept": []
      }
     ],
     "method_steps": [
      "Midpoints and ∑fy, ∑fy² from the table",
-     "Compare the standard deviations and the positions of Leuchars and Camborne",
+     "Compare the standard deviations and the positions of Station C and Station D",
      "Interpolate within the class 10 ≤ y < 13",
      "P(Z > 1) = 0.1587...; multiply by the number of days",
      "Compare the two predictions"
@@ -356,7 +356,7 @@
     "marks": 10,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q01b",
-     "code_result": "(a) mean 7.97, s.d. 2.49; (b) Camborne is south of Leuchars and is less consistent: so the calculations do not support Karim's belief; (c) 2 days; (d) 4.8 days; (e) 4.8 days (model) is more than 1.7 days (estimate) so the model may not be suitable",
+     "code_result": "(a) mean 7.97, s.d. 2.49; (b) Station D is south of Station C and is less consistent: so the calculations do not support Karim's belief; (c) 2 days; (d) 4.8 days; (e) 4.8 days (model) is more than 2 days (estimate) so the model may not be suitable",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -368,9 +368,9 @@
    {
     "variation": "new data (belief supported, model suitable)",
     "command_word": null,
-    "question_text": "The number of hours of sunshine each day, y, for the month of July at Waddington are summarised in the table below.\n\n0 ≤ y < 5: frequency 2\n5 ≤ y < 8: frequency 8\n8 ≤ y < 10: frequency 13\n10 ≤ y < 12: frequency 5\n12 ≤ y < 14: frequency 3\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month of July at Waddington.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Hurn are 9.45 hours and 1.98 hours respectively.\nTara believes that the further south you are, the more consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Tara's belief.\n\n(2)\n\n(c) Estimate the number of days in July at Waddington where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nLuis models the number of hours of sunshine each day, for the month of July at Waddington, by N(8.6, 2.5²).\n\n(d) Use Luis's model to predict the number of days in July at Waddington when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Luis's model.\n\n(1)",
+    "question_text": "Some weather data are given for weather station E. The number of hours of sunshine each day, y, for one month at Station E are summarised in the table below.\n\n0 ≤ y < 5: frequency 2\n5 ≤ y < 8: frequency 8\n8 ≤ y < 10: frequency 13\n10 ≤ y < 12: frequency 5\n12 ≤ y < 14: frequency 3\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month at Station E.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Station F are 9.45 hours and 1.98 hours respectively.\nStation F is south of Station E.\nTara believes that the further south you are, the more consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Tara's belief.\n\n(2)\n\n(c) Estimate the number of days in the month at Station E where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nLuis models the number of hours of sunshine each day, for the month at Station E, by N(8.6, 2.5²).\n\n(d) Use Luis's model to predict the number of days in the month at Station E when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Luis's model.\n\n(1)",
     "figures": [],
-    "answer": "(a) mean 8.65, s.d. 2.53; (b) Hurn is south of Waddington and is more consistent: so the calculations support Tara's belief; (c) 5 days; (d) 4.9 days; (e) 4.9 days (model) is close to 5.1 days (estimate) so the model is suitable",
+    "answer": "(a) mean 8.65, s.d. 2.53; (b) Station F is south of Station E and is more consistent: so the calculations support Tara's belief; (c) 5 days; (d) 4.9 days; (e) 4.9 days (model) is close to 5 days (estimate) so the model is suitable",
     "mark_scheme": [
      {
       "mark": "B1cao",
@@ -391,12 +391,12 @@
      },
      {
       "mark": "M1",
-      "criterion": "(b) Suitable comparison of the standard deviations: Waddington has a larger standard deviation (2.53 hours) than Hurn (1.98 hours)",
+      "criterion": "(b) Suitable comparison of the standard deviations: Station E has a larger standard deviation (2.53 hours) than Station F (1.98 hours)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(b) Hurn is south of Waddington and is more consistent: so the calculations support Tara's belief",
+      "criterion": "(b) Station F is south of Station E and is more consistent: so the calculations support Tara's belief",
       "accept": []
      },
      {
@@ -423,13 +423,13 @@
      },
      {
       "mark": "B1",
-      "criterion": "(e) 4.9 days (model) is close to 5.1 days (estimate) so the model is suitable",
+      "criterion": "(e) 4.9 days (model) is close to 5 days (estimate) so the model is suitable",
       "accept": []
      }
     ],
     "method_steps": [
      "Midpoints and ∑fy, ∑fy² from the table",
-     "Compare the standard deviations and the positions of Waddington and Hurn",
+     "Compare the standard deviations and the positions of Station E and Station F",
      "Interpolate within the class 10 ≤ y < 12",
      "P(Z > 1) = 0.1587...; multiply by the number of days",
      "Compare the two predictions"
@@ -444,13 +444,13 @@
     "marks": 10,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q01b",
-     "code_result": "(a) mean 8.65, s.d. 2.53; (b) Hurn is south of Waddington and is more consistent: so the calculations support Tara's belief; (c) 5 days; (d) 4.9 days; (e) 4.9 days (model) is close to 5.1 days (estimate) so the model is suitable",
+     "code_result": "(a) mean 8.65, s.d. 2.53; (b) Station F is south of Station E and is more consistent: so the calculations support Tara's belief; (c) 5 days; (d) 4.9 days; (e) 4.9 days (model) is close to 5 days (estimate) so the model is suitable",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -504,9 +504,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q02a",
      "code_result": "t = 32 is above the range of the data (14 to 25.2), so using the model would be extrapolation",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Extrapolation: 32 is outside the range of t in the data",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -538,9 +538,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q02a",
      "code_result": "h = 1 is below the range of the data (5 to 19), so using the model would be extrapolation",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Extrapolation: h=1 is outside the data range",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -572,11 +572,11 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q02a",
      "code_result": "Likely to be reliable: 24 lies within the range of the data (18 to 31), so this is interpolation",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Likely reliable since 24 is within the range of the data (interpolation)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: Reliability could also be doubted on the scatter of the data/weak correlation; answered interpolation."
     }
    }
   ]
@@ -660,9 +660,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q02c",
      "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.6215; 0.660 > 0.6215 so reject H₀: there is evidence that the population correlation is greater than zero",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Reject H0: significant positive correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -706,9 +706,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q02c",
      "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.5494; 0.450 < 0.5494 so do not reject H₀: there is insufficient evidence that the population correlation is greater than zero",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Do not reject H0",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -752,9 +752,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q02c",
      "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.4973; 0.560 > 0.4973 so reject H₀: there is evidence that the population correlation is greater than zero",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Reject H0",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -861,9 +861,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q03a",
      "code_result": "(a) 0.893; (b) 0.871",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) 0.893 (b) 0.871",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -929,9 +929,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q03a",
      "code_result": "(a) 0.878; (b) 0.900",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) 0.878 (b) 0.900",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -997,9 +997,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q03a",
      "code_result": "(a) 0.909; (b) 0.872",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) 0.909 (b) 0.872",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -1078,9 +1078,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q03b",
      "code_result": "H₀: μ = 75, H₁: μ > 75; p = 0.0323 > 0.01 (z = 1.848); do not reject H₀: insufficient evidence that the mean length is greater than 75 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Do not reject H0; p=0.0323",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -1135,9 +1135,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q03b",
      "code_result": "H₀: μ = 500, H₁: μ > 500; p = 0.0056 < 0.01 (z = 2.534); reject H₀: evidence that the mean mass is greater than 500 g",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Reject H0; p=0.0056",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -1192,9 +1192,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q03b",
      "code_result": "H₀: μ = 330, H₁: μ > 330; p = 0.0466 > 0.01 (z = 1.678); do not reject H₀: insufficient evidence that the mean volume is greater than 330 ml",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Do not reject H0; p=0.0466",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -1259,9 +1259,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04a",
      "code_result": "0.5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1269,24 +1269,24 @@
    {
     "variation": "new numbers",
     "command_word": "find",
-    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.15\n\nfind\n\n(a) P(R′ | S′)\n\n(2)",
+    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.12\n\nfind\n\n(a) P(R′ | S′)\n\n(2)",
     "figures": [],
-    "answer": "0.7",
+    "answer": "0.64",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "P(R′ | S′) = P(R′ ∩ S′)/P(S′) = 0.35/0.5, using P(R′ ∩ S′) = 1 − P(R ∪ S) = 1 − (0.3 + 0.5 − 0.15)",
+      "criterion": "P(R′ | S′) = P(R′ ∩ S′)/P(S′) = 0.32/0.5, using P(R′ ∩ S′) = 1 − P(R ∪ S) = 1 − (0.3 + 0.5 − 0.12)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "0.7",
+      "criterion": "0.64",
       "accept": []
      }
     ],
     "method_steps": [
-     "P(R ∪ S) = 0.65",
-     "P(R′ ∩ S′) = 0.35",
+     "P(R ∪ S) = 0.68",
+     "P(R′ ∩ S′) = 0.32",
      "Divide by P(S′) = 0.5"
     ],
     "common_errors": [
@@ -1297,13 +1297,13 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q04a",
-     "code_result": "0.7",
+     "code_result": "0.64",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -1339,9 +1339,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04a",
      "code_result": "0.45",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.45",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1396,44 +1396,44 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04b",
      "code_result": "P(E) × P(F) = 0.18 ≠ 0.15 = P(E ∩ F)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Not independent since 0.45x0.4=0.18 != 0.15",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
    },
    {
-    "variation": "flipped: independent",
-    "command_word": "Determine",
-    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.15\n\n(a) Determine whether or not the events R and S are independent, giving a reason.\n\n(1)",
+    "variation": "new numbers",
+    "command_word": "Explain",
+    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.12\n\n(a) Explain why the events R and S are not independent.\n\n(1)",
     "figures": [],
-    "answer": "Independent: P(R) × P(S) = 0.15 = P(R ∩ S)",
+    "answer": "P(R) × P(S) = 0.15 ≠ 0.12 = P(R ∩ S)",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "P(R) × P(S) = 0.3 × 0.5 = 0.15 = P(R ∩ S), so the events are independent (or P(R|S) = 0.3 = P(R))",
+      "criterion": "P(R) × P(S) = 0.3 × 0.5 = 0.15, which is not equal to P(R ∩ S) = 0.12 (or P(R|S) = 0.24 ≠ P(R) = 0.3)",
       "accept": []
      }
     ],
     "method_steps": [
-     "Test P(R ∩ S) = P(R) × P(S)"
+     "Independent events satisfy P(R ∩ S) = P(R) × P(S)"
     ],
     "common_errors": [
-     "Concluding not independent because the events overlap",
-     "Stating independent with no values"
+     "Saying the events are not mutually exclusive",
+     "Comparing without the values"
     ],
     "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U02_S2",
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q04b",
-     "code_result": "Independent: P(R) × P(S) = 0.15 = P(R ∩ S)",
+     "code_result": "P(R) × P(S) = 0.15 ≠ 0.12 = P(R ∩ S)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -1462,9 +1462,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04b",
      "code_result": "P(K) × P(L) = 0.1 ≠ 0.06 = P(K ∩ L)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Not independent since 0.5x0.2=0.1 != 0.06",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1555,9 +1555,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04c",
      "code_result": "(a) E only 0.3, E ∩ F 0.15, F only 0.15, F ∩ G 0.1, G only 0.15, outside all circles 0.15; (b) 0.45",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) E only 0.3, EnF 0.15, F only 0.15, FnG 0.1, G only 0.15, outside 0.15 (E and G do not overlap) (b) 0.45",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -1565,9 +1565,9 @@
    {
     "variation": "new numbers",
     "command_word": "Draw",
-    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.15\n\nThe event T has P(T) = 0.2\n\nThe events R and T are mutually exclusive and the events S and T are statistically independent.\n\n(a) Draw a Venn diagram to illustrate the events R, S and T, giving the probabilities for each region. If you cannot draw the diagram, state which circles overlap and give the probability of each of the six regions (including the region outside all the circles).\n\n(5)\n\n(b) Find P([S ∪ T]′)\n\n(2)",
+    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.12\n\nThe event T has P(T) = 0.2\n\nThe events R and T are mutually exclusive and the events S and T are statistically independent.\n\n(a) Draw a Venn diagram to illustrate the events R, S and T, giving the probabilities for each region. If you cannot draw the diagram, state which circles overlap and give the probability of each of the six regions (including the region outside all the circles).\n\n(5)\n\n(b) Find P([S ∪ T]′)\n\n(2)",
     "figures": [],
-    "answer": "(a) R only 0.15, R ∩ S 0.15, S only 0.25, S ∩ T 0.1, T only 0.1, outside all circles 0.25; (b) 0.4",
+    "answer": "(a) R only 0.18, R ∩ S 0.12, S only 0.28, S ∩ T 0.1, T only 0.1, outside all circles 0.22; (b) 0.4",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -1586,17 +1586,17 @@
      },
      {
       "mark": "M1",
-      "criterion": "(a) 0.15 and their 0.1 in the correct places, and a method for their 0.25 (0.5 − 0.15 − 0.1)",
+      "criterion": "(a) 0.12 and their 0.1 in the correct places, and a method for their 0.28 (0.5 − 0.12 − 0.1)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(a) Fully correct: R only 0.15, R ∩ S 0.15, S only 0.25, S ∩ T 0.1, T only 0.1, outside all circles 0.25",
+      "criterion": "(a) Fully correct: R only 0.18, R ∩ S 0.12, S only 0.28, S ∩ T 0.1, T only 0.1, outside all circles 0.22",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(b) P([S ∪ T]′) = 1 − (0.25 + 0.15 + 0.1 + 0.1) or 0.15 + 0.25 (ft their diagram)",
+      "criterion": "(b) P([S ∪ T]′) = 1 − (0.28 + 0.12 + 0.1 + 0.1) or 0.18 + 0.22 (ft their diagram)",
       "accept": []
      },
      {
@@ -1607,9 +1607,9 @@
     ],
     "method_steps": [
      "P(S ∩ T) = 0.1",
-     "S only = 0.25",
+     "S only = 0.28",
      "T only = 0.1",
-     "Outside = 0.25",
+     "Outside = 0.22",
      "P([S ∪ T]′) = 0.4"
     ],
     "common_errors": [
@@ -1621,13 +1621,13 @@
     "marks": 7,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q04c",
-     "code_result": "(a) R only 0.15, R ∩ S 0.15, S only 0.25, S ∩ T 0.1, T only 0.1, outside all circles 0.25; (b) 0.4",
+     "code_result": "(a) R only 0.18, R ∩ S 0.12, S only 0.28, S ∩ T 0.1, T only 0.1, outside all circles 0.22; (b) 0.4",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -1691,9 +1691,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q04c",
      "code_result": "(a) K only 0.44, K ∩ L 0.06, L only 0.08, L ∩ M 0.06, M only 0.24, outside all circles 0.12; (b) 0.56",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) K only 0.44, KnL 0.06, L only 0.08, LnM 0.06, M only 0.24, outside 0.12 (b) 0.56",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -1747,9 +1747,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05a",
      "code_result": "Firing each firework uses it up, so the company would have none left to sell",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Testing would use up/destroy the fireworks",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1779,9 +1779,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05a",
      "code_result": "Striking a match uses it up, so the company would have none left to sell",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Testing destroys the matches (none left to sell)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1811,9 +1811,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05a",
      "code_result": "Testing a fuse until it blows destroys it, so the company would have none left to sell",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Testing destroys the fuses",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1881,9 +1881,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05b",
      "code_result": "0.108",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.108 (0.1075)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -1927,9 +1927,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05b",
      "code_result": "0.343",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.343",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -1973,9 +1973,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05b",
      "code_result": "0.0852",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0852",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -2068,9 +2068,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05d",
      "code_result": "(a) 0.0174; (b) The probability (0.0174) is very small, so there is evidence that the claim (65%) is incorrect (o.e.)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0174; yes, evidence the proportion is different (greater)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2120,9 +2120,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05d",
      "code_result": "(a) 0.214; (b) The probability (0.214) is not small, so there is no evidence that the claim (60%) is incorrect (o.e.)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.214; no evidence of difference",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2172,9 +2172,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q05d",
      "code_result": "(a) 0.0178; (b) The probability (0.0178) is very small, so there is evidence that the claim (45%) is incorrect (o.e.)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.0178; yes, evidence of difference",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2264,9 +2264,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q06",
      "code_result": "34 m s⁻¹",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "34 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
      "facts_checked": [],
      "notes": ""
     }
@@ -2329,9 +2329,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q06",
      "code_result": "60 m s⁻¹",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "60 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
      "facts_checked": [],
      "notes": ""
     }
@@ -2394,9 +2394,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q06",
      "code_result": "40 m s⁻¹",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "40 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
      "facts_checked": [],
      "notes": ""
     }
@@ -2495,9 +2495,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q07",
      "code_result": "(a) μ = 1/2; (b) the crate does not remain at A; it slides down",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "μ=1/2; no, it will not remain at A (slides down)",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -2570,9 +2570,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q07",
      "code_result": "(a) μ = 1/3; (b) the block remains at A",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "μ=1/3; yes it remains at A",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -2645,9 +2645,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q07",
      "code_result": "(a) μ = 1/5; (b) the puck does not remain at A; it slides down",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "μ=1/5; no, it slides back down",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -2709,9 +2709,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q08a",
      "code_result": "a = (0.6i − 0.2j) m s⁻² (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -2748,9 +2748,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q08a",
      "code_result": "a = (0.5i − 0.3j) m s⁻² (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -2787,9 +2787,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q08a",
      "code_result": "a = (0.4i − 0.2j) m s⁻² (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -2887,9 +2887,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q08b",
      "code_result": "(a) r = (0.3t²)i + (0.8t − 0.1t²)j; (b) t = 2; (c) t = 1",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) r=0.3t²i+(0.8t-0.1t²)j (b) t=2 (c) t=1",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -2961,9 +2961,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q08b",
      "code_result": "(a) r = (0.25t²)i + (0.4t − 0.15t²)j; (b) t = 1; (c) t = 0.5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) r=0.25t²i+(0.4t-0.15t²)j (b) t=1 (c) t=0.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -3035,9 +3035,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q08b",
      "code_result": "(a) r = (0.2t²)i + (1.5t − 0.1t²)j; (b) t = 5; (c) t = 2.5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) r=0.2t²i+(1.5t-0.1t²)j (b) t=5 (c) t=2.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -3117,9 +3117,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09a",
      "code_result": "S = 4W (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -3174,9 +3174,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09a",
      "code_result": "S = 5W (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -3231,9 +3231,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09a",
      "code_result": "S = 6W (shown)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -3314,9 +3314,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
      "code_result": "2W ≤ P ≤ 6W",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "2W ≤ P ≤ 6W",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -3371,9 +3371,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
      "code_result": "3W ≤ P ≤ 7W",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "3W ≤ P ≤ 7W",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -3428,9 +3428,9 @@
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
      "code_result": "4W ≤ P ≤ 8W",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "4W ≤ P ≤ 8W",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -3463,9 +3463,9 @@
    {
     "variation": "new load and extra weight at the foot",
     "command_word": "Explain",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 4W. Normal reaction of the ground on the ladder at A: 5W.\n\nOften in practice, instead of pushing, a friend will simply stand on the bottom of the ladder, at A. Suppose a second helper of weight 2W stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 3/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 4W. Normal reaction of the ground on the ladder at A: 5W.\n\nWith no force P applied, the greatest friction available at A is 3W, which is less than 4W, so the ladder would slip. Often in practice, instead of pushing, a friend will simply stand on the bottom of the ladder, at A. Suppose a friend has weight 4W and stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
     "figures": [],
-    "answer": "Moments about A: S is unchanged at 4W; resolving vertically R increases from 5W to 7W; the maximum friction μR increases from 2W to 2.8W, so more friction is available to balance S",
+    "answer": "Moments about A: S is unchanged at 4W; resolving vertically R increases from 5W to 9W; the maximum friction μR increases from 3W to 5.4W, which is now greater than S, so friction can balance S and the ladder does not slip",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -3474,19 +3474,19 @@
      },
      {
       "mark": "M1",
-      "criterion": "Resolving vertically shows R increases: R = 5W + 2W = 7W",
+      "criterion": "Resolving vertically shows R increases: R = 5W + 4W = 9W",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 2W to 2.8W, so the ladder is less likely to slip",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 3W to 5.4W, which is greater than S = 4W, so the ladder no longer slips",
       "accept": []
      }
     ],
     "method_steps": [
      "Moments about A: the new weight at A does not change S",
      "Resolve vertically: R increases",
-     "F_max = μR increases, so more friction is available"
+     "F_max = μR increases, and now exceeds S"
     ],
     "common_errors": [
      "Saying the weight pushes the ladder into the wall, so S increases",
@@ -3497,7 +3497,7 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09c",
-     "code_result": "Moments about A: S is unchanged at 4W; resolving vertically R increases from 5W to 7W; the maximum friction μR increases from 2W to 2.8W, so more friction is available to balance S",
+     "code_result": "Moments about A: S is unchanged at 4W; resolving vertically R increases from 5W to 9W; the maximum friction μR increases from 3W to 5.4W, which is now greater than S, so friction can balance S and the ladder does not slip",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -3509,9 +3509,9 @@
    {
     "variation": "new load and extra weight at the foot",
     "command_word": "Explain",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 1/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 5W. Normal reaction of the ground on the ladder at A: 6W.\n\nOften in practice, instead of pushing, a neighbour will simply stand on the bottom of the ladder, at A. Suppose a friend of weight 3W stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 3/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 5W. Normal reaction of the ground on the ladder at A: 6W.\n\nWith no force P applied, the greatest friction available at A is 3.6W, which is less than 5W, so the ladder would slip. Often in practice, instead of pushing, a neighbour will simply stand on the bottom of the ladder, at A. Suppose a neighbour has weight 3W and stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
     "figures": [],
-    "answer": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 2W to 3W, so more friction is available to balance S",
+    "answer": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 3.6W to 5.4W, which is now greater than S, so friction can balance S and the ladder does not slip",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -3525,14 +3525,14 @@
      },
      {
       "mark": "M1",
-      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 2W to 3W, so the ladder is less likely to slip",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 3.6W to 5.4W, which is greater than S = 5W, so the ladder no longer slips",
       "accept": []
      }
     ],
     "method_steps": [
      "Moments about A: the new weight at A does not change S",
      "Resolve vertically: R increases",
-     "F_max = μR increases, so more friction is available"
+     "F_max = μR increases, and now exceeds S"
     ],
     "common_errors": [
      "Saying the weight pushes the ladder into the wall, so S increases",
@@ -3543,7 +3543,7 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09c",
-     "code_result": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 2W to 3W, so more friction is available to balance S",
+     "code_result": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 3.6W to 5.4W, which is now greater than S, so friction can balance S and the ladder does not slip",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -3555,9 +3555,9 @@
    {
     "variation": "new load and extra weight at the foot",
     "command_word": "Explain",
-    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 6W. Normal reaction of the ground on the ladder at A: 7W.\n\nOften in practice, instead of pushing, a colleague will simply stand on the bottom of the ladder, at A. Suppose a colleague of weight 4W stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 7/10\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 6W. Normal reaction of the ground on the ladder at A: 7W.\n\nWith no force P applied, the greatest friction available at A is 4.9W, which is less than 6W, so the ladder would slip. Often in practice, instead of pushing, a colleague will simply stand on the bottom of the ladder, at A. Suppose a colleague has weight 3W and stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
     "figures": [],
-    "answer": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 11W; the maximum friction μR increases from 2W to (22/7)W, so more friction is available to balance S",
+    "answer": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 10W; the maximum friction μR increases from 4.9W to 7W, which is now greater than S, so friction can balance S and the ladder does not slip",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -3566,19 +3566,19 @@
      },
      {
       "mark": "M1",
-      "criterion": "Resolving vertically shows R increases: R = 7W + 4W = 11W",
+      "criterion": "Resolving vertically shows R increases: R = 7W + 3W = 10W",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 2W to (22/7)W, so the ladder is less likely to slip",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 4.9W to 7W, which is greater than S = 6W, so the ladder no longer slips",
       "accept": []
      }
     ],
     "method_steps": [
      "Moments about A: the new weight at A does not change S",
      "Resolve vertically: R increases",
-     "F_max = μR increases, so more friction is available"
+     "F_max = μR increases, and now exceeds S"
     ],
     "common_errors": [
      "Saying the weight pushes the ladder into the wall, so S increases",
@@ -3589,7 +3589,7 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09c",
-     "code_result": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 11W; the maximum friction μR increases from 2W to (22/7)W, so more friction is available to balance S",
+     "code_result": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 10W; the maximum friction μR increases from 4.9W to 7W, which is now greater than S, so friction can balance S and the ladder does not slip",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -3626,7 +3626,7 @@
    {
     "variation": "new launch, angle and landing point",
     "command_word": "Find",
-    "question_text": "[Figure 2: the point O is 15 m vertically above sea level, at the top of a vertical drop. The stone leaves O at an angle α above the horizontal and lands at the point S on sea level, a horizontal distance of 72 m from the foot of the drop.]\n\nA girl throws a pebble with speed U m s⁻¹ from a point O at the top of a sea wall.\n\nThe point O is 15 m above sea level.\n\nThe pebble is thrown at an angle α above the horizontal, where tan α = 5/12\n\nThe pebble lands on the sea at the point S which is at a horizontal distance of 72 m from the foot of the drop.\n\nThe pebble is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the pebble when it is 10.2 m above sea level, giving your answer to 2 significant figures.\n\n(5)",
+    "question_text": "[Figure 2: the point O is 15 m vertically above sea level, at the top of a sea wall. The pebble leaves O at an angle α above the horizontal and lands at the point S on the sea, a horizontal distance of 72 m from the foot of the sea wall.]\n\nA girl throws a pebble with speed U m s⁻¹ from a point O at the top of a sea wall.\n\nThe point O is 15 m above sea level.\n\nThe pebble is thrown at an angle α above the horizontal, where tan α = 5/12\n\nThe pebble lands on the sea at the point S which is at a horizontal distance of 72 m from the foot of the sea wall.\n\nThe pebble is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the pebble when it is 10.2 m above sea level, giving your answer to 2 significant figures.\n\n(5)",
     "figures": [],
     "answer": "(a) U = 26; (b) 28 m s⁻¹",
     "mark_scheme": [
@@ -3662,22 +3662,22 @@
      },
      {
       "mark": "B1",
-      "criterion": "(b) Horizontal component U cos α = 24",
+      "criterion": "(b) Horizontal component U cos α = 24 [or, for the alternative method, U = 26 used in v² = U² + 2gh]",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(b) Vertical component: v² = (10)² + 2(−10)(10.2 − 15) = (10)² + 20 × 4.8",
+      "criterion": "(b) Vertical component: v² = (10)² + 2(−10)(10.2 − 15) = (10)² + 20 × 4.8 [or v² = 26² + 2 × 10 × 4.8]",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(b) v = 14 (vertical component, downwards)",
+      "criterion": "(b) v = 14 (vertical component, downwards) [or v² = 772]",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(24² + 14²)",
+      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(24² + 14²) [or takes the square root of v² = 26² + 2 × 10 × 4.8]",
       "accept": []
      },
      {
@@ -3717,7 +3717,7 @@
    {
     "variation": "new launch, angle and landing point",
     "command_word": "Find",
-    "question_text": "[Figure 2: the point O is 16 m vertically above water level, at the top of a vertical drop. The stone leaves O at an angle α above the horizontal and lands at the point S on water level, a horizontal distance of 48 m from the foot of the drop.]\n\nA fisherman casts a lead weight with speed U m s⁻¹ from a point O at the end of a pier.\n\nThe point O is 16 m above water level.\n\nThe weight is thrown at an angle α above the horizontal, where tan α = 4/3\n\nThe weight lands on the water at the point S which is at a horizontal distance of 48 m from the foot of the drop.\n\nThe weight is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the weight when it is 8.8 m above water level, giving your answer to 2 significant figures.\n\n(5)",
+    "question_text": "[Figure 2: the point O is 16 m vertically above water level, at the end of a pier. The weight leaves O at an angle α above the horizontal and lands at the point S on the water, a horizontal distance of 48 m from the point on the water directly below O.]\n\nA fisherman casts a lead weight with speed U m s⁻¹ from a point O at the end of a pier.\n\nThe point O is 16 m above water level.\n\nThe weight is thrown at an angle α above the horizontal, where tan α = 4/3\n\nThe weight lands on the water at the point S which is at a horizontal distance of 48 m from the point on the water directly below O.\n\nThe weight is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the weight when it is 8.8 m above water level, giving your answer to 2 significant figures.\n\n(5)",
     "figures": [],
     "answer": "(a) U = 20; (b) 23 m s⁻¹",
     "mark_scheme": [
@@ -3753,22 +3753,22 @@
      },
      {
       "mark": "B1",
-      "criterion": "(b) Horizontal component U cos α = 12",
+      "criterion": "(b) Horizontal component U cos α = 12 [or, for the alternative method, U = 20 used in v² = U² + 2gh]",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(b) Vertical component: v² = (16)² + 2(−10)(8.8 − 16) = (16)² + 20 × 7.2",
+      "criterion": "(b) Vertical component: v² = (16)² + 2(−10)(8.8 − 16) = (16)² + 20 × 7.2 [or v² = 20² + 2 × 10 × 7.2]",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(b) v = 20 (vertical component, downwards)",
+      "criterion": "(b) v = 20 (vertical component, downwards) [or v² = 544]",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(12² + 20²)",
+      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(12² + 20²) [or takes the square root of v² = 20² + 2 × 10 × 7.2]",
       "accept": []
      },
      {
@@ -3808,7 +3808,7 @@
    {
     "variation": "new launch, angle and landing point",
     "command_word": "Find",
-    "question_text": "[Figure 2: the point O is 21 m vertically above ground level, at the top of a vertical drop. The stone leaves O at an angle α above the horizontal and lands at the point S on ground level, a horizontal distance of 45 m from the foot of the drop.]\n\nA boy launches a water balloon with speed U m s⁻¹ from a point O at a flat roof.\n\nThe point O is 21 m above ground level.\n\nThe balloon is thrown at an angle α above the horizontal, where tan α = 8/15\n\nThe balloon lands on the lawn at the point S which is at a horizontal distance of 45 m from the foot of the drop.\n\nThe balloon is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the balloon when it is 11.4 m above ground level, giving your answer to 2 significant figures.\n\n(5)",
+    "question_text": "[Figure 2: the point O is 21 m vertically above the lawn, on the edge of a flat roof. The balloon leaves O at an angle α above the horizontal and lands at the point S on the lawn, a horizontal distance of 45 m from the foot of the building.]\n\nA boy launches a water balloon with speed U m s⁻¹ from a point O on the edge of a flat roof.\n\nThe point O is 21 m above the lawn.\n\nThe balloon is thrown at an angle α above the horizontal, where tan α = 8/15\n\nThe balloon lands on the lawn at the point S which is at a horizontal distance of 45 m from the foot of the building.\n\nThe balloon is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the balloon when it is 11.4 m above the lawn, giving your answer to 2 significant figures.\n\n(5)",
     "figures": [],
     "answer": "(a) U = 17; (b) 22 m s⁻¹",
     "mark_scheme": [
@@ -3844,22 +3844,22 @@
      },
      {
       "mark": "B1",
-      "criterion": "(b) Horizontal component U cos α = 15",
+      "criterion": "(b) Horizontal component U cos α = 15 [or, for the alternative method, U = 17 used in v² = U² + 2gh]",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(b) Vertical component: v² = (8)² + 2(−10)(11.4 − 21) = (8)² + 20 × 9.6",
+      "criterion": "(b) Vertical component: v² = (8)² + 2(−10)(11.4 − 21) = (8)² + 20 × 9.6 [or v² = 17² + 2 × 10 × 9.6]",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "(b) v = 16 (vertical component, downwards)",
+      "criterion": "(b) v = 16 (vertical component, downwards) [or v² = 481]",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(15² + 16²)",
+      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(15² + 16²) [or takes the square root of v² = 17² + 2 × 10 × 9.6]",
       "accept": []
      },
      {

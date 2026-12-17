@@ -152,29 +152,30 @@ def q09b():
           ["Taking R as the weight of the ladder only", "Adding F to P instead of to S, or giving only one end of the range", "Quoting P = S − F and P = S + F without stating which is the range", "Forgetting that the builder's weight acts through R"], cw="Find"))
     return out
 U["Q09_U02"] = dict(type="mechanics (statics: limiting friction range)", method="R = total weight; F = μR; P between S − F and S + F.", profile={"givens": "tan α fraction, μ fraction", "answer": "integer multiples of W, both bounds positive"}, gen=q09b, orig="W ≤ P ≤ 5W")
-Q09C = (("a second helper", 2), ("a friend", 3), ("a colleague", 4))
+Q09M = (F(3, 5), F(3, 5), F(7, 10))
+Q09K = (4, 3, 3)
 def q09c():
     out = []
-    for p, (hh, k) in zip(Q09P, Q09C):
-        who, helper, n, t, mu = p; S, R, Fm, lo, hi = q09_info(p)
-        R2 = R + k; F2 = mu * R2; assert F2 > Fm and R2 != 8
-        txt = (q09_ctx(p) + f"Reaction of the wall on the ladder at B: {W(S)}. Normal reaction of the ground on the ladder at A: {W(R)}.\n\n"
-               f"Often in practice, instead of pushing, {helper.lower()} will simply stand on the bottom of the ladder, at A. Suppose {hh} of weight {k}W stands at A, so no force P is applied.\n\n"
+    for p, mu3, k in zip(Q09P, Q09M, Q09K):
+        who, helper, n, t, mu = p; S, R, _, _, _ = q09_info(p)
+        Fm = mu3 * R; R2 = R + k; F2 = mu3 * R2; assert Fm < S < F2 and R2 != 8
+        txt = (q09_ctx((who, helper, n, t, mu3)) + f"Reaction of the wall on the ladder at B: {W(S)}. Normal reaction of the ground on the ladder at A: {W(R)}.\n\n"
+               f"With no force P applied, the greatest friction available at A is {W(Fm)}, which is less than {W(S)}, so the ladder would slip. Often in practice, instead of pushing, {helper.lower()} will simply stand on the bottom of the ladder, at A. Suppose {helper.lower()} has weight {k}W and stands at A, so no force P is applied.\n\n"
                f"Explain briefly how this helps to stop the ladder from slipping.\n\n(3)")
-        ans = f"Moments about A: S is unchanged at {W(S)}; resolving vertically R increases from {W(R)} to {W(R2)}; the maximum friction μR increases from {W(Fm)} to {W(F2)}, so more friction is available to balance S"
+        ans = f"Moments about A: S is unchanged at {W(S)}; resolving vertically R increases from {W(R)} to {W(R2)}; the maximum friction μR increases from {W(Fm)} to {W(F2)}, which is now greater than S, so friction can balance S and the ladder does not slip"
         out.append(sh("new load and extra weight at the foot", txt, ans,
           ms(("M1", f"Moments about A show that the reaction at B is unchanged (the extra weight at A has no moment about A): S = {W(S)}"),
              ("M1", f"Resolving vertically shows R increases: R = {W(R)} + {k}W = {W(R2)}"),
-             ("M1", f"Concludes that the maximum (limiting) friction available at A, μR, increases from {W(Fm)} to {W(F2)}, so the ladder is less likely to slip")),
-          ["Moments about A: the new weight at A does not change S", "Resolve vertically: R increases", "F_max = μR increases, so more friction is available"],
+             ("M1", f"Concludes that the maximum (limiting) friction available at A, μR, increases from {W(Fm)} to {W(F2)}, which is greater than S = {W(S)}, so the ladder no longer slips")),
+          ["Moments about A: the new weight at A does not change S", "Resolve vertically: R increases", "F_max = μR increases, and now exceeds S"],
           ["Saying the weight pushes the ladder into the wall, so S increases", "Saying friction is increased without saying that R (and hence μR) increases", "Not stating that the wall reaction is unchanged"], cw="Explain"))
     return out
 U["Q09_U03"] = dict(type="mechanics (statics: explain effect of weight at foot)", method="S unchanged by moments about A; R increases; μR increases.", profile={"answer": "worded explanation with the values of R and limiting friction"}, gen=q09c, orig="Moments about A: reaction at B unchanged; R increases; maximum friction increases")
 
 # ---------------- Q10 projectile from a height ----------------
-Q10P = (("A girl", "throws a pebble", "the top of a sea wall", "the sea", "sea level", F(5, 12), 26, 3),
-        ("A fisherman", "casts a lead weight", "the end of a pier", "the water", "water level", F(4, 3), 20, 4),
-        ("A boy", "launches a water balloon", "a flat roof", "the lawn", "ground level", F(8, 15), 17, 3))
+Q10P = (("A girl", "throws a pebble", "at the top of a sea wall", "the sea", "sea level", F(5, 12), 26, 3),
+        ("A fisherman", "casts a lead weight", "at the end of a pier", "the water", "water level", F(4, 3), 20, 4),
+        ("A boy", "launches a water balloon", "on the edge of a flat roof", "the lawn", "the lawn", F(8, 15), 17, 3))
 def q10_info(p):
     who, verb, spot, land, lev, t, Uu, tt = p
     h = math.hypot(t.denominator, t.numerator); assert h == int(h); h = int(h)
@@ -187,18 +188,20 @@ def q10():
     out = []
     for i, p in enumerate(Q10P):
         who, verb, spot, land, lev, t, Uu, tt = p; s, c, Us, Uc, d, H, U2c2 = q10_info(p)
+        obj = verb.split()[-1]; foot = ("the foot of the sea wall", "the point on the water directly below O", "the foot of the building")[i]
         y, vy = Q10Y[i]; drop = H - y; vy2 = Us * Us + 20 * drop; assert vy2 == vy * vy and 0 < y < H and drop.denominator != 1 or True
         v2 = Uc * Uc + vy2; v = math.sqrt(v2); ans2 = sf(v, 2); assert round(v, 1) != round(v, 0) + 0.0 and abs(v - round(v)) > 0.05 and ans2 != "19"
         Hs, ds, ys = dec(H), dec(d), dec(y)
-        fig = f"[Figure 2: the point O is {Hs} m vertically above {lev}, at the top of a vertical drop. The stone leaves O at an angle α above the horizontal and lands at the point S on {lev}, a horizontal distance of {ds} m from the foot of the drop.]\n\n"
-        txt = (fig + f"{who} {verb} with speed U m s⁻¹ from a point O at {spot}.\n\nThe point O is {Hs} m above {lev}.\n\nThe {verb.split()[-1]} is thrown at an angle α above the horizontal, where tan α = {fs(t)}\n\n"
-               f"The {verb.split()[-1]} lands on {land} at the point S which is at a horizontal distance of {ds} m from the foot of {spot.split(' of ')[-1] if False else 'the drop'}.\n\n"
+        assert Uu * Uu + 20 * drop == v2
+        fig = f"[Figure 2: the point O is {Hs} m vertically above {lev}, {spot}. The {obj} leaves O at an angle α above the horizontal and lands at the point S on {land}, a horizontal distance of {ds} m from {foot}.]\n\n"
+        txt = (fig + f"{who} {verb} with speed U m s⁻¹ from a point O {spot}.\n\nThe point O is {Hs} m above {lev}.\n\nThe {verb.split()[-1]} is thrown at an angle α above the horizontal, where tan α = {fs(t)}\n\n"
+               f"The {verb.split()[-1]} lands on {land} at the point S which is at a horizontal distance of {ds} m from {foot}.\n\n"
                f"The {verb.split()[-1]} is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the {verb.split()[-1]} when it is {ys} m above {lev}, giving your answer to 2 significant figures.\n\n(5)")
         out.append(sh("new launch, angle and landing point", txt, f"(a) U = {Uu}; (b) {ans2} m s⁻¹",
           ms(("M1", "(a) Horizontal motion: s = ut"), ("A1", f"(a) {ds} = U cos α × t"), ("M1", "(a) Vertical motion: s = ut + ½at²"), ("A1", f"(a) −{Hs} = U sin α × t − 5t²"),
              ("M1", f"(a) Correct strategy: eliminates t to get U² cos² α = 5 × {ds}²/({ds} × {fs(t)} + {Hs}) = {dec(U2c2)}, so U cos α = {dec(Uc)}"), ("A1", f"(a) U = {Uu}"),
-             ("B1", f"(b) Horizontal component U cos α = {dec(Uc)}"), ("M1", f"(b) Vertical component: v² = ({dec(Us)})² + 2(−10)({ys} − {Hs}) = ({dec(Us)})² + 20 × {dec(drop)}"), ("A1", f"(b) v = {vy} (vertical component, downwards)"),
-             ("M1", f"(b) Correct strategy: combines components using Pythagoras: speed = √({dec(Uc)}² + {vy}²)"), ("A1ft", f"(b) √{dec(v2)} = {sf(v, 4)}... = {ans2} m s⁻¹ (2 s.f.)", "ft incorrect component(s)")),
+             ("B1", f"(b) Horizontal component U cos α = {dec(Uc)} [or, for the alternative method, U = {Uu} used in v² = U² + 2gh]"), ("M1", f"(b) Vertical component: v² = ({dec(Us)})² + 2(−10)({ys} − {Hs}) = ({dec(Us)})² + 20 × {dec(drop)} [or v² = {Uu}² + 2 × 10 × {dec(drop)}]"), ("A1", f"(b) v = {vy} (vertical component, downwards) [or v² = {dec(v2)}]"),
+             ("M1", f"(b) Correct strategy: combines components using Pythagoras: speed = √({dec(Uc)}² + {vy}²) [or takes the square root of v² = {Uu}² + 2 × 10 × {dec(drop)}]"), ("A1ft", f"(b) √{dec(v2)} = {sf(v, 4)}... = {ans2} m s⁻¹ (2 s.f.)", "ft incorrect component(s)")),
           ["Horizontal: distance = U cos α × t", "Vertical: displacement = U sin α × t − 5t²", "Eliminate t to find U", "Find the horizontal and vertical components of velocity at the given height", "Combine with Pythagoras"],
           ["Using the angle ratios tan α as sin α or cos α", "Taking the vertical displacement as +" + Hs + " rather than −" + Hs, "Using the height above the sea instead of the distance fallen from O in v² = u² + 2as", "Giving the vertical component as the speed, or not rounding to 2 s.f."], cw="Find"))
     return out

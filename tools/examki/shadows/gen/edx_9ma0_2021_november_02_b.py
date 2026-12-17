@@ -170,7 +170,7 @@ def q11():
     for a, b, c0, d, e in Q11C:
         xm = F(b, a); xi1, xi2 = F(b - 1, a), F(b + 1, a); yi = 1 - b
         xl = F(b - 2, a - 1); xr = F(b + 2, a + 1); assert xl < xm < xr and (a, b) != (2, 3) and xi1 < xl or True
-        assert F(a) * xl - (b - 1) == xl - 1 and (b + 1) - a * xr == xr - 1 and xm * a == b
+        assert (b + 2) == (a + 1) * xr and (a - 1) * xl == b - 2 and 2 + b - a * xr == xr and 1 + a * xl - b == xl - 1 and F(a) * xl - (b - 1) == xl - 1 and (b + 1) - a * xr == xr - 1 and xm * a == b
         mx, my = e * xm, c0 - d
         f_ = f"k − |{co(a)}x − {b}k|"
         t = (f"The graph of y = |{co(a)}x − {b}k|, where k is a positive constant, is a V shape with its vertex on the positive x-axis at ({kk(xm)}, 0). It crosses the y-axis above the origin at (0, {kk(b)}).\n\n(a) Sketch the graph with equation y = f(x) where\n\nf(x) = {f_}\n\nstating\n\n• the coordinates of the maximum point\n\n• the coordinates of any points where the graph cuts the coordinate axes\n\n(4)\n\n"
@@ -179,9 +179,9 @@ def q11():
         ans = ans.replace(f"{kk(1)})", "k)")
         out.append(sh("new modulus function", t, ans,
             ms(("B1", "∧ shape in any position"), ("B1", f"x-intercepts ({kk(xi1)}, 0) and ({kk(xi2)}, 0)"), ("B1", f"y-intercept (0, {kk(yi)}) (condone k − {b}k)"), ("B1", f"Vertex ({kk(xm)}, k)"),
-               ("B1", f"Deduces the critical value x = {kk(xl)} (from k − ({co(a)}x − {b}k) = x − k with the left branch)"), ("M1", f"Attempts to solve the other equation k − ({b}k − {co(a)}x) = x − k or an equivalent equation/inequality"), ("A1", f"x = {kk(xr)}", f"x = {kk(xl)} from the left branch"), ("A1", f"{{x: {kk(xl)} < x < {kk(xr)}}} in set notation"),
+               ("B1", f"Deduces the critical value x = {kk(xl)} (from k − ({b}k − {co(a)}x) = x − k, the branch with {co(a)}x < {b}k)"), ("M1", f"Attempts to solve the other equation k − ({co(a)}x − {b}k) = x − k (the branch with {co(a)}x > {b}k) or an equivalent equation/inequality"), ("A1", f"x = {kk(xr)}", f"x = {kk(xl)} from the other branch"), ("A1", f"{{x: {kk(xl)} < x < {kk(xr)}}} in set notation"),
                ("B1ft", f"x = {e} × {kk(xm)} = {kk(mx)} or y = {c0} − {co(d)}k"), ("B1ft", f"({kk(mx)}, {c0} − {co(d)}k)")),
-            [f"Vertex of ∧ at ({kk(xm)}, k); intercepts at x = {kk(xi1)} and {kk(xi2)}; y-intercept {kk(yi)}", f"Left branch meets x − k at x = {kk(xl)}; right branch at x = {kk(xr)}", f"Solution set: {kk(xl)} < x < {kk(xr)}", f"Stretch of scale factor {e} parallel to the x-axis, reflection and stretch ×{d} then +{c0}: the maximum becomes the minimum ({kk(mx)}, {c0} − {co(d)}k)"],
+            [f"Vertex of ∧ at ({kk(xm)}, k); intercepts at x = {kk(xi1)} and {kk(xi2)}; y-intercept {kk(yi)}", f"k − ({b}k − {co(a)}x) = x − k gives x = {kk(xl)}; k − ({co(a)}x − {b}k) = x − k gives x = {kk(xr)}", f"Solution set: {kk(xl)} < x < {kk(xr)}", f"Stretch of scale factor {e} parallel to the x-axis, reflection and stretch ×{d} then +{c0}: the maximum becomes the minimum ({kk(mx)}, {c0} − {co(d)}k)"],
             ["Sketching a V instead of a ∧", "Giving the coordinates the wrong way round", "Using only one branch when solving the inequality", "Giving the answer as a union or with two separate inequalities instead of set notation", "Applying the stretch to the y-coordinate and not the x-coordinate"], cw="Sketch"))
     return out
 U["Q11_U01"] = dict(type="modulus graph, inequality and transformations", method="Sketch k − |ax − bk|, intersect with the line, apply transformations to the maximum.", profile={"answer": "k-coordinates; set notation"}, gen=q11, orig="max (3k/2, k), intercepts (k,0),(2k,0),(0,−2k); {x: k < x < 5k/3}; (3k, 3 − 5k)")

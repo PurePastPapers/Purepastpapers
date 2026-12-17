@@ -1,0 +1,362 @@
+[
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q01_U01_S1",
+  "working": "Area per unit frequency: 2x12/20=1.2 cm^2. Group 0-10: freq 18 so area 21.6. Width scale 2/5=0.4 cm per min so width 10x0.4=4. Height=21.6/4=5.4",
+  "final_answer": "Width 4 cm, height 5.4 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q01_U01_S2",
+  "working": "Bar 2-5: area 1.8x9=16.2 for freq 27, so 0.6 cm^2 per unit freq. Group 5-10: freq 22 area 13.2; width scale 1.8/3=0.6 cm/km so width 5x0.6=3. Height 13.2/3=4.4",
+  "final_answer": "Width 3 cm, height 4.4 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q01_U01_S3",
+  "working": "Bar 4-8: area 2x3.6=7.2 for freq 20, so 0.36 per unit freq. Group 1-3: freq 30 area 10.8; width scale 2/4=0.5 cm/kg so width 2x0.5=1. Height=10.8",
+  "final_answer": "Width 1 cm, height 10.8 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q01_U02_S1",
+  "working": "n=31; midpoints 2,5.5,8.5,10.5,12. Mean=215/31=6.935; sd=3.454. (b) Cambridge sd 3.45 < Leeming 4.07 and Cambridge is further south, so more consistent: supports. (c) mean+sd=10.39; days >10.39: (11-10.39)/1x5=3.05 plus 4 = about 7. (d) 31xP(Y>10.4)=31x0.1587=4.9 so about 5. (e) Model predicts 5 vs estimate 7; fairly close, model reasonably suitable (slight underestimate).",
+  "final_answer": "(a) mean 6.94, sd 3.45 (b) supports (c) about 7 days (d) about 5 days (e) values reasonably close so model is reasonably suitable",
+  "ambiguities": "Part (b) does not say which of Cambridge/Leeming is south; assumed Cambridge south of Leeming. (e) judgement of closeness 5 vs 7 is subjective."
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q01_U02_S2",
+  "working": "n=30; midpoints 1,4,7.5,9.5,11.5. Mean=239/30=7.97; sd=2.49. (b) Leuchars is further north with sd 2.49 < Camborne 2.99, i.e. more consistent, so does not support Karim. (c) mean+sd=10.46; days above: (13-10.46)/3x2=1.7 so about 2. (d) 30xP(Y>10.5)=30x0.1587=4.8 so about 5. (e) Model predicts 5 vs 2: overestimates substantially, so model not very suitable.",
+  "final_answer": "(a) mean 7.97, sd 2.49 (b) does not support (c) about 2 days (d) about 5 days (e) model not suitable (overestimates)",
+  "ambiguities": "Assumed Leuchars north of Camborne (real geography)."
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q01_U02_S3",
+  "working": "n=31; midpoints 2.5,6.5,9,11,13. Mean=268/31=8.65; sd=2.53. (b) Hurn is south with sd 1.98 < Waddington 2.53 so more consistent: supports. (c) mean+sd=11.18; (12-11.18)/2x5=2.05 plus 3 = about 5. (d) 31xP(Y>11.1)=31x0.1587=4.9 so about 5. (e) Both about 5 so model suitable.",
+  "final_answer": "(a) mean 8.65, sd 2.53 (b) supports (c) about 5 days (d) about 5 days (e) very close, model suitable",
+  "ambiguities": "Assumed Hurn south of Waddington. Part (b) is relative to Waddington as 'Hurn' vs it."
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q02_U01_S1",
+  "working": "t=32 lies outside the range of the data (14 to 25.2): extrapolation.",
+  "final_answer": "Extrapolation: 32 is outside the range of t in the data",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q02_U01_S2",
+  "working": "h=1 is outside the range of h (5 to 19): extrapolation.",
+  "final_answer": "Extrapolation: h=1 is outside the data range",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q02_U01_S3",
+  "working": "t=24 lies within the range 18 to 31 so is interpolation.",
+  "final_answer": "Likely reliable since 24 is within the range of the data (interpolation)",
+  "ambiguities": "Reliability could also be doubted on the scatter of the data/weak correlation; answered interpolation."
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q02_U03_S1",
+  "working": "H0: rho=0, H1: rho>0. n=8, 5% one tail critical value 0.6215. r=0.660>0.6215 so reject H0. Evidence of positive correlation.",
+  "final_answer": "Reject H0: significant positive correlation",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q02_U03_S2",
+  "working": "H0: rho=0, H1: rho>0. n=10, critical value 0.5494. r=0.450<0.5494 so do not reject H0. Insufficient evidence of positive correlation.",
+  "final_answer": "Do not reject H0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q02_U03_S3",
+  "working": "H0: rho=0, H1: rho>0. n=12, critical value 0.4973. r=0.560>0.4973 so reject H0. Evidence of positive correlation.",
+  "final_answer": "Reject H0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q03_U01_S1",
+  "working": "z=1.96: mu=78.92-1.96x2=75. P(72<L<78.5)=P(-1.5<Z<1.75)=0.9599-0.0668=0.8931. (b) X~B(12,0.1069): P(X<=2)=0.871",
+  "final_answer": "(a) 0.893 (b) 0.871",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q03_U01_S2",
+  "working": "mu=509.8-1.96x5=500. P(492<M<507.5)=P(-1.6<Z<1.5)=0.9332-0.0548=0.8784. (b) X~B(15,0.1216), P(X<=3)=0.900",
+  "final_answer": "(a) 0.878 (b) 0.900",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q03_U01_S3",
+  "working": "mu=334.9-1.96x2.5=330. P(325.5<V<334)=P(-1.8<Z<1.6)=0.9452-0.0359=0.9093. (b) X~B(14,0.0907), P(X<=2)=0.872",
+  "final_answer": "(a) 0.909 (b) 0.872",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q03_U02_S1",
+  "working": "H0: mu=75, H1: mu>75. Xbar~N(75,1.5^2/12). z=(75.8-75)/(1.5/sqrt12)=1.85; p=0.0323>0.01 (critical z 2.326). Do not reject H0. Insufficient evidence mean length exceeds 75 cm.",
+  "final_answer": "Do not reject H0; p=0.0323",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q03_U02_S2",
+  "working": "H0: mu=500, H1: mu>500. z=3.4/(6/sqrt20)=2.534; p=0.0056<0.01 (critical z 2.326). Reject H0. Evidence mean mass exceeds 500 g.",
+  "final_answer": "Reject H0; p=0.0056",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q03_U02_S3",
+  "working": "H0: mu=330, H1: mu>330. z=1.3/(3/sqrt15)=1.678; p=0.0466>0.01. Do not reject H0. Insufficient evidence mean exceeds 330 ml.",
+  "final_answer": "Do not reject H0; p=0.0466",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U01_S1",
+  "working": "P(EuF)=0.7; P(E'nF')=0.3; P(F')=0.6; 0.3/0.6",
+  "final_answer": "0.5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U01_S2",
+  "working": "P(RuS)=0.65; P(R'nS')=0.35; P(S')=0.5; 0.35/0.5",
+  "final_answer": "0.7",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U01_S3",
+  "working": "P(KuL)=0.64; P(K'nL')=0.36; P(L')=0.8; 0.36/0.8",
+  "final_answer": "0.45",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U02_S1",
+  "working": "P(E)P(F)=0.18 not equal to 0.15=P(EnF)",
+  "final_answer": "Not independent since 0.45x0.4=0.18 != 0.15",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U02_S2",
+  "working": "P(R)P(S)=0.15=P(RnS)",
+  "final_answer": "Independent since 0.3x0.5=0.15=P(R n S)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U02_S3",
+  "working": "P(K)P(L)=0.1 != 0.06",
+  "final_answer": "Not independent since 0.5x0.2=0.1 != 0.06",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U03_S1",
+  "working": "P(FnG)=0.4x0.25=0.1; E,G disjoint. E only 0.3; EnF 0.15; F only 0.4-0.15-0.1=0.15; FnG 0.1; G only 0.15; outside 1-0.85=0.15. (b) outside plus E only=0.15+0.3",
+  "final_answer": "(a) E only 0.3, EnF 0.15, F only 0.15, FnG 0.1, G only 0.15, outside 0.15 (E and G do not overlap) (b) 0.45",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U03_S2",
+  "working": "P(SnT)=0.5x0.2=0.1; R,T disjoint. R only 0.15; RnS 0.15; S only 0.25; SnT 0.1; T only 0.1; outside 0.25. (b) 1-P(SuT)=1-0.6",
+  "final_answer": "(a) R only 0.15, RnS 0.15, S only 0.25, SnT 0.1, T only 0.1, outside 0.25 (b) 0.4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q04_U03_S3",
+  "working": "P(LnM)=0.2x0.3=0.06; K,M disjoint. K only 0.44; KnL 0.06; L only 0.08; LnM 0.06; M only 0.24; outside 0.12. (b) 1-(0.2+0.3-0.06)",
+  "final_answer": "(a) K only 0.44, KnL 0.06, L only 0.08, LnM 0.06, M only 0.24, outside 0.12 (b) 0.56",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U01_S1",
+  "working": "Testing fireworks destroys them (destructive testing), leaving none to sell.",
+  "final_answer": "Testing would use up/destroy the fireworks",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U01_S2",
+  "working": "Striking a match uses it up.",
+  "final_answer": "Testing destroys the matches (none left to sell)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U01_S3",
+  "working": "Testing a fuse blows it so it is no longer usable.",
+  "final_answer": "Testing destroys the fuses",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U02_S1",
+  "working": "X~B(20,0.65); P(X>=15)=0.24540; Y~B(8,0.2454); P(Y>=4)=0.1075",
+  "final_answer": "0.108 (0.1075)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U02_S2",
+  "working": "X~B(15,0.6); P(X>=10)=0.4032; Y~B(12,0.4032); P(Y>=6)=0.3433",
+  "final_answer": "0.343",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U02_S3",
+  "working": "X~B(16,0.45); P(X>=9)=0.2559; Y~B(10,0.2559); P(Y>=5)=0.0852",
+  "final_answer": "0.0852",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U04_S1",
+  "working": "X~B(180,.65)≈N(117,40.95); P(X>=131)=P(Z>(130.5-117)/6.399)=P(Z>2.11)=0.0174. (b) 0.0174<0.025 (two-tail 5%): significant, evidence proportion differs (higher) from 65%",
+  "final_answer": "0.0174; yes, evidence the proportion is different (greater)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U04_S2",
+  "working": "X~N(120,48); P(X>=126)=P(Z>(125.5-120)/6.928=0.794)=0.2136. (b) 0.214>0.025 so no evidence proportion differs from 60%",
+  "final_answer": "0.214; no evidence of difference",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q05_U04_S3",
+  "working": "X~N(99,54.45); P(X>=115)=P(Z>(114.5-99)/7.379=2.10)=0.0178. (b) <0.025 so evidence proportion differs (higher) from 45%",
+  "final_answer": "0.0178; yes, evidence of difference",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q06_U01_S1",
+  "working": "v=(t^2+14)i-2t^(3/2)j; t=4: 30i-16j; speed=sqrt(900+256)=34",
+  "final_answer": "34 m/s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q06_U01_S2",
+  "working": "v=(2t^2+4)i-6t^(3/2)j; t=4: 36i-48j; speed=60",
+  "final_answer": "60 m/s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q06_U01_S3",
+  "working": "v=(t^2+8)i-4t^(3/2)j; t=4: 24i-32j; speed=40",
+  "final_answer": "40 m/s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q07_U01_S1",
+  "working": "sin=.8,cos=.6. F=ma down slope: mg sin+μR=m(1.1g), R=mg cos. .8+.6μ=1.1, μ=0.5. (b) tanα=4/3>μ=0.5, so mg sinα > max friction: slides back down",
+  "final_answer": "μ=1/2; no, it will not remain at A (slides down)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q07_U01_S2",
+  "working": "sin=7/25,cos=24/25. 7/25+24μ/25=3/5 → μ=1/3. (b) μ=1/3 > tanα=7/24 so friction can hold: remains at A",
+  "final_answer": "μ=1/3; yes it remains at A",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q07_U01_S3",
+  "working": "sin=8/17,cos=15/17. 8+15μ=11 → μ=1/5. (b) μ=0.2<tanα=8/15: slides down",
+  "final_answer": "μ=1/5; no, it slides back down",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q08_U01_S1",
+  "working": "v=u+at: 7.2i-1.6j=0.8j+12a → a=0.6i-0.2j",
+  "final_answer": "shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q08_U01_S2",
+  "working": "5i-2.6j=0.4j+10a → a=0.5i-0.3j",
+  "final_answer": "shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q08_U01_S3",
+  "working": "8i-2.5j=1.5j+20a → a=0.4i-0.2j",
+  "final_answer": "shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q08_U02_S1",
+  "working": "r=(0.3t^2)i+(0.8t-0.1t^2)j. NE: equal components 0.3t^2=0.8t-0.1t^2 → t=2. Velocity 0.6t i+(0.8-0.2t)j equal: t=1",
+  "final_answer": "(a) r=0.3t²i+(0.8t-0.1t²)j (b) t=2 (c) t=1",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q08_U02_S2",
+  "working": "r=0.25t^2 i+(0.4t-0.15t^2)j. 0.4t^2=0.4t → t=1. v=0.5t i+(0.4-0.3t)j: t=0.5",
+  "final_answer": "(a) r=0.25t²i+(0.4t-0.15t²)j (b) t=1 (c) t=0.5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q08_U02_S3",
+  "working": "r=0.2t^2 i+(1.5t-0.1t^2)j. 0.3t^2=1.5t → t=5. v=0.4t i+(1.5-0.2t)j: t=2.5",
+  "final_answer": "(a) r=0.2t²i+(1.5t-0.1t²)j (b) t=5 (c) t=2.5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U01_S1",
+  "working": "Moments about A: R_B(2a sinα)=W a cosα+4W(2a cosα)=9Wa cosα → R_B=9W/(2tanα)=9W/(9/4)=4W",
+  "final_answer": "shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U01_S2",
+  "working": "R_B 2a sinα=W a cosα+5W 2a cosα=11Wa cosα → R_B=11W/(22/10)=5W",
+  "final_answer": "shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U01_S3",
+  "working": "R_B 2 tanα=W+12W=13W → R_B=13W/(13/6)=6W",
+  "final_answer": "shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U02_S1",
+  "working": "R_A=5W (vertical). Horizontal: R_B=P+F, F=4W-P. |F|<=μR=2W → 2W<=P<=6W",
+  "final_answer": "2W ≤ P ≤ 6W",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U02_S2",
+  "working": "R_A=6W. F=5W-P, |F|<=2W → 3W<=P<=7W",
+  "final_answer": "3W ≤ P ≤ 7W",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U02_S3",
+  "working": "R_A=7W. F=6W-P, |F|<=2W → 4W<=P<=8W",
+  "final_answer": "4W ≤ P ≤ 8W",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U03_S1",
+  "working": "Helper at A increases normal reaction R to 7W so max friction 0.4*7W=2.8W, but friction needed equals R_B=4W (no moment about A so R_B unchanged). 2.8W<4W so it increases limiting friction but not enough; ladder still slips",
+  "final_answer": "Increases R and max friction to 2.8W, but still less than 4W required, so ladder would still slip",
+  "ambiguities": "Question says 'helps to stop slipping' but numbers show it is insufficient; scheme may expect only 'increases R so F_max increases'"
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U03_S2",
+  "working": "R=6W+3W=9W, max friction 9W/3=3W < 5W needed; helps (greater limiting friction) but not enough",
+  "final_answer": "Increases R and max friction to 3W, still less than 5W needed so still slips",
+  "ambiguities": "same: insufficient"
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q09_U03_S3",
+  "working": "R=7W+4W=11W, max friction 2/7*11W=22W/7≈3.14W < 6W needed; helps but not enough",
+  "final_answer": "Increases R and max friction to 22W/7, still less than 6W needed, so still slips",
+  "ambiguities": "same: insufficient"
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q10_U01_S1",
+  "working": "t=72/(U cosα)=78/U. -15=U sinα t-5t^2=30-30420/U^2 → U^2=676. (b) 4.8 below O: v^2=676+2*10*4.8=772, v=27.8",
+  "final_answer": "(a) U=26 (b) 28 m/s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q10_U01_S2",
+  "working": "t=80/U. -16=64-32000/U^2 → U^2=400. (b) 7.2 below O: v^2=400+144=544, v=23.3",
+  "final_answer": "(a) U=20 (b) 23 m/s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_03_Q10_U01_S3",
+  "working": "t=51/U. -21=24-13005/U^2 → U^2=289. (b) 9.6 below: v^2=289+192=481, v=21.9",
+  "final_answer": "(a) U=17 (b) 22 m/s",
+  "ambiguities": ""
+ }
+]

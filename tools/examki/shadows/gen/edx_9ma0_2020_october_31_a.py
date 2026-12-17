@@ -89,7 +89,7 @@ SKIP["Q02_U02"] = "Large data set recall (which variable and its units for Perth
 
 def q02cd():
     cfg = (("Kiran", "Daily Mean Cloud Cover", "Daily Total Sunshine", 25, -0.431, "On a random day at Heathrow the Daily Mean Cloud Cover was 7 oktas", "the number of hours of sunshine", "lower", "high cloud cover and r < 0 (more cloud, less sunshine)"),
-           ("Maya", "Daily Mean Temperature", "Daily Total Sunshine", 20, 0.468, "On a random day at Heathrow the Daily Mean Temperature was 24 °C", "the number of hours of sunshine", "higher", "high temperature and r > 0 (warmer days tend to be sunnier)"),
+           ("Maya", "Daily Mean Temperature", "Daily Total Sunshine", 20, 0.468, "On a random day at Heathrow the Daily Mean Temperature was 21 °C", "the number of hours of sunshine", "higher", "high temperature and r > 0 (warmer days tend to be sunnier)"),
            ("Joe", "Daily Mean Cloud Cover", "Daily Maximum Relative Humidity", 40, 0.352, "On a random day at Heathrow the Daily Mean Cloud Cover was 8 oktas", "the Daily Maximum Relative Humidity", "higher", "high cloud cover and r > 0 (more cloud, higher humidity)"))
     out = []
     for nm, v1, v2, n, r, day, what, dirn, why in cfg:
@@ -165,13 +165,13 @@ def q03b():
 def q03c():
     out = []
     for i, _ in enumerate(Q03):
-        d, xs, Sx, Sxx, mean, mu, sd, thr, cnt, a, b = q03_build(i); n = d['n']; k = d['k']; m = d['med']; p1, p2 = d['pair']
+        d, xs, Sx, Sxx, mean, mu, sd, thr, cnt, a, b = q03_build(i); n = d['n']; k = d['k']; m = d['med']; p1, p2 = d['pair']; z = xs[(n + 1)//2]; assert n % 2 == 1 and z > m and xs[(n + 1)//2 - 1] == m
         vals_above = [x for x in sorted(set(d['outs'] + (d['wh'],))) if x > thr]
         if cnt == 0: why = f"No outliers: the largest value is {max(d['outs'])}, which is not more than {thr:.1f}"
         else: why = f"{cnt} outlier{'s' if cnt > 1 else ''}: {' and '.join(str(v) for v in vals_above)} {'is' if cnt == 1 else 'are'} more than {thr:.1f}, and no other value is"
         stem = (q03_ctx(d) + f"For these {n} people Σx = {dec(Sx)} and Σx² = {dec(Sxx)}\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\n"
                 f"{d['nm']} defines an outlier as a value more than {k} standard deviations above the mean.\n\n(e) State how many outliers {d['nm']} would say there are in these data, giving a reason for your answer.\n\n(1)\n\n"
-                f"{p1} and {p2} also completed the task in a minutes and b minutes respectively, where a > b.\nWhen their times are included with the data of the other {n} people\n• the median time increases\n• the mean time does not change\n\n"
+                f"{p1} and {p2} also completed the task in a minutes and b minutes respectively, where a > b.\nThe median of the other {n} times is {dec(m)} minutes and the next largest time after the median is {dec(z)} minutes.\nWhen their times are included with the data of the other {n} people\n• the median time increases\n• the mean time does not change\n\n"
                 f"(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all {n + 2} times will be lower than your answer to part (d).\n\n(1)")
         ans = f"(c) {dec(mean)}; (d) {a3(sd)}; (e) {why[0].upper() + why[1:]}; (f) e.g. a = {dec(a)}, b = {dec(b)}; (g) both new values are within 1 standard deviation of the mean"
         sdn = math.sqrt(float(Sxx - Sx*Sx/n)/(n - 1))
@@ -179,9 +179,9 @@ def q03c():
             ms(("B1", f"(c) {dec(mean)}", f"Allow exact equivalent"),
             ("M1", f"(d) √({dec(Sxx)}/{n} − {dec(mean)}²) = √{float(Sxx/n - mean*mean):.4f}", "A correct expression including the square root; allow awrt " + f"{float(Sxx/n - mean*mean):.1f} or better; ft their mean"), ("A1", f"(d) awrt {a3(sd)}", f"Allow use of s = {a3(sdn)}"),
             ("B1ft", f"(e) {dec(mean)} + {k} × {a3(sd)} = {thr:.1f} gives {cnt} outlier{'s' if cnt != 1 else ''}; {why}", "ft their mean and standard deviation, compatible conclusion"),
-            ("M1", f"(f) Median increases, so both values must be greater than {m}"), ("M1", f"(f) Mean unchanged, so a + b = 2 × {dec(mean)} = {dec(2*mean)}"), ("A1", f"(f) A valid pair, eg a = {dec(a)}, b = {dec(b)}, with some attempt to explain", f"Both greater than {m} and sum {dec(2*mean)}; values need not be integers"),
+            ("M1", f"(f) The new median is the smaller of {dec(z)} and b, so the median increases only if b > {dec(m)}; both values must be greater than {m}"), ("M1", f"(f) Mean unchanged, so a + b = 2 × {dec(mean)} = {dec(2*mean)}"), ("A1", f"(f) A valid pair, eg a = {dec(a)}, b = {dec(b)}, with some attempt to explain", f"Both greater than {m} and sum {dec(2*mean)}; values need not be integers"),
             ("B1", f"(g) Both values are less than 1 standard deviation ({a3(sd)}) from the mean ({dec(mean)}), so the standard deviation decreases", "'Close to the mean' alone is B0")),
-            [f"Mean = {dec(Sx)}/{n} = {dec(mean)}", f"Standard deviation = √({dec(Sxx)}/{n} − {dec(mean)}²) = {sd:.4f}", f"Outlier boundary: {dec(mean)} + {k} × {sd:.4f} = {thr:.3f}", f"Median {m} increases only if both new values are above {m}", f"Mean unchanged: a + b = {dec(2*mean)}", f"Choose a = {dec(a)}, b = {dec(b)}: both within {sd:.1f} of the mean {dec(mean)}"],
+            [f"Mean = {dec(Sx)}/{n} = {dec(mean)}", f"Standard deviation = √({dec(Sxx)}/{n} − {dec(mean)}²) = {sd:.4f}", f"Outlier boundary: {dec(mean)} + {k} × {sd:.4f} = {thr:.3f}", f"New median is the smaller of {dec(z)} and b: it increases only if both new values are above {m}", f"Mean unchanged: a + b = {dec(2*mean)}", f"Choose a = {dec(a)}, b = {dec(b)}: both within {sd:.1f} of the mean {dec(mean)}"],
             [f"Using the median ({m}) instead of the mean in the outlier boundary", "Forgetting to square the mean or take the square root", "Choosing values with the right sum but one of them below the median", "Saying the new values are 'close to the mean' without comparing with the standard deviation"], cw="calculate; State; Suggest"))
     return out
 U["Q03_U01"] = dict(type="statistics (box plot)", method="Range = highest outlier − lowest value.", profile={"answer": "integer"}, gen=q03a, orig="61")

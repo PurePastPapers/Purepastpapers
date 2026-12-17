@@ -196,6 +196,9 @@ U["Q07_U01"] = dict(type="vectors (division of a line)", method="AB, then two po
 def q08_x(m):
     t0 = math.degrees(math.atan(math.sqrt(m))); xs = [t0/2, 90 - t0/2]
     assert all(0 < v < 90 for v in xs) and all(abs(v*10 - math.floor(v*10) - 0.5) > 0.02 for v in xs); return xs
+def rs(m):
+    import sympy as sp
+    return str(sp.sqrt(sp.Rational(m.numerator, m.denominator))).replace("sqrt(", "√").replace(")", "")
 def q08():
     out = []
     # S1: sec sum, RHS tan2x cosec2x
@@ -220,12 +223,14 @@ def q08():
             sA = ("B1", "Combines the fractions: ((cosec θ + 1) − (cosec θ − 1))/((cosec θ − 1)(cosec θ + 1)) = 2/(cosec²θ − 1)"); sB = ("M1", "Uses cosec²θ − 1 = cot²θ (a correct Pythagorean identity), e.g. 2/cot²θ")
             sC = ("A1*", "Reaches 2 tan²θ with no notational errors and no mixed variables")
             b1 = ("B1", "Uses (a): 2 tan²2x = 3"); sol = f"2 tan²2x = 3, so tan²2x = {fs(m)}"
+        import sympy as sp
+        assert abs(float(sp.sqrt(sp.Rational(m.numerator, m.denominator))) - math.sqrt(float(m))) < 1e-12
         t0 = math.degrees(math.atan(math.sqrt(float(m))))
         out.append(sh("new identity and equation", NOCALC + f"(a) Prove that\n\n{ident}    θ ≠ (90n)°, n ∈ ℤ\n\n(3)\n\n(b) Hence solve, for 0 < x < 90°, the equation\n\n{eq}\n\nGive each answer, in degrees, to one decimal place.\n\n(4)",
           f"(a) proof; (b) x = {r[0]}°, {r[1]}°",
-          ms(sA, sB, sC, b1, ("M1", f"Takes square roots to obtain a value for tan 2x, tan 2x = ±√{fs(m)}, or equivalent work leading to tan²2x = {fs(m)}"),
-             ("M1", f"Correct order of operations: 2x = tan⁻¹(√{fs(m)}) = {t0:.1f}° or 2x = {180 - t0:.1f}°, then halves"), ("A1", f"x = {r[0]}° and {r[1]}° (both, and no others in range)")),
-          ["Combine into a single fraction", "Use the Pythagorean identity to simplify the denominator", sol, f"tan 2x = ±√{fs(m)} gives 2x = {t0:.1f}° and {180 - t0:.1f}°", f"x = {r[0]}°, {r[1]}°"],
+          ms(sA, sB, sC, b1, ("M1", f"Takes square roots to obtain a value for tan 2x, tan 2x = ±{rs(m)}, or equivalent work leading to tan²2x = {fs(m)}"),
+             ("M1", f"Correct order of operations: 2x = tan⁻¹({rs(m)}) = {t0:.1f}° or 2x = {180 - t0:.1f}°, then halves"), ("A1", f"x = {r[0]}° and {r[1]}° (both, and no others in range)")),
+          ["Combine into a single fraction", "Use the Pythagorean identity to simplify the denominator", sol, f"tan 2x = ±{rs(m)} gives 2x = {t0:.1f}° and {180 - t0:.1f}°", f"x = {r[0]}°, {r[1]}°"],
           ["Solving for 2x but forgetting to halve", "Only taking the positive square root so only one solution", "Using a calculator-only approach in (a) or not showing the single fraction stage"], cw="Prove"))
     return out
 U["Q08_U01"] = dict(type="trigonometric identities and equations", method="Combine reciprocal-trig fractions, use Pythagorean identity, then solve tan²2x = const.", profile={"answer": "two angles to 1 d.p."}, gen=q08, orig="proof; x = 17.6°, 72.4°")

@@ -500,7 +500,7 @@ def q24b():
              ("a solid sphere and a solid cone", "a sphere of radius r and a cone with base radius r, slant height l and vertical height h", "Surface area of sphere = 4πr²      Curved surface area of cone = πrl (the circular base has area πr²)", "The total surface area of the cone (curved surface and base) is 3/2 times the surface area of the sphere.", "πr² + πrl = (3/2) × 4πr²", 5))
     for what, dg, forms, stmt, eq, L in cases:
         n = L*L - 1; assert n != 8 and not sp.sqrt(n).is_Integer; ans = f"1 : √{n}"
-        simp = sp.sqrt(n); alt = [] if simp.is_Pow else [f"oe, eg 1 : {str(simp).replace('sqrt(', '√').replace(')', '').replace('*', '')}"]
+        simp = sp.sqrt(n); alt = [] if simp.is_Pow else [f"accept the simplified form 1 : {str(simp).replace('sqrt(', '√').replace(')', '').replace('*', '')} (equal to 1 : √{n})"]
         out.append(sh("new solids and areas", f"[Diagram: {dg}]\n\nHere are {what}.\n\n{forms}\n\nAll measurements are in cm.\n{stmt}\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)", ans,
           ms(("P1", f"for process to equate surface areas, eg {eq}", f"Can be implied by {L}r = l"), ("P1", f"for process to substitute l = √(h² + r²) into their equation, eg {L}r = √(h² + r²) or {L*L}r² = h² + r²"), ("P1", f"for process to isolate term in r² after substituting for l, eg {n}r² = h²"), ("A1", f"for 1 : √{n}", *alt)),
           [f"Equate: {eq}, so l = {L}r", f"l² = h² + r² so {L*L}r² = h² + r²", f"h² = {n}r², so h = √{n} r", f"r : h = 1 : √{n}"], ["Forgetting the area of the base of the cone" if L != 4 else "Including the area of the base when only the curved area is used", "Not using Pythagoras to link l and h", f"Giving h : r = √{n} : 1"]))

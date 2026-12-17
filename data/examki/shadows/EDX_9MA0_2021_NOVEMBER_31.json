@@ -84,9 +84,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q01b",
      "code_result": "(i) 0.216; (ii) 0.0309",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) P(X=3)=0.2162 (ii) P(X>=6)=1-P(X<=5)=0.0309",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -135,9 +135,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q01b",
      "code_result": "(i) 0.183; (ii) 0.0357",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) 0.1825 (ii) 0.0357",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -186,9 +186,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q01b",
      "code_result": "(i) 0.168; (ii) 0.0215",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) 0.1682 (ii) 0.0215",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -262,9 +262,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q01cd",
      "code_result": "(c) 0.021; (d) 0.868",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 0.021 (d) 0.868",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -312,9 +312,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q01cd",
      "code_result": "(c) 0.028; (d) 0.755",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 0.028 (d) 0.755",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -362,9 +362,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q01cd",
      "code_result": "(c) 0.027; (d) 0.829",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(c) 0.027 (d) 0.829",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -490,9 +490,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
      "code_result": "Positive correlation",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Positive (moderate/strong) correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -606,9 +606,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
      "code_result": "Weak positive correlation",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Weak positive correlation (little correlation)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -616,7 +616,7 @@
    {
     "variation": "new data",
     "command_word": "Describe",
-    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 12. The 16 points (x, y) plotted are: (5, 6), (4, 10), (7, 5), (4, 5), (10, 6), (10, 6), (10, 6), (9, 6), (6, 8), (4, 4), (10, 9), (3, 5), (9, 3), (9, 5), (3, 8), (10, 5)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 11. The 16 points (x, y) plotted are: (4, 7), (6, 4), (7, 4), (7, 4), (7, 8), (4, 9), (10, 6), (7, 6), (10, 8), (9, 7), (9, 8), (4, 6), (7, 7), (6, 4), (8, 2), (8, 4)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -624,68 +624,68 @@
       "y_label": "mental arithmetic score",
       "points": [
        [
-        5,
-        6
-       ],
-       [
         4,
-        10
-       ],
-       [
-        7,
-        5
-       ],
-       [
-        4,
-        5
-       ],
-       [
-        10,
-        6
-       ],
-       [
-        10,
-        6
-       ],
-       [
-        10,
-        6
-       ],
-       [
-        9,
-        6
+        7
        ],
        [
         6,
+        4
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
         8
        ],
        [
         4,
-        4
-       ],
-       [
-        10,
         9
        ],
        [
-        3,
-        5
+        10,
+        6
        ],
        [
-        9,
-        3
-       ],
-       [
-        9,
-        5
-       ],
-       [
-        3,
-        8
+        7,
+        6
        ],
        [
         10,
-        5
+        8
+       ],
+       [
+        9,
+        7
+       ],
+       [
+        9,
+        8
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        4
        ]
       ]
      }
@@ -718,7 +718,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -844,9 +844,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
      "code_result": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the hours of practice and the quiz score)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Suggestion is incorrect: the diagram shows positive correlation, so more hours tends to give higher scores",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -962,9 +962,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
      "code_result": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the number of siblings and the number of pets)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Not supported: points do not show a clear downward trend (if anything weakly positive)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -972,7 +972,7 @@
    {
     "variation": "new data; claim not supported (verdict flipped)",
     "command_word": "Comment",
-    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 12. The 16 points (x, y) plotted are: (5, 6), (4, 10), (7, 5), (4, 5), (10, 6), (10, 6), (10, 6), (9, 6), (6, 8), (4, 4), (10, 9), (3, 5), (9, 3), (9, 5), (3, 8), (10, 5)]\n\nDev suggests that students with longer first names tend to score fewer marks in the test.\n\n(b) Using the scatter diagram, comment on Dev's suggestion, giving a reason for your answer.\n\n(1)",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 11. The 16 points (x, y) plotted are: (4, 7), (6, 4), (7, 4), (7, 4), (7, 8), (4, 9), (10, 6), (7, 6), (10, 8), (9, 7), (9, 8), (4, 6), (7, 7), (6, 4), (8, 2), (8, 4)]\n\nDev suggests that students with longer first names tend to score fewer marks in the test.\n\n(b) Using the scatter diagram, comment on Dev's suggestion, giving a reason for your answer.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -980,68 +980,68 @@
       "y_label": "mental arithmetic score",
       "points": [
        [
-        5,
-        6
-       ],
-       [
         4,
-        10
-       ],
-       [
-        7,
-        5
-       ],
-       [
-        4,
-        5
-       ],
-       [
-        10,
-        6
-       ],
-       [
-        10,
-        6
-       ],
-       [
-        10,
-        6
-       ],
-       [
-        9,
-        6
+        7
        ],
        [
         6,
+        4
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
         8
        ],
        [
         4,
-        4
-       ],
-       [
-        10,
         9
        ],
        [
-        3,
-        5
+        10,
+        6
        ],
        [
-        9,
-        3
-       ],
-       [
-        9,
-        5
-       ],
-       [
-        3,
-        8
+        7,
+        6
        ],
        [
         10,
-        5
+        8
+       ],
+       [
+        9,
+        7
+       ],
+       [
+        9,
+        8
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        8,
+        4
        ]
       ]
      }
@@ -1076,7 +1076,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -1158,9 +1158,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
      "code_result": "(c) r = 0.611; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4409; 0.611 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "r=0.611; significant evidence of positive correlation between hours and score",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -1218,9 +1218,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
      "code_result": "(c) r = 0.305; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4000; 0.305 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "r=0.305; insufficient evidence of positive correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -1228,13 +1228,13 @@
    {
     "variation": "new data; negative test, not significant (flipped)",
     "command_word": "Use; Test whether or not",
-    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nThe results from Dev's random sample of 16 observations are given in the table below.\n\nx   5   4   7   4   10   10   10   9   6   4   10   3   9   9   3   10\ny   6   10   5   5   6   6   6   6   8   4   9   5   3   5   8   5\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a negative correlation between the number of letters in a first name and the mental arithmetic score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nThe results from Dev's random sample of 16 observations are given in the table below.\n\nx   4   6   7   7   7   4   10   7   10   9   9   4   7   6   8   8\ny   7   4   4   4   8   9   6   6   8   7   8   6   7   4   2   4\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a negative correlation between the number of letters in a first name and the mental arithmetic score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
     "figures": [],
-    "answer": "(c) r = −0.141; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.141 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+    "answer": "(c) r = −0.0321; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "(c) r = awrt −0.141",
+      "criterion": "(c) r = awrt −0.0321",
       "accept": [
        "Condone a missing minus sign only if the later work shows the correct sign"
       ]
@@ -1255,16 +1255,16 @@
      },
      {
       "mark": "A1",
-      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: −0.141 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: −0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
       "accept": [
        "Do not award if there are contradictory statements or if the conclusion is not in context"
       ]
      }
     ],
     "method_steps": [
-     "r = −0.14095",
+     "r = −0.03215",
      "n = 16: one-tailed 5% critical value = 0.4259",
-     "−0.141 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score"
+     "−0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score"
     ],
     "common_errors": [
      "Losing the minus sign between the calculator and the page",
@@ -1276,13 +1276,13 @@
     "marks": 4,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
-     "code_result": "(c) r = −0.141; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.141 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+     "code_result": "(c) r = −0.0321; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -1387,9 +1387,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
      "code_result": "(b) 1013 hPa; (c) 7.01 hPa",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(b) 1013.39 (c) 7.01",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -1453,9 +1453,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
      "code_result": "(b) 1012 hPa; (c) 7.46 hPa",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(b) 1011.53 (c) 7.46",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -1519,9 +1519,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
      "code_result": "(b) 1009 hPa; (c) 8.01 hPa",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(b) 1009.35 (c) 8.01",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -1553,7 +1553,7 @@
    {
     "variation": "low pressure region",
     "command_word": "Place",
-    "question_text": "Stav is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1013 hPa and the standard deviation was 7.01 hPa.\n\nStav knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   C   A   B\nDaily Mean Pressure   1002   1001   1002\nCardinal Wind Direction\n\nStation A is north of station B, which is north of station C\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
+    "question_text": "Stav is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1013 hPa and the standard deviation was 7.01 hPa.\n\nStav knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   C   A   B\nDaily Mean Pressure   1002   1001   1002\nCardinal Wind Direction\n\nStation A is north of station B, which is north of station C\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nThe Cardinal Wind Direction is the direction the wind blows from.\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
     "figures": [],
     "answer": "C W, A E, B SW (low pressure, so anticlockwise)",
     "mark_scheme": [
@@ -1601,7 +1601,7 @@
    {
     "variation": "high pressure region (new stations)",
     "command_word": "Place",
-    "question_text": "Maya is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1012 hPa and the standard deviation was 7.46 hPa.\n\nMaya knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   R   P   Q\nDaily Mean Pressure   1021   1022   1022\nCardinal Wind Direction\n\nStation P is north of station Q, which is north of station R\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nE   W   NE\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
+    "question_text": "Maya is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1012 hPa and the standard deviation was 7.46 hPa.\n\nMaya knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   R   P   Q\nDaily Mean Pressure   1021   1022   1022\nCardinal Wind Direction\n\nStation P is north of station Q, which is north of station R\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nE   W   NE\n\nThe Cardinal Wind Direction is the direction the wind blows from.\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
     "figures": [],
     "answer": "R E, P W, Q NE (high pressure, so clockwise)",
     "mark_scheme": [
@@ -1649,7 +1649,7 @@
    {
     "variation": "low pressure region",
     "command_word": "Place",
-    "question_text": "Omar is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1009 hPa and the standard deviation was 8.01 hPa.\n\nOmar knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   Z   X   Y\nDaily Mean Pressure   994   994   995\nCardinal Wind Direction\n\nStation X is north of station Y, which is north of station Z\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
+    "question_text": "Omar is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1009 hPa and the standard deviation was 8.01 hPa.\n\nOmar knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   Z   X   Y\nDaily Mean Pressure   994   994   995\nCardinal Wind Direction\n\nStation X is north of station Y, which is north of station Z\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nThe Cardinal Wind Direction is the direction the wind blows from.\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
     "figures": [],
     "answer": "Z W, X E, Y SW (low pressure, so anticlockwise)",
     "mark_scheme": [
@@ -1747,9 +1747,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q04a",
      "code_result": "0.47",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.47",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -1783,9 +1783,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q04a",
      "code_result": "0.45",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.45",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -1819,9 +1819,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q04a",
      "code_result": "0.51",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.51",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -1938,9 +1938,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q04b",
      "code_result": "(b)(i) p = 0; (ii) q = 0.13; (c)(i) r = 0.12; (ii) t = 0.22; (d) P(T ∩ F′) = 0.43; P(T ∩ F′) × P(M) = 0.1118 but P((T ∩ F′) ∩ M) = 0.13, which are not equal, so the events are not independent",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "p=0, q=0.13, r=0.12, t=0.22; not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2032,9 +2032,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q04b",
      "code_result": "(b)(i) p = 0; (ii) q = 0.14; (c)(i) r = 0.18; (ii) t = 0.19; (d) P(D ∩ R′) = 0.42; P(D ∩ R′) × P(C) = 0.1134 but P((D ∩ R′) ∩ C) = 0.14, which are not equal, so the events are not independent",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "p=0, q=0.14, r=0.18, t=0.19; not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2126,9 +2126,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q04b",
      "code_result": "(b)(i) p = 0; (ii) q = 0.17; (c)(i) r = 0.12; (ii) t = 0.13; (d) P(H ∩ B′) = 0.51; P(H ∩ B′) × P(O) = 0.153 but P((H ∩ B′) ∩ O) = 0.17, which are not equal, so the events are not independent",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "p=0, q=0.17, r=0.12, t=0.13; not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2195,9 +2195,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05a",
      "code_result": "k = 163.4",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=163.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -2240,9 +2240,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05a",
      "code_result": "k = 147.6",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=147.6",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -2285,9 +2285,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05a",
      "code_result": "k = 157.4",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=157.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -2366,9 +2366,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
      "code_result": "(b) 0.916; (c) 0.855",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(b) 0.916 (c) 0.855",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2422,9 +2422,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
      "code_result": "(b) 0.882; (c) 0.770",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(b) 0.882 (c) 0.770",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2478,9 +2478,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
      "code_result": "(b) 0.908; (c) 0.827",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(b) 0.908 (c) 0.827",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2561,9 +2561,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05c",
      "code_result": "H₀: μ = 178, H₁: μ < 178; X̄ ~ N(178, 7.8²/40); P(X̄ < 176.4) = 0.0973; 0.0973 > 0.05 so not significant, there is insufficient evidence to support Priya's belief that the mean height of males from this country is less than 178 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Not significant: insufficient evidence that mean < 178",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2620,9 +2620,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05c",
      "code_result": "H₀: μ = 62, H₁: μ < 62; X̄ ~ N(62, 4.2²/45); P(X̄ < 61.2) = 0.1007; 0.1007 > 0.05 so not significant, there is insufficient evidence to support Ben's belief that the mean mass of the eggs from this farm is less than 62 g",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Insufficient evidence mean < 62 g",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2679,9 +2679,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05c",
      "code_result": "H₀: μ = 750, H₁: μ < 750; X̄ ~ N(750, 6.5²/60); P(X̄ < 749) = 0.1167; 0.1167 > 0.05 so not significant, there is insufficient evidence to support Aisha's belief that the mean volume of paint in the tins from this factory is less than 750 ml",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Insufficient evidence mean < 750 ml",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2783,9 +2783,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q06",
      "code_result": "a = 2, b = 3, c = 5; P(X₁ = X₂) = 0.370",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "a=2,b=3,c=5; 0.370",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -2861,9 +2861,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q06",
      "code_result": "a = 2, b = 3, c = 7; P(X₁ = X₂) = 0.392",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "a=2,b=3,c=7; 0.392",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -2939,9 +2939,9 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q06",
      "code_result": "a = 3, b = 5, c = 7; P(X₁ = X₂) = 0.350",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "a=3,b=5,c=7; 0.350",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }

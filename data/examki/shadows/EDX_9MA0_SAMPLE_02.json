@@ -64,9 +64,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q01",
      "code_result": "a = −4",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "a=-4",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -113,9 +113,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q01",
      "code_result": "a = −12",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "a=-12",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -162,9 +162,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q01",
      "code_result": "a = −9",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "a=-9",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -226,9 +226,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_a",
      "code_result": "Student A has taken cos θ/sin θ as tan θ; but tan θ = sin θ/cos θ, so should get tan θ = 1/3 (not tan θ = 3)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Should be tanθ=1/3 (divided wrongly; tanθ=3 inverted)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -265,9 +265,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_a",
      "code_result": "Student A has taken cos θ/sin θ as tan θ; but tan θ = sin θ/cos θ, so should get tan θ = 2/5 (not tan θ = 5/2)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Should be tanθ=2/5 (ratio inverted)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -304,9 +304,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_a",
      "code_result": "Student A has taken cos θ/sin θ as tan θ; but tan θ = sin θ/cos θ, so should get tan θ = 2/7 (not tan θ = 7/2)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Should be tanθ=2/7 (ratio inverted)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -374,9 +374,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_b",
      "code_result": "(i) cos(−18.4°) = 0.949 is positive but sin(−18.4°) is negative, so the two sides have opposite signs; (ii) squaring both sides introduced the extra solution",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) For θ=-18.4°, sinθ<0 and cosθ>0 so cosθ=3 sinθ cannot hold (LHS positive, RHS negative). (ii) Squaring produced the equation cos²θ=3 sin²θ which also holds for cosθ=-3 sinθ (i.e. tanθ=-1/3), giving the extra negative root.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -419,9 +419,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_b",
      "code_result": "(i) cos(−21.8°) = 0.928 is positive but sin(−21.8°) is negative, so the two sides have opposite signs; (ii) squaring both sides introduced the extra solution",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) sinθ negative, cosθ positive so 5sinθ≠2cosθ. (ii) Squaring both sides also admits 5sinθ=-2cosθ (tanθ=-2/5), whose solution is -21.8°.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -464,9 +464,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q02_b",
      "code_result": "(i) cos(−15.9°) = 0.962 is positive but sin(−15.9°) is negative, so the two sides have opposite signs; (ii) squaring both sides introduced the extra solution",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(i) cosθ positive, sinθ negative so 2cosθ≠7sinθ. (ii) Squaring also admits 2cosθ=-7sinθ (tanθ=-2/7), giving -15.9°.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -540,9 +540,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q03",
      "code_result": "n = 2, A = 12, B = 5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "n=2, A=12, B=5",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -592,9 +592,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q03",
      "code_result": "n = 3, A = 25, B = 2",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "n=3, A=25, B=2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -644,9 +644,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q03",
      "code_result": "n = 4, A = 12, B = 5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "n=4, A=12, B=5",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -681,7 +681,7 @@
     "command_word": "Show that",
     "question_text": "Given\n\nf(x) = eˣ,   x ∈ ℝ\n\ng(x) = 5 ln x,   x > 0, x ∈ ℝ\n\n(a) find an expression for gf(x), simplifying your answer.\n\n(2)\n\n(b) Show that there is only one real value of x for which gf(x) = fg(x)\n\n(3)",
     "figures": [],
-    "answer": "(a) gf(x) = 5x; (b) x = 5^(1/4) (= 1.5) only",
+    "answer": "(a) gf(x) = 5x; (b) x = 5^(1/4) (= 1.50) only",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -709,7 +709,7 @@
       "mark": "A1",
       "criterion": "States x = 5^(1/4) only, as ln x is not defined at x = 0 and x < 0",
       "accept": [
-       "Or: 5x = x^5 has three real solutions but ln x requires x > 0, so only one"
+       "Or: 5x = x^5 has the solution x = 0 but ln x requires x > 0, so only one positive solution remains"
       ]
      }
     ],
@@ -729,13 +729,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_02.py::q04",
-     "code_result": "(a) gf(x) = 5x; (b) x = 5^(1/4) (= 1.5) only",
+     "code_result": "(a) gf(x) = 5x; (b) x = 5^(1/4) (= 1.50) only",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -771,7 +771,7 @@
       "mark": "A1",
       "criterion": "States x = 7^(1/6) only, as ln x is not defined at x = 0 and x < 0",
       "accept": [
-       "Or: 7x = x^7 has three real solutions but ln x requires x > 0, so only one"
+       "Or: 7x = x^7 has the solution x = 0 but ln x requires x > 0, so only one positive solution remains"
       ]
      }
     ],
@@ -793,9 +793,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q04",
      "code_result": "(a) gf(x) = 7x; (b) x = 7^(1/6) (= 1.38) only",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) gf(x)=7x (b) unique solution x=7^(1/6)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -805,7 +805,7 @@
     "command_word": "Show that",
     "question_text": "Given\n\nf(x) = e^(2x),   x ∈ ℝ\n\ng(x) = 5 ln x,   x > 0, x ∈ ℝ\n\n(a) find an expression for gf(x), simplifying your answer.\n\n(2)\n\n(b) Show that there is only one real value of x for which gf(x) = fg(x)\n\n(3)",
     "figures": [],
-    "answer": "(a) gf(x) = 10x; (b) x = 10^(1/4) (= 1.78) only",
+    "answer": "(a) gf(x) = 10x; (b) x = 10^(1/9) (= 1.29) only",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -819,30 +819,30 @@
      },
      {
       "mark": "M1",
-      "criterion": "Sets gf(x) = fg(x): 10x = x^5 (fg(x) = e^(5 ln x) = x^5) or equivalent",
+      "criterion": "Sets gf(x) = fg(x): 10x = x^10 (fg(x) = e^(2 × 5 ln x) = e^(10 ln x) = x^10) or equivalent",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Solves the equation x(x⁴ − 10) = 0 obtaining at least one solution",
+      "criterion": "Solves the equation x(x⁹ − 10) = 0 obtaining at least one solution",
       "accept": [
-       "Solutions x = 0, x = ±10^(1/4)"
+       "Solutions x = 0, x = 10^(1/9)"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "States x = 10^(1/4) only, as ln x is not defined at x = 0 and x < 0",
+      "criterion": "States x = 10^(1/9) only, as ln x is not defined at x = 0",
       "accept": [
-       "Or: 10x = x^5 has three real solutions but ln x requires x > 0, so only one"
+       "Or: 10x = x^10 has the solution x = 0 but ln x requires x > 0, so only one positive solution remains"
       ]
      }
     ],
     "method_steps": [
      "gf(x) = 5 ln e^(2x) = 5 × 2x = 10x",
-     "fg(x) = e^(5 ln x) = x^5",
-     "x^5 = 10x ⇒ x(x^4 − 10) = 0",
-     "x = 0 or x = ±10^(1/4)",
-     "ln x needs x > 0, so only x = 10^(1/4)"
+     "fg(x) = e^(2 × 5 ln x) = e^(10 ln x) = x^10",
+     "x^10 = 10x ⇒ x(x^9 − 10) = 0",
+     "x = 0 or x = 10^(1/9)",
+     "ln x needs x > 0, so only x = 10^(1/9)"
     ],
     "common_errors": [
      "Leaving gf(x) as a ln expression without simplifying",
@@ -853,13 +853,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_02.py::q04",
-     "code_result": "(a) gf(x) = 10x; (b) x = 10^(1/4) (= 1.78) only",
+     "code_result": "(a) gf(x) = 10x; (b) x = 10^(1/9) (= 1.29) only",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -923,9 +923,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q05a",
      "code_result": "m = 39.2 g",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "39.2 g (3 s.f.)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -966,9 +966,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q05a",
      "code_result": "m = 16.5 mg",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "16.4 mg (16.45)",
+     "blind_solve_match": false,
+     "blind_mark_score": "1/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1009,9 +1009,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q05a",
      "code_result": "m = 57.4 g",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "57.4 g",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1075,9 +1075,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q05b",
      "code_result": "k = −0.08",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=-0.08",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1116,9 +1116,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q05b",
      "code_result": "k = −0.12",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=-0.12",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1157,9 +1157,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q05b",
      "code_result": "k = −0.03",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=-0.03",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1222,9 +1222,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06a",
      "code_result": "Sometimes true: (x − 4)² − 3 has minimum value −3 when x = 4, so it is negative for x = 4 (value −3) but positive for x = 9 (value 22)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Sometimes true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1263,9 +1263,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06a",
      "code_result": "Never true: (x + 2)² + 5 ≥ 5 > 0 for all real x, so it is never negative",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Never true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1304,9 +1304,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06a",
      "code_result": "Always true: −(x − 3)² − 5 ≤ −5 < 0 for all real x, so it is always negative",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Always true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1373,9 +1373,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06b",
      "code_result": "Sometimes true: true if a > 0, but if a < 0 the inequality reverses, eg a = −2, b = 1: −2x + 5 > 1 gives x < 2",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Sometimes true (true for a>0, false for a<0)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1416,9 +1416,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06b",
      "code_result": "Never true: dividing by the negative number a reverses the inequality, so x < b/a, eg a = −2, b = 6: −2x > 6 gives x < −3",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Never true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1459,9 +1459,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06b",
      "code_result": "Always true: a² + 1 ≥ 1 > 0 for every real a, so dividing by it does not reverse the inequality",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Always true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1524,11 +1524,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06c",
      "code_result": "Always true: n² + (n + 1)² = 2(n² + n) + 1 which is odd",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Always true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: 'consecutive square numbers' read as squares of consecutive integers"
     }
    },
    {
@@ -1565,9 +1565,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06c",
      "code_result": "Sometimes true: (n + 1)² − n² = 2n + 1, which is prime for n = 1 (4 − 1 = 3) but not for n = 4 (25 − 16 = 9)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Sometimes true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -1606,11 +1606,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q06c",
      "code_result": "Never true: (n + 1)³ − n³ = 3n(n + 1) + 1, and n(n + 1) is even, so the difference is odd",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Never true",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: 'consecutive cube numbers' read as cubes of consecutive integers"
     }
    }
   ]
@@ -1684,9 +1684,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q07a",
      "code_result": "k = −1/512",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=-1/512",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -1738,9 +1738,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q07a",
      "code_result": "k = −1/1000",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=-1/1000",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -1792,9 +1792,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q07a",
      "code_result": "k = −1/54",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=-1/54",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -1852,9 +1852,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q07b",
      "code_result": "Valid: the expansion holds for |x| < 16 and |3| < 16, so x = 3 can be used",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Valid, since |x|=3<16",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1888,9 +1888,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q07b",
      "code_result": "Not valid: the expansion only holds for |x| < 25 and |−30| > 25, so x = −30 cannot be used",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Not valid, since |x|=30>25",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -1924,9 +1924,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q07b",
      "code_result": "Not valid: the expansion only holds for |x| < 4.5 and |−6| > 4.5, so x = −6 cannot be used",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Not valid, since |x|=6>4.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -2018,11 +2018,11 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q08",
      "code_result": "(a) 3y − 2x = 9 shown; (b) area = 19.5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "19.5 square units",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: No figure; text sufficient. AD perpendicular to AB assumed from rectangle."
     }
    },
    {
@@ -2088,9 +2088,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q08",
      "code_result": "(a) 5y − 4x = 25 shown; (b) area = 51.25",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "205/4 = 51.25",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -2158,9 +2158,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q08",
      "code_result": "(a) 6y − 5x = 36 shown; (b) area = 73.2",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "366/5 = 73.2",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
      "facts_checked": [],
      "notes": ""
     }
@@ -2246,9 +2246,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q09",
      "code_result": "A = 8 and A = −28/5, so two possible values",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "A=8 or -28/5",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -2308,9 +2308,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q09",
      "code_result": "A = 6 and A = −19/4, so two possible values",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "A=6 or -19/4",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -2370,9 +2370,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q09",
      "code_result": "A = 26/3 and A = −6, so two possible values",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "A=26/3 or -6",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
      "notes": ""
     }
@@ -2446,9 +2446,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q10",
      "code_result": "r = ±1/√3, k = 3",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=3",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2498,9 +2498,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q10",
      "code_result": "r = ±1/√5, k = 5",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=5",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2550,9 +2550,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q10",
      "code_result": "r = ±1/√7, k = 7",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "k=7",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
      "facts_checked": [],
      "notes": ""
     }
@@ -2611,9 +2611,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11a",
      "code_result": "f(x) ≥ 7",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Range: f(x)>=7",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -2648,9 +2648,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11a",
      "code_result": "f(x) ≥ 1",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Range: f(x)>=1",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -2685,9 +2685,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11a",
      "code_result": "f(x) ≥ 3",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Range: f(x)>=3",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -2758,9 +2758,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11b",
      "code_result": "x = 120/11",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x=120/11 (10.9)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -2807,9 +2807,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11b",
      "code_result": "x = 108/13",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x=108/13 (8.31)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -2856,9 +2856,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11b",
      "code_result": "x = 134/7",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x=134/7 (19.1)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
      "notes": ""
     }
@@ -2921,9 +2921,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11c",
      "code_result": "{k : k ∈ ℝ, 7 < k ≤ 19}",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "7 < k <= 19",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -2961,9 +2961,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11c",
      "code_result": "{k : k ∈ ℝ, 1 < k ≤ 9}",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "1 < k <= 9",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -3001,9 +3001,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q11c",
      "code_result": "{k : k ∈ ℝ, 3 < k ≤ 33}",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "3 < k <= 33",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
      "notes": ""
     }
@@ -3101,9 +3101,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q12",
      "code_result": "(a) x = −131.41, −48.59, 23.58, 156.42; (b) θ = 5.70",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) x = -131.41, -48.59, 23.58, 156.42 ; (b) θ = 5.70",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -3176,9 +3176,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q12",
      "code_result": "(a) x = −138.19, −41.81, 16.60, 163.40; (b) θ = 4.09",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) x = -138.19, -41.81, 16.60, 163.40 ; (b) θ = 4.09",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -3251,9 +3251,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q12",
      "code_result": "(a) x = −126.87, −53.13, 41.81, 138.19; (b) θ = 13.43",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) x = -126.87, -53.13, 41.81, 138.19 ; (b) θ = 13.43",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -3359,9 +3359,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13a",
      "code_result": "(a) R = √65, α = 29.74°; (b)(i) H = 9 − 7cos(60t)° + 4sin(60t)° (ii) 9 + √65 = 17.06 m; (c) 8 minutes 30 seconds",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "R=√65, alpha=29.74; H=9-√65 cos(60t+29.74)deg; max 17.06 m; t=510 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -3441,9 +3441,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13a",
      "code_result": "(a) R = √85, α = 12.53°; (b)(i) H = 13 − 9cos(75t)° + 2sin(75t)° (ii) 13 + √85 = 22.22 m; (c) 7 minutes 2 seconds",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "R=√85, alpha=12.53; H=13-√85 cos(75t+12.53)deg; max 22.22 m; t=422 s",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -3451,7 +3451,7 @@
    {
     "variation": "new model",
     "command_word": "Express / Find",
-    "question_text": "(a) Express 6cos θ − 5sin θ in the form R cos(θ + α), where R > 0 and 0 < α < 90°\n\nGive the exact value of R and give the value of α, in degrees, to 2 decimal places.\n\n(3)\n\nThe height above the ground, H metres, of a rider on a funfair big wheel t minutes after the wheel starts turning is modelled by the equation\n\nH = a − 6cos(72t)° + 5sin(72t)°\n\nwhere a is a constant.\n\nThe graph of H against t for two complete cycles of the wheel is a smooth wave, starting at a height above the ground, falling to a minimum and then rising to its first maximum before repeating.\n\nGiven that the initial height of the passenger above the ground is 3 metres,\n\n(b) (i) find a complete equation for the model,\n\n(ii) hence find the maximum height of the passenger above the ground.\n\n(2)\n\n(c) Find the time taken, to the nearest second, for the passenger to reach the maximum height on the second cycle.\n\n(Solutions based entirely on graphical or numerical methods are not acceptable.)\n\n(3)",
+    "question_text": "(a) Express 6cos θ − 5sin θ in the form R cos(θ + α), where R > 0 and 0 < α < 90°\n\nGive the exact value of R and give the value of α, in degrees, to 2 decimal places.\n\n(3)\n\nThe height above the ground, H metres, of a passenger on a funfair big wheel t minutes after the wheel starts turning is modelled by the equation\n\nH = a − 6cos(72t)° + 5sin(72t)°\n\nwhere a is a constant.\n\nThe graph of H against t for two complete cycles of the wheel is a smooth wave, starting at a height above the ground, falling to a minimum and then rising to its first maximum before repeating.\n\nGiven that the initial height of the passenger above the ground is 3 metres,\n\n(b) (i) find a complete equation for the model,\n\n(ii) hence find the maximum height of the passenger above the ground.\n\n(2)\n\n(c) Find the time taken, to the nearest second, for the passenger to reach the maximum height on the second cycle.\n\n(Solutions based entirely on graphical or numerical methods are not acceptable.)\n\n(3)",
     "figures": [],
     "answer": "(a) R = √61, α = 39.81°; (b)(i) H = 9 − 6cos(72t)° + 5sin(72t)° (ii) 9 + √61 = 16.81 m; (c) 6 minutes 57 seconds",
     "mark_scheme": [
@@ -3527,7 +3527,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3585,9 +3585,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13b",
      "code_result": "Decrease the 60 in the formula, for example H = 9 − 7cos(45t)° + 4sin(45t)°",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Replace 60 in cos(60t), sin(60t) by a smaller constant (period 360/k > 6)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -3622,9 +3622,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q13b",
      "code_result": "Replace 75 by 90: H = 13 − 9cos(90t)° + 2sin(90t)°",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Replace 75 by 90: H=13-9cos(90t)+2sin(90t)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -3632,7 +3632,7 @@
    {
     "variation": "new speed change",
     "command_word": "How would you",
-    "question_text": "The height above the ground, H metres, of a rider on a funfair big wheel t minutes after the wheel starts turning is modelled by the equation\n\nH = 9 − 6cos(72t)° + 5sin(72t)°\n\nOne complete turn of the wheel takes 5 minutes.\n\nIt is decided that the wheel is to be slowed so that one complete turn takes 6 minutes.\n\n(d) How would you adapt the equation of the model to reflect this change in speed?\n\n(1)",
+    "question_text": "The height above the ground, H metres, of a passenger on a funfair big wheel t minutes after the wheel starts turning is modelled by the equation\n\nH = 9 − 6cos(72t)° + 5sin(72t)°\n\nOne complete turn of the wheel takes 5 minutes.\n\nIt is decided that the wheel is to be slowed so that one complete turn takes 6 minutes.\n\n(d) How would you adapt the equation of the model to reflect this change in speed?\n\n(1)",
     "figures": [],
     "answer": "Replace 72 by 60: H = 9 − 6cos(60t)° + 5sin(60t)°",
     "mark_scheme": [
@@ -3763,9 +3763,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q14a",
      "code_result": "(a) S = 2πr² + 700/r shown; (b) r = 3.82 cm, h = 7.64 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "r=3.82 cm, h=7.64 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -3841,9 +3841,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q14a",
      "code_result": "(a) S = 2πr² + 800/r shown; (b) r = 3.99 cm, h = 7.99 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "r=3.99 cm, h=7.99 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -3919,9 +3919,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q14a",
      "code_result": "(a) S = 2πr² + 1500/r shown; (b) r = 4.92 cm, h = 9.85 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "r=4.92 cm, h=9.85 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
      "facts_checked": [],
      "notes": ""
     }
@@ -3980,9 +3980,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q14b",
      "code_result": "The diameter is 2 × 3.82 = 7.64 cm, which is more than 7 cm, so it breaks the vending machine condition",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Min-SA can is too wide (d=7.64>7); need taller, narrower can",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -3992,20 +3992,20 @@
     "command_word": "Suggest",
     "question_text": "A company is to manufacture a tin with a capacity of 400 ml. The company models the tin as a closed right circular cylinder of radius r cm and height h cm, made from metal of negligible thickness.\n\nThe model with minimum total surface area has r = 3.99 and h = 7.99.\n\nThe company's supermarket customer asks that the height of every tin is at least 1.5 times its diameter, so that tins stack neatly.\n\n(c) With reference to the shape of the tin, suggest a reason why the company may choose not to manufacture a tin with minimum surface area.\n\n(1)",
     "figures": [],
-    "answer": "The height 7.99 cm is equal to the diameter 7.99 cm, so the height is only 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement",
+    "answer": "The height 7.99 cm is about the same as the diameter 2 × 3.99 = 7.98 cm, so the height is only about 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement",
     "mark_scheme": [
      {
       "mark": "B1",
       "criterion": "A valid reason referring to the shape and the stated condition",
       "accept": [
-       "The height 7.99 cm is equal to the diameter 7.99 cm, so the height is only 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement"
+       "The height 7.99 cm is about the same as the diameter 2 × 3.99 = 7.98 cm, so the height is only about 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement"
       ]
      }
     ],
     "method_steps": [
      "The model has h = 2r, so the tin is as tall as it is wide",
      "Compare the dimensions with the condition given",
-     "The height 7.99 cm is equal to the diameter 7.99 cm, so the height is only 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement"
+     "The height 7.99 cm is about the same as the diameter 2 × 3.99 = 7.98 cm, so the height is only about 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement"
     ],
     "common_errors": [
      "Giving a reason about cost or taste, not the shape",
@@ -4015,7 +4015,7 @@
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_02.py::q14b",
-     "code_result": "The height 7.99 cm is equal to the diameter 7.99 cm, so the height is only 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement",
+     "code_result": "The height 7.99 cm is about the same as the diameter 2 × 3.99 = 7.98 cm, so the height is only about 1 times the diameter, which is less than 1.5, so it is too squat for the customer's requirement",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -4054,9 +4054,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q14b",
      "code_result": "The height 9.85 cm is less than 12 cm, so the machine cannot seal it",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Min-SA tin is too short (9.85<12); need taller, narrower tin",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
      "notes": ""
     }
@@ -4169,9 +4169,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q15",
      "code_result": "Area of R = 48",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Area=48 (shown)",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": ""
     }
@@ -4257,9 +4257,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q15",
      "code_result": "Area of R = 72",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Area=72 (shown)",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": ""
     }
@@ -4345,9 +4345,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q15",
      "code_result": "Area of R = 96",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "Area=96 (shown)",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
      "facts_checked": [],
      "notes": ""
     }
@@ -4471,9 +4471,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q16",
      "code_result": "(a) 1/(13P) + 2/(13(13 − 2P)); (b) t = 1.79 years; (c) A = 13, B = 2, C = 11",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) (1/13)/P + (2/13)/(13-2P); (b) 1.79 years; (c) A=13,B=2,C=11",
+     "blind_solve_match": true,
+     "blind_mark_score": "12/12",
      "facts_checked": [],
      "notes": ""
     }
@@ -4570,9 +4570,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q16",
      "code_result": "(a) 1/(17P) + 4/(17(17 − 4P)); (b) t = 2.12 years; (c) A = 17, B = 4, C = 13",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) (1/17)/P + (4/17)/(17-4P); (b) 2.12 years; (c) A=17,B=4,C=13",
+     "blind_solve_match": true,
+     "blind_mark_score": "12/12",
      "facts_checked": [],
      "notes": ""
     }
@@ -4669,9 +4669,9 @@
      "code_file": "gen/edx_9ma0_sample_02.py::q16",
      "code_result": "(a) 1/(15P) + 2/(15(15 − 2P)); (b) t = 2.58 years; (c) A = 15, B = 2, C = 13",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(a) (1/15)/P + (2/15)/(15-2P); (b) 2.58 years; (c) A=15,B=2,C=13",
+     "blind_solve_match": true,
+     "blind_mark_score": "12/12",
      "facts_checked": [],
      "notes": ""
     }

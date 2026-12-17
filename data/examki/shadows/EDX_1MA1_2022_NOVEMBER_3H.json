@@ -1286,11 +1286,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q06a",
      "code_result": "0.9 on the first 'do not win' branch; 0.35 and 0.35 on the second-stage 'do not win' branches",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "First stage do not win 0.9; second stage do not win 0.35 on both branches (win 0.65 given)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1424,11 +1424,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q06b",
      "code_result": "0.065",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.065",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2214,11 +2214,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q10",
      "code_result": "He should have + 5x and + 2 on the second line (subtracting a negative gives a positive); the correct answer is 9x + 9",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "He did not change the signs of -5x and -2 (he subtracted them instead of adding)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2252,11 +2252,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q10",
      "code_result": "He should have + 3x and + 8 on the second line (subtracting a negative gives a positive); the correct answer is x² + 9x + 9",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "He did not change the signs of -3x and -8 when subtracting the bracket",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2290,11 +2290,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q10",
      "code_result": "He should have + 4x and + 5 on the second line (subtracting a negative gives a positive); the correct answer is 2x² + 6x + 11",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "He did not change the signs of -4x and -5 when subtracting the bracket",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2518,11 +2518,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q12",
      "code_result": "4.6 ≤ P < 4.7",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "4.6 ≤ P < 4.7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Wording 'first two digits' interpreted as truncation"
     }
    },
    {
@@ -2560,11 +2560,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q12",
      "code_result": "0.83 ≤ P < 0.84",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "0.83 ≤ P < 0.84",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Same; leading zero not counted as a digit assumed"
     }
    },
    {
@@ -2602,11 +2602,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q12",
      "code_result": "7.3 ≤ P < 7.4",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "7.3 ≤ P < 7.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2696,11 +2696,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q13",
      "code_result": "Label missing on the horizontal axis; points plotted at the midpoints of the class intervals (at 5, 15, 25, 35, 45) instead of at the upper ends (10, 20, 30, 40, 50)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "1. Points plotted at midpoints instead of upper class boundaries. 2. Horizontal axis has no label.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Starting at (0,0) is actually correct, so only two faults"
     }
    },
    {
@@ -2766,11 +2766,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q13",
      "code_result": "Label missing on the vertical (cumulative frequency) axis; points plotted at the lower ends of the class intervals (at 0, 5, 10, 15, 20) instead of at the upper ends (5, 10, 15, 20, 25)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "1. Points plotted at lower ends instead of upper ends of class intervals. 2. Vertical axis has no label.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Also curve would start at (0,0), not (0,9)"
     }
    },
    {
@@ -2836,11 +2836,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q13",
      "code_result": "Label missing on the vertical (cumulative frequency) axis; points plotted at the midpoints of the class intervals (at 5, 15, 25, 35, 45) instead of at the upper ends (10, 20, 30, 40, 50)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "1. Points plotted at midpoints rather than upper class boundaries. 2. Vertical axis not labelled.",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3051,11 +3051,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q14b",
      "code_result": "x³ + 5x² − 18x − 72",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x^3 + 5x^2 - 18x - 72",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3097,11 +3097,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q14b",
      "code_result": "x³ + 2x² − 29x − 30",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x^3 + 2x^2 - 29x - 30",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3143,11 +3143,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q14b",
      "code_result": "x³ + 8x² − 5x − 84",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x^3 + 8x^2 - 5x - 84",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3982,7 +3982,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4030,7 +4030,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4078,7 +4078,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4715,11 +4715,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q23a",
      "code_result": "The graph of y = f(x) translated 3 units to the left: crossing the x axis at (−4, 0), (−2, 0), (0, 0) and the y axis at (0, 0)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x-axis: (-4,0),(-2,0),(0,0); y-axis: (0,0)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": "blind checker: Graph read from text; y-intercept coincides with a root"
     }
    },
    {
@@ -4771,11 +4771,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q23a",
      "code_result": "The graph of y = f(x) translated 1 units to the left: crossing the x axis at (−3, 0), (0, 0), (1, 0) and the y axis at (0, 0)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x-axis: (-3,0),(0,0),(1,0); y-axis: (0,0)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4827,11 +4827,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q23a",
      "code_result": "The graph of y = f(x) translated 2 units to the left: crossing the x axis at (−3, 0), (−1, 0), (1, 0) and the y axis at (0, −3)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x-axis: (-3,0),(-1,0),(1,0); y-axis: (0,-3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -4893,11 +4893,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q23b",
      "code_result": "y = g(−x)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "y = g(-x)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4935,11 +4935,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q23b",
      "code_result": "y = h(−x)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "y = h(-x)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4977,11 +4977,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q23b",
      "code_result": "y = k(−x)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "y = k(-x)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -5261,7 +5261,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -5323,7 +5323,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -5385,7 +5385,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -5470,11 +5470,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q26",
      "code_result": "19.3 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "19.3 cm",
+     "blind_solve_answer": "VQ = 19.3 cm",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -5532,11 +5532,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q26",
      "code_result": "14.1 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "14.1 cm",
+     "blind_solve_answer": "QL = 14.1 cm",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -5594,11 +5594,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q26",
      "code_result": "20.8 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "20.8 cm",
+     "blind_solve_answer": "OJ = 20.8 cm",
      "blind_solve_match": true,
      "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]

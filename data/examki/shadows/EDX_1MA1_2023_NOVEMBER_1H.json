@@ -390,7 +390,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -434,7 +434,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -478,7 +478,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -836,11 +836,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04a",
      "code_result": "2.5 m",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "2.5 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -882,11 +882,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04a",
      "code_result": "4.5 kg",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "4.5 kg",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -928,11 +928,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04a",
      "code_result": "5.5 cm",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "5.5 cm",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -962,7 +962,7 @@
    {
     "variation": "new context (mean increases)",
     "command_word": null,
-    "question_text": "The mean length of 5 ropes is 3.6 m.\n\nImran measured the length of one of the ropes as 8 m.\n\nThe mean length of the other 4 ropes is 2.5 m.\n\nImran made a mistake.\nThe length of that one was not 8 m.\nIt was 3 m.\n\nHow does this affect the mean length of the other 4 ropes given above?\n\n(1)",
+    "question_text": "The mean length of 5 ropes is 3.6 m.\n\nImran measured the length of one of the 5 ropes as 8 m. Imran used this to work out that the mean length of the other 4 ropes is 2.5 m.\n\nImran made a mistake.\nThe length of the rope that Imran measured was not 8 m.\nIt was 3 m.\nThe mean length of all 5 ropes, 3.6 m, is correct.\n\nHow does this affect Imran's mean length of the other 4 ropes?\n\n(1)",
     "figures": [],
     "answer": "The mean increases (by 1.25 m), to 3.75 m",
     "mark_scheme": [
@@ -976,8 +976,8 @@
      }
     ],
     "method_steps": [
-     "The one length is now 3, which is less than 8",
-     "The other 4 total 15 instead of 10",
+     "The measured length is really 3 m, which is less than 8 m",
+     "The total of all 5 is 18 m, so the other 4 total 15 m instead of 10 m",
      "The mean increases to 3.75"
     ],
     "common_errors": [
@@ -1001,7 +1001,7 @@
    {
     "variation": "new context (mean decreases)",
     "command_word": null,
-    "question_text": "The mean mass of 5 parcels is 5.4 kg.\n\nChloe measured the mass of one of the parcels as 9 kg.\n\nThe mean mass of the other 4 parcels is 4.5 kg.\n\nChloe made a mistake.\nThe mass of that one was not 9 kg.\nIt was 17 kg.\n\nHow does this affect the mean mass of the other 4 parcels given above?\n\n(1)",
+    "question_text": "The mean mass of 5 parcels is 5.4 kg.\n\nChloe measured the mass of one of the 5 parcels as 9 kg. Chloe used this to work out that the mean mass of the other 4 parcels is 4.5 kg.\n\nChloe made a mistake.\nThe mass of the parcel that Chloe measured was not 9 kg.\nIt was 17 kg.\nThe mean mass of all 5 parcels, 5.4 kg, is correct.\n\nHow does this affect Chloe's mean mass of the other 4 parcels?\n\n(1)",
     "figures": [],
     "answer": "The mean decreases (by 2 kg), to 2.5 kg",
     "mark_scheme": [
@@ -1015,8 +1015,8 @@
      }
     ],
     "method_steps": [
-     "The one mass is now 17, which is more than 9",
-     "The other 4 total 10 instead of 18",
+     "The measured mass is really 17 kg, which is more than 9 kg",
+     "The total of all 5 is 27 kg, so the other 4 total 10 kg instead of 18 kg",
      "The mean decreases to 2.5"
     ],
     "common_errors": [
@@ -1040,7 +1040,7 @@
    {
     "variation": "new context (mean increases)",
     "command_word": null,
-    "question_text": "The mean length of 5 leaves is 6.4 cm.\n\nDev measured the length of one of the leaves as 10 cm.\n\nThe mean length of the other 4 leaves is 5.5 cm.\n\nDev made a mistake.\nThe length of that one was not 10 cm.\nIt was 4 cm.\n\nHow does this affect the mean length of the other 4 leaves given above?\n\n(1)",
+    "question_text": "The mean length of 5 leaves is 6.4 cm.\n\nDev measured the length of one of the 5 leaves as 10 cm. Dev used this to work out that the mean length of the other 4 leaves is 5.5 cm.\n\nDev made a mistake.\nThe length of the leave that Dev measured was not 10 cm.\nIt was 4 cm.\nThe mean length of all 5 leaves, 6.4 cm, is correct.\n\nHow does this affect Dev's mean length of the other 4 leaves?\n\n(1)",
     "figures": [],
     "answer": "The mean increases (by 1.5 cm), to 7 cm",
     "mark_scheme": [
@@ -1054,8 +1054,8 @@
      }
     ],
     "method_steps": [
-     "The one length is now 4, which is less than 10",
-     "The other 4 total 28 instead of 22",
+     "The measured length is really 4 cm, which is less than 10 cm",
+     "The total of all 5 is 32 cm, so the other 4 total 28 cm instead of 22 cm",
      "The mean increases to 7"
     ],
     "common_errors": [
@@ -1367,11 +1367,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q07",
      "code_result": "2250 g",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "2250 g",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1425,11 +1425,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q07",
      "code_result": "4800 g",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "4800 g",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1483,11 +1483,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q07",
      "code_result": "2450 g",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "2450 g",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -1710,11 +1710,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q09a",
      "code_result": "A straight line through (0, 0), (4, 7) and (8, 14); y = (7/4)x",
      "number_profile_match": true,
-     "blind_solve_answer": "Line through (0,0),(4,7),(8,14)",
+     "blind_solve_answer": "Straight line through (0,0),(4,7),(8,14)",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1765,11 +1765,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q09a",
      "code_result": "A straight line through (0, 0), (5, 2) and (10, 4); y = (2/5)x",
      "number_profile_match": true,
-     "blind_solve_answer": "Line through (0,0),(5,2),(10,4)",
+     "blind_solve_answer": "Straight line through (0,0),(5,2),(10,4)",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -1820,11 +1820,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q09a",
      "code_result": "A straight line through (0, 0), (5, 8) and (10, 16); y = (8/5)x",
      "number_profile_match": true,
-     "blind_solve_answer": "Line through (0,0),(5,8),(10,16)",
+     "blind_solve_answer": "Straight line through (0,0),(5,8),(10,16)",
      "blind_solve_match": true,
      "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2376,11 +2376,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11a",
      "code_result": "Median line at 420; whiskers from 150 to 340 and from 560 to 650. Lower quartile 340, upper quartile 560",
      "number_profile_match": true,
-     "blind_solve_answer": "Whiskers 150 and 650; median line at 420; lower quartile 340, upper quartile 560",
+     "blind_solve_answer": "Whiskers from 150 to 650; median line at 420; table: lower quartile 340, upper quartile 560",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2465,11 +2465,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11a",
      "code_result": "Median line at 31; whiskers from 12 to 26 and from 42 to 50. Lower quartile 26, upper quartile 42",
      "number_profile_match": true,
-     "blind_solve_answer": "Whiskers 12 and 50; median line at 31; lower quartile 26, upper quartile 42",
+     "blind_solve_answer": "Whiskers from 12 to 50; median line at 31; table: lower quartile 26, upper quartile 42",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2554,11 +2554,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11a",
      "code_result": "Median line at 260; whiskers from 80 to 215 and from 380 to 440. Lower quartile 215, upper quartile 380",
      "number_profile_match": true,
-     "blind_solve_answer": "Whiskers 80 and 440; median line at 260; lower quartile 215, upper quartile 380",
+     "blind_solve_answer": "Whiskers from 80 to 440; median line at 260; table: lower quartile 215, upper quartile 380",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2619,11 +2619,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11b",
      "code_result": "45",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "45 days",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2659,11 +2659,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11b",
      "code_result": "75",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "75 days",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2699,11 +2699,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11b",
      "code_result": "36",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "36 days",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2777,11 +2777,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q12",
      "code_result": "y = −(3/5)x − 3",
      "number_profile_match": true,
-     "blind_solve_answer": "y = -3/5 x - 9 (3x+5y+45=0)",
-     "blind_solve_match": false,
-     "blind_mark_score": "2/3",
+     "blind_solve_answer": "y = -3x/5 - 3 (3x+5y+15=0)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2829,11 +2829,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q12",
      "code_result": "y = −(4/3)x + 5",
      "number_profile_match": true,
-     "blind_solve_answer": "y = -4/3 x + 5 (4x+3y=15)",
+     "blind_solve_answer": "y = -4x/3 + 5 (4x+3y=15)",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -2881,11 +2881,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q12",
      "code_result": "y = −(3/4)x + 4",
      "number_profile_match": true,
-     "blind_solve_answer": "y = -3/4 x + 4 (3x+4y=16)",
+     "blind_solve_answer": "y = -3x/4 + 4 (3x+4y=16)",
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -2955,11 +2955,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q13",
      "code_result": "67.5 cm³",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "67.5 cm^3",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3003,11 +3003,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q13",
      "code_result": "171.5 cm³",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "171.5 cm^3",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3051,11 +3051,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q13",
      "code_result": "437.5 cm³",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "437.5 cm^3",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3337,11 +3337,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q15",
      "code_result": "19 m/s (accept 17 to 21)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "19 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3431,11 +3431,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q15",
      "code_result": "13 m/s (accept 11 to 15)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "13 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3525,11 +3525,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q15",
      "code_result": "14 m/s (accept 12 to 16)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "14 m/s",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3601,7 +3601,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3647,7 +3647,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3693,7 +3693,7 @@
      "blind_solve_match": true,
      "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3754,11 +3754,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q16b",
      "code_result": "No, because the new k = 0.9, which is less than 1",
      "number_profile_match": true,
-     "blind_solve_answer": "No, k=0.9 is less than 1 so population decreases",
+     "blind_solve_answer": "No: new k = 0.9 < 1 so population still decreases",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3794,11 +3794,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q16b",
      "code_result": "No, because the new k = 0.8, which is less than 1",
      "number_profile_match": true,
-     "blind_solve_answer": "No, k=0.8 less than 1 so decreases",
+     "blind_solve_answer": "No: new k = 0.8 < 1 so population still decreases",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -3834,11 +3834,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q16b",
      "code_result": "No, because the new k = 0.95, which is less than 1",
      "number_profile_match": true,
-     "blind_solve_answer": "No, k=0.95 less than 1 so decreases",
+     "blind_solve_answer": "No: new k = 0.95 < 1 so population still decreases",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -3900,11 +3900,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q17a",
      "code_result": "(2x + 3)(3x − 5)",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(3x+5)(2x-3)",
+     "blind_solve_match": false,
+     "blind_mark_score": "1/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4047,11 +4047,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q17b",
      "code_result": "−3/2 < x < 5/3",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "-5/3 < x < 3/2",
+     "blind_solve_match": false,
+     "blind_mark_score": "1/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4535,11 +4535,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q19a",
      "code_result": "24 and 156",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x approx 24 and x approx 156",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4735,11 +4735,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q19a",
      "code_result": "37 and 143",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x approx 37 and x approx 143",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -4935,11 +4935,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q19a",
      "code_result": "53 and 127",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "x approx 53 and x approx 127",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
@@ -5545,11 +5545,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q21b",
      "code_result": "x = 3.7, y = 9.3 and x = −3.7, y = −9.3",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(3.7, 9.3) and (-3.7, -9.3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -5596,11 +5596,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q21b",
      "code_result": "x = 6.9, y = 8.6 and x = −6.9, y = −8.6",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(6.9, 8.6) and (-6.9, -8.6)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    },
    {
@@ -5647,11 +5647,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q21b",
      "code_result": "x = 6.2, y = 10.3 and x = −6.2, y = −10.3",
      "number_profile_match": true,
-     "blind_solve_answer": null,
-     "blind_solve_match": null,
-     "blind_mark_score": null,
+     "blind_solve_answer": "(6.2, 10.3) and (-6.2, -10.3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
      "facts_checked": [],
-     "notes": "CHANGED after blind check: needs a new blind solve"
+     "notes": ""
     }
    }
   ]
