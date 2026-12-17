@@ -57,3 +57,33 @@ for (const [sid, bank, count] of [
     }
   });
 }
+
+for (const [sid, bank, lastTranslationPages] of [
+  ['EDX_ALEVEL_FREN_9FR0','edxalfrench',[11,22,22,16,18,20,24]],
+  ['EDX_ALEVEL_GERM_9GN0','edxalgerman',[14,15,16,16,16,16,18]],
+]) {
+  test(sid + ' separates reading and translation from the audio questions and transcripts', () => {
+    const papers = read('papers/' + sid + '.json').filter(p => p.paper_code === '01' && !p.resources_only);
+    assert.equal(papers.length,7);
+    for (const {paper_id:id,year} of papers) {
+      const {papers:[paper],questions} = read('packs/' + bank + '/' + id + '.json');
+      assert.deepEqual(questions.map(q => q.question_number),['5','6','7','8','9','10'],id);
+      assert.deepEqual(questions.map(q => q.marks),[4,4,6,8,8,20]);
+      assert.equal(paper.total_marks,80);
+      assert.match(paper.practice_coverage_note,/30 marks.*recording/);
+      assert.deepEqual(questions.map(q => q.estimated_minutes),[7,7,10,13,13,20]);
+      assert.deepEqual(questions.map(q => q.question_id),paper.question_ids);
+      for (const q of questions) {
+        assert.match(q.preview_text, q.question_number === '10' ? /^Translate/ : /^L(?:is|es)/);
+        assert.match(q.primary_spec_points[0],q.question_number === '10' ? /_TRANS_EN$/ : /_READ$/);
+      }
+      const first = questions[0], reading = questions.at(-2), translation = questions.at(-1);
+      assert.equal(first.provenance.source_regions[0].page,8);
+      assert.equal(translation.provenance.source_regions.length,1);
+      const end = reading.provenance.scheme_regions.at(-1);
+      const start = translation.provenance.scheme_regions[0];
+      assert.ok(end.page < start.page || end.page === start.page && end.bbox[3] <= start.bbox[1]);
+      assert.equal(translation.provenance.scheme_regions.at(-1).page,lastTranslationPages[year-2019]);
+    }
+  });
+}
