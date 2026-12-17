@@ -11,6 +11,20 @@ export function createSpecIndex() {
 
   function add(source) {
     if (!source || subjects.has(source.subject_id)) return;
+    // Check the entire tree before registering anything. A topic with the same
+    // id as a child would turn the parent lookup into a cycle and corrupt scores.
+    const incoming = new Set();
+    function reserve(id) {
+      if (nodes.has(id) || incoming.has(id)) throw new TypeError('Duplicate specification id ' + id + ' in ' + source.subject_id);
+      incoming.add(id);
+    }
+    for (const section of source.sections || []) {
+      if (!section.legacy) reserve(section.id);
+      for (const topic of section.topics || []) {
+        reserve(topic.id);
+        for (const point of topic.points || []) reserve(point.id);
+      }
+    }
     // Legacy sections keep retired ids resolvable (saved learning, old sessions)
     // without offering them in trees, ranges, coverage or tagging.
     const legacySections = (source.sections || []).filter((section) => section.legacy);

@@ -165,6 +165,10 @@ if WRITE:
         for t in sec['topics']:
             t['points'] = [p for p in t['points'] if p['id'] in used]
         sec['topics'] = [t for t in sec['topics'] if t['points']]
+        # A board can also use T1 etc as a point code. Keep scored ids unchanged.
+        for t in sec['topics']:
+            if t['id'] in used and t['id'] in ids:
+                t['id'] += '_TOPIC'
     spec['sections'] = [sec for sec in spec['sections'] if sec['topics']]
     spec['point_order'] = [i for i in ids if i in used]
     sp.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n')
