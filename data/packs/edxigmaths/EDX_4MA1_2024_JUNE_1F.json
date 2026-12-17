@@ -1624,7 +1624,7 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.656397,
+              0.649852,
               0.958003,
               0.751427
             ]
@@ -1645,9 +1645,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.445846,
+              0.958,
+              0.649852
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -1659,7 +1670,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.445846,
+              0.958,
+              0.649852
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "a81839332e6b2906d61034eca34720d78e66c8d855e71511a64147e5577b7e82"
       },
       "part_label": "(c)"
     },
@@ -2656,7 +2681,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.648524,
+              0.645401,
               0.958003,
               0.908607
             ]
@@ -2678,21 +2703,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "ABDE is a quadrilateral. BCD is an isosceles triangle. ABC is a straight line.",
         "context_regions": [
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.586777,
-              0.958003,
-              0.644989
+              0.042,
+              0.4273,
+              0.958,
+              0.645401
             ]
           }
         ],
-        "context_includes_stem_image": "Q06_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2705,7 +2728,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.4273,
+              0.958,
+              0.645401
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "a81839332e6b2906d61034eca34720d78e66c8d855e71511a64147e5577b7e82"
       },
       "part_label": "(b)"
     },
@@ -4059,7 +4096,7 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.46364,
+              0.459941,
               0.958003,
               0.841579
             ]
@@ -4080,21 +4117,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "The loaf loses 12% of its weight when it is baked.",
         "context_regions": [
           {
             "page": 16,
             "bbox": [
-              0.041997,
-              0.435161,
-              0.958003,
-              0.460105
+              0.042,
+              0.402819,
+              0.958,
+              0.459941
             ]
           }
         ],
-        "context_includes_stem_image": "Q14_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -4107,7 +4142,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.042,
+              0.402819,
+              0.958,
+              0.459941
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "a81839332e6b2906d61034eca34720d78e66c8d855e71511a64147e5577b7e82"
       },
       "part_label": "(b)"
     },

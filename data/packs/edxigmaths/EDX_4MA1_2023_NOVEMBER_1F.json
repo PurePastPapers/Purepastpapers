@@ -1299,7 +1299,8 @@
       "scheme_question_number": "3(b)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1326,7 +1327,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.403687,
+              0.399852,
               0.958003,
               0.481877
             ]
@@ -1347,9 +1348,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q03_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.25816,
+              0.958,
+              0.399852
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 5,
@@ -1361,7 +1373,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.25816,
+              0.958,
+              0.399852
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "4714fe89b34f62d91eab4e5df17fda4ef70f6df9473a654b240ecabd6c3eb28d"
       },
       "part_label": "(b)"
     },
@@ -1531,7 +1557,8 @@
       "scheme_question_number": "3(d)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2023_NOVEMBER_1F/Q03_U04_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1558,7 +1585,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.832576,
+              0.827893,
               0.958003,
               0.939243
             ]
@@ -1579,9 +1606,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q03_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.6773,
+              0.958,
+              0.827893
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 5,
@@ -1593,7 +1631,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.6773,
+              0.958,
+              0.827893
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "4714fe89b34f62d91eab4e5df17fda4ef70f6df9473a654b240ecabd6c3eb28d"
       },
       "part_label": "(d)"
     },

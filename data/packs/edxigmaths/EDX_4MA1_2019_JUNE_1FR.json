@@ -225,7 +225,8 @@
       "scheme_question_number": "1(b)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1FR/Q01_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1FR/Q01_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1FR/Q01_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1FR/Q01_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -252,7 +253,7 @@
             "page": 3,
             "bbox": [
               0.042001,
-              0.534321,
+              0.52819,
               0.957999,
               0.848045
             ]
@@ -274,11 +275,35 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_check": "joint_tariff_whole_question",
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "b8c800ca397879ce8f9acc4fd0bffa960fae37ec3a2ad4e0d8d24403af41419e"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "b8c800ca397879ce8f9acc4fd0bffa960fae37ec3a2ad4e0d8d24403af41419e",
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.367953,
+              0.958,
+              0.52819
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.367953,
+              0.958,
+              0.52819
+            ]
+          }
+        ]
       },
       "part_label": "(b)(i)–(ii)"
     },
@@ -820,7 +845,7 @@
               0.042001,
               0.068076,
               0.957999,
-              0.195154
+              0.189169
             ]
           }
         ],
@@ -853,7 +878,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "b8c800ca397879ce8f9acc4fd0bffa960fae37ec3a2ad4e0d8d24403af41419e"
       },
       "part_label": "(a)"
     },
@@ -927,7 +955,7 @@
             "page": 5,
             "bbox": [
               0.042001,
-              0.154423,
+              0.189169,
               0.957999,
               0.306772
             ]
@@ -962,7 +990,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "b8c800ca397879ce8f9acc4fd0bffa960fae37ec3a2ad4e0d8d24403af41419e"
       },
       "part_label": "(b)"
     },
@@ -3064,7 +3095,7 @@
             "page": 11,
             "bbox": [
               0.042001,
-              0.540389,
+              0.53635,
               0.957999,
               0.881222
             ]
@@ -3086,21 +3117,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "Some extra red cars are put in the box. 1 When a car is taken at random from the box, the probability that the car is yellow is 6",
         "context_regions": [
           {
             "page": 11,
             "bbox": [
-              0.042001,
-              0.48358,
-              0.957999,
-              0.532964
+              0.042,
+              0.402077,
+              0.958,
+              0.53635
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3113,7 +3142,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.042,
+              0.402077,
+              0.958,
+              0.53635
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "b8c800ca397879ce8f9acc4fd0bffa960fae37ec3a2ad4e0d8d24403af41419e"
       },
       "part_label": "(b)"
     },

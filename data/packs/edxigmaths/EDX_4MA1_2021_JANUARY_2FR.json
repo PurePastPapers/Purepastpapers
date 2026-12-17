@@ -3970,7 +3970,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_U02_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2FR/Q14_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3997,7 +3998,7 @@
             "page": 15,
             "bbox": [
               0.041997,
-              0.393013,
+              0.389466,
               0.958003,
               0.575663
             ]
@@ -4032,7 +4033,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.360534,
+              0.958,
+              0.389466
+            ]
+          }
+        ],
+        "part_display_review": "Leave clear space above the first line and keep the setup separate. Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "9fef2692de58f90755a35bbee2e6a5393412a3821a4a9c2c8eb07bf6cb2f544a"
       },
       "part_label": "(b)"
     },

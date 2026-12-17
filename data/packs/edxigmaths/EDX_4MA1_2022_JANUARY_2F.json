@@ -250,7 +250,7 @@
             "page": 3,
             "bbox": [
               0.041997,
-              0.582312,
+              0.575668,
               0.958003,
               0.693283
             ]
@@ -271,9 +271,34 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q01_stem.webp",
-        "context_reasons": []
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.408754,
+              0.958,
+              0.575668
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.408754,
+              0.958,
+              0.575668
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "b9c12bdf015003b3eb33016ddff281cd70632dacc6c941779145d8d005bdc2af"
       },
       "part_label": "(b)"
     },
@@ -876,7 +901,7 @@
             "page": 4,
             "bbox": [
               0.041997,
-              0.5841,
+              0.577151,
               0.958003,
               0.825706
             ]
@@ -897,9 +922,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.042,
+              0.475519,
+              0.958,
+              0.577151
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 5,
@@ -920,7 +956,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.042,
+              0.475519,
+              0.958,
+              0.577151
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "b9c12bdf015003b3eb33016ddff281cd70632dacc6c941779145d8d005bdc2af"
       },
       "part_label": "(b)"
     },

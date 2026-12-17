@@ -1454,7 +1454,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.640699,
+              0.63724,
               0.958003,
               0.915571
             ]
@@ -1476,21 +1476,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "AC = 5 cm. The perimeter of the triangle is 32 cm.",
         "context_regions": [
           {
             "page": 5,
             "bbox": [
-              0.041997,
-              0.583741,
-              0.958003,
-              0.637164
+              0.042,
+              0.321958,
+              0.958,
+              0.63724
             ]
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1503,7 +1501,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.321958,
+              0.958,
+              0.63724
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "a5abbb230f5cb8ceb9f003d4bf2bd1df9d2260811a9eb5ede8dd172a46c4876d"
       },
       "part_label": "(c)"
     },
@@ -3452,7 +3464,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2021_NOVEMBER_2F/Q15_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_NOVEMBER_2F/Q15_U02_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_NOVEMBER_2F/Q15_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2021_NOVEMBER_2F/Q15_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2021_NOVEMBER_2F/Q15_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3515,7 +3528,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.46365,
+              0.958,
+              0.494065
+            ]
+          }
+        ],
+        "part_display_review": "Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "a5abbb230f5cb8ceb9f003d4bf2bd1df9d2260811a9eb5ede8dd172a46c4876d"
       },
       "part_label": "(b)"
     },
@@ -3792,7 +3819,7 @@
               0.041997,
               0.605407,
               0.958003,
-              0.685917
+              0.6773
             ]
           }
         ],
@@ -3825,7 +3852,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "a5abbb230f5cb8ceb9f003d4bf2bd1df9d2260811a9eb5ede8dd172a46c4876d"
       },
       "part_label": "(b)"
     },
@@ -3899,7 +3929,7 @@
             "page": 15,
             "bbox": [
               0.041997,
-              0.639293,
+              0.6773,
               0.958003,
               0.928179
             ]
@@ -3934,7 +3964,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "a5abbb230f5cb8ceb9f003d4bf2bd1df9d2260811a9eb5ede8dd172a46c4876d"
       },
       "part_label": "(c)"
     },

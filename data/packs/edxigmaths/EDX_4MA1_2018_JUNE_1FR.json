@@ -742,7 +742,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.515332,
+              0.509644,
               0.958003,
               0.590144
             ]
@@ -763,9 +763,34 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q03_stem.webp",
-        "context_reasons": []
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.35905,
+              0.958,
+              0.509644
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.35905,
+              0.958,
+              0.509644
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "0750fdc998686bac6f7c8c4190ba4da98cc0b4af55116c7b9be36d3e805a0c3c"
       },
       "part_label": "(b)"
     },
@@ -1325,7 +1350,8 @@
       "scheme_question_number": "5",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2018_JUNE_1FR/Q05_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2018_JUNE_1FR/Q05_U03_context.webp"
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2018_JUNE_1FR/Q05_U03_context.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2018_JUNE_1FR/Q05_U03_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1352,7 +1378,7 @@
             "page": 7,
             "bbox": [
               0.041997,
-              0.741385,
+              0.738872,
               0.958003,
               0.849662
             ]
@@ -1376,7 +1402,21 @@
         "part_display": "refined",
         "context_regions": [],
         "context_includes_stem_image": "Q05_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.709941,
+              0.958,
+              0.738872
+            ]
+          }
+        ],
+        "part_display_review": "Leave clear space above the first line and keep the setup separate. Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "0750fdc998686bac6f7c8c4190ba4da98cc0b4af55116c7b9be36d3e805a0c3c"
       },
       "part_label": "(c)"
     },
@@ -1646,7 +1686,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.498592,
+              0.496291,
               0.958003,
               0.749419
             ]
@@ -1668,9 +1708,34 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q06_stem.webp",
-        "context_reasons": []
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.35905,
+              0.958,
+              0.496291
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.35905,
+              0.958,
+              0.496291
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "0750fdc998686bac6f7c8c4190ba4da98cc0b4af55116c7b9be36d3e805a0c3c"
       },
       "part_label": "(c)"
     },
@@ -3625,7 +3690,7 @@
               0.041997,
               0.597075,
               0.958003,
-              0.657663
+              0.649852
             ]
           }
         ],
@@ -3658,7 +3723,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "0750fdc998686bac6f7c8c4190ba4da98cc0b4af55116c7b9be36d3e805a0c3c"
       },
       "part_label": "(a)"
     },
@@ -3733,7 +3801,7 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.5947,
+              0.649852,
               0.958003,
               0.731269
             ]
@@ -3768,7 +3836,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "0750fdc998686bac6f7c8c4190ba4da98cc0b4af55116c7b9be36d3e805a0c3c"
       },
       "part_label": "(b)"
     },

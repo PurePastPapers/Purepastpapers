@@ -914,7 +914,7 @@
               0.041997,
               0.511027,
               0.958003,
-              0.6442
+              0.635015
             ]
           }
         ],
@@ -947,7 +947,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(a)"
     },
@@ -1021,7 +1024,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.602516,
+              0.635015,
               0.958003,
               0.943102
             ]
@@ -1056,7 +1059,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(b)"
     },
@@ -1545,7 +1551,7 @@
               0.041997,
               0.069013,
               0.958003,
-              0.307557
+              0.298961
             ]
           }
         ],
@@ -1578,7 +1584,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(a)"
     },
@@ -1652,7 +1661,7 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.277862,
+              0.298961,
               0.958003,
               0.785712
             ]
@@ -1687,7 +1696,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(b)"
     },
@@ -1888,7 +1900,7 @@
               0.041997,
               0.403087,
               0.958003,
-              0.636177
+              0.627596
             ]
           }
         ],
@@ -1922,7 +1934,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End above the next setup, which includes a fraction or a power.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(a)"
     },
@@ -2021,21 +2036,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "...................................................... (2) 4 m n Given that 4 = 64 p",
         "context_regions": [
           {
             "page": 13,
             "bbox": [
-              0.041997,
-              0.594492,
-              0.958003,
+              0.04,
+              0.627596,
+              0.96,
               0.66552
             ]
           }
         ],
-        "context_includes_stem_image": "Q13_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2048,7 +2061,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 13,
+            "bbox": [
+              0.04,
+              0.627596,
+              0.96,
+              0.66552
+            ]
+          }
+        ],
+        "part_display_review": "Keep the full new expression without the preceding answer line or allocation.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(b)"
     },

@@ -2040,7 +2040,7 @@
               0.041997,
               0.054551,
               0.958003,
-              0.181097
+              0.170623
             ]
           }
         ],
@@ -2074,7 +2074,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "7b754c7caff5d38014f25f5c1f47c25c777dd0aa50b37d824511dbe3ab391f03"
       },
       "part_label": "(a)"
     },
@@ -2150,9 +2153,9 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.139412,
+              0.170623,
               0.958003,
-              0.359242
+              0.351632
             ]
           }
         ],
@@ -2186,7 +2189,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task. Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "7b754c7caff5d38014f25f5c1f47c25c777dd0aa50b37d824511dbe3ab391f03"
       },
       "part_label": "(b)"
     },
@@ -2260,7 +2266,7 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.317557,
+              0.351632,
               0.958003,
               0.921033
             ]
@@ -2295,7 +2301,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "7b754c7caff5d38014f25f5c1f47c25c777dd0aa50b37d824511dbe3ab391f03"
       },
       "part_label": "(c)"
     },
@@ -2854,7 +2863,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2H/Q14_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2H/Q14_U04_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2H/Q14_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2H/Q14_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2H/Q14_U04_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2881,7 +2891,7 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.60026,
+              0.596439,
               0.958003,
               0.808406
             ]
@@ -2916,7 +2926,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.042,
+              0.567507,
+              0.958,
+              0.596439
+            ]
+          }
+        ],
+        "part_display_review": "Leave clear space above the first line and keep the setup separate. Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "7b754c7caff5d38014f25f5c1f47c25c777dd0aa50b37d824511dbe3ab391f03"
       },
       "part_label": "(d)"
     },

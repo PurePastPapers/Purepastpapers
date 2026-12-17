@@ -2617,7 +2617,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.803033,
+              0.799703,
               0.958003,
               0.911607
             ]
@@ -2638,21 +2638,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "Two of these triangles are congruent.",
         "context_regions": [
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.774555,
-              0.958003,
-              0.799499
+              0.042,
+              0.446588,
+              0.958,
+              0.799703
             ]
           }
         ],
-        "context_includes_stem_image": "Q06_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2665,7 +2663,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.446588,
+              0.958,
+              0.799703
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "8a94ea0d308f95eef89f7561c3ab5be8c2100596002c7b66fa22c2841dff7819"
       },
       "part_label": "(c)"
     },
@@ -3594,7 +3606,7 @@
             "page": 13,
             "bbox": [
               0.041997,
-              0.648057,
+              0.644659,
               0.958003,
               0.906292
             ]
@@ -3615,9 +3627,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.042,
+              0.335312,
+              0.958,
+              0.644659
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 12,
@@ -3629,7 +3652,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 13,
+            "bbox": [
+              0.042,
+              0.335312,
+              0.958,
+              0.644659
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "8a94ea0d308f95eef89f7561c3ab5be8c2100596002c7b66fa22c2841dff7819"
       },
       "part_label": "(b)"
     },

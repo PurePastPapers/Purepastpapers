@@ -959,7 +959,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.439742,
+              0.434718,
               0.958003,
               0.750119
             ]
@@ -980,21 +980,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "m, n and p are integers such that m > 2 n > 10 p > 1",
         "context_regions": [
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.361361,
-              0.958003,
-              0.436207
+              0.042,
+              0.312315,
+              0.958,
+              0.434718
             ]
           }
         ],
-        "context_includes_stem_image": "Q06_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1007,7 +1005,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.312315,
+              0.958,
+              0.434718
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "f64759e4e93cb6c5bf199516ac4fee733d5b27dc9d626b30007aa38c5bdb9364"
       },
       "part_label": "(b)"
     },

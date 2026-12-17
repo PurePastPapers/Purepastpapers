@@ -2299,7 +2299,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q07_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q07_U04_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q07_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q07_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q07_U04_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2326,7 +2327,7 @@
             "page": 9,
             "bbox": [
               0.041997,
-              0.777992,
+              0.774481,
               0.958003,
               0.943819
             ]
@@ -2363,8 +2364,20 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Keep the paper total and flag the printed scheme discrepancy.",
-        "part_display_review_source": "ef46da8a4a2bcc23e70a56b6abb2ef39ed08cfb39b540851c8f10d8b589b9219"
+        "part_display_review": "Keep the paper total and flag the printed scheme discrepancy. Leave clear space above the first line and keep the setup separate. Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "ef46da8a4a2bcc23e70a56b6abb2ef39ed08cfb39b540851c8f10d8b589b9219",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.042,
+              0.745549,
+              0.958,
+              0.774481
+            ]
+          }
+        ]
       },
       "part_label": "(d)",
       "scheme_source_note": "The scheme prints a total of 5. The four parts carry 1, 2, 2 and 1 marks, giving 6 marks as on the paper."
@@ -2629,7 +2642,8 @@
       "scheme_question_number": "9(b)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q09_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1FR/Q09_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2656,7 +2670,7 @@
             "page": 10,
             "bbox": [
               0.041997,
-              0.631857,
+              0.628338,
               0.958003,
               0.858278
             ]
@@ -2677,9 +2691,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q09_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.599407,
+              0.958,
+              0.628338
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -2691,7 +2716,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.599407,
+              0.958,
+              0.628338
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "ef46da8a4a2bcc23e70a56b6abb2ef39ed08cfb39b540851c8f10d8b589b9219"
       },
       "part_label": "(b)"
     },

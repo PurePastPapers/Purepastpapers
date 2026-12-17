@@ -2483,7 +2483,7 @@
             "page": 11,
             "bbox": [
               0.041997,
-              0.420176,
+              0.416914,
               0.958003,
               0.545176
             ]
@@ -2504,21 +2504,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "When the input is 11 the output is 64",
         "context_regions": [
           {
             "page": 11,
             "bbox": [
-              0.041997,
-              0.391697,
-              0.958003,
-              0.416641
+              0.042,
+              0.281899,
+              0.958,
+              0.416914
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2531,7 +2529,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.042,
+              0.281899,
+              0.958,
+              0.416914
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "eb43ba76ec7af026a8f09f03bfb0db3528a809404320b5ae4f8b29debe5c8145"
       },
       "part_label": "(b)"
     },
@@ -5147,7 +5159,8 @@
       "scheme_question_number": "23(b)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1F/Q23_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1F/Q23_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1F/Q23_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1F/Q23_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -5174,7 +5187,7 @@
             "page": 25,
             "bbox": [
               0.041997,
-              0.483884,
+              0.479228,
               0.958003,
               0.941677
             ]
@@ -5195,9 +5208,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q23_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.042,
+              0.422849,
+              0.958,
+              0.479228
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 17,
@@ -5209,7 +5233,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 25,
+            "bbox": [
+              0.042,
+              0.422849,
+              0.958,
+              0.479228
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "eb43ba76ec7af026a8f09f03bfb0db3528a809404320b5ae4f8b29debe5c8145"
       },
       "part_label": "(b)"
     },

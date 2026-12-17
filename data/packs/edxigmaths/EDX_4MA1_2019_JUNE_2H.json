@@ -570,7 +570,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_2H/Q03_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_2H/Q03_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_2H/Q03_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_2H/Q03_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_2H/Q03_U03_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -606,7 +607,7 @@
             "page": 5,
             "bbox": [
               0.042001,
-              0.572596,
+              0.570475,
               0.957999,
               0.896798
             ]
@@ -652,8 +653,20 @@
         ],
         "part_scheme_check": "reference_matched",
         "full_scheme_review": "Include the worked Venn diagram for the final part, above the total on the next page.",
-        "part_display_review": "Include the worked Venn diagram for the final part, above the total on the next page.",
-        "part_display_review_source": "3f521d19beeebbb510ca9270cc32b0ddbc825299fa850857639f5ef9064a083d"
+        "part_display_review": "Include the worked Venn diagram for the final part, above the total on the next page. Leave clear space above the first line and keep the setup separate. Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "3f521d19beeebbb510ca9270cc32b0ddbc825299fa850857639f5ef9064a083d",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.479228,
+              0.958,
+              0.570475
+            ]
+          }
+        ]
       },
       "part_label": "(c)"
     },

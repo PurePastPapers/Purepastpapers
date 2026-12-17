@@ -2135,7 +2135,7 @@
               0.042001,
               0.065628,
               0.957999,
-              0.261883
+              0.255193
             ]
           }
         ],
@@ -2168,7 +2168,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "27bec6e0f0eb16ddbda4eacd10da1d092766aff344f398c0258ae96d469ba161"
       },
       "part_label": "(a)"
     },
@@ -2251,9 +2254,9 @@
             "page": 13,
             "bbox": [
               0.042001,
-              0.221151,
+              0.255193,
               0.957999,
-              0.668212
+              0.659496
             ]
           }
         ],
@@ -2295,7 +2298,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task. Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "27bec6e0f0eb16ddbda4eacd10da1d092766aff344f398c0258ae96d469ba161"
       },
       "part_label": "(b)"
     },
@@ -2380,7 +2386,7 @@
             "page": 13,
             "bbox": [
               0.042001,
-              0.621895,
+              0.659496,
               0.957999,
               0.927276
             ]
@@ -2416,7 +2422,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "27bec6e0f0eb16ddbda4eacd10da1d092766aff344f398c0258ae96d469ba161"
       },
       "part_label": "(c)"
     },
@@ -2931,7 +2940,7 @@
             "page": 15,
             "bbox": [
               0.042001,
-              0.782049,
+              0.779674,
               0.957999,
               0.940195
             ]
@@ -2952,21 +2961,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "Given that all members of C are even numbers,",
         "context_regions": [
           {
             "page": 15,
             "bbox": [
-              0.042001,
-              0.753574,
-              0.957999,
-              0.778514
+              0.04,
+              0.509,
+              0.96,
+              0.577
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.722552,
+              0.958,
+              0.779674
             ]
           }
         ],
-        "context_includes_stem_image": "Q14_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2979,7 +2995,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 15,
+            "bbox": [
+              0.04,
+              0.509,
+              0.96,
+              0.577
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.722552,
+              0.958,
+              0.779674
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "27bec6e0f0eb16ddbda4eacd10da1d092766aff344f398c0258ae96d469ba161"
       },
       "part_label": "(b)"
     },

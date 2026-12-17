@@ -257,7 +257,7 @@
             "page": 3,
             "bbox": [
               0.041997,
-              0.645424,
+              0.641691,
               0.958003,
               0.739779
             ]
@@ -278,21 +278,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "From the numbers in the circle, write down",
         "context_regions": [
           {
             "page": 3,
             "bbox": [
-              0.041997,
-              0.616945,
-              0.958003,
-              0.641889
+              0.042,
+              0.385757,
+              0.958,
+              0.641691
             ]
           }
         ],
-        "context_includes_stem_image": "Q01_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -305,7 +303,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.385757,
+              0.958,
+              0.641691
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "fb37ab4b699500e35074c1cd76c88fd4c7f6112808bb78342ad01d5bf1ce8aed"
       },
       "part_label": "(b)"
     },
@@ -352,7 +364,7 @@
       "scheme_question_number": "1(c)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q01_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q01_U03_context.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q01_U02_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q01_scheme.webp"
       },
       "provenance": {
@@ -401,9 +413,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q01_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.385757,
+              0.958,
+              0.641691
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 5,
@@ -415,7 +438,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.385757,
+              0.958,
+              0.641691
+            ]
+          }
+        ],
+        "part_display_review": "Reuse the same printed information for a separate task with its own mark.",
+        "part_display_review_source": "fb37ab4b699500e35074c1cd76c88fd4c7f6112808bb78342ad01d5bf1ce8aed"
       },
       "part_label": "(c)"
     },
@@ -1027,7 +1064,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "3",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q03_full.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q03_full.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q03_U03_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1054,7 +1092,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.669481,
+              0.663205,
               0.958003,
               0.939774
             ]
@@ -1076,10 +1114,34 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "fb37ab4b699500e35074c1cd76c88fd4c7f6112808bb78342ad01d5bf1ce8aed"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "fb37ab4b699500e35074c1cd76c88fd4c7f6112808bb78342ad01d5bf1ce8aed",
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.478487,
+              0.958,
+              0.663205
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.478487,
+              0.958,
+              0.663205
+            ]
+          }
+        ]
       },
       "part_label": "(c)(i)–(ii)"
     },
@@ -2357,7 +2419,7 @@
               0.041997,
               0.224298,
               0.958003,
-              0.408537
+              0.400593
             ]
           }
         ],
@@ -2390,7 +2452,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "fb37ab4b699500e35074c1cd76c88fd4c7f6112808bb78342ad01d5bf1ce8aed"
       },
       "part_label": "(b)"
     },
@@ -2466,7 +2531,7 @@
             "page": 11,
             "bbox": [
               0.041997,
-              0.366852,
+              0.400593,
               0.958003,
               0.668461
             ]
@@ -2502,7 +2567,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "fb37ab4b699500e35074c1cd76c88fd4c7f6112808bb78342ad01d5bf1ce8aed"
       },
       "part_label": "(c)"
     },
@@ -2772,7 +2840,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q10_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q10_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q10_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q10_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1FR/Q10_U03_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2799,7 +2868,7 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.810442,
+              0.805638,
               0.958003,
               0.902173
             ]
@@ -2835,7 +2904,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.042,
+              0.744807,
+              0.958,
+              0.805638
+            ]
+          }
+        ],
+        "part_display_review": "Leave clear space above the first line and keep the setup separate. Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "fb37ab4b699500e35074c1cd76c88fd4c7f6112808bb78342ad01d5bf1ce8aed"
       },
       "part_label": "(c)"
     },

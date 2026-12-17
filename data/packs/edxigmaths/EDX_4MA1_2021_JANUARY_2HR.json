@@ -708,7 +708,8 @@
       "scheme_question_number": "3",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2HR/Q03_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2HR/Q03_U02_context.webp"
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2HR/Q03_U02_context.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2021_JANUARY_2HR/Q03_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -735,7 +736,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.393013,
+              0.389466,
               0.958003,
               0.575663
             ]
@@ -758,7 +759,21 @@
         "part_display": "refined",
         "context_regions": [],
         "context_includes_stem_image": "Q03_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.360534,
+              0.958,
+              0.389466
+            ]
+          }
+        ],
+        "part_display_review": "Leave clear space above the first line and keep the setup separate. Retain the shared data and give the extra condition printed immediately before this part.",
+        "part_display_review_source": "127cc955eb240142885c0a48ac57e23a40787e48b7352f43945b4f2f71e0f138"
       },
       "part_label": "(b)"
     },
@@ -3008,7 +3023,7 @@
               0.041997,
               0.070066,
               0.958003,
-              0.502749
+              0.495549
             ]
           }
         ],
@@ -3041,7 +3056,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End above the next setup, which includes a fraction or a power.",
+        "part_display_review_source": "127cc955eb240142885c0a48ac57e23a40787e48b7352f43945b4f2f71e0f138"
       },
       "part_label": "(a)"
     },
@@ -3140,21 +3158,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "...................................................... (3) 4 4   1 −    5   > Given that n = where n 0   2  ",
         "context_regions": [
           {
             "page": 18,
             "bbox": [
-              0.041997,
-              0.461064,
-              0.958003,
-              0.546333
+              0.04,
+              0.495549,
+              0.96,
+              0.551534
             ]
           }
         ],
-        "context_includes_stem_image": "Q19_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3167,7 +3183,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.04,
+              0.495549,
+              0.96,
+              0.551534
+            ]
+          }
+        ],
+        "part_display_review": "Keep the full new expression without the preceding answer line or allocation.",
+        "part_display_review_source": "127cc955eb240142885c0a48ac57e23a40787e48b7352f43945b4f2f71e0f138"
       },
       "part_label": "(b)"
     },

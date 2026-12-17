@@ -628,7 +628,7 @@
               0.041997,
               0.425227,
               0.958003,
-              0.574781
+              0.568991
             ]
           }
         ],
@@ -661,7 +661,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "fce64b82a2fa3a5815956cc8dc978ba32991e7ff5029ecbb3630728f8caf5943"
       },
       "part_label": "(c)"
     },
@@ -735,7 +738,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.534044,
+              0.568991,
               0.958003,
               0.940388
             ]
@@ -770,7 +773,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "fce64b82a2fa3a5815956cc8dc978ba32991e7ff5029ecbb3630728f8caf5943"
       },
       "part_label": "(d)"
     },
@@ -1646,7 +1652,7 @@
               0.041997,
               0.068019,
               0.958003,
-              0.111973
+              0.58
             ]
           }
         ],
@@ -1699,7 +1705,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The grid, both axes and labels are required by the drawing task on page 11.",
+        "part_display_review_source": "fce64b82a2fa3a5815956cc8dc978ba32991e7ff5029ecbb3630728f8caf5943"
       },
       "part_label": "(b) + (c)"
     },
@@ -1799,16 +1808,15 @@
           {
             "page": 11,
             "bbox": [
-              0.041997,
-              0.068019,
-              0.958003,
-              0.579059
+              0.04,
+              0.068,
+              0.96,
+              0.58
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "builds on the previous answer"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1830,7 +1838,22 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.04,
+              0.068,
+              0.96,
+              0.58
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4MA1_2018_JUNE_2HR_Q11_U02",
+        "part_display_review": "Each estimate needs the graph drawn in (c). Neither estimate supplies the other.",
+        "part_display_review_source": "fce64b82a2fa3a5815956cc8dc978ba32991e7ff5029ecbb3630728f8caf5943"
       },
       "part_label": "(d)",
       "depends_on_question_ids": [
@@ -1933,26 +1956,15 @@
           {
             "page": 11,
             "bbox": [
-              0.041997,
-              0.068019,
-              0.958003,
-              0.579059
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041997,
-              0.58945,
-              0.958003,
-              0.737764
+              0.04,
+              0.068,
+              0.96,
+              0.58
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "builds on the previous answer",
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1974,11 +1986,26 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.04,
+              0.068,
+              0.96,
+              0.58
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4MA1_2018_JUNE_2HR_Q11_U02",
+        "part_display_review": "Each estimate needs the graph drawn in (c). Neither estimate supplies the other.",
+        "part_display_review_source": "fce64b82a2fa3a5815956cc8dc978ba32991e7ff5029ecbb3630728f8caf5943"
       },
       "part_label": "(e)",
       "depends_on_question_ids": [
-        "EDX_4MA1_2018_JUNE_2HR_Q11_U03"
+        "EDX_4MA1_2018_JUNE_2HR_Q11_U02"
       ]
     },
     {
@@ -2506,7 +2533,7 @@
               0.041997,
               0.066035,
               0.958003,
-              0.408444
+              0.399852
             ]
           }
         ],
@@ -2539,7 +2566,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop after the printed mark, before the next expression or answer space.",
+        "part_display_review_source": "fce64b82a2fa3a5815956cc8dc978ba32991e7ff5029ecbb3630728f8caf5943"
       },
       "part_label": "(a)"
     },
@@ -2614,7 +2644,7 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.378749,
+              0.399852,
               0.958003,
               0.923716
             ]
@@ -2670,7 +2700,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Begin below the preceding allocation and before the first printed symbol of this task.",
+        "part_display_review_source": "fce64b82a2fa3a5815956cc8dc978ba32991e7ff5029ecbb3630728f8caf5943"
       },
       "part_label": "(b)"
     },

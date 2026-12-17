@@ -295,3 +295,50 @@ test('Scored subparts retain their printed Venn diagram, list, data table or com
     assert.ok(part.provenance.context_regions.some(r => r.page === page && r.bbox[1] < top && r.bbox[3] > end), part.question_id);
   }
 });
+
+test('Later International Maths parts get the new diagram or list between printed mark allocations', () => {
+  for (const [paper,ref,page,top,end] of [
+    ['2018_JUNE_1FR','Q03_U02',5,.365,.5],
+    ['2020_JANUARY_2FR','Q12_U02',13,.155,.176],
+    ['2021_JUNE_2F','Q02_U02',4,.16,.38],
+    ['2021_JUNE_2F','Q02_U03',4,.564,.74],
+    ['2023_JANUARY_2FR','Q03_U03',5,.38,.54],
+    ['2025_JUNE_1F','Q05_U03',6,.5,.64],
+  ]) {
+    const q = internationalPart(paper,ref);
+    assert.ok(q.context.stem_image_url, q.question_id);
+    assert.ok(q.provenance.context_regions.some(r => r.page === page && r.bbox[1] < top && r.bbox[3] > end), q.question_id);
+  }
+  for (const [paper,one,two] of [
+    ['2025_JUNE_1F','Q01_U03','Q01_U04'],
+    ['2025_JUNE_1F','Q03_U03','Q03_U04'],
+    ['2025_JUNE_2FR','Q03_U03','Q03_U04'],
+  ]) {
+    const [a,b] = [one,two].map(id => internationalPart(paper,id));
+    assert.ok(a.context.stem_image_url);
+    assert.equal(a.context.stem_image_url,b.context.stem_image_url);
+    assert.equal(b.depends_on_question_ids?.includes(a.question_id) ?? false,false);
+  }
+});
+
+test('International Maths separates successive marks from numerators, vectors and answer boxes', () => {
+  for (const [paper,first,second,min,max] of [
+    ['2018_JUNE_1F','Q01_U01','Q01_U02',.28,.294],
+    ['2018_JUNE_1FR','Q17_U01','Q17_U02',.64,.658],
+    ['2024_JUNE_1HR','Q14_U01','Q14_U02',.423,.432],
+    ['2024_NOVEMBER_2F','Q01_U02','Q01_U03',.31,.317],
+  ]) {
+    const a = internationalPart(paper,first).provenance.source_regions.at(-1).bbox[3];
+    const b = internationalPart(paper,second).provenance.source_regions[0].bbox[1];
+    assert.ok(a > min && a < max, paper + ' ' + first);
+    assert.equal(b,a);
+  }
+  const q = internationalPart('2025_JUNE_1F','Q01_U01');
+  assert.ok(q.provenance.source_regions[0].bbox[1] < .248);
+});
+
+test('The cumulative frequency graph belongs to the drawing task and supports both independent estimates', () => {
+  const parts = ['Q11_U02','Q11_U03','Q11_U04'].map(id => internationalPart('2018_JUNE_2HR',id));
+  assert.ok(parts[0].provenance.source_regions.some(r => r.page === 11 && r.bbox[3] > .57));
+  for (const q of parts.slice(1)) assert.deepEqual(q.depends_on_question_ids,[parts[0].question_id]);
+});

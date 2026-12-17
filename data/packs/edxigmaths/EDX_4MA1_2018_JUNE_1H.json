@@ -2009,7 +2009,7 @@
             "page": 10,
             "bbox": [
               0.041997,
-              0.595506,
+              0.591988,
               0.958003,
               0.939057
             ]
@@ -2030,21 +2030,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "Given that the HCF of B and C is 2 3 × 7 the LCM of A and C is 2 4 × 3 5 × 5 2 × 7 3",
         "context_regions": [
           {
             "page": 10,
             "bbox": [
-              0.041997,
-              0.533766,
-              0.958003,
-              0.591973
+              0.042,
+              0.468843,
+              0.958,
+              0.591988
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2066,7 +2064,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.468843,
+              0.958,
+              0.591988
+            ]
+          }
+        ],
+        "part_display_review": "Include the new printed information between the previous mark and this task. Leave clear space above the first line and keep the setup separate.",
+        "part_display_review_source": "8e66132ec5079f5eb7befa1eff1caf746464c1c1d131b74dcea6ede32d2d69e0"
       },
       "part_label": "(b)"
     },
