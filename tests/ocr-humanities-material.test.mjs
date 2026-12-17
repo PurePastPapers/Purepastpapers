@@ -160,3 +160,20 @@ test('Economics uses the shared levels grid and only the chosen essay guidance',
   assert.equal(rows('2021_NOVEMBER_01', '5').at(-1).page, 26);
   assert.ok(rows('2024_JUNE_01', '1(b)').at(-1).bbox[3] > .925);
 });
+
+test('Economics topics follow the task and exclude unrelated multiple-choice distractors', () => {
+  const load = (ref, key) => paper('ocreconomics', 'OCR_H460_' + ref).find(q => q.question_id.endsWith('_Q' + key));
+  for (const [ref, key, topic] of [
+    ['2021_NOVEMBER_03', '4', 'MICRO_M3'], ['2022_JUNE_01', '2', 'MICRO_M5'],
+    ['2023_JUNE_01', '3', 'MICRO_M9'], ['2024_JUNE_01', '1B', 'MICRO_M2'],
+    ['2024_JUNE_03', '28', 'MACRO_N10'], ['2025_JUNE_03', '26', 'MACRO_N9'],
+    ['2025_JUNE_02', '5', 'MACRO_N8'],
+  ]) {
+    const q = load(ref, key);
+    assert.deepEqual(q.primary_spec_points, ['OCR_H460_' + topic], q.question_id);
+    assert.ok(!q.crossover_spec_points.includes(q.primary_spec_points[0]));
+  }
+  const q = load('2023_JUNE_01', '1AII');
+  assert.deepEqual(q.depends_on_question_ids, ['OCR_H460_2023_JUNE_01_Q1AI']);
+  assert.equal(load('2023_JUNE_01', '1B').depends_on_question_ids, undefined);
+});

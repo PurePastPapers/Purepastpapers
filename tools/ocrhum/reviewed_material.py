@@ -57,6 +57,7 @@ def apply(slug, paper, questions, assets, qp, ms):
     if BOOKS[code] != slug:
         raise ValueError(f'Unexpected asset folder for {pid}')
     by_id = {q['question_id']: q for q in questions}
+    order = {uid: n for n, uid in enumerate(by_id)}
     prefix = f'assets/{slug}/{pid}/'
     with ExitStack() as stack:
         scheme = stack.enter_context(pdfium.PdfDocument(ms))
@@ -97,8 +98,16 @@ def apply(slug, paper, questions, assets, qp, ms):
                 q.setdefault('context', {})['shared_stem_html'] = '<p>' + escape(unit['setup']) + '</p>'
             if 'point' in unit:
                 q['primary_spec_points'] = [unit['point']]
-                evidence.update(tag_review='source_reviewed', tag_confidence=1,
-                                tag_basis='Printed play or section heading for this question and its alternatives')
+                if 'cross' in unit:
+                    q['crossover_spec_points'] = list(unit['cross'])
+                basis = ('Economic concept assessed in the printed question'
+                         if code == 'H460' else 'Printed play or section heading for this question and its alternatives')
+                evidence.update(tag_review='source_reviewed', tag_confidence=1, tag_basis=basis)
+            if 'after' in unit:
+                prerequisite = pid + '_' + unit['after']
+                if order[prerequisite] >= order[qid]:
+                    raise ValueError(f'{qid}: check the printed prerequisite')
+                q['depends_on_question_ids'] = [prerequisite]
             if 'note' in unit:
                 q['scheme_source_note'] = unit['note']
             if 'scheme' in unit:
