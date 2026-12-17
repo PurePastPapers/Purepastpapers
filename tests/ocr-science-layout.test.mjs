@@ -98,3 +98,30 @@ test('all OCR GCSE science labels are unique and in order, with unchanged caps a
   assert.equal(papers, 332);
   assert.equal(parts, 14658);
 });
+
+test('Worked diagrams reach the last table rule and contact details stay out of the scheme', () => {
+  for (const [bank, pid, part, page, bottom] of [
+    ['chema', 'J248_2019_JUNE_01', '19(d)', 14, .865],
+    ['chema', 'J248_2022_JUNE_01', '20(c)', 22, .60],
+    ['comba', 'J250_2020_NOVEMBER_07', '15(b)(ii)', 14, .855],
+    ['comba', 'J250_2021_NOVEMBER_03', '11', 8, .71],
+    ['comba', 'J250_2023_JUNE_09', '16(b)', 19, .714],
+    ['comba', 'J250_2024_JUNE_06', '16(d)(iv)', 20, .87],
+    ['physb', 'J259_2023_JUNE_02', '1', 11, .48],
+    ['combb', 'J260_2018_JUNE_08', '6(a)(ii)', 16, .86],
+    ['combb', 'J260_2025_JUNE_03', '10(b)(iii)', 21, .732],
+    ['combb', 'J260_2025_JUNE_07', '2(b)(i)', 12, .80],
+  ]) {
+    const q = label(pack('ocrgcse' + bank, 'OCR_' + pid), part);
+    const rows = q.provenance.scheme_regions;
+    assert.ok(rows.some(r => r.page === page && r.bbox[3] >= bottom), q.question_id);
+    if (part === '19(d)') assert.deepEqual(rows.map(r => r.page), [14, 15]);
+    else assert.equal(rows.at(-1).page, page);
+  }
+  const physics = pack('ocrgcsephysa', 'OCR_J249_2025_JUNE_02');
+  assert.deepEqual(label(physics, '23(b)(ii)').provenance.scheme_regions.map(r => r.page), [24]);
+  assert.deepEqual(label(physics, '23(c)').provenance.scheme_regions.map(r => r.page), [26]);
+  const combined = pack('ocrgcsecomba', 'OCR_J250_2019_JUNE_01');
+  assert.deepEqual(label(combined, '16(b)(ii)').provenance.scheme_regions.map(r => r.page), [13]);
+  assert.equal(label(combined, '16(c)').provenance.scheme_regions[0].page, 14);
+});
