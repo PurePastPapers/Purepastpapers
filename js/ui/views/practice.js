@@ -2110,7 +2110,7 @@ export async function mount(element, context) {
             ${draftStatusLine(qid)}
             ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
-              ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'mark' })}
+              ${markPicker({ id: question.question_id, automaticCredit: question.response_type === 'automatic_credit', max: question.marks, value, attr: 'mark' })}
               ${markFoot(qid, { saved: changing && current && !current.waiting ? `Saved ${current.marks_awarded}/${question.marks}` : '', canUndo })}
             </section>` : ''}` : ''}
             <div class="row row--tight">
@@ -2205,7 +2205,7 @@ export async function mount(element, context) {
                       accessibleLabel: `Your answer to ${label(part)} of ${ref}`, hidden: Boolean(state.inkOpen[key] || hasPaper(id, partId)) })}`}
                   ${draftStatusLine(key)}
                   ${aiControlsPractice(part, id, partId)}`}
-                  ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
+                  ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, automaticCredit: part.response_type === 'automatic_credit', max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>` : ''}
               </div>
             </section>`;

@@ -308,7 +308,7 @@ export async function mount(element, context) {
   function marksInput(question, label) {
     const value = session.marks[question.question_id];
     return html`<div class="markbox" data-markbox="${question.question_id}">
-      ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'marks', label })}
+      ${markPicker({ id: question.question_id, automaticCredit: question.response_type === 'automatic_credit', max: question.marks, value, attr: 'marks', label })}
     </div>`;
   }
 
@@ -695,7 +695,7 @@ export async function mount(element, context) {
         if (previous == null) {
           delete session.marks[questionId];
           const markbox = element.querySelector(`[data-markbox="${CSS.escape(questionId)}"]`);
-          if (markbox) setHtml(markbox, markPicker({ id: questionId, max: question.marks, attr: 'marks' }));
+          if (markbox) setHtml(markbox, markPicker({ id: questionId, automaticCredit: question.response_type === 'automatic_credit', max: question.marks, attr: 'marks' }));
         }
         else { session.marks[questionId] = previous; writePickerValue(questionId, previous); }
         aiApplyingMark = null;

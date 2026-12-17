@@ -5585,7 +5585,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "extended_response": false,
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "source_type": "real_past_paper",
       "subject_category": "STEM",
       "primary_spec_points": [
@@ -5603,7 +5603,7 @@
         "stem_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2F/STEM_7a53ce90ff87664d3c5d.webp"
       },
       "content": {
-        "question_html": "",
+        "question_html": "<p>AQA awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "mark_scheme_html": "",
         "question_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2F/Q12_1_printed.webp",
         "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_2018_JUNE_2F/Q12_1_marking.webp"
@@ -5660,7 +5660,15 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-source-recovery-v1"
-      }
+      },
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "scheme",
+        "sha256": "18eca14db1c8a5b497a363a35ff9a5c83106957ff5623938c3ac245413ce16f9",
+        "page": 21,
+        "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2018.june.AQA-84632F-W-MS-JUN18_PDF/1cfbbfa120d11bc9e4daac02afca3d328ff8ea1d.pdf#page=21"
+      },
+      "scheme_source_note": "AQA awarded every candidate full credit. Record 1 mark even for a blank response. See the mark scheme, PDF page 21."
     },
     {
       "subject_id": "AQA_GCSE_PHYS_8463",

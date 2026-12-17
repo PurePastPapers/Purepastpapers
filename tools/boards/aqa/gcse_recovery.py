@@ -17,6 +17,7 @@ import re
 import fitz
 
 from tools.boards.aqa.science_render import render
+from tools.boards.common import official_awards
 from tools.boards.common.packs import ROOT, write_json, write_pack
 
 REVIEW = json.loads(Path(__file__).with_name('gcse-recovery.json').read_bytes())
@@ -180,6 +181,7 @@ def merge(paper, earlier, recovered):
         paper.pop('practice_coverage_note', None)
     elif review.get('coverage_note'):
         paper['practice_coverage_note'] = review['coverage_note']
+    official_awards.apply(paper, active)
     return active + [q for q in earlier if q.get('historical_only')]
 
 

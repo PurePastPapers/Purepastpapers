@@ -1384,7 +1384,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "17 Which of the following services is only provided by the UK government? A Education B Health C Police D Prisons Your answer [1]",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "context": {
         "official_resources": [
           {
@@ -1398,9 +1398,9 @@
         "official_scheme_required": true
       },
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "question_image_url": "assets/ocrgcseecon/OCR_J205_2022_JUNE_01/Q17.webp",
-        "mark_scheme_html": "<p>Correct answer: <strong>C</strong></p>",
+        "mark_scheme_html": "<p>Full credit for any response, including no response.</p>",
         "mark_scheme_image_url": ""
       },
       "provenance": {
@@ -1432,7 +1432,15 @@
         "part_scheme_check": "printed_reference_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.13
-      }
+      },
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "report",
+        "sha256": "7fffa5a15614e8cbf3688f754ac32ab98b2aac6452035126ade9484487009b16",
+        "page": 6,
+        "url": "https://www.ocr.org.uk/Images/688258-examiners-report-introduction-to-economics.pdf#page=6"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 1 mark even for a blank response. See the examiner report, PDF page 6."
     },
     {
       "question_id": "OCR_J205_2022_JUNE_01_Q18",

@@ -2639,10 +2639,10 @@
         "OCR_GCSE_COMBSCI_J250_C4.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "question_image_url": "assets/ocrgcsecomba/OCR_J250_2024_JUNE_04/Q16_P05.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrgcsecomba/OCR_J250_2024_JUNE_04/Q16_P05_scheme.webp"
@@ -2676,7 +2676,15 @@
         ]
       },
       "section": "Section B",
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "scheme",
+        "sha256": "a74aececfea821c135f695db61bbeac3c310e09a60db1bdde84bdf3481de6f27",
+        "page": 22,
+        "url": "https://www.ocr.org.uk/Images/727760-mark-scheme-paper-4.pdf#page=22"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 1 mark even for a blank response. See the mark scheme, PDF page 22."
     },
     {
       "question_id": "OCR_J250_2024_JUNE_04_Q16_P06",

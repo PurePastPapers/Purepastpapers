@@ -365,10 +365,10 @@
         "OCR_GCSE_CLASSCIV_WAR.2"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "question_image_url": "assets/ocrgcseclassciv/OCR_J199_2022_JUNE_23/Q05_P01.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrgcseclassciv/OCR_J199_2022_JUNE_23/Q05_P01_scheme.webp"
@@ -400,7 +400,15 @@
             ]
           }
         ]
-      }
+      },
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "scheme",
+        "sha256": "e9b7c05fe12d1e29105923754bdef81c3fc9cedff55de83b63d1fbf5e9c4f956",
+        "page": 9,
+        "url": "https://www.ocr.org.uk/Images/677954-mark-scheme-war-and-warfare.pdf#page=9"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 1 mark even for a blank response. See the mark scheme, PDF page 9."
     },
     {
       "question_id": "OCR_J199_2022_JUNE_23_Q06_P01",

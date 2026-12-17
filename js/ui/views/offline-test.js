@@ -140,7 +140,7 @@ export function renderOfflineMarking(element, {
           ${sourceQuestion ? html` <a href="${sourceQuestion}" target="_blank" rel="noopener">Open the official question paper</a>` : ''}</p>`
         : html`<details class="fold"><summary>Show the question</summary>${questionBody(question)}</details>`}
       ${schemePresent ? html`<section><p class="field__label">Mark scheme for ${display}</p>${markSchemeBody(question)}</section>` : ''}
-      ${mode === 'parts' && selected ? html`<div class="offline-test__picker">${markPicker({ id: part.id, max, value, attr: 'offline-mark', label: `Marks for ${display}` })}</div>` : ''}
+      ${mode === 'parts' && selected ? html`<div class="offline-test__picker">${markPicker({ id: part.id, automaticCredit: question.response_type === 'automatic_credit', max, value, attr: 'offline-mark', label: `Marks for ${display}` })}</div>` : ''}
       ${mode === 'parts' && !selected ? html`<p class="small muted">This alternative is not included in the score.</p>` : ''}
       ${mode === 'overall' ? html`<p class="small muted">${hasSavedResult() ? `${saved.marks?.[part.id] ?? '—'} / ${max} marks` : 'Enter an overall test score below.'}</p>` : ''}
       ${!schemePresent ? html`<p class="small muted">${part.schemeRevised ? 'The saved version of this mark scheme extract is unavailable.' : 'No mark scheme extract is available for this question.'}</p>

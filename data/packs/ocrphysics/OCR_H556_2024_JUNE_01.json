@@ -2354,10 +2354,10 @@
         "OCR_H556_1.1.3"
       ],
       "preview_text": "Mechanical properties of matter",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "question_image_url": "assets/ocrphysics/OCR_H556_2024_JUNE_01/Q18_a_i.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrphysics/OCR_H556_2024_JUNE_01/MS_Q18_a_i.webp"
@@ -2469,7 +2469,15 @@
         "difficulty_basis": "Printed mark tariff and extended-response designation",
         "scheme_locator": "ruled_table_label",
         "content_review_note": "Checked 18(a)(i) and its 1-mark tariff on question paper p. 16 against scheme p. 14. Shared material: Question 18, Part 18(a), OCR correction notice."
-      }
+      },
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "scheme",
+        "sha256": "f578b85ba0c86e7519f5fdb6aa67fb95b2957342f7cf85367b4e4fb004c9f118",
+        "page": 14,
+        "url": "https://www.ocr.org.uk/Images/726829-mark-scheme-modelling-physics.pdf#page=14"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 1 mark even for a blank response. See the mark scheme, PDF page 14."
     },
     {
       "question_id": "OCR_H556_2024_JUNE_01_Q18_a_ii",
@@ -2505,7 +2513,7 @@
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
-        "question_html": "",
+        "question_html": "<p>For the graph use the value from 18(a)(i). At 6.0 N the extension is 0.99 m.</p>",
         "question_image_url": "assets/ocrphysics/OCR_H556_2024_JUNE_01/Q18_a_ii.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrphysics/OCR_H556_2024_JUNE_01/MS_Q18_a_ii.webp"
@@ -2636,11 +2644,9 @@
         "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
         "scheme_locator": "ruled_table_label",
-        "content_review_note": "Checked 18(a)(ii) and its 3-mark tariff on question paper p. 17 against scheme p. 14. The scored prerequisite is 18(a)(i). Shared material: Question 18, Part 18(a), Force against extension during loading and unloading, OCR correction notice."
+        "content_review_note": "Checked 18(a)(ii) and its 3-mark tariff on question paper p. 17 against scheme p. 14. Use the supplied extension from scheme page 14. Shared material: Question 18, Part 18(a), Force against extension during loading and unloading, OCR correction notice."
       },
-      "depends_on_question_ids": [
-        "OCR_H556_2024_JUNE_01_Q18_a_i"
-      ]
+      "depends_on_question_ids": []
     },
     {
       "question_id": "OCR_H556_2024_JUNE_01_Q18_a_iii",

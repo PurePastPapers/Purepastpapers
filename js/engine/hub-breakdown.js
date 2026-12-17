@@ -175,7 +175,8 @@ export function attemptsByNode(latest, questionsById, specIndex) {
   const map = new Map();
   for (const attempt of latest.values()) {
     const question = questionsById.get(attempt.question_id);
-    if (!question) continue;
+    // Marks granted to every candidate count towards a paper total only.
+    if (!question || question.response_type === 'automatic_credit') continue;
     const credited = new Set();
     for (const tag of question.primary_spec_points || []) for (const node of specIndex.lineage(tag)) credited.add(node.id);
     for (const id of credited) {

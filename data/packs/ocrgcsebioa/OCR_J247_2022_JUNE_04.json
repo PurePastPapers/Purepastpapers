@@ -887,10 +887,10 @@
         "OCR_GCSE_BIOL_J247_B4.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "question_image_url": "assets/ocrgcsebioa/OCR_J247_2022_JUNE_04/Q13_P01.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrgcsebioa/OCR_J247_2022_JUNE_04/Q13_P01_scheme.webp"
@@ -923,7 +923,15 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "report",
+        "sha256": "8b31148268f382f17bb8f8eb912aa79a5d72637065ba50c1464e4e3d6ecb35fe",
+        "page": 10,
+        "url": "https://www.ocr.org.uk/Images/688246-examiners-report-paper-4.pdf#page=10"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 1 mark even for a blank response. See the examiner report, PDF page 10."
     },
     {
       "question_id": "OCR_J247_2022_JUNE_04_Q14_P01",

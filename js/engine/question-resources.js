@@ -32,15 +32,19 @@ export function questionResourceUrl(resource) {
 
 // Reviewed anchors for a question whose official grid lives in the publisher PDF.
 export function questionSchemePdfLinks(question) {
+  const award = question.response_type === 'automatic_credit' && question.official_credit;
+  const decision = award && officialResourceUrl(award.url);
+  const links = decision ? [{url: decision, label: `Official full-credit decision (PDF page ${award.page})`}] : [];
   const source = officialResourceUrl(question.provenance?.scheme_source_url);
   const { grid, indicative, end } = question.scheme_pdf_pages || {};
   if (!source || ![grid, indicative, end].every(Number.isInteger) || grid < 1 || indicative < 1
-    || indicative > end || (grid > indicative && grid <= end)) return [];
+    || indicative > end || (grid > indicative && grid <= end)) return links;
   const link = (page, label) => ({ url: `${source.split('#')[0]}#page=${page}`, label });
   const reference = `question ${question.scheme_question_number || question.question_number}`;
   const indicativePages = indicative === end ? `page ${indicative}` : `pages ${indicative}–${end}`;
-  if (grid === indicative) return [link(grid, `Official mark scheme for ${reference} (PDF ${indicativePages})`)];
+  if (grid === indicative) return [...links, link(grid, `Official mark scheme for ${reference} (PDF ${indicativePages})`)];
   return [
+    ...links,
     link(grid, `Official assessment grid and levels for ${reference} (PDF page ${grid})`),
     link(indicative, `Official indicative content for ${reference} (PDF ${indicativePages})`),
   ];

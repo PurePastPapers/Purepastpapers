@@ -28,15 +28,26 @@ function ticks(max) {
 }
 
 /**
- * @param {{ id: string, max: number, value?: string|number|null, attr?: string, label?: string, labelId?: string }} options
+ * @param {{ id: string, max: number, value?: string|number|null, attr?: string, label?: string, labelId?: string, automaticCredit?: boolean }} options
  *   attr is the data attribute the view reads the value from ('mark' → data-mark).
  */
-export function markPicker({ id, max, value = '', attr = 'mark', label, labelId = `mp-${id}` }) {
+export function markPicker({ id, max, value = '', attr = 'mark', label, automaticCredit = false, labelId = `mp-${id}` }) {
   const set = value !== '' && value != null && !Number.isNaN(Number(value));
   const current = set ? Math.min(max, Math.max(0, Math.round(Number(value)))) : null;
   // The slider's readout already says "out of N", so its label stays short.
   const heading = label ?? (max <= BUTTON_LIMIT ? `Marks awarded out of ${max}` : 'Marks awarded');
   const hidden = html`<input type="hidden" data-${attr}="${id}" value="${set ? current : ''}" />`;
+
+  if (automaticCredit) {
+    // Never mutate a saved mark when rendering or reopening a test.
+    return html`<div class="markpick markpick--buttons" data-markpick data-max="${max}" data-rag="${set ? bandFor(current, max) : 'none'}">
+      <span class="field__label" id="${labelId}">Full credit for every candidate<span data-award-value>${set ? ' · ' + current + '/' + max : ''}</span></span>
+      ${hidden}
+      <div class="markpick__buttons" role="radiogroup" aria-labelledby="${labelId}">
+        <button type="button" class="btn btn--sm" role="radio" aria-checked="${current === max}" data-pick="${max}">Record ${max} ${max === 1 ? 'mark' : 'marks'}</button>
+      </div>
+    </div>`;
+  }
 
   if (max <= BUTTON_LIMIT) {
     return html`<div class="markpick markpick--buttons" data-markpick data-max="${max}" data-rag="${set ? bandFor(current, max) : 'none'}">
@@ -71,6 +82,8 @@ function apply(picker, raw) {
   const value = Math.min(max, Math.max(0, Math.round(Number(raw) || 0)));
   const hidden = $('input[type="hidden"]', picker);
   hidden.value = String(value);
+  const award = $('[data-award-value]', picker);
+  if (award) award.textContent = ` · ${value}/${max}`;
   $$('[data-pick]', picker).forEach((button) => button.setAttribute('aria-checked', String(Number(button.dataset.pick) === value)));
   picker.dataset.rag = bandFor(value, max);
   const range = $('[data-pick-range]', picker);

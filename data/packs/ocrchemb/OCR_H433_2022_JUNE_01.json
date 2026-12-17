@@ -951,7 +951,7 @@
       "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "question_image_url": "assets/ocrchemb/OCR_H433_2022_JUNE_01/Q11.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrchemb/OCR_H433_2022_JUNE_01/MS_Q11.webp"
@@ -1000,7 +1000,15 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "legacy_ocr_table"
-      }
+      },
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "scheme",
+        "sha256": "80205b29a1a3b778885527b46f29d547d566657679467930725c47b4f68ba5d4",
+        "page": 10,
+        "url": "https://www.ocr.org.uk/Images/677039-mark-scheme-fundamentals-of-chemistry.pdf#page=10"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 1 mark even for a blank response. See the mark scheme, PDF page 10."
     },
     {
       "question_id": "OCR_H433_2022_JUNE_01_Q12_W",

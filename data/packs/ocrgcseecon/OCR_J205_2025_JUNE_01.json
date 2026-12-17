@@ -1062,7 +1062,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "13 A self-employed business consultant has received a number of payments in the last month. Payment £ Bank interest 20 Rent from 2 properties 1200 Share dividen",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "context": {
         "official_resources": [
           {
@@ -1076,9 +1076,9 @@
         "official_scheme_required": true
       },
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 1 mark even for a blank response.</p>",
         "question_image_url": "assets/ocrgcseecon/OCR_J205_2025_JUNE_01/Q13.webp",
-        "mark_scheme_html": "<p>Correct answer: <strong>A</strong></p>",
+        "mark_scheme_html": "<p>Full credit for any response, including no response.</p>",
         "mark_scheme_image_url": ""
       },
       "provenance": {
@@ -1110,7 +1110,15 @@
         "part_scheme_check": "printed_reference_in_order",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "report",
+        "sha256": "f7f2490d251032e076ee6d2e991e3b227ede470675ed869ecc02a9235b4751c9",
+        "page": 13,
+        "url": "https://www.ocr.org.uk/Images/753227-examiners-report-introduction-to-economics.pdf#page=13"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 1 mark even for a blank response. See the examiner report, PDF page 13."
     },
     {
       "question_id": "OCR_J205_2025_JUNE_01_Q14",

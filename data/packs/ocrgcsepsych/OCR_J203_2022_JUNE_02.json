@@ -2351,10 +2351,10 @@
         "OCR_GCSE_PSYCH_SOC.3"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
-        "question_html": "",
+        "question_html": "<p>OCR awarded every candidate full credit. Record 3 marks even for a blank response.</p>",
         "question_image_url": "assets/ocrgcsepsych/OCR_J203_2022_JUNE_02/Q14_P04.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrgcsepsych/OCR_J203_2022_JUNE_02/Q14_P04_scheme.webp"
@@ -2387,7 +2387,15 @@
           }
         ]
       },
-      "section": "Section C"
+      "section": "Section C",
+      "response_type": "automatic_credit",
+      "official_credit": {
+        "source": "scheme",
+        "sha256": "4fc9eb34302131bf606807e4833ecb893231458de55e67da8bfef11e8c858cb8",
+        "page": 13,
+        "url": "https://www.ocr.org.uk/Images/678018-mark-scheme-studies-and-applications-in-psychology-2.pdf#page=13"
+      },
+      "scheme_source_note": "OCR awarded every candidate full credit. Record 3 marks even for a blank response. See the mark scheme, PDF page 13."
     },
     {
       "question_id": "OCR_J203_2022_JUNE_02_Q15_P01",
