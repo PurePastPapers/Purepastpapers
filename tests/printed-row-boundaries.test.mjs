@@ -1023,3 +1023,17 @@ test('Later rows do not include a partial matrix or the first answer inside a he
   const eq = part('edxigfpm', 'EDX_4PM1_2025_JUNE_02_Q10_U01');
   assert.ok(covers(eq.scheme_regions, 27, .16, .398));
 });
+
+test('AQA Further Maths keeps centred rows intact, from the first line of the instruction', () => {
+  const regions = (pid, k) => part('aqaalfmath', 'AQA_7367_' + pid + '_Q' + k).scheme_regions;
+  const core = k => regions('2020_NOVEMBER_01', k);
+  const discrete = k => regions('2019_JUNE_3D', k);
+  assert.ok(covers(core('06_U03'), 9, .39, .60));
+  assert.ok(covers(core('10_U01'), 14, .2, .71));
+  assert.equal(core('10_U01').at(-1).bbox[3], core('10_U02')[0].bbox[1]);
+  assert.ok(covers(discrete('04_U03'), 7, .51, .56));
+  assert.equal(discrete('05_U01').at(-1).page, 8);
+  assert.ok(covers(discrete('05_U02'), 9, .108, .23));
+  assert.equal(discrete('07_U03').at(-1).page, 12);
+  assert.ok(covers(discrete('08_U04'), 15, .11, .56));
+});

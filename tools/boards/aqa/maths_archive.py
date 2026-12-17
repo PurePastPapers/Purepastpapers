@@ -1,4 +1,4 @@
-"""Read older 7357 mark schemes with bare totals and printed marks columns."""
+"""Read older 7357 and 7367 schemes with bare totals and printed marks columns."""
 from collections import Counter, defaultdict
 import re
 
@@ -11,6 +11,19 @@ MARK_CODE = re.compile(r'[MBARDE](\d)[A-Z]{0,2}')
 # Physical PDF pages and the top edge of the source table row, in points.
 # These editions place some first instructions above the printed part label.
 REVIEWED_ROW_TOPS = {
+    # 7367 June 2019 Discrete. The label is centred against several lines
+    # of reasoning, including the mapping and resource histogram on new pages.
+    '1e72a715f0384c28d66f0db8da1fb1affdd35ae09800f1f3616cda1e6cb97934': {
+        '4(c)': (7, 418.1), '5(a)(ii)': (9, 86.9), '5(b)(ii)': (10, 203.5),
+        '6(b)': (11, 471.4), '7(a)(ii)': (12, 161.9), '7(b)(i)': (12, 238.2),
+        '7(b)(ii)': (13, 86.9), '8(c)(i)': (15, 86.9), '8(c)(ii)': (15, 496),
+    },
+    # 7367 November 2020 Paper 1. Keep the first B1 on p9 in 6(d)
+    # and retain the final notes on complex roots and integration constants.
+    '72f96d31dc5d9fcae99227dc90eea249786e6ef78bd567494223fd17750a9673': {
+        '4(b)': (7, 345.2), '6(d)': (9, 509.3), '10(b)': (14, 604.4),
+        '14(b)': (20, 168.3),
+    },
     # June 2018, Paper 1
     '623e4e0d8d4dc22cd6ef57fdb522d8fcc0f41cd0aebc590309b4827057329655': {
         '13': (16, 98), '15(a)': (18, 84),
