@@ -37,7 +37,7 @@ import { createFilePicker, hydrateRecordImages } from '../paper-answer.js?v=pape
 import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-2';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
-const AI_BATCH_CONCURRENCY = 3;
+const AI_BATCH_CONCURRENCY = 6;
 
 /**
  * Qualification shown in a session header. Paper sessions keep their paper's identity;
@@ -429,15 +429,16 @@ export async function mount(element, context) {
     }
   }
 
-  async function startCapabilityChecks(retry = false) {
-    if (session.status !== 'marking' && !(session.status === 'in_progress' && each && session.timer.mode === 'off')) return;
+  async function startCapabilityChecks(retry = false, { beforeReview = false } = {}) {
+    if (!beforeReview && session.status !== 'marking' && !(session.status === 'in_progress' && each && session.timer.mode === 'off')) return;
     const accountId = api.cloudAccountId();
-    if (!accountId || (aiCatalogue && !(retry && aiCatalogue.failed)) || !element.querySelector('[data-ai-panel]')) return;
+    if (!accountId || (aiCatalogue && !(retry && aiCatalogue.failed)) ||
+        (!beforeReview && !element.querySelector('[data-ai-panel], [data-ai-batch]'))) return;
     const catalogue = {};
     aiCatalogue = catalogue;
     if (retry) for (const panel of element.querySelectorAll('[data-ai-panel]')) refreshAiPanel(panel.dataset.aiPanel, { follow: false });
     try {
-      catalogue.result = await requestAiMarkingCatalogue();
+      catalogue.result = await requestAiMarkingCatalogue({ owner: accountId });
     } catch {
       catalogue.failed = true;
     }
@@ -706,17 +707,18 @@ export async function mount(element, context) {
   }
 
   const aiBatchEligible = !wholePaper && ['custom_test', 'full_paper'].includes(session.kind);
-  const showAiBatch = () => aiBatchEligible && aiCatalogue?.result?.entitled && Boolean(api.cloudAccountId());
+  const canAiBatch = () => aiBatchEligible && Boolean(api.cloudAccountId()) && aiCatalogue?.result?.entitled;
+  const showAiBatch = () => canAiBatch() || (aiBatchEligible && Boolean(api.cloudAccountId()) && aiCatalogue?.failed);
 
   function aiBatchItem(question) {
     const id = question.question_id;
     const state = aiMarking.get(id);
     if (state?.suggestion && ['result', 'accepted'].includes(state.phase)) return { status: 'scored' };
-    if (session.marks[id] != null) return { status: 'skip', note: 'Already marked' };
-    const coverage = aiEligible(question) && aiMarkingCoverage(aiCatalogue?.result, question);
-    if (!coverage) return { status: 'skip', note: aiMarkingUnavailableReason(question) };
+    if (session.marks[id] != null) return { status: 'skip', reason: 'marked', note: 'Already marked' };
     const sources = answerSources(question);
-    if (!sources.length) return { status: 'skip', note: 'No answer' };
+    if (!sources.length) return { status: 'skip', reason: 'blank', note: 'No answer' };
+    const coverage = aiEligible(question) && aiMarkingCoverage(aiCatalogue?.result, question);
+    if (!coverage) return { status: 'skip', reason: 'unsupported', note: aiMarkingUnavailableReason(question) };
     const source = answerSource(question);
     if (!source) return { status: 'skip', note: 'Choose which answer to mark below' };
     if (source === 'paper') return { status: 'skip', note: 'Preview the tagged script pages before sending them below' };
@@ -732,33 +734,40 @@ export async function mount(element, context) {
   }
 
   const aiBatchResults = () => questions.filter(question => aiBatchItem(question).status === 'scored');
-  const aiBatchUnapplied = () => aiBatchResults().filter(question => {
+  const aiBatchUnapplied = (scored = aiBatchResults()) => scored.filter(question => {
     const id = question.question_id;
     return aiMarking.get(id).phase === 'result' && session.marks[id] == null;
   });
 
   function aiBatchContents() {
     if (!showAiBatch()) return '';
+    const heading = html`<div class="ai-marking__head"><h2 class="h2 ai-marking__title">AI marking</h2><span class="tag ai-marking__beta">BETA</span></div>`;
+    if (aiCatalogue.failed) return html`${heading}${aiMarkingLookupError()}`;
     const parts = questions.map(question => ({ question, ...aiBatchItem(question) }));
     const ready = parts.filter(part => part.status === 'ready');
     const failed = parts.filter(part => part.status === 'retry');
     const notes = parts.filter(part => part.note);
+    const blank = parts.filter(part => part.reason === 'blank').length;
+    const unsupported = parts.filter(part => part.reason === 'unsupported').length;
+    const marked = parts.filter(part => part.reason === 'marked').length;
+    const skipped = [blank && `${blank} blank`, unsupported && `${unsupported} unsupported`, marked && `${marked} already marked`].filter(Boolean);
     const scored = parts.filter(part => part.status === 'scored').map(part => part.question);
-    const unapplied = aiBatchUnapplied();
+    const unapplied = aiBatchUnapplied(scored);
     const awarded = scored.reduce((total, question) => total + aiMarking.get(question.question_id).suggestion.marks, 0);
     const scoredMax = scored.reduce((total, question) => total + question.marks, 0);
     const attemptMax = Math.max(sum(questions, question => question.marks), session.total_marks || 0);
     const partial = scored.length < questions.length || scoredMax < attemptMax;
     const running = Boolean(aiBatch?.running);
     const scoring = running && aiBatch.stage === 'marking';
-    return html`<div class="ai-marking__head"><h2 class="h2 ai-marking__title">AI marking</h2><span class="tag ai-marking__beta">BETA</span></div>
+    return html`${heading}
       ${ready.length || failed.length ? aiMarkingIntro(aiCatalogue.result.privacyUrl, { batch: true }) : ''}
       ${ready.length || failed.length || scoring ? html`<div class="row row--tight">
-        ${ready.length || scoring ? html`<button type="button" class="btn btn--primary" data-ai-batch-start ${running ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${scoring ? 'Marking answers…' : aiBatch ? 'Mark remaining answers with AI' : 'Mark whole test with AI'}</button>` : ''}
+        ${ready.length || scoring ? html`<button type="button" class="btn btn--primary" data-ai-batch-start ${running ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${scoring ? 'Marking answers…' : 'AI mark all eligible answers'}</button>` : ''}
         ${!running && failed.length ? html`<button type="button" class="btn ${ready.length ? '' : 'btn--primary'}" data-ai-batch-retry>Retry failed answers</button>` : ''}
         ${scoring ? html`<button type="button" class="btn" data-ai-batch-stop ${aiBatch.cancelled ? 'disabled' : ''}>Stop after current answers</button>` : ''}
       </div>` : ''}
-      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (ready.length ? `${plural(ready.length, 'answer')} ready to mark.` : 'You can enter your marks below.')}</p>
+      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (ready.length ? `${plural(ready.length, 'answer')} ready for AI marking.` : 'No answers ready for AI marking. You can enter your marks below.')}</p>
+      ${skipped.length ? html`<p class="small muted" data-ai-batch-skipped>${skipped.join(' · ')}</p>` : ''}
       ${notes.length ? html`<details class="fold" data-ai-batch-notes>
         <summary>${plural(notes.length, 'answer')} to check</summary>
         <ul>${notes.map(({ question, note }) => html`<li>${numberOf(question)} · ${note}</li>`)}</ul>
@@ -797,7 +806,7 @@ export async function mount(element, context) {
     && session.started_at === batch.startedAt && api.cloudAccountId() === batch.accountId;
 
   async function runAiBatch(event, button) {
-    if (!showAiBatch() || session.status !== 'marking' || aiBatch?.running) return;
+    if (!canAiBatch() || session.status !== 'marking' || aiBatch?.running) return;
     const retry = button.hasAttribute('data-ai-batch-retry');
     const candidates = questions.filter(question => aiBatchItem(question).status === (retry ? 'retry' : 'ready'));
     if (!candidates.length) return;
@@ -807,6 +816,7 @@ export async function mount(element, context) {
     let next = 0;
     let checked = 0;
     let quota = false;
+    let progressFrame = 0;
     const progress = () => {
       batch.message = `${batch.cancelled ? 'Stopping. ' : ''}${checked} of ${total} answers checked.`;
       refreshAiBatch();
@@ -819,7 +829,10 @@ export async function mount(element, context) {
         if (!currentAiBatch(batch)) return;
         checked++;
         if (outcome === 'quota') quota = true;
-        progress();
+        progressFrame ||= requestAnimationFrame(() => {
+          progressFrame = 0;
+          if (currentAiBatch(batch)) progress();
+        });
       }
     }
     try {
@@ -830,6 +843,7 @@ export async function mount(element, context) {
         : batch.cancelled ? `Stopped after checking ${checked} of ${total} answers. Review the suggestions or mark the remaining answers.`
           : `Checked ${checked} of ${total} answers. Review the suggestions and any answers still to check.`;
     } finally {
+      if (progressFrame) cancelAnimationFrame(progressFrame);
       batch.running = false;
       if (currentAiBatch(batch)) refreshAiBatch();
     }
@@ -1296,10 +1310,10 @@ export async function mount(element, context) {
             ? ''
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
         </header>
+        ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${showAiBatch() ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${practiceFormulaeLinks(wholePaper ? [paper] : questions.map(question => bundle.papersById.get(question.paper_id)), { marking: true })}
         ${!wholePaper && practiceReferencePanel(questions.map(question => bundle.papersById.get(question.paper_id)), { questions, includeSynergy: false })}
         ${fullPaper ? scriptCard(script, { busy: scriptBusy, tagged: !wholePaper }) : ''}
-        ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${showAiBatch() ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${wholePaper
           ? html`<section class="card ruled stack mark-step">
               <i class="tape tape--c" aria-hidden="true"></i>
@@ -1670,6 +1684,7 @@ export async function mount(element, context) {
       try { await addScriptPages(picker); } finally { clearInterval(watch); picker.destroy(); refreshBox(); }
     };
     if (askScript) document.addEventListener('click', onFinishAttach);
+    if (aiBatchEligible) void startCapabilityChecks(false, { beforeReview: true });
     const proceed = await confirmDialog({
       title: wholePaper ? 'Finish the paper?' : 'Finish and mark?',
       message: wholePaper

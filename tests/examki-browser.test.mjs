@@ -68,7 +68,7 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
   const cards = (empty ? [] : ['anchor', 'unrelated']).map((question_id, index) => ({
     question_id, subject_id: subject, max_marks: 1, revision: 0, due_at: new Date(clock - 2000 + index * 1000).toISOString(),
   }));
-  const state = { cards, retention: 75, queueCalls: 0, writes: [], aiRequests: [], failResponse: true,
+  const state = { cards, retention: 75, queueCalls: 0, writes: [], aiCatalogueCalls: 0, aiRequests: [], failResponse: true,
     progress: { enrolled_subjects: [subject], preferences: { examkiWalkthroughSeen: seen } } };
   if (ai) state.failResponse = false;
   const reviewed = new Map();
@@ -98,10 +98,15 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
     }
     if (path.endsWith('/ai-marking')) {
       const input = req.postDataJSON();
-      if (input.action === 'catalogue') return reply(ai ? {
-        status: 'available', privacyUrl: '/privacy/ai-marking/',
-        questions: [{ id: 'anchor', requiresAnswerImage: false }, { id: 'prerequisite', requiresAnswerImage: true }],
-      } : { status: 'unavailable' });
+      if (input.action === 'catalogue') {
+        state.aiCatalogueCalls++;
+        return reply(ai ? {
+          status: 'available', privacyUrl: '/privacy/ai-marking/', questions: [
+            { id: 'anchor', requiresAnswerImage: false }, { id: 'prerequisite', requiresAnswerImage: true },
+            { id: 'unrelated', requiresAnswerImage: false },
+          ],
+        } : { status: 'unavailable' });
+      }
       state.aiRequests.push(input);
       assert.equal(req.headers().authorization, 'Bearer ' + auth.access_token);
       if (!ai) return reply({ status: 'unavailable' }, 403);
@@ -179,6 +184,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await road.getByText('Review settings', { exact: true }).count(), 0, 'settings stay on the home screen');
     await blocked.getByRole('heading', { name: 'Page not found' }).waitFor();
     assert.equal(denied.queueCalls, 0, 'a 100% member outside the pilot never loads Examki data');
+    assert.equal(denied.aiCatalogueCalls, 0);
     await page.getByRole('heading', { name: 'Today' }).waitFor();
     assert.match(page.url(), /#\/complete\/examki$/);
     assert.equal(await page.locator('[data-completion-tab][href="#/complete"]').count(), 0);
@@ -293,6 +299,9 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  const waitForCatalogue = () => page.waitForResponse(response => response.url().endsWith('/ai-marking') &&
+    response.request().method() === 'POST' && response.request().postDataJSON()?.action === 'catalogue');
+  const firstCatalogue = waitForCatalogue();
   await page.goto(base + '/#/complete/examki/study');
   const first = page.locator('.examki__part').first();
   const second = page.locator('.examki__part').last();
@@ -300,15 +309,21 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
     const details = await page.locator('body').innerText();
     throw new Error(error.message + '\nURL: ' + page.url() + '\nBrowser errors: ' + errors.join('; ') + '\n' + details.slice(0, 4500));
   });
+  await firstCatalogue;
+  assert.equal(state.aiCatalogueCalls, 1);
+  assert.equal(state.aiRequests.length, 0, 'warming availability during the answer never sends it');
   assert.equal(await page.locator('[data-er-fold], [data-examki-ai]').count(), 0);
   await first.getByRole('button', { name: 'Write with Pencil' }).click();
   await penStroke(first.locator('.ink-editor__canvas'));
   await first.getByText('Saved on this device', { exact: false }).waitFor();
   await page.getByRole('link', { name: 'Exit' }).click();
+  const reopenedCatalogue = waitForCatalogue();
   await page.getByRole('link', { name: 'Start reviews' }).click();
   await first.locator('.ink-editor__canvas').waitFor();
   await first.getByText('Saved on this device', { exact: false }).waitFor();
   assert.equal(await second.locator('textarea').inputValue(), 'Synthetic typed answer');
+  await reopenedCatalogue;
+  const availabilityLookups = state.aiCatalogueCalls;
   await page.getByRole('button', { name: 'Show mark scheme' }).click();
   const fold = second.locator('[data-er-fold]');
   await fold.locator('summary').click();
@@ -355,6 +370,12 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
   assert.equal(await undo.isEnabled(), false, 'the next answer remembers Pencil mode and starts with a blank sheet');
   await page.getByRole('button', { name: 'Use keyboard' }).click();
   assert.equal(await page.locator('textarea').inputValue(), '');
+  const submitted = state.aiRequests.length;
+  await page.locator('textarea').fill('Synthetic next answer');
+  await page.getByRole('button', { name: 'Show mark scheme' }).click();
+  await page.getByRole('button', { name: 'Mark typed answer with AI' }).waitFor();
+  assert.equal(state.aiCatalogueCalls, availabilityLookups, 'the next card reuses availability within the study view');
+  assert.equal(state.aiRequests.length, submitted);
   assert.deepEqual(errors, []);
 });
 
