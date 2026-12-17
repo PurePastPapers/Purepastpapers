@@ -85,9 +85,13 @@ export const bundleLeaves = (bundle, tier = null) => bundle.scopeLeaves || tierL
 export const attemptInSubject = (attempt, bundle) =>
   attempt.subject_id ? attempt.subject_id === bundle.subject.subject_id : bundle.questionsById.has(attempt.question_id);
 
-/** Questions a student may currently practise from: in the custom pool and from a live source. */
-export function practicePool(bundle) {
-  const sources = enabledSourceTypes();
+/**
+ * Questions a student may currently practise from: in the custom pool and from a live source.
+ * AI-written questions join only when the caller opts in (Practice, where the student chooses the
+ * question source), so counts, availability and progress elsewhere stay about official questions.
+ */
+export function practicePool(bundle, { includeAi = false } = {}) {
+  const sources = enabledSourceTypes().filter((type) => includeAi || type === 'real_past_paper');
   const available = bundle.questions.filter((question) => question.include_in_custom_pool !== false && sources.includes(question.source_type));
   // An assessable parent and its assessable children represent overlapping content.
   // Prefer the independently answerable parts; parent-only legacy questions remain.

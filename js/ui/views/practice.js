@@ -55,11 +55,14 @@ import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2
 import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 
-/** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
+/** Question sources. The AI options unlock with AI practice papers (phases.js) for subjects that have AI questions. */
 const SOURCE_CHOICES = [
-  { id: 'official', label: 'Past-paper practice', types: ['real_past_paper'] },
-  { id: 'ai', label: 'AI questions', types: ['ai_past_paper', 'ai_spec_question'], feature: 'aiQuestionPool' },
-  { id: 'both', label: 'Both', types: ['real_past_paper', 'ai_past_paper', 'ai_spec_question'], feature: 'aiQuestionPool' },
+  { id: 'official', label: 'Past-paper practice', types: ['real_past_paper'],
+    hint: 'Original past-paper questions and official sample assessments.' },
+  { id: 'ai', label: 'AI questions', types: ['ai_past_paper', 'ai_spec_question'], feature: 'aiPastPapers',
+    hint: 'AI-written questions modelled on real past-paper questions, each with a full mark scheme. They are labelled AI-written and are not from the exam board.' },
+  { id: 'both', label: 'Both', types: ['real_past_paper', 'ai_past_paper', 'ai_spec_question'], feature: 'aiPastPapers',
+    hint: 'Official and AI-written questions together. AI-written questions are always labelled.' },
 ];
 
 const SORTS = {
@@ -515,7 +518,7 @@ export async function mount(element, context) {
   // A linked group is selected by its group id (engine/linked-parts.js).
   let resultIds = []; // ids of every question matching the filters, in list order
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
-  const questionBank = testPool(practicePool(bundle), bundle.papersById);
+  const questionBank = testPool(practicePool(bundle, { includeAi: true }), bundle.papersById);
   const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
   // Older selections stored groups that also included independent siblings. Keep all
   // of those selected questions under the current groups and individual question ids.
@@ -529,6 +532,9 @@ export async function mount(element, context) {
   save();
 
   const pool = questionsForScience(questionBank, viewScience, spec, specIndex);
+  // AI sources are offered only where this subject has AI questions.
+  const hasAiQuestions = pool.some((question) => question.source_type !== 'real_past_paper');
+  if (state.source !== 'official' && !hasAiQuestions) state.source = 'official';
   const emptyBank = () => emptyState({
     iconName: 'file',
     title: 'No practice questions available yet',
@@ -1579,13 +1585,13 @@ export async function mount(element, context) {
   }
 
   function sourceControl() {
-    if (!isEnabled('aiQuestionPool')) return '';
+    if (!hasAiQuestions || !isEnabled('aiPastPapers')) return '';
     return html`<fieldset class="field">
       <legend class="field__label">Question source</legend>
-      <p class="field__hint">Browse original past-paper questions and official sample assessments.</p>
+      <p class="field__hint">${SOURCE_CHOICES.find((choice) => choice.id === state.source)?.hint}</p>
       <div class="seg" role="radiogroup" aria-label="Question source">
         ${SOURCE_CHOICES.map((choice) => {
-          const available = !choice.feature || isEnabled(choice.feature);
+          const available = !choice.feature || (isEnabled(choice.feature) && hasAiQuestions);
           return html`<button type="button" class="seg__opt" role="radio" aria-checked="${state.source === choice.id}" data-source="${choice.id}" ${available ? '' : 'disabled'}>
             ${choice.label}
           </button>`;

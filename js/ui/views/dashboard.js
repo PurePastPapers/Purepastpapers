@@ -30,7 +30,7 @@ const SECTIONS = [
 const EXAMKI_SECTION = { href: links.examki(), icon: 'target', doodle: 'practice', title: 'Examki', text: 'Review past-paper questions where you dropped marks.' };
 
 const SOON = [
-  { href: links.aiPapers(), label: 'AI practice questions', feature: 'aiPastPapers' },
+  { href: links.aiPapers(), label: 'AI practice papers', feature: 'aiPastPapers' },
   { href: links.predicted(), label: 'AI predicted papers', feature: 'predictedPapers' },
 ];
 
@@ -147,6 +147,7 @@ export async function mount(element, context) {
         <section class="card tilt-2" aria-labelledby="later-title">
           <i class="tape tape--r" aria-hidden="true"></i>
           <h2 id="later-title">Site updates</h2>
+          ${FEATURES.aiPastPapers?.enabled ? html`<p class="small"><a href="${links.aiPapers()}">AI practice papers</a> · new for Edexcel GCSE and A-level Maths</p>` : ''}
           <p class="small"><a href="${links.aiMarking()}">AI marking school pilot</a></p>
           <h3>Coming later</h3>
           <div class="soon-list">

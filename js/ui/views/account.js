@@ -36,7 +36,7 @@ export async function mount(element, context) {
       <div><p>${label}</p><p class="small muted">${hint}</p></div>
       <label class="switch"><input type="checkbox" role="switch" data-display="${name}" ${getDisplayPref(name) ? 'checked' : ''} /><span aria-hidden="true"></span><span class="sr-only">${label}</span></label>
     </div>`;
-  const STATUS = { live: ['Live', 'live'], pilot: ['School pilot', 'live'], coming_soon: ['Coming later', 'soon'] };
+  const STATUS = { live: ['Live', 'live'], pilot: ['School pilot', 'live'], partial: ['Partly live', 'live'], coming_soon: ['Coming later', 'soon'] };
 
   setHtml(
     element,

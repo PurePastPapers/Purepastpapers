@@ -13,7 +13,7 @@ import { pageHead } from '../ui.js';
 import { links } from '../../core/links.js';
 
 const ICONS = { aiPastPapers: 'sparkle', predictedPapers: 'target', aiMarking: 'check' };
-const STATUS = { live: ['Live', 'live'], pilot: ['School pilot', 'live'], coming_soon: ['Coming later', 'soon'] };
+const STATUS = { live: ['Live', 'live'], pilot: ['School pilot', 'live'], partial: ['Partly live', 'live'], coming_soon: ['Coming later', 'soon'] };
 
 export async function mount(element, context) {
   const key = context.options.feature;

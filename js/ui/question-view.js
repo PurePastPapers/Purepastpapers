@@ -12,6 +12,13 @@ import { icon } from './icons.js';
 
 const image = sourceImage;
 
+/** AI-written practice questions say so, and name the official question they are modelled on. */
+export function aiQuestionNote(question) {
+  if (question.source_type !== 'ai_past_paper') return '';
+  const origin = question.provenance?.modelled_on;
+  return html`<p class="small muted ai-note">${icon('sparkle', { size: 14 })} AI-written practice question${origin ? `, modelled on ${origin}` : ''}. Not an official ${question.board || 'exam board'} question.</p>`;
+}
+
 function earlierPrompts(parts, openContexts) {
   return earlierPromptGroups(parts).map(group => html`
     <details class="question-context" data-question-context="${group.id}" ${openContexts.includes(group.id) ? 'open' : ''}>
@@ -33,6 +40,7 @@ export function questionBody(question, { contextOpen = false } = {}) {
   const hasSetup = Boolean(context.shared_stem_html || required || lead);
   return html`<div class="stack" data-question-flow>
     ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
+    ${aiQuestionNote(question)}
     ${earlierPrompts([question], contextOpen ? [question.question_id] : [])}
     ${hasSetup ? html`<div class="stack" data-question-required-context>
       ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}

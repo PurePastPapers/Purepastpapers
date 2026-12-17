@@ -2,6 +2,7 @@
 // and your attempt history. Works for official, AI and predicted papers alike.
 
 import { GRADE_SCHEMES, PAPER_TYPES } from '../../config/app.config.js';
+import { isEnabled } from '../../config/phases.js';
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { links, routeOf } from '../../core/links.js';
 import { fmtDate, fmtMinutes, localDayKey, percent, plural, round1 } from '../../core/utils.js';
@@ -148,6 +149,17 @@ export async function mount(element, context) {
   // Teachers (not administrators) look a paper over to set it; they don't sit or practise it.
   const teacherView = hwRole === 'teacher';
   const hwButton = hwRole !== 'none' && settable ? html`<button type="button" class="btn ${hwRole === 'teacher' ? 'btn--primary' : ''}" data-hw-paper>${icon('cap', { size: 16 })} Set as homework</button>` : '';
+  // AI practice papers (ExamKI): the official paper they are modelled on, and their sibling versions.
+  const isAiPaper = paper.paper_type === 'ai_past_paper';
+  const officialPaper = isAiPaper ? bundle.papersById.get(paper.shadow_of_paper) : null;
+  const officialLink = officialPaper
+    ? html`<a href="${links.paper(subject.subject_id, officialPaper.paper_id)}">${officialPaper.title}</a>`
+    : paper.shadow_of_title || 'past paper';
+  const aiVersions = isAiPaper && paper.shadow_of_paper
+    ? bundle.papers.filter((other) => other.paper_type === 'ai_past_paper' && other.shadow_of_paper === paper.shadow_of_paper)
+    : [];
+  // An official paper with AI versions points to them (they are listed separately under AI practice papers).
+  const aiPractice = !isAiPaper && isEnabled('aiPastPapers') ? bundle.papers.filter((other) => other.paper_type === 'ai_past_paper' && other.shadow_of_paper === paper.paper_id) : [];
   const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, isPearsonHistoryBooklet(paper) ? 'one Paper 2 booklet' : optionPractice ? 'one Paper 3 option' : time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
     .join(' · ');
@@ -180,6 +192,7 @@ export async function mount(element, context) {
       ${optionPractice ? html`<p class="small muted">${optionPractice}</p>` : ''}
       ${paper.duration_note ? html`<p class="small muted">${paper.duration_note}</p>` : ''}
       ${paper.is_sample ? banner(paper.sample_note || 'Demo content.', { type: 'demo' }) : ''}
+      ${isAiPaper ? banner(html`<strong>AI-written practice paper.</strong> Each question is modelled on the matching question in the official ${officialLink}, with new numbers and contexts. The questions, diagrams and mark schemes were written by AI and checked automatically, not by ${subject.board}, so treat the marks and grade as a guide.`, { type: 'info', iconName: 'sparkle' }) : ''}
       <div class="split paper-layout">
         <section class="card ruled tilt-1 paper-qs">
           <i class="tape tape--c" aria-hidden="true"></i>
@@ -214,9 +227,17 @@ export async function mount(element, context) {
         <aside class="stack">
           <section class="card ruled tilt-3">
             <i class="tape tape--c" aria-hidden="true"></i>
-            <h2 class="card__title">${paper.resources_only ? 'Official links' : 'Get the paper'}</h2>
+            <h2 class="card__title">${paper.resources_only ? 'Official links' : isAiPaper ? 'About this paper' : 'Get the paper'}</h2>
+            ${isAiPaper ? html`<div class="stack stack--sm">
+                <p class="muted">This AI paper is here question by question, with its own mark scheme.</p>
+                ${officialPaper ? html`<a class="btn btn--block btn--left" href="${links.paper(subject.subject_id, officialPaper.paper_id)}">${icon('file')} The official paper it is modelled on</a>` : ''}
+                ${aiVersions.length > 1 ? html`<p class="field__label" style="margin-top:8px">AI versions</p>
+                  <div class="row row--tight">${aiVersions.map((other) => other.paper_id === paper.paper_id
+                    ? html`<span class="btn btn--sm" aria-current="page">Version ${other.ai_version}</span>`
+                    : html`<a class="btn btn--sm btn--ghost" href="${links.paper(subject.subject_id, other.paper_id)}">Version ${other.ai_version}</a>`)}</div>` : ''}
+              </div>` : ''}
             ${paper.source_bundle_url ? html`<a class="btn btn--block btn--left" href="${paper.source_bundle_url}" target="_blank" rel="noopener">Official assessment source bundle (ZIP)</a>` : ''}
-            ${pdf || markScheme || examinerReport || sourceLinks.length || markingLinks.length
+            ${isAiPaper ? '' : pdf || markScheme || examinerReport || sourceLinks.length || markingLinks.length
               ? html`<div class="stack stack--sm">
                   ${pdf ? html`<a class="btn btn--block btn--left" href="${pdf}" target="_blank" rel="noopener">${icon('file')} Question paper (PDF)</a>` : ''}
                   ${sourceLinks}
@@ -234,6 +255,9 @@ export async function mount(element, context) {
                     ${paper.official_source_url
                       ? html`<p style="margin-top:12px"><a class="btn btn--block" href="${paper.official_source_url}" target="_blank" rel="noopener">Open ${subject.board} past papers ${icon('external', { size: 15 })}</a></p>`
                       : ''}`}
+          ${aiPractice.length ? html`<p class="field__label" style="margin-top:20px">${icon('sparkle', { size: 15 })} AI practice versions</p>
+              <p class="small muted">AI-written papers modelled on this one, question by question, with mark schemes.</p>
+              <div class="row row--tight" style="margin-top:6px">${aiPractice.map((other) => html`<a class="btn btn--sm btn--ghost" href="${links.paper(subject.subject_id, other.paper_id)}">Version ${other.ai_version}</a>`)}</div>` : ''}
           ${bounds.length && !paper.resources_only
               ? html`<p class="field__label" style="margin-top:20px">${officialBounds ? `Grade boundaries${paper.year ? ` · ${paper.series} ${paper.year}` : ''}` : 'Indicative grade boundaries'}</p>
                   <div class="boundaries">
