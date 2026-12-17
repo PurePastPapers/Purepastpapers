@@ -266,3 +266,35 @@ test('Pearson Music offers one essay card when a printed work meets the selected
     assert.match(papers.get(q.paper_id).practice_coverage_note,/recording/);
   }
 });
+
+test('AQA Music offers the printed score for each analysis task, tracks for both recorded sections and a 45-minute essay', () => {
+  const {qs,papers,check,options,specIndex,study} = fixture('7272');
+  const scores = {2020:[2,6,16], 2022:[2,6,12], 2023:[2,4,13], 2024:[3,4,8], 2025:[2,5,12]};
+  const bach = 'Bach · Violin Concerto in A minor';
+  assert.ok(options('work').some(o => o.label === bach));
+  check({study:{work:bach}}, q => q.year <= 2022 && +q.question_number === 22);
+  const excluded = filterQuestions(qs, {learnedOnly:false,study:{work:bach,section:'Section C'}}, {specIndex,papersById:papers,study});
+  assert.equal(excluded.matches.length,0);
+  for (const p of papers.values()) {
+    assert.match(p.choice_note,/two.*22.*24.*one.*25.*30/);
+    assert.equal(p.available_marks,p.year === 2025 ? 98 : 64);
+    const tasks = qs.filter(q => q.paper_id === p.paper_id);
+    for (const q of tasks) {
+      const n = Number(q.question_number);
+      const resources = q.context.official_resources;
+      const score = resources.filter(r => r.kind === 'source_booklet');
+      const tracks = resources.filter(r => r.kind === 'audio_archive');
+      assert.equal(score.length, +(n >= 22 && n <= 24), q.question_id);
+      assert.equal(tracks.length, +(p.year === 2025 && n <= 24), q.question_id);
+      if (tracks.length) assert.ok(tracks[0].label.includes('Track ' + n + ' '));
+      if (n >= 25) assert.equal(q.estimated_minutes,45);
+      if (!score.length) continue;
+      assert.equal(score[0].url,p.insert_pdf_url + '#page=' + scores[p.year][n-22]);
+      assert.equal(score[0].label.includes('audio unavailable'),p.year !== 2025);
+      assert.ok(q.practice_work);
+      if (p.year === 2022) assert.match(score[0].url,/f2179961cf2f52b4631ca089d27891b7ce0e46b3\.pdf/);
+    }
+    if (p.year === 2025) assert.match(p.assessment_resources.find(r=>r.kind==='listening_audio').label,/A and B/);
+    else assert.match(p.practice_coverage_note,/score/);
+  }
+});

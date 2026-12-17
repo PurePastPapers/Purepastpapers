@@ -670,6 +670,12 @@ def main():
             done = language_samples.replay(a.sources, a.write, code, available_only=True)
             report[code] = {'subject_id': sid, 'reviewed_replays': done, 'papers': len(papers)}
             continue
+        if code == '7272':
+            sys.path.insert(0, str(REPO))
+            from tools.boards.aqa import music_scores
+            done = music_scores.replay(a.sources, a.write, available_only=True)
+            report[code] = {'subject_id': sid, 'reviewed_replays': done, 'papers': len(papers)}
+            continue
         if code == '8382' and not any(p['paper_code'] in spec_points for p in papers):
             # After topic tagging there are no component placeholder points. Running the
             # old classifier here would import zero papers or discard the reviewed work.
