@@ -1970,13 +1970,14 @@
             "page": 18,
             "bbox": [
               0.038345,
-              0.256623,
+              0.206202,
               0.961655,
               0.298084
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -1994,17 +1995,31 @@
           {
             "page": 18,
             "bbox": [
-              0.038345,
-              0.206202,
-              0.961655,
-              0.256623
+              0.042,
+              0.053,
+              0.958,
+              0.206202
             ]
           }
         ],
-        "context_includes_stem_image": "Q07_stem.webp",
-        "context_reasons": []
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.206202
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2021_NOVEMBER_02_Q07_U02",
@@ -2525,6 +2540,15 @@
               0.961655,
               0.310436
             ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.899
+            ]
           }
         ],
         "original_parts": [
@@ -2573,7 +2597,9 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review_source": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8"
       },
       "part_label": "(b)"
     },
@@ -2735,9 +2761,14 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part.",
+        "part_display_review_source": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2021_NOVEMBER_02_Q08_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2021_NOVEMBER_02_Q09_U01",
@@ -4368,13 +4399,14 @@
             "page": 34,
             "bbox": [
               0.038345,
-              0.356723,
+              0.327815,
               0.961655,
               0.398184
             ]
           }
         ],
         "original_parts": [
+          "(d)(i)",
           "(d)(ii)"
         ],
         "original_tariff_indices": [
@@ -4393,18 +4425,32 @@
           {
             "page": 34,
             "bbox": [
-              0.038345,
-              0.327815,
-              0.961655,
-              0.356723
+              0.042,
+              0.053,
+              0.958,
+              0.123195
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "part_scheme_check": "joint_tariff_whole_question",
+        "context_regions_refined": [
+          {
+            "page": 34,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.123195
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8"
       },
-      "part_label": "(d)(ii)"
+      "part_label": "(d)(i)–(ii)"
     }
   ],
   "build_signature": "2d1d4368817d5da244449c3b4e7ce562854718b4919e73e805632751619c6b7b"

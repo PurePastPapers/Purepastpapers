@@ -220,13 +220,14 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.18326,
+              0.126302,
               0.958003,
               0.227513
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -244,18 +245,32 @@
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.126302,
-              0.958003,
-              0.18326
+              0.042,
+              0.053,
+              0.958,
+              0.126302
             ]
           }
         ],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "part_scheme_check": "joint_tariff_whole_question",
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.126302
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_01R_Q02_U02",
@@ -2361,6 +2376,15 @@
               0.958003,
               0.372631
             ]
+          },
+          {
+            "page": 25,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.834
+            ]
           }
         ],
         "original_parts": [
@@ -2421,8 +2445,8 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives.",
+        "full_scheme_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
         "part_display_review_source": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8"
       },
       "part_label": "(a) + (b)"
@@ -2622,11 +2646,14 @@
             1348
           ]
         ],
-        "full_scheme_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
+        "full_scheme_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
         "part_display_review_source": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JANUARY_01R_Q09_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_01R_Q10_U01",
@@ -2813,13 +2840,14 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.197368,
+              0.143411,
               0.958003,
               0.244624
             ]
           }
         ],
         "original_parts": [
+          "(b)(i)",
           "(b)(ii)"
         ],
         "original_tariff_indices": [
@@ -2842,23 +2870,26 @@
               0.958003,
               0.138988
             ]
-          },
+          }
+        ],
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "context_regions_refined": [
           {
             "page": 28,
             "bbox": [
               0.041997,
-              0.143411,
+              0.069342,
               0.958003,
-              0.197368
+              0.138988
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
-        "context_reasons": [
-          "earlier \"show that\" result"
-        ]
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8"
       },
-      "part_label": "(b)(ii)"
+      "part_label": "(b)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_01R_Q10_U03",
@@ -3223,13 +3254,14 @@
             "page": 32,
             "bbox": [
               0.041997,
-              0.555407,
+              0.526929,
               0.958003,
               0.59966
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -3248,18 +3280,32 @@
           {
             "page": 32,
             "bbox": [
-              0.041997,
-              0.526929,
-              0.958003,
-              0.555407
+              0.042,
+              0.053,
+              0.958,
+              0.526929
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "part_scheme_check": "joint_tariff_whole_question",
+        "context_regions_refined": [
+          {
+            "page": 32,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.526929
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_01R_Q11_U02",

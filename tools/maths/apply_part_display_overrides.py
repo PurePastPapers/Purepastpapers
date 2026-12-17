@@ -94,6 +94,10 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     question['part_label'] = entry['part_label']
                     pv['original_parts'] = entry['original_parts']
                 if 'source_regions' in entry:
+                    if pv['source_regions'] != entry['source_regions']:
+                        # Pixel dimensions from an earlier answer-space trim
+                        # describe its individual slices, not this PDF crop.
+                        pv.pop('source_region_page_pixels', None)
                     pv['source_regions'] = entry['source_regions']
                     own_name = question['content']['question_image_url'].rsplit('/', 1)[-1]
                     question['content']['question_image_url'] = render(own_name, entry['source_regions'], renderer, offset)

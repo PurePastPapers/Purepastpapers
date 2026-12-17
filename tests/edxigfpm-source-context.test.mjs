@@ -4,6 +4,35 @@ import { test } from 'node:test';
 import { linkedPartBody, questionBody } from '../js/ui/question-view.js';
 
 const pack = JSON.parse(readFileSync(new URL('../data/packs/edxigfpm/EDX_4PM1_2021_NOVEMBER_02.json', import.meta.url)));
+function questions(paper, number) {
+  const path = '../data/packs/edxigfpm/EDX_4PM1_' + paper + '.json';
+  return JSON.parse(readFileSync(new URL(path, import.meta.url))).questions.filter(q => q.question_number === number);
+}
+
+test('a shared tariff covers both roman numerals, including the earlier task in the scored crop', () => {
+  const [asymptotes, , sketch, , tangent] = questions('2025_JUNE_02', '10');
+  assert.equal(asymptotes.part_label, '(a)(i)–(ii)');
+  assert.equal(asymptotes.marks, 2);
+  const [region] = asymptotes.provenance.source_regions;
+  assert.ok(region.bbox[1] < .18 && region.bbox[3] > .24);
+  assert.ok(asymptotes.provenance.context_regions.at(-1).bbox[3] <= region.bbox[1]);
+  assert.deepEqual(sketch.provenance.source_regions.map(r => r.page), [26, 27]);
+  assert.deepEqual(tangent.provenance.source_regions.map(r => r.page), [26]);
+  const curve = questions('2020_NOVEMBER_02', '9').at(-1);
+  assert.equal(curve.part_label, '(d)(i)–(iii)');
+  assert.equal(curve.marks, 5);
+});
+
+test('the facing grid and its negative tick remain with the plot needed for the next estimate', () => {
+  const [, plot, estimate] = questions('2025_JUNE_01R', '7');
+  const grid = plot.provenance.source_regions.at(-1);
+  assert.equal(grid.page, 15);
+  assert.ok(grid.bbox[3] > .86);
+  assert.deepEqual(estimate.depends_on_question_ids, [plot.question_id]);
+  const [table, first, second] = questions('2022_JUNE_01', '6');
+  assert.deepEqual(first.depends_on_question_ids, [table.question_id]);
+  assert.deepEqual(second.depends_on_question_ids, [table.question_id]);
+});
 const part = pack.questions.find(q => q.question_id === 'EDX_4PM1_2021_NOVEMBER_02_Q09_U04');
 test('the pyramid height part provides the printed length in standalone and linked views', t => {
   globalThis.document = { createElement: () => ({ innerHTML: '', content: { childNodes: [] } }) };

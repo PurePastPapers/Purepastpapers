@@ -735,6 +735,15 @@
               0.958003,
               0.282693
             ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.53
+            ]
           }
         ],
         "original_parts": [
@@ -795,7 +804,9 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
       "part_label": "(b)"
     },
@@ -1009,9 +1020,14 @@
             953,
             1348
           ]
-        ]
+        ],
+        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_NOVEMBER_02_Q04_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_NOVEMBER_02_Q05_U01",
@@ -2393,13 +2409,14 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.436298,
+              0.407815,
               0.958003,
               0.480553
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -2418,18 +2435,32 @@
           {
             "page": 20,
             "bbox": [
-              0.041997,
-              0.407815,
-              0.958003,
-              0.436298
+              0.042,
+              0.053,
+              0.958,
+              0.407815
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
-        "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "part_scheme_check": "joint_tariff_whole_question",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.407815
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2024_NOVEMBER_02_Q08_U02",
@@ -3261,6 +3292,7 @@
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -3287,9 +3319,11 @@
           }
         ],
         "context_includes_stem_image": "Q10_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2024_NOVEMBER_02_Q10_U02",
@@ -3368,6 +3402,7 @@
           }
         ],
         "original_parts": [
+          "(b)(i)",
           "(b)(ii)"
         ],
         "original_tariff_indices": [
@@ -3394,9 +3429,11 @@
         ],
         "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
-      "part_label": "(b)(ii)"
+      "part_label": "(b)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2024_NOVEMBER_02_Q10_U03",
@@ -3472,6 +3509,15 @@
               0.958003,
               0.407845
             ]
+          },
+          {
+            "page": 29,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.481
+            ]
           }
         ],
         "original_parts": [
@@ -3511,7 +3557,9 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
       "part_label": "(c)"
     },
@@ -3591,24 +3639,6 @@
               0.958027282,
               0.543026706
             ]
-          },
-          {
-            "page": 29,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.451038576
-            ]
-          },
-          {
-            "page": 29,
-            "bbox": [
-              0.041972718,
-              0.933234421,
-              0.958027282,
-              0.939169139
-            ]
           }
         ],
         "original_parts": [
@@ -3663,20 +3693,8 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "source_region_page_pixels": [
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ]
-        ]
+        "part_display_review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
       "part_label": "(d)"
     }

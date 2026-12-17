@@ -136,6 +136,7 @@
           }
         ],
         "original_parts": [
+          "(i)",
           "(ii)"
         ],
         "original_tariff_indices": [
@@ -157,9 +158,11 @@
             953,
             1348
           ]
-        ]
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
-      "part_label": "(ii)"
+      "part_label": "(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2020_NOVEMBER_02R_Q02_U01",
@@ -1196,6 +1199,15 @@
               0.958003,
               0.294756
             ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.596
+            ]
           }
         ],
         "original_parts": [
@@ -1244,7 +1256,9 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
       "part_label": "(b)"
     },
@@ -1569,9 +1583,14 @@
             953,
             1348
           ]
-        ]
+        ],
+        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_NOVEMBER_02R_Q04_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_NOVEMBER_02R_Q05_U01",

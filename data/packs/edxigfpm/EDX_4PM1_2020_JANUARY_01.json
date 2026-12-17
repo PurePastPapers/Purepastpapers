@@ -134,13 +134,14 @@
             "page": 3,
             "bbox": [
               0.041997,
-              0.239981,
+              0.211502,
               0.958003,
               0.284234
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -158,18 +159,32 @@
           {
             "page": 3,
             "bbox": [
-              0.041997,
-              0.211502,
-              0.958003,
-              0.239981
+              0.042,
+              0.053,
+              0.958,
+              0.211502
             ]
           }
         ],
-        "context_includes_stem_image": "Q01_stem.webp",
-        "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "part_scheme_check": "joint_tariff_whole_question",
+        "context_regions_refined": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.211502
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "cf663ba5c0177bb07782aab3749cab0a1fd05d489614b08530de4e5f5200782e"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_01_Q01_U02",
@@ -2733,6 +2748,7 @@
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -2749,9 +2765,11 @@
         "context_regions": [],
         "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [],
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "cf663ba5c0177bb07782aab3749cab0a1fd05d489614b08530de4e5f5200782e"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_01_Q10_U02",

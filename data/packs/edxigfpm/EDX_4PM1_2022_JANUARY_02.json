@@ -1743,13 +1743,14 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.285403,
+              0.228446,
               0.958003,
               0.326093
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -1768,17 +1769,31 @@
           {
             "page": 20,
             "bbox": [
-              0.041997,
-              0.228446,
-              0.958003,
-              0.285403
+              0.042,
+              0.053,
+              0.958,
+              0.228446
             ]
           }
         ],
-        "context_includes_stem_image": "Q07_stem.webp",
-        "context_reasons": []
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.228446
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_02_Q07_U02",
@@ -1981,6 +1996,15 @@
               0.958003,
               0.3199
             ]
+          },
+          {
+            "page": 25,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.721
+            ]
           }
         ],
         "original_parts": [
@@ -1998,7 +2022,9 @@
         "prerequisite_statements": [],
         "context_basis": "grouped_dependency",
         "qualification_code": "4PM1",
-        "part_display": "refined"
+        "part_display": "refined",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
       },
       "part_label": "(a) + (b)"
     },
@@ -2305,9 +2331,14 @@
             953,
             1348
           ]
-        ]
+        ],
+        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JANUARY_02_Q08_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_02_Q09_U01",
@@ -2739,13 +2770,14 @@
             "page": 32,
             "bbox": [
               0.041997,
-              0.176705,
+              0.119747,
               0.958003,
               0.218577
             ]
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -2763,17 +2795,31 @@
           {
             "page": 32,
             "bbox": [
-              0.041997,
-              0.119747,
-              0.958003,
-              0.176705
+              0.042,
+              0.053,
+              0.958,
+              0.119747
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
-        "context_reasons": []
+        "context_reasons": [
+          "Printed information before this part"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 32,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.119747
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_02_Q10_U02",
@@ -2969,6 +3015,15 @@
               0.958003,
               0.325437
             ]
+          },
+          {
+            "page": 33,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.553
+            ]
           }
         ],
         "original_parts": [
@@ -3008,7 +3063,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
       },
       "part_label": "(c)"
     },
@@ -3083,13 +3140,14 @@
             "page": 32,
             "bbox": [
               0.041997,
-              0.468688,
+              0.323916,
               0.958003,
               0.51056
             ]
           }
         ],
         "original_parts": [
+          "(d)(i)",
           "(d)(ii)"
         ],
         "original_tariff_indices": [
@@ -3104,24 +3162,35 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The line with equation y = x + k is the tangent to C at the point P 1 The line with equation y = x + k is the tangent to C at the point Q 2 Given that the x coordinate of P is greater than the x coordinate of Q",
         "context_regions": [
           {
             "page": 32,
             "bbox": [
-              0.041997,
-              0.323916,
-              0.958003,
-              0.468688
+              0.042,
+              0.053,
+              0.958,
+              0.119747
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
-        ]
+          "Printed information before this part"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 32,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.119747
+            ]
+          }
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
       },
-      "part_label": "(d)(ii)"
+      "part_label": "(d)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_02_Q10_U05",
@@ -3193,46 +3262,10 @@
           {
             "page": 32,
             "bbox": [
-              0.041972718,
-              0.568249258,
-              0.958027282,
-              0.610534125
-            ]
-          },
-          {
-            "page": 33,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.544510386
-            ]
-          },
-          {
-            "page": 33,
-            "bbox": [
-              0.041972718,
-              0.892433234,
-              0.958027282,
-              0.935459941
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.583827893
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.041972718,
-              0.931750742,
-              0.958027282,
-              0.93768546
+              0.032,
+              0.511,
+              0.968,
+              0.61
             ]
           }
         ],
@@ -3256,92 +3289,24 @@
           {
             "page": 32,
             "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.119436202
-            ]
-          },
-          {
-            "page": 33,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.544510386
-            ]
-          },
-          {
-            "page": 33,
-            "bbox": [
-              0.041972718,
-              0.892433234,
-              0.958027282,
-              0.935459941
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.583827893
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.041972718,
-              0.931750742,
-              0.958027282,
-              0.93768546
+              0.032,
+              0.053,
+              0.968,
+              0.119
             ]
           },
           {
             "page": 32,
             "bbox": [
-              0.041972718,
-              0.324183976,
-              0.958027282,
-              0.511127596
-            ]
-          },
-          {
-            "page": 32,
-            "bbox": [
-              0.041972718,
-              0.511127596,
-              0.958027282,
-              0.568249258
+              0.032,
+              0.324,
+              0.968,
+              0.408
             ]
           }
         ],
         "context_reasons": [
-          "Printed sketch axes preserved in the reviewed context",
-          "Original tangent definitions and part (d) reference restored from page 32"
-        ],
-        "source_region_page_pixels": [
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ]
+          "Curve and tangent equations"
         ],
         "context_source_region_page_pixels": [
           [
@@ -3372,9 +3337,34 @@
             953,
             1348
           ]
-        ]
+        ],
+        "context_regions_refined": [
+          {
+            "page": 32,
+            "bbox": [
+              0.032,
+              0.053,
+              0.968,
+              0.119
+            ]
+          },
+          {
+            "page": 32,
+            "bbox": [
+              0.032,
+              0.324,
+              0.968,
+              0.408
+            ]
+          }
+        ],
+        "part_display_review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
       },
-      "part_label": "(e)(i)–(ii)"
+      "part_label": "(e)(i)–(ii)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JANUARY_02_Q10_U04"
+      ]
     }
   ],
   "build_signature": "544ec89604992b3cd74649c57a0f3f5d49ce5112de4a807e1504bf44cfc910b5"

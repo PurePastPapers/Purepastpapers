@@ -1226,6 +1226,15 @@
               0.958003,
               0.274166
             ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.071,
+              0.078,
+              0.935,
+              0.721
+            ]
           }
         ],
         "original_parts": [
@@ -1284,8 +1293,8 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives.",
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
         "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2"
       },
       "part_label": "(a) + (b)"
@@ -1454,11 +1463,14 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
         "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JUNE_01_Q06_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2022_JUNE_01_Q06_U03",
@@ -1658,11 +1670,14 @@
             1348
           ]
         ],
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
         "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JUNE_01_Q06_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2022_JUNE_01_Q07_U01",
@@ -3026,6 +3041,7 @@
           }
         ],
         "original_parts": [
+          "(a)(i)",
           "(a)(ii)"
         ],
         "original_tariff_indices": [
@@ -3040,9 +3056,11 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "scheme_only",
-        "part_scheme_check": "joint_tariff_whole_question"
+        "part_scheme_check": "joint_tariff_whole_question",
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(i)–(ii)"
     },
     {
       "question_id": "EDX_4PM1_2022_JUNE_01_Q10_U02",
@@ -3125,7 +3143,7 @@
               0.041997,
               0.536817480203756,
               0.958003,
-              0.6119299504269858
+              0.601
             ]
           }
         ],
@@ -3163,7 +3181,9 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "End part (b) after its six marks, before the area ratio for (c).",
+        "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2"
       },
       "part_label": "(b)"
     },
