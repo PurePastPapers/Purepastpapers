@@ -1,5 +1,5 @@
 import { sanitizeHtml } from '../core/dom.js';
-import { isPaperMaterial, isReferenceSheet, isReviewResource, leadInStems, linkedPartStem, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
+import { isPaperMaterial, isReferenceSheet, isReviewResource, leadInStems, linkedPartStem, paperReferenceSheets, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
 import { invalidateSourceImageBytes, sourceImageBytes } from '../data/source-images.js?v=20261211-pdflines';
 import { displayedPartLabel } from './test-snapshot.js?v=20261211-pdflines';
 import { decodePdfImage } from './test-pdf-render.js?v=20261211-pdflines';
@@ -235,7 +235,7 @@ async function appendBooklets(blocks, question, paper, reference, missing, asset
       }
     }
   }
-  for (const material of paper?.assessment_resources || []) {
+  for (const material of [...paper?.assessment_resources || [], ...paperReferenceSheets(paper)]) {
     const { url, label } = material;
     if ((!isReferenceSheet(material) && !isPaperMaterial(material)) || !isOfficialUrl(url) || seen.has(url)) continue;
     seen.add(url);
@@ -244,7 +244,6 @@ async function appendBooklets(blocks, question, paper, reference, missing, asset
   for (const [url, label] of [
     [paper?.insert_pdf_url, 'Official insert'],
     [paper?.resource_booklet_pdf_url, 'Official resource booklet'],
-    [paper?.data_sheet_url, 'Official data sheet'],
   ]) {
     if (!isOfficialUrl(url) || seen.has(url)) continue;
     seen.add(url);

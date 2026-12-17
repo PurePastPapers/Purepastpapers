@@ -1,4 +1,4 @@
-import { isPaperMaterial, isReferenceSheet, isReviewResource } from '../engine/question-resources.js';
+import { isPaperMaterial, isReferenceSheet, isReviewResource, paperReferenceSheets, pearsonTables, usesPearsonTables } from '../engine/question-resources.js';
 import { html, isSafeUrl } from '../core/dom.js';
 import { isAqaFurtherMathsPaper3Option } from '../engine/paper-choice.js';
 
@@ -38,17 +38,6 @@ const fmfb16 = {
   label: 'Formulae booklet (FMFB16)',
 };
 
-// Pearson booklet P54458A covers both UK qualifications at AS and A level.
-const pearsonTables = {
-  url: 'https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf',
-  label: 'Mathematical formulae and statistical tables (PDF)',
-};
-
-function usesPearsonTables(paper) {
-  return (paper?.subject_id === 'EDX_ALEVEL_MATH_9MA0' && /^[89]MA0$/.test(paper.spec_code))
-    || (paper?.subject_id === 'EDX_ALEVEL_FMATH_9FM0' && /^[89]FM0$/.test(paper.spec_code));
-}
-
 // Combined papers put this in Section B. Standalone Mechanics papers put it on the cover.
 function edexcelMechanicsNote(papers) {
   const mechanics = papers.some(paper => paper?.subject_id === 'EDX_ALEVEL_MATH_9MA0'
@@ -60,9 +49,19 @@ function edexcelMechanicsNote(papers) {
 export function practiceFormulaeLinks(papers, { marking = false } = {}) {
   const includeTables = papers.some(usesPearsonTables);
   if (marking && !includeTables) return '';
-  const resources = papers.flatMap(paper =>
-    (paper?.assessment_resources || []).filter(resource => !isSynergyPaper4(paper) && isReferenceSheet(resource)));
-  if (includeTables) resources.unshift(pearsonTables);
+  const unique = new Map();
+  const labels = new Set(), repeated = new Set();
+  for (const paper of papers) {
+    if (isSynergyPaper4(paper)) continue;
+    for (const entry of paperReferenceSheets(paper)) {
+      if (unique.has(entry.url)) continue;
+      unique.set(entry.url,{entry,title:paper.title});
+      if (labels.has(entry.label)) repeated.add(entry.label);
+      labels.add(entry.label);
+    }
+  }
+  const resources = [...unique.values()].map(({entry,title}) =>
+    title && repeated.has(entry.label) ? {...entry,label:`${entry.label} · ${title}`} : entry);
   if (papers.some(isAqaFurtherMathsPaper3Option)) resources.unshift(fmfb16);
   const links = renderResourceLinks(resources, { className: 'btn btn--sm' });
   return links.length ? html`<div class="row row--tight">${links}${edexcelMechanicsNote(papers)}</div>` : '';
@@ -76,7 +75,7 @@ export function assessmentResourceLinks(paper, { review = false, className = 'bt
     resources.push(
       { url: paper?.insert_pdf_url, label: 'Official insert (PDF)' },
       { url: paper?.resource_booklet_pdf_url, label: 'Official resource booklet (PDF)' },
-      { url: paper?.data_sheet_url, label: 'Official data sheet (PDF)' },
+      ...paperReferenceSheets(paper),
     );
   }
   const links = renderResourceLinks(resources, { className, paper });
@@ -93,7 +92,7 @@ function renderResourceLinks(resources, { className, paper }) {
     return true;
   }).map(({ kind, label, url }) => {
     const formulae = url === fmfb16.url ? ' btn--fmfb16' : '';
-    const wrapLabel = url === pearsonTables.url || kind === 'question_archive' || kind === 'science_sheet' || (kind === 'insert' && isSynergyPaper4(paper)) ? ' btn--wrap-label' : '';
+    const wrapLabel = url === pearsonTables.url || kind === 'question_archive' || isReferenceSheet({kind}) || (kind === 'insert' && isSynergyPaper4(paper)) ? ' btn--wrap-label' : '';
     return html`<a class="${className}${formulae}${wrapLabel}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
   });
 }

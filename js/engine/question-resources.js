@@ -1,3 +1,5 @@
+import { printedReferences } from './printed-references.js';
+
 export function officialResourceUrl(value) {
   try {
     return new URL(value).protocol === 'https:' ? value : null;
@@ -13,12 +15,54 @@ export function isReviewResource(resource) {
     || /^Official examiner report \(whole paper\)$/i.test(resource?.label || '');
 }
 
-const sheets = new Set(['formulae_sheet', 'science_sheet', 'equations_sheet', 'periodic_table', 'data_booklet']);
+const sheets = new Set(['formulae_sheet', 'formula_sheet', 'science_sheet', 'data_sheet', 'equations_sheet',
+  'equation_sheet', 'periodic_table', 'data_booklet']);
 const materials = new Set(['source_booklet', 'resource_booklet', 'answer_booklet', 'reading_insert',
   'insert', 'erratum', 'preliminary_material', 'candidate_material', 'reference']);
 
 export const isReferenceSheet = resource => sheets.has(resource?.kind);
 export const isPaperMaterial = resource => materials.has(resource?.kind);
+
+// Pearson booklet P54458A covers both UK qualifications at AS and A level.
+export const pearsonTables = {
+  kind: 'formulae_sheet',
+  url: 'https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf',
+  label: 'Mathematical formulae and statistical tables (PDF)',
+};
+
+export function usesPearsonTables(paper) {
+  return (paper?.subject_id === 'EDX_ALEVEL_MATH_9MA0' && /^[89]MA0$/.test(paper.spec_code))
+    || (paper?.subject_id === 'EDX_ALEVEL_FMATH_9FM0' && /^[89]FM0$/.test(paper.spec_code));
+}
+
+const references = new Map();
+for (const [kind, label, target, page, ids] of printedReferences) {
+  for (const id of ids.split(' ')) references.set(id, {kind, label, target, page});
+}
+
+// A legacy paper can store its data sheet outside assessment_resources. Prefer
+// that edition, then use only a reviewed binding for this exact sitting.
+export function paperReferenceSheets(paper) {
+  if (!paper) return [];
+  const entries = (paper.assessment_resources || []).filter(isReferenceSheet);
+  if (usesPearsonTables(paper)) {
+    const index = entries.findIndex(entry => entry.url === pearsonTables.url);
+    if (index >= 0) entries.splice(index, 1);
+    entries.unshift(pearsonTables);
+  }
+  if (paper.data_sheet_url && !entries.some(e=>e.url === paper.data_sheet_url)) {
+    entries.push({kind:'data_sheet', label:'Official data sheet (PDF)', url:paper.data_sheet_url});
+  }
+  if (entries.length || paper.is_sample || paper.paper_type !== 'real_past_paper') return entries;
+  const match = references.get(paper.paper_id);
+  if (!match) return [];
+  const {kind, label, target, page} = match;
+  const embedded = !target.startsWith('https://');
+  const source = embedded ? paper.full_paper_pdf_url?.split('#')[0] : target;
+  if (!officialResourceUrl(source) || (embedded && !source.endsWith('/'+target))) return [];
+  return [{kind, label:page ? `${label} (PDF page ${page})` : `${label} (PDF)`,
+    url:page ? `${source}#page=${page}` : source}];
+}
 
 export function questionResourceUrl(resource) {
   if (isReviewResource(resource)) return null;
