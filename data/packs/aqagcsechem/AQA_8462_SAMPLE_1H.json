@@ -29,14 +29,20 @@
         "AQA_8462_SAMPLE_1H_Q01_4",
         "AQA_8462_SAMPLE_1H_Q01_5",
         "AQA_8462_SAMPLE_1H_Q01_6",
+        "AQA_8462_SAMPLE_1H_Q02_1",
+        "AQA_8462_SAMPLE_1H_Q02_2",
         "AQA_8462_SAMPLE_1H_Q02_3",
         "AQA_8462_SAMPLE_1H_Q03_1",
         "AQA_8462_SAMPLE_1H_Q03_2",
+        "AQA_8462_SAMPLE_1H_Q03_3",
+        "AQA_8462_SAMPLE_1H_Q03_4",
         "AQA_8462_SAMPLE_1H_Q03_5",
         "AQA_8462_SAMPLE_1H_Q03_6",
         "AQA_8462_SAMPLE_1H_Q04_1",
         "AQA_8462_SAMPLE_1H_Q04_2",
         "AQA_8462_SAMPLE_1H_Q04_3",
+        "AQA_8462_SAMPLE_1H_Q04_4",
+        "AQA_8462_SAMPLE_1H_Q04_5",
         "AQA_8462_SAMPLE_1H_Q05_1",
         "AQA_8462_SAMPLE_1H_Q05_2",
         "AQA_8462_SAMPLE_1H_Q05_3",
@@ -75,8 +81,8 @@
           "url": "https://www.aqa.org.uk/files/resources.science.AQA-8462-8464-8465-INS-PT_PDF/b145e63e045766eb4fd00ea2bc0006bbc8928b83.pdf"
         }
       ],
-      "available_marks": 89,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -729,6 +735,200 @@
       "series": "Sample",
       "tier": "Higher",
       "paper_id": "AQA_8462_SAMPLE_1H",
+      "question_id": "AQA_8462_SAMPLE_1H_Q02_1",
+      "parent_question_id": "AQA_8462_SAMPLE_1H_Q02",
+      "question_number": "2",
+      "part_label": "02.1",
+      "component": "1H",
+      "marks": 3,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.1.1.4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Relative electrical charges of subatomic particles",
+      "scheme_scope": "part",
+      "scheme_question_number": "02.1",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/STEM_47c0cf6fd50caa6f41e1.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q02_1_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q02_1_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "02.1"
+        ],
+        "printed_tariffs": [
+          3
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=5",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf#page=7",
+        "question_source_sha256": "0a3423f2096b769a50ff3d2dde6e033d7d6c01b5fb78149ad51a3eeced0945d5",
+        "scheme_source_sha256": "778351c0bdf5896e34dfeed6f6884a06df381ddc0f09afc6e3da5ecbbb71c0dd",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.126569,
+              0.958,
+              0.324
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.033888,
+              0.170335,
+              0.890724,
+              0.294459
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.074,
+              0.958,
+              0.128
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1.1.4"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": null,
+      "series": "Sample",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_SAMPLE_1H",
+      "question_id": "AQA_8462_SAMPLE_1H_Q02_2",
+      "parent_question_id": "AQA_8462_SAMPLE_1H_Q02",
+      "question_number": "2",
+      "part_label": "02.2",
+      "component": "1H",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.1.2.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "The periodic table",
+      "scheme_scope": "part",
+      "scheme_question_number": "02.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/STEM_47c0cf6fd50caa6f41e1.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q02_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q02_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "02.2"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=5",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf#page=7",
+        "question_source_sha256": "0a3423f2096b769a50ff3d2dde6e033d7d6c01b5fb78149ad51a3eeced0945d5",
+        "scheme_source_sha256": "778351c0bdf5896e34dfeed6f6884a06df381ddc0f09afc6e3da5ecbbb71c0dd",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.365309,
+              0.958,
+              0.493
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.033888,
+              0.29847,
+              0.890724,
+              0.362588
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.074,
+              0.958,
+              0.128
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1.2.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": null,
+      "series": "Sample",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_SAMPLE_1H",
       "question_id": "AQA_8462_SAMPLE_1H_Q02_3",
       "parent_question_id": "AQA_8462_SAMPLE_1H_Q02",
       "question_number": "2",
@@ -1022,6 +1222,191 @@
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1",
         "context_repair": "2026-12-07 lead-in/figure restored"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": null,
+      "series": "Sample",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_SAMPLE_1H",
+      "question_id": "AQA_8462_SAMPLE_1H_Q03_3",
+      "parent_question_id": "AQA_8462_SAMPLE_1H_Q03",
+      "question_number": "3",
+      "part_label": "03.3",
+      "component": "1H",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.2.1.4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Covalent bonding",
+      "scheme_scope": "part",
+      "scheme_question_number": "03.3",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=9",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/STEM_726d30d001b4f814d34e.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q03_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q03_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "03.3"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=9",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf#page=9",
+        "question_source_sha256": "0a3423f2096b769a50ff3d2dde6e033d7d6c01b5fb78149ad51a3eeced0945d5",
+        "scheme_source_sha256": "778351c0bdf5896e34dfeed6f6884a06df381ddc0f09afc6e3da5ecbbb71c0dd",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.06,
+              0.092077,
+              0.958,
+              0.459
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.033888,
+              0.476493,
+              0.890724,
+              0.600617
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.097208,
+              0.958,
+              0.311234
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2.1.4"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": null,
+      "series": "Sample",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_SAMPLE_1H",
+      "question_id": "AQA_8462_SAMPLE_1H_Q03_4",
+      "parent_question_id": "AQA_8462_SAMPLE_1H_Q03",
+      "question_number": "3",
+      "part_label": "03.4",
+      "component": "1H",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.2.1.4",
+        "AQA_GCSE_CHEM_4.3.1.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Covalent bonding",
+      "scheme_scope": "part",
+      "scheme_question_number": "03.4",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=9",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q03_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q03_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "03.4"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=9",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf#page=9",
+        "question_source_sha256": "0a3423f2096b769a50ff3d2dde6e033d7d6c01b5fb78149ad51a3eeced0945d5",
+        "scheme_source_sha256": "778351c0bdf5896e34dfeed6f6884a06df381ddc0f09afc6e3da5ecbbb71c0dd",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.06,
+              0.494443,
+              0.958,
+              0.753882
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.033888,
+              0.604486,
+              0.890724,
+              0.758684
+            ]
+          }
+        ],
+        "context_regions": [],
+        "official_codes": [
+          "4.2.1.4",
+          "4.3.1.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {
@@ -1542,6 +1927,200 @@
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-stem-archive-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": null,
+      "series": "Sample",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_SAMPLE_1H",
+      "question_id": "AQA_8462_SAMPLE_1H_Q04_4",
+      "parent_question_id": "AQA_8462_SAMPLE_1H_Q04",
+      "question_number": "4",
+      "part_label": "04.4",
+      "component": "1H",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.1.1.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Mixtures",
+      "scheme_scope": "part",
+      "scheme_question_number": "04.4",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=13",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/STEM_5640913434714dcf26e2.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q04_4_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q04_4_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "04.4"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=13",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf#page=11",
+        "question_source_sha256": "0a3423f2096b769a50ff3d2dde6e033d7d6c01b5fb78149ad51a3eeced0945d5",
+        "scheme_source_sha256": "778351c0bdf5896e34dfeed6f6884a06df381ddc0f09afc6e3da5ecbbb71c0dd",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.443559,
+              0.958,
+              0.673703
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.033888,
+              0.468368,
+              0.890926,
+              0.547453
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.08,
+              0.958,
+              0.429
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1.1.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8462",
+      "spec_code": "8462",
+      "year": null,
+      "series": "Sample",
+      "tier": "Higher",
+      "paper_id": "AQA_8462_SAMPLE_1H",
+      "question_id": "AQA_8462_SAMPLE_1H_Q04_5",
+      "parent_question_id": "AQA_8462_SAMPLE_1H_Q04",
+      "question_number": "4",
+      "part_label": "04.5",
+      "component": "1H",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_CHEM_4.1.1.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Mixtures",
+      "scheme_scope": "part",
+      "scheme_question_number": "04.5",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=13",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/STEM_5640913434714dcf26e2.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q04_5_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsechem/AQA_8462_SAMPLE_1H/Q04_5_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8462",
+        "original_parts": [
+          "04.5"
+        ],
+        "printed_tariffs": [
+          1
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SQP_PDF/9c48dfca007bf534919f1b1c63a27621594771de.pdf#page=13",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.chemistry.AQA-84621H-SMS_PDF/deeec39d77611e029aa13a7bd880b39cca5cd7c9.pdf#page=11",
+        "question_source_sha256": "0a3423f2096b769a50ff3d2dde6e033d7d6c01b5fb78149ad51a3eeced0945d5",
+        "scheme_source_sha256": "778351c0bdf5896e34dfeed6f6884a06df381ddc0f09afc6e3da5ecbbb71c0dd",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.691706,
+              0.958,
+              0.83063
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.033888,
+              0.551464,
+              0.890926,
+              0.615583
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.08,
+              0.958,
+              0.429
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.1.1.2"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
       }
     },
     {

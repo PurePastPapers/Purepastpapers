@@ -33,6 +33,8 @@
         "AQA_8463_SAMPLE_1F_Q02_2",
         "AQA_8463_SAMPLE_1F_Q02_3",
         "AQA_8463_SAMPLE_1F_Q03_1",
+        "AQA_8463_SAMPLE_1F_Q03_2",
+        "AQA_8463_SAMPLE_1F_Q03_3",
         "AQA_8463_SAMPLE_1F_Q04_1",
         "AQA_8463_SAMPLE_1F_Q04_2",
         "AQA_8463_SAMPLE_1F_Q04_3",
@@ -85,8 +87,8 @@
           "url": "https://www.aqa.org.uk/files/resources.physics.AQA-8463-INS-ES_PDF/2fdd239204f31c513c8a41451f7ae1dee39e9885.pdf"
         }
       ],
-      "available_marks": 95,
-      "coverage_status": "partial"
+      "available_marks": 100,
+      "coverage_status": "complete"
     }
   ],
   "questions": [
@@ -1129,6 +1131,202 @@
         ],
         "official_codes": [
           "4.2.3.1"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8463_SAMPLE_1F",
+      "question_id": "AQA_8463_SAMPLE_1F_Q03_2",
+      "parent_question_id": "AQA_8463_SAMPLE_1F_Q03",
+      "question_number": "3",
+      "part_label": "03.2",
+      "component": "1F",
+      "marks": 3,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.2.1.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Current, resistance and potential difference",
+      "scheme_scope": "part",
+      "scheme_question_number": "03.2",
+      "depends_on_question_ids": [],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SQP-CR_PDF/6080675a29d3505fc787e6aa5764da1b2f06aeca.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SMS_PDF/23a5a69729cdeda7d22e635d404f1d7fd416d1d4.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_SAMPLE_1F/STEM_4331799f96c57795487f.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_SAMPLE_1F/Q03_2_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_SAMPLE_1F/Q03_2_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "03.2"
+        ],
+        "printed_tariffs": [
+          3
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SQP-CR_PDF/6080675a29d3505fc787e6aa5764da1b2f06aeca.pdf#page=7",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SMS_PDF/23a5a69729cdeda7d22e635d404f1d7fd416d1d4.pdf#page=8",
+        "question_source_sha256": "c8bae9aa22e03da39473674faab67ef3d236784790b35d1c7bf474ebd2e065cc",
+        "scheme_source_sha256": "4f597475a34783e87aec632ef0196b35f22e03bc3be5164ba2f85580c476db7f",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.514326,
+              0.958,
+              0.70762
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.056071,
+              0.264452,
+              0.915469,
+              0.440797
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.077224,
+              0.958,
+              0.290214
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2.1.3"
+        ],
+        "part_scheme_check": "printed_label_and_tariff_reconciled",
+        "extraction_version": "aqa-gcse-source-recovery-v1"
+      }
+    },
+    {
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "subject": "Physics (Triple / Separate Science)",
+      "level": "GCSE",
+      "board": "AQA",
+      "qualification_code": "8463",
+      "spec_code": "8463",
+      "year": null,
+      "series": "Sample",
+      "tier": "Foundation",
+      "paper_id": "AQA_8463_SAMPLE_1F",
+      "question_id": "AQA_8463_SAMPLE_1F_Q03_3",
+      "parent_question_id": "AQA_8463_SAMPLE_1F_Q03",
+      "question_number": "3",
+      "part_label": "03.3",
+      "component": "1F",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "include_in_custom_pool": true,
+      "source_type": "real_past_paper",
+      "subject_category": "STEM",
+      "primary_spec_points": [
+        "AQA_GCSE_PHYS_4.2.4.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Power",
+      "scheme_scope": "part",
+      "scheme_question_number": "03.3",
+      "depends_on_question_ids": [
+        "AQA_8463_SAMPLE_1F_Q03_2"
+      ],
+      "context": {
+        "full_question_pdf_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SQP-CR_PDF/6080675a29d3505fc787e6aa5764da1b2f06aeca.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SMS_PDF/23a5a69729cdeda7d22e635d404f1d7fd416d1d4.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqagcsephysics/AQA_8463_SAMPLE_1F/STEM_4331799f96c57795487f.webp"
+      },
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/aqagcsephysics/AQA_8463_SAMPLE_1F/Q03_3_printed.webp",
+        "mark_scheme_image_url": "assets/aqagcsephysics/AQA_8463_SAMPLE_1F/Q03_3_marking.webp"
+      },
+      "provenance": {
+        "review_status": "auto_reconciled",
+        "reviewer_type": "script",
+        "qualification_code": "8463",
+        "original_parts": [
+          "03.3"
+        ],
+        "printed_tariffs": [
+          2
+        ],
+        "question_source_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SQP-CR_PDF/6080675a29d3505fc787e6aa5764da1b2f06aeca.pdf#page=7",
+        "scheme_source_url": "https://www.aqa.org.uk/files/resources.physics.AQA-84631F-SMS_PDF/23a5a69729cdeda7d22e635d404f1d7fd416d1d4.pdf#page=8",
+        "question_source_sha256": "c8bae9aa22e03da39473674faab67ef3d236784790b35d1c7bf474ebd2e065cc",
+        "scheme_source_sha256": "4f597475a34783e87aec632ef0196b35f22e03bc3be5164ba2f85580c476db7f",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.722047,
+              0.958,
+              0.908551
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.056071,
+              0.447872,
+              0.915469,
+              0.59265
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.077224,
+              0.958,
+              0.290214
+            ]
+          }
+        ],
+        "official_codes": [
+          "4.2.4.1"
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
         "extraction_version": "aqa-gcse-source-recovery-v1"

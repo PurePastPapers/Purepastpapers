@@ -86,3 +86,20 @@ test('current spec references reach the actual Physics and gas volume cards', ()
   assert.ok(gas.primary_spec_points.some(id => id.endsWith('_4.3.5')));
   assert.ok(gas.primary_spec_points.some(id => id.endsWith('_4.9.1.1')));
 });
+
+test('split label glyphs do not lose parts, reuse answer areas or link an independent formula', () => {
+  const {papers:[paper],questions} = read('packs/aqagcsephysics/AQA_8463_SAMPLE_2F');
+  assert.equal(paper.available_marks, 100);
+  const get = label => questions.find(q => q.part_label === label);
+  const has = (label, page, position) => get(label).provenance.context_regions.some(r =>
+    r.page === page && r.bbox[1] < position && r.bbox[3] > position);
+  assert.ok(has('12.3', 31, .26) && has('12.3', 32, .31));
+  assert.deepEqual(get('12.4').depends_on_question_ids,[get('12.3').question_id]);
+  assert.deepEqual(get('09.6').depends_on_question_ids, []);
+  assert.ok(has('09.6', 23, .108) && has('09.6',23,.49));
+  assert.ok(get('09.2').provenance.source_regions[0].bbox[3] > .89);
+  for (const label of ['10.5','10.6']) {
+    assert.deepEqual(get(label).depends_on_question_ids, [get('10.3').question_id]);
+    assert.ok(has(label, 25, .09));
+  }
+});
