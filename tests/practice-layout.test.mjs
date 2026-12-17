@@ -449,33 +449,37 @@ test('Enlarge on a phone: opens zoomed in, and the magnifying glasses zoom in an
   await page.close();
 });
 
-test('Marks: a coloured slider for questions over 1 mark', { skip }, async () => {
+test('Marks: one coloured button per mark up to 10, a slider above', { skip }, async () => {
   const { page, errors } = await demoPage({ width: 1366, height: 900 });
   const small = page.locator('article[data-card]').filter({ has: page.locator('.marks-pill', { hasText: /^3 marks$/ }) }).first();
   await small.locator('[data-scheme]').click();
   const picker = small.locator('[data-markpick]');
   await picker.waitFor();
-  assert.equal(await picker.locator('[data-pick]').count(), 0, 'no buttons above 1 mark');
-  const range = picker.locator('[data-pick-range]');
-  await range.fill('1');
+  assert.equal(await picker.locator('[data-pick]').count(), 4, 'buttons 0 to 3');
+  assert.equal(await picker.locator('[data-pick-range]').count(), 0, 'no slider up to 10 marks');
+  await picker.locator('[data-pick="1"]').click();
   assert.equal(await picker.getAttribute('data-rag'), 'red');      // 1/3 = 33%
-  await range.fill('2');
+  await picker.locator('[data-pick="2"]').click();
   assert.equal(await picker.getAttribute('data-rag'), 'amber');    // 2/3 = 67%
-  await range.fill('3');
+  await picker.locator('[data-pick="3"]').click();
   assert.equal(await picker.getAttribute('data-rag'), 'green');    // 3/3 = 100%
+  assert.match(await picker.locator('[data-pick-value]').textContent(), /3 \/ 3/);
   assert.equal(await picker.locator('input[type="hidden"]').inputValue(), '3');
   await page.locator('.qcard [data-scheme][aria-expanded="true"]').first().click();
 
+  // The demo physics bank has no single question over 10 marks; Psychology has 16-markers.
+  await page.goto(`${BASE}#/practice?subject=AQA_ALEVEL_PSYCH_7182&mode=individual`);
+  await page.waitForSelector('.fbar .fpop');
   await page.locator('[data-section="fpop-marks"] > summary').click();
-  await page.locator('[data-filter="markMin"]').fill('7');
+  await page.locator('[data-filter="markMin"]').fill('11');
   await page.locator('[data-filter="markMin"]').press('Tab');
   await page.keyboard.press('Escape');
-  const big = page.locator('article[data-card]').filter({ has: page.locator('.marks-pill', { hasText: /^(\d{2}|[7-9]) marks$/ }) }).first();
+  const big = page.locator('article[data-card]').filter({ has: page.locator('.marks-pill', { hasText: /^(1[1-9]|[2-9]\d) marks$/ }) }).first();
   await big.locator('[data-scheme]').click();
   const slider = big.locator('.markpick--slider');
   await slider.waitFor();
   const max = Number(await slider.getAttribute('data-max'));
-  assert.ok(max >= 7);
+  assert.ok(max > 10);
   await slider.locator('[data-pick-range]').fill('5');
   assert.equal(await slider.locator('input[type="hidden"]').inputValue(), '5');
   await slider.locator('[data-nudge="1"]').click();

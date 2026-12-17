@@ -1552,7 +1552,7 @@ input[type='radio'] {
   .tape--r, .tape--br { right: 12px; }
 }
 
-/* ── Mark picker (js/ui/mark-picker.js): buttons for 1-6 marks, a slider for 7+ ── */
+/* ── Mark picker (js/ui/mark-picker.js): one button per mark up to 10 marks, a slider for 11+ ── */
 .markpick {
   display: flex;
   flex-direction: column;
@@ -1764,6 +1764,18 @@ input[type='radio'] {
   0%, 100% { transform: translateX(0); }
   30% { transform: translateX(-3px); }
   65% { transform: translateX(3px); }
+}
+/* Phones: buttons share the row width, at most 6 a row (0-5 then 6-10), not three ragged rows. */
+@media (max-width: 640px) {
+  .markpick__buttons {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 6), minmax(0, 56px));
+    gap: 6px;
+  }
+  .markpick__btn {
+    width: auto;
+    height: 44px;
+  }
 }
 @media (max-width: 640px) {
   .markpick__ticks .is-minor {

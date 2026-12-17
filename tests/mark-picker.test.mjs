@@ -16,8 +16,8 @@ test('score colour: green 70% and over, yellow 50 to 69%, red under 50%', () => 
   assert.equal(bandFor(8, 15), 'amber');    // 53.3%
 });
 
-test('one-mark questions keep two buttons; everything larger is a slider', () => {
-  assert.equal(BUTTON_LIMIT, 1);
+test('up to 10 marks gets one button per mark; bigger questions get the slider', () => {
+  assert.equal(BUTTON_LIMIT, 10);
   assert.equal(bandFor(1, 1), 'green');
   assert.equal(bandFor(0, 1), 'red');
   assert.equal(bandFor(Number.NaN, 5), 'none');

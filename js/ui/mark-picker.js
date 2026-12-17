@@ -1,7 +1,7 @@
 // The "what marks did you get" control used when you mark your own answer.
-//   1 mark   → two buttons (0 and 1).
-//   2+ marks → a slider with − / + buttons and a large readout.
-// The slider is coloured by score: green 70% and over, yellow 50 to 69%, red under 50%,
+//   up to 10 marks → one button per mark (0 to N).
+//   11+ marks      → a slider with − / + buttons.
+// Both show a large "n / N" readout. The picked button and the slider are coloured by score: green 70% and over, yellow 50 to 69%, red under 50%,
 // with a short pop when the value changes (motion is off for prefers-reduced-motion).
 // Either way the chosen value lives in a hidden input carrying the caller's data attribute
 // (data-mark or data-marks). The picker fires 'input' and 'change' on that hidden input,
@@ -11,7 +11,7 @@ import { $, $$, html, on } from '../core/dom.js';
 import { icon } from './icons.js';
 import { ragFor } from '../engine/analytics.js';
 
-export const BUTTON_LIMIT = 1;
+export const BUTTON_LIMIT = 10;
 /** Score bands for the colour: share of the marks available. */
 export const BANDS = { green: 70, amber: 50 };
 export const bandFor = (value, max) => (max > 0 && Number.isFinite(value) ? ragFor((value / max) * 100, BANDS) : 'none');
@@ -34,8 +34,12 @@ function ticks(max) {
 export function markPicker({ id, max, value = '', attr = 'mark', label, automaticCredit = false, labelId = `mp-${id}` }) {
   const set = value !== '' && value != null && !Number.isNaN(Number(value));
   const current = set ? Math.min(max, Math.max(0, Math.round(Number(value)))) : null;
-  // The slider's readout already says "out of N", so its label stays short.
-  const heading = label ?? (max <= BUTTON_LIMIT ? `Marks awarded out of ${max}` : 'Marks awarded');
+  // The readout already says "out of N", so the label stays short.
+  const heading = label ?? 'Marks awarded';
+  const head = (hint) => html`<div class="markpick__head">
+      <span class="field__label" id="${labelId}">${heading}</span>
+      <output class="markpick__value" data-pick-value aria-live="polite">${set ? html`<b>${current}</b><span> / ${max}</span>` : html`<span class="markpick__hint">${hint}</span>`}</output>
+    </div>`;
   const hidden = html`<input type="hidden" data-${attr}="${id}" value="${set ? current : ''}" />`;
 
   if (automaticCredit) {
@@ -50,10 +54,10 @@ export function markPicker({ id, max, value = '', attr = 'mark', label, automati
   }
 
   if (max <= BUTTON_LIMIT) {
-    return html`<div class="markpick markpick--buttons" data-markpick data-max="${max}" data-rag="${set ? bandFor(current, max) : 'none'}">
-      <span class="field__label" id="${labelId}">${heading}</span>
+    return html`<div class="markpick markpick--buttons ${set ? '' : 'is-unset'}" data-markpick data-max="${max}" data-rag="${set ? bandFor(current, max) : 'none'}">
+      ${head('Tap your mark')}
       ${hidden}
-      <div class="markpick__buttons" role="radiogroup" aria-labelledby="${labelId}">
+      <div class="markpick__buttons" style="--cols:${Math.min(max + 1, 6)}" role="radiogroup" aria-labelledby="${labelId}">
         ${Array.from({ length: max + 1 }, (_, n) => html`<button type="button" class="markpick__btn" role="radio" aria-checked="${current === n}" data-pick="${n}" aria-label="${n} out of ${max}">${n}</button>`)}
       </div>
     </div>`;
@@ -61,10 +65,7 @@ export function markPicker({ id, max, value = '', attr = 'mark', label, automati
 
   const fill = set ? (current / max) * 100 : 0;
   return html`<div class="markpick markpick--slider ${set ? '' : 'is-unset'}" data-markpick data-max="${max}" data-rag="${set ? bandFor(current, max) : 'none'}" style="--fill:${fill}%">
-    <div class="markpick__head">
-      <span class="field__label" id="${labelId}">${heading}</span>
-      <output class="markpick__value" data-pick-value aria-live="polite">${set ? html`<b>${current}</b><span> / ${max}</span>` : html`<span class="markpick__hint">Slide to your mark</span>`}</output>
-    </div>
+    ${head('Slide to your mark')}
     ${hidden}
     <div class="markpick__track">
       <button type="button" class="btn btn--icon btn--sm" data-nudge="-1" aria-label="One mark fewer">${icon('minus', { size: 16 })}</button>
@@ -89,15 +90,16 @@ function apply(picker, raw) {
   const range = $('[data-pick-range]', picker);
   if (range) {
     range.value = String(value);
-    const changed = hidden.dataset.last !== String(value);
-    picker.classList.remove('is-unset');
     picker.style.setProperty('--fill', `${(value / max) * 100}%`);
-    $('[data-pick-value]', picker).innerHTML = `<b>${value}</b><span> / ${max}</span>`;
-    if (changed) {   // restart the pop animation
-      picker.classList.remove('is-pop');
-      void picker.offsetWidth;
-      picker.classList.add('is-pop');
-    }
+  }
+  const changed = hidden.dataset.last !== String(value);
+  picker.classList.remove('is-unset');
+  const readout = $('[data-pick-value]', picker);
+  if (readout) readout.innerHTML = `<b>${value}</b><span> / ${max}</span>`;
+  if (changed) {   // restart the pop animation
+    picker.classList.remove('is-pop');
+    void picker.offsetWidth;
+    picker.classList.add('is-pop');
   }
   hidden.dataset.last = String(value);
   hidden.dispatchEvent(new Event('input', { bubbles: true }));
