@@ -4876,7 +4876,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Deduce the structure of an ester from proton NMR and IR spectra of its hydrolysis products.",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -4886,7 +4886,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "21",
-      "context": {},
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the infrared spectrum of M."
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",

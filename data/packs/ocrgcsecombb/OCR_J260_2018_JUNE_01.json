@@ -3050,7 +3050,7 @@
         "OCR_GCSE_COMBSCI_J260_B5.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -3086,7 +3086,10 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the cholesterol graph in Figure 10.1."
+      }
     },
     {
       "question_id": "OCR_J260_2018_JUNE_01_Q10_P03",
@@ -3180,7 +3183,7 @@
         "OCR_GCSE_COMBSCI_J260_B2.2"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -3216,7 +3219,10 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the cholesterol graph in Figure 10.1."
+      }
     },
     {
       "question_id": "OCR_J260_2018_JUNE_01_Q10_P05",

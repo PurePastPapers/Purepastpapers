@@ -1067,7 +1067,7 @@
         "OCR_GCSE_COMBSCI_J250_B1.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1103,7 +1103,10 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the graph of hormone levels."
+      }
     },
     {
       "question_id": "OCR_J250_2020_NOVEMBER_07_Q12_P03",

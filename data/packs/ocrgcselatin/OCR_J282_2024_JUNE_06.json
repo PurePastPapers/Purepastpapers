@@ -435,7 +435,7 @@
         "OCR_GCSE_LATIN_CULT.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -470,6 +470,9 @@
             ]
           }
         ]
+      },
+      "context": {
+        "required_stimulus_unavailable": "The public insert omits the image of the Colosseum in Source D."
       }
     },
     {

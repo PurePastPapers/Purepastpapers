@@ -558,7 +558,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate the usefulness of a 1935 painting and a 2015 photograph for showing economic or demographic and cultural change.",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -568,7 +568,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2.2",
-      "context": {},
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the images needed for the comparison."
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",

@@ -280,6 +280,10 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
                                   else 'Section B: answer one question.')
     if kind == 'fr_write':
         runtime['choice_note'] = 'Question 3: answer (a) or (b).'
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools.boards.common import stimulus_review
+    stimulus_review.apply(runtime, records)
     pack = {'pack_id': pid.lower(), 'papers': [runtime], 'questions': records}
     out = ROOT / 'data/packs' / slug / f'{pid}.json'
     out.parent.mkdir(parents=True, exist_ok=True)

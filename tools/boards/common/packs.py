@@ -10,6 +10,11 @@ from pathlib import Path
 
 from PIL import Image
 
+if __package__:
+    from . import stimulus_review
+else:  # legacy board builders add this directory to sys.path
+    import stimulus_review
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -43,6 +48,7 @@ def write_pack(slug, paper, questions, assets, *, repo=ROOT):
         raise ValueError(f"{pid}: missing, duplicate or out-of-order question IDs")
     if any(q["subject_id"] != sid or q["paper_id"] != pid or q.get("marks", 0) <= 0 for q in questions):
         raise ValueError(f"{pid}: inconsistent unit")
+    stimulus_review.apply(paper, questions)
     pack = {"pack_id": pid.lower(), "papers": [{**paper, "question_ids": ids}], "questions": questions}
     prefix = f"assets/{slug}/{pid}/"
     references = set(re.findall(re.escape(prefix) + r"([A-Za-z0-9_]+\.webp)", json.dumps(pack)))

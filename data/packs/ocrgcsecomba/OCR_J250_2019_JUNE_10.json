@@ -2129,7 +2129,7 @@
         "OCR_GCSE_COMBSCI_J250_C4.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2174,7 +2174,10 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits Table 16.1, needed to plot the graph and calculate its gradient."
+      }
     },
     {
       "question_id": "OCR_J250_2019_JUNE_10_Q16_P03",
@@ -2203,7 +2206,7 @@
         "OCR_GCSE_COMBSCI_J250_C4.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2242,7 +2245,10 @@
       "tier": "Higher",
       "depends_on_question_ids": [
         "OCR_J250_2019_JUNE_10_Q16_P02"
-      ]
+      ],
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits Table 16.1, needed to plot the graph and calculate its gradient."
+      }
     },
     {
       "question_id": "OCR_J250_2019_JUNE_10_Q16_P04",
@@ -2271,7 +2277,7 @@
         "OCR_GCSE_COMBSCI_J250_C4.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2310,7 +2316,10 @@
       "tier": "Higher",
       "depends_on_question_ids": [
         "OCR_J250_2019_JUNE_10_Q16_P03"
-      ]
+      ],
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits Table 16.1, needed to plot the graph and calculate its gradient."
+      }
     },
     {
       "question_id": "OCR_J250_2019_JUNE_10_Q16_P05",

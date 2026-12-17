@@ -234,11 +234,13 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how useful Source A is as a source of information about what happened in the sanctuary of Asclepius.",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "3",
-      "context": {},
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the votive relief in Source A."
+      },
       "content": {
         "question_image_url": "assets/ocrclassciv/OCR_H408_2024_JUNE_31/Q3.webp",
         "mark_scheme_image_url": "assets/ocrclassciv/OCR_H408_2024_JUNE_31/Q3_scheme.webp"

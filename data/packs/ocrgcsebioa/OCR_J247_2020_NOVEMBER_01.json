@@ -2586,7 +2586,7 @@
         "OCR_GCSE_BIOL_J247_B3.2"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2622,7 +2622,10 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the graph of success rates."
+      }
     },
     {
       "question_id": "OCR_J247_2020_NOVEMBER_01_Q19_P05",
@@ -2781,7 +2784,7 @@
         "OCR_GCSE_BIOL_J247_B1.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2817,7 +2820,10 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the graph of success rates."
+      }
     },
     {
       "question_id": "OCR_J247_2020_NOVEMBER_01_Q20_P01",

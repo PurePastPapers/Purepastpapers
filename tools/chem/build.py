@@ -231,6 +231,10 @@ def build_job(job):
                          'original_parts': u['provenance']['original_parts'], 'marks': u['marks']}
                 if u['question_id'] in known and known[u['question_id']] != ident:
                     raise ValueError('Published identity changed; assign a new ID: ' + u['question_id'])
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        from tools.boards.common import stimulus_review
+        stimulus_review.apply(pack['papers'][0], pack['questions'])
         pack['build_signature'] = signature
         write_json(target, pack)
         return {'paper_id': pid, 'status': 'built', 'units': len(pack['questions'])}

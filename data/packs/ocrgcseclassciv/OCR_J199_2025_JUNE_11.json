@@ -2195,7 +2195,7 @@
         "OCR_GCSE_CLASSCIV_MYTH.3"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -2249,7 +2249,10 @@
           }
         ]
       },
-      "section": "Section C"
+      "section": "Section C",
+      "context": {
+        "required_stimulus_unavailable": "The public insert omits the material for Sources I and J."
+      }
     },
     {
       "question_id": "OCR_J199_2025_JUNE_11_Q20_P01",

@@ -784,7 +784,7 @@
         "OCR_GCSE_CLASSCIV_CITY.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -847,7 +847,10 @@
           }
         ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "context": {
+        "required_stimulus_unavailable": "The public insert omits the mosaic in Source E."
+      }
     },
     {
       "question_id": "OCR_J199_2024_JUNE_22_Q09_P01",

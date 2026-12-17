@@ -2804,7 +2804,7 @@
         "OCR_GCSE_BIOL_J247_B1.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -2867,7 +2867,10 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the glucose tolerance graph needed to compare the results."
+      }
     },
     {
       "question_id": "OCR_J247_2019_JUNE_01_Q20_P04",

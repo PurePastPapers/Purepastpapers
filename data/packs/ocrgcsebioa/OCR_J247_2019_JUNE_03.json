@@ -2453,7 +2453,7 @@
         "OCR_GCSE_BIOL_J247_B1.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2498,7 +2498,10 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the glucose tolerance graph needed to compare the results."
+      }
     },
     {
       "question_id": "OCR_J247_2019_JUNE_03_Q19_P06",
@@ -2527,7 +2530,7 @@
         "OCR_GCSE_BIOL_J247_B1.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2566,7 +2569,10 @@
       "tier": "Higher",
       "depends_on_question_ids": [
         "OCR_J247_2019_JUNE_03_Q19_P05"
-      ]
+      ],
+      "context": {
+        "required_stimulus_unavailable": "The public question paper omits the glucose tolerance graph needed to compare the results."
+      }
     },
     {
       "question_id": "OCR_J247_2019_JUNE_03_Q19_P07",
