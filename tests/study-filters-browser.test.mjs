@@ -66,6 +66,29 @@ for (const width of [390, 820, 1366]) {
       assert.ok(picked.length && picked.every(id => first.includes(id)));
       assert.equal(picked.length, new Set(picked).size);
 
+      const literature = 'AQA_GCSE_ENGLIT_8702';
+      const essays = expected(literature, q => q.study_option === 'Macbeth' && q.marks === 30);
+      await open(literature, 'picker');
+      await field('work').selectOption('Macbeth');
+      const groups = page.locator('[data-group]');
+      await page.waitForFunction(n => document.querySelectorAll('[data-group]').length === n, essays.length);
+      assert.deepEqual((await groups.evaluateAll(nodes => nodes.map(n => n.dataset.group))).sort(),
+        essays.map(id => 'LINKED_' + id));
+      assert.equal(await page.locator('[data-card]').count(), 0);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await page.locator('[data-section="fpop-marks"] summary').click();
+      const full = page.locator('[data-multi="bands"][data-value="=34"]');
+      assert.equal(await full.locator('.chip__count').innerText(), String(essays.length));
+      assert.equal(await page.locator('[data-multi="bands"][data-value="=4"]').isVisible(), false);
+      await full.click();
+      await page.reload();
+      await field('work').waitFor();
+      assert.equal(await field('work').inputValue(),'Macbeth');
+      assert.equal(await groups.count(), essays.length);
+      await page.locator('[data-reset-filters]').click();
+      await field('poem').selectOption('Kamikaze');
+      await check(expected(literature,q => q.named_poems?.includes('Kamikaze')));
+
       await open(film);
       await field('film').waitFor();
       const pair = expected(film, q => q.paper_id.endsWith('_C1') && q.question_number.startsWith('1'));

@@ -6,7 +6,7 @@
 import {
   APP, DEFAULT_TEST_MINUTES, DIFFICULTIES, LIMITS, MARK_BANDS, MIXED, PRACTICE_MODES, TEST_DURATIONS,
 } from '../../config/app.config.js';
-import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js';
+import { enabledSourceTypes, isEnabled } from '../../config/phases.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
@@ -42,7 +42,7 @@ import { hasExaminerReport, loadReportIndex, reportLabel, reportPanel, reportQue
 import { observeQuestionLayouts, tidyQuestionImages } from '../question-fit.js';
 import { choiceOnlyAnswer, initialInkHeight, isChoiceOnly, writtenAnswer } from '../answer-editor.js?v=1';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
+import { banner, difficultyBadge, emptyState, openModal, pageHead, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { eligibleQualificationCodes, levelLabel } from '../../engine/paper-identity.js';
 import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-setup.js?v=homework-manage-1';
@@ -1413,13 +1413,31 @@ export async function mount(element, context) {
     const tiers = activeTiers();
     return tiers ? scopedPool().filter((question) => tiers.includes(question.tier !== undefined ? question.tier : bundle.papersById.get(question.paper_id)?.tier)) : scopedPool();
   };
-  // With "Only topics I've covered" on, the topic list holds only the covered points, so
-  // the student narrows within what they have learned. Off, it holds every point.
-  const treeEnabled = () => (coveredOnly() ? new Set((textbookMode() ? textbooks.ids : subjectLeaves).filter((id) => learned.has(id))) : null);
+  // Hide empty practice branches. Keep crossover-only points selectable so
+  // strict selection can still cover everything required by a linked task.
+  function treeEnabled(questions) {
+    const textbook = textbookMode();
+    const relevant = new Set();
+    for (const q of questions) {
+      if (textbook) {
+        for (const group of Object.values(q.textbook_requirements || {})) {
+          for (const id of group.ids || []) relevant.add(id);
+        }
+      } else {
+        for (const tag of [...(q.primary_spec_points || []), ...(q.crossover_spec_points || []), ...(q.dependency_spec_points || [])]) {
+          for (const id of specIndex.leavesOf(tag)) relevant.add(id);
+        }
+      }
+    }
+    const visible = textbook ? textbooks.ids : subjectLeaves;
+    return new Set(visible.filter(id => relevant.has(id) && (!coveredOnly() || learned.has(id))));
+  }
   const setTexts = tierSpec.sections.flatMap((section) => section.topics.filter((topic) => topic.kind === 'set_text').flatMap((topic) => topic.points));
   const exactTariffs = !modes.includes('individual'); // essay subjects filter by exact mark tariff
   const bandOptions = exactTariffs
-    ? [...new Set(pool.map((question) => question.marks))].sort((a, b) => a - b).map((marks) => ({ id: `=${marks}`, label: `${marks} marks`, min: marks, max: marks }))
+    ? [...new Set([...testEntries(pool, pool, bundle.questionsById).map(q => q.marks),
+      ...pool.map(q => q.marks), ...state.bands.filter(id => /^=\d+$/.test(id)).map(id => Number(id.slice(1)))])]
+      .sort((a, b) => a - b).map(marks => ({ id: `=${marks}`, label: plural(marks, 'mark'), min: marks, max: marks }))
     : MARK_BANDS;
 
   const textbookMode = () => Boolean(textbooks && state.topicOrganisation === 'textbook');
@@ -1488,10 +1506,16 @@ export async function mount(element, context) {
     const series = [...new Set(papers.map((paper) => paper.series).filter(Boolean))];
     const tiers = [...new Set(scopedPool().map((question) => question.tier !== undefined ? question.tier : bundle.papersById.get(question.paper_id)?.tier).filter(Boolean))];
     const select = (key, label, values, all) => html`<label class="field"><span class="field__label">${label}</span><select class="select" data-filter="${key}"><option value="">${all}</option>${state[key] && !values.some((value) => String(value) === String(state[key])) ? html`<option value="${state[key]}" selected>Unavailable saved filter: ${state[key]}</option>` : ''}${values.map((value) => html`<option value="${value}" ${String(state[key]) === String(value) ? 'selected' : ''}>${value}</option>`)}</select></label>`;
+    const hasYears = years.length > 1 || (years.length && papers.some(p => p.year == null)) || state.years.length;
+    const hasTiers = !tiered && (tiers.length > 1 || state.tier);
+    const hasPapers = hasYears || hasTiers || series.length > 1 || state.series || papers.length > 1 || state.paper;
+    if (!hasPapers && !otherFields.length && !(qualificationOptions.length > 1 && (browser || showTestQualifications))) {
+      return browser ? sourceControl() : '';
+    }
     const papersAndYears = html`
-      ${years.length > 1 || (years.length && papers.some(p => p.year == null)) || state.years.length ? html`<fieldset class="field"><legend class="field__label">Exam years</legend><div class="chips">${[...new Set([...state.years, ...years.map(String)])].map((year) => html`<button type="button" class="chip" data-multi="years" data-value="${year}" aria-pressed="${state.years.includes(year)}">${year}${years.includes(Number(year)) ? '' : ' (unavailable)'}</button>`)}</div>${state.years.length ? html`<button type="button" class="linkbtn small" data-clear-group="years">Clear exam years</button>` : ''}</fieldset>` : ''}
+      ${hasYears ? html`<fieldset class="field"><legend class="field__label">Exam years</legend><div class="chips">${[...new Set([...state.years, ...years.map(String)])].map((year) => html`<button type="button" class="chip" data-multi="years" data-value="${year}" aria-pressed="${state.years.includes(year)}">${year}${years.includes(Number(year)) ? '' : ' (unavailable)'}</button>`)}</div>${state.years.length ? html`<button type="button" class="linkbtn small" data-clear-group="years">Clear exam years</button>` : ''}</fieldset>` : ''}
       ${series.length > 1 || state.series ? select('series', 'Exam series', series, 'Any series') : ''}
-      ${!tiered && (tiers.length > 1 || state.tier) ? select('tier', 'Tier', tiers, 'Any tier') : ''}
+      ${hasTiers ? select('tier', 'Tier', tiers, 'Any tier') : ''}
       ${papers.length > 1 || state.paper ? html`<label class="field"><span class="field__label">Exam sitting</span><select class="select" data-filter="paper"><option value="">Any paper</option>${state.paper && !papers.some((paper) => paper.paper_id === state.paper) ? html`<option value="${state.paper}" selected>Saved paper unavailable — clear this filter</option>` : ''}${papers.map((paper) => html`<option value="${paper.paper_id}" ${state.paper === paper.paper_id ? 'selected' : ''}>${paperOptionLabel(paper)}</option>`)}</select></label>` : ''}
     `;
     const qualifications = qualificationOptions.length > 1 ? html`<fieldset class="field"><legend class="field__label">Qualification</legend><div class="chips">${qualificationOptions.map(({code: value, label}) => html`<button type="button" class="chip" data-multi="qualifications" data-value="${value}" aria-pressed="${state.qualifications.includes(value)}">${label}</button>`)}</div><p class="field__hint">Both are included when neither is selected.</p></fieldset>` : '';
@@ -1560,6 +1584,7 @@ export async function mount(element, context) {
   }
 
   function sourceControl() {
+    if (!isEnabled('aiQuestionPool')) return '';
     return html`<fieldset class="field">
       <legend class="field__label">Question source</legend>
       <p class="field__hint">Browse original past-paper questions and official sample assessments.</p>
@@ -1571,7 +1596,6 @@ export async function mount(element, context) {
           </button>`;
         })}
       </div>
-      ${isEnabled('aiQuestionPool') ? '' : html`<p class="field__hint">${soonBadge('aiQuestionPool')} ${FEATURES.aiQuestionPool.title} join the pool in Phase 2.</p>`}
     </fieldset>`;
   }
 
@@ -1598,10 +1622,12 @@ export async function mount(element, context) {
       tree = null;
       return;
     }
-    const enabledSet = treeEnabled();
-    const all = enabledSet ? [...enabledSet] : textbookMode() ? textbooks.ids : subjectLeaves;
-    const counts = countByNode(tierPool(), specIndex);
-    const textbookCounts = textbookMode() ? textbooks.counts(tierPool()) : null;
+    const scoped = tierPool();
+    const enabledSet = treeEnabled(scoped);
+    const all = [...enabledSet];
+    const available = filterQuestions(scoped, criteria({ focus: null, textbookFocus: null,
+      learnedOnly: coveredOnly(), testTopicSelectionOnly: false, sortBy: 'paper_order' }), engineContext).matches;
+    const counts = textbookMode() ? textbooks.counts(available) : countByNode(available, specIndex);
     tree = mountSpecTree(target, {
       spec: textbookMode() ? textbooks.tree : tierSpec,
       filterLayout: !timed(),
@@ -1611,7 +1637,7 @@ export async function mount(element, context) {
       noun: 'chosen',
       disabledHint: 'Not ticked as learned yet',
       topicMeta: (topic, { selected }) => {
-        const count = textbookMode() ? textbookCounts.get(topic.id) || 0 : counts.get(topic.id) || 0;
+        const count = counts.get(topic.id) || 0;
         return html`<span>${count} ${count === 1 ? 'question' : 'questions'}</span><span>${selected} chosen</span>`;
       },
       onChange: (selected) => {
@@ -1966,6 +1992,7 @@ export async function mount(element, context) {
     const mainFields = study.isFilm || study.isEnglish ? studyOptions
       : studyOptions.filter(field => !['material', 'section', 'eligibility'].includes(field.key)).slice(0, 2);
     const otherFields = studyOptions.filter(field => !mainFields.includes(field));
+    const more = metadataControls(true, otherFields);
     const moreCount = otherFields.filter(f => state.study[f.key]).length + state.years.length + state.qualifications.length + [state.series, tiered ? '' : state.tier, state.paper].filter(Boolean).length;
     const pop = (key, label, value, body, wide = false) => html`<details class="fpop" data-section="fpop-${key}">
         <summary class="fpop__btn"><span class="fpop__label">${label}</span><span class="fpop__value ${['Any', 'All', 'Year, paper'].includes(value) ? '' : 'is-set'}">${value}</span>${icon('chevronDown', { size: 14 })}</summary>
@@ -1981,8 +2008,8 @@ export async function mount(element, context) {
         ${state.difficulties.length || new Set(base.map(q => q.difficulty)).size > 1 ? pop('difficulty', 'Difficulty', difficultyValue, html`<fieldset class="field"><legend class="field__label">Difficulty</legend><div class="chips">
           ${DIFFICULTIES.map((d) => html`<button type="button" class="chip chip--difficulty chip--difficulty-${d.id}" data-multi="difficulties" data-value="${d.id}" aria-pressed="${state.difficulties.includes(d.id)}" title="${d.description}">${d.label}<span class="chip__count">${count((q) => q.difficulty === d.id)}</span></button>`)}
         </div>${state.difficulties.length ? html`<button type="button" class="linkbtn small" data-clear-group="difficulties">Clear difficulty</button>` : ''}</fieldset>`) : ''}
-        ${pop('marks', exactTariffs ? 'Marks' : 'Marks', marksValue, html`<fieldset class="field"><legend class="field__label">${exactTariffs ? 'Marks (essay length)' : 'Marks'}</legend><div class="chips">
-          ${bandOptions.map((band) => html`<button type="button" class="chip" data-multi="bands" data-value="${band.id}" aria-pressed="${state.bands.includes(band.id)}">${band.label}<span class="chip__count">${count((q) => q.marks >= band.min && q.marks <= band.max)}</span></button>`)}
+        ${pop('marks', 'Marks', marksValue, html`<fieldset class="field"><legend class="field__label">${exactTariffs ? 'Marks (essay length)' : 'Marks'}</legend><div class="chips">
+          ${bandOptions.map((band) => html`<button type="button" class="chip" data-multi="bands" data-value="${band.id}" ${state.bands.includes(band.id) || base.some(q => q.marks >= band.min && q.marks <= band.max) ? '' : 'hidden'} aria-pressed="${state.bands.includes(band.id)}">${band.label}<span class="chip__count">${count((q) => q.marks >= band.min && q.marks <= band.max)}</span></button>`)}
         </div>${state.bands.length ? html`<button type="button" class="linkbtn small" data-clear-group="bands">Clear marks</button>` : ''}
           <p class="field__hint">Or use an exact range:</p>
           <div class="filter-grid filter-grid--two">${[['markMin', 'Minimum'], ['markMax', 'Maximum']].map(([key, label]) => html`<label class="field"><span class="field__label">${label}</span><input type="number" class="input" min="0" step="1" value="${state[key]}" data-filter="${key}" /></label>`)}</div>
@@ -1991,7 +2018,7 @@ export async function mount(element, context) {
         ${!pupilTools ? '' : pop('progress', 'Progress', progressValue, html`<fieldset class="field"><legend class="field__label">My progress</legend><div class="progress-checkpoints">
           ${Object.entries(PROGRESS_FILTERS).map(([value, label]) => html`<label class="check checkpoint"><input type="checkbox" data-progress="${value}" ${state.markStatuses.includes(value) ? 'checked' : ''} /><span>${label}</span></label>`)}
         </div><p class="field__hint">Leave all unticked to see every question.</p></fieldset>`)}
-        ${pop('more', 'More', moreCount ? `${moreCount} set` : 'Year, paper', html`<div class="stack">${metadataControls(true, otherFields)}</div>`, true)}
+        ${more ? pop('more', 'More', moreCount ? `${moreCount} set` : 'Year, paper', html`<div class="stack">${more}</div>`, true) : ''}
         <label class="fbar__sort"><span class="sr-only">Sort</span><select class="select select--sm" data-sort aria-label="Sort questions">
           <option value="" disabled ${state.shuffled ? 'selected' : ''}>Sort</option>
           ${Object.entries(SORTS).map(([id, label]) => html`<option value="${id}" ${!state.shuffled && state.sort === id ? 'selected' : ''}>${label}</option>`)}
@@ -2419,6 +2446,7 @@ export async function mount(element, context) {
           const count = base.filter((question) => button.dataset.multi === 'difficulties'
             ? question.difficulty === button.dataset.value : question.marks >= band.min && question.marks <= band.max).length;
           $('.chip__count', button).textContent = count;
+          if (band) button.hidden = !count && !state.bands.includes(band.id);
         }
       }
       restoreControls(controls);

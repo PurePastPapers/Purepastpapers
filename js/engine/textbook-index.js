@@ -1,5 +1,7 @@
 // Textbook subsection identities are separate from official specification IDs.
 // Associations describe a question's skill scope; they never rewrite history.
+import { countPracticeCards } from './linked-parts.js';
+
 export function createTextbookIndex(document, specIndex) {
   const points = new Map(), chapters = new Map(), books = new Map();
   const sections = [];
@@ -59,14 +61,14 @@ export function createTextbookIndex(document, specIndex) {
       for (const id of group.ids) {
         const chapter = points.get(id).chapter.id;
         if (!matches.has(chapter)) matches.set(chapter, new Set());
-        matches.get(chapter).add(question.question_id);
+        matches.get(chapter).add(question);
         if (group.precision === 'subsection') {
           if (!matches.has(id)) matches.set(id, new Set());
-          matches.get(id).add(question.question_id);
+          matches.get(id).add(question);
         }
       }
     }
-    return new Map([...matches].map(([id, questions]) => [id, questions.size]));
+    return new Map([...matches].map(([id, items]) => [id, countPracticeCards(items)]));
   }
   return {points, chapters, books, counts, ids: [...points.keys()], bookNodeId: (book) => `${bookPrefix}_${book.id}`,
     tree: {subject_id: document.subject_id, sections}, attach};

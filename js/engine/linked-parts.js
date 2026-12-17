@@ -250,22 +250,32 @@ export function partRange(parts, contiguous = true) {
   return first === last ? first : `${first}–${last}`;
 }
 
-/**
- * Replaces the members of each linked group by one group entry, placed where the first
- * of its members appears. Questions outside any group pass through unchanged.
- */
-export function collapseLinked(questions, questionsById) {
-  const out = [];
+// Counts and results must pick the same representatives. In a branching
+// question the shared prerequisite can also be practised on its own.
+function forEachCard(questions, visit) {
   const seen = new Set();
   const prerequisites = includedPrerequisites(questions);
   for (const question of questions) {
     if (prerequisites.has(question.question_id)) continue;
     const group = practiceGroup(question);
-    if (!group) { out.push(question); continue; }
-    if (seen.has(group.id)) continue;
-    seen.add(group.id);
-    out.push(groupEntry(group.id, questionsById) || question);
+    if (group && seen.has(group.id)) continue;
+    if (group) seen.add(group.id);
+    visit(question, group);
   }
+}
+
+export function countPracticeCards(questions) {
+  let count = 0;
+  forEachCard(questions, () => count++);
+  return count;
+}
+
+/** Replace each group at its first matching position and keep independent questions. */
+export function collapseLinked(questions, questionsById) {
+  const out = [];
+  forEachCard(questions, (question, group) => {
+    out.push(group ? groupEntry(group.id, questionsById) || question : question);
+  });
   return out;
 }
 

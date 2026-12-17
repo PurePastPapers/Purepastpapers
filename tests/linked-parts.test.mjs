@@ -3,7 +3,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {filterQuestions} from '../js/engine/filter-engine.js';
+import {filterQuestions, countByNode} from '../js/engine/filter-engine.js';
 import {createSpecIndex} from '../js/engine/spec-index.js';
 import {buildTest, minutesOf} from "../js/engine/test-builder.js";
 import {createTestSnapshot} from "../js/engine/test-snapshot.js";
@@ -178,4 +178,19 @@ test('reviewed graph questions offer each branch with only its prerequisites', (
       assert.deepEqual(collapseLinked(crossover.matches, questionsById).map(q => q.question_id), [branches[1].question_id]);
     }
   }
+});
+
+test('topic counts match the cards, including parent tags and separate writing marks', () => {
+  const rows = new Map([
+    ['essay', unit('essay', 'Q1', '', 'P1', {marks: 30})],
+    ['writing', unit('writing', 'Q1', 'AO4', 'P1', {marks: 4, depends_on_question_ids: ['essay']})],
+    ['other', unit('other', 'Q2', '', 'T2')],
+  ]);
+  linkGroups(rows);
+  const all = [...rows.values()];
+  const counts = countByNode(all, spec());
+  assert.equal(counts.get('P1'), 1);
+  assert.equal(counts.get('P2'), 1);
+  assert.equal(counts.get('SEC'), collapseLinked(all, rows).length);
+  assert.equal(collapseLinked(all, rows)[0].marks, 34);
 });

@@ -10,7 +10,7 @@ import { createStudyFilters } from './study-filters.js';
 import { RAG } from '../config/app.config.js';
 import { eligibleQualificationCodes } from './paper-identity.js';
 import { hasValidMark } from './analytics.js';
-import { collapseLinked, collapseLocked } from './linked-parts.js';
+import { collapseLinked, collapseLocked, countPracticeCards } from './linked-parts.js';
 import { matchesTextbookSelection } from './textbook-index.js';
 
 // Allow unaccented titles and straight or curly apostrophes. Retain maths symbols and spec codes.
@@ -312,17 +312,20 @@ export function unlockSuggestions(locked, limit = 5) {
   return [...tally.values()].sort((a, b) => b.unlocks - a.unlocks || b.needed_by - a.needed_by).slice(0, limit);
 }
 
-/** How many pool questions have each spec node (point, topic or section) among their primary tags. */
+/** Number of distinct practice cards for a node, including questions tagged to its parent. */
 export function countByNode(questions, specIndex) {
-  const counts = new Map();
+  const members = new Map();
   for (const question of questions) {
     const seen = new Set();
-    for (const tag of question.primary_spec_points || []) {
+    for (const tag of specIndex.expand(question.primary_spec_points)) {
       for (const node of specIndex.lineage(tag)) seen.add(node.id);
     }
-    for (const id of seen) counts.set(id, (counts.get(id) || 0) + 1);
+    for (const id of seen) {
+      if (!members.has(id)) members.set(id, []);
+      members.get(id).push(question);
+    }
   }
-  return counts;
+  return new Map([...members].map(([id, items]) => [id, countPracticeCards(items)]));
 }
 
 /** Spec points from OTHER subjects that this subject's questions rely on (crossover knowledge). */
