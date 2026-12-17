@@ -77,3 +77,12 @@ test('the June 2025 Biology supplement skips reserved images and links exact rep
     }
   }
 });
+
+test('current spec references reach the actual Physics and gas volume cards', () => {
+  const grid = read('packs/aqagcsephysics/AQA_8463_SAMPLE_1F').questions.find(q => q.part_label === '01.3');
+  assert.deepEqual(grid.primary_spec_points, ['AQA_GCSE_PHYS_4.2.4.3']);
+  assert.equal(grid.preview_text, 'The National Grid');
+  const gas = read('packs/aqagcsechem/AQA_8462_2024_JUNE_2H').questions.find(q => q.part_label === '05.4');
+  assert.ok(gas.primary_spec_points.some(id => id.endsWith('_4.3.5')));
+  assert.ok(gas.primary_spec_points.some(id => id.endsWith('_4.9.1.1')));
+});
