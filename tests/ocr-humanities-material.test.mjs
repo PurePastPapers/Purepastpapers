@@ -73,3 +73,61 @@ test('History Section B retains both 20-mark options even with numbered sources 
     if (p.is_official_sample) assert.match(questions[2].scheme_source_note, /20/);
   }
 });
+
+checkMaterials('h408', 'ocrclassciv', 41, 375);
+checkMaterials('h472', 'ocrenglit', 9, 174);
+
+test('Classical Civilisation keeps studied sources, premises and shared essay instructions with each applicable part', () => {
+  const [one, two, three, four, five, six, seven, eight, nine, ten] = paper('ocrclassciv', 'OCR_H408_2024_JUNE_33');
+  const image = q => q.context.figures[0].image_url;
+  assert.equal(image(one), image(two));
+  assert.equal(image(one), image(three));
+  assert.equal(image(four), image(five));
+  assert.notEqual(image(one), image(six));
+  assert.equal(image(seven), image(four));
+  assert.equal(image(eight), image(one));
+  assert.equal(image(nine), image(ten));
+  assert.ok(!two.depends_on_question_ids?.length);
+  const [missing, vase, missingEssay] = paper('ocrclassciv', 'OCR_H408_2024_JUNE_21');
+  for (const q of [missing, missingEssay]) assert.ok(q.context.required_stimulus_unavailable);
+  assert.match(vase.context.figures[0].label, /Image 2/);
+  assert.deepEqual(vase.provenance.context_regions.map(r => r.page), [3]);
+  const [a, b] = paper('ocrclassciv', 'OCR_H408_SAMPLE_21');
+  assert.deepEqual(a.provenance.scheme_regions.map(r => r.page), [13]);
+  assert.deepEqual(b.provenance.scheme_regions.map(r => r.page), [13]);
+  assert.ok(a.provenance.scheme_regions[0].bbox[3] <= b.provenance.scheme_regions[0].bbox[1] + .001);
+  const optional = paper('ocrclassciv', 'OCR_H408_2024_JUNE_32').find(q => q.marks === 20);
+  assert.match(optional.context.shared_stem_html, /without it/);
+  assert.ok(optional.include_in_custom_pool);
+});
+
+test('Shakespeare close reading has both pages and the other alternative starts at the essay', () => {
+  const qs = paper('ocrenglit', 'OCR_H472_2024_JUNE_01');
+  const [a, b] = qs;
+  assert.deepEqual(a.provenance.context_regions.map(r => r.page), [4,5]);
+  assert.deepEqual(b.provenance.source_regions.map(r => r.page), [5]);
+  assert.match(b.preview_text,/play about military values/);
+  assert.ok(!b.context?.figures?.length);
+  assert.deepEqual(a.provenance.scheme_regions.slice(-2).map(r => r.page), [10,11]);
+  assert.deepEqual(b.provenance.scheme_regions.slice(-2).map(r => r.page), [12,13]);
+  assert.deepEqual(qs[17].context.figures, qs[12].context.figures);
+});
+
+test('Unseen passages and comparison rules stay with their printed tasks', () => {
+  const qs = paper('ocrenglit', 'OCR_H472_2022_JUNE_02');
+  assert.deepEqual(qs[4].provenance.context_regions.map(r => r.page), [6,7]);
+  assert.deepEqual(qs[5].context.figures,qs[7].context.figures);
+  assert.notDeepEqual(qs[4].context.figures,qs[7].context.figures);
+  assert.equal(qs[7].provenance.context_regions[0].page, 7);
+});
+
+test('Printed play headings and topic areas take precedence over keywords in the extract', () => {
+  for (const pid of Object.keys(read('tools/ocrhum/h472-materials.json'))) {
+    const inOrder = pid.endsWith('_01')
+      ? [...['COR','HAM','MFM','R3','TEMP','TN'].flatMap(k => Array(2).fill('SH_' + k)), ...Array(6).fill('PRE_CMP')]
+      : ['AMER','GOTH','DYST','WOMEN','IMM'].flatMap(k => Array(4).fill('CC_' + k));
+    const qs = paper('ocrenglit', pid);
+    assert.deepEqual(qs.map(q => q.primary_spec_points), inOrder.map(k => ['OCR_H472_' + k]));
+    assert.ok(qs.every(q => q.provenance.tag_review === 'source_reviewed'));
+  }
+});

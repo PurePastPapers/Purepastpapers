@@ -88,13 +88,6 @@
       "scheme_scope": "part",
       "scheme_question_number": "1",
       "context": {
-        "figures": [
-          {
-            "label": "Official source material",
-            "source": "question_paper",
-            "image_url": "assets/ocrclassciv/OCR_H408_2025_JUNE_22/Q01_context.webp"
-          }
-        ],
         "required_stimulus_unavailable": "The public question paper omits the two coins in Source A."
       },
       "content": {
@@ -125,10 +118,10 @@
           {
             "page": 10,
             "bbox": [
-              0.0285063,
-              0.1484632,
-              0.9714937,
-              0.2487118
+              0.019,
+              0.150182,
+              0.981,
+              0.226403
             ]
           }
         ],
@@ -203,10 +196,10 @@
           {
             "page": 10,
             "bbox": [
-              0.0285063,
-              0.247032,
-              0.9714937,
-              0.3441563
+              0.019,
+              0.248751,
+              0.981,
+              0.321848
             ]
           }
         ],
@@ -281,10 +274,10 @@
           {
             "page": 10,
             "bbox": [
-              0.0285063,
-              0.3424765,
-              0.9714937,
-              0.4183684
+              0.019,
+              0.344196,
+              0.981,
+              0.417292
             ]
           }
         ],
@@ -359,19 +352,19 @@
           {
             "page": 10,
             "bbox": [
-              0.0285063,
-              0.4166887,
-              0.9714937,
-              0.945518
+              0.019,
+              0.418408,
+              0.981,
+              0.882588
             ]
           },
           {
-            "page": 5,
+            "page": 16,
             "bbox": [
-              0.0285063,
-              0.0671908,
-              0.9714937,
-              0.9496069
+              0.019,
+              0.083067,
+              0.981,
+              0.845297
             ]
           }
         ],
@@ -444,10 +437,10 @@
           {
             "page": 11,
             "bbox": [
-              0.0285063,
-              0.1139943,
-              0.9714937,
-              0.1929771
+              0.019,
+              0.115713,
+              0.981,
+              0.191934
             ]
           }
         ],
@@ -520,10 +513,10 @@
           {
             "page": 11,
             "bbox": [
-              0.0285063,
-              0.1912973,
-              0.9714937,
-              0.3095866
+              0.019,
+              0.193016,
+              0.981,
+              0.266113
             ]
           }
         ],
@@ -598,19 +591,19 @@
           {
             "page": 11,
             "bbox": [
-              0.0285063,
-              0.3079069,
-              0.9714937,
-              0.945518
+              0.019,
+              0.309626,
+              0.981,
+              0.907785
             ]
           },
           {
-            "page": 5,
+            "page": 16,
             "bbox": [
-              0.0285063,
-              0.0671908,
-              0.9714937,
-              0.9496069
+              0.019,
+              0.083067,
+              0.981,
+              0.845297
             ]
           }
         ],
@@ -683,28 +676,28 @@
           {
             "page": 12,
             "bbox": [
-              0.0285063,
-              0.1456412,
-              0.9714937,
-              0.945518
+              0.019,
+              0.14736,
+              0.981,
+              0.904771
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285063,
-              0.0838929,
-              0.9714937,
-              0.3375044
+              0.019,
+              0.136979,
+              0.981,
+              0.298778
             ]
           },
           {
-            "page": 5,
+            "page": 17,
             "bbox": [
-              0.0285063,
-              0.0671908,
-              0.9714937,
-              0.9496069
+              0.019,
+              0.083067,
+              0.981,
+              0.850545
             ]
           }
         ],
@@ -751,9 +744,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrclassciv/OCR_H408_2025_JUNE_22/Q09_context.webp"
+            "label": "Extended response instructions",
+            "image_url": "assets/ocrclassciv/OCR_H408_2025_JUNE_22/source_essay.webp"
           }
         ]
       },
@@ -785,28 +778,28 @@
           {
             "page": 13,
             "bbox": [
-              0.0285063,
-              0.4143706,
-              0.9714937,
-              0.945518
+              0.019,
+              0.41609,
+              0.981,
+              0.9097
             ]
           },
           {
             "page": 14,
             "bbox": [
-              0.0285063,
-              0.0838929,
-              0.9714937,
-              0.7079606
+              0.019,
+              0.115078,
+              0.981,
+              0.682393
             ]
           },
           {
-            "page": 5,
+            "page": 18,
             "bbox": [
-              0.0285063,
-              0.0671908,
-              0.9714937,
-              0.9496069
+              0.019,
+              0.083067,
+              0.981,
+              0.891253
             ]
           }
         ],
@@ -816,7 +809,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.034,
+              0.066148,
+              0.966,
+              0.17181
+            ]
+          }
+        ]
       }
     },
     {
@@ -850,7 +854,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Extended response instructions",
+            "image_url": "assets/ocrclassciv/OCR_H408_2025_JUNE_22/source_essay.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrclassciv/OCR_H408_2025_JUNE_22/Q10.webp",
         "mark_scheme_image_url": "assets/ocrclassciv/OCR_H408_2025_JUNE_22/Q10_scheme.webp"
@@ -879,46 +891,28 @@
           {
             "page": 14,
             "bbox": [
-              0.0285063,
-              0.7062809,
-              0.9714937,
-              0.945518
+              0.019,
+              0.708,
+              0.981,
+              0.911121
             ]
           },
           {
             "page": 15,
             "bbox": [
-              0.0285063,
-              0.0838929,
-              0.9714937,
-              0.945518
+              0.019,
+              0.115078,
+              0.981,
+              0.64863
             ]
           },
           {
-            "page": 16,
+            "page": 18,
             "bbox": [
-              0.0285063,
-              0.0783497,
-              0.9714937,
-              0.945518
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.0285063,
-              0.0783497,
-              0.9714937,
-              0.945518
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.0285063,
-              0.0671908,
-              0.9714937,
-              0.9496069
+              0.019,
+              0.083067,
+              0.981,
+              0.891253
             ]
           }
         ],
@@ -928,7 +922,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.034,
+              0.066148,
+              0.966,
+              0.17181
+            ]
+          }
+        ]
       }
     }
   ]

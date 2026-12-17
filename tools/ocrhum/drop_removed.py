@@ -12,6 +12,7 @@ question. For H505 this must always be Question 1 (the only source or passage qu
 other result stops the run so it can be checked by hand.
 """
 import argparse
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -19,6 +20,8 @@ from pathlib import Path
 import fitz
 
 from tools.boards.common.packs import ROOT, write_json
+from tools.boards.common import stimulus_review
+from tools.ocrhum.reviewed_material import register
 from tools.ocrhum.sources import CONFIG, read_json
 
 REMOVED = re.compile(r"removed due to th\w*\s*party|third party copyright restrictions", re.I)  # OCR once printed "thrd"
@@ -43,10 +46,22 @@ def apply(code, cache, output=ROOT, required_root="1"):
         pack = read_json(pack_path)
         [paper] = pack["papers"]
         pid = paper["paper_id"]
-        points = removal_points(cache / inventory[pid]["documents"]["question_paper"]["file_name"])
+        source = cache / inventory[pid]["documents"]["question_paper"]["file_name"]
+        points = removal_points(source)
         if not points or any(re.match(rf"{required_root}\b", e["question_number"])
                              for e in paper.get("excluded_questions", [])):
             continue  # nothing removed, or already left out by an earlier run
+        # In these papers the omissions are shared across independently
+        # numbered tasks. A positional guess would delete unrelated questions.
+        review = register(code).get(pid, {}) if code in ('H408', 'H472') else {}
+        if review and pid in stimulus_review.REVIEW:
+            if review['qp'] != sha256(source.read_bytes()).hexdigest():
+                raise ValueError(f'{pid}: review the changed public edition')
+            original = json.dumps(pack, sort_keys=True)
+            stimulus_review.apply(paper, pack['questions'])
+            if original != json.dumps(pack, sort_keys=True):
+                raise ValueError(f'{pid}: rebuild the pack to apply the reviewed source omissions')
+            continue
         starts = {}
         for unit in pack["questions"]:
             region = unit["provenance"]["source_regions"][0]

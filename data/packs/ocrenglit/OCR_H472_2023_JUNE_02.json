@@ -154,9 +154,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q01_context.webp"
+            "label": "Unseen passage for Question 1",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_1.webp"
           }
         ]
       },
@@ -188,28 +188,37 @@
           {
             "page": 16,
             "bbox": [
-              0.0285103,
-              0.1596658,
-              0.9714897,
+              0.019,
+              0.159666,
+              0.981,
               0.922212
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           },
           {
-            "page": 13,
+            "page": 11,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -220,9 +229,29 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.034,
+              0.235187,
+              0.966,
+              0.929683
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.034,
+              0.064756,
+              0.966,
+              0.233564
+            ]
+          }
+        ]
       }
     },
     {
@@ -256,7 +285,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "2(a)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 2",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_2.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q2A.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q2A_scheme.webp"
@@ -285,28 +322,37 @@
           {
             "page": 17,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -317,9 +363,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.034,
+              0.250838,
+              0.966,
+              0.508781
+            ]
+          }
+        ]
       }
     },
     {
@@ -353,7 +410,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "2(b)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 2",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_2.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q2B.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q2B_scheme.webp"
@@ -382,28 +447,37 @@
           {
             "page": 18,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -414,9 +488,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.034,
+              0.250838,
+              0.966,
+              0.508781
+            ]
+          }
+        ]
       }
     },
     {
@@ -450,7 +535,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "2(c)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 2",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_2.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q2C.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q2C_scheme.webp"
@@ -479,28 +572,37 @@
           {
             "page": 19,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -511,9 +613,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.034,
+              0.250838,
+              0.966,
+              0.508781
+            ]
+          }
+        ]
       }
     },
     {
@@ -550,9 +663,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q03_context.webp"
+            "label": "Unseen passage for Question 3",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_3.webp"
           }
         ]
       },
@@ -584,28 +697,37 @@
           {
             "page": 20,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           },
           {
-            "page": 13,
+            "page": 11,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -616,9 +738,29 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.034,
+              0.204299,
+              0.966,
+              0.913113
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.034,
+              0.064756,
+              0.966,
+              0.140922
+            ]
+          }
+        ]
       }
     },
     {
@@ -652,7 +794,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "4(a)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 4",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_4.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q4A.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q4A_scheme.webp"
@@ -681,28 +831,37 @@
           {
             "page": 21,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.093187,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -713,9 +872,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.034,
+              0.158197,
+              0.966,
+              0.494919
+            ]
+          }
+        ]
       }
     },
     {
@@ -749,7 +919,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "4(b)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 4",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_4.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q4B.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q4B_scheme.webp"
@@ -778,28 +956,37 @@
           {
             "page": 22,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -810,9 +997,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.034,
+              0.158197,
+              0.966,
+              0.494919
+            ]
+          }
+        ]
       }
     },
     {
@@ -846,7 +1044,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "4(c)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 4",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_4.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q4C.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q4C_scheme.webp"
@@ -875,28 +1081,37 @@
           {
             "page": 23,
             "bbox": [
-              0.0285103,
-              0.1812144,
-              0.9714897,
+              0.019,
+              0.181214,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -907,9 +1122,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.034,
+              0.158197,
+              0.966,
+              0.494919
+            ]
+          }
+        ]
       }
     },
     {
@@ -946,9 +1172,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q05_context.webp"
+            "label": "Unseen passage for Question 5",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_5.webp"
           }
         ]
       },
@@ -980,28 +1206,37 @@
           {
             "page": 24,
             "bbox": [
-              0.0285103,
-              0.1596658,
-              0.9714897,
+              0.019,
+              0.159666,
+              0.981,
               0.922212
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           },
           {
-            "page": 13,
+            "page": 11,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1012,9 +1247,29 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.034,
+              0.204299,
+              0.966,
+              0.88215
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.034,
+              0.064756,
+              0.966,
+              0.187239
+            ]
+          }
+        ]
       }
     },
     {
@@ -1048,7 +1303,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "6(a)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 6",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_6.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q6A.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q6A_scheme.webp"
@@ -1077,28 +1340,37 @@
           {
             "page": 25,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1109,9 +1381,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.034,
+              0.204514,
+              0.966,
+              0.462456
+            ]
+          }
+        ]
       }
     },
     {
@@ -1145,7 +1428,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "6(b)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 6",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_6.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q6B.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q6B_scheme.webp"
@@ -1174,28 +1465,37 @@
           {
             "page": 26,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1206,9 +1506,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.034,
+              0.204514,
+              0.966,
+              0.462456
+            ]
+          }
+        ]
       }
     },
     {
@@ -1242,7 +1553,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "6(c)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 6",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_6.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q6C.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q6C_scheme.webp"
@@ -1271,28 +1590,37 @@
           {
             "page": 27,
             "bbox": [
-              0.0285103,
-              0.1596658,
-              0.9714897,
+              0.019,
+              0.159666,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1303,9 +1631,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.034,
+              0.204514,
+              0.966,
+              0.462456
+            ]
+          }
+        ]
       }
     },
     {
@@ -1342,9 +1681,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q07_context.webp"
+            "label": "Unseen passage for Question 7",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_7.webp"
           }
         ]
       },
@@ -1376,28 +1715,37 @@
           {
             "page": 28,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           },
           {
-            "page": 13,
+            "page": 11,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1408,9 +1756,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.034,
+              0.204299,
+              0.966,
+              0.835894
+            ]
+          }
+        ]
       }
     },
     {
@@ -1444,7 +1803,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "8(a)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 8",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_8.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q8A.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q8A_scheme.webp"
@@ -1473,28 +1840,37 @@
           {
             "page": 29,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1505,9 +1881,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.034,
+              0.065547,
+              0.966,
+              0.323483
+            ]
+          }
+        ]
       }
     },
     {
@@ -1541,7 +1928,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "8(b)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 8",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_8.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q8B.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q8B_scheme.webp"
@@ -1570,28 +1965,37 @@
           {
             "page": 30,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.093187,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1602,9 +2006,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.034,
+              0.065547,
+              0.966,
+              0.323483
+            ]
+          }
+        ]
       }
     },
     {
@@ -1638,7 +2053,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "8(c)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 8",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_8.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q8C.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q8C_scheme.webp"
@@ -1667,28 +2090,37 @@
           {
             "page": 31,
             "bbox": [
-              0.0285103,
-              0.1388395,
-              0.9714897,
+              0.019,
+              0.13884,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1699,9 +2131,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.034,
+              0.065547,
+              0.966,
+              0.323483
+            ]
+          }
+        ]
       }
     },
     {
@@ -1738,9 +2181,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q09_context.webp"
+            "label": "Unseen passage for Question 9",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_9.webp"
           }
         ]
       },
@@ -1772,28 +2215,37 @@
           {
             "page": 32,
             "bbox": [
-              0.0285103,
-              0.1596658,
-              0.9714897,
+              0.019,
+              0.159666,
+              0.981,
               0.922212
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           },
           {
-            "page": 13,
+            "page": 11,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1804,9 +2256,29 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.034,
+              0.204299,
+              0.966,
+              0.913113
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.034,
+              0.064756,
+              0.966,
+              0.140922
+            ]
+          }
+        ]
       }
     },
     {
@@ -1840,7 +2312,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "10(a)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 10",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_10.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q10A.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q10A_scheme.webp"
@@ -1869,28 +2349,37 @@
           {
             "page": 33,
             "bbox": [
-              0.0285103,
-              0.1596658,
-              0.9714897,
+              0.019,
+              0.159666,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1901,9 +2390,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.034,
+              0.158197,
+              0.966,
+              0.416132
+            ]
+          }
+        ]
       }
     },
     {
@@ -1937,7 +2437,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "10(b)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 10",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_10.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q10B.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q10B_scheme.webp"
@@ -1966,28 +2474,37 @@
           {
             "page": 34,
             "bbox": [
-              0.0285103,
-              0.1385035,
-              0.9714897,
+              0.019,
+              0.138504,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -1998,9 +2515,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.034,
+              0.158197,
+              0.966,
+              0.416132
+            ]
+          }
+        ]
       }
     },
     {
@@ -2034,7 +2562,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "10(c)",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Texts and comparison rules for Question 10",
+            "image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/source_10.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q10C.webp",
         "mark_scheme_image_url": "assets/ocrenglit/OCR_H472_2023_JUNE_02/Q10C_scheme.webp"
@@ -2063,28 +2599,37 @@
           {
             "page": 35,
             "bbox": [
-              0.0285103,
-              0.1388395,
-              0.9714897,
+              0.019,
+              0.13884,
+              0.981,
               0.922212
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0285103,
-              0.0671817,
-              0.9714897,
-              0.9496137
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -2095,9 +2640,20 @@
           0
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed play or section heading for this question and its alternatives",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.034,
+              0.158197,
+              0.966,
+              0.416132
+            ]
+          }
+        ]
       }
     }
   ]

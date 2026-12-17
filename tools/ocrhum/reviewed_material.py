@@ -11,6 +11,7 @@ import base64
 from contextlib import ExitStack
 from functools import lru_cache
 from hashlib import sha256
+from html import escape
 import json
 from pathlib import Path
 
@@ -90,6 +91,14 @@ def apply(slug, paper, questions, assets, qp, ms):
                 file = Path(q['content']['question_image_url']).name
                 assets[file] = render(prompt, locs)
                 evidence['source_regions'] = locs
+            if 'preview' in unit:
+                q['preview_text'] = unit['preview']
+            if 'setup' in unit:
+                q.setdefault('context', {})['shared_stem_html'] = '<p>' + escape(unit['setup']) + '</p>'
+            if 'point' in unit:
+                q['primary_spec_points'] = [unit['point']]
+                evidence.update(tag_review='source_reviewed', tag_confidence=1,
+                                tag_basis='Printed play or section heading for this question and its alternatives')
             if 'note' in unit:
                 q['scheme_source_note'] = unit['note']
             if 'scheme' in unit:

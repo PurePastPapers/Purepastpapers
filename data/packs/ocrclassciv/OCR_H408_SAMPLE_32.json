@@ -86,9 +86,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q01_context.webp"
+            "label": "Source A",
+            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/source_A.webp"
           }
         ]
       },
@@ -120,10 +120,10 @@
           {
             "page": 9,
             "bbox": [
-              0.0285063,
-              0.171644,
-              0.9714937,
-              0.2590927
+              0.019,
+              0.174737,
+              0.981,
+              0.263697
             ]
           }
         ],
@@ -133,7 +133,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.034,
+              0.139615,
+              0.966,
+              0.566525
+            ]
+          }
+        ]
       }
     },
     {
@@ -167,7 +178,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "2",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Source A",
+            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/source_A.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q2.webp",
         "mark_scheme_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q2_scheme.webp"
@@ -196,19 +215,19 @@
           {
             "page": 9,
             "bbox": [
-              0.0285063,
-              0.257413,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.263697,
+              0.981,
+              0.897505
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0285063,
-              0.1013289,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.101368,
+              0.981,
+              0.812753
             ]
           }
         ],
@@ -218,7 +237,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.034,
+              0.139615,
+              0.966,
+              0.566525
+            ]
+          }
+        ]
       }
     },
     {
@@ -252,7 +282,15 @@
       "extended_response": false,
       "scheme_scope": "part",
       "scheme_question_number": "3",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Background for Questions 3 to 4",
+            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/source_B.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q3.webp",
         "mark_scheme_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q3_scheme.webp"
@@ -281,10 +319,10 @@
           {
             "page": 11,
             "bbox": [
-              0.0285063,
-              0.14292,
-              0.9714937,
-              0.3018261
+              0.019,
+              0.149339,
+              0.981,
+              0.303698
             ]
           }
         ],
@@ -294,7 +332,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.034,
+              0.679958,
+              0.966,
+              0.723102
+            ]
+          }
+        ]
       }
     },
     {
@@ -328,7 +377,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "4",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Background for Questions 3 to 4",
+            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/source_B.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q4.webp",
         "mark_scheme_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q4_scheme.webp"
@@ -357,19 +414,19 @@
           {
             "page": 11,
             "bbox": [
-              0.0285063,
-              0.3001463,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.303698,
+              0.981,
+              0.89515
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.0285063,
-              0.1013289,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.101368,
+              0.981,
+              0.833918
             ]
           }
         ],
@@ -379,7 +436,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.034,
+              0.679958,
+              0.966,
+              0.723102
+            ]
+          }
+        ]
       }
     },
     {
@@ -442,28 +510,28 @@
           {
             "page": 13,
             "bbox": [
-              0.0285063,
-              0.143827,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.149792,
+              0.981,
+              0.828466
             ]
           },
           {
             "page": 14,
             "bbox": [
-              0.0285063,
-              0.1013289,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.101368,
+              0.981,
+              0.889845
             ]
           },
           {
             "page": 15,
             "bbox": [
-              0.0285063,
-              0.1013995,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.101439,
+              0.981,
+              0.416899
             ]
           }
         ],
@@ -510,9 +578,9 @@
       "context": {
         "figures": [
           {
-            "label": "Official source material",
             "source": "question_paper",
-            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q06_context.webp"
+            "label": "Extended response instructions",
+            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/source_essay.webp"
           }
         ]
       },
@@ -544,37 +612,37 @@
           {
             "page": 16,
             "bbox": [
-              0.0285063,
-              0.1682173,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.173023,
+              0.981,
+              0.894078
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.0285063,
-              0.1013995,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.101439,
+              0.981,
+              0.262686
             ]
           },
           {
             "page": 18,
             "bbox": [
-              0.0285063,
-              0.1013289,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.101368,
+              0.981,
+              0.892397
             ]
           },
           {
             "page": 19,
             "bbox": [
-              0.0285063,
-              0.1015042,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.101544,
+              0.981,
+              0.423511
             ]
           }
         ],
@@ -584,7 +652,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.034,
+              0.071419,
+              0.966,
+              0.177125
+            ]
+          }
+        ]
       }
     },
     {
@@ -618,7 +697,15 @@
       "extended_response": true,
       "scheme_scope": "part",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Extended response instructions",
+            "image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/source_essay.webp"
+          }
+        ]
+      },
       "content": {
         "question_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q7.webp",
         "mark_scheme_image_url": "assets/ocrclassciv/OCR_H408_SAMPLE_32/Q7_scheme.webp"
@@ -647,28 +734,28 @@
           {
             "page": 20,
             "bbox": [
-              0.0285063,
-              0.1004554,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.102174,
+              0.981,
+              0.883596
             ]
           },
           {
             "page": 21,
             "bbox": [
-              0.0285063,
-              0.1225276,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.122567,
+              0.981,
+              0.883694
             ]
           },
           {
             "page": 22,
             "bbox": [
-              0.0285063,
-              0.1020586,
-              0.9714937,
-              0.9574108
+              0.019,
+              0.102098,
+              0.981,
+              0.444676
             ]
           }
         ],
@@ -678,7 +765,18 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.034,
+              0.071419,
+              0.966,
+              0.177125
+            ]
+          }
+        ]
       }
     }
   ]
