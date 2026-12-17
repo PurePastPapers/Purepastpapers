@@ -345,7 +345,7 @@ export default {
       },
       "AQA_8461_2023_JUNE_1F_Q05_7": {
         "assets": {
-          "CTX_8d60e39c3fe862b8.webp": "bedee0f1a0b044e9dc275c43f11eb9da098d119b08f9252f790f79043d34e19f",
+          "CTX_59dcacf17c44447c.webp": "d8070f368e6e2cfd47f0a32955bcee4197c14b6af179bb5230f3f8bef081e711",
           "Q05_7.webp": "06b26dbf2fa84fc0a8b96e3079a86d7abd087b5fbb95304aed1ce1dae264f805",
           "Q05_7_scheme.webp": "07d1a91c87be9d4e7717735a324b3a8ceef5ccc9884edbe208a6cb7176d598d5"
         },

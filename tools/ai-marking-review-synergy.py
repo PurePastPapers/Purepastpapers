@@ -654,6 +654,14 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         label = q.get('part_label')
         unit = by_label.get(label)
         illustrated = label in illustrated_labels and shard in {'trilogy-2022', 'trilogy-2023-illustrated'}
+        # This previously reviewed written answer shares the pH graph on
+        # page 22 with 05.6. Only 05.7 asks for an explanation. Keep the
+        # numeric read-off and all other illustrated questions out of this exception.
+        if (shard == 'biology-2023' and pid == archive.BIOLOGY_2023_1F and label == '05.7'
+                and source_hashes[0] == archive.BIOLOGY_2023_1F_SHA and unit
+                and unit['context_regions'][-1:] == [
+                    {'page': 22, 'bbox': [0.07008, 0.073544, 0.902977, 0.3979]}]):
+            illustrated = True
         key = paper['paper_code'], label
         if reason := inspected_holds.get(key):
             held[reason] += 1

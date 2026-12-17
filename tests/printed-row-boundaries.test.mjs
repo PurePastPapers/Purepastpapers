@@ -1150,3 +1150,28 @@ test('Pearson Further Pure Maths keeps the marking notes after the last total', 
   assert.ok(!pages(last.part_scheme_regions).includes(30));
   assert.ok(covers(pv('2025_NOVEMBER_02_Q11_U02').part_scheme_regions, 37, .09, .82));
 });
+
+test('AQA science keeps diagrams after a gap and shares them with independently selectable parts', () => {
+  const bio = part('aqagcsebio', 'AQA_8461_2018_JUNE_1H_Q01_6');
+  assert.ok(covers(bio.context_regions, 4, .46, .908));
+  assert.equal(bio.source_regions[0].page, 5);
+  for (const n of [4, 5]) {
+    const alloy = part('aqagcsechem', 'AQA_8462_SAMPLE_1F_Q01_' + n);
+    assert.ok(covers(alloy.context_regions, 4, .17, .303));
+    assert.ok(alloy.context_regions.filter(r => r.page === 4).every(r => r.bbox[3] < .38));
+  }
+  for (const n of [5, 6]) {
+    const circuits = part('aqagcsephysics', 'AQA_8463_2019_JUNE_1F_Q07_' + n);
+    assert.ok(covers(circuits.context_regions, 22, .18, .383));
+  }
+  const rays = part('aqagcsephysics', 'AQA_8463_2019_JUNE_2H_Q01_2');
+  assert.ok(covers(rays.source_regions, 2, .69, .869));
+  const field = part('aqagcsephysics', 'AQA_8463_SAMPLE_1H_Q06_2');
+  assert.ok(covers(field.source_regions, 13, .17, .59));
+  const logic = part('aqaphysics', 'AQA_7408_2025_JUNE_3BE_Q01_2');
+  assert.ok(covers(logic.source_regions, 3, .612, .79));
+  const chem = part('aqachem', 'AQA_7405_2025_JUNE_02_Q01_1');
+  assert.ok(covers(chem.context_regions, 2, .16, .33));
+  const transformer = part('aqasynergy', 'AQA_8465_SAMPLE_3F_Q06_5');
+  assert.ok(covers(transformer.context_regions, 22, .20, .36));
+});
