@@ -4,6 +4,35 @@ import { isAqaFurtherMathsPaper3Option } from '../engine/paper-choice.js';
 
 const isSynergyPaper4 = paper => /^AQA_8465_2025_JUNE_4[FH]$/.test(paper?.paper_id);
 
+// Keep the explanation with the paper, including for students using a PDF.
+// Choices omitted by the school's route are handled by the set text controls.
+export function paperCoverageDetails(paper) {
+  const reasons = new Map();
+  for (const item of paper.excluded_questions || []) {
+    if (item.reason_type === 'option_not_in_route' || !item.reason || !item.question_number) continue;
+    const missing = item.missing_stimulus?.join(', ');
+    const reason = missing ? `${missing}. ${item.reason}` : item.reason;
+    const marks = Number.isFinite(item.marks) ? ` (${item.marks} ${item.marks === 1 ? 'mark' : 'marks'})` : '';
+    if (!reasons.has(reason)) reasons.set(reason, []);
+    reasons.get(reason).push(`Q${item.question_number}${item.part_label || ''}${marks}`);
+  }
+  let coverage = paper.practice_coverage_note;
+  // Some earlier imports already enumerate each question in the summary.
+  // Shorten only when the entire list is reproduced by the details below.
+  const list = (paper.excluded_questions || []).map(q => `Q${q.question_number}: ${q.reason}`).join(' ');
+  if (reasons.size && coverage?.endsWith(list) && paper.excluded_questions.every(q => reasons.has(q.reason))) {
+    coverage = coverage.slice(0, -list.length).trim();
+  }
+  const notes = new Set([!paper.is_sample && paper.sample_note, paper.source_note, paper.pre_release_article_note,
+    paper.specification_note, paper.marks_note, coverage, paper.coverage_note].filter(Boolean));
+  if (!notes.size && !reasons.size) return '';
+  return html`${[...notes].map(note => html`<p class="small muted">${note}</p>`)}
+    ${reasons.size ? html`<details class="small">
+      <summary>Which questions are left out and why?</summary>
+      ${[...reasons].map(([reason, parts]) => html`<p><strong>${parts.join(', ')}</strong> · ${reason}</p>`)}
+    </details>` : ''}`;
+}
+
 const fmfb16 = {
   url: 'https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF',
   label: 'Formulae booklet (FMFB16)',

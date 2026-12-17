@@ -20,7 +20,7 @@ import { doodle } from '../doodles.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { icon } from '../icons.js';
 import { paperDisplayTitle } from '../paper-title.js';
-import { assessmentResourceLinks } from '../assessment-resources.js';
+import { assessmentResourceLinks, paperCoverageDetails } from '../assessment-resources.js';
 import { linkedRef, marksPill, questionRef, questionSnippet } from '../question-view.js';
 import { startSingle } from '../student.js';
 import { targetGrade } from '../subject-colours.js';
@@ -207,7 +207,7 @@ export async function mount(element, context) {
           ${replacement ? html`<a class="btn" href="${links.paper(subject.subject_id, replacement.paper_id)}">Open ${replacement.title}</a>` : ''}
           ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
           ${practiceQuestions.length && paper.assessment_note ? html`<p class="muted">${paper.assessment_note}</p>` : ''}
-          ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
+          ${paperCoverageDetails(paper)}
           ${hasUnavailableQuestions ? banner(`Some questions are unavailable for interactive practice. ${unavailableReason}`, { type: 'warn' }) : ''}
           ${practiceQuestions.length
             ? html`${locked.length && !teacherView

@@ -40,3 +40,33 @@ test('The retained Biology essays are alternatives, including on a partial Paper
     assert.match(p.choice_note,/one essay/i);
   }
 });
+
+import { paperCoverageDetails } from '../js/ui/assessment-resources.js';
+
+test('Paper details distinguish missing material and syllabus changes from set text choices', () => {
+  const page = file => String(paperCoverageDetails(read('data/packs/' + file + '.json').papers[0]));
+  const english = page('gcseenglang/AQA_8700_2022_JUNE_P1');
+  assert.match(english, /40 of 80 marks available/);
+  assert.match(english, /<details/);
+  for (const n of [1,2,3,4]) assert.match(english, new RegExp('Q' + n + ' '));
+  assert.equal(english.split('removes the reading extract').length, 2);
+  assert.doesNotMatch(english, /Q5 /);
+  const anthology = page('gcseenglit/EDUQAS_C720QS_2017_SUMMER_C1');
+  assert.match(anthology, /2027 anthology/);
+  assert.match(anthology, /Q7\.1 /);
+  assert.doesNotMatch(anthology, /Romeo and Juliet/);
+  const psych = page('psychology/AQA_7182_2020_NOVEMBER_01');
+  assert.match(psych, /Version 1\.4/);
+  assert.match(psych, /Q5\.1 \(1 mark\)/);
+  assert.match(psych, /long-term memory/);
+  assert.match(page('appsci/OCR_F180_SAMPLE'), /Q11\(a\)\(i\) \(2 marks\)/);
+});
+
+test('Show original source qualifications once, without mislabelling a demo or injecting source text', () => {
+  const text = String(paperCoverageDetails({ source_note:'<source>', sample_note:'Exemplar',
+    pre_release_article_note:'Article unavailable', coverage_note:'Shared', practice_coverage_note:'Shared',
+    excluded_questions:[{question_number:'01',missing_stimulus:['Extract A'],reason:'Omitted by AQA.'}] }));
+  assert.match(text, /&lt;source&gt;/);
+  for (const phrase of ['Shared','Article unavailable','Extract A','Exemplar','Q01']) assert.equal(text.split(phrase).length, 2);
+  assert.equal(String(paperCoverageDetails({is_sample:true, sample_note:'Demo'})), '');
+});
