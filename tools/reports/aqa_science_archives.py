@@ -129,7 +129,9 @@ def main():
             raise ValueError(f'{pid}: conflicting availability or source')
         report = build(pack, resources[url], args.cache / (PINNED[pid] + '.pdf'))
         path = DATA / 'reports' / rel
-        entry = {'file': rel, 'source_url': url, 'sections': len(report['sections'])}
+        # The pack already supplies the identical URL. Match extract.write_index.
+        entry = {'file': rel, 'sections': len(report['sections']),
+                 'source_kind': report['source_kind'], 'source_host': report['source_host']}
         if args.write:
             if path.exists() and json.loads(path.read_bytes()).get('extractor_version') != report['extractor_version']:
                 raise ValueError(f'{pid}: preserve existing report')
