@@ -726,3 +726,15 @@ test('Only verified Media Studies Figure 1 editions restore the first question a
     }
   }
 });
+
+test('GCSE Business keeps real carried answers and drops empty strips and the following table header', () => {
+  const rows = key => part('ocrgcsebus','OCR_J204_'+key).scheme_regions;
+  assert.deepEqual(rows('2021_NOVEMBER_01_Q16_U03').map(r=>r.page),[6]);
+  assert.deepEqual(rows('2021_NOVEMBER_01_Q17_U04').map(r=>r.page),[14,15]);
+  assert.ok(rows('2021_NOVEMBER_01_Q17_U04').at(-1).bbox[3] >= 77.9);
+  assert.ok(rows('2024_JUNE_01_Q17_U05').at(-1).bbox[3] >= 110);
+  const closing = rows('2024_JUNE_01_Q17_U06').at(-1);
+  assert.equal(closing.page,21);
+  assert.ok(closing.bbox[3] > 146 && closing.bbox[3] < 147);
+  assert.ok(rows('2024_JUNE_01_Q17_U03').at(-1).bbox[3]>532);
+});
