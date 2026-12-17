@@ -73,7 +73,15 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
             catalogue_text = catalogue_path.read_text()
             catalogue = json.loads(catalogue_text)
             assets = catalogue['assets']
-            renderer = renderer_type(str(source))
+            # Legacy overrides use printer-page coordinates. New international
+            # reviews can refer to the visible page used by gcsemaths.build.
+            # Both conventions can occur in the same paper.
+            renderers = {None: renderer_type(str(source))}
+            if any(entry.get('question_region_box') == 'CropBox' for entry in entries.values()):
+                spec = importlib.util.spec_from_file_location('gcse_render', ROOT / 'tools/gcsemaths/render.py')
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                renderers['CropBox'] = module.SourceRenderer(str(source))
             old_stems = set()
             reviewed_stems = {}
 
@@ -98,6 +106,12 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     raise ValueError(f'Mark tariff changed for {qid}')
                 if pv['question_source_sha256'] != entry['source_sha256']:
                     raise ValueError(f'Source changed for {qid}')
+                box = entry.get('question_region_box')
+                if box not in renderers:
+                    raise ValueError(f'Unknown question page box for {qid}')
+                renderer = renderers[box]
+                if box:
+                    pv['question_region_box'] = box
                 short_id = qid.removeprefix(f'{paper}_')
                 context = question.setdefault('context', {})
                 if 'part_label' in entry:

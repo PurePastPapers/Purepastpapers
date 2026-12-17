@@ -43,3 +43,21 @@ test('the pyramid height part provides the printed length in standalone and link
   const previous = pack.questions.find(q => q.question_id === 'EDX_4PM1_2021_NOVEMBER_02_Q09_U03');
   assert.match(String(linkedPartBody(part, { parts: [previous, part] })), /Given that BD = 6 cm/);
 });
+
+test('4PM1 uses the PDF CropBox for the revised prompt and facing graph, preserving earlier MediaBox reviews', () => {
+  const imgWidth = q => {
+    const [,,paper,key] = q.content.question_image_url.split('/');
+    const path = '../data/edxigfpm-assets/' + paper + '.json';
+    const file = JSON.parse(readFileSync(new URL(path, import.meta.url))).assets[key];
+    const bytes = Buffer.from(file.base64,'base64');
+    assert.equal(bytes.toString('ascii',12,16), 'VP8L');
+    return 1 + (bytes.readUInt32LE(21) & 0x3fff);
+  };
+  // At scale 1.6, the visible page is 953 pixels wide. The surrounding
+  // printer margins of the 1044px media page are outside this review.
+  const [plot] = questions('2022_JANUARY_01R','9');
+  assert.equal(imgWidth(plot),873);
+  assert.equal(plot.provenance.question_region_box,'CropBox');
+  const [previous] = questions('2025_JUNE_01','4');
+  assert.equal(imgWidth(previous),777);
+});
