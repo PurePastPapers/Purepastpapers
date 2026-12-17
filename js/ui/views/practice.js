@@ -2154,7 +2154,7 @@ export async function mount(element, context) {
           ${practiceReferencePanel([paper], { questions: entry.parts })}
           ${linkedNote(entry)}
           ${pupilTools ? goLine(id) : ''}
-          <div class="qgroup__intro">${linkedIntro(entry)}</div>
+          <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
           ${entry.parts.map((part) => {
             const uses = linkedUses(part, entry);
             const partId = part.question_id;

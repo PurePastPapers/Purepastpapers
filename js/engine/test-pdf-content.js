@@ -17,6 +17,7 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
   const work = snapshot.groups.flatMap(group => (group.parts || []).map(part => ({group, part})));
   const precedingIds = new Set();
   const referenceById = new Map(work.map(({group, part}) => [part.id, displayedPartLabel(group.number, part.label)]));
+  const seenEarlier = new Set();
   const seenBooklets = new Set();
   const seenReviewLinks = new Set();
   const imagePromises = new Map();
@@ -72,6 +73,27 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
           sourceLabelAdded = true;
         }
         const context = question.context || {};
+        const earlier = question.earlier_prompts;
+        const supporting = earlier?.items.filter(prior => !referenceById.has(prior.id) && !seenEarlier.has(prior.id));
+        if (supporting?.length) {
+          if (item.earlierVerified) {
+            questionBlocks.push({type: 'text', role: 'notice',
+              text: `Earlier parts and diagrams for ${localReference}. These are unscored. Only answer the selected tasks.`});
+            for (const prior of supporting) {
+              seenEarlier.add(prior.id);
+              await appendContextAsset(questionBlocks, prior.url, `Earlier part ${prior.label} (unscored context)`,
+                missing, assetOptions, seenContext);
+            }
+          } else if (isOfficialUrl(earlier.source)) {
+            if (!seenBooklets.has(earlier.source)) {
+              questionBlocks.push({type: 'link', text: `Earlier material for ${localReference} (unscored)`, url: earlier.source});
+              seenBooklets.add(earlier.source);
+            }
+          } else {
+            questionBlocks.push({type: 'text', role: 'notice',
+              text: `For earlier diagrams, open Question ${question.question_number} in Practice. This test has no saved copy of those diagrams.`});
+          }
+        }
         if (context.required_stimulus_unavailable) {
           missing.push({ kind: 'question', reference: part.reference, reason: context.required_stimulus_unavailable });
         }

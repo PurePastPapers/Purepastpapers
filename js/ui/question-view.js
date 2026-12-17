@@ -2,6 +2,7 @@
 // A question's content may be HTML, an image, or both (PRD 8.2: question_html / question_image_url).
 
 import { html, isSafeUrl, sanitizeHtml } from '../core/dom.js';
+import { earlierPromptGroups } from '../engine/earlier-prompts.js';
 import { sourceImage } from '../data/source-images.js';
 import { fmtMinutes } from '../core/utils.js';
 import { isReviewResource, leadInStems, linkedPartStem, officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
@@ -10,6 +11,18 @@ import { difficultyBadge, sourceBadge } from './ui.js';
 import { icon } from './icons.js';
 
 const image = sourceImage;
+
+function earlierPrompts(parts, openContexts) {
+  return earlierPromptGroups(parts).map(group => html`
+    <details class="question-context" data-question-context="${group.id}" ${openContexts.includes(group.id) ? 'open' : ''}>
+      <summary>Earlier parts and diagrams for Question ${group.number}</summary>
+      <div class="stack">
+        <p class="small muted">Unscored context. Only answer the selected parts below.</p>
+        ${group.items.map(item => html`<div class="qcontent">${image(item.url, 'Earlier part ' + item.label)}</div>`)}
+        ${group.source ? html`<a href="${group.source}" target="_blank" rel="noopener">Open this question in the original paper (PDF)</a>` : ''}
+      </div>
+    </details>`);
+}
 
 export function questionBody(question, { contextOpen = false } = {}) {
   const { question_html: markup, question_image_url: url } = question.content || {};
@@ -20,6 +33,7 @@ export function questionBody(question, { contextOpen = false } = {}) {
   const hasSetup = Boolean(context.shared_stem_html || required || lead);
   return html`<div class="stack" data-question-flow>
     ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
+    ${earlierPrompts([question], contextOpen ? [question.question_id] : [])}
     ${hasSetup ? html`<div class="stack" data-question-required-context>
       ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
       ${required}
@@ -297,7 +311,7 @@ export function linkedNote(entry) {
 const linkedParent = (part) => part.parent_question_id || part.question_number;
 
 /** The question's introduction and printed resources, shown once above the parts. */
-export function linkedIntro(entry) {
+export function linkedIntro(entry, { openContexts = [] } = {}) {
   const parents = new Set();
   const assets = new Set();
   const prompts = new Set(entry.parts.map(part => part.content?.question_image_url));
@@ -320,8 +334,9 @@ export function linkedIntro(entry) {
       ${shared ? html`<div class="qcontent question-stem">${sanitizeHtml(shared)}</div>` : ''}
       ${printed}` : '';
   });
-  return sections.some(Boolean)
-    ? html`<div class="stack" data-question-required-context>${sections}</div>`
+  const prior = earlierPrompts(entry.parts, openContexts);
+  return prior.length || sections.some(Boolean)
+    ? html`<div class="stack" data-question-required-context>${prior}${sections}</div>`
     : '';
 }
 

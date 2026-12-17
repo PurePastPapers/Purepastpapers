@@ -194,17 +194,19 @@ function cropReferences(question, version) {
   return {
     prompt: paths([question_html, question_image_url, shared_stem_html, stem_image_url, lead_in_image_url,
       booklet_image_url, erratum_image_url, intros, figures, article?.page_image_urls]),
+    earlier: paths(question?.earlier_prompts?.items?.map(item => item.url) || []),
     scheme: paths([mark_scheme_html, mark_scheme_image_url || (!mark_scheme_html?.trim() ? full_scheme_image_url : null)]),
   };
 }
 
 async function fingerprintCrops(questions, checksums, signal, version) {
   const references = new Map([...questions].map(([id, item]) => [id, cropReferences(item.question, version)]));
-  const paths = [...new Set([...references.values()].flatMap(ref => [...ref.prompt, ...ref.scheme]))];
+  const paths = [...new Set([...references.values()].flatMap(ref => [...ref.prompt, ...ref.scheme, ...ref.earlier]))];
   const hashes = await checksums(paths, { signal });
   const fingerprint = (refs) => refs.length ? digest(refs.map(path => [path, hashes.get(path) ?? null])) : null;
   return new Map([...references].map(([id, refs]) => [id, {
     prompt: fingerprint(refs.prompt), scheme: fingerprint(refs.scheme),
+    earlier: refs.earlier.every(path => hashes.get(path)) ? fingerprint(refs.earlier) : null,
   }]));
 }
 
@@ -215,6 +217,7 @@ export async function pinTestCrops(snapshot, questions, { checksums = sourceImag
   const crops = await fingerprintCrops(questions, checksums, signal, version);
   const groups = snapshot.groups.map(group => ({ ...group, parts: group.parts.map(part => ({
     ...part, promptCrops: crops.get(part.id)?.prompt ?? null, schemeCrops: crops.get(part.id)?.scheme ?? null,
+    ...(crops.get(part.id)?.earlier ? { earlierCrops: crops.get(part.id).earlier } : {}),
   })) }));
   const { id, ...data } = snapshot;
   const pinned = { ...data, groups, cropVersion: version };
@@ -228,7 +231,7 @@ async function restoreCompactionCrops(snapshot, candidates, crops, verified, ima
   if (!review) return;
   const approved = new Map();
   for (const [part, current] of candidates) {
-    const { prompt, scheme } = crops.get(part.id);
+    const { prompt, scheme, earlier } = crops.get(part.id);
     const receipt = digest([snapshot.subjectId, part.id, part.fingerprint, part.maxMarks,
       part.promptCrops, part.schemeCrops, prompt, scheme]);
     if (review.compactionSnapshotCropReceipts.has(receipt)
@@ -270,9 +273,11 @@ export async function verifyTestCrops(snapshot, questions, { checksums = sourceI
   for (const part of snapshot.groups.flatMap(group => group.parts)) {
     const current = questions.get(part.id);
     if (!current) continue;
-    const { prompt, scheme } = crops.get(part.id);
+    const { prompt, scheme, earlier } = crops.get(part.id);
     const item = {
       ...current,
+      // A change to optional setup must not invalidate a saved answer or scheme.
+      ...(current.question.earlier_prompts ? { earlierVerified: Boolean(earlier && part.earlierCrops === earlier) } : {}),
       promptRevised: Boolean(current.promptRevised || (part.promptCrops !== prompt
         && !isApprovedCrop(current.compatibleCrops, part.promptCrops, prompt))),
       schemeRevised: part.schemeCrops !== scheme && !isApprovedCrop(current.compatibleSchemeCrops, part.schemeCrops, scheme),

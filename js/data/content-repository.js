@@ -12,6 +12,7 @@ import { naturalCompare } from '../core/utils.js';
 import { createSpecIndex } from '../engine/spec-index.js';
 import { createCurriculumMap } from '../engine/curriculum-map.js';
 import { createTextbookIndex } from '../engine/textbook-index.js';
+import { attachEarlierPrompts } from '../engine/earlier-prompts.js';
 import { linkGroups } from '../engine/linked-parts.js';
 import { questionPracticeMinutes } from '../engine/paper-choice.js';
 
@@ -236,6 +237,7 @@ async function loadBundle(subjectId) {
   }
 
   reconcilePaperQuestions(papersById, questionsById);
+  attachEarlierPrompts(papersById, questionsById);
 
   // Parts that build on each other's answers are offered together as one question, and
   // only once every part's topics are learned (engine/linked-parts.js).
