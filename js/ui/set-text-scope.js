@@ -3,6 +3,7 @@
 // Practice and the subject page. Choices live in preferences.setTexts[subjectId].
 
 import { html } from '../core/dom.js';
+import { countPracticeCards } from '../engine/linked-parts.js';
 import * as api from '../data/api.js';
 import { OTHER_TEXT, choiceNoun, chosenTitles, hasSetTexts, normaliseTexts, questionOptions, setTextConfig, slotPick, textsConfigured } from '../engine/set-texts.js';
 import { banner, openModal } from './ui.js';
@@ -31,12 +32,15 @@ export async function saveTextChoice(subjectId, choice) {
 
 /** Question counts per option id, from the subject's whole bank. */
 export function textQuestionCounts(subject, questions = []) {
-  const counts = new Map();
+  const matches = new Map();
   for (const question of questions) {
-    if (question.is_sample || question.include_in_custom_pool === false) continue;
-    for (const { option } of questionOptions(subject, question)) counts.set(option.id, (counts.get(option.id) || 0) + 1);
+    if (question.is_sample || question.include_in_custom_pool === false || question.context?.required_stimulus_unavailable) continue;
+    for (const { option } of questionOptions(subject, question)) {
+      if (!matches.has(option.id)) matches.set(option.id, []);
+      matches.get(option.id).push(question);
+    }
   }
-  return counts;
+  return new Map([...matches].map(([id, rows]) => [id, countPracticeCards(rows)]));
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
