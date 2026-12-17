@@ -49,3 +49,24 @@ for (const [slug, paperId, unit, pages, resource] of [
     assert.equal(sibling.context?.official_scheme_required, undefined);
   });
 }
+
+test('The conflicting Sikhism guidance is flagged in a downloaded scheme too', async () => {
+  const { papers: [paper], questions } = read('data/packs/eqalrs/EDUQAS_A120QS_2018_SUMMER_1F.json');
+  const question = questions.find(q => q.part_label === '4(b)');
+  const id = question.question_id;
+  const snapshot = { version: 1, groups: [{ number: 1, parts: [{ id, reference: '4(b)', maxMarks: 30 }] }] };
+  const pdf = await prepareTestPdf(snapshot, new Map([[id, { question, paper }]]), { kind: 'scheme' });
+  const blocks = pdf.scheme.groups[0].blocks;
+  assert.ok(blocks.some(b => b.type === 'text' && b.text === question.scheme_source_note));
+  assert.ok(blocks.some(b => b.type === 'link' && b.url.endsWith('#page=6')));
+  assert.ok(!blocks.some(b => b.type === 'image'));
+});
+
+test('A marking grid can follow the indicative content, outside its inclusive page range', () => {
+  const provenance = { scheme_source_url: 'https://pastpapers.download.wjec.co.uk/S25/S25-A720U20-1.pdf#page=22' };
+  const links = pages => questionSchemePdfLinks({ provenance, scheme_pdf_pages: pages });
+  const valid = links({ grid: 22, indicative: 7, end: 8 });
+  assert.deepEqual(valid.map(item => item.url.split('#')[1]), ['page=22', 'page=7']);
+  assert.deepEqual(links({ grid: 8, indicative: 7, end: 10 }), []);
+  assert.deepEqual(links({ grid: 22, indicative: -1, end: 9 }), []);
+});

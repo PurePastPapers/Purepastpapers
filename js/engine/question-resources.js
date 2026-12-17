@@ -34,7 +34,8 @@ export function questionResourceUrl(resource) {
 export function questionSchemePdfLinks(question) {
   const source = officialResourceUrl(question.provenance?.scheme_source_url);
   const { grid, indicative, end } = question.scheme_pdf_pages || {};
-  if (!source || ![grid, indicative, end].every(Number.isInteger) || grid < 1 || grid > indicative || indicative > end) return [];
+  if (!source || ![grid, indicative, end].every(Number.isInteger) || grid < 1 || indicative < 1
+    || indicative > end || (grid > indicative && grid <= end)) return [];
   const link = (page, label) => ({ url: `${source.split('#')[0]}#page=${page}`, label });
   const reference = `question ${question.scheme_question_number || question.question_number}`;
   const indicativePages = indicative === end ? `page ${indicative}` : `pages ${indicative}–${end}`;

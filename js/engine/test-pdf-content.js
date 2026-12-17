@@ -356,6 +356,9 @@ async function appendScheme(blocks, question, paper, part, localReference, missi
     if (officialSchemeUrl) blocks.push({ type: 'link', text: 'Open the original full-paper mark scheme', url: officialSchemeUrl });
     return false;
   }
+  if (question.scheme_source_note) {
+    blocks.push({ type: 'text', text: question.scheme_source_note, role: 'notice' });
+  }
   const scopedLinks = questionSchemePdfLinks(question);
   if (scopedLinks.length && !markup.trim() && !image) {
     for (const { url, label } of scopedLinks) blocks.push({ type: 'link', text: label, url });
@@ -384,9 +387,6 @@ async function appendScheme(blocks, question, paper, part, localReference, missi
     if (officialSchemeUrl) blocks.push({type: 'link', text: 'Open the official mark scheme', url: officialSchemeUrl});
   } else if (scope === 'parent_part') {
     blocks.push({type: 'text', text: `Scheme scope: full part ${question.scheme_part || ''}.`, role: 'notice'});
-  }
-  if (question.scheme_source_note) {
-    blocks.push({ type: 'text', text: question.scheme_source_note, role: 'notice' });
   }
   const issueCount = missing.length;
   if (markup) await appendHtml(blocks, markup, `Mark scheme for ${part.reference}`, missing, assets, 'scheme');
