@@ -25,7 +25,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 import alayout  # noqa: E402
-from tools.boards.aqa import environmental_tasks, media_figures  # noqa: E402
+from tools.boards.aqa import environmental_tasks, media_figures, product_design  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 
@@ -146,6 +146,9 @@ def build_paper(code, paper, docs, sources, subject):
     available = alayout._count([u for u in units if u['label'] in ids], groups, choose)
     if held:
         pack_paper.update(coverage_status='partial', available_marks=available)
+    if code == '7552':
+        with fitz.open(qpath) as qdoc, fitz.open(mpath) as mdoc:
+            product_design.apply(pack_paper, questions, crops, qdoc, mdoc)
     if pid == environmental_tasks.EDITION or pid in environmental_tasks.EXCLUSIONS:
         with fitz.open(qpath) as qdoc, fitz.open(mpath) as mdoc:
             environmental_tasks.apply(pack_paper, questions, crops, qdoc, mdoc)

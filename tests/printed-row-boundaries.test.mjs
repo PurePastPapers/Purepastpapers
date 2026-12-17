@@ -1237,3 +1237,48 @@ test('Pearson Design and Technology keeps the drawing, flowchart and chart in th
     ['2025_JUNE_1F_Q06_P19', 19, .39, .65],
   ]) assert.ok(covers(part('edxdt', 'EDX_1DT0_' + code).scheme_regions, page, start, end), code);
 });
+
+test('AQA Product Design keeps distinct tariffs and retires combined cards without changing saved marks', () => {
+  for (const [paperId, old, expected] of [
+    ['2020_NOVEMBER_01', '11', [['11', 6], ['12.1', 4], ['12.2', 2]]],
+    ['2021_NOVEMBER_02', '11', [['11.1', 3], ['11.2', 3], ['12.1', 2], ['12.2', 2]]],
+    ['2022_JUNE_01', '04', [['04', 9], ['05.1', 1], ['05.2', 2]]],
+    ['2023_JUNE_02', '15', [['15', 6], ['16.1', 2], ['16.2', 1]]],
+    ['2024_JUNE_01', '18', [['18', 9], ['19.1', 1], ['19.2', 1], ['19.3', 1]]],
+  ]) {
+    const pid = 'AQA_7552_' + paperId;
+    const rows = paper('aqaaldt', pid);
+    const original = rows.find(q => q.question_id === pid + '_Q' + old);
+    assert.ok(original.historical_only && !original.include_in_custom_pool, pid);
+    assert.equal(original.marks, expected.reduce((m, [, marks]) => m + marks, 0));
+    const active = rows.filter(q => !q.historical_only);
+    const names = new Set(expected.map(([label]) => label));
+    assert.deepEqual(active.filter(q => names.has(q.scheme_question_number))
+      .map(q => [q.scheme_question_number, q.marks]), expected);
+  }
+});
+test('Product Design standalone tasks keep printed data and drawing fields without a preceding answer', () => {
+  const get = (pid, ref) => paper('aqaaldt', 'AQA_7552_' + pid)
+    .find(q => !q.historical_only && q.scheme_question_number === ref);
+  const graph = get('2020_NOVEMBER_01', '12.1');
+  assert.ok(covers(graph.provenance.scheme_regions, 18, .63, .908));
+  const share = get('2020_NOVEMBER_01', '12.2');
+  assert.ok(covers(share.provenance.context_regions, 14, .2, .82));
+  assert.ok(!share.depends_on_question_ids?.length);
+  const ink = get('2021_NOVEMBER_02', '11.2');
+  const fact = ink.provenance.context_regions.at(-1);
+  assert.equal(fact.page, 12);
+  assert.ok(fact.bbox[0] > .28 && fact.bbox[2] < .8 && fact.bbox[3] > .71);
+  assert.ok(!ink.depends_on_question_ids?.length);
+  const price = get('2024_JUNE_01', '05.2');
+  assert.deepEqual(price.depends_on_question_ids, [get('2024_JUNE_01', '05.1').question_id]);
+  assert.deepEqual(get('2024_JUNE_01', '07.2').depends_on_question_ids, [get('2024_JUNE_01', '07.1').question_id]);
+  const packaging = get('2023_JUNE_02', '13.2');
+  assert.ok(covers(packaging.provenance.context_regions, 16, .14, .63));
+  assert.ok(!packaging.depends_on_question_ids?.length);
+  const waste = get('2021_NOVEMBER_01', '12');
+  assert.ok(covers(waste.provenance.source_regions, 14, .44, .53));
+  assert.ok(!get('2021_NOVEMBER_01', '13').context.stem_image_url);
+  const cumulative = get('2021_NOVEMBER_01', '15');
+  assert.ok(covers(cumulative.provenance.source_regions, 19, .16, .85));
+});
