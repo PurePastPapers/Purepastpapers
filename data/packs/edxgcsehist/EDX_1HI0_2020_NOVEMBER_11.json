@@ -27,7 +27,9 @@
         "EDX_1HI0_2020_NOVEMBER_11_Q03",
         "EDX_1HI0_2020_NOVEMBER_11_Q04",
         "EDX_1HI0_2020_NOVEMBER_11_Q05",
-        "EDX_1HI0_2020_NOVEMBER_11_Q06"
+        "EDX_1HI0_2020_NOVEMBER_11_Q05_SPAG",
+        "EDX_1HI0_2020_NOVEMBER_11_Q06",
+        "EDX_1HI0_2020_NOVEMBER_11_Q06_SPAG"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -41,19 +43,18 @@
       "choice_groups": [
         [
           [
-            "EDX_1HI0_2020_NOVEMBER_11_Q05"
+            "EDX_1HI0_2020_NOVEMBER_11_Q05",
+            "EDX_1HI0_2020_NOVEMBER_11_Q05_SPAG"
           ],
           [
-            "EDX_1HI0_2020_NOVEMBER_11_Q06"
+            "EDX_1HI0_2020_NOVEMBER_11_Q06",
+            "EDX_1HI0_2020_NOVEMBER_11_Q06_SPAG"
           ]
         ]
       ],
       "choice_choose": [
         1
-      ],
-      "coverage_status": "partial",
-      "available_marks": 48,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      ]
     }
   ],
   "questions": [
@@ -565,6 +566,89 @@
       ]
     },
     {
+      "question_id": "EDX_1HI0_2020_NOVEMBER_11_Q05_SPAG",
+      "parent_question_id": "EDX_1HI0_2020_NOVEMBER_11_Q05_P",
+      "paper_id": "EDX_1HI0_2020_NOVEMBER_11",
+      "subject_id": "EDX_GCSE_HIST_1HI0",
+      "qualifications": [
+        "1HI0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "History",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1HI0",
+      "qualification_code": "1HI0",
+      "component": "11",
+      "module_id": "11",
+      "year": 2020,
+      "series": "November",
+      "question_number": "05",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_que_20201112.pdf#page=10",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_que_20201112.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1HI0_2020_NOVEMBER_11_Q05"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_11/Q05_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_11/Q05_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_que_20201112.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_msc_20210211.pdf",
+        "question_source_sha256": "1254a6cb437f764e1de9673240e5bf4b8a50029a545362e6503ac8008ce23ce6",
+        "scheme_source_sha256": "7b4b5517afb6776daa40d55f0cfd36327f8b242859113d87a663e6bce2e312b3",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.069915,
+              0.383266,
+              0.908,
+              0.413926
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.055,
+              0.080973,
+              0.94519,
+              0.330905
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1HI0_SKILL_SPAG"
+      ],
+      "part_label": "SPaG",
+      "depends_on_question_ids": [
+        "EDX_1HI0_2020_NOVEMBER_11_Q05"
+      ]
+    },
+    {
       "question_id": "EDX_1HI0_2020_NOVEMBER_11_Q06",
       "parent_question_id": "EDX_1HI0_2020_NOVEMBER_11_Q06_P",
       "paper_id": "EDX_1HI0_2020_NOVEMBER_11",
@@ -649,6 +733,89 @@
       },
       "primary_spec_points": [
         "EDX_1HI0_11_KT2"
+      ]
+    },
+    {
+      "question_id": "EDX_1HI0_2020_NOVEMBER_11_Q06_SPAG",
+      "parent_question_id": "EDX_1HI0_2020_NOVEMBER_11_Q06_P",
+      "paper_id": "EDX_1HI0_2020_NOVEMBER_11",
+      "subject_id": "EDX_GCSE_HIST_1HI0",
+      "qualifications": [
+        "1HI0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "History",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1HI0",
+      "qualification_code": "1HI0",
+      "component": "11",
+      "module_id": "11",
+      "year": 2020,
+      "series": "November",
+      "question_number": "06",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_que_20201112.pdf#page=10",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_que_20201112.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1HI0_2020_NOVEMBER_11_Q06"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_11/Q06_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_11/Q06_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_que_20201112.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_11_msc_20210211.pdf",
+        "question_source_sha256": "1254a6cb437f764e1de9673240e5bf4b8a50029a545362e6503ac8008ce23ce6",
+        "scheme_source_sha256": "7b4b5517afb6776daa40d55f0cfd36327f8b242859113d87a663e6bce2e312b3",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.069915,
+              0.688108,
+              0.908,
+              0.718769
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.055,
+              0.052601,
+              0.94791,
+              0.302533
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1HI0_SKILL_SPAG"
+      ],
+      "part_label": "SPaG",
+      "depends_on_question_ids": [
+        "EDX_1HI0_2020_NOVEMBER_11_Q06"
       ]
     }
   ]

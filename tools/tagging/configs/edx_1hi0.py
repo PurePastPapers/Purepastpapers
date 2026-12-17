@@ -1,4 +1,5 @@
 import re as _re
+from _pearson_written import HISTORY_SKILLS, reviewed_point
 SUBJECT = 'EDX_GCSE_HIST_1HI0'; STEM = 'EDX_1HI0'
 SOURCE_NOTE = 'Pearson Edexcel GCSE History (1HI0) key topics within each option (Papers 1-3); Paper 1 questions 1-2 are the historic environment; other questions tagged by keyword rules (names, events and dates) and a text model within the option'
 
@@ -89,9 +90,12 @@ SECTIONS = [
   ('KT3', 'US involvement in the Vietnam War, 1954-75', r'gulf of tonkin|rolling thunder|tet|my lai|vietnami[sz]ation|viet ?cong|ho chi minh|search and destroy|dien bien phu|domino|guerrilla|escalat|operation|napalm|agent orange'),
   ('KT4', 'Reactions to, and the end of, US involvement in Vietnam, 1964-75', r'anti-?war|kent state|draft|media|protest|paris peace|fall of saigon|hawks|doves|fulbright|cambodia|opposition|withdraw|television')]),
 ]
+SECTIONS.append(HISTORY_SKILLS)
 _P1 = {'10', '11', '12', '13'}
-FIXED_BASIS = 'Paper 1 questions 1-2 are the historic environment'
+FIXED_BASIS = 'Printed task and assessment grid'
 def FIXED(q):
+    if point := reviewed_point(q):
+        return point
     c = q.get('component')
     if c in _P1:
         m = _re.match(r'0*(\d+)', str(q.get('question_number') or ''))

@@ -36,6 +36,7 @@
         "EDX_1GB0_2020_NOVEMBER_01_Q02F",
         "EDX_1GB0_2020_NOVEMBER_01_Q02G",
         "EDX_1GB0_2020_NOVEMBER_01_Q02H",
+        "EDX_1GB0_2020_NOVEMBER_01_Q02H_SPAG",
         "EDX_1GB0_2020_NOVEMBER_01_Q03A",
         "EDX_1GB0_2020_NOVEMBER_01_Q03B",
         "EDX_1GB0_2020_NOVEMBER_01_Q03C",
@@ -51,10 +52,7 @@
       "question_source_sha256": "4d8d83d61a063db402d212e2f49272f05e3bdb0f9e4ac92eb1b30b3db2a9c1e3",
       "scheme_source_sha256": "ad0eb06eaa028e2c9811cb64ba2e89844c290c8b898a4543599ff5f82ced0e0e",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_01_pef_20210211.pdf",
-      "coverage_status": "partial",
-      "available_marks": 90,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_01_pef_20210211.pdf"
     }
   ],
   "questions": [
@@ -1379,6 +1377,98 @@
         "EDX_1GB0_HUM_D1"
       ],
       "part_label": "(h)"
+    },
+    {
+      "question_id": "EDX_1GB0_2020_NOVEMBER_01_Q02H_SPAG",
+      "parent_question_id": "EDX_1GB0_2020_NOVEMBER_01_Q02",
+      "paper_id": "EDX_1GB0_2020_NOVEMBER_01",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "01",
+      "module_id": "01",
+      "year": 2020,
+      "series": "November",
+      "question_number": "02",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_01_que_20201112.pdf#page=17",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_01_que_20201112.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GB0_2020_NOVEMBER_01_Q02H"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2020_NOVEMBER_01/Q02H_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2020_NOVEMBER_01/Q02H_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_01_que_20201112.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_01_msc_20210211.pdf",
+        "question_source_sha256": "4d8d83d61a063db402d212e2f49272f05e3bdb0f9e4ac92eb1b30b3db2a9c1e3",
+        "scheme_source_sha256": "ad0eb06eaa028e2c9811cb64ba2e89844c290c8b898a4543599ff5f82ced0e0e",
+        "source_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.078,
+              0.263295,
+              0.908,
+              0.292644
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.055,
+              0.436545,
+              0.945,
+              0.895621
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.055,
+              0.080614,
+              0.945,
+              0.163514
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_SPAG"
+      ],
+      "part_label": "(h) SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GB0_2020_NOVEMBER_01_Q02H"
+      ]
     },
     {
       "question_id": "EDX_1GB0_2020_NOVEMBER_01_Q03A",

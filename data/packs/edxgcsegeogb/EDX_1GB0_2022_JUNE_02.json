@@ -34,8 +34,11 @@
         "EDX_1GB0_2022_JUNE_02_Q06B",
         "EDX_1GB0_2022_JUNE_02_Q06C",
         "EDX_1GB0_2022_JUNE_02_Q07",
+        "EDX_1GB0_2022_JUNE_02_Q07_SPAG",
         "EDX_1GB0_2022_JUNE_02_Q08A",
-        "EDX_1GB0_2022_JUNE_02_Q09A"
+        "EDX_1GB0_2022_JUNE_02_Q09A",
+        "EDX_1GB0_2022_JUNE_02_Q10A",
+        "EDX_1GB0_2022_JUNE_02_Q11A"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -54,14 +57,20 @@
           [
             "EDX_1GB0_2022_JUNE_02_Q09A"
           ]
+        ],
+        [
+          [
+            "EDX_1GB0_2022_JUNE_02_Q10A"
+          ],
+          [
+            "EDX_1GB0_2022_JUNE_02_Q11A"
+          ]
         ]
       ],
       "choice_choose": [
+        1,
         1
-      ],
-      "coverage_status": "partial",
-      "available_marks": 64,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      ]
     }
   ],
   "questions": [
@@ -1191,6 +1200,89 @@
       ]
     },
     {
+      "question_id": "EDX_1GB0_2022_JUNE_02_Q07_SPAG",
+      "parent_question_id": "EDX_1GB0_2022_JUNE_02_Q07_P",
+      "paper_id": "EDX_1GB0_2022_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2022,
+      "series": "June",
+      "question_number": "07",
+      "marks": 4,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf#page=17",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GB0_2022_JUNE_02_Q07"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_02/Q07_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_02/Q07_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-rms-20220825.pdf",
+        "question_source_sha256": "7396e499abf7fd829a4b8eeb45a4b9870566d48fa6bbf58913d93555e309c40b",
+        "scheme_source_sha256": "05e3e3944316375bcdbddd1fca2c69722c7283952f0f574c7c88dd3a3e9e9362",
+        "source_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.078,
+              0.190072,
+              0.908,
+              0.220732
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.055,
+              0.06117,
+              0.945,
+              0.596197
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_SPAG"
+      ],
+      "part_label": "SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GB0_2022_JUNE_02_Q07"
+      ]
+    },
+    {
       "question_id": "EDX_1GB0_2022_JUNE_02_Q08A",
       "parent_question_id": "EDX_1GB0_2022_JUNE_02_Q08",
       "paper_id": "EDX_1GB0_2022_JUNE_02",
@@ -1435,6 +1527,200 @@
       },
       "primary_spec_points": [
         "EDX_1GB0_PHYS_L2"
+      ],
+      "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_1GB0_2022_JUNE_02_Q10A",
+      "parent_question_id": "EDX_1GB0_2022_JUNE_02_Q10",
+      "paper_id": "EDX_1GB0_2022_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2022,
+      "series": "June",
+      "question_number": "10",
+      "marks": 10,
+      "estimated_minutes": 12,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "10 (a) A group of 25 students carried out fieldwork, investigating environmental quality and the views of the quality of life in an urban environment. They carried out this research on a Saturday morning in June 2019. Each student wrote down the five words that best described their first impressions",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf#page=22",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_02/Q10A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_02/Q10A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-rms-20220825.pdf",
+        "question_source_sha256": "7396e499abf7fd829a4b8eeb45a4b9870566d48fa6bbf58913d93555e309c40b",
+        "scheme_source_sha256": "05e3e3944316375bcdbddd1fca2c69722c7283952f0f574c7c88dd3a3e9e9362",
+        "source_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.055,
+              0.27768,
+              0.913558,
+              0.945044
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.055,
+              0.072252,
+              0.913,
+              0.755612
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.055,
+              0.078597,
+              0.945,
+              0.822451
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.055,
+              0.063857,
+              0.945,
+              0.509723
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F1"
+      ],
+      "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_1GB0_2022_JUNE_02_Q11A",
+      "parent_question_id": "EDX_1GB0_2022_JUNE_02_Q11",
+      "paper_id": "EDX_1GB0_2022_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2022,
+      "series": "June",
+      "question_number": "11",
+      "marks": 10,
+      "estimated_minutes": 12,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "11 (a) A group of 25 students carried out fieldwork, investigating environmental quality and the views of the quality of life in a rural settlement. They carried out this research on a Saturday morning in June 2019. Each student wrote down the five words that best described their first impressions o",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf#page=26",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_02/Q11A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_02/Q11A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-que-20220608.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-02-rms-20220825.pdf",
+        "question_source_sha256": "7396e499abf7fd829a4b8eeb45a4b9870566d48fa6bbf58913d93555e309c40b",
+        "scheme_source_sha256": "05e3e3944316375bcdbddd1fca2c69722c7283952f0f574c7c88dd3a3e9e9362",
+        "source_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.055,
+              0.149397,
+              0.913,
+              0.848878
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.055,
+              0.045645,
+              0.921879,
+              0.755612
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.055,
+              0.064203,
+              0.945,
+              0.822451
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.055,
+              0.063857,
+              0.945,
+              0.509723
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F1"
       ],
       "part_label": "(a)"
     }

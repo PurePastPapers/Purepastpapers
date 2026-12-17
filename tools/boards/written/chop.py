@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.boards.common.packs import ROOT, write_json, write_pack
 from tools.boards.common import reviewed_regions
-from tools.boards.written import pearson_rows
+from tools.boards.written import pearson_rows, pearson_tasks
 
 FIGURE_REVIEW = json.loads(Path(__file__).with_name('geography-figures.json').read_bytes())
 
@@ -504,6 +504,13 @@ def build_paper(paper, board, slug, category, cache, report):
         # document can reuse a lower resolution image from the first pass.
         with fitz.open(qp.name) as source:
             reviewed_regions.apply(FIGURE_REVIEW, pid, questions, assets, source, ms, render)
+    if pid in pearson_tasks.TASKS:
+        # Replay additions in the same fresh-document order as the review.
+        with fitz.open(qp.name) as source, fitz.open(ms.name) as scheme_source:
+            pearson_tasks.apply(paper, questions, assets, source, scheme_source, render)
+    if pearson_tasks.checked(paper):
+        pearson_tasks.complete(paper, questions, report)
+        return questions, assets
     active = [q for q in questions if not q.get('historical_only')]
     report[pid] = {'units': len(active), 'marks': sum(q['marks'] for q in active),
                    'paper_marks': paper['total_marks'], 'skipped': [f'{k}: {why}' for k, why in skipped]}
@@ -539,6 +546,9 @@ def main():
         if not qs or a.dry:
             continue
         record = {k: v for k, v in paper.items() if k != '_spec_point'}
+        if pearson_tasks.checked(record):
+            index.append(write_pack(slug, record, qs, assets))
+            continue
         active = [q for q in qs if not q.get('historical_only')]
         got = sum(q['marks'] for q in active)
         record.update(resources_only=False, question_ids=[q['question_id'] for q in active])

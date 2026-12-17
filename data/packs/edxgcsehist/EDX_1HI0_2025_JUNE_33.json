@@ -27,7 +27,8 @@
         "EDX_1HI0_2025_JUNE_33_Q03A",
         "EDX_1HI0_2025_JUNE_33_Q03B",
         "EDX_1HI0_2025_JUNE_33_Q03C",
-        "EDX_1HI0_2025_JUNE_33_Q03D"
+        "EDX_1HI0_2025_JUNE_33_Q03D",
+        "EDX_1HI0_2025_JUNE_33_Q03D_SPAG"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -38,9 +39,19 @@
       "scheme_source_sha256": "15a497e41cec6d3cf9169cabbe1f1afbd9cedac3f1e649d83274f9617af0bd72",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
       "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/Exam-materials/1hi0-33-pef-20250821.pdf",
-      "coverage_status": "partial",
-      "available_marks": 60,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "choice_groups": [
+        [
+          [
+            "EDX_1HI0_2025_JUNE_33_Q02A"
+          ],
+          [
+            "EDX_1HI0_2025_JUNE_33_Q02B"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1
+      ]
     }
   ],
   "questions": [
@@ -653,6 +664,89 @@
         "EDX_1HI0_33_KT2"
       ],
       "part_label": "(d)"
+    },
+    {
+      "question_id": "EDX_1HI0_2025_JUNE_33_Q03D_SPAG",
+      "parent_question_id": "EDX_1HI0_2025_JUNE_33_Q03",
+      "paper_id": "EDX_1HI0_2025_JUNE_33",
+      "subject_id": "EDX_GCSE_HIST_1HI0",
+      "qualifications": [
+        "1HI0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "History",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1HI0",
+      "qualification_code": "1HI0",
+      "component": "33",
+      "module_id": "33",
+      "year": 2025,
+      "series": "June",
+      "question_number": "03",
+      "marks": 4,
+      "estimated_minutes": 7,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/Exam-materials/1hi0-33-que-20250611.pdf#page=15",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/Exam-materials/1hi0-33-que-20250611.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1HI0_2025_JUNE_33_Q03D"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2025_JUNE_33/Q03D_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2025_JUNE_33/Q03D_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/Exam-materials/1hi0-33-que-20250611.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/Exam-materials/1hi0-33-rms-20250821.pdf",
+        "question_source_sha256": "d3379ea9f10de6288106718440100b1cc0744cb16dc8445729dae21734ea1039",
+        "scheme_source_sha256": "15a497e41cec6d3cf9169cabbe1f1afbd9cedac3f1e649d83274f9617af0bd72",
+        "source_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.069913,
+              0.823518,
+              0.908,
+              0.854178
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.055,
+              0.563831,
+              0.945,
+              0.839624
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1HI0_SKILL_SPAG"
+      ],
+      "part_label": "(d) SPaG",
+      "depends_on_question_ids": [
+        "EDX_1HI0_2025_JUNE_33_Q03D"
+      ]
     }
   ]
 }

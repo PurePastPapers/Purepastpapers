@@ -36,6 +36,7 @@
         "EDX_1GA0_2025_JUNE_03_Q03C",
         "EDX_1GA0_2025_JUNE_03_Q03D",
         "EDX_1GA0_2025_JUNE_03_Q03E",
+        "EDX_1GA0_2025_JUNE_03_Q04A",
         "EDX_1GA0_2025_JUNE_03_Q04B",
         "EDX_1GA0_2025_JUNE_03_Q04C",
         "EDX_1GA0_2025_JUNE_03_Q04D",
@@ -45,7 +46,8 @@
         "EDX_1GA0_2025_JUNE_03_Q05C",
         "EDX_1GA0_2025_JUNE_03_Q05D",
         "EDX_1GA0_2025_JUNE_03_Q05E",
-        "EDX_1GA0_2025_JUNE_03_Q05F"
+        "EDX_1GA0_2025_JUNE_03_Q05F",
+        "EDX_1GA0_2025_JUNE_03_Q05F_SPAG"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -82,6 +84,7 @@
             "EDX_1GA0_2025_JUNE_03_Q03E"
           ],
           [
+            "EDX_1GA0_2025_JUNE_03_Q04A",
             "EDX_1GA0_2025_JUNE_03_Q04B",
             "EDX_1GA0_2025_JUNE_03_Q04C",
             "EDX_1GA0_2025_JUNE_03_Q04D",
@@ -92,10 +95,7 @@
       "choice_choose": [
         1,
         1
-      ],
-      "coverage_status": "partial",
-      "available_marks": 60,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      ]
     }
   ],
   "questions": [
@@ -1376,6 +1376,94 @@
       "part_label": "(e)"
     },
     {
+      "question_id": "EDX_1GA0_2025_JUNE_03_Q04A",
+      "parent_question_id": "EDX_1GA0_2025_JUNE_03_Q04",
+      "paper_id": "EDX_1GA0_2025_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GA0",
+      "qualifications": [
+        "1GA0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography A",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GA0",
+      "qualification_code": "1GA0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2025,
+      "series": "June",
+      "question_number": "04",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "4 (a) You have studied a rural settlement as part of your own fieldwork. (i) State one risk you considered before collecting your fieldwork data. (ii) Describe one way you attempted to reduce this risk.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-que-20250613.pdf#page=18",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-que-20250613.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeoga/EDX_1GA0_2025_JUNE_03/Q04A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeoga/EDX_1GA0_2025_JUNE_03/Q04A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-que-20250613.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-rms-20250821.pdf",
+        "question_source_sha256": "5b752564eb2c8306b26e41c7dcdbb174b81479ffffb8d5a06976403900aba33d",
+        "scheme_source_sha256": "5b6a128db465f5129be2d31e6ef852a9564535da21513e7b14886837b4876bb0",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.055,
+              0.149426,
+              0.913,
+              0.306778
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.055,
+              0.643018,
+              0.945,
+              0.896263
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.055,
+              0.061999,
+              0.945,
+              0.435131
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GA0_SKILL_F1"
+      ],
+      "part_label": "(a)"
+    },
+    {
       "question_id": "EDX_1GA0_2025_JUNE_03_Q04B",
       "parent_question_id": "EDX_1GA0_2025_JUNE_03_Q04",
       "paper_id": "EDX_1GA0_2025_JUNE_03",
@@ -2211,6 +2299,98 @@
         "EDX_1GA0_HUM_R1"
       ],
       "part_label": "(f)"
+    },
+    {
+      "question_id": "EDX_1GA0_2025_JUNE_03_Q05F_SPAG",
+      "parent_question_id": "EDX_1GA0_2025_JUNE_03_Q05",
+      "paper_id": "EDX_1GA0_2025_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GA0",
+      "qualifications": [
+        "1GA0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography A",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GA0",
+      "qualification_code": "1GA0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2025,
+      "series": "June",
+      "question_number": "05",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-que-20250613.pdf#page=26",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-que-20250613.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GA0_2025_JUNE_03_Q05F"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeoga/EDX_1GA0_2025_JUNE_03/Q05F_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeoga/EDX_1GA0_2025_JUNE_03/Q05F_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-que-20250613.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/Exam-materials/1ga0-03-rms-20250821.pdf",
+        "question_source_sha256": "5b752564eb2c8306b26e41c7dcdbb174b81479ffffb8d5a06976403900aba33d",
+        "scheme_source_sha256": "5b6a128db465f5129be2d31e6ef852a9564535da21513e7b14886837b4876bb0",
+        "source_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.078,
+              0.22116,
+              0.908,
+              0.251821
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.055,
+              0.492568,
+              0.945,
+              0.872173
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.055,
+              0.045745,
+              0.945,
+              0.152375
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GA0_SKILL_SPAG"
+      ],
+      "part_label": "(f) SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GA0_2025_JUNE_03_Q05F"
+      ]
     }
   ]
 }

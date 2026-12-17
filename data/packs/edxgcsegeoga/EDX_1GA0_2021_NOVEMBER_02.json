@@ -40,11 +40,13 @@
         "EDX_1GA0_2021_NOVEMBER_02_Q04C",
         "EDX_1GA0_2021_NOVEMBER_02_Q04D",
         "EDX_1GA0_2021_NOVEMBER_02_Q04E",
+        "EDX_1GA0_2021_NOVEMBER_02_Q04E_SPAG",
         "EDX_1GA0_2021_NOVEMBER_02_Q05A",
         "EDX_1GA0_2021_NOVEMBER_02_Q05B",
         "EDX_1GA0_2021_NOVEMBER_02_Q05C",
         "EDX_1GA0_2021_NOVEMBER_02_Q05D",
-        "EDX_1GA0_2021_NOVEMBER_02_Q05E"
+        "EDX_1GA0_2021_NOVEMBER_02_Q05E",
+        "EDX_1GA0_2021_NOVEMBER_02_Q05E_SPAG"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -62,23 +64,22 @@
             "EDX_1GA0_2021_NOVEMBER_02_Q04B",
             "EDX_1GA0_2021_NOVEMBER_02_Q04C",
             "EDX_1GA0_2021_NOVEMBER_02_Q04D",
-            "EDX_1GA0_2021_NOVEMBER_02_Q04E"
+            "EDX_1GA0_2021_NOVEMBER_02_Q04E",
+            "EDX_1GA0_2021_NOVEMBER_02_Q04E_SPAG"
           ],
           [
             "EDX_1GA0_2021_NOVEMBER_02_Q05A",
             "EDX_1GA0_2021_NOVEMBER_02_Q05B",
             "EDX_1GA0_2021_NOVEMBER_02_Q05C",
             "EDX_1GA0_2021_NOVEMBER_02_Q05D",
-            "EDX_1GA0_2021_NOVEMBER_02_Q05E"
+            "EDX_1GA0_2021_NOVEMBER_02_Q05E",
+            "EDX_1GA0_2021_NOVEMBER_02_Q05E_SPAG"
           ]
         ]
       ],
       "choice_choose": [
         1
-      ],
-      "coverage_status": "partial",
-      "available_marks": 90,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      ]
     }
   ],
   "questions": [
@@ -1843,6 +1844,89 @@
       "part_label": "(e)"
     },
     {
+      "question_id": "EDX_1GA0_2021_NOVEMBER_02_Q04E_SPAG",
+      "parent_question_id": "EDX_1GA0_2021_NOVEMBER_02_Q04",
+      "paper_id": "EDX_1GA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_GCSE_GEOG_1GA0",
+      "qualifications": [
+        "1GA0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography A",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GA0",
+      "qualification_code": "1GA0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2021,
+      "series": "November",
+      "question_number": "04",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_que_20211125.pdf#page=20",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_que_20211125.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GA0_2021_NOVEMBER_02_Q04E"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeoga/EDX_1GA0_2021_NOVEMBER_02/Q04E_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeoga/EDX_1GA0_2021_NOVEMBER_02/Q04E_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_que_20211125.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_rms_20220224.pdf",
+        "question_source_sha256": "09864f0e7b60c7388fc425a333d321bfa8d126ccb7171e65f8e3109cbb7cd09c",
+        "scheme_source_sha256": "af997ab1bf5c2284748c56878eef930767097340e0c11fdd28953b82b209195a",
+        "source_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.078,
+              0.258312,
+              0.92184,
+              0.287661
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.055,
+              0.298965,
+              0.94575,
+              0.639374
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GA0_SKILL_SPAG"
+      ],
+      "part_label": "(e) SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GA0_2021_NOVEMBER_02_Q04E"
+      ]
+    },
+    {
       "question_id": "EDX_1GA0_2021_NOVEMBER_02_Q05A",
       "parent_question_id": "EDX_1GA0_2021_NOVEMBER_02_Q05",
       "paper_id": "EDX_1GA0_2021_NOVEMBER_02",
@@ -2285,6 +2369,89 @@
         "EDX_1GA0_HUM_R1"
       ],
       "part_label": "(e)"
+    },
+    {
+      "question_id": "EDX_1GA0_2021_NOVEMBER_02_Q05E_SPAG",
+      "parent_question_id": "EDX_1GA0_2021_NOVEMBER_02_Q05",
+      "paper_id": "EDX_1GA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_GCSE_GEOG_1GA0",
+      "qualifications": [
+        "1GA0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography A",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GA0",
+      "qualification_code": "1GA0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2021,
+      "series": "November",
+      "question_number": "05",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_que_20211125.pdf#page=26",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_que_20211125.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GA0_2021_NOVEMBER_02_Q05E"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeoga/EDX_1GA0_2021_NOVEMBER_02/Q05E_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeoga/EDX_1GA0_2021_NOVEMBER_02/Q05E_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_que_20211125.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/exam-materials/1GA0_02_rms_20220224.pdf",
+        "question_source_sha256": "09864f0e7b60c7388fc425a333d321bfa8d126ccb7171e65f8e3109cbb7cd09c",
+        "scheme_source_sha256": "af997ab1bf5c2284748c56878eef930767097340e0c11fdd28953b82b209195a",
+        "source_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.078,
+              0.224847,
+              0.92184,
+              0.254196
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 29,
+            "bbox": [
+              0.055,
+              0.34416,
+              0.94575,
+              0.684569
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GA0_SKILL_SPAG"
+      ],
+      "part_label": "(e) SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GA0_2021_NOVEMBER_02_Q05E"
+      ]
     }
   ]
 }

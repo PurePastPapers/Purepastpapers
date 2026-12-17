@@ -22,13 +22,19 @@
       "is_sample": false,
       "question_ids": [
         "EDX_1GB0_2018_JUNE_03_Q01A",
+        "EDX_1GB0_2018_JUNE_03_Q01B",
+        "EDX_1GB0_2018_JUNE_03_Q01C",
         "EDX_1GB0_2018_JUNE_03_Q01D",
         "EDX_1GB0_2018_JUNE_03_Q02A",
+        "EDX_1GB0_2018_JUNE_03_Q02B",
+        "EDX_1GB0_2018_JUNE_03_Q03A",
         "EDX_1GB0_2018_JUNE_03_Q03B",
         "EDX_1GB0_2018_JUNE_03_Q03C",
         "EDX_1GB0_2018_JUNE_03_Q03D",
         "EDX_1GB0_2018_JUNE_03_Q03E",
-        "EDX_1GB0_2018_JUNE_03_Q03F"
+        "EDX_1GB0_2018_JUNE_03_Q03F",
+        "EDX_1GB0_2018_JUNE_03_Q04",
+        "EDX_1GB0_2018_JUNE_03_Q04_SPAG"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -38,10 +44,7 @@
       "question_source_sha256": "0f91885acdbdf4e3089abb7d11301deb48d096b05b4ee4291984f7a727c77928",
       "scheme_source_sha256": "7b680a6bccb8b2c887e80abc63c65ddff973374b4b2336477a5e181bdcf285b5",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_pef_20180822.pdf",
-      "coverage_status": "partial",
-      "available_marks": 34,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_pef_20180822.pdf"
     }
   ],
   "questions": [
@@ -124,6 +127,173 @@
         "EDX_1GB0_HUM_R2"
       ],
       "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_03_Q01B",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_03_Q01",
+      "paper_id": "EDX_1GB0_2018_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2018,
+      "series": "June",
+      "question_number": "01",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b) Study Figure 1. (i) Identify Country X. (ii) Identify the period when Indonesia’s population increased by 50 million exactly. A 1950–1970 B 1970–1990 C 1990–2010 D 2010–2030",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf#page=2",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q01B_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q01B_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_rms_20180822.pdf",
+        "question_source_sha256": "0f91885acdbdf4e3089abb7d11301deb48d096b05b4ee4291984f7a727c77928",
+        "scheme_source_sha256": "7b680a6bccb8b2c887e80abc63c65ddff973374b4b2336477a5e181bdcf285b5",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.055,
+              0.33628,
+              0.913,
+              0.624978
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.055,
+              0.367482,
+              0.945,
+              0.648549
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F2"
+      ],
+      "part_label": "(b)"
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_03_Q01C",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_03_Q01",
+      "paper_id": "EDX_1GB0_2018_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2018,
+      "series": "June",
+      "question_number": "01",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c) Study Figure 2. (i) Identify in which of the years shown, the majority of Indonesia’s population were earning at least US$10 per day. (ii) Explain one way in which rising affluence could increase the demand for water in Indonesia.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf#page=3",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q01C_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q01C_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_rms_20180822.pdf",
+        "question_source_sha256": "0f91885acdbdf4e3089abb7d11301deb48d096b05b4ee4291984f7a727c77928",
+        "scheme_source_sha256": "7b680a6bccb8b2c887e80abc63c65ddff973374b4b2336477a5e181bdcf285b5",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.055,
+              0.065207,
+              0.913,
+              0.254281
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.055,
+              0.793888,
+              0.945,
+              0.861301
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.102536,
+              0.945,
+              0.362536
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F2"
+      ],
+      "part_label": "(c)"
     },
     {
       "question_id": "EDX_1GB0_2018_JUNE_03_Q01D",
@@ -299,6 +469,173 @@
       },
       "primary_spec_points": [
         "EDX_1GB0_PHYS_E1"
+      ],
+      "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_03_Q02B",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_03_Q02",
+      "paper_id": "EDX_1GB0_2018_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2018,
+      "series": "June",
+      "question_number": "02",
+      "marks": 5,
+      "estimated_minutes": 7,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b) Study Figure 4. (i) Identify how much more money Indonesia’s government could be given if it protected the rainforest more successfully. A 1000 million US$ B 930 million US$ C 800 million US$ D 70 million US$ (ii) Explain two global actions which help protect the rainforest.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q02B_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q02B_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_rms_20180822.pdf",
+        "question_source_sha256": "0f91885acdbdf4e3089abb7d11301deb48d096b05b4ee4291984f7a727c77928",
+        "scheme_source_sha256": "7b680a6bccb8b2c887e80abc63c65ddff973374b4b2336477a5e181bdcf285b5",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.055,
+              0.498619,
+              0.913,
+              0.7105
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.064979,
+              0.913,
+              0.113962
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.055,
+              0.374608,
+              0.945,
+              0.908051
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F2"
+      ],
+      "part_label": "(b)"
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_03_Q03A",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_03_Q03",
+      "paper_id": "EDX_1GB0_2018_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2018,
+      "series": "June",
+      "question_number": "03",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "3 Use Section C (pages 7, 8, 9, 10, 11 and 12) in the Resource Booklet to answer this question. (a) Study Figure 5. (i) Calculate the value in dollars of agriculture (including oil palm). Answer to one decimal place. Show your working. (ii) Explain one piece of evidence from Figure 5 which shows tha",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf#page=6",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q03A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q03A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_rms_20180822.pdf",
+        "question_source_sha256": "0f91885acdbdf4e3089abb7d11301deb48d096b05b4ee4291984f7a727c77928",
+        "scheme_source_sha256": "7b680a6bccb8b2c887e80abc63c65ddff973374b4b2336477a5e181bdcf285b5",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.055,
+              0.150415,
+              0.940569,
+              0.498169
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.055,
+              0.095009,
+              0.945,
+              0.715468
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F2"
       ],
       "part_label": "(a)"
     },
@@ -739,6 +1076,176 @@
         "EDX_1GB0_PHYS_E1"
       ],
       "part_label": "(f)"
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_03_Q04",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_03_Q04_P",
+      "paper_id": "EDX_1GB0_2018_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2018,
+      "series": "June",
+      "question_number": "04",
+      "marks": 12,
+      "estimated_minutes": 17,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "4 Study the three options below that the Indonesian Government can choose from in order to manage the palm oil industry. Option 1: Prevent any further deforestation but allow oil palms to be grown on land where forest has already been removed. Option 2: Stop palm oil production completely and assist",
+      "scheme_scope": "full_question",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf#page=12",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q04_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q04_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_rms_20180822.pdf",
+        "question_source_sha256": "0f91885acdbdf4e3089abb7d11301deb48d096b05b4ee4291984f7a727c77928",
+        "scheme_source_sha256": "7b680a6bccb8b2c887e80abc63c65ddff973374b4b2336477a5e181bdcf285b5",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.055,
+              0.195528,
+              0.913,
+              0.6089
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.055,
+              0.084604,
+              0.945,
+              0.887776
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.03899,
+              0.08194,
+              0.9555,
+              0.946548
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_HUM_R1"
+      ]
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_03_Q04_SPAG",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_03_Q04_P",
+      "paper_id": "EDX_1GB0_2018_JUNE_03",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "03",
+      "module_id": "03",
+      "year": 2018,
+      "series": "June",
+      "question_number": "04",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf#page=14",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GB0_2018_JUNE_03_Q04"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q04_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_03/Q04_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_que_20180612.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_03_rms_20180822.pdf",
+        "question_source_sha256": "0f91885acdbdf4e3089abb7d11301deb48d096b05b4ee4291984f7a727c77928",
+        "scheme_source_sha256": "7b680a6bccb8b2c887e80abc63c65ddff973374b4b2336477a5e181bdcf285b5",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.078,
+              0.626419,
+              0.908,
+              0.655768
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.03899,
+              0.568959,
+              0.9555,
+              0.946548
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_SPAG"
+      ],
+      "part_label": "SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GB0_2018_JUNE_03_Q04"
+      ]
     }
   ]
 }

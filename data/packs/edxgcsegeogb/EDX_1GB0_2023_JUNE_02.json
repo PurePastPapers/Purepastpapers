@@ -37,6 +37,8 @@
         "EDX_1GB0_2023_JUNE_02_Q06C",
         "EDX_1GB0_2023_JUNE_02_Q06D",
         "EDX_1GB0_2023_JUNE_02_Q07",
+        "EDX_1GB0_2023_JUNE_02_Q07_SPAG",
+        "EDX_1GB0_2023_JUNE_02_Q08A",
         "EDX_1GB0_2023_JUNE_02_Q08B",
         "EDX_1GB0_2023_JUNE_02_Q09A",
         "EDX_1GB0_2023_JUNE_02_Q09B",
@@ -61,6 +63,7 @@
       "choice_groups": [
         [
           [
+            "EDX_1GB0_2023_JUNE_02_Q08A",
             "EDX_1GB0_2023_JUNE_02_Q08B"
           ],
           [
@@ -86,10 +89,7 @@
       "choice_choose": [
         1,
         1
-      ],
-      "coverage_status": "partial",
-      "available_marks": 116,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      ]
     }
   ],
   "questions": [
@@ -1427,6 +1427,186 @@
       "primary_spec_points": [
         "EDX_1GB0_HUM_R2"
       ]
+    },
+    {
+      "question_id": "EDX_1GB0_2023_JUNE_02_Q07_SPAG",
+      "parent_question_id": "EDX_1GB0_2023_JUNE_02_Q07_P",
+      "paper_id": "EDX_1GB0_2023_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2023,
+      "series": "June",
+      "question_number": "07",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20230610.pdf#page=18",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20230610.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GB0_2023_JUNE_02_Q07"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2023_JUNE_02/Q07_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2023_JUNE_02/Q07_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20230610.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-rms-20230824.pdf",
+        "question_source_sha256": "0b30a9a0ad082229bba3c34e6924cc8448694e670ac6d050e11df33da9ed64df",
+        "scheme_source_sha256": "ad71d2627da93682cf546fd5fef9c42950b506debb701758cc8ae7285002e2a8",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.078,
+              0.254625,
+              0.908,
+              0.285285
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.055,
+              0.061542,
+              0.945,
+              0.596432
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_SPAG"
+      ],
+      "part_label": "SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GB0_2023_JUNE_02_Q07"
+      ]
+    },
+    {
+      "question_id": "EDX_1GB0_2023_JUNE_02_Q08A",
+      "parent_question_id": "EDX_1GB0_2023_JUNE_02_Q08",
+      "paper_id": "EDX_1GB0_2023_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2023,
+      "series": "June",
+      "question_number": "08",
+      "marks": 10,
+      "estimated_minutes": 10,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "8 (a) A group of students decided to investigate beach characteristics at two different times of year at the same location, 10 minutes walk from their school. Their first visit was in May, their second in December. The weather was calm on both days. The beach had hard engineering with a sea-wall and",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20230610.pdf#page=20",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20230610.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2023_JUNE_02/Q08A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2023_JUNE_02/Q08A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20230610.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-rms-20230824.pdf",
+        "question_source_sha256": "0b30a9a0ad082229bba3c34e6924cc8448694e670ac6d050e11df33da9ed64df",
+        "scheme_source_sha256": "ad71d2627da93682cf546fd5fef9c42950b506debb701758cc8ae7285002e2a8",
+        "source_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.055,
+              0.234919,
+              0.913,
+              0.810071
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.055,
+              0.063667,
+              0.913,
+              0.729434
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.055,
+              0.0,
+              0.945,
+              0.588707
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.055,
+              0.0,
+              0.945,
+              0.296494
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F1"
+      ],
+      "part_label": "(a)"
     },
     {
       "question_id": "EDX_1GB0_2023_JUNE_02_Q08B",

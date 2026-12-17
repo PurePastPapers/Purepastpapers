@@ -26,7 +26,8 @@
         "EDX_1HI0_2020_NOVEMBER_30_Q03A",
         "EDX_1HI0_2020_NOVEMBER_30_Q03B",
         "EDX_1HI0_2020_NOVEMBER_30_Q03C",
-        "EDX_1HI0_2020_NOVEMBER_30_Q03D"
+        "EDX_1HI0_2020_NOVEMBER_30_Q03D",
+        "EDX_1HI0_2020_NOVEMBER_30_Q03D_SPAG"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -36,10 +37,7 @@
       "question_source_sha256": "665d18c575e09c4bce4468435e1871d65e0d83780f3d9078b55bbf00b2d6f27e",
       "scheme_source_sha256": "4d091a1fa31beb006e755921b8f1a6fa6e56aeedd52d3e91ee927b8583c159f1",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_30_pef_20210211.pdf",
-      "coverage_status": "partial",
-      "available_marks": 48,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_30_pef_20210211.pdf"
     }
   ],
   "questions": [
@@ -541,6 +539,89 @@
         "EDX_1HI0_30_KT4"
       ],
       "part_label": "(d)"
+    },
+    {
+      "question_id": "EDX_1HI0_2020_NOVEMBER_30_Q03D_SPAG",
+      "parent_question_id": "EDX_1HI0_2020_NOVEMBER_30_Q03",
+      "paper_id": "EDX_1HI0_2020_NOVEMBER_30",
+      "subject_id": "EDX_GCSE_HIST_1HI0",
+      "qualifications": [
+        "1HI0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "History",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1HI0",
+      "qualification_code": "1HI0",
+      "component": "30",
+      "module_id": "30",
+      "year": 2020,
+      "series": "November",
+      "question_number": "03",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_30_que_20201120.pdf#page=14",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_30_que_20201120.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1HI0_2020_NOVEMBER_30_Q03D"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_30/Q03D_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_30/Q03D_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_30_que_20201120.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_30_msc_20210211.pdf",
+        "question_source_sha256": "665d18c575e09c4bce4468435e1871d65e0d83780f3d9078b55bbf00b2d6f27e",
+        "scheme_source_sha256": "4d091a1fa31beb006e755921b8f1a6fa6e56aeedd52d3e91ee927b8583c159f1",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.069913,
+              0.842522,
+              0.908,
+              0.873183
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.055,
+              0.57438,
+              0.945,
+              0.863393
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1HI0_SKILL_SPAG"
+      ],
+      "part_label": "(d) SPaG",
+      "depends_on_question_ids": [
+        "EDX_1HI0_2020_NOVEMBER_30_Q03D"
+      ]
     }
   ]
 }

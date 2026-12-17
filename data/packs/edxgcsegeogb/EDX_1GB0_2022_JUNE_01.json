@@ -23,9 +23,11 @@
       "question_ids": [
         "EDX_1GB0_2022_JUNE_01_Q01A",
         "EDX_1GB0_2022_JUNE_01_Q01B",
+        "EDX_1GB0_2022_JUNE_01_Q01C",
         "EDX_1GB0_2022_JUNE_01_Q01D",
         "EDX_1GB0_2022_JUNE_01_Q01E",
         "EDX_1GB0_2022_JUNE_01_Q01F",
+        "EDX_1GB0_2022_JUNE_01_Q01F_SPAG",
         "EDX_1GB0_2022_JUNE_01_Q02A",
         "EDX_1GB0_2022_JUNE_01_Q02B",
         "EDX_1GB0_2022_JUNE_01_Q02C",
@@ -53,9 +55,34 @@
       "scheme_source_sha256": "bdc80d2d340361e3b81e1790420072cbdf00264c4a29c53c2de57dfb512433a9",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
       "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-pef-20220825.pdf",
-      "coverage_status": "partial",
-      "available_marks": 84,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "choice_groups": [
+        [
+          [
+            "EDX_1GB0_2022_JUNE_01_Q02A",
+            "EDX_1GB0_2022_JUNE_01_Q02B",
+            "EDX_1GB0_2022_JUNE_01_Q02C",
+            "EDX_1GB0_2022_JUNE_01_Q02D",
+            "EDX_1GB0_2022_JUNE_01_Q02E",
+            "EDX_1GB0_2022_JUNE_01_Q02F",
+            "EDX_1GB0_2022_JUNE_01_Q02G",
+            "EDX_1GB0_2022_JUNE_01_Q02H"
+          ],
+          [
+            "EDX_1GB0_2022_JUNE_01_Q03A",
+            "EDX_1GB0_2022_JUNE_01_Q03B",
+            "EDX_1GB0_2022_JUNE_01_Q03C",
+            "EDX_1GB0_2022_JUNE_01_Q03D",
+            "EDX_1GB0_2022_JUNE_01_Q03E",
+            "EDX_1GB0_2022_JUNE_01_Q03F",
+            "EDX_1GB0_2022_JUNE_01_Q03G",
+            "EDX_1GB0_2022_JUNE_01_Q03H",
+            "EDX_1GB0_2022_JUNE_01_Q03I"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1
+      ]
     }
   ],
   "questions": [
@@ -216,6 +243,103 @@
         "EDX_1GB0_PHYS_P4"
       ],
       "part_label": "(b)"
+    },
+    {
+      "question_id": "EDX_1GB0_2022_JUNE_01_Q01C",
+      "parent_question_id": "EDX_1GB0_2022_JUNE_01_Q01",
+      "paper_id": "EDX_1GB0_2022_JUNE_01",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "01",
+      "module_id": "01",
+      "year": 2022,
+      "series": "June",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c) Study Figure 2 which shows the location of the San Andreas fault in North America. Relative movement of San Francisco North American Plate San Andreas Fault Relative movement Angeles of Paciﬁc Plate MEXICO San Andreas Fault 1cm = 130km Figure 2 (i) Name the type of plate boundary shown in Figure",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-que-20220524.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-que-20220524.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_01/Q01C_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_01/Q01C_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-que-20220524.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-rms-20220825.pdf",
+        "question_source_sha256": "fabd3059373786b2fe12849f83d05e600a7b0aa55af53c6fd6d7014c4cf09ccb",
+        "scheme_source_sha256": "bdc80d2d340361e3b81e1790420072cbdf00264c4a29c53c2de57dfb512433a9",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.055,
+              0.064195,
+              0.913,
+              0.596071
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.063667,
+              0.913,
+              0.113962
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.055,
+              0.54264,
+              0.945,
+              0.769719
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.082229,
+              0.945,
+              0.430221
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_PHYS_P1"
+      ],
+      "part_label": "(c)"
     },
     {
       "question_id": "EDX_1GB0_2022_JUNE_01_Q01D",
@@ -490,6 +614,89 @@
         "EDX_1GB0_PHYS_P4"
       ],
       "part_label": "(f)"
+    },
+    {
+      "question_id": "EDX_1GB0_2022_JUNE_01_Q01F_SPAG",
+      "parent_question_id": "EDX_1GB0_2022_JUNE_01_Q01",
+      "paper_id": "EDX_1GB0_2022_JUNE_01",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "01",
+      "module_id": "01",
+      "year": 2022,
+      "series": "June",
+      "question_number": "01",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-que-20220524.pdf#page=9",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-que-20220524.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GB0_2022_JUNE_01_Q01F"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_01/Q01F_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2022_JUNE_01/Q01F_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-que-20220524.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1gb0-01-rms-20220825.pdf",
+        "question_source_sha256": "fabd3059373786b2fe12849f83d05e600a7b0aa55af53c6fd6d7014c4cf09ccb",
+        "scheme_source_sha256": "bdc80d2d340361e3b81e1790420072cbdf00264c4a29c53c2de57dfb512433a9",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.069913,
+              0.257,
+              0.908,
+              0.287661
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.055,
+              0.082229,
+              0.945,
+              0.489497
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_SPAG"
+      ],
+      "part_label": "(f) SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GB0_2022_JUNE_01_Q01F"
+      ]
     },
     {
       "question_id": "EDX_1GB0_2022_JUNE_01_Q02A",

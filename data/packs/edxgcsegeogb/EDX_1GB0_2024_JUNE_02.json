@@ -34,6 +34,7 @@
         "EDX_1GB0_2024_JUNE_02_Q06B",
         "EDX_1GB0_2024_JUNE_02_Q06C",
         "EDX_1GB0_2024_JUNE_02_Q07",
+        "EDX_1GB0_2024_JUNE_02_Q07_SPAG",
         "EDX_1GB0_2024_JUNE_02_Q08A",
         "EDX_1GB0_2024_JUNE_02_Q08B",
         "EDX_1GB0_2024_JUNE_02_Q08C",
@@ -44,7 +45,9 @@
         "EDX_1GB0_2024_JUNE_02_Q09C",
         "EDX_1GB0_2024_JUNE_02_Q09D",
         "EDX_1GB0_2024_JUNE_02_Q09E",
+        "EDX_1GB0_2024_JUNE_02_Q10A",
         "EDX_1GB0_2024_JUNE_02_Q10B",
+        "EDX_1GB0_2024_JUNE_02_Q11A",
         "EDX_1GB0_2024_JUNE_02_Q11B"
       ],
       "catalogue_verified": true,
@@ -75,9 +78,11 @@
         ],
         [
           [
+            "EDX_1GB0_2024_JUNE_02_Q10A",
             "EDX_1GB0_2024_JUNE_02_Q10B"
           ],
           [
+            "EDX_1GB0_2024_JUNE_02_Q11A",
             "EDX_1GB0_2024_JUNE_02_Q11B"
           ]
         ]
@@ -85,10 +90,7 @@
       "choice_choose": [
         1,
         1
-      ],
-      "coverage_status": "partial",
-      "available_marks": 80,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      ]
     }
   ],
   "questions": [
@@ -1228,6 +1230,89 @@
       ]
     },
     {
+      "question_id": "EDX_1GB0_2024_JUNE_02_Q07_SPAG",
+      "parent_question_id": "EDX_1GB0_2024_JUNE_02_Q07_P",
+      "paper_id": "EDX_1GB0_2024_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2024,
+      "series": "June",
+      "question_number": "07",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Mark spelling, punctuation, grammar and specialist terminology in the preceding answer.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf#page=18",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDX_1GB0_2024_JUNE_02_Q07"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2024_JUNE_02/Q07_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2024_JUNE_02/Q07_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-rms-20240822.pdf",
+        "question_source_sha256": "f853dddda49bfa588c8e5d7d126fda640c4c5c52527d25159e485f48faba2078",
+        "scheme_source_sha256": "75adf573410a9ae16e6a448b39e5a76e4280f2c43d4875cb1e8ef5c38495ef31",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.078,
+              0.238343,
+              0.908,
+              0.267889
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.055,
+              0.061537,
+              0.945,
+              0.596426
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_SPAG"
+      ],
+      "part_label": "SPaG",
+      "depends_on_question_ids": [
+        "EDX_1GB0_2024_JUNE_02_Q07"
+      ]
+    },
+    {
       "question_id": "EDX_1GB0_2024_JUNE_02_Q08A",
       "parent_question_id": "EDX_1GB0_2024_JUNE_02_Q08",
       "paper_id": "EDX_1GB0_2024_JUNE_02",
@@ -2046,6 +2131,121 @@
       "part_label": "(e)"
     },
     {
+      "question_id": "EDX_1GB0_2024_JUNE_02_Q10A",
+      "parent_question_id": "EDX_1GB0_2024_JUNE_02_Q10",
+      "paper_id": "EDX_1GB0_2024_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2024,
+      "series": "June",
+      "question_number": "10",
+      "marks": 10,
+      "estimated_minutes": 10,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "10 As part of their urban fieldwork a group of students carried out an environmental quality survey (EQS) along a street in each of four different residential areas. Two are in the inner city, one in the suburbs and one in an area on the rural-urban fringe. Their survey scored each street according ",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf#page=28",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2024_JUNE_02/Q10A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2024_JUNE_02/Q10A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-rms-20240822.pdf",
+        "question_source_sha256": "f853dddda49bfa588c8e5d7d126fda640c4c5c52527d25159e485f48faba2078",
+        "scheme_source_sha256": "75adf573410a9ae16e6a448b39e5a76e4280f2c43d4875cb1e8ef5c38495ef31",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.055,
+              0.251202,
+              0.913,
+              0.805115
+            ]
+          },
+          {
+            "page": 29,
+            "bbox": [
+              0.055,
+              0.090755,
+              0.913,
+              0.646395
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.055,
+              0.091249,
+              0.913,
+              0.181152
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.055,
+              0.292617,
+              0.945,
+              0.836177
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.055,
+              0.062271,
+              0.945,
+              0.233887
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.055,
+              0.0,
+              0.945,
+              0.28192
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F1"
+      ],
+      "part_label": "(a)"
+    },
+    {
       "question_id": "EDX_1GB0_2024_JUNE_02_Q10B",
       "parent_question_id": "EDX_1GB0_2024_JUNE_02_Q10",
       "paper_id": "EDX_1GB0_2024_JUNE_02",
@@ -2133,6 +2333,112 @@
         "EDX_1GB0_SKILL_F1"
       ],
       "part_label": "(b)"
+    },
+    {
+      "question_id": "EDX_1GB0_2024_JUNE_02_Q11A",
+      "parent_question_id": "EDX_1GB0_2024_JUNE_02_Q11",
+      "paper_id": "EDX_1GB0_2024_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2024,
+      "series": "June",
+      "question_number": "11",
+      "marks": 10,
+      "estimated_minutes": 10,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "11 As part of their rural fieldwork a group of students carried out an environmental quality survey (EQS) along a street in each of four different rural settlements. Two are just outside a large city, one 40 km from the city and the other, an old seaside resort. Their survey scored each street accor",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf#page=32",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2024_JUNE_02/Q11A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2024_JUNE_02/Q11A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-que-20240702.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/Exam-materials/1gb0-02-rms-20240822.pdf",
+        "question_source_sha256": "f853dddda49bfa588c8e5d7d126fda640c4c5c52527d25159e485f48faba2078",
+        "scheme_source_sha256": "75adf573410a9ae16e6a448b39e5a76e4280f2c43d4875cb1e8ef5c38495ef31",
+        "source_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.055,
+              0.171076,
+              0.913,
+              0.724988
+            ]
+          },
+          {
+            "page": 33,
+            "bbox": [
+              0.055,
+              0.090755,
+              0.913,
+              0.646395
+            ]
+          },
+          {
+            "page": 34,
+            "bbox": [
+              0.055,
+              0.091249,
+              0.913,
+              0.181152
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.055,
+              0.0,
+              0.945,
+              0.753651
+            ]
+          },
+          {
+            "page": 26,
+            "bbox": [
+              0.055,
+              0.0,
+              0.945,
+              0.28192
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_SKILL_F1"
+      ],
+      "part_label": "(a)"
     },
     {
       "question_id": "EDX_1GB0_2024_JUNE_02_Q11B",
