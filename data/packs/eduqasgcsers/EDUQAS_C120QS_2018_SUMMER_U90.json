@@ -24,9 +24,15 @@
         "EDUQAS_C120QS_2018_SUMMER_U90_Q01A",
         "EDUQAS_C120QS_2018_SUMMER_U90_Q01B",
         "EDUQAS_C120QS_2018_SUMMER_U90_Q01C",
-        "EDUQAS_C120QS_2018_SUMMER_U90_Q02A",
-        "EDUQAS_C120QS_2018_SUMMER_U90_Q02B",
-        "EDUQAS_C120QS_2018_SUMMER_U90_Q02C",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_I",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_I_SPAG",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_II",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q02A_I",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q02A_II",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q02B_I",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q02B_II",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q02C_I",
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q02C_II",
         "EDUQAS_C120QS_2018_SUMMER_U90_Q02D"
       ],
       "catalogue_verified": true,
@@ -37,10 +43,7 @@
       "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
       "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/5aaiynsk/eduqas-new-gcse-rs-route-b-report-summer-2018-e.pdf",
-      "coverage_status": "partial",
-      "available_marks": 60,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://www.eduqas.co.uk/media/5aaiynsk/eduqas-new-gcse-rs-route-b-report-summer-2018-e.pdf"
     }
   ],
   "questions": [
@@ -71,7 +74,7 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(a) What do Catholics mean by the ‘Magisterium’?",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=2",
         "official_resources": [
@@ -94,10 +97,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.16574,
-              0.945,
-              0.22111
+              0.067,
+              0.16449,
+              0.9105,
+              0.22236
             ]
           }
         ],
@@ -105,23 +108,24 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.25589,
-              0.945,
-              0.36976
+              0.06,
+              0.07235,
+              0.95,
+              0.34001
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.09
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
+        "EDUQAS_C120QS_U90_TLIFE"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01B",
@@ -150,16 +154,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(b) Describe Catholic beliefs about the resurrection of the body.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=2",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01B_prompt.webp",
@@ -174,10 +178,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.41515,
-              0.945,
-              0.44204
+              0.067,
+              0.4139,
+              0.9105,
+              0.44329
             ]
           }
         ],
@@ -185,32 +189,33 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.37869,
-              0.945,
-              0.58363
+              0.06,
+              0.34547,
+              0.95,
+              0.58388
             ]
           },
           {
-            "page": 10,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.07557,
-              0.945,
-              0.09664
+              0.06,
+              0.12643,
+              0.95,
+              0.56052
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.08
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
+        "EDUQAS_C120QS_U90_TLIFE"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01C",
@@ -239,16 +244,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(c) Explain three features of a Catholic funeral rite.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=3",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01C_prompt.webp",
@@ -263,10 +268,10 @@
           {
             "page": 3,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.13647
+              0.067,
+              0.10767,
+              0.9105,
+              0.13772
             ]
           }
         ],
@@ -274,23 +279,917 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.10564,
-              0.945,
-              0.3865
+              0.06,
+              0.07235,
+              0.95,
+              0.35668
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.61314
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.09
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
+        "EDUQAS_C120QS_U90_TLIFE"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d)(i) ‘Euthanasia is never acceptable.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01D_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01D_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.23662
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.06,
+              0.36221,
+              0.95,
+              0.90638
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.78589
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_TLIFE"
+      ],
+      "part_label": "(d)(i)",
+      "section": "Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_I_SPAG",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Assess spelling, punctuation and grammar in the preceding response.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_I"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01D_I_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01D_I_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.19308,
+              0.9105,
+              0.23662
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.44471
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SKILL_SPAG"
+      ],
+      "part_label": "(d)(i) SPaG",
+      "section": "Life and Death",
+      "depends_on_question_ids": [
+        "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_I"
+      ]
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01D_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d)(ii) ‘There is no such thing as purgatory.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=6",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01D_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q01D_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.19385
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.52458
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.78589
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_TLIFE"
+      ],
+      "part_label": "(d)(ii)",
+      "section": "Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02A_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a)(i) What do Catholics mean by the ‘Eucharist’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=8",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02A_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02A_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.26389
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(a)(i)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02A_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a)(ii) What do Catholics mean by ‘relativism’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=8",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02A_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02A_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.067,
+              0.35689,
+              0.9105,
+              0.38628
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.06,
+              0.10243,
+              0.95,
+              0.17201
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.06,
+              0.26942,
+              0.95,
+              0.37079
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(a)(ii)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02B_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b)(i) Describe Pope John Paul II’s teaching on capital punishment.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=9",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02B_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02B_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.13684
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.06,
+              0.37639,
+              0.95,
+              0.61561
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.12643,
+              0.95,
+              0.56052
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(b)(i)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02B_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b)(ii) Describe Catholic teaching on the nature of the Church.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=10",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02B_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02B_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.13684
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.06,
+              0.62121,
+              0.95,
+              0.82684
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.12643,
+              0.95,
+              0.56052
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(b)(ii)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02C_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c)(i) Explain how Catholic beliefs about salvation influence the design of churches.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=11",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02C_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02C_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.52458
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.61314
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(c)(i)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02C_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c)(ii) Explain Catholic teaching about the importance of evangelisation.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=12",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02C_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02C_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.13684
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.53011,
+              0.95,
+              0.83048
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.61314
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(c)(ii)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02D",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d) ‘A loving God would not condemn anyone to Hell.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=13",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02D_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02D_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
+        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.17982
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.50862
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.78589
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(d)",
+      "section": "Sin and Forgiveness"
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02A",
@@ -316,7 +1215,7 @@
       "marks": 4,
       "estimated_minutes": 4,
       "difficulty": "medium",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(a) (i) What do Catholics mean by the ‘Eucharist’? (ii) What do Catholics mean by ‘relativism’?",
       "scheme_scope": "full_question",
@@ -378,7 +1277,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U90_TGOOD"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "historical_only": true
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02B",
@@ -404,7 +1304,7 @@
       "marks": 10,
       "estimated_minutes": 9,
       "difficulty": "hard",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(b) (i) Describe Pope John Paul II’s teaching on capital punishment. (ii) Describe Catholic teaching on the nature of the Church.",
       "scheme_scope": "full_question",
@@ -476,7 +1376,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U90_TGOOD"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "historical_only": true
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02C",
@@ -502,7 +1403,7 @@
       "marks": 16,
       "estimated_minutes": 15,
       "difficulty": "hard",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(c) (i) (ii) Explain Catholic teaching about the importance of evangelisation.",
       "scheme_scope": "full_question",
@@ -574,96 +1475,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U90_TGOOD"
       ],
-      "part_label": "(c)"
-    },
-    {
-      "question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02D",
-      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U90_Q02",
-      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U90",
-      "subject_id": "EDUQAS_GCSE_RS_C120QS",
-      "qualifications": [
-        "C120QS"
-      ],
-      "source_type": "real_past_paper",
-      "is_sample": false,
-      "board": "WJEC Eduqas",
-      "level": "GCSE",
-      "subject": "Religious Studies (RE)",
-      "subject_category": "Humanities (Essay)",
-      "spec_code": "C120QS",
-      "qualification_code": "C120QS",
-      "component": "U90",
-      "module_id": "U90",
-      "year": 2018,
-      "series": "Summer",
-      "question_number": "02",
-      "marks": 15,
-      "estimated_minutes": 14,
-      "difficulty": "hard",
-      "include_in_custom_pool": true,
-      "crossover_spec_points": [],
-      "preview_text": "(d) ‘A loving God would not condemn anyone to Hell.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
-      "scheme_scope": "full_question",
-      "context": {
-        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf#page=13",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02_stem.webp",
-        "official_resources": [
-          {
-            "label": "Official question paper",
-            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf"
-          }
-        ]
-      },
-      "content": {
-        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02D_prompt.webp",
-        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U90/Q02D_scheme.webp"
-      },
-      "provenance": {
-        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-09.pdf",
-        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u90-1-eduqas-gcse-1-ms.pdf",
-        "question_source_sha256": "d4ead2878fc1b80d0c63d67b8e378795ff131bc42e3356fd2ccb40d3bcd60baf",
-        "scheme_source_sha256": "0bad8b9af22f4726b67b663a84342e9ab45f180bc3c012f9d4c2da6282496840",
-        "source_regions": [
-          {
-            "page": 13,
-            "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.17857
-            ]
-          }
-        ],
-        "scheme_regions": [
-          {
-            "page": 14,
-            "bbox": [
-              0.055,
-              0.10564,
-              0.945,
-              0.50837
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.055,
-              0.88471,
-              0.945,
-              0.91272
-            ]
-          }
-        ],
-        "review_status": "automated_source_checks",
-        "reviewer_type": "model",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.64
-      },
-      "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
-      ],
-      "part_label": "(d)"
+      "part_label": "(c)",
+      "historical_only": true
     }
   ]
 }

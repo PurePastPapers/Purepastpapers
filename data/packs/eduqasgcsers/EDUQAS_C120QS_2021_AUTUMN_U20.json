@@ -25,6 +25,7 @@
         "EDUQAS_C120QS_2021_AUTUMN_U20_Q01B",
         "EDUQAS_C120QS_2021_AUTUMN_U20_Q01C",
         "EDUQAS_C120QS_2021_AUTUMN_U20_Q01D",
+        "EDUQAS_C120QS_2021_AUTUMN_U20_Q01D_SPAG",
         "EDUQAS_C120QS_2021_AUTUMN_U20_Q02A",
         "EDUQAS_C120QS_2021_AUTUMN_U20_Q02B",
         "EDUQAS_C120QS_2021_AUTUMN_U20_Q02C",
@@ -38,10 +39,7 @@
       "question_source_sha256": "05e8d7ade3263915a1243477af8ef002dd87eb262382ebe81afd9dd6aebc0998",
       "scheme_source_sha256": "4cc6cb20d9941bd5a9343696a5ccfddbf9fd2ad3e43deaf89e00b8a112353980",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/yb3dcctv/eduqas-gcse-rs-full-and-short-report-autumn-2021-e.pdf",
-      "coverage_status": "partial",
-      "available_marks": 60,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://www.eduqas.co.uk/media/yb3dcctv/eduqas-gcse-rs-full-and-short-report-autumn-2021-e.pdf"
     }
   ],
   "questions": [
@@ -72,7 +70,7 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(a) What do Christians mean by ‘omnipotent’?",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=2",
         "official_resources": [
@@ -95,10 +93,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.15149,
-              0.945,
-              0.20686
+              0.067,
+              0.15024,
+              0.9105,
+              0.20811
             ]
           }
         ],
@@ -106,23 +104,24 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.20484,
-              0.945,
-              0.31724
+              0.06,
+              0.08161,
+              0.95,
+              0.27256
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG"
+        "EDUQAS_C120QS_U20_GOD"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Beliefs and Teachings"
     },
     {
       "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q01B",
@@ -151,16 +150,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(b) Describe the Ascension of Jesus.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=2",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01B_prompt.webp",
@@ -175,10 +174,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.4009,
-              0.945,
-              0.42779
+              0.067,
+              0.39965,
+              0.9105,
+              0.42904
             ]
           }
         ],
@@ -186,32 +185,33 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.326,
-              0.945,
-              0.63881
+              0.06,
+              0.29285,
+              0.95,
+              0.63906
             ]
           },
           {
-            "page": 10,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08482,
-              0.945,
-              0.106
+              0.06,
+              0.13576,
+              0.95,
+              0.56995
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U20_FIG"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Beliefs and Teachings"
     },
     {
       "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q01C",
@@ -240,16 +240,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(c) Explain Christian beliefs about the role of the Holy Spirit in worship.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=3",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01C_prompt.webp",
@@ -264,10 +264,10 @@
           {
             "page": 3,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.13581
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
             ]
           }
         ],
@@ -275,32 +275,34 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.11476,
-              0.945,
-              0.47357
+              0.06,
+              0.08161,
+              0.95,
+              0.47382
             ]
           },
           {
-            "page": 11,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.08482,
-              0.945,
-              0.106
+              0.06,
+              0.07561,
+              0.95,
+              0.63751
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_COMM"
+        "EDUQAS_C120QS_U20_PRAC",
+        "EDUQAS_C120QS_U20_GOD"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Beliefs and Teachings"
     },
     {
       "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q01D",
@@ -328,17 +330,17 @@
       "difficulty": "hard",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(d) ‘Evil makes it difficult for Christians to believe in an all-powerful God.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.) Marks for spelling, punctuation and the accurate use of grammar are allocated t",
-      "scheme_scope": "full_question",
+      "preview_text": "(d) ‘Evil makes it difficult for Christians to believe in an all-powerful God.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=4",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01D_prompt.webp",
@@ -353,19 +355,10 @@
           {
             "page": 4,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.22111
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.055,
-              0.87205,
-              0.9709,
-              0.89736
+              0.067,
+              0.10745,
+              0.9105,
+              0.22236
             ]
           }
         ],
@@ -373,32 +366,117 @@
           {
             "page": 11,
             "bbox": [
-              0.055,
-              0.11476,
-              0.945,
-              0.79246
+              0.06,
+              0.08161,
+              0.95,
+              0.79271
             ]
           },
           {
-            "page": 12,
+            "page": 7,
             "bbox": [
-              0.055,
-              0.08482,
-              0.945,
-              0.19609
+              0.06,
+              0.07561,
+              0.95,
+              0.79515
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG"
+        "EDUQAS_C120QS_U20_GOD"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Beliefs and Teachings"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q01D_SPAG",
+      "parent_question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q01",
+      "paper_id": "EDUQAS_C120QS_2021_AUTUMN_U20",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U20",
+      "module_id": "U20",
+      "year": 2021,
+      "series": "Autumn",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Assess spelling, punctuation and grammar in the preceding response.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q01D"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01D_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q01D_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A21/a21-C120U20-1-ms.pdf",
+        "question_source_sha256": "05e8d7ade3263915a1243477af8ef002dd87eb262382ebe81afd9dd6aebc0998",
+        "scheme_source_sha256": "4cc6cb20d9941bd5a9343696a5ccfddbf9fd2ad3e43deaf89e00b8a112353980",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.17882,
+              0.9105,
+              0.22236
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.07561,
+              0.95,
+              0.45962
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U20_SKILL_SPAG"
+      ],
+      "part_label": "(d) SPaG",
+      "section": "Beliefs and Teachings",
+      "depends_on_question_ids": [
+        "EDUQAS_C120QS_2021_AUTUMN_U20_Q01D"
+      ]
     },
     {
       "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q02A",
@@ -427,7 +505,7 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(a) What do Christians mean by ‘sacraments’?",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=6",
         "official_resources": [
@@ -450,10 +528,10 @@
           {
             "page": 6,
             "bbox": [
-              0.055,
-              0.10872,
-              0.945,
-              0.1641
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
             ]
           }
         ],
@@ -461,24 +539,24 @@
           {
             "page": 12,
             "bbox": [
-              0.055,
-              0.20484,
-              0.945,
-              0.33121
+              0.06,
+              0.08161,
+              0.95,
+              0.28642
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG",
         "EDUQAS_C120QS_U20_PRAC"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Practices"
     },
     {
       "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q02B",
@@ -507,16 +585,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(b) Describe the work of Tear Fund.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=6",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02B_prompt.webp",
@@ -531,10 +609,10 @@
           {
             "page": 6,
             "bbox": [
-              0.055,
-              0.35814,
-              0.945,
-              0.38503
+              0.067,
+              0.35689,
+              0.9105,
+              0.38628
             ]
           }
         ],
@@ -542,32 +620,33 @@
           {
             "page": 12,
             "bbox": [
-              0.055,
-              0.34025,
-              0.945,
-              0.54712
+              0.06,
+              0.30681,
+              0.95,
+              0.54737
             ]
           },
           {
-            "page": 13,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08482,
-              0.945,
-              0.106
+              0.06,
+              0.13576,
+              0.95,
+              0.56995
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG"
+        "EDUQAS_C120QS_U20_COMM"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Practices"
     },
     {
       "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q02C",
@@ -596,16 +675,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(c) Explain why pilgrimage to Walsingham is important to some Christians.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=7",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02C_prompt.webp",
@@ -620,10 +699,10 @@
           {
             "page": 7,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.13581
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
             ]
           }
         ],
@@ -631,32 +710,33 @@
           {
             "page": 13,
             "bbox": [
-              0.055,
-              0.11476,
-              0.945,
-              0.59719
+              0.06,
+              0.08161,
+              0.95,
+              0.59743
             ]
           },
           {
-            "page": 14,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.08482,
-              0.945,
-              0.106
+              0.06,
+              0.07561,
+              0.95,
+              0.63751
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG"
+        "EDUQAS_C120QS_U20_FEST"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Practices"
     },
     {
       "question_id": "EDUQAS_C120QS_2021_AUTUMN_U20_Q02D",
@@ -685,16 +765,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(d) ‘The Church still has an important role in society.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf#page=8",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O21/o21-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2021_AUTUMN_U20/Q02D_prompt.webp",
@@ -709,10 +789,10 @@
           {
             "page": 8,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.17835
+              0.067,
+              0.10745,
+              0.9105,
+              0.1796
             ]
           }
         ],
@@ -720,32 +800,33 @@
           {
             "page": 14,
             "bbox": [
-              0.055,
-              0.11476,
-              0.945,
-              0.61069
+              0.06,
+              0.08161,
+              0.95,
+              0.61094
             ]
           },
           {
-            "page": 14,
+            "page": 7,
             "bbox": [
-              0.055,
-              0.89836,
-              0.945,
-              0.9154
+              0.06,
+              0.07561,
+              0.95,
+              0.79515
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_PRAC"
+        "EDUQAS_C120QS_U20_COMM"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Practices"
     }
   ]
 }

@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.boards.common.packs import ROOT, write_json, write_pack
 from tools.boards.common import reviewed_regions
-from tools.boards.written import pearson_rows, pearson_tasks
+from tools.boards.written import eduqas_rs, pearson_rows, pearson_tasks
 
 FIGURE_REVIEW = json.loads(Path(__file__).with_name('geography-figures.json').read_bytes())
 
@@ -387,6 +387,8 @@ def build_paper(paper, board, slug, category, cache, report):
     pid = paper['paper_id']
     qp = fitz.open(pdf_path(paper['full_paper_pdf_url'], cache))
     ms = fitz.open(pdf_path(paper['full_mark_scheme_pdf_url'], cache))
+    if pid in eduqas_rs.REVIEWS:
+        return eduqas_rs.build(paper, qp, ms, cache, pdf_path, render, report)
     qfind, mfind = FINDERS[board]
     tariff = TARIFF[board]
     qlines, mlines = lines_of(qp), lines_of(ms)
@@ -549,7 +551,7 @@ def main():
         if not qs or a.dry:
             continue
         record = {k: v for k, v in paper.items() if k != '_spec_point'}
-        if pearson_tasks.checked(record):
+        if pearson_tasks.checked(record) or pid in eduqas_rs.REVIEWS:
             index.append(write_pack(slug, record, qs, assets))
             continue
         active = [q for q in qs if not q.get('historical_only')]

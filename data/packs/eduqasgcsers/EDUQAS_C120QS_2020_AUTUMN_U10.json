@@ -25,6 +25,7 @@
         "EDUQAS_C120QS_2020_AUTUMN_U10_Q01B",
         "EDUQAS_C120QS_2020_AUTUMN_U10_Q01C",
         "EDUQAS_C120QS_2020_AUTUMN_U10_Q01D",
+        "EDUQAS_C120QS_2020_AUTUMN_U10_Q01D_SPAG",
         "EDUQAS_C120QS_2020_AUTUMN_U10_Q02A",
         "EDUQAS_C120QS_2020_AUTUMN_U10_Q02B",
         "EDUQAS_C120QS_2020_AUTUMN_U10_Q02C",
@@ -46,10 +47,7 @@
       "question_source_sha256": "35a3af9408040ba118dcb9c184d5c9c5212280138f47af537a3888c9fe11c12d",
       "scheme_source_sha256": "fe853ac9d1e817f11b2f58a9ecfef23784c642e2c4a4fea259a646c43384e3ed",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/na3nucbp/eduqas-gcse-religious-studies-report-autumn-2020-e.pdf",
-      "coverage_status": "partial",
-      "available_marks": 120,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://www.eduqas.co.uk/media/na3nucbp/eduqas-gcse-religious-studies-report-autumn-2020-e.pdf"
     }
   ],
   "questions": [
@@ -79,8 +77,8 @@
       "difficulty": "easy",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(a) What is meant by ‘adultery’?\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(a) What is meant by ‘adultery’?",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=2",
         "official_resources": [
@@ -103,10 +101,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.15149,
-              0.945,
-              0.20686
+              0.067,
+              0.15024,
+              0.9105,
+              0.20811
             ]
           }
         ],
@@ -114,23 +112,24 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.26426,
-              0.945,
-              0.37637
+              0.06,
+              0.0809,
+              0.95,
+              0.33158
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.17
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TREL"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Issues of Relationships"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q01B",
@@ -158,17 +157,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(b) Describe reasons why some religious believers do not agree with cohabitation (living together without being married). \b",
-      "scheme_scope": "full_question",
+      "preview_text": "(b) Describe reasons why some religious believers do not agree with cohabitation (living together without being married).",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=2",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01B_prompt.webp",
@@ -183,10 +182,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.4009,
-              0.945,
-              0.44204
+              0.067,
+              0.39965,
+              0.9105,
+              0.44329
             ]
           }
         ],
@@ -194,32 +193,33 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.3854,
-              0.945,
-              0.59214
+              0.06,
+              0.35197,
+              0.95,
+              0.59239
             ]
           },
           {
-            "page": 10,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.1053
+              0.06,
+              0.11794,
+              0.95,
+              0.5669
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TREL"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Issues of Relationships"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q01C",
@@ -247,17 +247,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(c) Explain from either two religions or two religious traditions attitudes towards the roles of women in worship.\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(c) Explain from either two religions or two religious traditions attitudes towards the roles of women in worship.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=3",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01C_prompt.webp",
@@ -272,10 +272,10 @@
           {
             "page": 3,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.15006
+              0.067,
+              0.10767,
+              0.9105,
+              0.15131
             ]
           }
         ],
@@ -283,50 +283,51 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.82701
+              0.06,
+              0.0809,
+              0.95,
+              0.82726
             ]
           },
           {
             "page": 11,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.75204
+              0.06,
+              0.0809,
+              0.95,
+              0.75229
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.61694
+              0.06,
+              0.0809,
+              0.95,
+              0.61719
             ]
           },
           {
-            "page": 13,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.1053
+              0.06,
+              0.0578,
+              0.95,
+              0.62419
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U10_TPEACE"
+        "EDUQAS_C120QS_U10_TREL"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Issues of Relationships"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q01D",
@@ -354,17 +355,17 @@
       "difficulty": "hard",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(d) ‘It is difficult to be married to someone from a different religious tradition.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)\b Marks for spelling, punctuation and the accurate use of grammar are alloc",
-      "scheme_scope": "full_question",
+      "preview_text": "(d) ‘It is difficult to be married to someone from a different religious tradition.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=4",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01D_prompt.webp",
@@ -379,19 +380,10 @@
           {
             "page": 4,
             "bbox": [
-              0.055,
-              0.10905,
-              0.945,
-              0.22147
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.055,
-              0.87205,
-              0.9709,
-              0.89736
+              0.067,
+              0.10781,
+              0.9105,
+              0.22272
             ]
           }
         ],
@@ -399,32 +391,118 @@
           {
             "page": 13,
             "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.61152
+              0.06,
+              0.0809,
+              0.95,
+              0.61177
             ]
           },
           {
-            "page": 14,
+            "page": 7,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.18026
+              0.06,
+              0.0578,
+              0.95,
+              0.77726
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.48
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TREL"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Issues of Relationships"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q01D_SPAG",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q01",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Assess spelling, punctuation and grammar in the preceding response.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q01D"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01D_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q01D_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf",
+        "scheme_source_url": "https://www.eduqas.co.uk/media/gqudkmy1/spag-exemplification_.pdf",
+        "question_source_sha256": "35a3af9408040ba118dcb9c184d5c9c5212280138f47af537a3888c9fe11c12d",
+        "scheme_source_sha256": "60c7b2fc1874ed978a2b388c458c8f689050c4ad986bff4e473882f953eb1514",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.17918,
+              0.9105,
+              0.22272
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.04,
+              0.95,
+              0.399
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_SKILL_SPAG"
+      ],
+      "part_label": "(d) SPaG",
+      "section": "Issues of Relationships",
+      "depends_on_question_ids": [
+        "EDUQAS_C120QS_2020_AUTUMN_U10_Q01D"
+      ],
+      "scheme_source_note": "This scheme assigns six marks without printing the scale. The bands below come from the Eduqas GCSE Religious Studies SPaG exemplification booklet, PDF page 4."
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q02A",
@@ -452,8 +530,8 @@
       "difficulty": "easy",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(a) What is meant by ‘abortion’?\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(a) What is meant by ‘abortion’?",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=6",
         "official_resources": [
@@ -476,10 +554,10 @@
           {
             "page": 6,
             "bbox": [
-              0.055,
-              0.10872,
-              0.945,
-              0.1641
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
             ]
           }
         ],
@@ -487,23 +565,24 @@
           {
             "page": 14,
             "bbox": [
-              0.055,
-              0.1893,
-              0.945,
-              0.2863
+              0.06,
+              0.0809,
+              0.95,
+              0.24161
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TLIFE"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Issues of Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q02B",
@@ -531,17 +610,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(b) Describe the views of Peter Singer on ‘speciesism’.\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(b) Describe the views of Peter Singer on ‘speciesism’.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=6",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02B_prompt.webp",
@@ -556,10 +635,10 @@
           {
             "page": 6,
             "bbox": [
-              0.055,
-              0.35814,
-              0.945,
-              0.38503
+              0.067,
+              0.35689,
+              0.9105,
+              0.38628
             ]
           }
         ],
@@ -567,32 +646,33 @@
           {
             "page": 14,
             "bbox": [
-              0.055,
-              0.29533,
-              0.945,
-              0.45589
+              0.06,
+              0.2619,
+              0.95,
+              0.45614
             ]
           },
           {
-            "page": 15,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.1053
+              0.06,
+              0.11794,
+              0.95,
+              0.5669
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U10_TGOOD"
+        "EDUQAS_C120QS_U10_TLIFE"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Issues of Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q02C",
@@ -620,17 +700,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(c) Explain from either two religions or two religious traditions attitudes towards care of the environment.\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(c) Explain from either two religions or two religious traditions attitudes towards care of the environment.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=7",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02C_prompt.webp",
@@ -645,10 +725,10 @@
           {
             "page": 7,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.15006
+              0.067,
+              0.10767,
+              0.9105,
+              0.15131
             ]
           }
         ],
@@ -656,41 +736,42 @@
           {
             "page": 15,
             "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.90568
+              0.06,
+              0.0809,
+              0.95,
+              0.90593
             ]
           },
           {
             "page": 16,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.79964
+              0.06,
+              0.0809,
+              0.95,
+              0.79989
             ]
           },
           {
-            "page": 17,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.12012
+              0.06,
+              0.0578,
+              0.95,
+              0.62419
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TLIFE"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Issues of Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q02D",
@@ -718,17 +799,17 @@
       "difficulty": "hard",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(d) ‘Euthanasia is never right.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religious and non-religious beliefs, such as those held by Humanists and Atheists, in your answer.)\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(d) ‘Euthanasia is never right.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religious and non-religious beliefs, such as those held by Humanists and Atheists, in your answer.)",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=8",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q02D_prompt.webp",
@@ -743,10 +824,10 @@
           {
             "page": 8,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.19261
+              0.067,
+              0.10745,
+              0.9105,
+              0.19385
             ]
           }
         ],
@@ -754,32 +835,33 @@
           {
             "page": 17,
             "bbox": [
-              0.055,
-              0.12916,
-              0.945,
-              0.61067
+              0.06,
+              0.0809,
+              0.95,
+              0.61091
             ]
           },
           {
-            "page": 18,
+            "page": 8,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.18026
+              0.06,
+              0.0578,
+              0.95,
+              0.91037
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TLIFE"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Issues of Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q03A",
@@ -807,8 +889,8 @@
       "difficulty": "easy",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(a) What is meant by ‘free will’?\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(a) What is meant by ‘free will’?",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=10",
         "official_resources": [
@@ -831,10 +913,10 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.10872,
-              0.945,
-              0.1641
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
             ]
           }
         ],
@@ -842,23 +924,24 @@
           {
             "page": 18,
             "bbox": [
-              0.055,
-              0.1893,
-              0.945,
-              0.2863
+              0.06,
+              0.0809,
+              0.95,
+              0.24161
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TGOOD"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Issues of Good and Evil"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q03B",
@@ -886,17 +969,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(b) Describe an example of forgiveness arising from personal beliefs. \b",
-      "scheme_scope": "full_question",
+      "preview_text": "(b) Describe an example of forgiveness arising from personal beliefs.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=10",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03B_prompt.webp",
@@ -911,10 +994,10 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.35814,
-              0.945,
-              0.38503
+              0.067,
+              0.35689,
+              0.9105,
+              0.38628
             ]
           }
         ],
@@ -922,32 +1005,33 @@
           {
             "page": 18,
             "bbox": [
-              0.055,
-              0.29533,
-              0.945,
-              0.46672
+              0.06,
+              0.2619,
+              0.95,
+              0.46697
             ]
           },
           {
-            "page": 19,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.1053
+              0.06,
+              0.11794,
+              0.95,
+              0.5669
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TGOOD"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Issues of Good and Evil"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q03C",
@@ -975,17 +1059,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(c) Explain from either two religions or two religious traditions attitudes towards punishment. \b",
-      "scheme_scope": "full_question",
+      "preview_text": "(c) Explain from either two religions or two religious traditions attitudes towards punishment.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=11",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03C_prompt.webp",
@@ -1000,10 +1084,10 @@
           {
             "page": 11,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.14985
+              0.067,
+              0.10745,
+              0.9105,
+              0.15109
             ]
           }
         ],
@@ -1011,42 +1095,42 @@
           {
             "page": 19,
             "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.86417
+              0.06,
+              0.0809,
+              0.95,
+              0.86442
             ]
           },
           {
             "page": 20,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.83766
+              0.06,
+              0.0809,
+              0.95,
+              0.83791
             ]
           },
           {
-            "page": 21,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.1053
+              0.06,
+              0.0578,
+              0.95,
+              0.62419
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U10_TGOOD",
-        "EDUQAS_C120QS_U10_TPEACE"
+        "EDUQAS_C120QS_U10_TGOOD"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Issues of Good and Evil"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q03D",
@@ -1074,17 +1158,17 @@
       "difficulty": "hard",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(d) ‘There can’t be a God because evil exists.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(d) ‘There can’t be a God because evil exists.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=12",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q03D_prompt.webp",
@@ -1099,10 +1183,10 @@
           {
             "page": 12,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.17835
+              0.067,
+              0.10745,
+              0.9105,
+              0.1796
             ]
           }
         ],
@@ -1110,32 +1194,33 @@
           {
             "page": 21,
             "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.67337
+              0.06,
+              0.0809,
+              0.95,
+              0.67362
             ]
           },
           {
-            "page": 22,
+            "page": 7,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.18026
+              0.06,
+              0.0578,
+              0.95,
+              0.77726
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TGOOD"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Issues of Good and Evil"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q04A",
@@ -1163,8 +1248,8 @@
       "difficulty": "easy",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(a) What is meant by ‘human rights’? \b",
-      "scheme_scope": "full_question",
+      "preview_text": "(a) What is meant by ‘human rights’?",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=14",
         "official_resources": [
@@ -1187,10 +1272,10 @@
           {
             "page": 14,
             "bbox": [
-              0.055,
-              0.10872,
-              0.945,
-              0.1641
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
             ]
           }
         ],
@@ -1198,23 +1283,24 @@
           {
             "page": 22,
             "bbox": [
-              0.055,
-              0.1893,
-              0.945,
-              0.3014
+              0.06,
+              0.0809,
+              0.95,
+              0.25662
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_THR"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Issues of Human Rights"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q04B",
@@ -1242,17 +1328,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(b) Describe the importance of charities to religious believers. \b",
-      "scheme_scope": "full_question",
+      "preview_text": "(b) Describe the importance of charities to religious believers.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=14",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04B_prompt.webp",
@@ -1267,10 +1353,10 @@
           {
             "page": 14,
             "bbox": [
-              0.055,
-              0.35814,
-              0.945,
-              0.38503
+              0.067,
+              0.35689,
+              0.9105,
+              0.38628
             ]
           }
         ],
@@ -1278,32 +1364,33 @@
           {
             "page": 22,
             "bbox": [
-              0.055,
-              0.31015,
-              0.945,
-              0.64145
+              0.06,
+              0.27701,
+              0.95,
+              0.6417
             ]
           },
           {
-            "page": 23,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08407,
-              0.945,
-              0.10461
+              0.06,
+              0.11794,
+              0.95,
+              0.5669
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_THR"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Issues of Human Rights"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q04C",
@@ -1331,17 +1418,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(c) Explain from either two religions or two religious traditions beliefs about racial prejudice and discrimination.\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(c) Explain from either two religions or two religious traditions beliefs about racial prejudice and discrimination.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=15",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04C_prompt.webp",
@@ -1356,10 +1443,10 @@
           {
             "page": 15,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.15006
+              0.067,
+              0.10767,
+              0.9105,
+              0.15131
             ]
           }
         ],
@@ -1367,41 +1454,42 @@
           {
             "page": 23,
             "bbox": [
-              0.055,
-              0.11285,
-              0.945,
-              0.88332
+              0.06,
+              0.08085,
+              0.95,
+              0.88357
             ]
           },
           {
             "page": 24,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.77068
+              0.06,
+              0.0809,
+              0.95,
+              0.77092
             ]
           },
           {
-            "page": 25,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.1053
+              0.06,
+              0.0578,
+              0.95,
+              0.62419
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_THR"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Issues of Human Rights"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U10_Q04D",
@@ -1429,17 +1517,17 @@
       "difficulty": "hard",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(d) ‘Everyone should be allowed to express their religious beliefs.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(d) ‘Everyone should be allowed to express their religious beliefs.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf#page=16",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-01.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U10/Q04D_prompt.webp",
@@ -1454,10 +1542,10 @@
           {
             "page": 16,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.17835
+              0.067,
+              0.10745,
+              0.9105,
+              0.1796
             ]
           }
         ],
@@ -1465,32 +1553,33 @@
           {
             "page": 25,
             "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.55319
+              0.06,
+              0.0809,
+              0.95,
+              0.55344
             ]
           },
           {
-            "page": 25,
+            "page": 7,
             "bbox": [
-              0.055,
-              0.89669,
-              0.945,
-              0.91373
+              0.06,
+              0.0578,
+              0.95,
+              0.77726
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_THR"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Issues of Human Rights"
     }
   ]
 }

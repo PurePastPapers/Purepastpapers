@@ -21,14 +21,19 @@
       "is_official_sample": false,
       "is_sample": false,
       "question_ids": [
-        "EDUQAS_C120QS_2018_SUMMER_U80_Q01A",
-        "EDUQAS_C120QS_2018_SUMMER_U80_Q01B",
-        "EDUQAS_C120QS_2018_SUMMER_U80_Q01C",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01A_I",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01A_II",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01B_I",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01B_II",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01C_I",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01C_II",
         "EDUQAS_C120QS_2018_SUMMER_U80_Q01D",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01D_SPAG",
         "EDUQAS_C120QS_2018_SUMMER_U80_Q02A",
         "EDUQAS_C120QS_2018_SUMMER_U80_Q02B",
         "EDUQAS_C120QS_2018_SUMMER_U80_Q02C",
-        "EDUQAS_C120QS_2018_SUMMER_U80_Q02D"
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q02D_I",
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q02D_II"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -38,13 +43,1163 @@
       "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
       "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/5aaiynsk/eduqas-new-gcse-rs-route-b-report-summer-2018-e.pdf",
-      "coverage_status": "partial",
-      "available_marks": 90,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://www.eduqas.co.uk/media/5aaiynsk/eduqas-new-gcse-rs-route-b-report-summer-2018-e.pdf"
     }
   ],
   "questions": [
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01A_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a)(i) What do Catholics mean by ‘omnipotence’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=2",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01A_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01A_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.067,
+              0.15024,
+              0.9105,
+              0.20811
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.33588
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_ORIGINS"
+      ],
+      "part_label": "(a)(i)",
+      "section": "Origins and Meaning"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01A_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a)(ii) What do Catholics mean by ‘stewardship’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=2",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01A_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01A_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.067,
+              0.39965,
+              0.9105,
+              0.42904
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.06,
+              0.17341,
+              0.95,
+              0.24308
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.06,
+              0.34133,
+              0.95,
+              0.42867
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_ORIGINS"
+      ],
+      "part_label": "(a)(ii)",
+      "section": "Origins and Meaning"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01B_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b)(i) Describe St Catherine of Siena’s teaching about being made in the image of God.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=3",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01B_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01B_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.067,
+              0.12192,
+              0.9105,
+              0.16556
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.06,
+              0.43412,
+              0.95,
+              0.62845
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.11788,
+              0.95,
+              0.567
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_ORIGINS"
+      ],
+      "part_label": "(b)(i)",
+      "section": "Origins and Meaning"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01B_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b)(ii) Describe what two of the symbols in the ‘Tree of Life’ apse mosaic in St Clemente in Rome represent.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01B_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01B_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.15109
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.06,
+              0.64887,
+              0.95,
+              0.84488
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.11788,
+              0.95,
+              0.567
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_ORIGINS"
+      ],
+      "part_label": "(b)(ii)",
+      "section": "Origins and Meaning"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01C_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c)(i) Explain, from either Catholic Christianity and Judaism or two Christian traditions, teachings about the origins of the universe.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=5",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01C_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01C_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.15131
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.7384
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.0578,
+              0.95,
+              0.61962
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_ORIGINS"
+      ],
+      "part_label": "(c)(i)",
+      "section": "Origins and Meaning"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01C_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c)(ii) Explain, from either Catholic Christianity and Judaism or two Christian traditions, how the Bible is interpreted.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=6",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01C_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01C_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.15109
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.64654
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.0578,
+              0.95,
+              0.61962
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_ORIGINS"
+      ],
+      "part_label": "(c)(ii)",
+      "section": "Origins and Meaning"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01D",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d) ‘Only Humanists have a duty to care for the environment.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religious and non-religious beliefs such as those held by Humanists and Atheists, in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=7",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01D_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01D_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.23683
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.61662
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.0578,
+              0.95,
+              0.90568
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_ORIGINS"
+      ],
+      "part_label": "(d)",
+      "section": "Origins and Meaning"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01D_SPAG",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Assess spelling, punctuation and grammar in the preceding response.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=7",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01D"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01D_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01D_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.067,
+              0.19329,
+              0.9105,
+              0.23683
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.06,
+              0.06635,
+              0.95,
+              0.4522
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_SKILL_SPAG"
+      ],
+      "part_label": "(d) SPaG",
+      "section": "Origins and Meaning",
+      "depends_on_question_ids": [
+        "EDUQAS_C120QS_2018_SUMMER_U80_Q01D"
+      ]
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02A",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a) What do Catholics mean by ‘conscience’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=9",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02A_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.067,
+              0.10769,
+              0.9105,
+              0.16556
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.27886
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_TGOOD"
+      ],
+      "part_label": "(a)",
+      "section": "Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02B",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b) Describe what St Augustine taught about the origin of evil.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=9",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02B_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02B_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.067,
+              0.35711,
+              0.9105,
+              0.3865
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.28446,
+              0.95,
+              0.44955
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.11788,
+              0.95,
+              0.567
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_TGOOD"
+      ],
+      "part_label": "(b)",
+      "section": "Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02C",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c) Explain, from either Catholic Christianity and Judaism or two Christian traditions, beliefs about the Incarnation.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=10",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02C_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02C_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.15109
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.455,
+              0.95,
+              0.69336
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.06,
+              0.07228,
+              0.95,
+              0.32676
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.0578,
+              0.95,
+              0.61962
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_TGOOD"
+      ],
+      "part_label": "(c)",
+      "section": "Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02D_I",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d)(i) ‘Suffering is not always evil.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=11",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02D_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02D_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.19407
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.06,
+              0.33221,
+              0.95,
+              0.81444
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.07284,
+              0.95,
+              0.79679
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_TGOOD"
+      ],
+      "part_label": "(d)(i)",
+      "section": "Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02D_II",
+      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
+      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U80",
+      "module_id": "U80",
+      "year": 2018,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d)(ii) ‘Having statues in churches is against the Ten Commandments.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=13",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02D_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02D_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
+        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
+        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.19385
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.06,
+              0.07235,
+              0.95,
+              0.55559
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.07284,
+              0.95,
+              0.79679
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U80_TGOOD"
+      ],
+      "part_label": "(d)(ii)",
+      "section": "Good and Evil"
+    },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01A",
       "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
@@ -69,7 +1224,7 @@
       "marks": 4,
       "estimated_minutes": 4,
       "difficulty": "medium",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(a) (i) What do Catholics mean by ‘omnipotence’? (ii) What do Catholics mean by ‘stewardship’?",
       "scheme_scope": "full_question",
@@ -131,7 +1286,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U80_FEST"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "historical_only": true
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01B",
@@ -157,7 +1313,7 @@
       "marks": 10,
       "estimated_minutes": 9,
       "difficulty": "hard",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(b) (i) Describe St Catherine of Siena’s teaching about being made in the image of God. (ii) Describe what two of the symbols in the ‘Tree of Life’ apse mosaic in St Clemente in Rome represent.",
       "scheme_scope": "full_question",
@@ -230,7 +1386,8 @@
         "EDUQAS_C120QS_U80_GOD",
         "EDUQAS_C120QS_U80_FEST"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "historical_only": true
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01C",
@@ -256,7 +1413,7 @@
       "marks": 16,
       "estimated_minutes": 15,
       "difficulty": "hard",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(c) (i) Explain, from either Catholic Christianity and Judaism or two Christian traditions, teachings about the origins of the universe. (ii) Explain, from either Catholic Christianity and Judaism or two Christian traditions, how the Bible is interpreted.",
       "scheme_scope": "full_question",
@@ -337,353 +1494,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U80_FIG"
       ],
-      "part_label": "(c)"
-    },
-    {
-      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01D",
-      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q01",
-      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
-      "subject_id": "EDUQAS_GCSE_RS_C120QS",
-      "qualifications": [
-        "C120QS"
-      ],
-      "source_type": "real_past_paper",
-      "is_sample": false,
-      "board": "WJEC Eduqas",
-      "level": "GCSE",
-      "subject": "Religious Studies (RE)",
-      "subject_category": "Humanities (Essay)",
-      "spec_code": "C120QS",
-      "qualification_code": "C120QS",
-      "component": "U80",
-      "module_id": "U80",
-      "year": 2018,
-      "series": "Summer",
-      "question_number": "01",
-      "marks": 15,
-      "estimated_minutes": 14,
-      "difficulty": "hard",
-      "include_in_custom_pool": true,
-      "crossover_spec_points": [],
-      "preview_text": "(d) ‘Only Humanists have a duty to care for the environment.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religious and non-religious beliefs such as those held by Humanists and Atheists, in your answer.) Marks for spelling, punctuation and",
-      "scheme_scope": "full_question",
-      "context": {
-        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=7",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01_stem.webp",
-        "official_resources": [
-          {
-            "label": "Official question paper",
-            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
-          }
-        ]
-      },
-      "content": {
-        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01D_prompt.webp",
-        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q01D_scheme.webp"
-      },
-      "provenance": {
-        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
-        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
-        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
-        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
-        "source_regions": [
-          {
-            "page": 7,
-            "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.23558
-            ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.055,
-              0.87015,
-              0.9705,
-              0.89546
-            ]
-          }
-        ],
-        "scheme_regions": [
-          {
-            "page": 13,
-            "bbox": [
-              0.055,
-              0.12061,
-              0.945,
-              0.61637
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.055,
-              0.07557,
-              0.945,
-              0.17176
-            ]
-          }
-        ],
-        "review_status": "automated_source_checks",
-        "reviewer_type": "model",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      },
-      "primary_spec_points": [
-        "EDUQAS_C120QS_U80_FEST"
-      ],
-      "part_label": "(d)"
-    },
-    {
-      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02A",
-      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
-      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
-      "subject_id": "EDUQAS_GCSE_RS_C120QS",
-      "qualifications": [
-        "C120QS"
-      ],
-      "source_type": "real_past_paper",
-      "is_sample": false,
-      "board": "WJEC Eduqas",
-      "level": "GCSE",
-      "subject": "Religious Studies (RE)",
-      "subject_category": "Humanities (Essay)",
-      "spec_code": "C120QS",
-      "qualification_code": "C120QS",
-      "component": "U80",
-      "module_id": "U80",
-      "year": 2018,
-      "series": "Summer",
-      "question_number": "02",
-      "marks": 2,
-      "estimated_minutes": 2,
-      "difficulty": "easy",
-      "include_in_custom_pool": true,
-      "crossover_spec_points": [],
-      "preview_text": "(a) What do Catholics mean by ‘conscience’?",
-      "scheme_scope": "full_question",
-      "context": {
-        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=9",
-        "official_resources": [
-          {
-            "label": "Official question paper",
-            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
-          }
-        ]
-      },
-      "content": {
-        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02A_prompt.webp",
-        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02A_scheme.webp"
-      },
-      "provenance": {
-        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
-        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
-        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
-        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
-        "source_regions": [
-          {
-            "page": 9,
-            "bbox": [
-              0.055,
-              0.10894,
-              0.945,
-              0.16432
-            ]
-          }
-        ],
-        "scheme_regions": [
-          {
-            "page": 14,
-            "bbox": [
-              0.055,
-              0.18076,
-              0.945,
-              0.30875
-            ]
-          }
-        ],
-        "review_status": "automated_source_checks",
-        "reviewer_type": "model",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      },
-      "primary_spec_points": [
-        "EDUQAS_C120QS_U80_FEST"
-      ],
-      "part_label": "(a)"
-    },
-    {
-      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02B",
-      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
-      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
-      "subject_id": "EDUQAS_GCSE_RS_C120QS",
-      "qualifications": [
-        "C120QS"
-      ],
-      "source_type": "real_past_paper",
-      "is_sample": false,
-      "board": "WJEC Eduqas",
-      "level": "GCSE",
-      "subject": "Religious Studies (RE)",
-      "subject_category": "Humanities (Essay)",
-      "spec_code": "C120QS",
-      "qualification_code": "C120QS",
-      "component": "U80",
-      "module_id": "U80",
-      "year": 2018,
-      "series": "Summer",
-      "question_number": "02",
-      "marks": 5,
-      "estimated_minutes": 5,
-      "difficulty": "medium",
-      "include_in_custom_pool": true,
-      "crossover_spec_points": [],
-      "preview_text": "(b) Describe what St Augustine taught about the origin of evil.",
-      "scheme_scope": "full_question",
-      "context": {
-        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=9",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02_stem.webp",
-        "official_resources": [
-          {
-            "label": "Official question paper",
-            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
-          }
-        ]
-      },
-      "content": {
-        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02B_prompt.webp",
-        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02B_scheme.webp"
-      },
-      "provenance": {
-        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
-        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
-        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
-        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
-        "source_regions": [
-          {
-            "page": 9,
-            "bbox": [
-              0.055,
-              0.35835,
-              0.945,
-              0.38525
-            ]
-          }
-        ],
-        "scheme_regions": [
-          {
-            "page": 14,
-            "bbox": [
-              0.055,
-              0.31775,
-              0.945,
-              0.47929
-            ]
-          }
-        ],
-        "review_status": "automated_source_checks",
-        "reviewer_type": "model",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
-      },
-      "primary_spec_points": [
-        "EDUQAS_C120QS_U80_FEST"
-      ],
-      "part_label": "(b)"
-    },
-    {
-      "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02C",
-      "parent_question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02",
-      "paper_id": "EDUQAS_C120QS_2018_SUMMER_U80",
-      "subject_id": "EDUQAS_GCSE_RS_C120QS",
-      "qualifications": [
-        "C120QS"
-      ],
-      "source_type": "real_past_paper",
-      "is_sample": false,
-      "board": "WJEC Eduqas",
-      "level": "GCSE",
-      "subject": "Religious Studies (RE)",
-      "subject_category": "Humanities (Essay)",
-      "spec_code": "C120QS",
-      "qualification_code": "C120QS",
-      "component": "U80",
-      "module_id": "U80",
-      "year": 2018,
-      "series": "Summer",
-      "question_number": "02",
-      "marks": 8,
-      "estimated_minutes": 8,
-      "difficulty": "medium",
-      "include_in_custom_pool": true,
-      "crossover_spec_points": [],
-      "preview_text": "(c) Explain, from either Catholic Christianity and Judaism or two Christian traditions, beliefs about the Incarnation.",
-      "scheme_scope": "full_question",
-      "context": {
-        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf#page=10",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02_stem.webp",
-        "official_resources": [
-          {
-            "label": "Official question paper",
-            "url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf"
-          }
-        ]
-      },
-      "content": {
-        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02C_prompt.webp",
-        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2018_SUMMER_U80/Q02C_scheme.webp"
-      },
-      "provenance": {
-        "question_source_url": "https://pastpapers.download.wjec.co.uk/s18-5120-08.pdf",
-        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/s18-religious-studies---c120u80-1-eduqas-gcse-1-ms.pdf",
-        "question_source_sha256": "33efe0c2e877d198a668890c73ca55377ca6fb545a9355286af4e6894ca84f93",
-        "scheme_source_sha256": "670f089a26c0372b2b90ffb9df74ed13ac38f6418825707dcbaa47531b14bd49",
-        "source_regions": [
-          {
-            "page": 10,
-            "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.14985
-            ]
-          }
-        ],
-        "scheme_regions": [
-          {
-            "page": 14,
-            "bbox": [
-              0.055,
-              0.48829,
-              0.945,
-              0.69311
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.055,
-              0.0755,
-              0.945,
-              0.3565
-            ]
-          }
-        ],
-        "review_status": "automated_source_checks",
-        "reviewer_type": "model",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      },
-      "primary_spec_points": [
-        "EDUQAS_C120QS_U80_FIG"
-      ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "historical_only": true
     },
     {
       "question_id": "EDUQAS_C120QS_2018_SUMMER_U80_Q02D",
@@ -709,7 +1521,7 @@
       "marks": 30,
       "estimated_minutes": 28,
       "difficulty": "hard",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(d) (i) ‘Suffering is not always evil.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.) (ii) ‘Having statues in churches is against the Ten Commandments.’ Discuss this statement showing that you have conside",
       "scheme_scope": "full_question",
@@ -790,7 +1602,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U80_PRAC"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "historical_only": true
     }
   ]
 }

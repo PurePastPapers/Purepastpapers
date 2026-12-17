@@ -24,9 +24,15 @@
         "EDUQAS_C120QS_2020_AUTUMN_U90_Q01A",
         "EDUQAS_C120QS_2020_AUTUMN_U90_Q01B",
         "EDUQAS_C120QS_2020_AUTUMN_U90_Q01C",
-        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02A",
-        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02B",
-        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02C",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_I",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_I_SPAG",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_II",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02A_I",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02A_II",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02B_I",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02B_II",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02C_I",
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q02C_II",
         "EDUQAS_C120QS_2020_AUTUMN_U90_Q02D"
       ],
       "catalogue_verified": true,
@@ -37,10 +43,7 @@
       "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
       "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/na3nucbp/eduqas-gcse-religious-studies-report-autumn-2020-e.pdf",
-      "coverage_status": "partial",
-      "available_marks": 60,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://www.eduqas.co.uk/media/na3nucbp/eduqas-gcse-religious-studies-report-autumn-2020-e.pdf"
     }
   ],
   "questions": [
@@ -70,8 +73,8 @@
       "difficulty": "easy",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(a) What do Catholics mean by ‘judgement’?\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(a) What do Catholics mean by ‘judgement’?",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=2",
         "official_resources": [
@@ -94,10 +97,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.15149,
-              0.945,
-              0.20686
+              0.067,
+              0.15024,
+              0.9105,
+              0.20811
             ]
           }
         ],
@@ -105,23 +108,24 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.27048,
-              0.945,
-              0.37881
+              0.06,
+              0.08085,
+              0.95,
+              0.33612
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.13
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
+        "EDUQAS_C120QS_U90_TLIFE"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01B",
@@ -149,17 +153,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(b) Describe what two of the symbols on a Paschal candle represent.\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(b) Describe what two of the symbols on a Paschal candle represent.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=2",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01B_prompt.webp",
@@ -174,10 +178,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.4009,
-              0.945,
-              0.42846
+              0.067,
+              0.39965,
+              0.9105,
+              0.42971
             ]
           }
         ],
@@ -185,32 +189,33 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.38677,
-              0.945,
-              0.88731
+              0.06,
+              0.35505,
+              0.95,
+              0.88756
             ]
           },
           {
-            "page": 10,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.1053
+              0.06,
+              0.13504,
+              0.95,
+              0.56918
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.08
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
+        "EDUQAS_C120QS_U90_TLIFE"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Life and Death"
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01C",
@@ -238,17 +243,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(c) Explain how Faure’s ‘Requiem’ shows Catholic beliefs about eternal life. \b",
-      "scheme_scope": "full_question",
+      "preview_text": "(c) Explain how Faure’s ‘Requiem’ shows Catholic beliefs about eternal life.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=3",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01C_prompt.webp",
@@ -263,10 +268,10 @@
           {
             "page": 3,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.13581
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
             ]
           }
         ],
@@ -274,23 +279,939 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.54625
+              0.06,
+              0.0809,
+              0.95,
+              0.5465
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.0749,
+              0.95,
+              0.62162
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.09
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
+        "EDUQAS_C120QS_U90_TLIFE"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_I",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "01",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d)(i) ‘Only God has the right to end a life.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01D_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01D_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.22258
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.7292
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.0749,
+              0.95,
+              0.79436
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_TLIFE"
+      ],
+      "part_label": "(d)(i)",
+      "section": "Life and Death",
+      "scheme_source_note": "The scheme and paper differ on SPaG. Follow the question paper and cover table. Score 15 marks for this response and award the separate six SPaG marks only on 1(d)(i)."
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_I_SPAG",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Assess spelling, punctuation and grammar in the preceding response.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_I"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01D_I_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01D_I_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.17904,
+              0.9105,
+              0.22258
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.0749,
+              0.95,
+              0.44177
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SKILL_SPAG"
+      ],
+      "part_label": "(d)(i) SPaG",
+      "section": "Life and Death",
+      "depends_on_question_ids": [
+        "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_I"
+      ],
+      "scheme_source_note": "The scheme and paper differ on SPaG. Follow the question paper and cover table. Score 15 marks for this response and award the separate six SPaG marks only on 1(d)(i)."
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01D_II",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q01",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "01",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d)(ii) ‘There is no need to pray for the dead.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=6",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01D_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q01D_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.17982
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.86545
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.06,
+              0.08044,
+              0.95,
+              0.51286
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.0749,
+              0.95,
+              0.79436
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_TLIFE"
+      ],
+      "part_label": "(d)(ii)",
+      "section": "Life and Death",
+      "scheme_source_note": "The scheme and paper differ on SPaG. Follow the question paper and cover table. Score 15 marks for this response and award the separate six SPaG marks only on 1(d)(i)."
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02A_I",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "02",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a)(i) What do Catholics mean by ‘punishment’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=8",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02A_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02A_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.28751
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(a)(i)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02A_II",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "02",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a)(ii) What do Catholics mean by ‘sin’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=8",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02A_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02A_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.067,
+              0.34263,
+              0.9105,
+              0.37202
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.14104,
+              0.95,
+              0.18051
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.06,
+              0.29297,
+              0.95,
+              0.3485
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(a)(ii)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02B_I",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "02",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b)(i) Describe two reasons for punishing criminals.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=9",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02B_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02B_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.13772
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.74089
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.13504,
+              0.95,
+              0.56918
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(b)(i)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02B_II",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "02",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b)(ii) Describe two features of moral relativism.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=10",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02B_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02B_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.13772
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.4094
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.13504,
+              0.95,
+              0.56918
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(b)(ii)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02C_I",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "02",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c)(i) Explain why Catholics see the Eucharist as central to Christian life.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=11",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02C_I_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02C_I_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.90878
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.0749,
+              0.95,
+              0.62162
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(c)(i)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02C_II",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "02",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c)(ii) Explain Catholic teaching about salvation.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=12",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02C_II_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02C_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.86374
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.0749,
+              0.95,
+              0.62162
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(c)(ii)",
+      "section": "Sin and Forgiveness"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02D",
+      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
+      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U90",
+      "module_id": "U90",
+      "year": 2020,
+      "series": "Autumn",
+      "question_number": "02",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d) ‘People should not evangelise in a society where there are many religions.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=13",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02D_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02D_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
+        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
+        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.17982
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.84778
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.06,
+              0.0809,
+              0.95,
+              0.51115
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.0749,
+              0.95,
+              0.79436
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U90_SIN"
+      ],
+      "part_label": "(d)",
+      "section": "Sin and Forgiveness",
+      "scheme_source_note": "The scheme and paper differ on SPaG. Follow the question paper and cover table. Score 15 marks for this response and award the separate six SPaG marks only on 1(d)(i)."
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02A",
@@ -316,7 +1237,7 @@
       "marks": 4,
       "estimated_minutes": 4,
       "difficulty": "medium",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(a) (i) What do Catholics mean by ‘punishment’? \b (ii) What do Catholics mean by ‘sin’? \b",
       "scheme_scope": "full_question",
@@ -387,7 +1308,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U90_TGOOD"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "historical_only": true
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02B",
@@ -413,7 +1335,7 @@
       "marks": 10,
       "estimated_minutes": 9,
       "difficulty": "hard",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(b) (i) Describe two reasons for punishing criminals. \b (ii) Describe two features of moral relativism.\b",
       "scheme_scope": "full_question",
@@ -494,7 +1416,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U90_TGOOD"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "historical_only": true
     },
     {
       "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02C",
@@ -520,7 +1443,7 @@
       "marks": 16,
       "estimated_minutes": 15,
       "difficulty": "hard",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "crossover_spec_points": [],
       "preview_text": "(c) (i) Explain why Catholics see the Eucharist as central to Christian life.\b (ii) Explain Catholic teaching about salvation.\b",
       "scheme_scope": "full_question",
@@ -601,105 +1524,8 @@
       "primary_spec_points": [
         "EDUQAS_C120QS_U90_TGOOD"
       ],
-      "part_label": "(c)"
-    },
-    {
-      "question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02D",
-      "parent_question_id": "EDUQAS_C120QS_2020_AUTUMN_U90_Q02",
-      "paper_id": "EDUQAS_C120QS_2020_AUTUMN_U90",
-      "subject_id": "EDUQAS_GCSE_RS_C120QS",
-      "qualifications": [
-        "C120QS"
-      ],
-      "source_type": "real_past_paper",
-      "is_sample": false,
-      "board": "WJEC Eduqas",
-      "level": "GCSE",
-      "subject": "Religious Studies (RE)",
-      "subject_category": "Humanities (Essay)",
-      "spec_code": "C120QS",
-      "qualification_code": "C120QS",
-      "component": "U90",
-      "module_id": "U90",
-      "year": 2020,
-      "series": "Autumn",
-      "question_number": "02",
-      "marks": 15,
-      "estimated_minutes": 14,
-      "difficulty": "hard",
-      "include_in_custom_pool": true,
-      "crossover_spec_points": [],
-      "preview_text": "(d) ‘People should not evangelise in a society where there are many religions.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)\b",
-      "scheme_scope": "full_question",
-      "context": {
-        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf#page=13",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02_stem.webp",
-        "official_resources": [
-          {
-            "label": "Official question paper",
-            "url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf"
-          }
-        ]
-      },
-      "content": {
-        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02D_prompt.webp",
-        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2020_AUTUMN_U90/Q02D_scheme.webp"
-      },
-      "provenance": {
-        "question_source_url": "https://pastpapers.download.wjec.co.uk/O20/o20-5120-09.pdf",
-        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-C120U90-1-ms.pdf",
-        "question_source_sha256": "6be7b839b18b85f2ec735abd8e1a176071130cfc4b822a60fb71fc8b57773ea9",
-        "scheme_source_sha256": "bf096c1cef6b388ae3eafa1c3b7d75b139e96a7ad488689fe73063f8898f98c7",
-        "source_regions": [
-          {
-            "page": 13,
-            "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.17857
-            ]
-          }
-        ],
-        "scheme_regions": [
-          {
-            "page": 19,
-            "bbox": [
-              0.055,
-              0.11405,
-              0.945,
-              0.84753
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.055,
-              0.08412,
-              0.945,
-              0.5109
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.055,
-              0.89811,
-              0.945,
-              0.91515
-            ]
-          }
-        ],
-        "review_status": "automated_source_checks",
-        "reviewer_type": "model",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      },
-      "primary_spec_points": [
-        "EDUQAS_C120QS_U90_TGOOD"
-      ],
-      "part_label": "(d)"
+      "part_label": "(c)",
+      "historical_only": true
     }
   ]
 }

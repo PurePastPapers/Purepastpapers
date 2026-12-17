@@ -23,7 +23,21 @@
       "question_ids": [
         "EDUQAS_C120QS_2025_SUMMER_U10_Q01A",
         "EDUQAS_C120QS_2025_SUMMER_U10_Q01B",
-        "EDUQAS_C120QS_2025_SUMMER_U10_Q01C"
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q01C",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q01D",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q01D_SPAG",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q02A",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q02B",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q02C",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q02D",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q03A",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q03B",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q03C",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q03D",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q04A",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q04B",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q04C",
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q04D"
       ],
       "catalogue_verified": true,
       "resources_only": false,
@@ -33,10 +47,7 @@
       "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
       "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/xvef2xv0/eduqas-gcse-religious-studies-s25.pdf",
-      "coverage_status": "partial",
-      "available_marks": 15,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://www.eduqas.co.uk/media/xvef2xv0/eduqas-gcse-religious-studies-s25.pdf"
     }
   ],
   "questions": [
@@ -66,8 +77,8 @@
       "difficulty": "easy",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(a) What is meant by ‘gender equality’? \b",
-      "scheme_scope": "full_question",
+      "preview_text": "(a) What is meant by ‘gender equality’?",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=2",
         "official_resources": [
@@ -90,10 +101,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.15149,
-              0.945,
-              0.20687
+              0.067,
+              0.15024,
+              0.9105,
+              0.20811
             ]
           }
         ],
@@ -101,23 +112,24 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.21086,
-              0.945,
-              0.3221
+              0.06,
+              0.07236,
+              0.95,
+              0.2773
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TREL"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Issues of Relationships"
     },
     {
       "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q01B",
@@ -145,17 +157,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(b) Describe, from one religion, attitudes to divorce.\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(b) Describe, from one religion, attitudes to divorce.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=2",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01B_prompt.webp",
@@ -170,10 +182,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.4009,
-              0.945,
-              0.42846
+              0.067,
+              0.39965,
+              0.9105,
+              0.42971
             ]
           }
         ],
@@ -181,41 +193,42 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.33105,
-              0.945,
-              0.9231
+              0.06,
+              0.29772,
+              0.95,
+              0.92335
             ]
           },
           {
             "page": 11,
             "bbox": [
-              0.055,
-              0.07558,
-              0.945,
-              0.54841
+              0.06,
+              0.07236,
+              0.95,
+              0.54866
             ]
           },
           {
-            "page": 12,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.07552,
-              0.945,
-              0.09604
+              0.06,
+              0.12653,
+              0.95,
+              0.59081
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TREL"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Issues of Relationships"
     },
     {
       "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q01C",
@@ -243,17 +256,17 @@
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(c) Explain, from either two religions or two religious traditions, beliefs about the role of women in worship.\b",
-      "scheme_scope": "full_question",
+      "preview_text": "(c) Explain, from either two religions or two religious traditions, beliefs about the role of women in worship.",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=3",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01C_prompt.webp",
@@ -268,10 +281,10 @@
           {
             "page": 3,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.15006
+              0.067,
+              0.10767,
+              0.9105,
+              0.15131
             ]
           }
         ],
@@ -279,50 +292,1329 @@
           {
             "page": 12,
             "bbox": [
-              0.055,
-              0.10419,
-              0.945,
-              0.92868
+              0.06,
+              0.0723,
+              0.95,
+              0.92893
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.055,
-              0.07558,
-              0.945,
-              0.87977
+              0.06,
+              0.07236,
+              0.95,
+              0.88002
             ]
           },
           {
             "page": 14,
             "bbox": [
-              0.055,
-              0.07558,
-              0.945,
-              0.75787
+              0.06,
+              0.07236,
+              0.95,
+              0.75812
             ]
           },
           {
-            "page": 15,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.07558,
-              0.945,
-              0.09673
+              0.06,
+              0.06636,
+              0.95,
+              0.633
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U10_TREL"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Issues of Relationships"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q01D",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q01",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d) ‘Religious believers should never live together (cohabit) without being married.’ Discuss this statement, showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01D_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01D_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.22237
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.58666
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.80108
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TREL"
+      ],
+      "part_label": "(d)",
+      "section": "Issues of Relationships"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q01D_SPAG",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q01",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Assess spelling, punctuation and grammar in the preceding response.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q01D"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01D_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q01D_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.17872,
+              0.9105,
+              0.22237
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.43557
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_SKILL_SPAG"
+      ],
+      "part_label": "(d) SPaG",
+      "section": "Issues of Relationships",
+      "depends_on_question_ids": [
+        "EDUQAS_C120QS_2025_SUMMER_U10_Q01D"
+      ]
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02A",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a) What is meant by ‘environmental sustainability’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=6",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02A_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.2773
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TLIFE"
+      ],
+      "part_label": "(a)",
+      "section": "Issues of Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02B",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b) Describe, from one religion, beliefs about how the universe began.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=6",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02B_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02B_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.067,
+              0.35689,
+              0.9105,
+              0.38694
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.06,
+              0.29772,
+              0.95,
+              0.93076
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.80491
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.28258
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.12653,
+              0.95,
+              0.59081
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TLIFE"
+      ],
+      "part_label": "(b)",
+      "section": "Issues of Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02C",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c) Explain, from either two religions or two religious traditions, teachings about life after death.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=7",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02C_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02C_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.15131
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.90653
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.77223
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.44966
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.633
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TLIFE"
+      ],
+      "part_label": "(c)",
+      "section": "Issues of Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02D",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q02",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "02",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d) ‘A person should always be allowed to choose euthanasia.’ Discuss this statement, showing that you have considered more than one point of view. (You must refer to religious and non-religious beliefs, such as those held by Humanists and Atheists, in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=8",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02D_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q02D_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.19386
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.84909
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.89458
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TLIFE"
+      ],
+      "part_label": "(d)",
+      "section": "Issues of Life and Death"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03A",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "03",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a) What is meant by ‘justice’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=10",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03A_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.06,
+              0.0725,
+              0.95,
+              0.26191
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TGOOD"
+      ],
+      "part_label": "(a)",
+      "section": "Issues of Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03B",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "03",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b) Describe, from one religion, what makes an act ‘wrong’.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=10",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03B_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03B_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.067,
+              0.35689,
+              0.9105,
+              0.38694
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.06,
+              0.28233,
+              0.95,
+              0.59871
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.12653,
+              0.95,
+              0.59081
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TGOOD"
+      ],
+      "part_label": "(b)",
+      "section": "Issues of Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03C",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "03",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c) Explain, from either two religions or two religious traditions, the origins of evil.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=11",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03C_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03C_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.13772
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.93831
+            ]
+          },
+          {
+            "page": 25,
+            "bbox": [
+              0.06,
+              0.07204,
+              0.95,
+              0.72015
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.633
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TGOOD"
+      ],
+      "part_label": "(c)",
+      "section": "Issues of Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03D",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q03",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "03",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d) ‘Religious believers should agree with the death penalty.’ Discuss this statement, showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=12",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03D_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q03D_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.17961
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.70952
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.80108
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_TGOOD"
+      ],
+      "part_label": "(d)",
+      "section": "Issues of Good and Evil"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04A",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "04",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(a) What is meant by ‘prejudice’?",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=14",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04A_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.24723
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_THR"
+      ],
+      "part_label": "(a)",
+      "section": "Issues of Human Rights"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04B",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "04",
+      "marks": 5,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(b) Describe how religious charities work to reduce poverty.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=14",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04B_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04B_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.067,
+              0.35689,
+              0.9105,
+              0.38628
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.06,
+              0.26765,
+              0.95,
+              0.53803
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.12653,
+              0.95,
+              0.59081
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_THR"
+      ],
+      "part_label": "(b)",
+      "section": "Issues of Human Rights"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04C",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "04",
+      "marks": 8,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(c) Explain, from either two religions or two religious traditions, attitudes about the dignity of human life.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=15",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04C_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04C_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.067,
+              0.10745,
+              0.9105,
+              0.1511
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.84995
+            ]
+          },
+          {
+            "page": 29,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.71123
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.633
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_THR"
+      ],
+      "part_label": "(c)",
+      "section": "Issues of Human Rights"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04D",
+      "parent_question_id": "EDUQAS_C120QS_2025_SUMMER_U10_Q04",
+      "paper_id": "EDUQAS_C120QS_2025_SUMMER_U10",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U10",
+      "module_id": "U10",
+      "year": 2025,
+      "series": "Summer",
+      "question_number": "04",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "(d) ‘Religious believers should obey the teachings of their religion instead of the laws of a country.’ Discuss this statement, showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf#page=16",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf"
+          }
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04_heading.webp"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04D_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2025_SUMMER_U10/Q04D_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1.pdf",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C120U10-1-ms.pdf",
+        "question_source_sha256": "a2b866f46ef0d282887d16185e4dde103ee919bb90fbaec5fee4d7b2f500bf22",
+        "scheme_source_sha256": "db64bea86fe814e5ba54df9f5a992b39cef7318a780c483332305ab99b2ec9f7",
+        "source_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.067,
+              0.10767,
+              0.9105,
+              0.19408
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.06,
+              0.07236,
+              0.95,
+              0.8642
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.06,
+              0.06636,
+              0.95,
+              0.80108
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U10_THR"
+      ],
+      "part_label": "(d)",
+      "section": "Issues of Human Rights"
     }
   ]
 }

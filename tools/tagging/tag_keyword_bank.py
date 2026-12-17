@@ -161,6 +161,7 @@ if WRITE:
                                     for k, t in enumerate(s['topics'])]} for s in cfg.SECTIONS]
     # drop points (and emptied topics/sections) that no question in the bank uses
     used = {i for _, d in packs for q in d['questions'] for i in (q.get('primary_spec_points') or []) + (q.get('crossover_spec_points') or [])}
+    used.update(getattr(cfg, 'KEEP_POINTS', ()))
     for sec in spec['sections']:
         for t in sec['topics']:
             t['points'] = [p for p in t['points'] if p['id'] in used]

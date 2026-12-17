@@ -25,6 +25,7 @@
         "EDUQAS_C120QS_2019_SUMMER_U20_Q01B",
         "EDUQAS_C120QS_2019_SUMMER_U20_Q01C",
         "EDUQAS_C120QS_2019_SUMMER_U20_Q01D",
+        "EDUQAS_C120QS_2019_SUMMER_U20_Q01D_SPAG",
         "EDUQAS_C120QS_2019_SUMMER_U20_Q02A",
         "EDUQAS_C120QS_2019_SUMMER_U20_Q02B",
         "EDUQAS_C120QS_2019_SUMMER_U20_Q02C",
@@ -38,10 +39,7 @@
       "question_source_sha256": "d05bfde327acac163ac215cae8a49c9f42ffa5a1ef9549d046f558f08bfcd2e4",
       "scheme_source_sha256": "00989cbd19a558b20acec7e864290e95aa19807a9553516b3d315a1a8fb7dc44",
       "assessment_note": "Open the official question paper and mark scheme to practise on paper.",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/sw4psnre/eduqas-gcse-religious-studies-route-a-examiners-report-summer-2019.pdf",
-      "coverage_status": "partial",
-      "available_marks": 60,
-      "practice_coverage_note": "Questions that could be matched to their mark scheme."
+      "examiner_report_url": "https://www.eduqas.co.uk/media/sw4psnre/eduqas-gcse-religious-studies-route-a-examiners-report-summer-2019.pdf"
     }
   ],
   "questions": [
@@ -72,7 +70,7 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(a) What do Christians mean by ‘incarnation’?",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=2",
         "official_resources": [
@@ -95,10 +93,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.15149,
-              0.945,
-              0.20686
+              0.067,
+              0.15024,
+              0.9105,
+              0.20811
             ]
           }
         ],
@@ -106,23 +104,24 @@
           {
             "page": 8,
             "bbox": [
-              0.055,
-              0.27751,
-              0.945,
-              0.39466
+              0.06,
+              0.079,
+              0.95,
+              0.36417
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U20_FIG"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Beliefs and Teachings"
     },
     {
       "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q01B",
@@ -151,16 +150,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(b) Describe Christian teaching about the role of humans.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=2",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01B_prompt.webp",
@@ -175,10 +174,10 @@
           {
             "page": 2,
             "bbox": [
-              0.055,
-              0.4009,
-              0.945,
-              0.42779
+              0.067,
+              0.39965,
+              0.9105,
+              0.42904
             ]
           }
         ],
@@ -186,32 +185,33 @@
           {
             "page": 8,
             "bbox": [
-              0.055,
-              0.39953,
-              0.945,
-              0.74481
+              0.06,
+              0.36623,
+              0.95,
+              0.74506
             ]
           },
           {
-            "page": 9,
+            "page": 5,
             "bbox": [
-              0.055,
-              0.08222,
-              0.945,
-              0.10743
+              0.06,
+              0.13309,
+              0.95,
+              0.57128
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG"
+        "EDUQAS_C120QS_U20_GOD"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Beliefs and Teachings"
     },
     {
       "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q01C",
@@ -240,16 +240,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(c) Explain why Christians believe the Resurrection of Jesus is important.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=3",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01C_prompt.webp",
@@ -264,10 +264,10 @@
           {
             "page": 3,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.13581
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
             ]
           }
         ],
@@ -275,23 +275,34 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.11223,
-              0.945,
-              0.53688
+              0.06,
+              0.079,
+              0.95,
+              0.50639
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.06,
+              0.07301,
+              0.95,
+              0.63892
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
+        "EDUQAS_C120QS_U20_LIFE",
         "EDUQAS_C120QS_U20_FIG"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Beliefs and Teachings"
     },
     {
       "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q01D",
@@ -319,17 +330,17 @@
       "difficulty": "hard",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "(d) ‘For Christians, the Bible is the most important source of authority.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.) Marks for spelling, punctuation and the accurate use of grammar are allocated to thi",
-      "scheme_scope": "full_question",
+      "preview_text": "(d) ‘For Christians, the Bible is the most important source of authority.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=4",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01D_prompt.webp",
@@ -344,19 +355,10 @@
           {
             "page": 4,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.22111
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.055,
-              0.85158,
-              0.9733,
-              0.87689
+              0.067,
+              0.10745,
+              0.9105,
+              0.22236
             ]
           }
         ],
@@ -364,32 +366,118 @@
           {
             "page": 9,
             "bbox": [
-              0.055,
-              0.54174,
-              0.945,
-              0.87292
+              0.06,
+              0.50845,
+              0.95,
+              0.87317
             ]
           },
           {
-            "page": 10,
+            "page": 7,
             "bbox": [
-              0.055,
-              0.08222,
-              0.945,
-              0.18255
+              0.06,
+              0.07301,
+              0.95,
+              0.79663
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
         "EDUQAS_C120QS_U20_FIG"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Beliefs and Teachings"
+    },
+    {
+      "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q01D_SPAG",
+      "parent_question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q01",
+      "paper_id": "EDUQAS_C120QS_2019_SUMMER_U20",
+      "subject_id": "EDUQAS_GCSE_RS_C120QS",
+      "qualifications": [
+        "C120QS"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Religious Studies (RE)",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "C120QS",
+      "qualification_code": "C120QS",
+      "component": "U20",
+      "module_id": "U20",
+      "year": 2019,
+      "series": "Summer",
+      "question_number": "01",
+      "marks": 6,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Assess spelling, punctuation and grammar in the preceding response.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf"
+          }
+        ],
+        "spag_for_question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q01D"
+      },
+      "content": {
+        "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01D_SPAG_prompt.webp",
+        "mark_scheme_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q01D_SPAG_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf",
+        "scheme_source_url": "https://www.eduqas.co.uk/media/gqudkmy1/spag-exemplification_.pdf",
+        "question_source_sha256": "d05bfde327acac163ac215cae8a49c9f42ffa5a1ef9549d046f558f08bfcd2e4",
+        "scheme_source_sha256": "60c7b2fc1874ed978a2b388c458c8f689050c4ad986bff4e473882f953eb1514",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.067,
+              0.17882,
+              0.9105,
+              0.22236
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.06,
+              0.04,
+              0.95,
+              0.399
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
+      },
+      "primary_spec_points": [
+        "EDUQAS_C120QS_U20_SKILL_SPAG"
+      ],
+      "part_label": "(d) SPaG",
+      "section": "Beliefs and Teachings",
+      "depends_on_question_ids": [
+        "EDUQAS_C120QS_2019_SUMMER_U20_Q01D"
+      ],
+      "scheme_source_note": "This scheme assigns six marks without printing the scale. The bands below come from the Eduqas GCSE Religious Studies SPaG exemplification booklet, PDF page 4."
     },
     {
       "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q02A",
@@ -418,7 +506,7 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(a) What do Christians mean by ‘atonement’?",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=6",
         "official_resources": [
@@ -441,10 +529,10 @@
           {
             "page": 6,
             "bbox": [
-              0.055,
-              0.10872,
-              0.945,
-              0.1641
+              0.067,
+              0.10748,
+              0.9105,
+              0.16535
             ]
           }
         ],
@@ -452,24 +540,24 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.18742,
-              0.945,
-              0.3045
+              0.06,
+              0.079,
+              0.95,
+              0.27401
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG",
         "EDUQAS_C120QS_U20_LIFE"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)",
+      "section": "Practices"
     },
     {
       "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q02B",
@@ -498,16 +586,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(b) Describe a celebration of baptism.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=6",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02B_prompt.webp",
@@ -522,10 +610,10 @@
           {
             "page": 6,
             "bbox": [
-              0.055,
-              0.37239,
-              0.945,
-              0.39928
+              0.067,
+              0.37114,
+              0.9105,
+              0.40053
             ]
           }
         ],
@@ -533,24 +621,33 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.30937,
-              0.945,
-              0.5847
+              0.06,
+              0.27608,
+              0.95,
+              0.55421
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.06,
+              0.13309,
+              0.95,
+              0.57128
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_PRAC",
-        "EDUQAS_C120QS_U20_FEST"
+        "EDUQAS_C120QS_U20_PRAC"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "section": "Practices"
     },
     {
       "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q02C",
@@ -579,16 +676,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(c) Explain why pilgrimage to Taizé is important to Christians.",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=7",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02C_prompt.webp",
@@ -603,10 +700,10 @@
           {
             "page": 7,
             "bbox": [
-              0.055,
-              0.10892,
-              0.945,
-              0.13581
+              0.067,
+              0.10767,
+              0.9105,
+              0.13706
             ]
           }
         ],
@@ -614,32 +711,33 @@
           {
             "page": 10,
             "bbox": [
-              0.055,
-              0.5895,
-              0.945,
-              0.7864
+              0.06,
+              0.55627,
+              0.95,
+              0.78665
             ]
           },
           {
-            "page": 11,
+            "page": 6,
             "bbox": [
-              0.055,
-              0.08222,
-              0.945,
-              0.10743
+              0.06,
+              0.07301,
+              0.95,
+              0.63892
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG"
+        "EDUQAS_C120QS_U20_FEST"
       ],
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "section": "Practices"
     },
     {
       "question_id": "EDUQAS_C120QS_2019_SUMMER_U20_Q02D",
@@ -668,16 +766,16 @@
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "(d) ‘Christianity in Britain is on the decline.’ Discuss this statement showing that you have considered more than one point of view. (You must refer to religion and belief in your answer.)",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf#page=8",
-        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02_stem.webp",
         "official_resources": [
           {
             "label": "Official question paper",
             "url": "https://pastpapers.download.wjec.co.uk/s19-5120-02.pdf"
           }
-        ]
+        ],
+        "stem_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02_heading.webp"
       },
       "content": {
         "question_image_url": "assets/eduqasgcsers/EDUQAS_C120QS_2019_SUMMER_U20/Q02D_prompt.webp",
@@ -692,10 +790,10 @@
           {
             "page": 8,
             "bbox": [
-              0.055,
-              0.1087,
-              0.945,
-              0.17835
+              0.067,
+              0.10745,
+              0.9105,
+              0.1796
             ]
           }
         ],
@@ -703,32 +801,33 @@
           {
             "page": 11,
             "bbox": [
-              0.055,
-              0.11223,
-              0.945,
-              0.4603
+              0.06,
+              0.079,
+              0.95,
+              0.88602
             ]
           },
           {
-            "page": 11,
+            "page": 7,
             "bbox": [
-              0.055,
-              0.85831,
-              0.945,
-              0.89532
+              0.06,
+              0.07301,
+              0.95,
+              0.79663
             ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "Printed heading and task wording",
+        "tag_confidence": 0.95
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_U20_FIG"
+        "EDUQAS_C120QS_U20_COMM"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "section": "Practices"
     }
   ]
 }

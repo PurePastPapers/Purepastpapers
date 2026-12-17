@@ -47,6 +47,10 @@ function paperDetails(p, course) {
     code = number;
     title = number === '1' ? 'Paper 1 · Religions' : 'Paper 2 · Themes';
   }
+  if (course === 'C120QS') {
+    // U60 is Component 3 for Route A and for Route B.
+    number = ({U10:'1', U20:'2', U80:'1', U90:'2'})[code] || '3';
+  }
   if (religionOptions.has(course)) {
     code = code[0];
     title = title.split(' · ')[0];
@@ -173,6 +177,12 @@ function assessmentRow(q, p, details, index, subject, code, resits) {
   if (resits) row.eligibility = [q.resit_only ? 'resit' : 'ordinary'];
   if (languageTasks.has(code)) row.task = leaves;
   if (q.assessment_section) row.task = [q.assessment_section];
+  if (code === 'C120QS' && /^U[1-9]0$/.test(q.component)) {
+    const unit = q.component;
+    row.route = unit === 'U60' ? ['Route A', 'Route B'] : [/^U[89]/.test(unit) ? 'Route B' : 'Route A'];
+    const task = { a: '(a) Define', b: '(b) Describe', c: '(c) Explain', d: '(d) Discuss' };
+    row.task = [task[q.part_label?.[1]]];
+  }
   if (q.multiple_choice === true || q.question_type === 'multiple_choice' || printedChoice(q)) row.format.push('choice');
   if (q.extended_response === true || q.question_type === 'extended_response') row.format.push('extended');
   if (lineage.some(a => a.some(n => practical.test(n.title)))) row.format.push('practical');
@@ -240,6 +250,8 @@ export function createAssessmentFilters(questions, papers, index, subject = ques
       let [title,empty] = labelFor[key];
       if (key === 'work' && code === 'A680QS') [title,empty] = ['Media product', 'All products'];
       if (key === 'route' && religionOptions.has(code)) [title,empty] = ['Religion or text', 'Any religion or text'];
+      if (key === 'route' && code === 'C120QS') [title,empty] = ['Route', 'Both routes'];
+      if (key === 'section' && code === 'C120QS') [title,empty] = ['Section or theme', 'All sections and themes'];
       if (key === 'family' && ['7042','8145','H505','C100QS','9HI0'].includes(code)) title = 'History option';
       fields.push({ key, label: title, empty, options });
     }
