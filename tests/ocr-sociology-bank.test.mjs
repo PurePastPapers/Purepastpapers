@@ -90,3 +90,24 @@ for (const [slug, code, papersExpected, questionsExpected] of [
     assert.deepEqual(validateBundle({ subject, papers, questions, questionsById }, specIndex), []);
   });
 }
+
+test('OCR combined sociology specimens follow their own current paper and scheme covers', () => {
+  for (const [slug, code, component, pages, cover, starts] of [
+    ['ocrsociologynew', 'H583', '01', 55, 7, [17, 18, 21, 26, 27, 30, 35, 36, 39, 44, 45, 48]],
+    ['ocrsociology', 'H580', '03', 44, 8, [13, 15, 18, 21, 22, 23, 25, 26, 28, 30, 31, 32]],
+  ]) {
+    const id = 'OCR_' + code + '_SAMPLE_' + component;
+    const inv = read('data/imports/' + slug + '/inventory.json');
+    const { question_paper: qp, mark_scheme: ms } = inv.papers.find(p => p.paper_id === id).documents;
+    assert.equal(qp.sha256, ms.sha256);
+    assert.equal(qp.pages, pages);
+    assert.equal(ms.cover_page, cover);
+    const pack = read('data/packs/' + slug + '/' + id + '.json');
+    const archive = read('data/imports/' + slug + '/archive-fragment.json').find(p => p.paper_id === id);
+    const catalogue = read('data/papers/' + inv.subject_id + '.json', false).find(p => p.paper_id === id);
+    for (const paper of [pack.papers[0], archive, catalogue]) {
+      assert.equal(paper.full_mark_scheme_pdf_url, ms.url + '#page=' + cover);
+    }
+    assert.deepEqual(pack.questions.map(q => q.provenance.scheme_regions[0].page), starts);
+  }
+});
