@@ -88,3 +88,20 @@ test('Sociology counts the shared compulsory item only once per selected option'
     assert.deepEqual(qs.slice(first ? 2 : 0).map(q => q.marks), Array(5).fill(first ? [15, 35, 35] : [20, 40, 40]).flat());
   }
 });
+
+test('Psychology requires three applications and one controversy with actual marking guidance', () => {
+  const papers = packs('eqalpsych', /^EDUQAS_A290QS.*_3\.json$/);
+  assert.ok(papers.length >= 9);
+  for (const pack of papers) {
+    checkChoices(pack, [[6, 3], [2, 1]], 100);
+    const [paper] = pack.papers;
+    for (const q of pack.questions) {
+      assert.ok(q.provenance.scheme_regions.length);
+      if (paper.year === 2023) assert.ok(q.provenance.scheme_regions.every(r => r.page >= 4));
+      if (paper.year === 2018 && q.part_label === '3(b)') {
+        assert.deepEqual(q.provenance.scheme_regions.map(r => r.page), [10, 11]);
+      }
+    }
+    assert.equal(paper.choice_option_labels[0][0], '1 · Addictive behaviours');
+  }
+});

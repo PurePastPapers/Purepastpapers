@@ -161,3 +161,12 @@ def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
         religious_studies(review, paper, questions, assets)
     elif questions[0]["spec_code"] == "A200QS":
         sociology(review, paper, questions)
+    elif questions[0]["spec_code"] == "A290QS":
+        options = [[q["question_id"] for q in questions if q["question_number"] == str(n)] for n in range(1, 9)]
+        labels = [f"{n} · {topic}" for n, topic in enumerate(review["options"], 1)]
+        if any(sum(q["marks"] for q in questions if q["question_id"] in option) != 25 for option in options):
+            raise ValueError("Psychology requires eight complete 25-mark options")
+        paper.update(choice_groups=[options[:6], options[6:]], choice_choose=[3, 1],
+                     choice_group_labels=["Section A · Choose three applications", "Section B · Choose one controversy"],
+                     choice_option_labels=[labels[:6], labels[6:]],
+                     choice_note="Answer each chosen application in full.")
