@@ -584,6 +584,15 @@
       "page": 4,
       "bbox": [
        0.04,
+       0.069,
+       0.96,
+       0.532
+      ]
+     },
+     {
+      "page": 4,
+      "bbox": [
+       0.04,
        0.695375,
        0.96,
        0.862751
@@ -625,17 +634,16 @@
    "series": "November",
    "component": "02",
    "question_number": "2",
-   "part_label": "2(b)",
+   "part_label": "2(a)",
    "marks": 2,
    "estimated_minutes": 2,
    "difficulty": "easy",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1PE0_C2_5A",
-    "EDX_1PE0_C2_7A"
+    "EDX_1PE0_C2_5A"
    ],
    "crossover_spec_points": [],
-   "preview_text": "2 Regular participation in physical activity can provide social health benefits. Complete Table 1 by: (a) stating two social health benefits of regular participation in physical activity (b) stating how each social benefit is achieved. (a) ",
+   "preview_text": "Complete Table 1 by (a) stating two social health benefits of regular participation in physical activity",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -678,7 +686,7 @@
        0.04,
        0.069323,
        0.96,
-       0.458333
+       0.487411
       ]
      }
     ],
@@ -693,10 +701,11 @@
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   }
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
+   },
+   "scheme_source_note": "Mark only column (a) here (2 marks)."
   },
   {
    "question_id": "EDX_1PE0_2020_NOVEMBER_02_Q02_P08",
@@ -723,10 +732,10 @@
    "difficulty": "easy",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1PE0_C2_8A"
+    "EDX_1PE0_C2_5A"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Table 1",
+   "preview_text": "Complete Table 1 by (b) stating how each social benefit is achieved.",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -769,15 +778,6 @@
        0.04,
        0.069323,
        0.96,
-       0.121558
-      ]
-     },
-     {
-      "page": 5,
-      "bbox": [
-       0.04,
-       0.463654,
-       0.96,
        0.487411
       ]
      }
@@ -793,10 +793,14 @@
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   }
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
+   },
+   "scheme_source_note": "Mark only column (b) here (2 marks).",
+   "depends_on_question_ids": [
+    "EDX_1PE0_2020_NOVEMBER_02_Q02_P07"
+   ]
   },
   {
    "question_id": "EDX_1PE0_2020_NOVEMBER_02_Q03_P09",
@@ -869,7 +873,7 @@
        0.04,
        0.069323,
        0.96,
-       0.154826
+       0.346707
       ]
      }
     ],
@@ -969,7 +973,7 @@
        0.04,
        0.350363,
        0.96,
-       0.407387
+       0.802428
       ]
      }
     ],
@@ -1060,7 +1064,7 @@
        0.04,
        0.069323,
        0.96,
-       0.138192
+       0.297141
       ]
      }
     ],
@@ -2408,7 +2412,7 @@
        0.04,
        0.069323,
        0.96,
-       0.154826
+       0.348
       ]
      }
     ],

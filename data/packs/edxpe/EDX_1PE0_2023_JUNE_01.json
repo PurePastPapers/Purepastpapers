@@ -478,7 +478,7 @@
    "series": "June",
    "component": "01",
    "question_number": "2",
-   "part_label": "2(c)",
+   "part_label": "2(a)",
    "marks": 2,
    "estimated_minutes": 2,
    "difficulty": "easy",
@@ -487,10 +487,10 @@
     "EDX_1PE0_C1_1A"
    ],
    "crossover_spec_points": [],
-   "preview_text": "2 Figure 2 shows the bones of the knee and hand. A B Knee Hand (Source: © PAL AL1327536) Figure 2 Complete Table 1 by: (a) Identifying the bones labelled A and B in Figure 2. (b) Stating a different function of each bone type. (c) Giving an",
+   "preview_text": "Complete Table 1 by (a) Identifying the bones labelled A and B in Figure 2.",
    "include_in_custom_pool": true,
    "extended_response": false,
-   "multiple_choice": true,
+   "multiple_choice": false,
    "content": {
     "question_html": "",
     "question_image_url": "assets/edxpe/EDX_1PE0_2023_JUNE_01/Q02_P05.webp",
@@ -530,7 +530,7 @@
        0.04,
        0.069323,
        0.96,
-       0.873349
+       0.904878
       ]
      }
     ],
@@ -549,7 +549,8 @@
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
    },
-   "section": "Section A"
+   "section": "Section A",
+   "scheme_source_note": "Mark only column (a) here (2 marks)."
   },
   {
    "question_id": "EDX_1PE0_2023_JUNE_01_Q02_P06",
@@ -570,17 +571,16 @@
    "series": "June",
    "component": "01",
    "question_number": "2",
-   "part_label": "2(c)",
+   "part_label": "2(b)–(c)",
    "marks": 4,
    "estimated_minutes": 4,
    "difficulty": "medium",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1PE0_C1_1A",
-    "EDX_1PE0_C1_4A"
+    "EDX_1PE0_C1_1A"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Table 1",
+   "preview_text": "Complete Table 1 by (b) Stating a different function of each bone type. (c) Giving an example of the use of each bone’s function in sport or physical activity.",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -623,15 +623,6 @@
        0.04,
        0.069323,
        0.96,
-       0.437375
-      ]
-     },
-     {
-      "page": 4,
-      "bbox": [
-       0.04,
-       0.881122,
-       0.96,
        0.904878
       ]
      }
@@ -647,11 +638,15 @@
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
    },
-   "section": "Section A"
+   "section": "Section A",
+   "scheme_source_note": "Mark only columns (b) and (c) here (4 marks).",
+   "depends_on_question_ids": [
+    "EDX_1PE0_2023_JUNE_01_Q02_P05"
+   ]
   },
   {
    "question_id": "EDX_1PE0_2023_JUNE_01_Q03_P07",
@@ -1058,7 +1053,7 @@
    "series": "June",
    "component": "01",
    "question_number": "5",
-   "part_label": "5(c)",
+   "part_label": "5(a)",
    "marks": 2,
    "estimated_minutes": 2,
    "difficulty": "easy",
@@ -1067,7 +1062,7 @@
     "EDX_1PE0_C1_1B"
    ],
    "crossover_spec_points": [],
-   "preview_text": "5 Muscles fibre types have different characteristics. Each fibre type is suited to the requirements of different sporting activities. Complete Table 2 by: (a) Identifying each muscle fibre type from its characteristic or example of its use.",
+   "preview_text": "Complete Table 2 by (a) Identifying each muscle fibre type from its characteristic or example of its use.",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -1110,7 +1105,7 @@
        0.04,
        0.069323,
        0.96,
-       0.564432
+       0.595961
       ]
      }
     ],
@@ -1129,7 +1124,8 @@
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
    },
-   "section": "Section A"
+   "section": "Section A",
+   "scheme_source_note": "Mark only column (a) here (2 marks)."
   },
   {
    "question_id": "EDX_1PE0_2023_JUNE_01_Q05_P12",
@@ -1150,7 +1146,7 @@
    "series": "June",
    "component": "01",
    "question_number": "5",
-   "part_label": "5(c)",
+   "part_label": "5(b)–(c)",
    "marks": 2,
    "estimated_minutes": 2,
    "difficulty": "easy",
@@ -1159,7 +1155,7 @@
     "EDX_1PE0_C1_1B"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Table 2",
+   "preview_text": "Complete Table 2 by (b) Stating a relevant characteristic of the fibre type in Row A. (c) Giving an example of when the fibre type in Row B would be used in sport or physical activity.",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -1202,15 +1198,6 @@
        0.04,
        0.069323,
        0.96,
-       0.138192
-      ]
-     },
-     {
-      "page": 8,
-      "bbox": [
-       0.04,
-       0.572205,
-       0.96,
        0.595961
       ]
      }
@@ -1230,7 +1217,11 @@
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
    },
-   "section": "Section A"
+   "section": "Section A",
+   "scheme_source_note": "Mark only columns (b) and (c) here (2 marks).",
+   "depends_on_question_ids": [
+    "EDX_1PE0_2023_JUNE_01_Q05_P11"
+   ]
   },
   {
    "question_id": "EDX_1PE0_2023_JUNE_01_Q06_P13",
@@ -2115,15 +2106,6 @@
        0.96,
        0.237465
       ]
-     },
-     {
-      "page": 11,
-      "bbox": [
-       0.04,
-       0.045159,
-       0.96,
-       0.071345
-      ]
      }
     ],
     "tag_review": "model_inferred",
@@ -2212,7 +2194,7 @@
       "page": 11,
       "bbox": [
        0.04,
-       0.129586,
+       0.045159,
        0.96,
        0.294636
       ]
@@ -3170,15 +3152,6 @@
        0.96,
        0.480158
       ]
-     },
-     {
-      "page": 18,
-      "bbox": [
-       0.04,
-       0.071392,
-       0.96,
-       0.097578
-      ]
      }
     ],
     "tag_review": "model_inferred",
@@ -3267,7 +3240,7 @@
       "page": 18,
       "bbox": [
        0.04,
-       0.146267,
+       0.071392,
        0.96,
        0.952126
       ]

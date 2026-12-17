@@ -330,7 +330,7 @@ def build_paper(sid, cfg, row, cache, write):
         sys.path.insert(0, str(REPO))
     from tools.boards.common import printed_context
     printed_context.apply(pid, questions)
-    if code in ('1PS0', '1CS0', '1CP2', '1DT0', '1DR0', '1MU0', '1AS0'):
+    if code in ('1PS0', '1CS0', '1CP2', '1DT0', '1DR0', '1MU0', '1AS0', '1PE0'):
         from tools.boards.common import table_rows
         spec = table_rows.review(code.lower()).get(pid, {})
         if spec.get('missing_audio') and row.get('audio'):

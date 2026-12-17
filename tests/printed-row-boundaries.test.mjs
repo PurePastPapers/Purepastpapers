@@ -13,6 +13,27 @@ function part(bank, id) {
   return paper(bank, id.slice(0, id.lastIndexOf('_Q'))).find(q => q.question_id === id).provenance;
 }
 
+test('PE tables share their stimuli and keep independent exercise and sport answers selectable', () => {
+  const tasks = paper('edxpe', 'EDX_1PE0_2023_JUNE_01');
+  const [a, b] = tasks.slice(4, 6);
+  assert.deepEqual([a.part_label, b.part_label], ['2(a)', '2(b)–(c)']);
+  assert.deepEqual([a.marks, b.marks], [2, 4]);
+  assert.equal(a.multiple_choice, false);
+  assert.deepEqual(b.depends_on_question_ids, [a.question_id]);
+  assert.deepEqual(a.provenance.source_regions, b.provenance.source_regions);
+  assert.match(b.scheme_source_note, /columns \(b\) and \(c\)/);
+  const independent = paper('edxpe', 'EDX_1PE0_2019_JUNE_01').slice(38, 40);
+  assert.deepEqual(independent.map(q => q.part_label), ['12(a)', '12(b)']);
+  assert.ok(independent.every(q => !q.depends_on_question_ids?.length));
+  const heartRate = paper('edxpe', 'EDX_1PE0_2020_NOVEMBER_01')[6];
+  assert.equal(heartRate.multiple_choice, true);
+  assert.ok(covers(heartRate.provenance.source_regions, 6, .081, .48));
+  const [first, second] = paper('edxpe', 'EDX_1PE0_2022_JUNE_01').slice(13, 15);
+  assert.ok(covers(first.provenance.scheme_regions, 10, .141, .28));
+  assert.ok(covers(second.provenance.scheme_regions, 10, .345, .523));
+  assert.equal(new URL(second.provenance.scheme_source_url).hash, '#page=10');
+});
+
 test('Psychology students get the axes and brain diagram on the task that asks for them', () => {
   for (const [key, page, top, bottom] of [
     ['2020_NOVEMBER_02_Q04_P14', 8, .15, .631],
@@ -310,7 +331,8 @@ for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
       for (const [key, unit] of Object.entries(spec.units)) {
         const id = pid + '_' + key, q = questions.get(id), pv = q.provenance;
         assert.equal(q.marks, unit.marks, id);
-        for (const field of ['preview_text', 'multiple_choice', 'part_label', 'scheme_question_number', 'depends_on_question_ids']) {
+        for (const field of ['preview_text', 'multiple_choice', 'part_label', 'scheme_question_number',
+          'depends_on_question_ids', 'primary_spec_points', 'scheme_source_note']) {
           if (field in unit) assert.deepEqual(q[field], unit[field], id);
         }
         if (unit.c) assert.deepEqual(pv.context_regions, unit.c, id);
@@ -323,6 +345,9 @@ for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
           assert.ok(q.context.official_resources.some(r => r.url === pv.question_source_url), id);
         }
         if (unit.s) assert.deepEqual(pv.part_scheme_regions?.length ? pv.part_scheme_regions : pv.scheme_regions, unit.s, id);
+        if (unit.s && /^EDX_1/.test(pid) && pv.scheme_source_url?.includes('#page=')) {
+          assert.equal(new URL(pv.scheme_source_url).hash, '#page=' + unit.s[0].page, id);
+        }
       }
     }
   });

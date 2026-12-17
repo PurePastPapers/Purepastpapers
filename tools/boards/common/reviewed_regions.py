@@ -76,10 +76,13 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             pv['insert_regions' if insert else 'context_regions'] = deepcopy(areas)
         # A fragment attached to the wrong part can also appear in the
         # search snippet, or turn an opening "A" into a choice-only editor.
-        for key_name in ('preview_text', 'multiple_choice', 'part_label',
-                         'scheme_question_number', 'depends_on_question_ids'):
+        for key_name in ('preview_text', 'multiple_choice', 'part_label', 'scheme_source_note',
+                         'scheme_question_number', 'depends_on_question_ids', 'primary_spec_points'):
             if key_name in spec:
                 q[key_name] = deepcopy(spec[key_name])
+        if 'primary_spec_points' in spec:
+            pv.update(tag_review='source_reviewed', tag_confidence=1,
+                      tag_basis='Printed task and assessment guidance')
         for role, source, field, region_key in (
             ('q', qp, 'question_image_url', 'source_regions' if 'source_regions' in pv else 'question_regions'),
             ('c', qp, 'stem_image_url', 'context_regions'),
@@ -121,6 +124,9 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
                 for link in context.get('official_resources', []):
                     if link.get('kind') == 'question_pdf' and link.get('url') == old:
                         link['url'] = new
+            if role == 's' and pid.startswith('EDX_1') and '#page=' in pv.get('scheme_source_url', ''):
+                pdf = pv['scheme_source_url'].split('#')[0]
+                pv['scheme_source_url'] = pdf + '#page=' + str(areas[0]['page'])
             assets[url[len(prefix):]] = render(source, normalised)
 
 
