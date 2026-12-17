@@ -52,8 +52,8 @@ U["Q04_U02"] = dict(type="probability (sum of two independent discrete variables
 U["Q04_U03"] = dict(type="probability (arithmetic sequence with discrete model)", method="2a + 3d = 180; a > threshold cases; add probabilities.", profile={"answer": "exact fraction"}, gen=q04c, orig="90/137")
 
 # ---------- Q05 normal models ----------
-Q05P = (dict(c1="A physiotherapy clinic", w1="a physiotherapist", o1="patient", m=12, s=5, c=20, n=25, xb=13.9, c2="a hygienist", w2="hygienist", mu=6, sg=4.5, cut=2),
-        dict(c1="A pharmacy", w1="a pharmacist", o1="customer", m=8, s=3, c=12, n=16, xb=8.9, c2="an optician", w2="optician", mu=4, sg=2.8, cut=1.5),
+Q05P = (dict(c1="A physiotherapy clinic", w1="a physiotherapist", o1="patient", m=12, s=5, c=20, n=25, xb=13.9, c2="a sports therapist", w2="sports therapist", mu=6, sg=4.5, cut=2),
+        dict(c1="A pharmacy", w1="a pharmacist", o1="customer", m=8, s=3, c=12, n=16, xb=8.9, c2="a pharmacy technician", w2="pharmacy technician", mu=4, sg=2.8, cut=1.5),
         dict(c1="A veterinary practice", w1="a vet", o1="pet owner", m=15, s=6, c=25, n=30, xb=17.2, c2="a vet nurse", w2="vet nurse", mu=9, sg=6, cut=3))
 def q05_first(d): return f"{d['c1']} claims that the time {d['w1']} spends with a {d['o1']} can be modelled by a normal distribution with a mean of {d['m']} minutes and a standard deviation of {d['s']} minutes."
 def q05_second(d): return f"The {d['c1'].split(' ', 1)[1].replace('practice', 'practice').strip()} also claims that the time {d['c2']} spends with a {d['o1']} during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N({dec(d['mu'])}, {dec(d['sg'])}²)"

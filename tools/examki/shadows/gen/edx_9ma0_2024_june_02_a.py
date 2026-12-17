@@ -205,14 +205,15 @@ def q08():
     secsum = lambda t: 1/(1/math.cos(t) - 1) + 1/(1/math.cos(t) + 1)
     cscdif = lambda t: 1/(1/math.sin(t) - 1) - 1/(1/math.sin(t) + 1)
     for kind, m, rhs_c in (("sec", F(2), 1), ("diff", F(3, 2), 3), ("sec", F(2, 3), 3)):
+        cq = '' if rhs_c == 1 else f'{rhs_c} '
         xs = q08_x(float(m)); r = [f"{v:.1f}" for v in xs]
         if kind == "sec":
             chk(lambda t: secsum(t) - rhs_c*math.tan(t)/math.sin(t), xs); assert m == F(2, rhs_c)
-            ident = "1/(sec θ − 1) + 1/(sec θ + 1) ≡ 2 cot θ cosec θ"; eq = f"1/(sec 2x − 1) + 1/(sec 2x + 1) = {co(rhs_c)} tan 2x cosec 2x"
+            ident = "1/(sec θ − 1) + 1/(sec θ + 1) ≡ 2 cot θ cosec θ"; eq = f"1/(sec 2x − 1) + 1/(sec 2x + 1) = {cq}tan 2x cosec 2x"
             sA = ("B1", "Combines the fractions: ((sec θ + 1) + (sec θ − 1))/((sec θ − 1)(sec θ + 1)) = 2 sec θ/(sec²θ − 1)"); sB = ("M1", "Uses sec²θ − 1 = tan²θ (a correct Pythagorean identity) and writes in terms of sin and cos, e.g. 2 sec θ/tan²θ = 2 cos²θ/(cos θ sin²θ)")
             sC = ("A1*", "Reaches 2 cos θ/sin²θ = 2 cot θ cosec θ with no notational errors and no mixed variables")
-            b1 = ("B1", f"Uses (a): 2 cot 2x cosec 2x = {co(rhs_c)} tan 2x cosec 2x, so 2 cot 2x = {co(rhs_c)} tan 2x")
-            sol = f"2 cot 2x = {co(rhs_c)} tan 2x, so tan²2x = {fs(m)}"
+            b1 = ("B1", f"Uses (a): 2 cot 2x cosec 2x = {cq}tan 2x cosec 2x, so 2 cot 2x = {cq}tan 2x")
+            sol = f"2 cot 2x = {cq}tan 2x, so tan²2x = {fs(m)}"
         else:
             chk(lambda t: cscdif(t) - 3, xs); assert m == F(3, 2)
             ident = "1/(cosec θ − 1) − 1/(cosec θ + 1) ≡ 2 tan²θ"; eq = "1/(cosec 2x − 1) − 1/(cosec 2x + 1) = 3"

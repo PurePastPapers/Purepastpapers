@@ -412,7 +412,7 @@
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "Brick slides down the plane with constant speed",
+      "criterion": "Box Q slides down the plane with constant speed",
       "accept": [
        "Must say constant speed (the speed stays at the projection speed)"
       ]
@@ -452,13 +452,13 @@
    {
     "variation": "new speed and object",
     "command_word": "Describe",
-    "question_text": "A rough plane is inclined to the horizontal at an angle α, where tan α = 8/15\n\nA block P of mass m is placed on the plane. The coefficient of friction between P and the plane is μ\n\nBlock P is in equilibrium and on the point of sliding down the plane. It has been shown that μ = 8/15\n\nFor this part, you are not required to do any further calculations.\n\nBlock P is now removed from the plane and a much heavier wooden block Q is placed on the plane. The coefficient of friction between Q and the plane is also 8/15\n\nWooden block Q is now projected with speed 1.2 m s⁻¹ down a line of greatest slope of the plane.\n\nWooden block Q is modelled as a particle.\n\nUsing the model,\n\n(d) describe the motion of wooden block Q, giving a reason for your answer.\n\n(2)",
+    "question_text": "A rough plane is inclined to the horizontal at an angle α, where tan α = 8/15\n\nA block P of mass m is placed on the plane. The coefficient of friction between P and the plane is μ\n\nBlock P is in equilibrium and on the point of sliding down the plane. It has been shown that μ = 8/15\n\nFor this part, you are not required to do any further calculations.\n\nBlock P is now removed from the plane and a much lighter wooden block Q is placed on the plane. The coefficient of friction between Q and the plane is also 8/15\n\nWooden block Q is now projected with speed 1.2 m s⁻¹ down a line of greatest slope of the plane.\n\nWooden block Q is modelled as a particle.\n\nUsing the model,\n\n(d) describe the motion of wooden block Q, giving a reason for your answer.\n\n(2)",
     "figures": [],
     "answer": "Q slides down the plane at constant speed (1.2 m s⁻¹) because there is no resultant force down the plane (no acceleration)",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "Brick slides down the plane with constant speed",
+      "criterion": "Wooden block Q slides down the plane with constant speed",
       "accept": [
        "Must say constant speed (the speed stays at the projection speed)"
       ]
@@ -492,7 +492,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -500,13 +500,13 @@
     "command_word": "Describe",
     "question_text": "A rough plane is inclined to the horizontal at an angle α, where tan α = 7/24\n\nA box P of mass m is placed on the plane. The coefficient of friction between P and the plane is μ\n\nBox P is in equilibrium and on the point of sliding down the plane. It has been shown that μ = 7/24\n\nFor this part, you are not required to do any further calculations.\n\nBox P is now removed from the plane and a much heavier parcel Q is placed on the plane. The coefficient of friction between Q and the plane is also 7/24\n\nParcel Q is now projected with speed 0.6 m s⁻¹ up a line of greatest slope of the plane.\n\nParcel Q is modelled as a particle.\n\nUsing the model,\n\n(d) describe the motion of parcel Q, giving a reason for your answer.\n\n(2)",
     "figures": [],
-    "answer": "Q slows down (decelerates) and comes to rest, because friction and the weight component both act down the plane, so there is a resultant force down the plane",
+    "answer": "Q slows down (decelerates) and comes to rest, because friction and the weight component both act down the plane, so there is a resultant force down the plane. Since μ = tan α, friction can then hold Q, so it comes to rest and then remains at rest",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "Q decelerates (slows down) as it moves up the plane, (and comes to rest)",
+      "criterion": "Q decelerates (slows down) as it moves up the plane, comes to rest and then remains at rest (as μ = tan α, friction can hold it in equilibrium)",
       "accept": [
-       "Accept: stops, then remains at rest"
+       "Must say it stays at rest; 'comes to rest' alone is B0"
       ]
      },
      {
@@ -520,7 +520,8 @@
     "method_steps": [
      "Moving up, so friction acts down the plane",
      "Weight component Mg sin α also acts down the plane",
-     "Resultant force down the plane, so Q decelerates and comes to rest"
+     "Resultant force down the plane, so Q decelerates and comes to rest",
+     "At rest, friction needed is Mg sin α = μMg cos α, which is available, so Q then remains at rest"
     ],
     "common_errors": [
      "Saying it moves at constant speed as in the sliding-down case",
@@ -530,13 +531,13 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_2020_october_32.py::q01c",
-     "code_result": "Q slows down (decelerates) and comes to rest, because friction and the weight component both act down the plane, so there is a resultant force down the plane",
+     "code_result": "Q slows down (decelerates) and comes to rest, because friction and the weight component both act down the plane, so there is a resultant force down the plane. Since μ = tan α, friction can then hold Q, so it comes to rest and then remains at rest",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -1110,9 +1111,9 @@
    {
     "variation": "new acceleration and initial velocity",
     "command_word": "Find",
-    "question_text": "At time t seconds, where t ≥ 0, a particle P moves so that its acceleration a m s⁻² is given by\n\na = (8 − 8t)i + (1 − 2t²)j\n\nAt the instant when t = 0, the velocity of P is 21i m s⁻¹\n\n(a) Find the velocity of P when t = 2\n\n(3)\n\n(b) Find the value of t at the instant when P is moving in a direction perpendicular to i\n\n(3)",
+    "question_text": "At time t seconds, where t ≥ 0, a particle P moves so that its acceleration a m s⁻² is given by\n\na = (6 − 6t)i + (1 − t²)j\n\nAt the instant when t = 0, the velocity of P is 9i m s⁻¹\n\n(a) Find the velocity of P when t = 2\n\n(3)\n\n(b) Find the value of t at the instant when P is moving in a direction perpendicular to i\n\n(3)",
     "figures": [],
-    "answer": "(a) 21i − (10/3)j m s⁻¹ (= 21i − 3.33j); (b) t = 3.5",
+    "answer": "(a) 9i − (2/3)j m s⁻¹ (= 9i − 0.667j); (b) t = 3",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -1123,16 +1124,16 @@
      },
      {
       "mark": "A1",
-      "criterion": "v = (21 + 8t − 4t²)i + (t − (2/3)t³)j (+C)",
+      "criterion": "v = (9 + 6t − 3t²)i + (t − (1/3)t³)j (+C)",
       "accept": [
        "Constant of integration must be given by the initial velocity"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "21i − (10/3)j (m s⁻¹)",
+      "criterion": "9i − (2/3)j (m s⁻¹)",
       "accept": [
-       "Accept 21i − 3.33j or better; isw if speed found"
+       "Accept 9i − 0.67j or better; isw if speed found"
       ]
      },
      {
@@ -1144,42 +1145,42 @@
      },
      {
       "mark": "A1ft",
-      "criterion": "21 + 8t − 4t² = 0",
+      "criterion": "9 + 6t − 3t² = 0",
       "accept": [
        "ft their v; must be a 3-term quadratic"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "t = 3.5",
+      "criterion": "t = 3",
       "accept": [
-       "Ignore an incorrect second solution (t = −1.5)"
+       "Ignore an incorrect second solution (t = −1)"
       ]
      }
     ],
     "method_steps": [
-     "v = ∫a dt = (21 + 8t − 4t²)i + (t − (2/3)t³)j, the constant in i being 21",
-     "At t = 2: v = 21i − (10/3)j",
-     "i component = 0: 21 + 8t − 4t² = 0",
-     "t = 3.5 (or t = −1.5), and t ≥ 0 so t = 3.5"
+     "v = ∫a dt = (9 + 6t − 3t²)i + (t − (1/3)t³)j, the constant in i being 9",
+     "At t = 2: v = 9i − (2/3)j",
+     "i component = 0: 9 + 6t − 3t² = 0",
+     "t = 3 (or t = −1), and t ≥ 0 so t = 3"
     ],
     "common_errors": [
      "Multiplying a by t instead of integrating",
      "Leaving out the initial velocity",
      "Setting the j component to zero in (b)",
-     "Giving t = −1.5 as well"
+     "Giving t = −1 as well"
     ],
     "shadow_id": "EDX_9MA0_2020_OCTOBER_32_Q03_U01_S3",
     "marks": 6,
     "verification": {
      "code_file": "gen/edx_9ma0_2020_october_32.py::q03a",
-     "code_result": "(a) 21i − (10/3)j m s⁻¹ (= 21i − 3.33j); (b) t = 3.5",
+     "code_result": "(a) 9i − (2/3)j m s⁻¹ (= 9i − 0.667j); (b) t = 3",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -1463,14 +1464,14 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Take moments about A: equation in N and Mg only, using the perpendicular distance, eg 20/3 = 4a/sin α or 4a/3/5",
+      "criterion": "Take moments about A: equation in N and Mg only, using the perpendicular distance, eg AC = 4a ÷ sin α = 20a/3",
       "accept": [
        "M0 if no a in the equation; M0 for 5a sin α-type distances or anything using tan α"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "N × 4a/sin α = Mg × 5a cos α",
+      "criterion": "N × (4a ÷ sin α) = Mg × 5a × cos α",
       "accept": [
        "Trig need not be substituted"
       ]
@@ -1482,9 +1483,9 @@
      }
     ],
     "method_steps": [
-     "M(A): N × 4a/sin α = Mg × 5a cos α",
-     "AC = 4a/3/5 = 20/3a, cos α = 4/5",
-     "N = Mg × 5 × 4/5 ÷ 20/3 = 3Mg/5"
+     "M(A): N × (4a ÷ sin α) = Mg × 5a × cos α",
+     "AC = 4a ÷ sin α = 4a ÷ 3/5 = 20a/3, and cos α = 4/5",
+     "N = Mg × (5a × 4/5) ÷ (20a/3) = 3Mg/5"
     ],
     "common_errors": [
      "Using the length of the ladder instead of the distance AC for the moment of N",
@@ -1513,14 +1514,14 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Take moments about P: equation in N and Mg only, using the perpendicular distance, eg 15/4 = 3a/sin α or 3a/4/5",
+      "criterion": "Take moments about P: equation in N and Mg only, using the perpendicular distance, eg PR = 3a ÷ sin α = 15a/4",
       "accept": [
        "M0 if no a in the equation; M0 for 5a sin α-type distances or anything using tan α"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "N × 3a/sin α = Mg × 4a cos α",
+      "criterion": "N × (3a ÷ sin α) = Mg × 4a × cos α",
       "accept": [
        "Trig need not be substituted"
       ]
@@ -1532,9 +1533,9 @@
      }
     ],
     "method_steps": [
-     "M(P): N × 3a/sin α = Mg × 4a cos α",
-     "PR = 3a/4/5 = 15/4a, cos α = 3/5",
-     "N = Mg × 4 × 3/5 ÷ 15/4 = 16Mg/25"
+     "M(P): N × (3a ÷ sin α) = Mg × 4a × cos α",
+     "PR = 3a ÷ sin α = 3a ÷ 4/5 = 15a/4, and cos α = 3/5",
+     "N = Mg × (4a × 3/5) ÷ (15a/4) = 16Mg/25"
     ],
     "common_errors": [
      "Using the length of the ladder instead of the distance AC for the moment of N",
@@ -1563,14 +1564,14 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Take moments about D: equation in N and Mg only, using the perpendicular distance, eg 10 = 6a/sin α or 6a/3/5",
+      "criterion": "Take moments about D: equation in N and Mg only, using the perpendicular distance, eg DG = 6a ÷ sin α = 10a",
       "accept": [
        "M0 if no a in the equation; M0 for 5a sin α-type distances or anything using tan α"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "N × 6a/sin α = Mg × 6a cos α",
+      "criterion": "N × (6a ÷ sin α) = Mg × 6a × cos α",
       "accept": [
        "Trig need not be substituted"
       ]
@@ -1582,9 +1583,9 @@
      }
     ],
     "method_steps": [
-     "M(D): N × 6a/sin α = Mg × 6a cos α",
-     "DG = 6a/3/5 = 10a, cos α = 4/5",
-     "N = Mg × 6 × 4/5 ÷ 10 = 12Mg/25"
+     "M(D): N × (6a ÷ sin α) = Mg × 6a × cos α",
+     "DG = 6a ÷ sin α = 6a ÷ 3/5 = 10a, and cos α = 4/5",
+     "N = Mg × (6a × 4/5) ÷ (10a) = 12Mg/25"
     ],
     "common_errors": [
      "Using the length of the ladder instead of the distance AC for the moment of N",
@@ -1633,7 +1634,7 @@
    {
     "variation": "new angle, length and rail height",
     "command_word": "Find",
-    "question_text": "[Figure 1: a uniform ladder AB leans against a horizontal rail at C, with end A on horizontal ground and the ladder making an angle α with the ground. AB = 10a and the vertical height of C above the ground is 4a. The vertical plane containing AB is perpendicular to the rail.]\n\nA ladder AB has mass M and length 10a.\n\nThe end A of the ladder is on rough horizontal ground.\n\nThe ladder rests against a fixed smooth horizontal rail at the point C.\n\nThe point C is at a vertical height 4a above the ground.\n\nThe vertical plane containing AB is perpendicular to the rail.\n\nThe ladder is inclined to the horizontal at an angle α, where sin α = 3/5, as shown in Figure 1.\n\nThe coefficient of friction between the ladder and the ground is μ.\n\nThe ladder rests in limiting equilibrium.\n\nThe ladder is modelled as a uniform rod.\n\nUsing the model,\n\n(a) show that the magnitude of the force exerted on the ladder by the rail at C is 3Mg/5\n\n(3)\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)",
+    "question_text": "[Figure 1: a uniform ladder AB leans against a horizontal rail at C, with end A on horizontal ground and the ladder making an angle α with the ground. AB = 10a and the vertical height of C above the ground is 4a. The vertical plane containing AB is perpendicular to the rail.]\n\nA ladder AB has mass M and length 10a.\n\nThe end A of the ladder is on rough horizontal ground.\n\nThe ladder rests against a fixed smooth horizontal rail at the point C.\n\nThe point C is at a vertical height 4a above the ground.\n\nThe vertical plane containing AB is perpendicular to the rail.\n\nThe ladder is inclined to the horizontal at an angle α, where sin α = 3/5, as shown in Figure 1.\n\nThe coefficient of friction between the ladder and the ground is μ.\n\nThe ladder rests in limiting equilibrium.\n\nThe ladder is modelled as a uniform rod.\n\nUsing the model,\n\nIt has been shown that the magnitude of the force exerted on the ladder by the rail at C is 3Mg/5\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)",
     "figures": [],
     "answer": "μ = 9/13 (= 0.692)",
     "mark_scheme": [
@@ -1700,13 +1701,13 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new angle, length and rail height",
     "command_word": "Find",
-    "question_text": "[Figure 1: a uniform ladder PQ leans against a horizontal rail at R, with end P on horizontal ground and the ladder making an angle α with the ground. PQ = 8a and the vertical height of R above the ground is 3a. The vertical plane containing PQ is perpendicular to the rail.]\n\nA ladder PQ has mass M and length 8a.\n\nThe end P of the ladder is on rough horizontal ground.\n\nThe ladder rests against a fixed smooth horizontal rail at the point R.\n\nThe point R is at a vertical height 3a above the ground.\n\nThe vertical plane containing PQ is perpendicular to the rail.\n\nThe ladder is inclined to the horizontal at an angle α, where sin α = 4/5, as shown in Figure 1.\n\nThe coefficient of friction between the ladder and the ground is μ.\n\nThe ladder rests in limiting equilibrium.\n\nThe ladder is modelled as a uniform rod.\n\nUsing the model,\n\n(a) show that the magnitude of the force exerted on the ladder by the rail at R is 16Mg/25\n\n(3)\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)",
+    "question_text": "[Figure 1: a uniform ladder PQ leans against a horizontal rail at R, with end P on horizontal ground and the ladder making an angle α with the ground. PQ = 8a and the vertical height of R above the ground is 3a. The vertical plane containing PQ is perpendicular to the rail.]\n\nA ladder PQ has mass M and length 8a.\n\nThe end P of the ladder is on rough horizontal ground.\n\nThe ladder rests against a fixed smooth horizontal rail at the point R.\n\nThe point R is at a vertical height 3a above the ground.\n\nThe vertical plane containing PQ is perpendicular to the rail.\n\nThe ladder is inclined to the horizontal at an angle α, where sin α = 4/5, as shown in Figure 1.\n\nThe coefficient of friction between the ladder and the ground is μ.\n\nThe ladder rests in limiting equilibrium.\n\nThe ladder is modelled as a uniform rod.\n\nUsing the model,\n\nIt has been shown that the magnitude of the force exerted on the ladder by the rail at R is 16Mg/25\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)",
     "figures": [],
     "answer": "μ = 64/77 (= 0.831)",
     "mark_scheme": [
@@ -1773,13 +1774,13 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new angle, length and rail height",
     "command_word": "Find",
-    "question_text": "[Figure 1: a uniform plank DE leans against a horizontal rail at G, with end D on horizontal ground and the plank making an angle α with the ground. DE = 12a and the vertical height of G above the ground is 6a. The vertical plane containing DE is perpendicular to the rail.]\n\nA plank DE has mass M and length 12a.\n\nThe end D of the plank is on rough horizontal ground.\n\nThe plank rests against a fixed smooth horizontal rail at the point G.\n\nThe point G is at a vertical height 6a above the ground.\n\nThe vertical plane containing DE is perpendicular to the rail.\n\nThe plank is inclined to the horizontal at an angle α, where sin α = 3/5, as shown in Figure 1.\n\nThe coefficient of friction between the plank and the ground is μ.\n\nThe plank rests in limiting equilibrium.\n\nThe plank is modelled as a uniform rod.\n\nUsing the model,\n\n(a) show that the magnitude of the force exerted on the plank by the rail at G is 12Mg/25\n\n(3)\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)",
+    "question_text": "[Figure 1: a uniform plank DE leans against a horizontal rail at G, with end D on horizontal ground and the plank making an angle α with the ground. DE = 12a and the vertical height of G above the ground is 6a. The vertical plane containing DE is perpendicular to the rail.]\n\nA plank DE has mass M and length 12a.\n\nThe end D of the plank is on rough horizontal ground.\n\nThe plank rests against a fixed smooth horizontal rail at the point G.\n\nThe point G is at a vertical height 6a above the ground.\n\nThe vertical plane containing DE is perpendicular to the rail.\n\nThe plank is inclined to the horizontal at an angle α, where sin α = 3/5, as shown in Figure 1.\n\nThe coefficient of friction between the plank and the ground is μ.\n\nThe plank rests in limiting equilibrium.\n\nThe plank is modelled as a uniform rod.\n\nUsing the model,\n\nIt has been shown that the magnitude of the force exerted on the plank by the rail at G is 12Mg/25\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)",
     "figures": [],
     "answer": "μ = 36/77 (= 0.468)",
     "mark_scheme": [
@@ -1846,7 +1847,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -1877,7 +1878,7 @@
    {
     "variation": "new speed, cliff height and distance",
     "command_word": "Show that",
-    "question_text": "[Figure 2: the path of the ball from the point O at the top of a vertical cliff, down to the point A on horizontal ground. O is 20 m vertically above the point N on the ground and AN = 60 m. The ball leaves O at 45° above the horizontal with speed U m s⁻¹]\n\nA small ball is projected with speed U m s⁻¹ from a point O at the top of a vertical cliff.\n\nThe point O is 20 m vertically above the point N which is on horizontal ground.\n\nThe ball is projected at an angle of 45° above the horizontal.\n\nThe ball hits the ground at a point A, where AN = 60 m, as shown in Figure 2.\n\nThe motion of the ball is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\n(a) show that U = 21\n\n(6)",
+    "question_text": "[Figure 2: the path of the ball from the point O at the top of a vertical quarry wall, down to the point A on horizontal ground. O is 20 m vertically above the point N on the ground and AN = 60 m. The ball leaves O at 45° above the horizontal with speed U m s⁻¹]\n\nA small ball is projected with speed U m s⁻¹ from a point O at the top of a vertical quarry wall.\n\nThe point O is 20 m vertically above the point N which is on horizontal ground.\n\nThe ball is projected at an angle of 45° above the horizontal.\n\nThe ball hits the ground at a point A, where AN = 60 m, as shown in Figure 2.\n\nThe motion of the ball is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\n(a) show that U = 21\n\n(6)",
     "figures": [],
     "answer": "U = 21",
     "mark_scheme": [
@@ -1937,7 +1938,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -2009,7 +2010,7 @@
    {
     "variation": "new speed, cliff height and distance",
     "command_word": "Show that",
-    "question_text": "[Figure 2: the path of the rock from the point O at the top of a vertical hill, down to the point A on horizontal ground. O is 30 m vertically above the point N on the ground and AN = 150 m. The rock leaves O at 45° above the horizontal with speed U m s⁻¹]\n\nA small rock is launched with speed U m s⁻¹ from a point O at the top of a vertical hill.\n\nThe point O is 30 m vertically above the point N which is on horizontal ground.\n\nThe rock is launched at an angle of 45° above the horizontal.\n\nThe rock hits the ground at a point A, where AN = 150 m, as shown in Figure 2.\n\nThe motion of the rock is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\n(a) show that U = 35\n\n(6)",
+    "question_text": "[Figure 2: the path of the rock from the point O at the top of a vertical cliff, down to the point A on horizontal ground. O is 30 m vertically above the point N on the ground and AN = 150 m. The rock leaves O at 45° above the horizontal with speed U m s⁻¹]\n\nA small rock is launched with speed U m s⁻¹ from a point O at the top of a vertical cliff.\n\nThe point O is 30 m vertically above the point N which is on horizontal ground.\n\nThe rock is launched at an angle of 45° above the horizontal.\n\nThe rock hits the ground at a point A, where AN = 150 m, as shown in Figure 2.\n\nThe motion of the rock is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\n(a) show that U = 35\n\n(6)",
     "figures": [],
     "answer": "U = 35",
     "mark_scheme": [
@@ -2069,7 +2070,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2099,7 +2100,7 @@
    {
     "variation": "new speed, cliff height and distance",
     "command_word": "Find",
-    "question_text": "[Figure 2: the path of the ball from the point O at the top of a vertical cliff, down to the point A on horizontal ground. O is 20 m vertically above the point N on the ground and AN = 60 m. The ball leaves O at 45° above the horizontal with speed 21 m s⁻¹]\n\nA small ball is projected with speed 21 m s⁻¹ from a point O at the top of a vertical cliff.\n\nThe point O is 20 m vertically above the point N which is on horizontal ground.\n\nThe ball is projected at an angle of 45° above the horizontal.\n\nThe ball hits the ground at a point A, where AN = 60 m, as shown in Figure 2.\n\nThe motion of the ball is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\n(a) show that U = 21\n\n(b) find the greatest height of the ball above the horizontal ground NA.\n\n(3)",
+    "question_text": "[Figure 2: the path of the ball from the point O at the top of a vertical quarry wall, down to the point A on horizontal ground. O is 20 m vertically above the point N on the ground and AN = 60 m. The ball leaves O at 45° above the horizontal with speed 21 m s⁻¹]\n\nA small ball is projected with speed 21 m s⁻¹ from a point O at the top of a vertical quarry wall.\n\nThe point O is 20 m vertically above the point N which is on horizontal ground.\n\nThe ball is projected at an angle of 45° above the horizontal.\n\nThe ball hits the ground at a point A, where AN = 60 m, as shown in Figure 2.\n\nThe motion of the ball is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\nIt has been shown that U = 21\n\n(b) find the greatest height of the ball above the horizontal ground NA.\n\n(3)",
     "figures": [],
     "answer": "31.25 m",
     "mark_scheme": [
@@ -2142,13 +2143,13 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new speed, cliff height and distance",
     "command_word": "Find",
-    "question_text": "[Figure 2: the path of the stone from the point O at the top of a vertical tower, down to the point A on horizontal ground. O is 15 m vertically above the point N on the ground and AN = 30 m. The stone leaves O at 45° above the horizontal with speed 14 m s⁻¹]\n\nA stone is thrown with speed 14 m s⁻¹ from a point O at the top of a vertical tower.\n\nThe point O is 15 m vertically above the point N which is on horizontal ground.\n\nThe stone is thrown at an angle of 45° above the horizontal.\n\nThe stone hits the ground at a point A, where AN = 30 m, as shown in Figure 2.\n\nThe motion of the stone is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\n(a) show that U = 14\n\n(b) find the greatest height of the stone above the horizontal ground NA.\n\n(3)",
+    "question_text": "[Figure 2: the path of the stone from the point O at the top of a vertical tower, down to the point A on horizontal ground. O is 15 m vertically above the point N on the ground and AN = 30 m. The stone leaves O at 45° above the horizontal with speed 14 m s⁻¹]\n\nA stone is thrown with speed 14 m s⁻¹ from a point O at the top of a vertical tower.\n\nThe point O is 15 m vertically above the point N which is on horizontal ground.\n\nThe stone is thrown at an angle of 45° above the horizontal.\n\nThe stone hits the ground at a point A, where AN = 30 m, as shown in Figure 2.\n\nThe motion of the stone is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\nIt has been shown that U = 14\n\n(b) find the greatest height of the stone above the horizontal ground NA.\n\n(3)",
     "figures": [],
     "answer": "20 m",
     "mark_scheme": [
@@ -2191,13 +2192,13 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new speed, cliff height and distance",
     "command_word": "Find",
-    "question_text": "[Figure 2: the path of the rock from the point O at the top of a vertical hill, down to the point A on horizontal ground. O is 30 m vertically above the point N on the ground and AN = 150 m. The rock leaves O at 45° above the horizontal with speed 35 m s⁻¹]\n\nA small rock is launched with speed 35 m s⁻¹ from a point O at the top of a vertical hill.\n\nThe point O is 30 m vertically above the point N which is on horizontal ground.\n\nThe rock is launched at an angle of 45° above the horizontal.\n\nThe rock hits the ground at a point A, where AN = 150 m, as shown in Figure 2.\n\nThe motion of the rock is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\n(a) show that U = 35\n\n(b) find the greatest height of the rock above the horizontal ground NA.\n\n(3)",
+    "question_text": "[Figure 2: the path of the rock from the point O at the top of a vertical cliff, down to the point A on horizontal ground. O is 30 m vertically above the point N on the ground and AN = 150 m. The rock leaves O at 45° above the horizontal with speed 35 m s⁻¹]\n\nA small rock is launched with speed 35 m s⁻¹ from a point O at the top of a vertical cliff.\n\nThe point O is 30 m vertically above the point N which is on horizontal ground.\n\nThe rock is launched at an angle of 45° above the horizontal.\n\nThe rock hits the ground at a point A, where AN = 150 m, as shown in Figure 2.\n\nThe motion of the rock is modelled as that of a particle moving freely under gravity.\n\nUsing this initial model,\n\nIt has been shown that U = 35\n\n(b) find the greatest height of the rock above the horizontal ground NA.\n\n(3)",
     "figures": [],
     "answer": "61.25 m",
     "mark_scheme": [
@@ -2240,7 +2241,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]

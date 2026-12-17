@@ -16,6 +16,7 @@ def sd(k, n):
     """k√n as text."""
     if n == 1: return str(k)
     return ("" if k == 1 else str(k)) + f"√{n}"
+def sq(k, n): return f"({sd(k, n)})²" if n != 1 and k != 1 else f"{sd(k, n)}²" if n == 1 else f"(√{n})²"
 def sur(p, q, n):
     """p + q√n as text."""
     t = str(p) if p else ""
@@ -52,13 +53,13 @@ def q12():
 U["Q12_U01"] = dict(type="algebra (perpendicular line)", method="Rearrange for gradient, negative reciprocal, substitute point.", profile={"givens": "integers", "gradient": "negative non-integer fraction", "answer": "y = mx + c with integer c"}, gen=q12, orig="y = −(2/3)x − 1")
 
 # ---------------------------------------------------------------- Q13 similar solids
-Q13P = ((2, 3, 20, "Solid P", "Solid Q", "height"), (2, 7, 4, "Cone A", "cone B", "base radius"), (2, 5, 28, "Bottle X", "bottle Y", "height"))
+Q13P = ((2, 3, 20, "solid P", "solid Q", "height"), (2, 7, 4, "cone A", "cone B", "base radius"), (2, 5, 28, "bottle X", "bottle Y", "height"))
 def q13():
     out = []
     for a, b, V, s1, s2, what in Q13P:
         k = F(b, a); W = V*k**3; assert not is_int(W) and terminates(W) and W != F(375, 2) and W.denominator == 2
         s2c = s2[0].upper() + s2[1:]
-        out.append(sh("new ratio and volume", f"{s1} and {s2} are similar.\nThe ratio of the {what} of {s1} to the {what} of {s2} is {a} : {b}\nThe volume of {s1} is {V} cm³\n\nWork out the volume of {s2}.\n\n(Total for Question 13 is 3 marks)", f"{dec(W)} cm³",
+        out.append(sh("new ratio and volume", f"{s1[0].upper() + s1[1:]} and {s2} are similar.\nThe ratio of the {what} of {s1} to the {what} of {s2} is {a} : {b}\nThe volume of {s1} is {V} cm³\n\nWork out the volume of {s2}.\n\n(Total for Question 13 is 3 marks)", f"{dec(W)} cm³",
           ms(("M1", f"for ({b}/{a})³ or {dec(k)}³ or ({a}/{b})³ or {a}³ : {b}³"), ("M1", f"for a complete method, eg {V} ÷ {a**3} × {b**3} or {V} × {dec(k)}³"), ("A1", "oe", f"Accept {fs(W)}")),
           [f"Length scale factor = {b} ÷ {a} = {dec(k)}", f"Volume scale factor = {dec(k)}³ = {fs(k**3)}", f"{V} × {fs(k**3)} = {dec(W)}"],
           ["Using the length scale factor as the volume scale factor", "Squaring instead of cubing (area scale factor)", f"Scaling the volume by {b}/{a} only"]))
@@ -73,7 +74,7 @@ def q14():
         r = round(B**(1/n)); assert r**n == B
         t1 = r**m; t2 = d**e; tot = t1 + t2; assert tot != 17
         out.append(sh("new indices", f"Work out the value of {B}^({m}/{n}) + (1/{d})^(−{e})\n\n(Total for Question 14 is 3 marks)", str(tot),
-          ms(("M1", f"for {B}^({m}/{n}) = ({n}th root of {B})^{m} or {r}^{m} or ({B}^{m})^(1/{n}), or (1/{d})^(−{e}) = 1/(1/{d})^{e} or {d}^{e}"),
+          ms(("M1", f"for {B}^({m}/{n}) = ({"cube" if n == 3 else f"{n}th"} root of {B})^{m} or {r}^{m} or ({B}^{m})^(1/{n}), or (1/{d})^(−{e}) = 1/(1/{d})^{e} or {d}^{e}"),
               ("M1", f"for a full method, eg {r}^{m} + {d}^{e}, or for correctly evaluating one of the terms, eg {t1} or {t2} seen"), ("A1", "cao")),
           [f"{B}^({m}/{n}): root first, {r}, then power {m}: {r}^{m} = {t1}", f"(1/{d})^(−{e}) = {d}^{e} = {t2}", f"{t1} + {t2} = {tot}"],
           ["Treating the negative power as a negative number", "Multiplying the base by the fraction in the index", "Taking the power before the root without managing the size", "Not inverting 1/d when the power is negative"]))
@@ -81,7 +82,7 @@ def q14():
 U["Q14_U01"] = dict(type="number (fractional and negative indices)", method="Root then power; invert for negative index.", profile={"givens": "integers", "answer": "integer"}, gen=q14, orig="17")
 
 # ---------------------------------------------------------------- Q15 gradient from distance-time data
-Q15P = ((4, 3, 4, "A ball rolls down a slope from rest.", "d", "t", "distance (d metres) rolled", "seconds"), (6, 2, 3, "A car accelerates from rest along a straight road.", "d", "t", "distance (d metres) travelled", "seconds"), (3, 4, 5, "A skier starts from rest at the top of a slope.", "d", "t", "distance (d metres) skied", "seconds"))
+Q15P = ((2, 3, 4, "A ball is pushed down a slope.", "d", "t", "distance (d metres) rolled", "seconds"), (1, 3, 5, "A car accelerates along a straight road.", "d", "t", "distance (d metres) travelled", "seconds"), (1, 4, 5, "A skier sets off down a slope.", "d", "t", "distance (d metres) skied", "seconds"))
 def q15():
     out = []
     for a, b, t0, intro, dv, tv, what, unit in Q15P:
@@ -220,7 +221,7 @@ def q20():
         csstr = {60: "1/2", 45: "1/√2 or √2/2", 30: "√3/2"}[ang]
         extra = "" if ang == 60 else f" (= {num}/({den}{'√' + str(bc[1])}) ... see working)"
         out.append(sh("new triangle", f"Here is triangle ABC. The diagram is not drawn accurately.\nAB = {sd(*ab)} cm, BC = {sd(*bc)} cm and AC = {sd(*ac)} cm.\n\nFind the size of angle ABC.\nYou must show all your working.\n\n(Total for Question 20 is 4 marks)", f"{ang}°",
-          ms(("P1", f"for using the cosine rule for any angle, eg ({sd(*ac)})² = {sd(*ab)}² + {sd(*bc)}² − 2 × {sd(*ab)} × {sd(*bc)} × cos B", "May be any angle; check diagram for working"),
+          ms(("P1", f"for using the cosine rule for any angle, eg ({sd(*ac)})² = {sq(*ab)} + {sq(*bc)} − 2 × {sd(*ab)} × {sd(*bc)} × cos B", "May be any angle; check diagram for working"),
               ("P1", f"for a complete process to find cos B, eg cos B = ({A2} + {C2} − {B2}) ÷ (2 × {sd(*ab)} × {sd(*bc)}), ie {num} ÷ ({den}{'' if bc[1] == 1 else '√' + str(bc[1])}) oe"),
               ("P1", f"for cos B = {csstr} or cos⁻¹({csstr.split(' or ')[0]}) = {ang}"), ("A1", "cao", "A correct answer with no supportive working gets 0 marks")),
           [f"Cosine rule: AC² = AB² + BC² − 2 × AB × BC × cos B", f"({sd(*ac)})² = {B2}, ({sd(*bc)})² = {C2}, ({sd(*ab)})² = {A2}", f"cos B = ({A2} + {C2} − {B2}) ÷ ({den}{'' if bc[1] == 1 else '√' + str(bc[1])}) = {csstr.split(' or ')[0]}", f"B = {ang}°"],

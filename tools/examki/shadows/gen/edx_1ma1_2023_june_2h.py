@@ -67,7 +67,7 @@ U["Q02_U01"] = dict(type="number (product of prime factors)", method="Factor tre
 # Q03 explain a ratio error (S1 correct claim; S2, S3 wrong)
 def q03():
     out = []
-    for item, ca, cb, n, ra, rb, claim, correct in (("counters", "red", "blue", 72, 5, 3, "red", True), ("beads", "black", "white", 45, 2, 3, "black", False), ("cubes", "green", "yellow", 60, 1, 5, "green", False)):
+    for item, ca, cb, n, ra, rb, claim, correct, nm in (("stickers", "red", "blue", 72, 5, 3, "red", True, "Marcus"), ("beads", "black", "white", 45, 2, 3, "black", False, "Ayesha"), ("cubes", "green", "yellow", 60, 1, 5, "green", False, "Tomasz")):
         t = ra + rb; assert n % t == 0; right = n//t*ra
         if correct:
             said = right; why = f"{ra} is {ra}/{t} of the total and {ra}/{t} of {n} is {right}"
@@ -77,9 +77,9 @@ def q03():
             else: said = n*ra//rb; say = f"\"There are {said} {ca} {item} in the bag because {ra} is {ra}/{rb} of {rb} and {ra}/{rb} of {n} is {said}\""
             asc = f"No: the {ca} {item} are {ra}/{t} of the total, so there are {right} {ca} {item}, not {said}"
         assert (said == right) == correct and right not in (16, 24) and said not in (16, 24)
-        out.append(sh("new ratio and claim" + ("; Yes verdict" if correct else "; No verdict"), f"There are {n} {item} in a bag.\nThere are only {ca} {item} and {cb} {item} in the bag.\n\nnumber of {ca} {item} : number of {cb} {item} = {ra} : {rb}\n\nHelen has to work out how many {ca} {item} are in the bag.\nShe says,\n\n{say}\n\nIs Helen correct?\nYou must give a reason for your answer.\n\n{tot(3, 1)}", asc,
+        out.append(sh("new ratio and claim" + ("; Yes verdict" if correct else "; No verdict"), f"There are {n} {item} in a bag.\nThere are only {ca} {item} and {cb} {item} in the bag.\n\nnumber of {ca} {item} : number of {cb} {item} = {ra} : {rb}\n\n{nm} is asked how many {ca} {item} are in the bag.\n{nm} says,\n\n{say}\n\nIs {nm} correct?\nYou must give a reason for your answer.\n\n{tot(3, 1)}", asc,
           ms(("C1", f"for {'Yes' if correct else 'No'} and a valid reason, eg compares with {ra}/{t}" + ("" if correct else f" or {right} ({ca} {item})"), f"Accept: {asc}", "Not acceptable: Yes/No with no reason or an invalid reason")),
-          [f"Add the parts of the ratio: {ra} + {rb} = {t}", f"{ca} is {ra}/{t} of {n} = {right}", f"Compare with Helen's {said}"], ["Treating the ratio as a fraction of the total with the wrong denominator", "Explaining without checking by calculation", "Giving a Yes/No answer without a reason"]))
+          [f"Add the parts of the ratio: {ra} + {rb} = {t}", f"{ca} is {ra}/{t} of {n} = {right}", f"Compare with {nm}'s {said}"], ["Treating the ratio as a fraction of the total with the wrong denominator", "Explaining without checking by calculation", "Giving a Yes/No answer without a reason"]))
     return out
 U["Q03_U01"] = dict(type="ratio (explain an error)", method="Share the total in the ratio and compare with the claim.", profile={"answer": "verdict with reason and a correct number"}, gen=q03, orig="No (16 red counters, not 24)")
 
@@ -189,24 +189,24 @@ U["Q09_U01"] = dict(type="statistics (cumulative frequency graph)", method="Plot
 U["Q09_U02"] = dict(type="statistics (median from a cumulative frequency graph)", method="Read across from half the total cumulative frequency.", profile={"givens": "total not 100", "answer": "estimate, integer or tenth"}, gen=q09b, orig="36 to 38")
 
 # Q10 probability from relative frequency (shared data)
-Q10D = (("biased dice", "dice", "Number on dice", (10, 12, 9, 18, 13, 18), 4, "dice"), ("biased spinner with five equal-looking sections", "spinner", "Number on spinner", (9, 14, 6, 12, 9), 2, "spinner"), ("biased dice", "dice", "Number on dice", (6, 7, 4, 9, 5, 9), 2, "dice"))
+Q10D = (("biased dice", "dice", "Number on dice", (10, 12, 9, 18, 13, 18), 4, "dice", "Owen", "Zainab"), ("biased spinner with five equal-looking sections", "spinner", "Number on spinner", (9, 14, 6, 12, 9), 2, "spinner", "Callum", "Mei"), ("biased dice", "dice", "Number on dice", (6, 7, 4, 9, 5, 9), 2, "dice", "Dev", "Nadia"))
 def q10tab(thing, lab, fr):
     k = len(fr)
     return f"A {thing} is {'thrown' if 'dice' in thing else 'spun'} {sum(fr)} times.\nThe table shows information about the number that the {'dice lands on' if 'dice' in thing else 'spinner lands on'} each time.\n\n{lab} | " + " | ".join(str(i + 1) for i in range(k)) + "\nFrequency | " + " | ".join(map(str, fr)) + "\n\n"
 def q10a():
     out = []
-    for thing, short, lab, fr, tgt, kind in Q10D:
+    for thing, short, lab, fr, tgt, kind, n1, n2 in Q10D:
         N = sum(fr); f = fr[tgt - 1]; pr = F(f, N)**2; assert pr != F(1, 16) and F(f, N) != F(1, 4)
         verb = "throws" if kind == "dice" else "spins"; land = "land" 
-        out.append(sh("new data", q10tab(thing, lab, fr) + f"Gethin {verb} the {short} twice.\n\n(a) Work out an estimate for the probability that the {short} will land on {tgt} both times.\n\n(3)", f"{fs(pr)} ({float(pr):.4f})",
+        out.append(sh("new data", q10tab(thing, lab, fr) + f"{n1} {verb} the {short} twice.\n\n(a) Work out an estimate for the probability that the {short} will land on {tgt} both times.\n\n(3)", f"{fs(pr)} ({float(pr):.4f})",
           ms(("P1", f"for process to use relative frequency for landing on {tgt}, eg {f}/{N} oe"), ("P1", f"for ({f}/{N}) × ({f}/{N}) oe"), ("A1", f"for {fs(pr)} oe", f"Accept any equivalent fraction, decimal or percentage form, eg {float(pr):.4f} or {float(pr)*100:.2f}%", "Decimals must be at least 2 d.p.")),
           [f"P({tgt}) = {f}/{N} = {fs(F(f, N))}", f"Both times: {fs(F(f, N))} × {fs(F(f, N))} = {fs(pr)}"], ["Adding the probabilities instead of multiplying", "Using 1/6 (or equal chances) instead of the relative frequency", "Over-complicating the calculation by working with all the outcomes"]))
     return out
 def q10b():
     out = []
-    for thing, short, lab, fr, tgt, kind in Q10D:
+    for thing, short, lab, fr, tgt, kind, n1, n2 in Q10D:
         N = sum(fr); verb = "throw" if kind == "dice" else "spin"
-        out.append(sh("new data", q10tab(thing, lab, fr) + f"Sally is going to {verb} the same {short} n times and record the number it lands on each time.\nShe will use her results to work out a more reliable estimate for the probability that the {short} lands on {tgt} in one {verb}.\n\n(b) What can you say about the value of n?\n\n(1)", f"n must be greater than {N}",
+        out.append(sh("new data", q10tab(thing, lab, fr) + f"{n2} is going to {verb} the same {short} n times and record the number it lands on each time.\n{n2} will use the results to work out a more reliable estimate for the probability that the {short} lands on {tgt} in one {verb}.\n\n(b) What can you say about the value of n?\n\n(1)", f"n must be greater than {N}",
           ms(("C1", f"for a correct explanation", f"Acceptable examples: n must be greater than {N}; she must do it more times than {N}; n must be bigger, eg {N + 50}", "Not acceptable: n must be bigger (with no comparison); n is an integer; n is a number given by the question")), [f"More trials give a more reliable estimate", f"So n must be larger than the {N} used already"], ["Saying only that n must be bigger", "Saying that n = a particular number", "Saying the estimate will be exact"]))
     return out
 U["Q10_U01"] = dict(type="probability (relative frequency, two events)", method="Relative frequency of the outcome, square it.", profile={"answer": "fraction or decimal, not 1/16"}, gen=q10a, orig="225/3600 = 1/16 = 0.0625")
@@ -411,10 +411,10 @@ U["Q21_U02"] = dict(type="graphs (reflect y = f(−x))", method="Reflect in the 
 # Q22 probability: at least one of each colour in n picks with replacement
 def q22():
     out = []
-    for c1, c2, k in (("black", "white", 3), ("green", "yellow", 2), ("red", "blue", 5)):
+    for c1, c2, k, nm, it in (("black", "white", 3, "Imani", "bead"), ("green", "yellow", 2, "Joel", "button"), ("red", "blue", 5, "Lucia", "marble")):
         pa, pb = F(k, k + 1), F(1, k + 1); n = sp.Symbol("n")
         ans = f"1 − ({fs(pa)})ⁿ − ({fs(pb)})ⁿ"; assert pa + pb == 1 and (pa, pb) != (F(4, 5), F(1, 5))
-        out.append(sh("new colours and ratio", f"There are only {c1} pens and {c2} pens in a box.\n\nThe number of {c1} pens is {'twice' if k == 2 else ('three times' if k == 3 else 'five times')} the number of {c2} pens.\n\nRita takes at random one pen from the box.\nShe records the colour of the pen and then replaces it in the box.\nRita does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that Rita gets a {c1} pen at least once and a {c2} pen at least once.\n\n{tot(22, 2)}", ans,
+        out.append(sh("new colours and ratio", f"There are only {c1} {it}s and {c2} {it}s in a bag.\n\nThe number of {c1} {it}s is {'twice' if k == 2 else ('three times' if k == 3 else 'five times')} the number of {c2} {it}s.\n\n{nm} takes at random one {it} from the bag.\n{nm} records the colour of the {it} and then puts it back in the bag.\n{nm} does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that {nm} gets a {c1} {it} at least once and a {c2} {it} at least once.\n\n{tot(22, 2)}", ans,
           ms(("P1", f"for start to the process, eg P(at least one {c1} and at least one {c2}) = 1 − P(all {c1}) − P(all {c2}) oe, or P(all {c1}) = ({fs(pa)})ⁿ oe or P(all {c2}) = ({fs(pb)})ⁿ oe"), ("A1", f"for 1 − ({fs(pa)})ⁿ − ({fs(pb)})ⁿ oe")),
           [f"P({c1}) = {fs(pa)} and P({c2}) = {fs(pb)}", f"The only ways to fail are all {c1} or all {c2}", f"P = 1 − ({fs(pa)})ⁿ − ({fs(pb)})ⁿ"], ["Using only 1 − P(all of one colour)", "Writing P as a multiple of n instead of a power", "Using the ratio parts as the probabilities"]))
     return out

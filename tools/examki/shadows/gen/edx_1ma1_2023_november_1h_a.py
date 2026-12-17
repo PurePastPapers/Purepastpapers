@@ -4,11 +4,12 @@ import sympy as sp
 U = {}; SKIP = {}
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 def sup(n): return str(n).translate(SUP)
-def pw(b, n): return f"{b}{sup(n)}"
+def pw(b, n): return str(b) if n == 1 else f"{b}{sup(n)}"
 def M(s): return s.replace("-", "−")
 def pf(n):
     f = sp.factorint(n); return " × ".join(f"{p}{sup(e) if e > 1 else ''}" for p, e in sorted(f.items()))
 def lt(a, b): return f"({'' if a == 1 else a}x {'+' if b >= 0 else '−'} {abs(b)})"
+def mx(k): return "" if k == 1 else f"{k} × "
 def ex(a, b): return f"{'' if a == 1 else a}x {'+' if b >= 0 else '−'} {abs(b)}"
 
 SKIP["Q02_U01"] = "1-mark recall: a^0 = 1 for every base, so no shadow can have a different answer"
@@ -78,21 +79,22 @@ U["Q03_U01"] = dict(type="number (prime factors)", method="Factor tree / repeate
 U["Q03_U02"] = dict(type="number (HCF)", method="Common prime factors.", profile={"answer": "integer"}, gen=q03b, orig="26")
 
 # Q04 mean of the others
+Q04N = ("Imran", "Chloe", "Dev")
 Q04P = (("ropes", "length", "m", F(36, 10), 8, 3), ("parcels", "mass", "kg", F(54, 10), 9, 17), ("leaves", "length", "cm", F(64, 10), 10, 4))
 def q04a():
     out = []
-    for things, qty, u, m, v, _ in Q04P:
+    for nm, (things, qty, u, m, v, _) in zip(Q04N, Q04P):
         tot = 5*m; r = (tot - v)/4; assert terminates(r) and r == F(int(r*10), 10) and r != F(35, 10) and r > 0 and v < tot
-        out.append(sh("new context and numbers", f"The mean {qty} of 5 {things} is {dec(m)} {u}.\n\nNawal measured the {qty} of one of the {things} as {v} {u}.\n\n(a) Work out the mean {qty} of the other 4 {things}.\n\n(3)", f"{dec(r)} {u}",
+        out.append(sh("new context and numbers", f"The mean {qty} of 5 {things} is {dec(m)} {u}.\n\n{nm} measured the {qty} of one of the {things} as {v} {u}.\n\n(a) Work out the mean {qty} of the other 4 {things}.\n\n(3)", f"{dec(r)} {u}",
           ms(("P1", f"for a process to find the total {qty} of the 5 {things}, eg {dec(m)} × 5 (= {dec(tot)}), or for forming an equation, eg ({v} + 4x)/5 = {dec(m)}"), ("P1", f"for a complete process to find the mean of the other 4, eg ({dec(tot)} − {v}) ÷ 4"), ("A1", "oe")),
           [f"Total = {dec(m)} × 5 = {dec(tot)}", f"Other 4: {dec(tot)} − {v} = {dec(tot - v)}", f"Mean = {dec(tot - v)} ÷ 4 = {dec(r)}"], ["Dividing by 5 instead of 4 in the last step", f"Arithmetic errors dividing {dec(tot - v)} by 4", f"Subtracting {v} from {dec(m)}"]))
     return out
 def q04b():
     out = []
-    for things, qty, u, m, v, act in Q04P:
+    for nm, (things, qty, u, m, v, act) in zip(Q04N, Q04P):
         tot = 5*m; r = (tot - v)/4; r2 = (tot - act)/4; d = r2 - r; assert d != 0 and r2 > 0 and abs(d) == F(abs(act - v), 4)
         word = "increases" if d > 0 else "decreases"; amt = abs(d)
-        out.append(sh("new context" + (" (mean increases)" if d > 0 else " (mean decreases)"), f"The mean {qty} of 5 {things} is {dec(m)} {u}.\n\nNawal measured the {qty} of one of the {things} as {v} {u}.\n\n(a) The mean {qty} of the other 4 {things} is {dec(r)} {u}.\n\nNawal made a mistake.\nThe {qty} of that one was not {v} {u}.\nIt was {act} {u}.\n\n(b) How does this affect your answer to part (a)?\n\n(1)", f"The mean {word} (by {dec(amt)} {u}), to {dec(r2)} {u}",
+        out.append(sh("new context" + (" (mean increases)" if d > 0 else " (mean decreases)"), f"The mean {qty} of 5 {things} is {dec(m)} {u}.\n\n{nm} measured the {qty} of one of the {things} as {v} {u}.\n\nThe mean {qty} of the other 4 {things} is {dec(r)} {u}.\n\n{nm} made a mistake.\nThe {qty} of that one was not {v} {u}.\nIt was {act} {u}.\n\nHow does this affect the mean {qty} of the other 4 {things} given above?\n\n(1)", f"The mean {word} (by {dec(amt)} {u}), to {dec(r2)} {u}",
           ms(("C1", f"for explanation", f"Acceptable examples: it {word[:-1]}s the mean; my answer will be {'more' if d > 0 else 'less'}; the answer will be {dec(r2)}; it will be {dec(amt)} {'more' if d > 0 else 'less'}", f"Not acceptable examples: the mean will be {'less' if d > 0 else 'more'}; my answer will change; it would {'increase' if d > 0 else 'decrease'} the {qty}s of the other {things}")),
           [f"The one {qty[:6] if False else qty} is now {act}, which is {'less' if act < v else 'more'} than {v}", f"The other 4 total {dec(tot - act)} instead of {dec(tot - v)}", f"The mean {word} to {dec(r2)}"], ["Saying the mean goes the wrong way", f"Describing what happens to the {qty}s of the other {things} instead of the mean", "Saying only that the answer changes"]))
     return out
@@ -117,13 +119,14 @@ def q06():
 U["Q06_U01"] = dict(type="angles (isosceles triangle with a ratio)", method="Angle sum with the ratio, then angles on a line.", profile={"answer": "integer degrees"}, gen=q06, orig="144")
 
 # Q07 shelves
+Q07N = ("Tariq", "Elena", "Kwame")
 Q07P = ((9, (2, 3), (3, -4), 250, "books"), (12, (4, 1), (1, -3), 400, "tins of paint"), (7, (3, 2), (2, -1), 350, "bags of flour"))
 def q07():
     out = []
-    for x, (a, b), (c, d), per, what in Q07P:
+    for nm, (x, (a, b), (c, d), per, what) in zip(Q07N, Q07P):
         B = a*x + b; C = c*x + d; T = x + B + C; k = 1 + a + c; sb = b + d; assert (T - sb) == k*x and C > 0 and x != 8 and per*x != 2400
-        out.append(sh("new expressions and context", f"Mano has three shelves of {what}.\nThere are x {what} on shelf A.\nThere are {lt(a, b)} {what} on shelf B.\nThere are {lt(c, d)} {what} on shelf C.\nThere is a total of {T} {what} on the three shelves.\nAll the {what} have the same mass.\nThe {what} on shelf B have a total mass of {B*per} g.\n\nWork out the total mass of the {what} on shelf A.\n\n(Total for Question 7 is 5 marks)", f"{x*per} g",
-          ms(("P1", f"for setting up an equation in x, eg x + {lt(a, b)} + {lt(c, d)} = {T} or {ex(k, sb)} = {T} or x = {T - sb} ÷ {k} (= {x})"), ("P1", f"for substituting \"{x}\" into either {lt(a, b)} or {lt(c, d)}, eg {a} × \"{x}\" {'+' if b >= 0 else '−'} {abs(b)} (= {B}) or {c} × \"{x}\" {'+' if d >= 0 else '−'} {abs(d)} (= {C})"), ("P1", f"for finding the mass of one item, eg {B*per} ÷ \"{B}\" (= {per})"), ("P1", f"for finding the mass of the {what} on shelf A, eg \"{per}\" × \"{x}\""), ("A1", "cao")),
+        out.append(sh("new expressions and context", f"{nm} has three shelves of {what}.\nThere are x {what} on shelf A.\nThere are {lt(a, b)} {what} on shelf B.\nThere are {lt(c, d)} {what} on shelf C.\nThere is a total of {T} {what} on the three shelves.\nAll the {what} have the same mass.\nThe {what} on shelf B have a total mass of {B*per} g.\n\nWork out the total mass of the {what} on shelf A.\n\n(Total for Question 7 is 5 marks)", f"{x*per} g",
+          ms(("P1", f"for setting up an equation in x, eg x + {lt(a, b)} + {lt(c, d)} = {T} or {ex(k, sb)} = {T} or x = {T - sb} ÷ {k} (= {x})"), ("P1", f"for substituting \"{x}\" into either {lt(a, b)} or {lt(c, d)}, eg {mx(a)}\"{x}\" {'+' if b >= 0 else '−'} {abs(b)} (= {B}) or {mx(c)}\"{x}\" {'+' if d >= 0 else '−'} {abs(d)} (= {C})"), ("P1", f"for finding the mass of one item, eg {B*per} ÷ \"{B}\" (= {per})"), ("P1", f"for finding the mass of the {what} on shelf A, eg \"{per}\" × \"{x}\""), ("A1", "cao")),
           [f"{ex(k, sb)} = {T}, so x = {x}", f"Shelf B has {B} {what}", f"Mass of one = {B*per} ÷ {B} = {per} g", f"Shelf A: {x} × {per} = {x*per} g"], ["Stopping at the mass of one item", "Not forming a correct equation for the total", f"Using {x} as the number on shelf B", "Dealing with the − sign in the shelf C expression incorrectly"]))
     return out
 U["Q07_U01"] = dict(type="algebra (form and solve an equation, then use it)", method="Equation for total, number on B, mass of one, mass of A.", profile={"answer": "integer grams"}, gen=q07, orig="2400")
@@ -182,9 +185,9 @@ def q10():
 U["Q10_U01"] = dict(type="circles (area from circumference, in terms of pi)", method="Find r from 2 pi r, then pi r squared.", profile={"answer": "fraction over pi"}, gen=q10, orig="25/π")
 
 # Q11 box plot
-Q11P = (dict(who="Ben", ctx="number of visitors to a museum", unit="visitors", N=60, least=150, lq=340, med=420, uq=560, rng=500, xr=(100, 700), name="Number of visitors"),
-        dict(who="Priya", ctx="number of minutes it took to walk to school", unit="minutes", N=100, least=12, lq=26, med=31, uq=42, rng=38, xr=(10, 55), name="Time (minutes)"),
-        dict(who="Jo", ctx="number of customers in a cafe", unit="customers", N=48, least=80, lq=215, med=260, uq=380, rng=360, xr=(50, 500), name="Number of customers"))
+Q11P = (dict(who="Ben", ctx="number of visitors to a museum", unit="visitors", N=60, least=150, lq=340, med=420, uq=560, rng=500, xr=(100, 700), name="Number of visitors", ph="there were {c} {uq} visitors"),
+        dict(who="Priya", ctx="number of minutes it took to walk to school", unit="minutes", N=100, least=12, lq=26, med=31, uq=42, rng=38, xr=(10, 55), name="Time (minutes)", ph="the walk took {c} {uq} minutes"),
+        dict(who="Jo", ctx="number of customers in a cafe", unit="customers", N=48, least=80, lq=215, med=260, uq=380, rng=360, xr=(50, 500), name="Number of customers", ph="there were {c} {uq} customers"))
 def _chk(p):
     assert p['least'] < p['lq'] < p['med'] < p['uq'] < p['least'] + p['rng'] and p['uq'] != 1200 and p['N'] % 4 == 0
 def q11a():
@@ -201,7 +204,8 @@ def q11b():
     out = []
     for p in Q11P:
         _chk(p); n = F(3, 4)*p['N']; assert is_int(n) and n != 60
-        out.append(sh("new data", f"{p['who']} recorded the {p['ctx']} on each of {p['N']} days.\n\nFrom the box plot, the least number was {p['least']}, the lower quartile {p['lq']}, the median {p['med']}, the upper quartile {p['uq']}, and the range {p['rng']}\n\nOn some of these {p['N']} days there were fewer than {p['uq']} {p['unit']}.\n\n(b) Work out an estimate for the number of days there were fewer than {p['uq']} {p['unit']}.\n\n(2)", f"{n}",
+        ph = p['ph'].format(c=('less than' if p['unit'] == 'minutes' else 'fewer than'), uq=p['uq'])
+        out.append(sh("new data", f"{p['who']} recorded the {p['ctx']} on each of {p['N']} days.\n\nFrom the box plot, the least number was {p['least']}, the lower quartile {p['lq']}, the median {p['med']}, the upper quartile {p['uq']}, and the range {p['rng']}\n\nOn some of these {p['N']} days {ph}.\n\n(b) Work out an estimate for the number of days on which {ph}.\n\n(2)", f"{n}",
           ms(("M1", f"for a complete method, eg 3/4 × {p['N']} oe"), ("A1", "cao")),
           [f"{p['uq']} is the upper quartile, so 3/4 of the days are below it", f"3/4 × {p['N']} = {n}"], [f"Dividing {p['uq']} by {p['N']}", "Using 1/4 or 1/2 of the days instead of 3/4", "Not realising box plots split the data into four equal parts"]))
     return out

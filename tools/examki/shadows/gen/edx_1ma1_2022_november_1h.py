@@ -167,18 +167,18 @@ def q08():
 U["Q08_U01"] = dict(type="number (HCF with conditions)", method="Multiples of the HCF that meet the conditions.", profile={"answer": "a valid pair of integers"}, gen=q08, orig="m = 35, n = 14")
 
 # ---------------------------------------------------------------- Q09 cubic table and graph
-Q09P = ((5, 1), (8, 1), (5, -1))   # (k, sign): y = kx - x^3 or x^3 - kx
-def q09f(k, s): return (lambda x: k*x - x**3) if s == 1 else (lambda x: x**3 - k*x)
-def q09name(k, s): return f"{k}x − x³" if s == 1 else f"x³ − {k}x"
+Q09P = ((5, 1), (8, 1), (6, 2))   # (k, sign): y = kx - x^3, x^3 - kx, or x^3 + x^2 - kx
+def q09f(k, s): return (lambda x: k*x - x**3) if s == 1 else (lambda x: x**3 - k*x) if s == -1 else (lambda x: x**3 + x**2 - k*x)
+def q09name(k, s): return f"{k}x − x³" if s == 1 else f"x³ − {k}x" if s == -1 else f"x³ + x² − {k}x"
 def q09a():
     out = []
     for k, s in Q09P:
         f = q09f(k, s); xs = list(range(-3, 4)); ys = [f(x) for x in xs]
         shown = {-3, 2, 3}; blanks = [x for x in xs if x not in shown]; ans = [f(x) for x in blanks]
-        assert ans != [-4, -5, 0, 5] and ys[xs.index(-2)] != 4 and all(abs(v) <= 15 for v in ys) and any(v < 0 for v in ans)
+        assert ans != [-4, -5, 0, 5] and ys[xs.index(-2)] != 4 and all(abs(v) <= 20 for v in ys) and any(v < 0 for v in ans)
         out.append(sh("new function", f"(a) Complete the table of values for y = {q09name(k, s)}\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: {M(str(f(-3)))}, ?, ?, ?, ?, {f(2)}, {M(str(f(3)))}\n\n(2)", M(f"y = {', '.join(map(str, ans))} for x = −2, −1, 0, 1"),
           ms(("B2", "for all 4 values correct"), ("(B1", "for 2 or 3 correct values")),
-          [f"x = {x}: y = " + (f"{k} × ({x}) − ({x})³" if s == 1 else f"({x})³ − {k} × ({x})").replace("-", "−") + f" = {f(x)}" for x in blanks],
+          [f"x = {x}: y = " + (f"{k} × ({x}) − ({x})³" if s == 1 else f"({x})³ − {k} × ({x})" if s == -1 else f"({x})³ + ({x})² − {k} × ({x})").replace("-", "−") + f" = {f(x)}" for x in blanks],
           [f"Cubing a negative number and getting a positive value", f"Taking the negative of {k}x as well", "Sign errors when subtracting a negative cube"],
           figures=[{"type": "table", "columns": ["x"] + [str(x) for x in xs], "rows": [["y"] + [str(f(x)) if x in shown else "" for x in xs]]}]))
         out[-1]["answer"] = M(out[-1]["answer"])
@@ -187,10 +187,10 @@ def q09b():
     out = []
     for k, s in Q09P:
         f = q09f(k, s); xs = list(range(-3, 4)); pts = [(x, f(x)) for x in xs]
-        out.append(sh("new function", f"(b) Here is a table of values for y = {q09name(k, s)}\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: {', '.join(M(str(f(x))) for x in xs)}\n\nOn the grid, draw the graph of y = {q09name(k, s)} for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −15 to 15, with grid lines]\n\n(2)", "Smooth curve through " + M(", ".join(f"({x}, {y})" for x, y in pts)),
+        out.append(sh("new function", f"(b) Here is a table of values for y = {q09name(k, s)}\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: {', '.join(M(str(f(x))) for x in xs)}\n\nOn the grid, draw the graph of y = {q09name(k, s)} for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −20 to 20, with grid lines]\n\n(2)", "Smooth curve through " + M(", ".join(f"({x}, {y})" for x, y in pts)),
           ms(("B2", "for a fully correct graph", "Accept a freehand curve drawn that is not made of line segments", "Ignore anything outside the required range"), ("(B1", "ft for plotting at least 5 of the points from their table correctly")),
           ["Plot the 7 points from the table", "Join with a smooth curve"], ["Joining the points with straight line segments", "Plotting a point at the wrong height or on the wrong x value", "Drawing a cubic with the wrong orientation"],
-          figures=[{"type": "grid", "x_range": [-3, 3], "y_range": [-15, 15]}, {"type": "table", "columns": ["x"] + [str(x) for x in xs], "rows": [["y"] + [str(f(x)) for x in xs]]}]))
+          figures=[{"type": "grid", "x_range": [-3, 3], "y_range": [-20, 20]}, {"type": "table", "columns": ["x"] + [str(x) for x in xs], "rows": [["y"] + [str(f(x)) for x in xs]]}]))
     return out
 U["Q09_U01"] = dict(type="graphs (complete table for a cubic)", method="Substitute each x.", profile={"answer": "4 integers including negatives and zero"}, gen=q09a, orig="−4, −5, 0, 5")
 U["Q09_U02"] = dict(type="graphs (draw a cubic)", method="Plot points, smooth curve.", profile={"answer": "graph"}, gen=q09b, orig="Graph drawn")
@@ -202,7 +202,7 @@ def q10a():
     out = []
     for sides, N, fr, sc in Q10P:
         assert sum(fr) == N; p = F(fr[sc - 1], N); ans = p*p; assert ans != F(1, 16) and ans.numerator != 1 or True
-        out.append(sh("new spinner and results", f"Lina spins a biased {sides}-sided spinner {N} times.\nHere are her results.\n\nScore: {', '.join(map(str, range(1, sides + 1)))}\nFrequency: {', '.join(map(str, fr))}\n\nLina is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of {sc} both times.\n\n(2)", fs(ans),
+        out.append(sh("new spinner and results", f"Nadia spins a biased {sides}-sided spinner {N} times.\nHere are her results.\n\nScore: {', '.join(map(str, range(1, sides + 1)))}\nFrequency: {', '.join(map(str, fr))}\n\nNadia is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of {sc} both times.\n\n(2)", fs(ans),
           ms(("M1", f"for method to find probability of getting a score of {sc}, eg {fr[sc-1]}/({'+'.join(map(str, fr))}) (= {fr[sc-1]}/{N}) oe"), ("A1", f"for {fs(ans)} oe", f"Accept any equivalent fraction, decimal ({dec(ans)}) or percentage ({dec(ans*100)}%)")),
           [f"P(score {sc}) = {fr[sc-1]}/{N} = {fs(p)}", f"P(score {sc} twice) = {fs(p)} × {fs(p)} = {fs(ans)}"], [f"Using 1/{sides} because the spinner is biased (it is not)", f"Adding the probabilities, {fs(p)} + {fs(p)}", f"Giving the probability for one spin"],
           figures=[q10tab(sides, N, fr)]))
@@ -211,7 +211,7 @@ def q10b():
     out = []
     for sides, N, fr, sc in Q10P:
         p = F(fr[0]*100, N); assert is_int(p) and p != 15
-        out.append(sh("new spinner and results", f"Lina spins a biased {sides}-sided spinner {N} times.\nHere are her results.\n\nScore: {', '.join(map(str, range(1, sides + 1)))}\nFrequency: {', '.join(map(str, fr))}\n\nDerek is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Derek can expect to get a score of 1\n\n(2)", f"{p}%",
+        out.append(sh("new spinner and results", f"Nadia spins a biased {sides}-sided spinner {N} times.\nHere are her results.\n\nScore: {', '.join(map(str, range(1, sides + 1)))}\nFrequency: {', '.join(map(str, fr))}\n\nCallum is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Callum can expect to get a score of 1\n\n(2)", f"{p}%",
           ms(("M1", f"for method to find the proportion of 1s, eg {fr[0]}/{N} oe"), ("A1", "cao")),
           [f"Proportion of 1s = {fr[0]}/{N}", f"As a percentage: {fr[0]}/{N} × 100 = {p}%"], [f"Dividing {N} by {fr[0]}", "Giving the fraction without converting to a percentage", f"Using 1/{sides} because the spinner is biased"],
           figures=[q10tab(sides, N, fr)]))
@@ -406,14 +406,15 @@ def q20():
         T = sum(cn); same = sum(F(c*(c - 1), T*(T - 1)) for c in cn); ans = 1 - same; assert ans != F(31, 55) and sorted(cn)[0] == 1 or True
         rep = 1 - sum(F(c*c, T*T) for c in cn); assert rep != ans
         pr = lambda i, j: f"{cn[i]}/{T} × {cn[j]}/{T - 1}"
+        kind = "flavours" if "sweets" in intro else "colours"; kind1 = kind[:-1]
         six = " + ".join(pr(i, j) for i in range(3) for j in range(3) if i != j)
         sm = " + ".join(f"{cn[i]}/{T} × {cn[i]-1}/{T-1}" for i in range(3))
-        out.append(sh("new colours and counts", f"{intro}\nThere are\n{cn[0]} {cols[0]}\n{cn[1]} {cols[1]}\nand {cn[2]} {cols[2]}\n{take}\n\nWork out the probability that the two are of different colours.\n\n(Total for Question 20 is 3 marks)".replace("\nThere are\n", "\nThere are\n"), fs(ans),
-          ms(("P1", f"for process to find a probability of 2 different colours, eg {pr(0, 1)} or {pr(1, 0)} or {pr(0, 2)} or {pr(2, 0)} or {pr(1, 2)} or {pr(2, 1)}", "May see fraction with denominator " + str(T*(T - 1))), ("P1", f"for a complete process, eg {six}"), ("A1", f"for {fs(ans)} oe", f"Accept equivalent fraction, decimal ({dec(float(ans), 4)}…) or percentage form"),
-             ("OR P1", "for process to find a probability of 2 of the same colour, eg " + f"{cn[0]}/{T} × {cn[0]-1}/{T-1}"), ("OR P1", "for a complete process, eg 1 − (" + sm + ")"), ("SC B1", f"for an answer of {fs(rep)} (replacement)")),
-          [f"Items are not replaced: second denominator is {T - 1}", f"P(same colour) = {sm} = {fs(same)}", f"P(different) = 1 − {fs(same)} = {fs(ans)}"], ["Using the same denominator for both picks (replacement)", "Using only three of the six ways of getting different colours", "Adding instead of multiplying the probabilities along a branch"]))
+        out.append(sh("new colours and counts", f"{intro}\nThere are\n{cn[0]} {cols[0]}\n{cn[1]} {cols[1]}\nand {cn[2]} {cols[2]}\n{take}\n\nWork out the probability that the two {'sweets are of different flavours' if 'sweets' in intro else 'are of different colours'}.\n\n(Total for Question 20 is 3 marks)".replace("\nThere are\n", "\nThere are\n"), fs(ans),
+          ms(("P1", f"for process to find a probability of 2 different {kind}, eg {pr(0, 1)} or {pr(1, 0)} or {pr(0, 2)} or {pr(2, 0)} or {pr(1, 2)} or {pr(2, 1)}", "May see fraction with denominator " + str(T*(T - 1))), ("P1", f"for a complete process, eg {six}"), ("A1", f"for {fs(ans)} oe", f"Accept equivalent fraction, decimal ({dec(float(ans), 4)}…) or percentage form"),
+             ("OR P1", f"for process to find a probability of 2 of the same {kind1}, eg " + f"{cn[0]}/{T} × {cn[0]-1}/{T-1}"), ("OR P1", "for a complete process, eg 1 − (" + sm + ")"), ("SC B1", f"for an answer of {fs(rep)} (replacement)")),
+          [f"Items are not replaced: second denominator is {T - 1}", f"P(same {kind1}) = {sm} = {fs(same)}", f"P(different) = 1 − {fs(same)} = {fs(ans)}"], ["Using the same denominator for both picks (replacement)", "Using only three of the six ways of getting different colours", "Adding instead of multiplying the probabilities along a branch"]))
         out[-1]["mark_scheme"] = [r for r in out[-1]["mark_scheme"] if not r["mark"].startswith("OR")]
-        out[-1]["mark_scheme"][1]["accept"].append("OR: P1 for process to find a probability of 2 of the same colour, eg " + f"{cn[0]}/{T} × {cn[0]-1}/{T-1}, then P1 for a complete process, eg 1 − ({sm})")
+        out[-1]["mark_scheme"][1]["accept"].append(f"OR: P1 for process to find a probability of 2 of the same {kind1}, eg " + f"{cn[0]}/{T} × {cn[0]-1}/{T-1}, then P1 for a complete process, eg 1 − ({sm})")
     return out
 U["Q20_U01"] = dict(type="probability (without replacement, different colours)", method="1 − P(same) or all six ways.", profile={"answer": "fraction, denominator from n(n−1)"}, gen=q20, orig="62/110")
 

@@ -59,9 +59,9 @@ U["Q14_U01"] = dict(type="algebra (recurring decimal to fraction proof)", method
 
 # Q15 capture-recapture
 def q15_params():
-    return ((("Faiza", "rabbits", "a park", "the park", "Monday", "Tuesday"), 24, 50, 15, "Albie", "rabbits", "a wood", 61, 47, 52),
-            (("Priya", "fish", "a lake", "the lake", "Wednesday", "Thursday"), 45, 60, 18, "Callum", "fish", "a pond", 70, 62, 51),
-            (("Jada", "deer", "a forest", "the forest", "Saturday", "Sunday"), 28, 45, 9, "Eve", "deer", "a nature reserve", 48, 36, 60))
+    return ((("Faiza", "rabbits", "a park", "the park", "Monday", "Tuesday"), 24, 50, 15, "Rohan", "rabbits", "the wood", 61, 47, 52),
+            (("Priya", "fish", "a lake", "the lake", "Wednesday", "Thursday"), 45, 60, 18, "Callum", "fish", "the pond", 70, 62, 51),
+            (("Jada", "deer", "a forest", "the forest", "Saturday", "Sunday"), 28, 45, 9, "Eve", "deer", "the nature reserve", 48, 36, 60))
 def q15a():
     out = []
     for (who, an, place, the, d1, d2), m1, s2, m2, who2, an2, pl2, s_, t_, e_ in q15_params():
@@ -76,18 +76,19 @@ def q15a():
 def q15b():
     out = []
     for k, (_, m1, s2, m2, who2, an2, pl2, s_, t_, e_) in enumerate(q15_params()):
+        he, He, his = ("she", "She", "her") if who2 == "Eve" else ("he", "He", "his")
         if k < 2:
             assert e_ < s_ and t_ < s_ and e_ != 50
             ans = f"The estimate ({e_}) is less than the number caught ({s_}), so the population must be at least {s_}"
-            ex = f"the sample size cannot be greater than the population or the population is greater than the sample size or there are more than {e_} {an2} or he catches {s_} {an2}"
+            ex = f"the sample size cannot be greater than the population or the population is greater than the sample size or there are more than {e_} {an2} or {he} catches {s_} {an2}"
             q = f"{who2} is studying the population of {an2} in {pl2}.\nOne day, he catches {s_} {an2} and finds that {t_} of these {an2} are marked with a tag.\n{who2} estimates there are {e_} {an2} in {pl2.split(' ', 1)[1] if False else 'it'}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
-            q = f"{who2} is studying the population of {an2} in {pl2}.\nOne day, he catches {s_} {an2} and finds that {t_} of these {an2} are marked with a tag. (There can be no more tagged {an2} in the sample than the sample itself holds.)\n{who2} estimates that there are {e_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
+            q = f"{who2} is studying the population of {an2} in {pl2}.\nOne day, {he} catches {s_} {an2} and finds that {t_} of these {an2} are marked with a tag. (There can be no more tagged {an2} in the sample than the sample itself holds.)\n{who2} estimates that there are {e_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
         else:
             tagged_first = 60; s2_, t2_, e2_ = s_, t_, 55
             assert e2_ < tagged_first
             ans = f"The estimate ({e2_}) is less than the {tagged_first} {an2} already tagged, so the population must be more than {tagged_first}"
             ex = f"the population must be at least {tagged_first} because {tagged_first} are already tagged or the population is greater than {tagged_first} or the estimate is smaller than the number tagged"
-            q = f"{who2} is studying the population of {an2} in {pl2}.\nHe tags {tagged_first} {an2} and releases them back into {pl2}. Later he catches {s2_} {an2} and finds that {t2_} of these {an2} are marked with a tag.\n{who2} estimates that there are {e2_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
+            q = f"{who2} is studying the population of {an2} in {pl2}.\n{He} tags {tagged_first} {an2} and releases them back into {pl2}. Later {he} catches {s2_} {an2} and finds that {t2_} of these {an2} are marked with a tag.\n{who2} estimates that there are {e2_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
         out.append(sh("new context and numbers" if k < 2 else "different reason (fewer than the number tagged)", q, ans,
           ms(("C1", "for a suitable explanation. Acceptable: " + ex, "Not acceptable: the sample size is too small, some of the tags could fall off, he has underestimated")),
           ["Compare the estimate with the numbers known to be in the population"], ["Saying the sample is too small", "Saying tags could fall off", "Just saying the estimate is an underestimate"]))
@@ -183,7 +184,7 @@ U["Q18_U01"] = dict(type="geometry (area of a triangle, ½ab sin C)", method="Ar
 # Q19 quadratic with a > 1
 def q19():
     out = []
-    for (p, q, r, s) in ((2, 5, 3, -2), (3, 4, 4, -3), (4, 3, 2, -1)):
+    for (p, q, r, s) in ((2, 5, 5, -3), (3, 4, 4, -3), (4, 3, 2, -1)):
         a = p*r; b = p*s + q*r; c = q*s
         x = sp.symbols("x"); assert sp.expand((p*x + q)*(r*x + s)) == a*x**2 + b*x + c
         r1 = F(-q, p); r2 = F(-s, r)
@@ -228,30 +229,37 @@ def q21_data(k):
     x1, x2 = ((6, 24), (4, 13), (1, 4))[k]
     y1 = round(float(V(T) + g*(x1 - T)), 1); y2 = round(float(V(T) + g*(x2 - T)), 1)
     grad = F(str(y2)) - F(str(y1)); grad = grad / (x2 - x1)
-    pts = [(t, float(V(t))) for t in range(0, tmax + 1, max(1, tmax // 5))]
+    st = max(1, tmax // 5); dl = F(st, 2) if st > 1 else F(1, 2)
+    if k == 1: dl = F(1)
+    tt = sorted(set([F(t) for t in range(0, tmax + 1, st)] + [T - dl, T + dl]))
+    pts = [(float(t) if t.denominator != 1 else int(t), float(V(t))) for t in tt]
     assert abs(float(grad - g)) < 0.05
-    return V, g, x1, y1, x2, y2, grad, pts
+    ca, cb = float(T - dl), float(T + dl); ya, yb = round(float(V(T - dl)), 1), round(float(V(T + dl)), 1)
+    chord = (yb - ya) / (cb - ca); w = 0.1
+    while abs(chord - float(grad)) > w - 0.02: w += 0.1
+    assert float(g) > float(grad) - w and float(g) < float(grad) + w and w < 0.35
+    return V, g, x1, y1, x2, y2, grad, pts, (ca, ya, cb, yb, chord, round(float(grad) - w, 2), round(float(grad) + w, 2))
 def q21a():
     out = []
     for k in range(3):
-        p, T, tmax, yu, xu, _, _, stem, rep = Q21[k]; V, g, x1, y1, x2, y2, grad, pts = q21_data(k)
-        gr = float(grad); r2 = f"{gr:.2f}"; assert round(gr, 2) != gr and r2 != "1.06" and not r2.endswith("0")
+        p, T, tmax, yu, xu, _, _, stem, rep = Q21[k]; V, g, x1, y1, x2, y2, grad, pts, ch = q21_data(k)
+        gr = float(grad); ca, ya, cb, yb, chord, lo, hi = ch; tcm = lambda v: f"{v:g}"; r2 = f"{gr:.2f}"; assert round(gr, 2) != gr and r2 != "1.06" and not r2.endswith("0")
         tbl = ", ".join(f"({t}, {dec(v, 1)})" for t, v in pts)
         tm = f"{float(T):g}"
-        out.append(sh(f"new context ({['filling container', 'cyclist', 'bacteria'][k]})", f"{stem}\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points {tbl}.\nThe tangent to the curve at t = {tm} has been drawn. It passes through the points ({x1}, {dec(y1, 1)}) and ({x2}, {dec(y2, 1)}).\n\n(a) Calculate an estimate for the gradient of the graph when t = {tm}\nYou must show how you get your answer.\n\n(3)", r2,
-          ms(("M1", f"for the tangent drawn at t = {tm} used (the line through ({x1}, {dec(y1, 1)}) and ({x2}, {dec(y2, 1)}))", "No tangent at the correct point scores zero marks"),
-             ("M1", f"for a complete method to find the gradient, eg change in y over change in x, ({dec(y2, 1)} {M} {n(dec(y1, 1))}) ÷ ({x2} {M} {x1})", "Answer of the value of the curve divided by t oe scores no marks"),
-             ("A1", f"for answer in the range {gr - 0.1:.1f} to {gr + 0.1:.1f}", "Accept answers in the form a/b where a and b are numbers")),
-          [f"Use the tangent at t = {tm}", f"Gradient = change in {yu} ÷ change in {xu} = ({dec(y2, 1)} {M} {n(dec(y1, 1))}) ÷ ({x2} {M} {x1})", f"= {r2}"],
-          [f"Dividing the value of the graph at t = {tm} by {tm}", "Using the chord between two points on the curve instead of the tangent", "Using the wrong scale on the axes"]))
+        out.append(sh(f"new context ({['filling container', 'cyclist', 'bacteria'][k]})", f"{stem}\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points {tbl}.\n\n(a) Calculate an estimate for the gradient of the graph when t = {tm}\nYou must show how you get your answer.\n\n(3)", r2,
+          ms(("M1", f"for a method to estimate the gradient at t = {tm}: a tangent drawn at t = {tm}, or a chord of the curve between points either side of t = {tm}, eg from ({tcm(ca)}, {dec(ya, 1)}) to ({tcm(cb)}, {dec(yb, 1)})", "No marks if the estimate is not at t = " + tm),
+             ("M1", f"for a complete method to find the gradient, eg change in y over change in x, e.g. ({dec(yb, 1)} {M} {n(dec(ya, 1))}) ÷ ({tcm(cb)} {M} {tcm(ca)}) (= {chord:.2f}) or from a tangent drawn on the graph", "Answer of the value of the curve divided by t oe scores no marks"),
+             ("A1", f"for answer in the range {lo:.2f} to {hi:.2f}", "Accept answers in the form a/b where a and b are numbers")),
+          [f"Draw the tangent at t = {tm} (or use the chord from t = {tcm(ca)} to t = {tcm(cb)})", f"Gradient = change in {yu} ÷ change in {xu} = ({dec(yb, 1)} {M} {n(dec(ya, 1))}) ÷ ({tcm(cb)} {M} {tcm(ca)}) = {chord:.2f}", f"A tangent gives about {r2}; accept {lo:.2f} to {hi:.2f}"],
+          [f"Dividing the value of the graph at t = {tm} by {tm}", "Using a chord that does not have t = " + tm + " between its end points", "Using the wrong scale on the axes"]))
     return out
 def q21b():
     out = []
     for k in range(3):
         p, T, tmax, yu, xu, _, _, stem, rep = Q21[k]
-        V, g, x1, y1, x2, y2, grad, pts = q21_data(k); gr2 = f"{float(grad):.2f}"
+        V, g, x1, y1, x2, y2, grad, pts, _ch = q21_data(k); gr2 = f"{float(grad):.2f}"
         tbl = ", ".join(f"({t}, {dec(v, 1)})" for t, v in pts)
-        out.append(sh(f"new context ({['filling container', 'cyclist', 'bacteria'][k]})", f"{stem}\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points {tbl}.\nThe gradient of the graph at t = {float(T):g} was estimated, using the tangent through ({x1}, {dec(y1, 1)}) and ({x2}, {dec(y2, 1)}), to be {gr2}\n\n(b) Describe fully what the gradient of {gr2} at t = {float(T):g} represents.\n\n(1)", rep[0].upper() + rep[1:],
+        out.append(sh(f"new context ({['filling container', 'cyclist', 'bacteria'][k]})", f"{stem}\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points {tbl}.\nThe gradient of the graph at t = {float(T):g} was estimated to be {gr2}\n\n(b) Describe fully what the gradient of {gr2} at t = {float(T):g} represents.\n\n(1)", rep[0].upper() + rep[1:],
           ms(("C1", f"for a suitable explanation, eg {rep}", "If units are given they must be correct")),
           ["The gradient is the change in the quantity on the y-axis per unit of the quantity on the x-axis", "Name the quantity, its units and the point in time"],
           ["Only saying that it is the gradient or the steepness", "Not giving units or the time", "Saying it is the total amount at that time"]))
@@ -279,13 +287,13 @@ U["Q22_U01"] = dict(type="algebra (inverse of a composite function)", method="Fo
 # Q23 bounds on speed
 def q23():
     out = []
-    for d, mi, se, ctx in ((13.2, 48, 30, "A race"), (8.7, 48, 24, "A fun run"), (19.8, 49, 18, "A cycle race")):
+    for d, mi, se, ctx in ((5.6, 41, 18, "A race"), (7.3, 44, 24, "A fun run"), (5.2, 10, 18, "A cycle race")):
         T = mi*60 + se
         D_ub, D_lb = F(str(d)) + F(1, 20), F(str(d)) - F(1, 20)
         T_ub, T_lb = F(T) + F(1, 2), F(T) - F(1, 2)
         ub = D_ub / (T_lb / 3600); lb = D_lb / (T_ub / 3600)
-        a = float(f"{float(ub):.2g}"); bb = float(f"{float(lb):.2g}")
-        assert a == bb and a != 20 and float(ub) != float(lb)
+        a = float(f"{float(ub):.1g}"); bb = float(f"{float(lb):.1g}")
+        assert a == bb and a != 20 and float(f"{float(ub):.2g}") != float(f"{float(lb):.2g}") and float(lb) < a * 1.5 and float(ub) != float(lb)
         who = {"A race": "Sam runs the race", "A fun run": "Kai runs the fun run", "A cycle race": "Leah cycles in the race"}[ctx]
         what = {"A race": "race", "A fun run": "fun run", "A cycle race": "race"}[ctx]
         verb = "average speed in this " + what
@@ -296,11 +304,11 @@ def q23():
              ("P1", f"(dep on B1) for a correct bound for time in hours, eg {float(T_lb)/3600:.4f}… or {float(T_ub)/3600:.4f}…, or a correct process to find one bound for speed in km per minute or km per second", "Bound rounded or truncated to 4 dp"),
              ("P1", f"(dep on P1) for correct process to find one bound for speed in km per hour, eg [UB of V] = {float(D_ub):g} ÷ {float(T_lb)/3600:.4f}… or [LB of V] = {float(D_lb):g} ÷ {float(T_ub)/3600:.4f}…", "Time used in hours"),
              ("A1", f"for both correct bounds from correct working, {float(ub):.3f} and {float(lb):.3f}", "Figures rounded or truncated to 3 sf or better"),
-             ("C1", f"for {a:g} correct to 2 significant figures as both bounds agree")),
-          [f"Upper bound for distance = {float(D_ub):g} km, lower bound = {float(D_lb):g} km", f"Time = {T} seconds, so the bounds are {T - 0.5:g} s and {T + 0.5:g} s", f"Upper bound for V = {float(D_ub):g} ÷ ({T - 0.5:g}/3600) = {float(ub):.3f}", f"Lower bound for V = {float(D_lb):g} ÷ ({T + 0.5:g}/3600) = {float(lb):.3f}", f"Both bounds round to {a:g} to 2 significant figures, so V = {a:g}"],
-          ["Not converting seconds to hours", "Using the wrong bounds for time (lower bound of time gives the upper bound of speed)", "Using bounds of 0.5 km or 5 seconds", "Not giving a reason (both bounds agree to 2 s.f.)"]))
+             ("C1", f"for {a:g} correct to 1 significant figure as both bounds agree to 1 significant figure (they do not agree to 2 significant figures: {float(ub):.2g} and {float(lb):.2g})")),
+          [f"Upper bound for distance = {float(D_ub):g} km, lower bound = {float(D_lb):g} km", f"Time = {T} seconds, so the bounds are {T - 0.5:g} s and {T + 0.5:g} s", f"Upper bound for V = {float(D_ub):g} ÷ ({T - 0.5:g}/3600) = {float(ub):.3f}", f"Lower bound for V = {float(D_lb):g} ÷ ({T + 0.5:g}/3600) = {float(lb):.3f}", f"Both bounds round to {a:g} to 1 significant figure (but {float(ub):.2g} and {float(lb):.2g} to 2 significant figures), so V = {a:g} to 1 significant figure"],
+          ["Not converting seconds to hours", "Using the wrong bounds for time (lower bound of time gives the upper bound of speed)", "Using bounds of 0.5 km or 5 seconds", "Not giving a reason (both bounds agree to 1 s.f. only)"]))
     return out
-U["Q23_U01"] = dict(type="number (bounds in a speed calculation)", method="Upper and lower bounds of distance and time (in hours), then both speed bounds, round to the accuracy at which they agree.", profile={"givens": "1 d.p. distance, minutes and seconds", "working": "decimals", "answer": "2 s.f.", "negatives": False, "rounding": "2 s.f."}, gen=q23, orig="20")
+U["Q23_U01"] = dict(type="number (bounds in a speed calculation)", method="Upper and lower bounds of distance and time (in hours), then both speed bounds, round to the accuracy at which they agree.", profile={"givens": "1 d.p. distance, minutes and seconds", "working": "decimals", "answer": "1 s.f.", "negatives": False, "rounding": "1 s.f."}, gen=q23, orig="20")
 
 # Q24 tangent to a circle
 def q24():

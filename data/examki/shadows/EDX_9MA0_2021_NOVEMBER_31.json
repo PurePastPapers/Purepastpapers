@@ -1331,7 +1331,7 @@
    {
     "variation": "new month, station and coding",
     "command_word": "Find",
-    "question_text": "Stav is studying the large data set for July 2015\n\nHe codes the variable Daily Mean Pressure, x, using the formula y = x − 1000\n\nThe data for all 31 days from Heathrow are summarised by\n\nΣy = 415    Σy² = 7080\n\n(b) Find the mean Daily Mean Pressure for these 31 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 31 days.\n\n(3)",
+    "question_text": "Stav is studying some weather data for a weather station\n\nHe codes the variable Daily Mean Pressure, x, using the formula y = x − 1000\n\nThe data for 31 days are summarised by\n\nΣy = 415    Σy² = 7080\n\n(b) Find the mean Daily Mean Pressure for these 31 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 31 days.\n\n(3)",
     "figures": [],
     "answer": "(b) 1013 hPa; (c) 7.01 hPa",
     "mark_scheme": [
@@ -1391,13 +1391,13 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new month, station and coding",
     "command_word": "Find",
-    "question_text": "Maya is studying the large data set for June 2015\n\nShe codes the variable Daily Mean Pressure, x, using the formula y = x − 1005\n\nThe data for all 30 days from Leeming are summarised by\n\nΣy = 196    Σy² = 2950\n\n(b) Find the mean Daily Mean Pressure for these 30 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 30 days.\n\n(3)",
+    "question_text": "Maya is studying some weather data for a weather station\n\nShe codes the variable Daily Mean Pressure, x, using the formula y = x − 1005\n\nThe data for 30 days are summarised by\n\nΣy = 196    Σy² = 2950\n\n(b) Find the mean Daily Mean Pressure for these 30 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 30 days.\n\n(3)",
     "figures": [],
     "answer": "(b) 1012 hPa; (c) 7.46 hPa",
     "mark_scheme": [
@@ -1463,7 +1463,7 @@
    {
     "variation": "new month, station and coding",
     "command_word": "Find",
-    "question_text": "Omar is studying the large data set for October 2015\n\nHe codes the variable Daily Mean Pressure, x, using the formula y = x − 990\n\nThe data for all 31 days from Hurn are summarised by\n\nΣy = 600    Σy² = 13600\n\n(b) Find the mean Daily Mean Pressure for these 31 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 31 days.\n\n(3)",
+    "question_text": "Omar is studying some weather data for a weather station\n\nHe codes the variable Daily Mean Pressure, x, using the formula y = x − 990\n\nThe data for 31 days are summarised by\n\nΣy = 600    Σy² = 13600\n\n(b) Find the mean Daily Mean Pressure for these 31 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 31 days.\n\n(3)",
     "figures": [],
     "answer": "(b) 1009 hPa; (c) 8.01 hPa",
     "mark_scheme": [
@@ -1523,7 +1523,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -1553,13 +1553,13 @@
    {
     "variation": "low pressure region",
     "command_word": "Place",
-    "question_text": "Stav is studying the large data set for July 2015\n\nThe mean Daily Mean Pressure for these data was 1013 hPa and the standard deviation was 7.01 hPa.\n\nStav knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for 3 locations from the large data set on 14/07/2015\n\nLocation   Heathrow   Hurn   Leuchars\nDaily Mean Pressure   1002   1002   1001\nCardinal Wind Direction\n\nThe Cardinal Wind Directions for these 3 locations on 14/07/2015 were, in random order,\n\nSW   E   W\n\nYou may assume that these 3 locations were under a single region of pressure.\n\n(d) Using your knowledge of the large data set, place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
+    "question_text": "Stav is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1013 hPa and the standard deviation was 7.01 hPa.\n\nStav knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   C   A   B\nDaily Mean Pressure   1002   1001   1002\nCardinal Wind Direction\n\nStation A is north of station B, which is north of station C\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
     "figures": [],
-    "answer": "Heathrow SW, Hurn W, Leuchars E (low pressure, so anticlockwise)",
+    "answer": "C W, A E, B SW (low pressure, so anticlockwise)",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "At least one of these reasons clearly stated: low pressure (readings are below the mean) so winds circulate anticlockwise; the locations from north to south are Leuchars, Heathrow, Hurn",
+      "criterion": "At least one of these reasons clearly stated: low pressure (readings are below the mean) so winds circulate anticlockwise; the locations from north to south are A, B, C",
       "accept": [
        "Need 'low pressure' and 'anticlockwise' to score on the first line",
        "Contradictory statements B0, eg a correct north to south list but 'clockwise'"
@@ -1567,7 +1567,7 @@
      },
      {
       "mark": "B1",
-      "criterion": "The three correct directions (in the table or stated): SW at Heathrow, W at Hurn, E at Leuchars",
+      "criterion": "The three correct directions (in the table or stated): W at C, E at A, SW at B",
       "accept": [
        "Independent of the first B1; if the table and the text differ, the table is marked",
        "Cardinal Wind Direction is the direction the wind blows from"
@@ -1577,37 +1577,37 @@
     "method_steps": [
      "Readings of 1001, 1002, 1002 hPa are below the mean 1013 hPa by more than 1 standard deviation (7.01): low pressure",
      "Anticlockwise circulation: the wind blows westwards north of the centre (from the east) and eastwards south of it (from the west)",
-     "From north to south: Leuchars, Heathrow, Hurn; the remaining direction SW goes to Heathrow",
-     "Leuchars E, Heathrow SW, Hurn W"
+     "From north to south: A, B, C; the remaining direction SW goes to B",
+     "A E, B SW, C W"
     ],
     "common_errors": [
      "Giving the direction the wind blows towards rather than from (examiner report)",
      "Using the wrong circulation for the type of pressure",
-     "Not knowing the north to south order of the stations"
+     "Mixing up the north to south order of the stations"
     ],
     "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S1",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03d",
-     "code_result": "Heathrow SW, Hurn W, Leuchars E (low pressure, so anticlockwise)",
+     "code_result": "C W, A E, B SW (low pressure, so anticlockwise)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "high pressure region (new stations)",
     "command_word": "Place",
-    "question_text": "Maya is studying the large data set for June 2015\n\nThe mean Daily Mean Pressure for these data was 1012 hPa and the standard deviation was 7.46 hPa.\n\nMaya knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for 3 locations from the large data set on 21/06/2015\n\nLocation   Camborne   Heathrow   Leeming\nDaily Mean Pressure   1021   1022   1022\nCardinal Wind Direction\n\nThe Cardinal Wind Directions for these 3 locations on 21/06/2015 were, in random order,\n\nE   W   NE\n\nYou may assume that these 3 locations were under a single region of pressure.\n\n(d) Using your knowledge of the large data set, place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
+    "question_text": "Maya is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1012 hPa and the standard deviation was 7.46 hPa.\n\nMaya knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   R   P   Q\nDaily Mean Pressure   1021   1022   1022\nCardinal Wind Direction\n\nStation P is north of station Q, which is north of station R\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nE   W   NE\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
     "figures": [],
-    "answer": "Camborne E, Heathrow NE, Leeming W (high pressure, so clockwise)",
+    "answer": "R E, P W, Q NE (high pressure, so clockwise)",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "At least one of these reasons clearly stated: high pressure (readings are above the mean) so winds circulate clockwise; the locations from north to south are Leeming, Heathrow, Camborne",
+      "criterion": "At least one of these reasons clearly stated: high pressure (readings are above the mean) so winds circulate clockwise; the locations from north to south are P, Q, R",
       "accept": [
        "Need 'high pressure' and 'clockwise' to score on the first line",
        "Contradictory statements B0, eg a correct north to south list but 'anticlockwise'"
@@ -1615,7 +1615,7 @@
      },
      {
       "mark": "B1",
-      "criterion": "The three correct directions (in the table or stated): E at Camborne, NE at Heathrow, W at Leeming",
+      "criterion": "The three correct directions (in the table or stated): E at R, W at P, NE at Q",
       "accept": [
        "Independent of the first B1; if the table and the text differ, the table is marked",
        "Cardinal Wind Direction is the direction the wind blows from"
@@ -1625,37 +1625,37 @@
     "method_steps": [
      "Readings of 1022, 1022, 1021 hPa are above the mean 1012 hPa by more than 1 standard deviation (7.46): high pressure",
      "Clockwise circulation: the wind blows eastwards north of the centre (from the west) and westwards south of it (from the east)",
-     "From north to south: Leeming, Heathrow, Camborne; the remaining direction NE goes to Heathrow",
-     "Leeming W, Heathrow NE, Camborne E"
+     "From north to south: P, Q, R; the remaining direction NE goes to Q",
+     "P W, Q NE, R E"
     ],
     "common_errors": [
      "Giving the direction the wind blows towards rather than from (examiner report)",
      "Using the wrong circulation for the type of pressure",
-     "Not knowing the north to south order of the stations"
+     "Mixing up the north to south order of the stations"
     ],
     "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S2",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03d",
-     "code_result": "Camborne E, Heathrow NE, Leeming W (high pressure, so clockwise)",
+     "code_result": "R E, P W, Q NE (high pressure, so clockwise)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "low pressure region",
     "command_word": "Place",
-    "question_text": "Omar is studying the large data set for October 2015\n\nThe mean Daily Mean Pressure for these data was 1009 hPa and the standard deviation was 8.01 hPa.\n\nOmar knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for 3 locations from the large data set on 09/10/2015\n\nLocation   Camborne   Hurn   Leeming\nDaily Mean Pressure   994   995   994\nCardinal Wind Direction\n\nThe Cardinal Wind Directions for these 3 locations on 09/10/2015 were, in random order,\n\nSW   E   W\n\nYou may assume that these 3 locations were under a single region of pressure.\n\n(d) Using your knowledge of the large data set, place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
+    "question_text": "Omar is studying some weather data for three weather stations\n\nThe mean Daily Mean Pressure for these data was 1009 hPa and the standard deviation was 8.01 hPa.\n\nOmar knows that, in the UK, winds circulate\n• in a clockwise direction around a region of high pressure\n• in an anticlockwise direction around a region of low pressure\n\nThe table gives the Daily Mean Pressure for the 3 weather stations on one day\n\nWeather station   Z   X   Y\nDaily Mean Pressure   994   994   995\nCardinal Wind Direction\n\nStation X is north of station Y, which is north of station Z\n\nThe Cardinal Wind Directions for these 3 stations on that day were, in random order,\n\nSW   E   W\n\nYou may assume that these 3 stations were under a single region of pressure.\n\n(d) Place each of these Cardinal Wind Directions in the correct location in the table.\n\nGive a reason for your answer.\n\n(2)",
     "figures": [],
-    "answer": "Camborne W, Hurn SW, Leeming E (low pressure, so anticlockwise)",
+    "answer": "Z W, X E, Y SW (low pressure, so anticlockwise)",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "At least one of these reasons clearly stated: low pressure (readings are below the mean) so winds circulate anticlockwise; the locations from north to south are Leeming, Hurn, Camborne",
+      "criterion": "At least one of these reasons clearly stated: low pressure (readings are below the mean) so winds circulate anticlockwise; the locations from north to south are X, Y, Z",
       "accept": [
        "Need 'low pressure' and 'anticlockwise' to score on the first line",
        "Contradictory statements B0, eg a correct north to south list but 'clockwise'"
@@ -1663,7 +1663,7 @@
      },
      {
       "mark": "B1",
-      "criterion": "The three correct directions (in the table or stated): W at Camborne, SW at Hurn, E at Leeming",
+      "criterion": "The three correct directions (in the table or stated): W at Z, E at X, SW at Y",
       "accept": [
        "Independent of the first B1; if the table and the text differ, the table is marked",
        "Cardinal Wind Direction is the direction the wind blows from"
@@ -1673,25 +1673,25 @@
     "method_steps": [
      "Readings of 994, 995, 994 hPa are below the mean 1009 hPa by more than 1 standard deviation (8.01): low pressure",
      "Anticlockwise circulation: the wind blows westwards north of the centre (from the east) and eastwards south of it (from the west)",
-     "From north to south: Leeming, Hurn, Camborne; the remaining direction SW goes to Hurn",
-     "Leeming E, Hurn SW, Camborne W"
+     "From north to south: X, Y, Z; the remaining direction SW goes to Y",
+     "X E, Y SW, Z W"
     ],
     "common_errors": [
      "Giving the direction the wind blows towards rather than from (examiner report)",
      "Using the wrong circulation for the type of pressure",
-     "Not knowing the north to south order of the stations"
+     "Mixing up the north to south order of the stations"
     ],
     "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S3",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q03d",
-     "code_result": "Camborne W, Hurn SW, Leeming E (low pressure, so anticlockwise)",
+     "code_result": "Z W, X E, Y SW (low pressure, so anticlockwise)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2320,125 +2320,125 @@
    {
     "variation": "new context and values",
     "command_word": "Find",
-    "question_text": "The heights of males from a country are normally distributed with\n• a mean of 178.0 cm\n• a standard deviation of 7.0 cm\n\n(b) Find the proportion of males with heights between 160 cm and 188 cm\n\n(1)\n\nA person is chosen at random from those males with heights between 160 cm and 188 cm\n\n(c) Find the probability that the height is more than 170 cm\n\n(4)",
+    "question_text": "The heights of males from a country are normally distributed with\n• a mean of 177.4 cm\n• a standard deviation of 6.8 cm\n\n(b) Find the proportion of males with heights between 160 cm and 187 cm\n\n(1)\n\nA person is chosen at random from those males with heights between 160 cm and 187 cm\n\n(c) Find the probability that the height is more than 170 cm\n\n(4)",
     "figures": [],
-    "answer": "(b) 0.918; (c) 0.868",
+    "answer": "(b) 0.916; (c) 0.855",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "(b) awrt 0.918",
+      "criterion": "(b) awrt 0.916",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(c) Interprets as the conditional probability P(H > 170 | 160 < H < 188)",
+      "criterion": "(c) Interprets as the conditional probability P(H > 170 | 160 < H < 187)",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Correct ratio of expressions: P(170 < H < 188)/P(160 < H < 188) (can ft their (b) on the denominator)",
+      "criterion": "Correct ratio of expressions: P(170 < H < 187)/P(160 < H < 187) (can ft their (b) on the denominator)",
       "accept": []
      },
      {
       "mark": "A1ft",
-      "criterion": "Correct ratio of probabilities: 0.7969/0.9184 (can ft their (b) to 3 s.f.)",
+      "criterion": "Correct ratio of probabilities: 0.7827/0.9157 (can ft their (b) to 3 s.f.)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "awrt 0.868",
+      "criterion": "awrt 0.855",
       "accept": []
      }
     ],
     "method_steps": [
-     "(b) P(160 < H < 188) = 0.91837",
-     "(c) P(H > 170 | 160 < H < 188) = P(170 < H < 188)/P(160 < H < 188)",
-     "= 0.79689/0.91837 = 0.86772"
+     "(b) P(160 < H < 187) = 0.91574",
+     "(c) P(H > 170 | 160 < H < 187) = P(170 < H < 187)/P(160 < H < 187)",
+     "= 0.78274/0.91574 = 0.85477"
     ],
     "common_errors": [
-     "Giving P(H > 170) = 0.873 without conditioning",
+     "Giving P(H > 170) = 0.862 without conditioning",
      "Dividing by P(H > 170) or by 1 rather than by the answer to (b)",
-     "Using P(170 < H < 188) alone (the numerator)"
+     "Using P(170 < H < 187) alone (the numerator)"
     ],
     "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S1",
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
-     "code_result": "(b) 0.918; (c) 0.868",
+     "code_result": "(b) 0.916; (c) 0.855",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context and values",
     "command_word": "Find",
-    "question_text": "The heights of adult females from a country are normally distributed with\n• a mean of 164.2 cm\n• a standard deviation of 5.8 cm\n\n(b) Find the proportion of females with heights between 150 cm and 172 cm\n\n(1)\n\nA person is chosen at random from those females with heights between 150 cm and 172 cm\n\n(c) Find the probability that the height is more than 158 cm\n\n(4)",
+    "question_text": "The heights of adult females from a country are normally distributed with\n• a mean of 158.7 cm\n• a standard deviation of 5.9 cm\n\n(b) Find the proportion of females with heights between 145 cm and 166 cm\n\n(1)\n\nA person is chosen at random from those females with heights between 145 cm and 166 cm\n\n(c) Find the probability that the height is more than 154 cm\n\n(4)",
     "figures": [],
-    "answer": "(b) 0.903; (c) 0.850",
+    "answer": "(b) 0.882; (c) 0.770",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "(b) awrt 0.903",
+      "criterion": "(b) awrt 0.882",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "(c) Interprets as the conditional probability P(H > 158 | 150 < H < 172)",
+      "criterion": "(c) Interprets as the conditional probability P(H > 154 | 145 < H < 166)",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Correct ratio of expressions: P(158 < H < 172)/P(150 < H < 172) (can ft their (b) on the denominator)",
+      "criterion": "Correct ratio of expressions: P(154 < H < 166)/P(145 < H < 166) (can ft their (b) on the denominator)",
       "accept": []
      },
      {
       "mark": "A1ft",
-      "criterion": "Correct ratio of probabilities: 0.7681/0.9035 (can ft their (b) to 3 s.f.)",
+      "criterion": "Correct ratio of probabilities: 0.6792/0.8819 (can ft their (b) to 3 s.f.)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "awrt 0.850",
+      "criterion": "awrt 0.770",
       "accept": []
      }
     ],
     "method_steps": [
-     "(b) P(150 < H < 172) = 0.90348",
-     "(c) P(H > 158 | 150 < H < 172) = P(158 < H < 172)/P(150 < H < 172)",
-     "= 0.76812/0.90348 = 0.85017"
+     "(b) P(145 < H < 166) = 0.88189",
+     "(c) P(H > 154 | 145 < H < 166) = P(154 < H < 166)/P(145 < H < 166)",
+     "= 0.67917/0.88189 = 0.77013"
     ],
     "common_errors": [
-     "Giving P(H > 158) = 0.857 without conditioning",
-     "Dividing by P(H > 158) or by 1 rather than by the answer to (b)",
-     "Using P(158 < H < 172) alone (the numerator)"
+     "Giving P(H > 154) = 0.787 without conditioning",
+     "Dividing by P(H > 154) or by 1 rather than by the answer to (b)",
+     "Using P(154 < H < 166) alone (the numerator)"
     ],
     "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S2",
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
-     "code_result": "(b) 0.903; (c) 0.850",
+     "code_result": "(b) 0.882; (c) 0.770",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context and values",
     "command_word": "Find",
-    "question_text": "The heights of boys aged 16 in a region are normally distributed with\n• a mean of 172.4 cm\n• a standard deviation of 6.6 cm\n\n(b) Find the proportion of boys aged 16 with heights between 156 cm and 181 cm\n\n(1)\n\nA person is chosen at random from those boys aged 16 with heights between 156 cm and 181 cm\n\n(c) Find the probability that the height is more than 166 cm\n\n(4)",
+    "question_text": "The heights of males from a different country are normally distributed with\n• a mean of 172.3 cm\n• a standard deviation of 6.4 cm\n\n(b) Find the proportion of males with heights between 156 cm and 181 cm\n\n(1)\n\nA person is chosen at random from those males with heights between 156 cm and 181 cm\n\n(c) Find the probability that the height is more than 166 cm\n\n(4)",
     "figures": [],
-    "answer": "(b) 0.897; (c) 0.822",
+    "answer": "(b) 0.908; (c) 0.827",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "(b) awrt 0.897",
+      "criterion": "(b) awrt 0.908",
       "accept": []
      },
      {
@@ -2453,22 +2453,22 @@
      },
      {
       "mark": "A1ft",
-      "criterion": "Correct ratio of probabilities: 0.7376/0.8972 (can ft their (b) to 3 s.f.)",
+      "criterion": "Correct ratio of probabilities: 0.7505/0.9076 (can ft their (b) to 3 s.f.)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "awrt 0.822",
+      "criterion": "awrt 0.827",
       "accept": []
      }
     ],
     "method_steps": [
-     "(b) P(156 < H < 181) = 0.89724",
+     "(b) P(156 < H < 181) = 0.90755",
      "(c) P(H > 166 | 156 < H < 181) = P(166 < H < 181)/P(156 < H < 181)",
-     "= 0.73762/0.89724 = 0.82210"
+     "= 0.75052/0.90755 = 0.82697"
     ],
     "common_errors": [
-     "Giving P(H > 166) = 0.834 without conditioning",
+     "Giving P(H > 166) = 0.838 without conditioning",
      "Dividing by P(H > 166) or by 1 rather than by the answer to (b)",
      "Using P(166 < H < 181) alone (the numerator)"
     ],
@@ -2476,13 +2476,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
-     "code_result": "(b) 0.897; (c) 0.822",
+     "code_result": "(b) 0.908; (c) 0.827",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]

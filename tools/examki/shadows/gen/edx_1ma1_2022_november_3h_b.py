@@ -156,7 +156,7 @@ def q21():
         k = -a*h*h; b = 2*a*h; assert b != 56 and (h, k) != (7, -196) and h > 0 and k < 0
         eq = f"y = {a}x² − {b}x"; tp = f"({h}, −{-k})"
         out.append(sh("new quadratic", f"The equation of a curve is {eq}\nThe curve has one turning point.\n\nBy completing the square, show that the coordinates of the turning point are {tp}\nYou must show all your working.\n\n(Total for Question 21 is 3 marks)", f"y = {a}(x − {h})² − {a*h*h}, so the turning point is {tp}",
-          ms(("P1", f"for a process as far as {a}(x² − {2*h}x) or {a}(x − {h})² + c", f"c may be 0, or for (x − {h})² − {h*h}"), ("P1", f"for a full process to complete the square, eg {a}((x − {h})² − {h*h})"), ("A1", f"for a conclusion from correct use of completing the square, eg minimum when x = {h}, giving y = −{a*h*h}, so {tp}")),
+          ms(("P1", f"for a process as far as {a}(x² − {2*h}x) or {a}(x − {h})² + c", "c may be 0"), ("P1", f"for a full process to complete the square, eg {a}((x − {h})² − {h*h})"), ("A1", f"for a conclusion from correct use of completing the square, eg minimum when x = {h}, giving y = −{a*h*h}, so {tp}")),
           [f"{eq[4:]} = {a}(x² − {2*h}x)", f"= {a}((x − {h})² − {h*h})", f"= {a}(x − {h})² − {a*h*h}", f"Minimum value −{a*h*h} when x = {h}: turning point {tp}"],
           ["Not taking the factor out of the x² and x terms", "Forgetting to multiply the constant by the coefficient of x²", f"Writing the turning point as (−{h}, −{a*h*h}) (sign of the bracket)", "Not stating a conclusion"], cw="Show that"))
     return out

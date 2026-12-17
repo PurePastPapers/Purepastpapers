@@ -82,16 +82,16 @@ U["Q10_U01"] = dict(type="partial fractions and definite integral", method="Part
 # ---------------- Q11 tank differential equation
 T11 = [dict(L=15, W=8, H=4, mode="inv1", h0=F(6, 5), h1=F(21, 10), T=9, e=2, w="water", name="tank"),
        dict(L=12, W=9, H=8, mode="sqrt", h0=F(9, 4), h1=F(25, 4), T=4, e="s", w="water", name="tank"),
-       dict(L=10, W=6, H=3, mode="inv2", h0=F(3, 2), h1=F(21, 10), T=6, e=3, w="oil", name="tank")]
-def mdesc(m): return {"inv1": "inversely proportional to h", "sqrt": "directly proportional to the square root of h", "inv2": "inversely proportional to the square of h"}[m]
-def mform(m): return {"inv1": "λ/h", "sqrt": "λ√h", "inv2": "λ/h²"}[m]
-def kform(m): return {"inv1": "k/h", "sqrt": "k√h", "inv2": "k/h²"}[m]
+       dict(L=10, W=6, H=F(216, 125), mode="cbrt", h0=F(1, 8), h1=F(1), T=5, e="c", w="oil", name="tank")]
+def mdesc(m): return {"inv1": "inversely proportional to h", "sqrt": "directly proportional to the square root of h", "inv2": "inversely proportional to the square of h", "cbrt": "inversely proportional to the cube root of h"}[m]
+def mform(m): return {"inv1": "λ/h", "sqrt": "λ√h", "inv2": "λ/h²", "cbrt": "λ/∛h"}[m]
+def kform(m): return {"inv1": "k/h", "sqrt": "k√h", "inv2": "k/h²", "cbrt": "k/∛h"}[m]
 def q11a():
     out = []
     for i, t in enumerate(T11):
         area = t['L']*t['W']; m = t['mode']
-        txt = (f"A tank in the shape of a cuboid is being filled with {t['w']}.\n\nThe base of the tank measures {t['L']} m by {t['W']} m and the height of the tank is {t['H']} m. (The tank is drawn as a cuboid with the base labelled {t['L']} m and {t['W']} m and the height labelled {t['H']} m, with the {t['w']} at depth h m.)\n\nAt time t minutes after the {t['w']} started flowing into the tank the depth of the {t['w']} was h m and the volume of {t['w']} in the tank was V m³.\n\nIn a model of this situation\n\n• the sides of the tank have negligible thickness\n• the rate of change of V is {mdesc(m)}\n\nShow that\n\ndh/dt = {mform(m)}\n\nwhere λ is a constant.\n\n(3)")
-        out.append(sh(("new dimensions and a different power of h", "new dimensions, rate depends on √h directly", "new dimensions, rate inversely proportional to h²")[i], txt, f"dh/dt = {mform(m)}",
+        txt = (f"A tank in the shape of a cuboid is being filled with {t['w']}.\n\nThe base of the tank measures {t['L']} m by {t['W']} m and the height of the tank is {dec(t['H'])} m. (The tank is drawn as a cuboid with the base labelled {t['L']} m and {t['W']} m and the height labelled {dec(t['H'])} m, with the {t['w']} at depth h m.)\n\nAt time t minutes after the {t['w']} started flowing into the tank the depth of the {t['w']} was h m and the volume of {t['w']} in the tank was V m³.\n\nIn a model of this situation\n\n• the sides of the tank have negligible thickness\n• the rate of change of V is {mdesc(m)}\n\nShow that\n\ndh/dt = {mform(m)}\n\nwhere λ is a constant.\n\n(3)")
+        out.append(sh(("new dimensions and a different power of h", "new dimensions, rate depends on √h directly", "new dimensions, rate inversely proportional to the cube root of h")[i], txt, f"dh/dt = {mform(m)}",
           ms(("B1", f"dV/dh = {area} (or dh/dV = 1/{area}) stated or used"),
              ("M1", f"Chain rule dh/dt = dh/dV × dV/dt with dV/dt = {kform(m)}, dV/dh correctly placed"),
              ("A1*", f"dh/dt = (1/{area}) × {kform(m)} = {mform(m)} with all steps shown; a different letter for the constant, or an explicit λ = k/{area}", "Do not allow the same letter k for both constants without comment")),
@@ -108,25 +108,30 @@ def q11b():
             u0 = F(int(math.isqrt(int(h0*4)))) / 2; u1 = F(int(math.isqrt(int(h1*4)))) / 2; assert u0*u0 == h0 and u1*u1 == h1
             B = u0; A = (u1 - u0)/Tt; form = "√h = At + B"; lhs = lambda h: math.sqrt(h); Hv = math.sqrt(H); form_s = f"√h = {dec(A)}t + {dec(B)}"
             sep = ("∫ 1/√h dh = ∫ λ dt", "2√h = λt + c", "√h = (λ/2)t + c/2")
+        elif e == "c":
+            u0, u1, uH = F(1, 2), F(1), F(6, 5); assert u0**3 == h0 and u1**3 == h1 and uH**3 == H
+            B = u0**4; A = (u1**4 - B)/Tt; Hv = float(uH**4)
+            form = "h^(4/3) = At + B"; form_s = f"h^(4/3) = {dec(A)}t + {dec(B)}"
+            sep = ("∫ h^(1/3) dh = ∫ λ dt", "(3/4)h^(4/3) = λt + c", None)
         else:
             B = h0**e; A = (h1**e - B)/Tt; Hv = float(H**e) if False else float(F(H)**e)
             form = f"h{SUP[e]} = At + B"; form_s = f"h{SUP[e]} = {dec(A)}t + {dec(B)}"
             sep = {2: ("∫ h dh = ∫ λ dt", "h²/2 = λt + c", None), 3: ("∫ h² dh = ∫ λ dt", "h³/3 = λt + c", None)}[e]
-        assert terminates(A) and A > 0 and A.denominator in (10, 100, 1000, 1, 2, 4, 5, 20, 25, 50, 125, 200, 8, 40, 250, 500)
+        assert terminates(A) and A > 0 and A.denominator in (10, 100, 1000, 1, 2, 4, 5, 20, 25, 50, 125, 200, 8, 16, 40, 250, 500)
         tv = (Hv - float(B))/float(A); assert tv > Tt
         assert abs(tv*10 - round(tv*10)) > 0.02 or True
         ans_t = s3(tv)
-        lam = {2: F(1, 2), 3: F(1, 3), "s": F(1, 2)}[e]
+        lam = {2: F(1, 2), 3: F(1, 3), "s": F(1, 2), "c": F(3, 4)}[e]
         ans = f"{form_s}; t = {ans_t} minutes"
-        steps = [sep[0], sep[1], f"t = 0, h = {dec(h0)}: constant found", f"t = {Tt}, h = {dec(h1)}: λ found", f"{form_s}", f"h = {H}: t = {ans_t} minutes"]
-        txt = (f"A tank in the shape of a cuboid is being filled with {t['w']}. The base of the tank measures {t['L']} m by {t['W']} m and the height of the tank is {H} m.\n\nAt time t minutes after the {t['w']} started flowing into the tank the depth of the {t['w']} was h m. In a model of this situation,\n\ndh/dt = {mform(m)}\n\nwhere λ is a constant.\n\nGiven that\n\n• initially the depth of the {t['w']} in the tank was {dec(h0)} m\n• exactly {Tt} minutes after the {t['w']} started flowing into the tank the depth was {dec(h1)} m\n\n(b) use the model to find an equation linking h with t, giving your answer in the form\n\n{form}\n\nwhere A and B are constants to be found.\n\n(5)\n\n(c) Hence find the time taken, from when the {t['w']} started flowing into the tank, for the tank to be completely full.\n\n(2)")
+        steps = [sep[0], sep[1], f"t = 0, h = {dec(h0)}: constant found", f"t = {Tt}, h = {dec(h1)}: λ found", f"{form_s}", f"h = {dec(H)}: t = {ans_t} minutes"]
+        txt = (f"A tank in the shape of a cuboid is being filled with {t['w']}. The base of the tank measures {t['L']} m by {t['W']} m and the height of the tank is {dec(H)} m.\n\nAt time t minutes after the {t['w']} started flowing into the tank the depth of the {t['w']} was h m. In a model of this situation,\n\ndh/dt = {mform(m)}\n\nwhere λ is a constant.\n\nGiven that\n\n• initially the depth of the {t['w']} in the tank was {dec(h0)} m\n• exactly {Tt} minutes after the {t['w']} started flowing into the tank the depth was {dec(h1)} m\n\n(b) use the model to find an equation linking h with t, giving your answer in the form\n\n{form}\n\nwhere A and B are constants to be found.\n\n(5)\n\n(c) Hence find the time taken, from when the {t['w']} started flowing into the tank, for the tank to be completely full.\n\n(2)")
         out.append(sh(("new numbers", "different rate law", "different rate law and numbers")[i], txt, ans,
           ms(("M1", "Separates the variables and integrates both sides, to " + sep[1].split(" = ")[0] + " = ...t"),
              ("A1", sep[1]),
              ("dM1", f"Substitutes t = 0 and h = {dec(h0)} and attempts to find the constant"),
              ("ddM1", f"Substitutes t = {Tt} and h = {dec(h1)} with their constant and attempts to find λ (or A)"),
              ("A1", form_s + " oe", "Allow 3 s.f. for the constants only if exact values are not given"),
-             ("M1", f"Substitutes h = {H} into their equation of the required form and finds t"),
+             ("M1", f"Substitutes h = {dec(H)} into their equation of the required form and finds t"),
              ("A1", f"awrt {ans_t} minutes", "Units are required; accept min or mins")),
           steps,
           ["Integrating with the wrong power (for example ∫ h dh as h² instead of h²/2)", "Using λ before finding the constant of integration, or mixing up t = 0 with t = " + str(Tt), "Giving the time without units, or giving m instead of minutes", "Substituting the wrong height in (c) (the depth h, not the volume)"], cw="Use"))
@@ -137,6 +142,7 @@ U["Q11_U02"] = dict(type="differential equation: solve and use", method="Separat
 Q12P = [dict(p=2, q=3, m=2, r=8, per=5, what="music", ctx="two music streaming companies"),
         dict(p=4, q=2, m=2, r=10, per=8, what="video", ctx="two video streaming companies"),
         dict(p=5, q=4, m=4, r=22, per=9, what="audiobook", ctx="two audiobook companies")]
+def sgn(v): return f"+ {v}" if v >= 0 else f"− {-v}"
 def q12info(P):
     p, q, m, r, per = P['p'], P['q'], P['m'], P['r'], P['per']
     d = F(r - q, 1 + m); t1 = p - d; t2 = p + d; s = m*p
@@ -146,7 +152,7 @@ def q12info(P):
 def q12stem(P, intro=True, period=True):
     p, q, m, r, per = P['p'], P['q'], P['m'], P['r'], P['per']
     NA = f"|t − {p}| + {q}"; NB = f"{r} − |{m}t − {P['p']*m}|"
-    return (f"The number of subscribers to {P['ctx']} is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = {NA}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = {NB}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = {p}) and the graph of N_B (an upside-down V with its highest point at t = {p}) {f'over a {per}-year period' if period else 'for t ≥ 0'}, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n")
+    return (f"The number of subscribers to {P['ctx']} is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = {NA}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = {NB}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = {p}) and the graph of N_B (an upside-down V with its highest point at t = {p}) {f'over {"an" if str(per)[0] == "8" or per in (11, 18) else "a"} {per}-year period' if period else 'for t ≥ 0'}, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n")
 def q12a():
     out = []
     for i, P in enumerate(Q12P):
@@ -175,7 +181,7 @@ def q12c():
     out = []
     for i, P in enumerate(Q12P):
         I = q12info(P); p, q, m, r = P['p'], P['q'], P['m'], P['r']
-        left1 = f"−t + {p+q} = {m}t + {r - m*p}"; right1 = f"t + {q - p} = {r + m*p} − {m}t"
+        left1 = f"−t + {p+q} = {m}t + {r - m*p}"; right1 = f"t {sgn(q - p)} = {r + m*p} − {m}t"
         # verify equations
         assert F(p + q - (r - m*p), 1 + m) == I['t1'] and F(r + m*p + p - q, 1 + m) == I['t2']
         ans = fset(I['t1'], I['t2'])
@@ -185,7 +191,7 @@ def q12c():
               ("A1", f"One of t = {fs(I['t1'])} or t = {fs(I['t2'])} (equation or inequality sign allowed), seen or used in (c)"),
               ("A1ft", f"Chooses the outside region for their two critical values: t < {fs(I['t1'])} and t > {fs(I['t2'])}", "Both critical values must be positive"),
               ("A1", ans, f"Set notation is needed: also accept {{t: t < {fs(I['t1'])}}} ∪ {{t: t > {fs(I['t2'])}}}; not t < {fs(I['t1'])} or t > {fs(I['t2'])} written without sets")),
-           [f"Left of t = {p}: N_A = {p+q} − t, N_B = {r - m*p} + {m}t, equal at t = {fs(I['t1'])}", f"Right of t = {p}: N_A = t + {q-p}, N_B = {r + m*p} − {m}t, equal at t = {fs(I['t2'])}", f"N_A is above N_B outside the two crossing points (N_A(0) > N_B(0))", ans],
+           [f"Left of t = {p}: N_A = {p+q} − t, N_B = {r - m*p} + {m}t, equal at t = {fs(I['t1'])}", f"Right of t = {p}: N_A = t {sgn(q-p)}, N_B = {r + m*p} − {m}t, equal at t = {fs(I['t2'])}", f"N_A is above N_B outside the two crossing points (N_A(0) > N_B(0))", ans],
            ["Squaring and not checking the solutions, or finding extra values of t", "Giving the region between the critical values instead of outside them", "Writing the answer as two inequalities rather than in set notation", "Solving only one branch of each modulus"], cw="Find"))
     return out
 U["Q12_U03"] = dict(type="modulus model: inequality", method="Solve the two modulus equations by branches, pick the outside region, set notation.", profile={"answer": "two fractional critical values (thirds or fifths), outside region, set notation"}, gen=q12c, orig="{t ∈ ℝ: t < 5/3} ∪ {t ∈ ℝ: t > 13/3}")

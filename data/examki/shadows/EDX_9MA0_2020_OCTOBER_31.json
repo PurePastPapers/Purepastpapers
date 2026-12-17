@@ -407,18 +407,18 @@
   "status": "ok",
   "shadows": [
    {
-    "variation": "new scatter data; positive",
+    "variation": "new scatter data; positive correlation",
     "command_word": "Describe",
-    "question_text": "A random sample of 15 days is taken from the large data set for Heathrow in June and July 2015.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Temperature (°C) on the horizontal axis and y = Daily Total Sunshine (hours) on the vertical axis. The 15 points (x, y) are: (16.5, 1.6); (18, 5.4); (18.3, 3.6); (22, 7.9); (18.8, 4.3); (19.4, 6.9); (20.2, 6.2); (14.2, 8.1); (14.1, 6.6); (22, 9.4); (16, 8); (11.8, 10.6); (15.4, 10.1); (14.5, 10.6); (13.5, 9.2).]\n\n(a) Describe the correlation.\n\n(1)",
+    "question_text": "A random sample of 15 days is taken from some weather data for a weather station.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Temperature (°C) on the horizontal axis and y = Daily Total Sunshine (hours) on the vertical axis. The 15 points (x, y) are: (11.8, 1.6); (13.5, 5.4); (14.1, 3.6); (14.2, 7.9); (14.5, 4.3); (15.4, 6.9); (16, 6.2); (16.5, 8.1); (18, 6.6); (18.3, 9.4); (18.8, 8); (19.4, 10.6); (20.2, 10.1); (22, 10.6); (22, 9.2).]\n\n(a) Describe the correlation.\n\n(1)",
     "figures": [],
-    "answer": "Positive (strong)",
+    "answer": "Positive",
     "mark_scheme": [
      {
       "mark": "B1",
       "criterion": "Positive",
       "accept": [
-       "Allow 'strong positive' / 'weak positive' / 'positive correlation'",
-       "'Positive skew' is B0"
+       "Allow 'strong positive' / 'positive correlation'",
+       "'Positive skew' and 'negative skew' are B0"
       ]
      }
     ],
@@ -434,28 +434,28 @@
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
-     "code_result": "Positive (strong)",
+     "code_result": "Positive",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new scatter data; no correlation",
     "command_word": "Describe",
-    "question_text": "A random sample of 15 days is taken from the large data set for Perth in June and July 1987.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Temperature (°C) on the horizontal axis and y = Daily Mean Wind Speed (knots) on the vertical axis. The 15 points (x, y) are: (9.9, 7.7); (11.4, 7.2); (9.5, 2.8); (12.4, 10.9); (8.6, 7.6); (13.2, 6.8); (12.7, 9.5); (14.8, 6.9); (9.8, 5.2); (14.6, 9.1); (12.6, 9); (17, 6.4); (15.7, 9.8); (12.2, 8.9); (8.3, 5.8).]\n\n(a) Describe the correlation.\n\n(1)",
+    "question_text": "A random sample of 15 days is taken from some weather data for a weather station.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Temperature (°C) on the horizontal axis and y = Daily Mean Wind Speed (knots) on the vertical axis. The 15 points (x, y) are: (8.3, 7.7); (8.6, 7.2); (9.5, 2.8); (9.8, 10.9); (9.9, 7.6); (11.4, 6.8); (12.2, 9.5); (12.4, 6.9); (12.6, 5.2); (12.7, 9.1); (13.2, 9); (14.6, 6.4); (14.8, 9.8); (15.7, 8.9); (17, 5.8).]\n\n(a) Describe the correlation.\n\n(1)",
     "figures": [],
-    "answer": "No (linear) correlation",
+    "answer": "No correlation",
     "mark_scheme": [
      {
       "mark": "B1",
       "criterion": "No correlation (or zero correlation, or no linear relationship)",
       "accept": [
        "Do not accept 'negative' or 'positive'",
-       "'Positive skew' is B0"
+       "'Positive skew' and 'negative skew' are B0"
       ]
      }
     ],
@@ -471,34 +471,34 @@
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
-     "code_result": "No (linear) correlation",
+     "code_result": "No correlation",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
-    "variation": "new scatter data; positive",
+    "variation": "new scatter data; negative correlation",
     "command_word": "Describe",
-    "question_text": "A random sample of 15 days is taken from the large data set for Heathrow in June and July 2015.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Cloud Cover (oktas) on the horizontal axis and y = Daily Maximum Relative Humidity (%) on the vertical axis. The 15 points (x, y) are: (4, 67); (2, 67); (3, 67); (2, 73); (2, 82); (3, 59); (6, 77); (5, 55); (2, 73); (6, 55); (7, 82); (7, 73); (3, 86); (6, 75); (3, 83).]\n\n(a) Describe the correlation.\n\n(1)",
+    "question_text": "A random sample of 15 days is taken from some weather data for a weather station.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Cloud Cover (oktas) on the horizontal axis and y = Daily Total Sunshine (hours) on the vertical axis. The 15 points (x, y) are: (1, 9.3); (1, 10.8); (2, 6.5); (2, 7.9); (3, 7.8); (4, 7.7); (4, 7.3); (4, 8.3); (5, 4.6); (5, 5.7); (6, 4.1); (6, 4.5); (7, 1.8); (8, 5.1); (8, 1.1).]\n\n(a) Describe the correlation.\n\n(1)",
     "figures": [],
-    "answer": "Positive (weak)",
+    "answer": "Negative (strong)",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "Positive",
+      "criterion": "Negative",
       "accept": [
-       "Allow 'strong positive' / 'weak positive' / 'positive correlation'",
-       "'Positive skew' is B0"
+       "Allow 'strong negative' / 'negative correlation'",
+       "'Positive skew' and 'negative skew' are B0"
       ]
      }
     ],
     "method_steps": [
      "Look at how y changes as x increases for the 15 points",
-     "Points are rising from lower left to upper right"
+     "Points are falling from upper left to lower right"
     ],
     "common_errors": [
      "Describing the shape of a distribution (skew) instead of correlation",
@@ -508,13 +508,13 @@
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
-     "code_result": "Positive (weak)",
+     "code_result": "Negative (strong)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2174,7 +2174,7 @@
    {
     "variation": "new context and values",
     "command_word": "Find; explain",
-    "question_text": "The physiotherapy clinic also claims that the time a hygienist spends with a patient during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(6, 4.5²)\n\n(c) Using this model,\n\n(i) find the probability that a routine appointment with the hygienist takes less than 2 minutes\n\n(1)\n\n(ii) find P(T < 2 | T > 0)\n\n(3)\n\n(iii) hence explain why this normal distribution may not be a good model for T.\n\n(1)",
+    "question_text": "The physiotherapy clinic also claims that the time a sports therapist spends with a patient during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(6, 4.5²)\n\n(c) Using this model,\n\n(i) find the probability that a routine appointment with the sports therapist takes less than 2 minutes\n\n(1)\n\n(ii) find P(T < 2 | T > 0)\n\n(3)\n\n(iii) hence explain why this normal distribution may not be a good model for T.\n\n(1)",
     "figures": [],
     "answer": "(i) 0.187; (ii) 0.105; (iii) The model gives a non-negligible probability (0.0912) that T < 0, which is impossible",
     "mark_scheme": [
@@ -2233,7 +2233,7 @@
    {
     "variation": "new context and values",
     "command_word": "Find; explain",
-    "question_text": "The pharmacy also claims that the time an optician spends with a customer during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(4, 2.8²)\n\n(c) Using this model,\n\n(i) find the probability that a routine appointment with the optician takes less than 1.5 minutes\n\n(1)\n\n(ii) find P(T < 1.5 | T > 0)\n\n(3)\n\n(iii) hence explain why this normal distribution may not be a good model for T.\n\n(1)",
+    "question_text": "The pharmacy also claims that the time a pharmacy technician spends with a customer during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(4, 2.8²)\n\n(c) Using this model,\n\n(i) find the probability that a routine appointment with the pharmacy technician takes less than 1.5 minutes\n\n(1)\n\n(ii) find P(T < 1.5 | T > 0)\n\n(3)\n\n(iii) hence explain why this normal distribution may not be a good model for T.\n\n(1)",
     "figures": [],
     "answer": "(i) 0.186; (ii) 0.118; (iii) The model gives a non-negligible probability (0.0766) that T < 0, which is impossible",
     "mark_scheme": [
@@ -2376,7 +2376,7 @@
    {
     "variation": "new context and values",
     "command_word": "Find",
-    "question_text": "The physiotherapy clinic also claims that the time a hygienist spends with a patient during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(6, 4.5²)\n\nThe hygienist believes that she cannot complete a routine appointment in less than 2 minutes.\n\nShe suggests that a refined model only including values of T > 2 should be used.\n\n(d) Find the median time for a routine appointment using this new model, giving your answer correct to one decimal place.\n\n(5)",
+    "question_text": "The physiotherapy clinic also claims that the time a sports therapist spends with a patient during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(6, 4.5²)\n\nThe sports therapist believes that she cannot complete a routine appointment in less than 2 minutes.\n\nShe suggests that a refined model only including values of T > 2 should be used.\n\n(d) Find the median time for a routine appointment using this new model, giving your answer correct to one decimal place.\n\n(5)",
     "figures": [],
     "answer": "7.1 minutes",
     "mark_scheme": [
@@ -2435,7 +2435,7 @@
    {
     "variation": "new context and values",
     "command_word": "Find",
-    "question_text": "The pharmacy also claims that the time an optician spends with a customer during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(4, 2.8²)\n\nThe optician believes that she cannot complete a routine appointment in less than 1.5 minutes.\n\nShe suggests that a refined model only including values of T > 1.5 should be used.\n\n(d) Find the median time for a routine appointment using this new model, giving your answer correct to one decimal place.\n\n(5)",
+    "question_text": "The pharmacy also claims that the time a pharmacy technician spends with a customer during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(4, 2.8²)\n\nThe pharmacy technician believes that she cannot complete a routine appointment in less than 1.5 minutes.\n\nShe suggests that a refined model only including values of T > 1.5 should be used.\n\n(d) Find the median time for a routine appointment using this new model, giving your answer correct to one decimal place.\n\n(5)",
     "figures": [],
     "answer": "4.7 minutes",
     "mark_scheme": [

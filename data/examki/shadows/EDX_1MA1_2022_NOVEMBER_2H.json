@@ -3018,7 +3018,7 @@
    {
     "variation": "new equations (answer flipped)",
     "command_word": null,
-    "question_text": "Here are the equations of two straight lines.\n\ny = x/3 + 2          6y = 3x + 11\n\nOscar says that these lines are parallel.\n\nIs Oscar correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)",
+    "question_text": "Here are the equations of two straight lines.\n\ny = x/3 + 2          6y = 3x + 11\n\nTariq says that these lines are parallel.\n\nIs Tariq correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)",
     "figures": [],
     "answer": "No: the gradients are 1/3 and 1/2, which are different",
     "mark_scheme": [
@@ -3050,17 +3050,17 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q09",
      "code_result": "No: the gradients are 1/3 and 1/2, which are different",
      "number_profile_match": true,
-     "blind_solve_answer": "No, gradients 1/3 and 1/2 differ",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new equations",
     "command_word": null,
-    "question_text": "Here are the equations of two straight lines.\n\ny = (3/4)x − 2          8y = 6x + 5\n\nOscar says that these lines are parallel.\n\nIs Oscar correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)",
+    "question_text": "Here are the equations of two straight lines.\n\ny = (3/4)x − 2          8y = 6x + 5\n\nTariq says that these lines are parallel.\n\nIs Tariq correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)",
     "figures": [],
     "answer": "Yes: both lines have gradient 3/4",
     "mark_scheme": [
@@ -3092,17 +3092,17 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q09",
      "code_result": "Yes: both lines have gradient 3/4",
      "number_profile_match": true,
-     "blind_solve_answer": "Yes, both gradient 3/4",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new equations (answer flipped)",
     "command_word": null,
-    "question_text": "Here are the equations of two straight lines.\n\ny = (2/5)x + 3          5y = 3x + 4\n\nOscar says that these lines are parallel.\n\nIs Oscar correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)",
+    "question_text": "Here are the equations of two straight lines.\n\ny = (2/5)x + 3          5y = 3x + 4\n\nTariq says that these lines are parallel.\n\nIs Tariq correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)",
     "figures": [],
     "answer": "No: the gradients are 2/5 and 3/5, which are different",
     "mark_scheme": [
@@ -3134,11 +3134,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q09",
      "code_result": "No: the gradients are 2/5 and 3/5, which are different",
      "number_profile_match": true,
-     "blind_solve_answer": "No, gradients differ",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4535,7 +4535,7 @@
    {
     "variation": "new context and numbers",
     "command_word": null,
-    "question_text": "Albie is studying the population of rabbits in a wood.\nOne day, he catches 61 rabbits and finds that 47 of these rabbits are marked with a tag. (There can be no more tagged rabbits in the sample than the sample itself holds.)\nAlbie estimates that there are 52 rabbits in a wood.\n\n(b) Explain why Albie's estimate cannot be correct.\n\n(1)",
+    "question_text": "Rohan is studying the population of rabbits in the wood.\nOne day, he catches 61 rabbits and finds that 47 of these rabbits are marked with a tag. (There can be no more tagged rabbits in the sample than the sample itself holds.)\nRohan estimates that there are 52 rabbits in the wood.\n\n(b) Explain why Rohan's estimate cannot be correct.\n\n(1)",
     "figures": [],
     "answer": "The estimate (52) is less than the number caught (61), so the population must be at least 61",
     "mark_scheme": [
@@ -4571,7 +4571,7 @@
    {
     "variation": "new context and numbers",
     "command_word": null,
-    "question_text": "Callum is studying the population of fish in a pond.\nOne day, he catches 70 fish and finds that 62 of these fish are marked with a tag. (There can be no more tagged fish in the sample than the sample itself holds.)\nCallum estimates that there are 51 fish in a pond.\n\n(b) Explain why Callum's estimate cannot be correct.\n\n(1)",
+    "question_text": "Callum is studying the population of fish in the pond.\nOne day, he catches 70 fish and finds that 62 of these fish are marked with a tag. (There can be no more tagged fish in the sample than the sample itself holds.)\nCallum estimates that there are 51 fish in the pond.\n\n(b) Explain why Callum's estimate cannot be correct.\n\n(1)",
     "figures": [],
     "answer": "The estimate (51) is less than the number caught (70), so the population must be at least 70",
     "mark_scheme": [
@@ -4607,7 +4607,7 @@
    {
     "variation": "different reason (fewer than the number tagged)",
     "command_word": null,
-    "question_text": "Eve is studying the population of deer in a nature reserve.\nHe tags 60 deer and releases them back into a nature reserve. Later he catches 48 deer and finds that 36 of these deer are marked with a tag.\nEve estimates that there are 55 deer in a nature reserve.\n\n(b) Explain why Eve's estimate cannot be correct.\n\n(1)",
+    "question_text": "Eve is studying the population of deer in the nature reserve.\nShe tags 60 deer and releases them back into the nature reserve. Later she catches 48 deer and finds that 36 of these deer are marked with a tag.\nEve estimates that there are 55 deer in the nature reserve.\n\n(b) Explain why Eve's estimate cannot be correct.\n\n(1)",
     "figures": [],
     "answer": "The estimate (55) is less than the 60 deer already tagged, so the population must be more than 60",
     "mark_scheme": [
@@ -5378,30 +5378,30 @@
    {
     "variation": "new coefficients",
     "command_word": null,
-    "question_text": "Solve 6x² + 11x − 10 = 0\n\n(Total for Question 19 is 3 marks)",
+    "question_text": "Solve 10x² + 19x − 15 = 0\n\n(Total for Question 19 is 3 marks)",
     "figures": [],
-    "answer": "x = −5/2, x = 2/3",
+    "answer": "x = −5/2, x = 3/5",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for (2x ± 5)(3x ± 2) or (6x ± ..)(x ± ..) or correct substitution into the quadratic formula, eg (−11 ± √(11² − 4 × 6 × −10)) ÷ (2 × 6)",
+      "criterion": "for (2x ± 5)(5x ± 3) or (10x ± ..)(x ± ..) or correct substitution into the quadratic formula, eg (−19 ± √(19² − 4 × 10 × −15)) ÷ (2 × 10)",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "for (2x + 5)(3x − 2) or correct simplification, eg (−11 ± √361) ÷ 12, or one correct answer",
+      "criterion": "for (2x + 5)(5x − 3) or correct simplification, eg (−19 ± √961) ÷ 20, or one correct answer",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "oe, accept answers of −5/2 and 2/3 or in decimal form to at least 2 decimal places (−2.50, 0.67)",
+      "criterion": "oe, accept answers of −5/2 and 3/5 or in decimal form to at least 2 decimal places (−2.50, 0.60)",
       "accept": []
      }
     ],
     "method_steps": [
-     "Factorise: (2x + 5)(3x − 2) = 0",
+     "Factorise: (2x + 5)(5x − 3) = 0",
      "2x + 5 = 0 gives x = −5/2",
-     "3x − 2 = 0 gives x = 2/3"
+     "5x − 3 = 0 gives x = 3/5"
     ],
     "common_errors": [
      "Giving only one solution",
@@ -5412,14 +5412,14 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q19_U01_S1",
     "marks": 3,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q19",
-     "code_result": "x = −5/2, x = 2/3",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q19",
+     "code_result": "x = −5/2, x = 3/5",
      "number_profile_match": true,
-     "blind_solve_answer": "x = 2/3 or x = -5/2",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -5804,40 +5804,40 @@
    {
     "variation": "new context (filling container)",
     "command_word": null,
-    "question_text": "The graph gives the volume, in litres, of water in a container t seconds after the water starts to fill the container.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (5, 2.6), (10, 6.5), (15, 11.6), (20, 18.0), (25, 25.6).\nThe tangent to the curve at t = 12.5 has been drawn. It passes through the points (6, 2.2) and (24, 20.7).\n\n(a) Calculate an estimate for the gradient of the graph when t = 12.5\nYou must show how you get your answer.\n\n(3)",
+    "question_text": "The graph gives the volume, in litres, of water in a container t seconds after the water starts to fill the container.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (5, 2.6), (10, 6.5), (15, 11.6), (20, 18.0), (25, 25.6).\n\n(a) Calculate an estimate for the gradient of the graph when t = 12.5\nYou must show how you get your answer.\n\n(3)",
     "figures": [],
     "answer": "1.03",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for the tangent drawn at t = 12.5 used (the line through (6, 2.2) and (24, 20.7))",
+      "criterion": "for a method to estimate the gradient at t = 12.5: a tangent drawn at t = 12.5, or a chord of the curve between points either side of t = 12.5, eg from (10, 6.5) to (15, 11.6)",
       "accept": [
-       "No tangent at the correct point scores zero marks"
+       "No marks if the estimate is not at t = 12.5"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a complete method to find the gradient, eg change in y over change in x, (20.7 − 2.2) ÷ (24 − 6)",
+      "criterion": "for a complete method to find the gradient, eg change in y over change in x, e.g. (11.6 − 6.5) ÷ (15 − 10) (= 1.02) or from a tangent drawn on the graph",
       "accept": [
        "Answer of the value of the curve divided by t oe scores no marks"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 0.9 to 1.1",
+      "criterion": "for answer in the range 0.93 to 1.13",
       "accept": [
        "Accept answers in the form a/b where a and b are numbers"
       ]
      }
     ],
     "method_steps": [
-     "Use the tangent at t = 12.5",
-     "Gradient = change in litres ÷ change in seconds = (20.7 − 2.2) ÷ (24 − 6)",
-     "= 1.03"
+     "Draw the tangent at t = 12.5 (or use the chord from t = 10 to t = 15)",
+     "Gradient = change in litres ÷ change in seconds = (11.6 − 6.5) ÷ (15 − 10) = 1.02",
+     "A tangent gives about 1.03; accept 0.93 to 1.13"
     ],
     "common_errors": [
      "Dividing the value of the graph at t = 12.5 by 12.5",
-     "Using the chord between two points on the curve instead of the tangent",
+     "Using a chord that does not have t = 12.5 between its end points",
      "Using the wrong scale on the axes"
     ],
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q21_U01_S1",
@@ -5846,50 +5846,50 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21a",
      "code_result": "1.03",
      "number_profile_match": true,
-     "blind_solve_answer": "1.03 (accept about 1.0) litres per second",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context (cyclist)",
     "command_word": null,
-    "question_text": "The graph gives the distance, in metres, of a cyclist from a set of traffic lights t seconds after the cyclist sets off.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (2, 2.4), (4, 7.6), (6, 15.6), (8, 26.4), (10, 40.0), (12, 56.4), (14, 75.6).\nThe tangent to the curve at t = 7.5 has been drawn. It passes through the points (4, 3.3) and (13, 55.1).\n\n(a) Calculate an estimate for the gradient of the graph when t = 7.5\nYou must show how you get your answer.\n\n(3)",
+    "question_text": "The graph gives the distance, in metres, of a cyclist from a set of traffic lights t seconds after the cyclist sets off.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (2, 2.4), (4, 7.6), (6, 15.6), (6.5, 18.0), (8, 26.4), (8.5, 29.5), (10, 40.0), (12, 56.4), (14, 75.6).\n\n(a) Calculate an estimate for the gradient of the graph when t = 7.5\nYou must show how you get your answer.\n\n(3)",
     "figures": [],
     "answer": "5.76",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for the tangent drawn at t = 7.5 used (the line through (4, 3.3) and (13, 55.1))",
+      "criterion": "for a method to estimate the gradient at t = 7.5: a tangent drawn at t = 7.5, or a chord of the curve between points either side of t = 7.5, eg from (6.5, 18.0) to (8.5, 29.5)",
       "accept": [
-       "No tangent at the correct point scores zero marks"
+       "No marks if the estimate is not at t = 7.5"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a complete method to find the gradient, eg change in y over change in x, (55.1 − 3.3) ÷ (13 − 4)",
+      "criterion": "for a complete method to find the gradient, eg change in y over change in x, e.g. (29.5 − 18.0) ÷ (8.5 − 6.5) (= 5.75) or from a tangent drawn on the graph",
       "accept": [
        "Answer of the value of the curve divided by t oe scores no marks"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 5.7 to 5.9",
+      "criterion": "for answer in the range 5.66 to 5.86",
       "accept": [
        "Accept answers in the form a/b where a and b are numbers"
       ]
      }
     ],
     "method_steps": [
-     "Use the tangent at t = 7.5",
-     "Gradient = change in metres ÷ change in seconds = (55.1 − 3.3) ÷ (13 − 4)",
-     "= 5.76"
+     "Draw the tangent at t = 7.5 (or use the chord from t = 6.5 to t = 8.5)",
+     "Gradient = change in metres ÷ change in seconds = (29.5 − 18.0) ÷ (8.5 − 6.5) = 5.75",
+     "A tangent gives about 5.76; accept 5.66 to 5.86"
     ],
     "common_errors": [
      "Dividing the value of the graph at t = 7.5 by 7.5",
-     "Using the chord between two points on the curve instead of the tangent",
+     "Using a chord that does not have t = 7.5 between its end points",
      "Using the wrong scale on the axes"
     ],
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q21_U01_S2",
@@ -5898,50 +5898,50 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21a",
      "code_result": "5.76",
      "number_profile_match": true,
-     "blind_solve_answer": "5.76 m/s",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context (bacteria)",
     "command_word": null,
-    "question_text": "The graph gives the number of bacteria, in thousands, in a culture t hours after the culture is started.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 2.0), (1, 4.0), (2, 7.8), (3, 13.2), (4, 20.4), (5, 29.2), (6, 39.8).\nThe tangent to the curve at t = 2.5 has been drawn. It passes through the points (1, 2.1) and (4, 18.5).\n\n(a) Calculate an estimate for the gradient of the graph when t = 2.5\nYou must show how you get your answer.\n\n(3)",
+    "question_text": "The graph gives the number of bacteria, in thousands, in a culture t hours after the culture is started.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 2.0), (1, 4.0), (2, 7.8), (3, 13.2), (4, 20.4), (5, 29.2), (6, 39.8).\n\n(a) Calculate an estimate for the gradient of the graph when t = 2.5\nYou must show how you get your answer.\n\n(3)",
     "figures": [],
     "answer": "5.47",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for the tangent drawn at t = 2.5 used (the line through (1, 2.1) and (4, 18.5))",
+      "criterion": "for a method to estimate the gradient at t = 2.5: a tangent drawn at t = 2.5, or a chord of the curve between points either side of t = 2.5, eg from (2, 7.8) to (3, 13.2)",
       "accept": [
-       "No tangent at the correct point scores zero marks"
+       "No marks if the estimate is not at t = 2.5"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a complete method to find the gradient, eg change in y over change in x, (18.5 − 2.1) ÷ (4 − 1)",
+      "criterion": "for a complete method to find the gradient, eg change in y over change in x, e.g. (13.2 − 7.8) ÷ (3 − 2) (= 5.40) or from a tangent drawn on the graph",
       "accept": [
        "Answer of the value of the curve divided by t oe scores no marks"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 5.4 to 5.6",
+      "criterion": "for answer in the range 5.37 to 5.57",
       "accept": [
        "Accept answers in the form a/b where a and b are numbers"
       ]
      }
     ],
     "method_steps": [
-     "Use the tangent at t = 2.5",
-     "Gradient = change in thousands of bacteria ÷ change in hours = (18.5 − 2.1) ÷ (4 − 1)",
-     "= 5.47"
+     "Draw the tangent at t = 2.5 (or use the chord from t = 2 to t = 3)",
+     "Gradient = change in thousands of bacteria ÷ change in hours = (13.2 − 7.8) ÷ (3 − 2) = 5.40",
+     "A tangent gives about 5.47; accept 5.37 to 5.57"
     ],
     "common_errors": [
      "Dividing the value of the graph at t = 2.5 by 2.5",
-     "Using the chord between two points on the curve instead of the tangent",
+     "Using a chord that does not have t = 2.5 between its end points",
      "Using the wrong scale on the axes"
     ],
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q21_U01_S3",
@@ -5950,11 +5950,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q21a",
      "code_result": "5.47",
      "number_profile_match": true,
-     "blind_solve_answer": "5.47 thousand bacteria per hour",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -5985,7 +5985,7 @@
    {
     "variation": "new context (filling container)",
     "command_word": null,
-    "question_text": "The graph gives the volume, in litres, of water in a container t seconds after the water starts to fill the container.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (5, 2.6), (10, 6.5), (15, 11.6), (20, 18.0), (25, 25.6).\nThe gradient of the graph at t = 12.5 was estimated, using the tangent through (6, 2.2) and (24, 20.7), to be 1.03\n\n(b) Describe fully what the gradient of 1.03 at t = 12.5 represents.\n\n(1)",
+    "question_text": "The graph gives the volume, in litres, of water in a container t seconds after the water starts to fill the container.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (5, 2.6), (10, 6.5), (15, 11.6), (20, 18.0), (25, 25.6).\nThe gradient of the graph at t = 12.5 was estimated to be 1.03\n\n(b) Describe fully what the gradient of 1.03 at t = 12.5 represents.\n\n(1)",
     "figures": [],
     "answer": "The rate of change of volume of water in the container, in litres per second, at t = 12.5 seconds",
     "mark_scheme": [
@@ -6022,7 +6022,7 @@
    {
     "variation": "new context (cyclist)",
     "command_word": null,
-    "question_text": "The graph gives the distance, in metres, of a cyclist from a set of traffic lights t seconds after the cyclist sets off.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (2, 2.4), (4, 7.6), (6, 15.6), (8, 26.4), (10, 40.0), (12, 56.4), (14, 75.6).\nThe gradient of the graph at t = 7.5 was estimated, using the tangent through (4, 3.3) and (13, 55.1), to be 5.76\n\n(b) Describe fully what the gradient of 5.76 at t = 7.5 represents.\n\n(1)",
+    "question_text": "The graph gives the distance, in metres, of a cyclist from a set of traffic lights t seconds after the cyclist sets off.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (2, 2.4), (4, 7.6), (6, 15.6), (6.5, 18.0), (8, 26.4), (8.5, 29.5), (10, 40.0), (12, 56.4), (14, 75.6).\nThe gradient of the graph at t = 7.5 was estimated to be 5.76\n\n(b) Describe fully what the gradient of 5.76 at t = 7.5 represents.\n\n(1)",
     "figures": [],
     "answer": "The speed of the cyclist, in metres per second, at t = 7.5 seconds",
     "mark_scheme": [
@@ -6059,7 +6059,7 @@
    {
     "variation": "new context (bacteria)",
     "command_word": null,
-    "question_text": "The graph gives the number of bacteria, in thousands, in a culture t hours after the culture is started.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 2.0), (1, 4.0), (2, 7.8), (3, 13.2), (4, 20.4), (5, 29.2), (6, 39.8).\nThe gradient of the graph at t = 2.5 was estimated, using the tangent through (1, 2.1) and (4, 18.5), to be 5.47\n\n(b) Describe fully what the gradient of 5.47 at t = 2.5 represents.\n\n(1)",
+    "question_text": "The graph gives the number of bacteria, in thousands, in a culture t hours after the culture is started.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 2.0), (1, 4.0), (2, 7.8), (3, 13.2), (4, 20.4), (5, 29.2), (6, 39.8).\nThe gradient of the graph at t = 2.5 was estimated to be 5.47\n\n(b) Describe fully what the gradient of 5.47 at t = 2.5 represents.\n\n(1)",
     "figures": [],
     "answer": "The rate of growth of the bacteria, in thousands per hour, at t = 2.5 hours",
     "mark_scheme": [
@@ -6294,205 +6294,205 @@
   "number_profile": {
    "givens": "1 d.p. distance, minutes and seconds",
    "working": "decimals",
-   "answer": "2 s.f.",
+   "answer": "1 s.f.",
    "negatives": false,
-   "rounding": "2 s.f."
+   "rounding": "1 s.f."
   },
   "status": "ok",
   "shadows": [
    {
     "variation": "new distance and time",
     "command_word": null,
-    "question_text": "A race is measured to have a distance of 13.2 km, correct to the nearest 0.1 km.\nSam runs the race in a time of 48 minutes 30 seconds, correct to the nearest second.\nSam’s average speed in this race is V km/hour.\n\nBy considering bounds, calculate the value of V to a suitable degree of accuracy.\nYou must show all your working and give a reason for your answer.\n\n(Total for Question 23 is 5 marks)",
+    "question_text": "A race is measured to have a distance of 5.6 km, correct to the nearest 0.1 km.\nSam runs the race in a time of 41 minutes 18 seconds, correct to the nearest second.\nSam’s average speed in this race is V km/hour.\n\nBy considering bounds, calculate the value of V to a suitable degree of accuracy.\nYou must show all your working and give a reason for your answer.\n\n(Total for Question 23 is 5 marks)",
     "figures": [],
-    "answer": "16",
+    "answer": "8",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "stating a bound, eg 13.25 or 13.15 km or 48 min 30.5 sec or 48 min 29.5 sec or 2910.5 sec or 2909.5 sec",
+      "criterion": "stating a bound, eg 5.65 or 5.55 km or 41 min 18.5 sec or 41 min 17.5 sec or 2478.5 sec or 2477.5 sec",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "(dep on B1) for a correct bound for time in hours, eg 0.8082… or 0.8085…, or a correct process to find one bound for speed in km per minute or km per second",
+      "criterion": "(dep on B1) for a correct bound for time in hours, eg 0.6882… or 0.6885…, or a correct process to find one bound for speed in km per minute or km per second",
       "accept": [
        "Bound rounded or truncated to 4 dp"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "(dep on P1) for correct process to find one bound for speed in km per hour, eg [UB of V] = 13.25 ÷ 0.8082… or [LB of V] = 13.15 ÷ 0.8085…",
+      "criterion": "(dep on P1) for correct process to find one bound for speed in km per hour, eg [UB of V] = 5.65 ÷ 0.6882… or [LB of V] = 5.55 ÷ 0.6885…",
       "accept": [
        "Time used in hours"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for both correct bounds from correct working, 16.395 and 16.265",
+      "criterion": "for both correct bounds from correct working, 8.210 and 8.061",
       "accept": [
        "Figures rounded or truncated to 3 sf or better"
       ]
      },
      {
       "mark": "C1",
-      "criterion": "for 16 correct to 2 significant figures as both bounds agree",
+      "criterion": "for 8 correct to 1 significant figure as both bounds agree to 1 significant figure (they do not agree to 2 significant figures: 8.2 and 8.1)",
       "accept": []
      }
     ],
     "method_steps": [
-     "Upper bound for distance = 13.25 km, lower bound = 13.15 km",
-     "Time = 2910 seconds, so the bounds are 2909.5 s and 2910.5 s",
-     "Upper bound for V = 13.25 ÷ (2909.5/3600) = 16.395",
-     "Lower bound for V = 13.15 ÷ (2910.5/3600) = 16.265",
-     "Both bounds round to 16 to 2 significant figures, so V = 16"
+     "Upper bound for distance = 5.65 km, lower bound = 5.55 km",
+     "Time = 2478 seconds, so the bounds are 2477.5 s and 2478.5 s",
+     "Upper bound for V = 5.65 ÷ (2477.5/3600) = 8.210",
+     "Lower bound for V = 5.55 ÷ (2478.5/3600) = 8.061",
+     "Both bounds round to 8 to 1 significant figure (but 8.2 and 8.1 to 2 significant figures), so V = 8 to 1 significant figure"
     ],
     "common_errors": [
      "Not converting seconds to hours",
      "Using the wrong bounds for time (lower bound of time gives the upper bound of speed)",
      "Using bounds of 0.5 km or 5 seconds",
-     "Not giving a reason (both bounds agree to 2 s.f.)"
+     "Not giving a reason (both bounds agree to 1 s.f. only)"
     ],
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q23_U01_S1",
     "marks": 5,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q23",
-     "code_result": "16",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q23",
+     "code_result": "8",
      "number_profile_match": true,
-     "blind_solve_answer": "V = 16 km/h (2 s.f.), since LB 16.27 and UB 16.39 both round to 16",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new distance and time",
     "command_word": null,
-    "question_text": "A fun run is measured to have a distance of 8.7 km, correct to the nearest 0.1 km.\nKai runs the fun run in a time of 48 minutes 24 seconds, correct to the nearest second.\nKai’s average speed in this fun run is V km/hour.\n\nBy considering bounds, calculate the value of V to a suitable degree of accuracy.\nYou must show all your working and give a reason for your answer.\n\n(Total for Question 23 is 5 marks)",
+    "question_text": "A fun run is measured to have a distance of 7.3 km, correct to the nearest 0.1 km.\nKai runs the fun run in a time of 44 minutes 24 seconds, correct to the nearest second.\nKai’s average speed in this fun run is V km/hour.\n\nBy considering bounds, calculate the value of V to a suitable degree of accuracy.\nYou must show all your working and give a reason for your answer.\n\n(Total for Question 23 is 5 marks)",
     "figures": [],
-    "answer": "11",
+    "answer": "10",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "stating a bound, eg 8.75 or 8.65 km or 48 min 24.5 sec or 48 min 23.5 sec or 2904.5 sec or 2903.5 sec",
+      "criterion": "stating a bound, eg 7.35 or 7.25 km or 44 min 24.5 sec or 44 min 23.5 sec or 2664.5 sec or 2663.5 sec",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "(dep on B1) for a correct bound for time in hours, eg 0.8065… or 0.8068…, or a correct process to find one bound for speed in km per minute or km per second",
+      "criterion": "(dep on B1) for a correct bound for time in hours, eg 0.7399… or 0.7401…, or a correct process to find one bound for speed in km per minute or km per second",
       "accept": [
        "Bound rounded or truncated to 4 dp"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "(dep on P1) for correct process to find one bound for speed in km per hour, eg [UB of V] = 8.75 ÷ 0.8065… or [LB of V] = 8.65 ÷ 0.8068…",
+      "criterion": "(dep on P1) for correct process to find one bound for speed in km per hour, eg [UB of V] = 7.35 ÷ 0.7399… or [LB of V] = 7.25 ÷ 0.7401…",
       "accept": [
        "Time used in hours"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for both correct bounds from correct working, 10.849 and 10.721",
+      "criterion": "for both correct bounds from correct working, 9.934 and 9.795",
       "accept": [
        "Figures rounded or truncated to 3 sf or better"
       ]
      },
      {
       "mark": "C1",
-      "criterion": "for 11 correct to 2 significant figures as both bounds agree",
+      "criterion": "for 10 correct to 1 significant figure as both bounds agree to 1 significant figure (they do not agree to 2 significant figures: 9.9 and 9.8)",
       "accept": []
      }
     ],
     "method_steps": [
-     "Upper bound for distance = 8.75 km, lower bound = 8.65 km",
-     "Time = 2904 seconds, so the bounds are 2903.5 s and 2904.5 s",
-     "Upper bound for V = 8.75 ÷ (2903.5/3600) = 10.849",
-     "Lower bound for V = 8.65 ÷ (2904.5/3600) = 10.721",
-     "Both bounds round to 11 to 2 significant figures, so V = 11"
+     "Upper bound for distance = 7.35 km, lower bound = 7.25 km",
+     "Time = 2664 seconds, so the bounds are 2663.5 s and 2664.5 s",
+     "Upper bound for V = 7.35 ÷ (2663.5/3600) = 9.934",
+     "Lower bound for V = 7.25 ÷ (2664.5/3600) = 9.795",
+     "Both bounds round to 10 to 1 significant figure (but 9.9 and 9.8 to 2 significant figures), so V = 10 to 1 significant figure"
     ],
     "common_errors": [
      "Not converting seconds to hours",
      "Using the wrong bounds for time (lower bound of time gives the upper bound of speed)",
      "Using bounds of 0.5 km or 5 seconds",
-     "Not giving a reason (both bounds agree to 2 s.f.)"
+     "Not giving a reason (both bounds agree to 1 s.f. only)"
     ],
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q23_U01_S2",
     "marks": 5,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q23",
-     "code_result": "11",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q23",
+     "code_result": "10",
      "number_profile_match": true,
-     "blind_solve_answer": "V = 11 km/h (2 s.f.), since LB 10.72 and UB 10.85 both round to 11",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new distance and time",
     "command_word": null,
-    "question_text": "A cycle race is measured to have a distance of 19.8 km, correct to the nearest 0.1 km.\nLeah cycles in the race in a time of 49 minutes 18 seconds, correct to the nearest second.\nLeah’s average speed in this race is V km/hour.\n\nBy considering bounds, calculate the value of V to a suitable degree of accuracy.\nYou must show all your working and give a reason for your answer.\n\n(Total for Question 23 is 5 marks)",
+    "question_text": "A cycle race is measured to have a distance of 5.2 km, correct to the nearest 0.1 km.\nLeah cycles in the race in a time of 10 minutes 18 seconds, correct to the nearest second.\nLeah’s average speed in this race is V km/hour.\n\nBy considering bounds, calculate the value of V to a suitable degree of accuracy.\nYou must show all your working and give a reason for your answer.\n\n(Total for Question 23 is 5 marks)",
     "figures": [],
-    "answer": "24",
+    "answer": "30",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "stating a bound, eg 19.85 or 19.75 km or 49 min 18.5 sec or 49 min 17.5 sec or 2958.5 sec or 2957.5 sec",
+      "criterion": "stating a bound, eg 5.25 or 5.15 km or 10 min 18.5 sec or 10 min 17.5 sec or 618.5 sec or 617.5 sec",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "(dep on B1) for a correct bound for time in hours, eg 0.8215… or 0.8218…, or a correct process to find one bound for speed in km per minute or km per second",
+      "criterion": "(dep on B1) for a correct bound for time in hours, eg 0.1715… or 0.1718…, or a correct process to find one bound for speed in km per minute or km per second",
       "accept": [
        "Bound rounded or truncated to 4 dp"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "(dep on P1) for correct process to find one bound for speed in km per hour, eg [UB of V] = 19.85 ÷ 0.8215… or [LB of V] = 19.75 ÷ 0.8218…",
+      "criterion": "(dep on P1) for correct process to find one bound for speed in km per hour, eg [UB of V] = 5.25 ÷ 0.1715… or [LB of V] = 5.15 ÷ 0.1718…",
       "accept": [
        "Time used in hours"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for both correct bounds from correct working, 24.162 and 24.032",
+      "criterion": "for both correct bounds from correct working, 30.607 and 29.976",
       "accept": [
        "Figures rounded or truncated to 3 sf or better"
       ]
      },
      {
       "mark": "C1",
-      "criterion": "for 24 correct to 2 significant figures as both bounds agree",
+      "criterion": "for 30 correct to 1 significant figure as both bounds agree to 1 significant figure (they do not agree to 2 significant figures: 31 and 30)",
       "accept": []
      }
     ],
     "method_steps": [
-     "Upper bound for distance = 19.85 km, lower bound = 19.75 km",
-     "Time = 2958 seconds, so the bounds are 2957.5 s and 2958.5 s",
-     "Upper bound for V = 19.85 ÷ (2957.5/3600) = 24.162",
-     "Lower bound for V = 19.75 ÷ (2958.5/3600) = 24.032",
-     "Both bounds round to 24 to 2 significant figures, so V = 24"
+     "Upper bound for distance = 5.25 km, lower bound = 5.15 km",
+     "Time = 618 seconds, so the bounds are 617.5 s and 618.5 s",
+     "Upper bound for V = 5.25 ÷ (617.5/3600) = 30.607",
+     "Lower bound for V = 5.15 ÷ (618.5/3600) = 29.976",
+     "Both bounds round to 30 to 1 significant figure (but 31 and 30 to 2 significant figures), so V = 30 to 1 significant figure"
     ],
     "common_errors": [
      "Not converting seconds to hours",
      "Using the wrong bounds for time (lower bound of time gives the upper bound of speed)",
      "Using bounds of 0.5 km or 5 seconds",
-     "Not giving a reason (both bounds agree to 2 s.f.)"
+     "Not giving a reason (both bounds agree to 1 s.f. only)"
     ],
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q23_U01_S3",
     "marks": 5,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q23",
-     "code_result": "24",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q23",
+     "code_result": "30",
      "number_profile_match": true,
-     "blind_solve_answer": "V = 24 km/h (2 s.f.), since LB 24.03 and UB 24.16 both round to 24",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]

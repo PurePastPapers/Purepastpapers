@@ -96,7 +96,7 @@
    {
     "variation": "new die and numbers",
     "command_word": "Find",
-    "question_text": "Callum spins a fair spinner with five equal sectors numbered 1 to 5 10 times.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\n(a) Using a suitable distribution for X, find\n\n(i) P(X = 2)\n(ii) P(X < 3)\n\n(3)\n\nCallum repeats this experiment each day for 60 days and records the number of days when X = 2\n\n(b) Find the probability that there were at least 20 days when X = 2\n\n(3)",
+    "question_text": "A fair spinner with five equal sectors numbered 1 to 5 is spun 10 times by Callum.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\n(a) Using a suitable distribution for X, find\n\n(i) P(X = 2)\n(ii) P(X < 3)\n\n(3)\n\nCallum repeats this experiment each day for 60 days and records the number of days when X = 2\n\n(b) Find the probability that there were at least 20 days when X = 2\n\n(3)",
     "figures": [],
     "answer": "(a)(i) 0.302; (ii) 0.678; (b) 0.343",
     "mark_scheme": [
@@ -162,7 +162,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -300,7 +300,7 @@
    {
     "variation": "new die and numbers",
     "command_word": "Find",
-    "question_text": "Callum spins a fair spinner with five equal sectors numbered 1 to 5 10 times.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\nCallum repeats this experiment each day for 60 days.\n\n(c) Find an estimate for the total number of 4s that Callum will get during these 60 days.\n\n(1)",
+    "question_text": "A fair spinner with five equal sectors numbered 1 to 5 is spun 10 times by Callum.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\nCallum repeats this experiment each day for 60 days.\n\n(c) Find an estimate for the total number of fours that Callum will get during these 60 days.\n\n(1)",
     "figures": [],
     "answer": "120",
     "mark_scheme": [
@@ -330,7 +330,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -458,13 +458,13 @@
    {
     "variation": "new die and numbers",
     "command_word": "Use",
-    "question_text": "Callum spins a fair spinner with five equal sectors numbered 1 to 5 10 times.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\nCallum repeats this experiment each day for 60 days.\n\n(d) Use a normal approximation to estimate the probability that Callum gets a total of more than 113 4s during these 60 days.\n\n(4)",
+    "question_text": "A fair spinner with five equal sectors numbered 1 to 5 is spun 10 times by Callum.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\nCallum repeats this experiment each day for 60 days.\n\n(d) Use a normal approximation to estimate the probability that Callum gets a total of more than 113 fours during these 60 days.\n\n(4)",
     "figures": [],
     "answer": "0.746",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "S = total number of 4s; S ≈ T ~ N(\"120\", ...) with mean 600 × 1/5 = 120",
+      "criterion": "S = total number of fours; S ≈ T ~ N(\"120\", ...) with mean 600 × 1/5 = 120",
       "accept": [
        "ft their answer to (c) for the mean"
       ]
@@ -514,7 +514,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -1106,7 +1106,7 @@
    {
     "variation": "new context and data",
     "command_word": "Choose",
-    "question_text": "Leila is studying the weekly sales of a new product after its launch.\n\nLeila measures the weekly sales, s thousand units, in week w, for 12 values of w.\n\nLeila finds the equation of the regression line for the data to be s = 65.3 − 2.20w\n\nLeila draws a scatter diagram of the data.\n\n[Scatter diagram of s against w, showing these points (w, s): (1, 49.4), (2, 55.5), (3, 58.2), (4, 59.9), (5, 60.7), (6, 61.5), (7, 58.2), (8, 54.0), (9, 50.7), (10, 43.7), (11, 35.7), (12, 23.9)]\n\nMarc suggests an improved model using the variable u = (w − k)², where k is a constant.\n\nShe obtains the equation s = 61.5 − 0.74u\n\n(d) Choose a suitable value for k to write Marc's improved model for s in terms of w only.\n\n(1)",
+    "question_text": "Leila is studying the weekly sales of a new product after its launch.\n\nLeila measures the weekly sales, s thousand units, in week w, for 12 values of w.\n\nLeila finds the equation of the regression line for the data to be s = 65.3 − 2.20w\n\nLeila draws a scatter diagram of the data.\n\n[Scatter diagram of s against w, showing these points (w, s): (1, 49.4), (2, 55.5), (3, 58.2), (4, 59.9), (5, 60.7), (6, 61.5), (7, 58.2), (8, 54.0), (9, 50.7), (10, 43.7), (11, 35.7), (12, 23.9)]\n\nMarc suggests an improved model using the variable u = (w − k)², where k is a constant.\n\nHe obtains the equation s = 61.5 − 0.74u\n\n(d) Choose a suitable value for k to write Marc's improved model for s in terms of w only.\n\n(1)",
     "figures": [],
     "answer": "s = 61.5 − 0.74(w − k)² with k between 4.3 and 5.8, for example k = 5, close to the w-value where the scatter diagram peaks",
     "mark_scheme": [
@@ -1224,7 +1224,7 @@
    {
     "variation": "new totals",
     "command_word": "Calculate",
-    "question_text": "Dev is studying the large data set for Perth in 2015\n\nDev intended to use all the data available to find summary statistics for the Daily Mean Air Temperature, x °C.\n\nThe correct values for the Daily Mean Air Temperature are summarised as\n\nn = 184     Σx = 2735.4     Σx² = 42,632.8\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
+    "question_text": "Some weather data for a weather station were recorded over 184 days.\n\nDev summarises the daily mean air temperature, x °C, as\n\nn = 184     Σx = 2735.4     Σx² = 42,632.8\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
     "figures": [],
     "answer": "mean = 14.9; standard deviation = 3.27",
     "mark_scheme": [
@@ -1276,7 +1276,7 @@
    {
     "variation": "new totals",
     "command_word": "Calculate",
-    "question_text": "Nia is studying the large data set for Perth in 2015\n\nNia intended to use all the data available to find summary statistics for the Daily Mean Air Temperature, x °C.\n\nThe correct values for the Daily Mean Air Temperature are summarised as\n\nn = 184     Σx = 2846.0     Σx² = 46,184.9\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
+    "question_text": "Some weather data for a weather station were recorded over 184 days.\n\nNia summarises the daily mean air temperature, x °C, as\n\nn = 184     Σx = 2846.0     Σx² = 46,184.9\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
     "figures": [],
     "answer": "mean = 15.5; standard deviation = 3.43",
     "mark_scheme": [
@@ -1328,7 +1328,7 @@
    {
     "variation": "new totals",
     "command_word": "Calculate",
-    "question_text": "Rhys is studying the large data set for Perth in 2015\n\nRhys intended to use all the data available to find summary statistics for the Daily Mean Air Temperature, x °C.\n\nThe correct values for the Daily Mean Air Temperature are summarised as\n\nn = 184     Σx = 2780.0     Σx² = 43,862.9\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
+    "question_text": "Some weather data for a weather station were recorded over 184 days.\n\nRhys summarises the daily mean air temperature, x °C, as\n\nn = 184     Σx = 2780.0     Σx² = 43,862.9\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
     "figures": [],
     "answer": "mean = 15.1; standard deviation = 3.18",
     "mark_scheme": [
@@ -1405,9 +1405,9 @@
    {
     "variation": "new month data; colder month (flipped)",
     "command_word": "Suggest",
-    "question_text": "Dev is studying the large data set for Perth in 2015\n\nThe Daily Mean Air Temperature, x °C, for all 184 days has mean 14.9.\n\nOne of the months from the large data set for Perth in 2015 has\n• mean x̄ = 12.7\n• standard deviation σₓ = 2.31\n\nfor Daily Mean Air Temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
+    "question_text": "Some weather data for a weather station in the southern hemisphere were recorded on each of the 184 days from May to October.\n\nDev finds that the daily mean air temperature, x °C, over all 184 days has mean 14.9.\n\nOne of the months from May to October has\n• mean x̄ = 12.7\n• standard deviation σₓ = 2.31\n\nfor the daily mean air temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
     "figures": [],
-    "answer": "July (June, July or August are all acceptable): the mean 12.7 is lower than the overall mean 14.9, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+    "answer": "July (June, July or August are all acceptable): the mean 12.7 is lower than the overall mean 14.9, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -1420,17 +1420,17 @@
       "mark": "A1cso",
       "criterion": "Dep on M1: infers a single winter month, one of June, July or August (southern hemisphere)",
       "accept": [
-       "Must name a month, not just a range of months; Perth being in the southern hemisphere alone, without a month, scores M0A0"
+       "Must name a month, not just a range of months; The station being in the southern hemisphere alone, without a month, scores M0A0"
       ]
      }
     ],
     "method_steps": [
      "Compare 12.7 with the overall mean 14.9",
      "Lower, so a colder month",
-     "Perth is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
+     "The station is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
     ],
     "common_errors": [
-     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting Perth is in the southern hemisphere)",
+     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting the station is in the southern hemisphere)",
      "Saying 'a cold month' with no month named",
      "Naming September or October, which are warmer"
     ],
@@ -1438,7 +1438,7 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
-     "code_result": "July (June, July or August are all acceptable): the mean 12.7 is lower than the overall mean 14.9, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+     "code_result": "July (June, July or August are all acceptable): the mean 12.7 is lower than the overall mean 14.9, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -1450,9 +1450,9 @@
    {
     "variation": "new month data; colder month (flipped)",
     "command_word": "Suggest",
-    "question_text": "Nia is studying the large data set for Perth in 2015\n\nThe Daily Mean Air Temperature, x °C, for all 184 days has mean 15.5.\n\nOne of the months from the large data set for Perth in 2015 has\n• mean x̄ = 13.4\n• standard deviation σₓ = 3.28\n\nfor Daily Mean Air Temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
+    "question_text": "Some weather data for a weather station in the southern hemisphere were recorded on each of the 184 days from May to October.\n\nNia finds that the daily mean air temperature, x °C, over all 184 days has mean 15.5.\n\nOne of the months from May to October has\n• mean x̄ = 13.4\n• standard deviation σₓ = 3.28\n\nfor the daily mean air temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
     "figures": [],
-    "answer": "June (June, July or August are all acceptable): the mean 13.4 is lower than the overall mean 15.5, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+    "answer": "June (June, July or August are all acceptable): the mean 13.4 is lower than the overall mean 15.5, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -1465,17 +1465,17 @@
       "mark": "A1cso",
       "criterion": "Dep on M1: infers a single winter month, one of June, July or August (southern hemisphere)",
       "accept": [
-       "Must name a month, not just a range of months; Perth being in the southern hemisphere alone, without a month, scores M0A0"
+       "Must name a month, not just a range of months; The station being in the southern hemisphere alone, without a month, scores M0A0"
       ]
      }
     ],
     "method_steps": [
      "Compare 13.4 with the overall mean 15.5",
      "Lower, so a colder month",
-     "Perth is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
+     "The station is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
     ],
     "common_errors": [
-     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting Perth is in the southern hemisphere)",
+     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting the station is in the southern hemisphere)",
      "Saying 'a cold month' with no month named",
      "Naming September or October, which are warmer"
     ],
@@ -1483,7 +1483,7 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
-     "code_result": "June (June, July or August are all acceptable): the mean 13.4 is lower than the overall mean 15.5, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+     "code_result": "June (June, July or August are all acceptable): the mean 13.4 is lower than the overall mean 15.5, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -1495,9 +1495,9 @@
    {
     "variation": "new month data; colder month (flipped)",
     "command_word": "Suggest",
-    "question_text": "Rhys is studying the large data set for Perth in 2015\n\nThe Daily Mean Air Temperature, x °C, for all 184 days has mean 15.1.\n\nOne of the months from the large data set for Perth in 2015 has\n• mean x̄ = 12.9\n• standard deviation σₓ = 3.05\n\nfor Daily Mean Air Temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
+    "question_text": "Some weather data for a weather station in the southern hemisphere were recorded on each of the 184 days from May to October.\n\nRhys finds that the daily mean air temperature, x °C, over all 184 days has mean 15.1.\n\nOne of the months from May to October has\n• mean x̄ = 12.9\n• standard deviation σₓ = 3.05\n\nfor the daily mean air temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
     "figures": [],
-    "answer": "August (June, July or August are all acceptable): the mean 12.9 is lower than the overall mean 15.1, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+    "answer": "August (June, July or August are all acceptable): the mean 12.9 is lower than the overall mean 15.1, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -1510,17 +1510,17 @@
       "mark": "A1cso",
       "criterion": "Dep on M1: infers a single winter month, one of June, July or August (southern hemisphere)",
       "accept": [
-       "Must name a month, not just a range of months; Perth being in the southern hemisphere alone, without a month, scores M0A0"
+       "Must name a month, not just a range of months; The station being in the southern hemisphere alone, without a month, scores M0A0"
       ]
      }
     ],
     "method_steps": [
      "Compare 12.9 with the overall mean 15.1",
      "Lower, so a colder month",
-     "Perth is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
+     "The station is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
     ],
     "common_errors": [
-     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting Perth is in the southern hemisphere)",
+     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting the station is in the southern hemisphere)",
      "Saying 'a cold month' with no month named",
      "Naming September or October, which are warmer"
     ],
@@ -1528,7 +1528,7 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
-     "code_result": "August (June, July or August are all acceptable): the mean 12.9 is lower than the overall mean 15.1, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+     "code_result": "August (June, July or August are all acceptable): the mean 12.9 is lower than the overall mean 15.1, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -1643,7 +1643,7 @@
    {
     "variation": "new context and values",
     "command_word": "Find",
-    "question_text": "A gardener knows that 12% of tulip bulbs from her usual supplier produce red flowers.\n\nMira believes that the proportion of bulbs from a new supplier that produce red flowers is different from 12%.\n\nShe takes a random sample of 30 bulbs from the new supplier to investigate her belief.\n\n(a) Find the critical region for a suitable test to assess the belief.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the probability of rejection in each tail\n\n(4)\n\n(b) Write down the actual significance level of your test in part (a)\n\n(1)\n\nIn the sample, 7 bulbs produced red flowers.\n\n(c) With reference to your answer in part (a) comment on the belief.\n\n(1)",
+    "question_text": "Mira knows that 12% of tulip bulbs from her usual supplier produce red flowers.\n\nMira believes that the proportion of bulbs from a new supplier that produce red flowers is different from 12%.\n\nShe takes a random sample of 30 bulbs from the new supplier to investigate her belief.\n\n(a) Find the critical region for a suitable test to assess the belief.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the probability of rejection in each tail\n\n(4)\n\n(b) Write down the actual significance level of your test in part (a)\n\n(1)\n\nIn the sample, 7 bulbs produced red flowers.\n\n(c) With reference to your answer in part (a) comment on the belief.\n\n(1)",
     "figures": [],
     "answer": "(a) H₀: p = 0.12, H₁: p ≠ 0.12; X ~ B(30, 0.12); P(X = 0) = 0.0216, P(X ≥ 8) = 0.0221; critical region X = 0 or X ≥ 8; (b) 0.0437; (c) 7 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of bulbs from the new supplier that produce red flowers is different from 0.12",
     "mark_scheme": [
@@ -1715,7 +1715,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {

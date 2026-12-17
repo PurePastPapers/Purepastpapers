@@ -47,16 +47,16 @@ U["Q15_U01"] = dict(type="geometry (similar triangles, show that)", method="Add 
 
 # Q16 passcode
 CON = {"a cube number": lambda d: d in (1, 8), "a square number": lambda d: d in (1, 4, 9), "a prime number": lambda d: d in (2, 3, 5, 7), "an odd number": lambda d: d % 2 == 1, "an even number": lambda d: d % 2 == 0,
-       "greater than 4": lambda d: d > 4, "less than 5": lambda d: d < 5, "a multiple of 3": lambda d: d % 3 == 0, "a factor of 12": lambda d: 12 % d == 0, "a factor of 20": lambda d: 20 % d == 0, "less than 4": lambda d: d < 4}
+       "greater than 4": lambda d: d > 4, "greater than 5": lambda d: d > 5, "less than 5": lambda d: d < 5, "a multiple of 3": lambda d: d % 3 == 0, "a factor of 12": lambda d: 12 % d == 0, "a factor of 20": lambda d: 20 % d == 0, "less than 4": lambda d: d < 4}
 def q16():
     out = []
-    for cs in (("a square number", "a prime number", "less than 5", "an even number"), ("a cube number", "an even number", "greater than 4", "a prime number"), ("a factor of 12", "a multiple of 3", "less than 4", "an odd number")):
+    for cs, p1, p2, obj in ((("a square number", "a prime number", "less than 5", "an even number"), "Kofi", "Lena", "his bike lock"), (("a multiple of 3", "a square number", "greater than 5", "an odd number"), "Maya", "Ben", "the garden shed"), (("a factor of 12", "a multiple of 3", "less than 4", "an odd number"), "Ravi", "Nia", "his suitcase")):
         opts = [[d for d in range(1, 10) if CON[c](d)] for c in cs]; n = [len(o) for o in opts]; tot = n[0]*n[1]*n[2]*n[3]
         assert tot not in (120,) and all(x >= 2 for x in n)
         ex = [o[0] for o in opts]; ordn = ["first", "second", "third", "fourth"]
-        out.append(sh("new conditions", f"Zia has to set a 4-digit security passcode on her phone.\n\nEach digit of the passcode is a number from 1 to 9\nShe can use each number more than once.\n\nZia tells her friend Amber that\n    the first digit is {cs[0]}\n    the second digit is {cs[1]}\n    the third digit is {cs[2]}\n    the fourth digit is {cs[3]}.\n\nThe diagram shows one possible 4-digit passcode: {ex[0]}  {ex[1]}  {ex[2]}  {ex[3]}\n\nAmber is going to have one attempt at guessing Zia's passcode.\n\nWork out the probability that Amber guesses Zia's passcode on the first attempt.\n\n(Total for Question 16 is 3 marks)", f"1/{tot}",
+        out.append(sh("new conditions", f"{p1} sets a 4-digit code to lock {obj}.\n\nEach digit of the code is a whole number from 1 to 9, and a digit can be used more than once.\n\n{p1} tells {p2} that\n    the first digit is {cs[0]}\n    the second digit is {cs[1]}\n    the third digit is {cs[2]}\n    the fourth digit is {cs[3]}.\n\nOne code that fits these clues is {ex[0]}  {ex[1]}  {ex[2]}  {ex[3]}\n\n{p2} makes one guess at {p1}'s code.\n\nWork out the probability that {p2}'s guess is correct.\n\n(Total for Question 16 is 3 marks)", f"1/{tot}",
           ms(("P1", f"for correctly identifying at least two of the number of options, eg {n[0]} options for 1st digit, {n[1]} options for 2nd digit", "May be seen as part of a calculation"), ("P1", f"for process to multiply the four numbers of options with at least three correct, eg {n[0]} × {n[1]} × {n[2]} × {n[3]} (= {tot})", f"or for process to multiply 4 fractions with at least 3 correct, eg 1/{n[0]} × 1/{n[1]} × 1/{n[2]} × 1/{n[3]} oe"), ("A1", f"for 1/{tot} oe")),
-          [f"Options for each digit: {', '.join(f'{o}' for o in n)}", f"Total passcodes = {tot}", f"Probability = 1/{tot}"], ["Including 1 as a prime number", "Using 9 possibilities for every digit", "Adding the numbers of options instead of multiplying", "Forgetting that 1 is a cube and a square number"]))
+          [f"Options for each digit: {', '.join(f'{o}' for o in n)}", f"Total passcodes = {tot}", f"Probability = 1/{tot}"], ["Including 1 as a prime number", "Using 9 possibilities for every digit", "Adding the numbers of options instead of multiplying", "Leaving out 1 where it fits a clue (it is a square number, and a factor of every number)"]))
     return out
 U["Q16_U01"] = dict(type="probability (counting outcomes with conditions)", method="Count options for each digit, multiply, take the reciprocal.", profile={"answer": "unit fraction, 1/n"}, gen=q16, orig="1/120")
 
@@ -96,23 +96,27 @@ def q17c():
             dp = len(sv.split('.')[1]) + 1; f = 10 ** dp; sf = float(sv)
             if sf < v: lo, hi = sf, math.ceil(v * f) / f
             else: lo, hi = math.floor(v * f) / f, sf
-            assert lo < hi and lo <= v <= hi
+            assert lo < hi and lo <= v <= hi and f"{lo:.{dp}f}" != f"{hi:.{dp}f}" and abs(hi - lo) < 2 * 10 ** (1 - dp)
             return f"{lo:.{dp}f}", f"{hi:.{dp}f}"
         rg0 = rg(r[0], s[0]); rg1 = rg(r[1], s[1])
         res.append(sh("new quadratic", f"Solve {poly(a, b, c)} = 0\nGive your solutions correct to 3 significant figures.\n\n(Total for Question 17(b) is 3 marks)", f"x = {s[0]} and x = {N(s[1])}",
-          ms(("M1", f"for substitution into quadratic formula, eg (−{b} ± √({b}² − 4 × {a} × {N(c)}))/(2 × {a}) oe", "Condone one sign error"), ("M1", f"for simplification to (−{b} ± √{D})/{2*a} oe", "or for one correct solution in decimal form"), ("A1", f"for {rg0[0]} to {rg0[1]} and {N(rg1[1])} to {N(rg1[0])}", "If an answer is shown in the range in working and then incorrectly rounded award full marks")),
+          ms(("M1", f"for substitution into quadratic formula, eg (−{b} ± √({b}² − 4 × {a} × {N(c)}))/(2 × {a}) oe", "Condone one sign error"), ("M1", f"for simplification to (−{b} ± √{D})/{2*a} oe", "or for one correct solution in decimal form"), ("A1", f"for {rg0[0]} to {rg0[1]} and {N(rg1[0])} to {N(rg1[1])}", "If an answer is shown in the range in working and then incorrectly rounded award full marks")),
           [f"Discriminant = {b}² − 4 × {a} × {N(c)} = {D}", f"x = (−{b} ± √{D})/{2*a}", f"x = {r[0]:.4f} or {N(f'{r[1]:.4f}')}"], ["Sign error with b or c in the formula", "Dividing by a instead of 2a", "Rounding to 2 d.p. or 3 d.p."]))
     return res
 def q17d():
     out = []
-    for A, p, q in ((2, 3, 2), (5, 2, 3), (4, 5, 3)):
-        # (A k - p)(k + q) with A>1; Alex solves k = p, k = -q
-        e = sp.expand((A*sp.Symbol('k') - p)*(sp.Symbol('k') + q)); k = sp.Symbol('k')
-        a_, b_, c_ = [int(e.coeff(k, i)) for i in (2, 1, 0)]
-        eq = f"{poly(a_, b_, c_, 'k')} = 0"
-        fac = f"({A}k − {p})(k + {q}) = 0" if A != 5 else f"(k + {q})({A}k − {p}) = 0"
-        out.append(sh("new equation", f"Alex has to find the solutions of the quadratic equation {eq}\nHere is his working and answer.\n\n    {fac}\n    k = {p} or k = −{q}\n\nWhat mistake has Alex made?\n\n(Total for Question 17(c) is 1 mark)", f"The first bracket gives {A}k = {p} so k = {p}/{A}, not k = {p}",
-          ms(("C1", "for explanation", f"Acceptable: he hasn't considered the coefficient of {A}; he forgot to divide by {A}; the answer k = {p} should be k = {p}/{A}; the first bracket was not k − {p}; k = {p} is wrong, he should have divided by {A}", f"Not acceptable: one of the answers is wrong; the solutions are not correct; k = {p} is wrong")), [f"{A}k − {p} = 0 gives {A}k = {p}", f"k = {p}/{A}"], ["Saying the answers are wrong without saying why", f"Saying he should have written {A}(k − {p})"]))
+    for (A, p, q), nm, pr, v in (((2, 3, 2), "Noor", "she", "n"), ((5, 2, 3), "Felix", "he", "w"), ((4, 5, 3), "Hana", "she", "t")):
+        # (A v - p)(v + q) with A>1; the student solves v = p, v = -q
+        sv = sp.Symbol(v)
+        e = sp.expand((A*sv - p)*(sv + q))
+        a_, b_, c_ = [int(e.coeff(sv, i)) for i in (2, 1, 0)]
+        eq = f"{poly(a_, b_, c_, v)} = 0"
+        swap = A == 5
+        fac = f"({v} + {q})({A}{v} − {p}) = 0" if swap else f"({A}{v} − {p})({v} + {q}) = 0"
+        which = "second" if swap else "first"
+        assert which in ("first", "second") and fac.index(f"({A}{v}") == (fac.index("(") if not swap else fac.rindex("("))
+        out.append(sh("new equation", f"{nm} is solving the quadratic equation {eq}\nHere is {pr and ('her' if pr == 'she' else 'his')} working and answer.\n\n    {fac}\n    {v} = {p} or {v} = −{q}\n\nWhat mistake has {nm} made?\n\n(Total for Question 17(c) is 1 mark)", f"The {which} bracket gives {A}{v} = {p} so {v} = {p}/{A}, not {v} = {p}",
+          ms(("C1", "for explanation", f"Acceptable: {nm} did not take account of the coefficient {A}; the division by {A} was forgotten; the answer {v} = {p} should be {v} = {p}/{A}; the bracket ({A}{v} − {p}) was treated as ({v} − {p}); {v} = {p} is wrong, it should have been divided by {A}", f"Not acceptable: one of the answers is wrong; the solutions are not correct; {v} = {p} is wrong")), [f"{A}{v} − {p} = 0 gives {A}{v} = {p}", f"{v} = {p}/{A}"], ["Saying the answers are wrong without saying why", f"Saying {nm} should have written {A}({v} − {p})"]))
     return out
 U["Q17_U01"] = dict(type="algebra (completing the square)", method="Halve the x coefficient, square, adjust constant.", profile={"answer": "(x − a)² − b, integers, b positive"}, gen=q17a, orig="(x − 4)² − 13")
 U["Q17_U02"] = dict(type="algebra (turning point from completed square)", method="Read (a, −b).", profile={"answer": "coordinates, positive x, negative y"}, gen=q17b, orig="(4, −13)")
@@ -201,11 +205,11 @@ U["Q21_U01"] = dict(type="geometry (circle theorems)", method="Semicircle angles
 # Q22 bounds
 def q22():
     out = []
-    for cost, sell, t, mn0, yes in ((320, 1240, 85, F("9.80"), True), (250, 940, 64, F("10.70"), False), (410, 1385, 120, F("8.10"), False)):
+    for cost, sell, t, mn0, yes, E, items in ((320, 1240, 85, F("9.80"), True, "Jamal", "candles"), (250, 940, 64, F("10.70"), False, "Freya", "greetings cards"), (410, 1385, 120, F("8.10"), False, "Mateo", "wooden toys")):
         mn = f"{float(mn0):.2f}"; mn0 = F(mn0); nom = F(sell - cost, t); lb = (F(sell) - F("2.5") - cost - F("2.5")) / (t + F("0.5")); assert (lb > mn0) == yes and nom > mn0
         lbs = f"{float(lb):.2f}"; assert float(lb) != float(mn0)
-        concl = (f"Yes: the lower bound of her hourly rate is £{lbs}, which is more than £{mn}, so she definitely earned more than £{mn}" if yes else f"No: the lower bound of her hourly rate is £{lbs}, which is less than £{mn}, so she did not definitely earn more than £{mn}")
-        out.append(sh("new figures" + ("" if yes else " (conclusion flipped)"), f"Ebony makes some bracelets to sell.\n\nThe materials to make all the bracelets cost £{cost}, correct to the nearest £5\nEbony sells all the bracelets for a total of £{sell}, correct to the nearest £5\n\nThe total time taken to make and sell all these bracelets was {t} hours, correct to the nearest hour.\n\nEbony uses this method to calculate her hourly rate of pay\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for someone of Ebony's age is £{mn}\n\nBy considering bounds, determine if Ebony's hourly rate of pay was definitely more than £{mn}\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)", concl,
+        concl = (f"Yes: the lower bound of {E}'s hourly rate is £{lbs}, which is more than £{mn}, so {E} definitely earned more than £{mn} an hour" if yes else f"No: the lower bound of {E}'s hourly rate is £{lbs}, which is less than £{mn}, so {E} did not definitely earn more than £{mn} an hour")
+        out.append(sh("new figures" + ("" if yes else " (conclusion flipped)"), f"{E} makes {items} to sell at a market.\n\nThe materials to make all the {items} cost £{cost}, correct to the nearest £5\n{E} sells all the {items} for a total of £{sell}, correct to the nearest £5\n\nThe total time taken to make and sell all the {items} was {t} hours, correct to the nearest hour.\n\n{E} works out an hourly rate of pay using this method\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for a worker of {E}'s age is £{mn}\n\nBy considering bounds, determine if {E}'s hourly rate of pay was definitely more than £{mn}\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)", concl,
           ms(("B1", f"for stating at least one bound: {cost - 2.5} or {cost + 2.5} or {sell - 2.5} or {sell + 2.5} or {t - 0.5} or {t + 0.5}", "May be seen in calculations", "Accept recurring forms such as 72.499... for upper bounds"), ("P1", f"for correct use of LB and UB to find the lower bound for profit, eg [LB of selling price] − [UB of costs] = {sell - 2.5} − {cost + 2.5} (= {sell - 2.5 - cost - 2.5})"), ("P1", f"(dep P1) for correct use of LB and UB to find the lower bound for hourly rate, eg [LB of profit] ÷ [UB of hours] = {sell - 2.5 - cost - 2.5} ÷ {t + 0.5}"), ("C1", f"for (£){lbs}... and conclusion consistent with it ({'more' if yes else 'not definitely more'} than the minimum) with value from working with correct bounds", "Accept bounds truncated or rounded to at least 2 dp")),
           [f"Lower bound of selling price = {sell - 2.5}", f"Upper bound of cost = {cost + 2.5}", f"Upper bound of time = {t + 0.5}", f"Lower bound of rate = ({sell - 2.5} − {cost + 2.5}) ÷ {t + 0.5} = £{lbs}", f"Compare with £{mn}"], ["Using the given values without bounds", "Using the lower bound of cost", "Using the lower bound of time", "No conclusion"]))
     return out

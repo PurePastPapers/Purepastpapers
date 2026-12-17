@@ -1966,7 +1966,7 @@
    {
     "variation": "new function",
     "command_word": null,
-    "question_text": "(a) Complete the table of values for y = x³ − 5x\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: −12, ?, ?, ?, ?, −2, 12\n\n(2)",
+    "question_text": "(a) Complete the table of values for y = x³ + x² − 6x\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 0, ?, ?, ?, ?, 0, 18\n\n(2)",
     "figures": [
      {
       "type": "table",
@@ -1983,18 +1983,18 @@
       "rows": [
        [
         "y",
-        "-12",
+        "0",
         "",
         "",
         "",
         "",
-        "-2",
-        "12"
+        "0",
+        "18"
        ]
       ]
      }
     ],
-    "answer": "y = 2, 4, 0, −4 for x = −2, −1, 0, 1",
+    "answer": "y = 8, 6, 0, −4 for x = −2, −1, 0, 1",
     "mark_scheme": [
      {
       "mark": "B2",
@@ -2008,28 +2008,28 @@
      }
     ],
     "method_steps": [
-     "x = −2: y = (−2)³ − 5 × (−2) = 2",
-     "x = −1: y = (−1)³ − 5 × (−1) = 4",
-     "x = 0: y = (0)³ − 5 × (0) = 0",
-     "x = 1: y = (1)³ − 5 × (1) = −4"
+     "x = −2: y = (−2)³ + (−2)² − 6 × (−2) = 8",
+     "x = −1: y = (−1)³ + (−1)² − 6 × (−1) = 6",
+     "x = 0: y = (0)³ + (0)² − 6 × (0) = 0",
+     "x = 1: y = (1)³ + (1)² − 6 × (1) = −4"
     ],
     "common_errors": [
      "Sign errors when cubing negative values of x (examiner report)",
      "Cubing a negative number and getting a positive value",
-     "Taking the negative of 5x as well",
+     "Taking the negative of 6x as well",
      "Sign errors when subtracting a negative cube"
     ],
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U01_S3",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q09a",
-     "code_result": "y = 2, 4, 0, −4 for x = −2, −1, 0, 1",
+     "code_result": "y = 8, 6, 0, −4 for x = −2, −1, 0, 1",
      "number_profile_match": true,
-     "blind_solve_answer": "2, 4, 0, -4",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2059,7 +2059,7 @@
    {
     "variation": "new function",
     "command_word": null,
-    "question_text": "(b) Here is a table of values for y = 5x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 12, −2, −4, 0, 4, 2, −12\n\nOn the grid, draw the graph of y = 5x − x³ for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −15 to 15, with grid lines]\n\n(2)",
+    "question_text": "(b) Here is a table of values for y = 5x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 12, −2, −4, 0, 4, 2, −12\n\nOn the grid, draw the graph of y = 5x − x³ for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −20 to 20, with grid lines]\n\n(2)",
     "figures": [
      {
       "type": "grid",
@@ -2068,8 +2068,8 @@
        3
       ],
       "y_range": [
-       -15,
-       15
+       -20,
+       20
       ]
      },
      {
@@ -2129,17 +2129,17 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q09b",
      "code_result": "Smooth curve through (−3, 12), (−2, −2), (−1, −4), (0, 0), (1, 4), (2, 2), (3, −12)",
      "number_profile_match": true,
-     "blind_solve_answer": "Smooth curve through the 7 points",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Graph drawing cannot be given in text"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new function",
     "command_word": null,
-    "question_text": "(b) Here is a table of values for y = 8x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 3, −8, −7, 0, 7, 8, −3\n\nOn the grid, draw the graph of y = 8x − x³ for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −15 to 15, with grid lines]\n\n(2)",
+    "question_text": "(b) Here is a table of values for y = 8x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 3, −8, −7, 0, 7, 8, −3\n\nOn the grid, draw the graph of y = 8x − x³ for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −20 to 20, with grid lines]\n\n(2)",
     "figures": [
      {
       "type": "grid",
@@ -2148,8 +2148,8 @@
        3
       ],
       "y_range": [
-       -15,
-       15
+       -20,
+       20
       ]
      },
      {
@@ -2209,17 +2209,17 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q09b",
      "code_result": "Smooth curve through (−3, 3), (−2, −8), (−1, −7), (0, 0), (1, 7), (2, 8), (3, −3)",
      "number_profile_match": true,
-     "blind_solve_answer": "Smooth curve through the 7 points",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Graph drawing cannot be given in text"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new function",
     "command_word": null,
-    "question_text": "(b) Here is a table of values for y = x³ − 5x\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: −12, 2, 4, 0, −4, −2, 12\n\nOn the grid, draw the graph of y = x³ − 5x for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −15 to 15, with grid lines]\n\n(2)",
+    "question_text": "(b) Here is a table of values for y = x³ + x² − 6x\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 0, 8, 6, 0, −4, 0, 18\n\nOn the grid, draw the graph of y = x³ + x² − 6x for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −20 to 20, with grid lines]\n\n(2)",
     "figures": [
      {
       "type": "grid",
@@ -2228,8 +2228,8 @@
        3
       ],
       "y_range": [
-       -15,
-       15
+       -20,
+       20
       ]
      },
      {
@@ -2247,18 +2247,18 @@
       "rows": [
        [
         "y",
-        "-12",
-        "2",
-        "4",
+        "0",
+        "8",
+        "6",
         "0",
         "-4",
-        "-2",
-        "12"
+        "0",
+        "18"
        ]
       ]
      }
     ],
-    "answer": "Smooth curve through (−3, −12), (−2, 2), (−1, 4), (0, 0), (1, −4), (2, −2), (3, 12)",
+    "answer": "Smooth curve through (−3, 0), (−2, 8), (−1, 6), (0, 0), (1, −4), (2, 0), (3, 18)",
     "mark_scheme": [
      {
       "mark": "B2",
@@ -2287,13 +2287,13 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q09b",
-     "code_result": "Smooth curve through (−3, −12), (−2, 2), (−1, 4), (0, 0), (1, −4), (2, −2), (3, 12)",
+     "code_result": "Smooth curve through (−3, 0), (−2, 8), (−1, 6), (0, 0), (1, −4), (2, 0), (3, 18)",
      "number_profile_match": true,
-     "blind_solve_answer": "Smooth curve through the 7 points",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Graph drawing cannot be given in text"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2324,7 +2324,7 @@
    {
     "variation": "new spinner and results",
     "command_word": null,
-    "question_text": "Lina spins a biased 5-sided spinner 60 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 21, 9, 12, 6, 12\n\nLina is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 5 both times.\n\n(2)",
+    "question_text": "Nadia spins a biased 5-sided spinner 60 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 21, 9, 12, 6, 12\n\nNadia is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 5 both times.\n\n(2)",
     "figures": [
      {
       "type": "table",
@@ -2379,17 +2379,17 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q10a",
      "code_result": "1/25",
      "number_profile_match": true,
-     "blind_solve_answer": "1/25",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new spinner and results",
     "command_word": null,
-    "question_text": "Lina spins a biased 6-sided spinner 80 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5, 6\nFrequency: 20, 14, 12, 14, 10, 10\n\nLina is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 6 both times.\n\n(2)",
+    "question_text": "Nadia spins a biased 6-sided spinner 80 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5, 6\nFrequency: 20, 14, 12, 14, 10, 10\n\nNadia is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 6 both times.\n\n(2)",
     "figures": [
      {
       "type": "table",
@@ -2446,17 +2446,17 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q10a",
      "code_result": "1/64",
      "number_profile_match": true,
-     "blind_solve_answer": "1/64",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new spinner and results",
     "command_word": null,
-    "question_text": "Lina spins a biased 5-sided spinner 50 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 7, 9, 6, 8, 20\n\nLina is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 5 both times.\n\n(2)",
+    "question_text": "Nadia spins a biased 5-sided spinner 50 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 7, 9, 6, 8, 20\n\nNadia is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 5 both times.\n\n(2)",
     "figures": [
      {
       "type": "table",
@@ -2511,11 +2511,11 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q10a",
      "code_result": "4/25",
      "number_profile_match": true,
-     "blind_solve_answer": "4/25",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2546,7 +2546,7 @@
    {
     "variation": "new spinner and results",
     "command_word": null,
-    "question_text": "Lina spins a biased 5-sided spinner 60 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 21, 9, 12, 6, 12\n\nDerek is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Derek can expect to get a score of 1\n\n(2)",
+    "question_text": "Nadia spins a biased 5-sided spinner 60 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 21, 9, 12, 6, 12\n\nCallum is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Callum can expect to get a score of 1\n\n(2)",
     "figures": [
      {
       "type": "table",
@@ -2599,17 +2599,17 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q10b",
      "code_result": "35%",
      "number_profile_match": true,
-     "blind_solve_answer": "35%",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new spinner and results",
     "command_word": null,
-    "question_text": "Lina spins a biased 6-sided spinner 80 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5, 6\nFrequency: 20, 14, 12, 14, 10, 10\n\nDerek is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Derek can expect to get a score of 1\n\n(2)",
+    "question_text": "Nadia spins a biased 6-sided spinner 80 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5, 6\nFrequency: 20, 14, 12, 14, 10, 10\n\nCallum is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Callum can expect to get a score of 1\n\n(2)",
     "figures": [
      {
       "type": "table",
@@ -2664,17 +2664,17 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q10b",
      "code_result": "25%",
      "number_profile_match": true,
-     "blind_solve_answer": "25%",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new spinner and results",
     "command_word": null,
-    "question_text": "Lina spins a biased 5-sided spinner 50 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 7, 9, 6, 8, 20\n\nDerek is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Derek can expect to get a score of 1\n\n(2)",
+    "question_text": "Nadia spins a biased 5-sided spinner 50 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 7, 9, 6, 8, 20\n\nCallum is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Callum can expect to get a score of 1\n\n(2)",
     "figures": [
      {
       "type": "table",
@@ -2727,11 +2727,11 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q10b",
      "code_result": "14%",
      "number_profile_match": true,
-     "blind_solve_answer": "14%",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4894,13 +4894,13 @@
    {
     "variation": "new colours and counts",
     "command_word": null,
-    "question_text": "There are 10 sweets in a box.\nThere are\n3 mint\n5 toffee\nand 2 fudge\nPriya takes at random 2 of these sweets.\n\nWork out the probability that the two are of different colours.\n\n(Total for Question 20 is 3 marks)",
+    "question_text": "There are 10 sweets in a box.\nThere are\n3 mint\n5 toffee\nand 2 fudge\nPriya takes at random 2 of these sweets.\n\nWork out the probability that the two sweets are of different flavours.\n\n(Total for Question 20 is 3 marks)",
     "figures": [],
     "answer": "31/45",
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for process to find a probability of 2 different colours, eg 3/10 × 5/9 or 5/10 × 3/9 or 3/10 × 2/9 or 2/10 × 3/9 or 5/10 × 2/9 or 2/10 × 5/9",
+      "criterion": "for process to find a probability of 2 different flavours, eg 3/10 × 5/9 or 5/10 × 3/9 or 3/10 × 2/9 or 2/10 × 3/9 or 5/10 × 2/9 or 2/10 × 5/9",
       "accept": [
        "May see fraction with denominator 90"
       ]
@@ -4909,7 +4909,7 @@
       "mark": "P1",
       "criterion": "for a complete process, eg 3/10 × 5/9 + 3/10 × 2/9 + 5/10 × 3/9 + 5/10 × 2/9 + 2/10 × 3/9 + 2/10 × 5/9",
       "accept": [
-       "OR: P1 for process to find a probability of 2 of the same colour, eg 3/10 × 2/9, then P1 for a complete process, eg 1 − (3/10 × 2/9 + 5/10 × 4/9 + 2/10 × 1/9)"
+       "OR: P1 for process to find a probability of 2 of the same flavour, eg 3/10 × 2/9, then P1 for a complete process, eg 1 − (3/10 × 2/9 + 5/10 × 4/9 + 2/10 × 1/9)"
       ]
      },
      {
@@ -4927,7 +4927,7 @@
     ],
     "method_steps": [
      "Items are not replaced: second denominator is 9",
-     "P(same colour) = 3/10 × 2/9 + 5/10 × 4/9 + 2/10 × 1/9 = 14/45",
+     "P(same flavour) = 3/10 × 2/9 + 5/10 × 4/9 + 2/10 × 1/9 = 14/45",
      "P(different) = 1 − 14/45 = 31/45"
     ],
     "common_errors": [
@@ -4943,11 +4943,11 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q20",
      "code_result": "31/45",
      "number_profile_match": true,
-     "blind_solve_answer": "31/45",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {

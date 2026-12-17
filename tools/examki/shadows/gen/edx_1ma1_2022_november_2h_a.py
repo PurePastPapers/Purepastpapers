@@ -205,7 +205,7 @@ def q09():
         par = m1 == m2; assert (c2 == 0)
         e2 = f"{a}y = {b}x + {c}"
         ans = (f"Yes: both lines have gradient {fs(m1)}" if par else f"No: the gradients are {fs(m1)} and {fs(m2)}, which are different")
-        out.append(sh("new equations" + ("" if par else " (answer flipped)"), f"Here are the equations of two straight lines.\n\n{l1}          {e2}\n\nOscar says that these lines are parallel.\n\nIs Oscar correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)", ans,
+        out.append(sh("new equations" + ("" if par else " (answer flipped)"), f"Here are the equations of two straight lines.\n\n{l1}          {e2}\n\nTariq says that these lines are parallel.\n\nIs Tariq correct?\nYou must give a reason for your answer.\n\n(Total for Question 9 is 2 marks)", ans,
           ms(("M1", f"for starting to manipulate an equation, eg y = {fs(m2)}x + {fs(F(c, a))} or {a}y = {b}x + {c} written with y = ... or the other equation with a y coefficient of {a}", "Ignore constant terms for both marks"),
              ("A1", f"for a statement and equations which can be used to show that the gradients are {'the same' if par else 'different'}, eg y = {fs(m1)}x + ... and y = {fs(m2)}x + ... and {'both have a gradient of ' + fs(m1) if par else 'the gradients are ' + fs(m1) + ' and ' + fs(m2)}")),
           [f"Write {e2} as y = {fs(m2)}x + {fs(F(c, a))}", f"Gradients: {fs(m1)} and {fs(m2)}", "Parallel lines have equal gradients" if par else "The gradients are not equal so the lines are not parallel"],

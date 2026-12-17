@@ -52,30 +52,37 @@ U["Q01_U01"] = dict(type="probability (Venn diagram)", method="Mutually exclusiv
 U["Q01_U02"] = dict(type="probability (independence, conditional)", method="p from P(B); P(A) from independence; r from conditional probability; s from total 1.", profile={"answer": "2 d.p. probabilities"}, gen=q01b, orig="p = 0.09, q = 0.2, r = 0.16, s = 0.08")
 
 # ---------- Q02 scatter diagram, large data set, pmcc test ----------
-def q02_data(seed, xr, f, nx, ny, lo_r, hi_r, ycap, xd=1, yd=1):
+def q02_data(seed, xr, f, ny, lo_r, hi_r, ycap, xd=1, yd=1):
     rnd = random.Random(seed)
     for _ in range(5000):
         xs = sorted(round(rnd.uniform(*xr), xd) for _ in range(15)); ys = [round(f(x) + rnd.gauss(0, ny), yd) for x in xs]
         if min(ys) < ycap[0] or max(ys) > ycap[1]: continue
-        mx, my = sum(xs)/15, sum(ys)/15; sxy = sum((x - mx)*(y - my) for x, y in zip(xs, ys)); r = sxy/math.sqrt(sum((x - mx)**2 for x in xs)*sum((y - my)**2 for y in ys))
-        if lo_r <= r <= hi_r: rnd.shuffle(xs); 
-        if lo_r <= r <= hi_r:
-            return list(zip(xs, [round(f(x) + 0, 9) for x in xs])) if False else (xs, ys, r)
+        r = pearson(xs, ys)
+        if lo_r <= r <= hi_r: return xs, ys, r
     raise AssertionError("no data")
+def pearson(xs, ys):
+    n = len(xs); mx, my = sum(xs)/n, sum(ys)/n
+    return sum((x - mx)*(y - my) for x, y in zip(xs, ys))/math.sqrt(sum((x - mx)**2 for x in xs)*sum((y - my)**2 for y in ys))
 def q02a():
-    cfg = (("Heathrow", "June and July 2015", "Daily Mean Temperature (°C)", "Daily Total Sunshine (hours)", 11, (11, 22), lambda x: 0.7*x - 5, 1.6, 0.8, 0.97, (0, 14), 1, "Positive (strong)", "positive"),
-           ("Perth", "June and July 1987", "Daily Mean Temperature (°C)", "Daily Mean Wind Speed (knots)", 12, (8, 19), lambda x: 8.0, 2.0, -0.12, 0.12, (0, 20), 1, "No (linear) correlation", "no"),
-           ("Heathrow", "June and July 2015", "Daily Mean Cloud Cover (oktas)", "Daily Maximum Relative Humidity (%)", 13, (1, 8), lambda x: 62 + 3.0*x, 9.0, 0.35, 0.6, (40, 100), 0, "Positive (weak)", "positive"))
+    cfg = (("Daily Mean Temperature (°C)", "Daily Total Sunshine (hours)", 11, (11, 22), lambda x: 0.7*x - 5, 1.6, 0.8, 0.97, (0, 14), "positive"),
+           ("Daily Mean Temperature (°C)", "Daily Mean Wind Speed (knots)", 12, (8, 19), lambda x: 8.0, 2.0, -0.12, 0.12, (0, 20), "no"),
+           ("Daily Mean Cloud Cover (oktas)", "Daily Total Sunshine (hours)", 14, (1, 8), lambda x: 11.5 - 1.2*x, 1.2, -0.95, -0.7, (0, 14), "negative"))
     out = []
-    for st, per, xn, yn, seed, xr, f, ny, lo, hi, cap, xd0, ans, kind in cfg:
-        xd = 0 if "oktas" in xn else 1; yd = 0 if "%" in yn else 1
-        xs, ys, r = q02_data(seed, xr, f, 0, ny, lo, hi, cap, xd, yd)
+    for xn, yn, seed, xr, f, ny, lo, hi, cap, kind in cfg:
+        xd = 0 if "oktas" in xn else 1; yd = 1
+        xs, ys, r = q02_data(seed, xr, f, ny, lo, hi, cap, xd, yd)
         if xd == 0: assert all(1 <= x <= 8 for x in xs)
-        assert (kind == "positive" and r > 0) or (kind == "no" and abs(r) < 0.15)
-        pts = "; ".join(f"({x:g}, {y:g})" for x, y in zip(xs, ys))
-        sc = ms(("B1", "Positive" if kind == "positive" else "No correlation (or zero correlation, or no linear relationship)", "Allow 'strong positive' / 'weak positive' / 'positive correlation'" if kind == "positive" else "Do not accept 'negative' or 'positive'", "'Positive skew' is B0"))
-        out.append(sh("new scatter data; " + ("positive" if kind == "positive" else "no correlation"), f"A random sample of 15 days is taken from the large data set for {st} in {per}.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = {xn} on the horizontal axis and y = {yn} on the vertical axis. The 15 points (x, y) are: {pts}.]\n\n(a) Describe the correlation.\n\n(1)",
-            ans, sc, [f"Look at how y changes as x increases for the 15 points", f"Points are {'rising from lower left to upper right' if kind == 'positive' else 'scattered with no pattern'}"], ["Describing the shape of a distribution (skew) instead of correlation", "Reading the axes the wrong way round"], cw="Describe"))
+        pts = "; ".join(f"({x:g}, {y:g})" for x, y in zip(xs, ys)); assert len(xs) == 15
+        r2 = pearson([float(f"{x:g}") for x in xs], [float(f"{y:g}") for y in ys])
+        assert abs(r2 - r) < 1e-9
+        assert (kind == "positive" and r2 > 0.5) or (kind == "no" and abs(r2) < 0.15) or (kind == "negative" and r2 < -0.5)
+        if kind == "no": ans, row, note = "No correlation", "No correlation (or zero correlation, or no linear relationship)", "Do not accept 'negative' or 'positive'"
+        else:
+            w = "Positive" if kind == "positive" else "Negative"
+            ans, row, note = (w + " (strong)" if kind == "negative" else w), w, f"Allow 'strong {w.lower()}' / '{w.lower()} correlation'"
+        sc = ms(("B1", row, note, "'Positive skew' and 'negative skew' are B0"))
+        out.append(sh("new scatter data; " + kind + " correlation" if kind != "no" else "new scatter data; no correlation", f"A random sample of 15 days is taken from some weather data for a weather station.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = {xn} on the horizontal axis and y = {yn} on the vertical axis. The 15 points (x, y) are: {pts}.]\n\n(a) Describe the correlation.\n\n(1)",
+            ans, sc, ["Look at how y changes as x increases for the 15 points", f"Points are {'rising from lower left to upper right' if kind == 'positive' else 'falling from upper left to lower right' if kind == 'negative' else 'scattered with no pattern'}"], ["Describing the shape of a distribution (skew) instead of correlation", "Reading the axes the wrong way round"], cw="Describe"))
     return out
 U["Q02_U01"] = dict(type="statistics (scatter diagram)", method="Describe the correlation from the scatter diagram.", profile={"answer": "word"}, gen=q02a, orig="Negative")
 SKIP["Q02_U02"] = "Large data set recall (which variable and its units for Perth). Changing it tests a different fact, so it is a new question, not a shadow (lesson 26)."

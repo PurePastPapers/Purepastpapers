@@ -48,10 +48,10 @@ def q01_ctx(n, d, a):
     A = a[0].upper() + a[1:]
     return (f"A rough plane is inclined to the horizontal at an angle α, where tan α = {n}/{d}\n\nA {a} P of mass m is placed on the plane. The coefficient of friction between P and the plane is μ\n\n"
             f"{A} P is in equilibrium and on the point of sliding down the plane. It has been shown that μ = {n}/{d}\n\nFor this part, you are not required to do any further calculations.\n\n")
+Q01DATA = (("heavier", "much heavier", "crate"), ("lighter", "much lighter", "block"), ("heavier", "much heavier", "box"))
 def q01b():
     out = []
-    data = (("heavier", "much heavier", "crate"), ("lighter", "much lighter", "block"), ("heavier", "much heavier", "box"))
-    for (n, d, h, a, b), (cmp_, adv, _) in zip(Q01P, data):
+    for (n, d, h, a, b), (cmp_, adv, _) in zip(Q01P, Q01DATA):
         assert n*n + d*d == h*h
         txt = q01_ctx(n, d, a) + f"{a[0].upper()+a[1:]} P is now removed from the plane and a {adv} {b} Q is placed on the plane.\n\nThe coefficient of friction between Q and the plane is also {n}/{d}\n\n(c) Explain briefly why {b} Q will remain at rest on the plane.\n\n(1)"
         ans = f"The force down the plane (Mg sin α) and the maximum friction (({n}/{d}) × Mg cos α) are both proportional to the mass M, so M cancels and friction (({fs(F(n,h))})Mg) can still balance the force down the plane"
@@ -65,19 +65,19 @@ U["Q01_U02"] = dict(type="mechanics (explain equilibrium, mass cancels)", method
 def q01c():
     out = []
     data = ((F(8, 10), "down", "block"), (F(12, 10), "down", "parcel"), (F(6, 10), "up", "box"))
-    for (n, d, h, a, b), (sp_, dirn, _) in zip(Q01P, data):
-        txt = q01_ctx(n, d, a) + (f"{a[0].upper()+a[1:]} P is now removed from the plane and a much heavier {b} Q is placed on the plane. The coefficient of friction between Q and the plane is also {n}/{d}\n\n"
+    for (n, d, h, a, b), (sp_, dirn, _), (_c, adv, _o) in zip(Q01P, data, Q01DATA):
+        txt = q01_ctx(n, d, a) + (f"{a[0].upper()+a[1:]} P is now removed from the plane and a {adv} {b} Q is placed on the plane. The coefficient of friction between Q and the plane is also {n}/{d}\n\n"
               f"{b[0].upper()+b[1:]} Q is now projected with speed {dec(sp_)} m s⁻¹ {dirn} a line of greatest slope of the plane.\n\n{b[0].upper()+b[1:]} Q is modelled as a particle.\n\nUsing the model,\n\n(d) describe the motion of {b} Q, giving a reason for your answer.\n\n(2)")
         if dirn == "down":
             ans = f"Q slides down the plane at constant speed ({dec(sp_)} m s⁻¹) because there is no resultant force down the plane (no acceleration)"
-            rows = ms(("B1", "Brick slides down the plane with constant speed", "Must say constant speed (the speed stays at the projection speed)"), ("B1", "No resultant force down the plane (so no acceleration), oe", "Friction up the plane equals the weight component down the plane", "Can be scored if they do the calculation"))
+            rows = ms(("B1", f"{b[0].upper()+b[1:]} Q slides down the plane with constant speed", "Must say constant speed (the speed stays at the projection speed)"), ("B1", "No resultant force down the plane (so no acceleration), oe", "Friction up the plane equals the weight component down the plane", "Can be scored if they do the calculation"))
             st = [f"μ = tan α, so the friction ({n}/{d}) × Mg cos α equals Mg sin α", "Sliding, so friction is limiting and acts up the plane", "Resultant force down the plane is zero, so a = 0"]
             er = ["Saying it speeds up because it is moving", "Saying it stops because of friction", "Not saying constant"]
             var = "new speed and object"
         else:
-            ans = f"Q slows down (decelerates) and comes to rest, because friction and the weight component both act down the plane, so there is a resultant force down the plane"
-            rows = ms(("B1", "Q decelerates (slows down) as it moves up the plane, (and comes to rest)", "Accept: stops, then remains at rest"), ("B1", "There is a resultant force down the plane, as friction and the component of weight both act down the plane, oe", "Accept the deceleration 2g sin α found, but this is not required"))
-            st = ["Moving up, so friction acts down the plane", "Weight component Mg sin α also acts down the plane", "Resultant force down the plane, so Q decelerates and comes to rest"]
+            ans = f"Q slows down (decelerates) and comes to rest, because friction and the weight component both act down the plane, so there is a resultant force down the plane. Since μ = tan α, friction can then hold Q, so it comes to rest and then remains at rest"
+            rows = ms(("B1", "Q decelerates (slows down) as it moves up the plane, comes to rest and then remains at rest (as μ = tan α, friction can hold it in equilibrium)", "Must say it stays at rest; 'comes to rest' alone is B0"), ("B1", "There is a resultant force down the plane, as friction and the component of weight both act down the plane, oe", "Accept the deceleration 2g sin α found, but this is not required"))
+            st = ["Moving up, so friction acts down the plane", "Weight component Mg sin α also acts down the plane", "Resultant force down the plane, so Q decelerates and comes to rest", f"At rest, friction needed is Mg sin α = μMg cos α, which is available, so Q then remains at rest"]
             er = ["Saying it moves at constant speed as in the sliding-down case", "Giving friction up the plane"]
             var = "projected up the plane (different motion)"
         out.append(sh(var, txt, ans, rows, st, er, cw="Describe"))
@@ -119,7 +119,7 @@ def q02b():
 U["Q02_U02"] = dict(type="mechanics (vectors: r = ut + ½at², quadratic for T)", method="Equate j components for T (reject negative root); substitute into i component.", profile={"givens": "integer vectors; position j-component negative decimal", "working": "3-term quadratic, one negative root", "answer": "1 d.p. T; 2 d.p. lambda"}, gen=q02b, orig="T = 1.8; lambda = 2.88")
 
 # Q03(i) integrate acceleration (i) ; (ii) differentiate position, speed given
-Q03A = ((4, 3, 14, 3.5, 2, 2, 2), (8, 6, 10, 2.5, 1, 3, 4), (8, 8, 21, 3.5, 1.5, 1, 2))   # q, p, c, t0, t1, r, s ; T = 2
+Q03A = ((4, 3, 14, 3.5, 2, 2, 2), (8, 6, 10, 2.5, 1, 3, 4), (6, 6, 9, 3, 1, 1, 1))   # q, p, c, t0, t1, r, s ; T = 2
 def q03a():
     out = []
     t = sp.Symbol('t'); T = 2

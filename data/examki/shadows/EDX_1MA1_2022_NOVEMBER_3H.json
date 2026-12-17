@@ -2039,7 +2039,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for 19.776 × 10³ oe (numerator), or 12.36 × 10⁵ oe, or for 1.236 × 10ⁿ where n ≠ 6, or for the ordinary number 1236000",
+      "criterion": "for 19.776 × 10³ oe (numerator), or a correct non-standard form, eg 12.36 × 10⁵ or 0.1236 × 10⁷, or for 1.236 × 10ⁿ where n ≠ 6, or for the ordinary number 1236000",
       "accept": [
        "If the answer (for 2 marks) is seen in working and then rounded or truncated, award full marks"
       ]
@@ -2082,7 +2082,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for 8.635 × 10³ oe (numerator), or 3.454 × 10⁵ oe, or for 3.454 × 10ⁿ where n ≠ 5, or for the ordinary number 345400",
+      "criterion": "for 8.635 × 10³ oe (numerator), or a correct non-standard form, eg 34.54 × 10⁴ or 0.3454 × 10⁶, or for 3.454 × 10ⁿ where n ≠ 5, or for the ordinary number 345400",
       "accept": [
        "If the answer (for 2 marks) is seen in working and then rounded or truncated, award full marks"
       ]
@@ -2125,7 +2125,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for 11.76 × 10² oe (numerator), or 7.35 × 10⁴ oe, or for 7.35 × 10ⁿ where n ≠ 4, or for the ordinary number 73500",
+      "criterion": "for 11.76 × 10² oe (numerator), or a correct non-standard form, eg 73.5 × 10³ or 0.735 × 10⁵, or for 7.35 × 10ⁿ where n ≠ 4, or for the ordinary number 73500",
       "accept": [
        "If the answer (for 2 marks) is seen in working and then rounded or truncated, award full marks"
       ]
@@ -2186,7 +2186,7 @@
    {
     "variation": "new expressions",
     "command_word": "Explain",
-    "question_text": "Peter has to subtract (x² − 5x − 2) from (x² + 4x + 7)\n\nHere is his working\n\n(x² + 4x + 7) − (x² − 5x − 2)\n= x² + 4x + 7 − x² − 5x − 2\n= −x + 5\n\nExplain what is wrong with Peter's working.\n\n(Total for Question 10 is 1 mark)",
+    "question_text": "Gareth has to subtract (x² − 5x − 2) from (x² + 4x + 7)\n\nHere is his working\n\n(x² + 4x + 7) − (x² − 5x − 2)\n= x² + 4x + 7 − x² − 5x − 2\n= −x + 5\n\nExplain what is wrong with Gareth's working.\n\n(Total for Question 10 is 1 mark)",
     "figures": [],
     "answer": "He should have + 5x and + 2 on the second line (subtracting a negative gives a positive); the correct answer is 9x + 9",
     "mark_scheme": [
@@ -2214,9 +2214,9 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q10",
      "code_result": "He should have + 5x and + 2 on the second line (subtracting a negative gives a positive); the correct answer is 9x + 9",
      "number_profile_match": true,
-     "blind_solve_answer": "He did not change the signs of -5x and -2 (subtracted negatives should be added)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2224,7 +2224,7 @@
    {
     "variation": "new expressions",
     "command_word": "Explain",
-    "question_text": "Peter has to subtract (x² − 3x − 8) from (2x² + 6x + 1)\n\nHere is his working\n\n(2x² + 6x + 1) − (x² − 3x − 8)\n= 2x² + 6x + 1 − x² − 3x − 8\n= x² + 3x − 7\n\nExplain what is wrong with Peter's working.\n\n(Total for Question 10 is 1 mark)",
+    "question_text": "Gareth has to subtract (x² − 3x − 8) from (2x² + 6x + 1)\n\nHere is his working\n\n(2x² + 6x + 1) − (x² − 3x − 8)\n= 2x² + 6x + 1 − x² − 3x − 8\n= x² + 3x − 7\n\nExplain what is wrong with Gareth's working.\n\n(Total for Question 10 is 1 mark)",
     "figures": [],
     "answer": "He should have + 3x and + 8 on the second line (subtracting a negative gives a positive); the correct answer is x² + 9x + 9",
     "mark_scheme": [
@@ -2252,17 +2252,17 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q10",
      "code_result": "He should have + 3x and + 8 on the second line (subtracting a negative gives a positive); the correct answer is x² + 9x + 9",
      "number_profile_match": true,
-     "blind_solve_answer": "He did not change the signs of -3x and -8 (should be +3x, +8); correct answer x^2+9x+9",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new expressions",
     "command_word": "Explain",
-    "question_text": "Peter has to subtract (x² − 4x − 5) from (3x² + 2x + 6)\n\nHere is his working\n\n(3x² + 2x + 6) − (x² − 4x − 5)\n= 3x² + 2x + 6 − x² − 4x − 5\n= 2x² − 2x + 1\n\nExplain what is wrong with Peter's working.\n\n(Total for Question 10 is 1 mark)",
+    "question_text": "Gareth has to subtract (x² − 4x − 5) from (3x² + 2x + 6)\n\nHere is his working\n\n(3x² + 2x + 6) − (x² − 4x − 5)\n= 3x² + 2x + 6 − x² − 4x − 5\n= 2x² − 2x + 1\n\nExplain what is wrong with Gareth's working.\n\n(Total for Question 10 is 1 mark)",
     "figures": [],
     "answer": "He should have + 4x and + 5 on the second line (subtracting a negative gives a positive); the correct answer is 2x² + 6x + 11",
     "mark_scheme": [
@@ -2290,11 +2290,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q10",
      "code_result": "He should have + 4x and + 5 on the second line (subtracting a negative gives a positive); the correct answer is 2x² + 6x + 11",
      "number_profile_match": true,
-     "blind_solve_answer": "He did not change signs of -4x and -5; correct 2x^2+6x+11",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2486,7 +2486,7 @@
    {
     "variation": "new truncated value",
     "command_word": "Complete",
-    "question_text": "Martin used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down 4.6\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)",
+    "question_text": "Idris used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down 4.6\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)",
     "figures": [],
     "answer": "4.6 ≤ P < 4.7",
     "mark_scheme": [
@@ -2518,17 +2518,17 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q12",
      "code_result": "4.6 ≤ P < 4.7",
      "number_profile_match": true,
-     "blind_solve_answer": "4.6 <= P < 4.7",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Truncation vs rounding unclear; assumed truncation per 'first two digits'"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new truncated value",
     "command_word": "Complete",
-    "question_text": "Martin used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down 0.83\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)",
+    "question_text": "Idris used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down 0.83\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)",
     "figures": [],
     "answer": "0.83 ≤ P < 0.84",
     "mark_scheme": [
@@ -2560,17 +2560,17 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q12",
      "code_result": "0.83 ≤ P < 0.84",
      "number_profile_match": true,
-     "blind_solve_answer": "0.83 <= P < 0.84",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: as above; also whether leading 0 counts as a digit"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new truncated value",
     "command_word": "Complete",
-    "question_text": "Martin used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down 7.3\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)",
+    "question_text": "Idris used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down 7.3\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)",
     "figures": [],
     "answer": "7.3 ≤ P < 7.4",
     "mark_scheme": [
@@ -2602,11 +2602,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q12",
      "code_result": "7.3 ≤ P < 7.4",
      "number_profile_match": true,
-     "blind_solve_answer": "7.3 <= P < 7.4",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: as above"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2636,7 +2636,7 @@
    {
     "variation": "new data; label missing on the horizontal axis",
     "command_word": "Write down",
-    "question_text": "Chen has this information about the time taken by an operator at a call centre to answer each of 80 calls.\n\nTime (t seconds) | Cumulative frequency\n0 < t ≤ 10 | 6\n0 < t ≤ 20 | 30\n0 < t ≤ 30 | 62\n0 < t ≤ 40 | 78\n0 < t ≤ 50 | 80\n\nChen draws a cumulative frequency graph for the information in the table.\nHe plots the points (5, 6), (15, 30), (25, 62), (35, 78), (45, 80) and joins them with a smooth curve starting at (0, 0). Each point is plotted at halfway along each class interval (the midpoints).\nThe horizontal axis is numbered 0 to 50 but has no label.\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
+    "question_text": "Dmitri has this information about the time taken by an operator at a call centre to answer each of 80 calls.\n\nTime (t seconds) | Cumulative frequency\n0 < t ≤ 10 | 6\n0 < t ≤ 20 | 30\n0 < t ≤ 30 | 62\n0 < t ≤ 40 | 78\n0 < t ≤ 50 | 80\n\nDmitri draws a cumulative frequency graph for the information in the table.\nHe plots the points (5, 6), (15, 30), (25, 62), (35, 78), (45, 80) and joins them with a smooth curve starting at (0, 0). Each point is plotted at halfway along each class interval (the midpoints).\nThe horizontal axis is numbered 0 to 50 but has no label.\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
     "figures": [
      {
       "type": "table",
@@ -2696,17 +2696,17 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q13",
      "code_result": "Label missing on the horizontal axis; points plotted at the midpoints of the class intervals (at 5, 15, 25, 35, 45) instead of at the upper ends (10, 20, 30, 40, 50)",
      "number_profile_match": true,
-     "blind_solve_answer": "1 Points plotted at midpoints, should be at upper ends (10,6),(20,30)... 2 Horizontal axis has no label (time t seconds)",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new data; label missing on the vertical (cumulative frequency) axis",
     "command_word": "Write down",
-    "question_text": "Chen has this information about the time that each of 120 customers waited in a queue.\n\nWaiting time (w minutes) | Cumulative frequency\n0 < w ≤ 5 | 9\n0 < w ≤ 10 | 38\n0 < w ≤ 15 | 84\n0 < w ≤ 20 | 111\n0 < w ≤ 25 | 120\n\nChen draws a cumulative frequency graph for the information in the table.\nHe plots the points (0, 9), (5, 38), (10, 84), (15, 111), (20, 120) and joins them with a smooth curve. Each point is plotted at the start of each class interval (the lower ends).\nThe vertical axis is numbered 0 to 120 but has no label.\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
+    "question_text": "Dmitri has this information about the time that each of 120 customers waited in a queue.\n\nWaiting time (w minutes) | Cumulative frequency\n0 < w ≤ 5 | 9\n0 < w ≤ 10 | 38\n0 < w ≤ 15 | 84\n0 < w ≤ 20 | 111\n0 < w ≤ 25 | 120\n\nDmitri draws a cumulative frequency graph for the information in the table.\nHe plots the points (0, 9), (5, 38), (10, 84), (15, 111), (20, 120) and joins them with a smooth curve. Each point is plotted at the start of each class interval (the lower ends).\nThe vertical axis is numbered 0 to 120 but has no label.\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
     "figures": [
      {
       "type": "table",
@@ -2776,7 +2776,7 @@
    {
     "variation": "new data; label missing on the vertical (cumulative frequency) axis",
     "command_word": "Write down",
-    "question_text": "Chen has this information about the journey time of each of 60 buses.\n\nJourney time (t minutes) | Cumulative frequency\n0 < t ≤ 10 | 5\n0 < t ≤ 20 | 19\n0 < t ≤ 30 | 41\n0 < t ≤ 40 | 55\n0 < t ≤ 50 | 60\n\nChen draws a cumulative frequency graph for the information in the table.\nHe plots the points (5, 5), (15, 19), (25, 41), (35, 55), (45, 60) and joins them with a smooth curve starting at (0, 0). Each point is plotted at halfway along each class interval (the midpoints).\nThe vertical axis is numbered 0 to 60 but has no label.\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
+    "question_text": "Dmitri has this information about the journey time of each of 60 buses.\n\nJourney time (t minutes) | Cumulative frequency\n0 < t ≤ 10 | 5\n0 < t ≤ 20 | 19\n0 < t ≤ 30 | 41\n0 < t ≤ 40 | 55\n0 < t ≤ 50 | 60\n\nDmitri draws a cumulative frequency graph for the information in the table.\nHe plots the points (5, 5), (15, 19), (25, 41), (35, 55), (45, 60) and joins them with a smooth curve starting at (0, 0). Each point is plotted at halfway along each class interval (the midpoints).\nThe vertical axis is numbered 0 to 60 but has no label.\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
     "figures": [
      {
       "type": "table",
@@ -2836,11 +2836,11 @@
      "code_file": "gen/edx_1ma1_2022_november_3h.py::q13",
      "code_result": "Label missing on the vertical (cumulative frequency) axis; points plotted at the midpoints of the class intervals (at 5, 15, 25, 35, 45) instead of at the upper ends (10, 20, 30, 40, 50)",
      "number_profile_match": true,
-     "blind_solve_answer": "1 Points plotted at midpoints, should be at upper ends; 2 Vertical axis has no label (cumulative frequency)",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4329,7 +4329,7 @@
       "mark": "P1",
       "criterion": "for a process as far as 3(x² − 8x) or 3(x − 4)² + c",
       "accept": [
-       "c may be 0, or for (x − 4)² − 16"
+       "c may be 0"
       ]
      },
      {
@@ -4379,7 +4379,7 @@
       "mark": "P1",
       "criterion": "for a process as far as 5(x² − 6x) or 5(x − 3)² + c",
       "accept": [
-       "c may be 0, or for (x − 3)² − 9"
+       "c may be 0"
       ]
      },
      {
@@ -4429,7 +4429,7 @@
       "mark": "P1",
       "criterion": "for a process as far as 2(x² − 18x) or 2(x − 9)² + c",
       "accept": [
-       "c may be 0, or for (x − 9)² − 81"
+       "c may be 0"
       ]
      },
      {

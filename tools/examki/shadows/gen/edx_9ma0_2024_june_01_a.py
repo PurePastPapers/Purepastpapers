@@ -209,7 +209,7 @@ U["Q06_U03"] = dict(type="modulus graph (line intersections)", method="Gradients
 # ---------------- Q07 exponential water-depth model
 Q07P = (("tank", "water", F("1.8"), F("0.21"), F("0.3"), F("1.5"), "a cylindrical water tank"),
         ("barrel", "rainwater", F("2.5"), F("0.16"), F("0.4"), F("2.25"), "a cylindrical barrel"),
-        ("reservoir", "water", F("1.6"), F("0.2"), F("0.25"), F("1.0"), "a cylindrical storage tank"))
+        ("storage tank", "water", F("1.6"), F("0.2"), F("0.25"), F("1.0"), "a cylindrical storage tank"))
 def q07():
     out = []
     for nm, liq, h0, a, b, H1, desc in Q07P:

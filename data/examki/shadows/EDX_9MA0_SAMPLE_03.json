@@ -1,0 +1,3919 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (histograms)",
+  "method_summary": "Area is proportional to frequency; scale the width, then height = area ÷ width.",
+  "original_answer": "width 2.5 cm, height 7.2 cm",
+  "number_profile": {
+   "givens": "integers and decimals",
+   "answer": "width and height as 1 d.p. decimals"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "At a supermarket, the waiting time at the checkout (minutes), t, was recorded for each of 60 customers. The results are summarised in the table below.\n\n0 ≤ t < 10: frequency 18\n10 ≤ t < 15: frequency 20\n15 ≤ t < 20: frequency 14\n20 ≤ t < 30: frequency 8\n\nA histogram was drawn to represent these data. The 10 ≤ t < 15 group was represented by a bar of width 2 cm and height 12 cm.\n\n(a) Find the width and the height of the 0 ≤ t < 10 group.\n\n(3)",
+    "figures": [],
+    "answer": "width 4 cm, height 5.4 cm",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Relates area to frequency: 2 × 12 = 24 cm² represents 20, so 1 cm² represents 5/6 (or 1.2 cm² per unit of frequency)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Frequency 18 corresponds to area 21.6 cm², so height = 21.6 ÷ 4 = 5.4 (cm)",
+      "accept": []
+     },
+     {
+      "mark": "B1cao",
+      "criterion": "Width = 10 × 0.4 = 4 (cm)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Area of the bar for 10 ≤ t < 15 = 24 cm² for frequency 20",
+     "Scale: 0.4 cm per minutes",
+     "Width = 4 cm",
+     "Height = 5.4 cm"
+    ],
+    "common_errors": [
+     "Using the frequency as the height",
+     "Using the class width (not the scaled width) for the bar width",
+     "Forgetting to divide the area by the width to find the height"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q01_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q01a",
+     "code_result": "width 4 cm, height 5.4 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "At a college, the distance travelled to college (km), d, was recorded for each of 76 students. The results are summarised in the table below.\n\n0 ≤ d < 2: frequency 15\n2 ≤ d < 5: frequency 27\n5 ≤ d < 10: frequency 22\n10 ≤ d < 20: frequency 12\n\nA histogram was drawn to represent these data. The 2 ≤ d < 5 group was represented by a bar of width 1.8 cm and height 9 cm.\n\n(a) Find the width and the height of the 5 ≤ d < 10 group.\n\n(3)",
+    "figures": [],
+    "answer": "width 3 cm, height 4.4 cm",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Relates area to frequency: 1.8 × 9 = 16.2 cm² represents 27, so 1 cm² represents 5/3 (or 0.6 cm² per unit of frequency)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Frequency 22 corresponds to area 13.2 cm², so height = 13.2 ÷ 3 = 4.4 (cm)",
+      "accept": []
+     },
+     {
+      "mark": "B1cao",
+      "criterion": "Width = 5 × 0.6 = 3 (cm)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Area of the bar for 2 ≤ d < 5 = 16.2 cm² for frequency 27",
+     "Scale: 0.6 cm per km",
+     "Width = 3 cm",
+     "Height = 4.4 cm"
+    ],
+    "common_errors": [
+     "Using the frequency as the height",
+     "Using the class width (not the scaled width) for the bar width",
+     "Forgetting to divide the area by the width to find the height"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q01_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q01a",
+     "code_result": "width 3 cm, height 4.4 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "At a courier depot, the mass of each parcel (kg), m, was recorded for each of 92 parcels. The results are summarised in the table below.\n\n0 ≤ m < 1: frequency 18\n1 ≤ m < 3: frequency 30\n3 ≤ m < 4: frequency 24\n4 ≤ m < 8: frequency 20\n\nA histogram was drawn to represent these data. The 4 ≤ m < 8 group was represented by a bar of width 2 cm and height 3.6 cm.\n\n(a) Find the width and the height of the 1 ≤ m < 3 group.\n\n(3)",
+    "figures": [],
+    "answer": "width 1 cm, height 10.8 cm",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Relates area to frequency: 2 × 3.6 = 7.2 cm² represents 20, so 1 cm² represents 25/9 (or 0.36 cm² per unit of frequency)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Frequency 30 corresponds to area 10.8 cm², so height = 10.8 ÷ 1 = 10.8 (cm)",
+      "accept": []
+     },
+     {
+      "mark": "B1cao",
+      "criterion": "Width = 2 × 0.5 = 1 (cm)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Area of the bar for 4 ≤ m < 8 = 7.2 cm² for frequency 20",
+     "Scale: 0.5 cm per kg",
+     "Width = 1 cm",
+     "Height = 10.8 cm"
+    ],
+    "common_errors": [
+     "Using the frequency as the height",
+     "Using the class width (not the scaled width) for the bar width",
+     "Forgetting to divide the area by the width to find the height"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q01_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q01a",
+     "code_result": "width 1 cm, height 10.8 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 10,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3",
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_DIST_4.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (grouped data, comparison, normal model)",
+  "method_summary": "Mean and s.d. from grouped data; compare; interpolate; normal prediction; comment.",
+  "original_answer": "6.63, 3.69; not supported; 7 days; 4.9 days; model may not be suitable",
+  "number_profile": {
+   "answer": "3 s.f. mean and s.d.; whole numbers of days"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data (belief supported, model not suitable)",
+    "command_word": null,
+    "question_text": "The number of hours of sunshine each day, y, for the month of August at Cambridge are summarised in the table below.\n\n0 ≤ y < 4: frequency 7\n4 ≤ y < 7: frequency 9\n7 ≤ y < 10: frequency 6\n10 ≤ y < 11: frequency 5\n11 ≤ y < 13: frequency 4\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month of August at Cambridge.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Leeming are 6.49 hours and 4.07 hours respectively.\nMia believes that the further south you are, the more consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Mia's belief.\n\n(2)\n\n(c) Estimate the number of days in August at Cambridge where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nOwen models the number of hours of sunshine each day, for the month of August at Cambridge, by N(6.9, 3.5²).\n\n(d) Use Owen's model to predict the number of days in August at Cambridge when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Owen's model.\n\n(1)",
+    "figures": [],
+    "answer": "(a) mean 6.94, s.d. 3.45; (b) Leeming is north of Cambridge and is less consistent: so the calculations support Mia's belief; (c) 7 days; (d) 4.9 days; (e) 4.9 days (model) is less than 7 days (estimate) so the model may not be suitable",
+    "mark_scheme": [
+     {
+      "mark": "B1cao",
+      "criterion": "(a) mean = 215/31 = awrt 6.94",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) σ = √(1861/31 − (their mean)²) = √(11.9313...) (can ft their mean), or s = √((1861 − 31 × (their mean)²)/30)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) awrt 3.45",
+      "accept": [
+       "allow s = awrt 3.51"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Suitable comparison of the standard deviations: Cambridge has a smaller standard deviation (3.45 hours) than Leeming (4.07 hours)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Leeming is north of Cambridge and is less consistent: so the calculations support Mia's belief",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) x̄ + σ ≈ 10.39 so number of days is e.g. (11 − 10.39)/1 × 5 + 4",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 7.05 so 7 days",
+      "accept": [
+       "accept the rounded-down number of days following a correct expression"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) With H the number of hours, P(H > 10.4) or P(Z > 1) = 0.1587...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 31 × 0.1587... = 4.9 or 5 days",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) 4.9 days (model) is less than 7 days (estimate) so the model may not be suitable",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Midpoints and ∑fy, ∑fy² from the table",
+     "Compare the standard deviations and the positions of Cambridge and Leeming",
+     "Interpolate within the class 10 ≤ y < 11",
+     "P(Z > 1) = 0.1587...; multiply by the number of days",
+     "Compare the two predictions"
+    ],
+    "common_errors": [
+     "Using the wrong standard deviation formula (dividing ∑fy² by n − 1 gives the other accepted value)",
+     "Not using the position of the other location in part (b)",
+     "Counting the whole class when estimating the days above x̄ + σ",
+     "Forgetting that 1 standard deviation above the mean means P(Z > 1)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q01_U02_S1",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q01b",
+     "code_result": "(a) mean 6.94, s.d. 3.45; (b) Leeming is north of Cambridge and is less consistent: so the calculations support Mia's belief; (c) 7 days; (d) 4.9 days; (e) 4.9 days (model) is less than 7 days (estimate) so the model may not be suitable",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new data (belief not supported, model not suitable)",
+    "command_word": null,
+    "question_text": "The number of hours of sunshine each day, y, for the month of June at Leuchars are summarised in the table below.\n\n0 ≤ y < 2: frequency 2\n2 ≤ y < 6: frequency 2\n6 ≤ y < 9: frequency 11\n9 ≤ y < 10: frequency 13\n10 ≤ y < 13: frequency 2\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month of June at Leuchars.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Camborne are 8.77 hours and 2.99 hours respectively.\nKarim believes that the further north you are, the less consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Karim's belief.\n\n(2)\n\n(c) Estimate the number of days in June at Leuchars where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nPriya models the number of hours of sunshine each day, for the month of June at Leuchars, by N(8, 2.5²).\n\n(d) Use Priya's model to predict the number of days in June at Leuchars when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Priya's model.\n\n(1)",
+    "figures": [],
+    "answer": "(a) mean 7.97, s.d. 2.49; (b) Camborne is south of Leuchars and is less consistent: so the calculations do not support Karim's belief; (c) 2 days; (d) 4.8 days; (e) 4.8 days (model) is more than 1.7 days (estimate) so the model may not be suitable",
+    "mark_scheme": [
+     {
+      "mark": "B1cao",
+      "criterion": "(a) mean = 239/30 = awrt 7.97",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) σ = √(2090.5/30 − (their mean)²) = √(6.21555...) (can ft their mean), or s = √((2090.5 − 30 × (their mean)²)/29)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) awrt 2.49",
+      "accept": [
+       "allow s = awrt 2.54"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Suitable comparison of the standard deviations: Leuchars has a smaller standard deviation (2.49 hours) than Camborne (2.99 hours)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Camborne is south of Leuchars and is less consistent: so the calculations do not support Karim's belief",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) x̄ + σ ≈ 10.46 so number of days is e.g. (13 − 10.46)/3 × 2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 1.69 so 2 days",
+      "accept": [
+       "accept the rounded-down number of days following a correct expression"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) With H the number of hours, P(H > 10.5) or P(Z > 1) = 0.1587...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 30 × 0.1587... = 4.8 or 5 days",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) 4.8 days (model) is more than 1.7 days (estimate) so the model may not be suitable",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Midpoints and ∑fy, ∑fy² from the table",
+     "Compare the standard deviations and the positions of Leuchars and Camborne",
+     "Interpolate within the class 10 ≤ y < 13",
+     "P(Z > 1) = 0.1587...; multiply by the number of days",
+     "Compare the two predictions"
+    ],
+    "common_errors": [
+     "Using the wrong standard deviation formula (dividing ∑fy² by n − 1 gives the other accepted value)",
+     "Not using the position of the other location in part (b)",
+     "Counting the whole class when estimating the days above x̄ + σ",
+     "Forgetting that 1 standard deviation above the mean means P(Z > 1)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q01_U02_S2",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q01b",
+     "code_result": "(a) mean 7.97, s.d. 2.49; (b) Camborne is south of Leuchars and is less consistent: so the calculations do not support Karim's belief; (c) 2 days; (d) 4.8 days; (e) 4.8 days (model) is more than 1.7 days (estimate) so the model may not be suitable",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data (belief supported, model suitable)",
+    "command_word": null,
+    "question_text": "The number of hours of sunshine each day, y, for the month of July at Waddington are summarised in the table below.\n\n0 ≤ y < 5: frequency 2\n5 ≤ y < 8: frequency 8\n8 ≤ y < 10: frequency 13\n10 ≤ y < 12: frequency 5\n12 ≤ y < 14: frequency 3\n\n(a) Use your calculator to estimate the mean and the standard deviation of the number of hours of sunshine each day, for the month of July at Waddington.\nGive your answers to 3 significant figures.\n\n(3)\n\nThe mean and standard deviation for the number of hours of daily sunshine for the same month at Hurn are 9.45 hours and 1.98 hours respectively.\nTara believes that the further south you are, the more consistent should be the number of hours of daily sunshine.\n\n(b) State, giving a reason, whether or not the calculations in part (a) support Tara's belief.\n\n(2)\n\n(c) Estimate the number of days in July at Waddington where the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\nLuis models the number of hours of sunshine each day, for the month of July at Waddington, by N(8.6, 2.5²).\n\n(d) Use Luis's model to predict the number of days in July at Waddington when the number of hours of sunshine is more than 1 standard deviation above the mean.\n\n(2)\n\n(e) Use your answers to part (c) and part (d) to comment on the suitability of Luis's model.\n\n(1)",
+    "figures": [],
+    "answer": "(a) mean 8.65, s.d. 2.53; (b) Hurn is south of Waddington and is more consistent: so the calculations support Tara's belief; (c) 5 days; (d) 4.9 days; (e) 4.9 days (model) is close to 5.1 days (estimate) so the model is suitable",
+    "mark_scheme": [
+     {
+      "mark": "B1cao",
+      "criterion": "(a) mean = 268/31 = awrt 8.65",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) σ = √(2515.5/31 − (their mean)²) = √(6.40634...) (can ft their mean), or s = √((2515.5 − 31 × (their mean)²)/30)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) awrt 2.53",
+      "accept": [
+       "allow s = awrt 2.57"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Suitable comparison of the standard deviations: Waddington has a larger standard deviation (2.53 hours) than Hurn (1.98 hours)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Hurn is south of Waddington and is more consistent: so the calculations support Tara's belief",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) x̄ + σ ≈ 11.18 so number of days is e.g. (12 − 11.18)/2 × 5 + 3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 5.05 so 5 days",
+      "accept": [
+       "accept the rounded-down number of days following a correct expression"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) With H the number of hours, P(H > 11.1) or P(Z > 1) = 0.1587...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) 31 × 0.1587... = 4.9 or 5 days",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) 4.9 days (model) is close to 5.1 days (estimate) so the model is suitable",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Midpoints and ∑fy, ∑fy² from the table",
+     "Compare the standard deviations and the positions of Waddington and Hurn",
+     "Interpolate within the class 10 ≤ y < 12",
+     "P(Z > 1) = 0.1587...; multiply by the number of days",
+     "Compare the two predictions"
+    ],
+    "common_errors": [
+     "Using the wrong standard deviation formula (dividing ∑fy² by n − 1 gives the other accepted value)",
+     "Not using the position of the other location in part (b)",
+     "Counting the whole class when estimating the days above x̄ + σ",
+     "Forgetting that 1 standard deviation above the mean means P(Z > 1)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q01_U02_S3",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q01b",
+     "code_result": "(a) mean 8.65, s.d. 2.53; (b) Hurn is south of Waddington and is more consistent: so the calculations support Tara's belief; (c) 5 days; (d) 4.9 days; (e) 4.9 days (model) is close to 5.1 days (estimate) so the model is suitable",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (regression, extrapolation)",
+  "method_summary": "Value outside the range of the data means extrapolation, so unreliable.",
+  "original_answer": "unreliable: extrapolation (24 °C outside the data)",
+  "number_profile": {
+   "answer": "statement with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Explain",
+    "question_text": "A café owner records daily mean temperature, t °C, and the number of cold drinks sold, c, for 8 randomly chosen days. The data are shown below.\n\nt (°C): 14, 15.6, 17.2, 18.8, 20.4, 22, 23.6, 25.2\nc: 132, 212, 146, 149, 178, 165, 230, 238\n\n(a) Explain why a linear regression model of c on t based on these data is unreliable for a day when t = 32 °C\n\n(1)",
+    "figures": [],
+    "answer": "t = 32 is above the range of the data (14 to 25.2), so using the model would be extrapolation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Extrapolation: 32 is outside the range of the data (14 to 25.2), so the model is unreliable (o.e.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Range of t is 14 to 25.2",
+     "32 lies outside it"
+    ],
+    "common_errors": [
+     "Saying the data set is too small",
+     "Not referring to the value being outside the range"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q02_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q02a",
+     "code_result": "t = 32 is above the range of the data (14 to 25.2), so using the model would be extrapolation",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Explain",
+    "question_text": "A teacher records the number of hours of revision in a week, h hours, and the test score (%), s, for 10 randomly chosen students. The data are shown below.\n\nh (hours): 5, 6, 8, 9, 11, 12, 14, 15, 17, 19\ns: 33, 65, 50, 80, 79, 41, 51, 90, 76, 70\n\n(a) Explain why a linear regression model of s on h based on these data is unreliable for a student when h = 1\n\n(1)",
+    "figures": [],
+    "answer": "h = 1 is below the range of the data (5 to 19), so using the model would be extrapolation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Extrapolation: 1 is outside the range of the data (5 to 19), so the model is unreliable (o.e.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Range of h is 5 to 19",
+     "1 lies outside it"
+    ],
+    "common_errors": [
+     "Saying the data set is too small",
+     "Not referring to the value being outside the range"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q02_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q02a",
+     "code_result": "h = 1 is below the range of the data (5 to 19), so using the model would be extrapolation",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "flipped: interpolation",
+    "command_word": "State",
+    "question_text": "A leisure centre manager records daily mean temperature, t °C, and the number of swimmers, w, for 12 randomly chosen days. The data are shown below.\n\nt (°C): 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31\nw: 164, 65, 116, 105, 105, 170, 213, 124, 183, 142, 188, 172\n\n(a) State, giving a reason, whether a linear regression model of w on t based on these data is likely to be reliable for a day when t = 24 °C\n\n(1)",
+    "figures": [],
+    "answer": "Likely to be reliable: 24 lies within the range of the data (18 to 31), so this is interpolation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Likely to be reliable since 24 is within the range of the data (18 to 31): interpolation, not extrapolation",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Range of t is 18 to 31",
+     "24 lies inside it"
+    ],
+    "common_errors": [
+     "Saying it is unreliable because the data are not all on a line",
+     "Not referring to the range"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q02_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q02a",
+     "code_result": "Likely to be reliable: 24 lies within the range of the data (18 to 31), so this is interpolation",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark recall: state what the product moment correlation coefficient measures",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (hypothesis test for correlation)",
+  "method_summary": "One-tailed PMCC test against the table critical value.",
+  "original_answer": "reject H₀ (0.609 > 0.5822)",
+  "number_profile": {
+   "answer": "conclusion in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Test",
+    "question_text": "A café owner records daily mean temperature, t °C, and the number of cold drinks sold, c, for 8 randomly chosen days. The data are shown below.\n\nt (°C): 14, 15.6, 17.2, 18.8, 20.4, 22, 23.6, 25.2\nc: 132, 212, 146, 149, 178, 165, 230, 238\n\nThe product moment correlation coefficient for these 8 days is r = 0.660\n\n(a) Stating your hypotheses clearly, test, at the 5% significance level, whether or not the product moment correlation coefficient for the population is greater than zero.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.6215; 0.660 > 0.6215 so reject H₀: there is evidence that the population correlation is greater than zero",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ > 0 (both hypotheses in terms of ρ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value 0.6215 (n = 8, 5% one-tailed)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.660 > 0.6215 so reject H₀; there is evidence that the product moment correlation coefficient for the population is greater than zero",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed test, n = 8: critical value 0.6215",
+     "Compare r = 0.660 with 0.6215",
+     "State the conclusion"
+    ],
+    "common_errors": [
+     "Hypotheses written in terms of r rather than ρ",
+     "Using the two-tailed critical value",
+     "Conclusion that does not refer to the population correlation"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q02_U03_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q02c",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.6215; 0.660 > 0.6215 so reject H₀: there is evidence that the population correlation is greater than zero",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data (flipped: not significant)",
+    "command_word": "Test",
+    "question_text": "A teacher records the number of hours of revision in a week, h hours, and the test score (%), s, for 10 randomly chosen students. The data are shown below.\n\nh (hours): 5, 6, 8, 9, 11, 12, 14, 15, 17, 19\ns: 33, 65, 50, 80, 79, 41, 51, 90, 76, 70\n\nThe product moment correlation coefficient for these 10 students is r = 0.450\n\n(a) Stating your hypotheses clearly, test, at the 5% significance level, whether or not the product moment correlation coefficient for the population is greater than zero.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.5494; 0.450 < 0.5494 so do not reject H₀: there is insufficient evidence that the population correlation is greater than zero",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ > 0 (both hypotheses in terms of ρ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value 0.5494 (n = 10, 5% one-tailed)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.450 < 0.5494 so do not reject H₀; there is insufficient evidence to say that the product moment correlation coefficient for the population is greater than zero",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed test, n = 10: critical value 0.5494",
+     "Compare r = 0.450 with 0.5494",
+     "State the conclusion"
+    ],
+    "common_errors": [
+     "Hypotheses written in terms of r rather than ρ",
+     "Using the two-tailed critical value",
+     "Conclusion that does not refer to the population correlation"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q02_U03_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q02c",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.5494; 0.450 < 0.5494 so do not reject H₀: there is insufficient evidence that the population correlation is greater than zero",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Test",
+    "question_text": "A leisure centre manager records daily mean temperature, t °C, and the number of swimmers, w, for 12 randomly chosen days. The data are shown below.\n\nt (°C): 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31\nw: 164, 65, 116, 105, 105, 170, 213, 124, 183, 142, 188, 172\n\nThe product moment correlation coefficient for these 12 days is r = 0.560\n\n(a) Stating your hypotheses clearly, test, at the 5% significance level, whether or not the product moment correlation coefficient for the population is greater than zero.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.4973; 0.560 > 0.4973 so reject H₀: there is evidence that the population correlation is greater than zero",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ > 0 (both hypotheses in terms of ρ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value 0.4973 (n = 12, 5% one-tailed)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.560 > 0.4973 so reject H₀; there is evidence that the product moment correlation coefficient for the population is greater than zero",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed test, n = 12: critical value 0.4973",
+     "Compare r = 0.560 with 0.4973",
+     "State the conclusion"
+    ],
+    "common_errors": [
+     "Hypotheses written in terms of r rather than ρ",
+     "Using the two-tailed critical value",
+     "Conclusion that does not refer to the population correlation"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q02_U03_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q02c",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.4973; 0.560 > 0.4973 so reject H₀: there is evidence that the population correlation is greater than zero",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q02_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall: suggesting a location from t and w depends on knowing the data set (lesson 26)",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (normal distribution, binomial)",
+  "method_summary": "Find μ from a given tail probability, find P(usable), then a binomial cumulative probability for the unusable ones.",
+  "original_answer": "(a) 0.910; (b) 0.991",
+  "number_profile": {
+   "answer": "probabilities to 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine cuts lengths of wire, L cm, where L is normally distributed with standard deviation 2 cm.\n\nWires with length either less than 72 cm or greater than 78.5 cm cannot be used.\n\nGiven that 2.5% of the wires exceed 78.92 cm,\n\n(a) find the probability that a randomly chosen wire can be used.\n\n(5)\n\nTwelve wires are selected at random.\n\n(b) Find the probability that fewer than 3 of these wires cannot be used.\n\n(2)",
+    "figures": [],
+    "answer": "(a) 0.893; (b) 0.871",
+    "mark_scheme": [
+     {
+      "mark": "B1cao",
+      "criterion": "(a) P(L > 78.92) = 0.025",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Standardises: (78.92 − μ)/2 = 1.96",
+      "accept": []
+     },
+     {
+      "mark": "A1cao",
+      "criterion": "(a) μ = 78.92 − 1.96 × 2 = 75",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) P(72 < L < 78.5) = Φ(1.75) − Φ(−1.5) = 0.8931",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(a) awrt 0.893 (allow ft of their μ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Identifies S ~ B(12, 0.1069) with S the number of wires that cannot be used, q = 1 − 0.8931 (accept 0.107)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) P(S ≤ 2) = awrt 0.871",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Use P(L > 78.92) = 0.025 to find μ = 75",
+     "P(not usable) = 1 − 0.8931 = 0.1069",
+     "S ~ B(12, 0.1069), P(S < 3) = P(S ≤ 2)"
+    ],
+    "common_errors": [
+     "Using z = 1.96 with the wrong sign when finding μ",
+     "Finding the probability of the unusable region as P(usable)",
+     "Calculating P(S ≤ 3) instead of P(S < 3)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q03_U01_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q03a",
+     "code_result": "(a) 0.893; (b) 0.871",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills bags with rice, M g, where M is normally distributed with standard deviation 5 g.\n\nBags with mass either less than 492 g or greater than 507.5 g are rejected.\n\nGiven that 2.5% of the bags exceed 509.8 g,\n\n(a) find the probability that a randomly chosen bag is acceptable.\n\n(5)\n\nFifteen bags are selected at random.\n\n(b) Find the probability that fewer than 4 of these bags are rejected.\n\n(2)",
+    "figures": [],
+    "answer": "(a) 0.878; (b) 0.900",
+    "mark_scheme": [
+     {
+      "mark": "B1cao",
+      "criterion": "(a) P(M > 509.8) = 0.025",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Standardises: (509.8 − μ)/5 = 1.96",
+      "accept": []
+     },
+     {
+      "mark": "A1cao",
+      "criterion": "(a) μ = 509.8 − 1.96 × 5 = 500",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) P(492 < M < 507.5) = Φ(1.5) − Φ(−1.6) = 0.8784",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(a) awrt 0.878 (allow ft of their μ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Identifies S ~ B(15, 0.1216) with S the number of bags that cannot be used, q = 1 − 0.8784 (accept 0.122)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) P(S ≤ 3) = awrt 0.900",
+      "accept": [
+       "0.899 (from q rounded to 3 d.p.)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Use P(M > 509.8) = 0.025 to find μ = 500",
+     "P(not usable) = 1 − 0.8784 = 0.1216",
+     "S ~ B(15, 0.1216), P(S < 4) = P(S ≤ 3)"
+    ],
+    "common_errors": [
+     "Using z = 1.96 with the wrong sign when finding μ",
+     "Finding the probability of the unusable region as P(usable)",
+     "Calculating P(S ≤ 4) instead of P(S < 4)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q03_U01_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q03a",
+     "code_result": "(a) 0.878; (b) 0.900",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills bottles with cleaning liquid, V ml, where V is normally distributed with standard deviation 2.5 ml.\n\nBottles with volume either less than 325.5 ml or greater than 334 ml cannot be sold.\n\nGiven that 2.5% of the bottles exceed 334.9 ml,\n\n(a) find the probability that a randomly chosen bottle is acceptable.\n\n(5)\n\nFourteen bottles are selected at random.\n\n(b) Find the probability that fewer than 3 of these bottles cannot be sold.\n\n(2)",
+    "figures": [],
+    "answer": "(a) 0.909; (b) 0.872",
+    "mark_scheme": [
+     {
+      "mark": "B1cao",
+      "criterion": "(a) P(V > 334.9) = 0.025",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Standardises: (334.9 − μ)/2.5 = 1.96",
+      "accept": []
+     },
+     {
+      "mark": "A1cao",
+      "criterion": "(a) μ = 334.9 − 1.96 × 2.5 = 330",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) P(325.5 < V < 334) = Φ(1.6) − Φ(−1.8) = 0.9093",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(a) awrt 0.909 (allow ft of their μ)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Identifies S ~ B(14, 0.0907) with S the number of bottles that cannot be used, q = 1 − 0.9093 (accept 0.091)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) P(S ≤ 2) = awrt 0.872",
+      "accept": [
+       "0.871 (from q rounded to 3 d.p.)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Use P(V > 334.9) = 0.025 to find μ = 330",
+     "P(not usable) = 1 − 0.9093 = 0.0907",
+     "S ~ B(14, 0.0907), P(S < 3) = P(S ≤ 2)"
+    ],
+    "common_errors": [
+     "Using z = 1.96 with the wrong sign when finding μ",
+     "Finding the probability of the unusable region as P(usable)",
+     "Calculating P(S ≤ 3) instead of P(S < 3)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q03_U01_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q03a",
+     "code_result": "(a) 0.909; (b) 0.872",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (hypothesis test for a normal mean)",
+  "method_summary": "X̄ ~ N(μ, σ²/n); one-tailed 1% test.",
+  "original_answer": "p = 0.0264 > 0.01, do not reject H₀",
+  "number_profile": {
+   "answer": "conclusion in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "A second machine cuts lengths of wire. The length, X cm, of each wire from this machine is normally distributed with standard deviation 1.5 cm.\n\nA random sample of 12 wires from this machine was found to have a mean length of 75.8 cm.\n\n(a) Stating your hypotheses clearly and using a 1% level of significance, test whether or not the mean length of all the wires from the second machine is greater than 75 cm.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 75, H₁: μ > 75; p = 0.0323 > 0.01 (z = 1.848); do not reject H₀: insufficient evidence that the mean length is greater than 75 cm",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 75, H₁: μ > 75",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Selects the model X̄ ~ N(75, 1.5²/12) (stated or implied)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = P(X̄ ≥ 75.8) = awrt 0.0323 (or z = awrt 1.85)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = 0.0323 > 0.01 or z = 1.848 < 2.3263, so not significant",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Do not reject H₀: there is insufficient evidence that the mean length of the wires is greater than 75 cm",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X̄ ~ N(75, 1.5²/12)",
+     "z = (75.8 − 75)/(1.5/√12) = 1.848",
+     "Compare with the 1% critical value 2.3263 (or p with 0.01)",
+     "Conclude in context"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Using a two-tailed critical value",
+     "Conclusion without the context or 'mean'"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q03_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q03b",
+     "code_result": "H₀: μ = 75, H₁: μ > 75; p = 0.0323 > 0.01 (z = 1.848); do not reject H₀: insufficient evidence that the mean length is greater than 75 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context (flipped: significant)",
+    "command_word": "Test",
+    "question_text": "A second machine fills bags with rice. The mass, X g, of each bag from this machine is normally distributed with standard deviation 6 g.\n\nA random sample of 20 bags from this machine was found to have a mean mass of 503.4 g.\n\n(a) Stating your hypotheses clearly and using a 1% level of significance, test whether or not the mean mass of all the bags from the second machine is greater than 500 g.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 500, H₁: μ > 500; p = 0.0056 < 0.01 (z = 2.534); reject H₀: evidence that the mean mass is greater than 500 g",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 500, H₁: μ > 500",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Selects the model X̄ ~ N(500, 6²/20) (stated or implied)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = P(X̄ ≥ 503.4) = awrt 0.0056 (or z = awrt 2.53)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = 0.0056 < 0.01 or z = 2.534 > 2.3263, so significant",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reject H₀: there is evidence that the mean mass of the bags is greater than 500 g",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X̄ ~ N(500, 6²/20)",
+     "z = (503.4 − 500)/(6/√20) = 2.534",
+     "Compare with the 1% critical value 2.3263 (or p with 0.01)",
+     "Conclude in context"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Using a two-tailed critical value",
+     "Conclusion without the context or 'mean'"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q03_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q03b",
+     "code_result": "H₀: μ = 500, H₁: μ > 500; p = 0.0056 < 0.01 (z = 2.534); reject H₀: evidence that the mean mass is greater than 500 g",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "A second machine fills bottles with cleaning liquid. The volume, X ml, of each bottle from this machine is normally distributed with standard deviation 3 ml.\n\nA random sample of 15 bottles from this machine was found to have a mean volume of 331.3 ml.\n\n(a) Stating your hypotheses clearly and using a 1% level of significance, test whether or not the mean volume of all the bottles from the second machine is greater than 330 ml.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 330, H₁: μ > 330; p = 0.0466 > 0.01 (z = 1.678); do not reject H₀: insufficient evidence that the mean volume is greater than 330 ml",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 330, H₁: μ > 330",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Selects the model X̄ ~ N(330, 3²/15) (stated or implied)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = P(X̄ ≥ 331.3) = awrt 0.0466 (or z = awrt 1.68)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = 0.0466 > 0.01 or z = 1.678 < 2.3263, so not significant",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Do not reject H₀: there is insufficient evidence that the mean volume of the bottles is greater than 330 ml",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X̄ ~ N(330, 3²/15)",
+     "z = (331.3 − 330)/(3/√15) = 1.678",
+     "Compare with the 1% critical value 2.3263 (or p with 0.01)",
+     "Conclude in context"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Using a two-tailed critical value",
+     "Conclusion without the context or 'mean'"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q03_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q03b",
+     "code_result": "H₀: μ = 330, H₁: μ > 330; p = 0.0466 > 0.01 (z = 1.678); do not reject H₀: insufficient evidence that the mean volume is greater than 330 ml",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "question_type": "probability (conditional)",
+  "method_summary": "P(A′|B′) = P(A′ ∩ B′)/P(B′) with P(A′ ∩ B′) = 1 − P(A ∪ B).",
+  "original_answer": "0.6",
+  "number_profile": {
+   "givens": "2 d.p. decimals",
+   "answer": "terminating decimal"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new numbers",
+    "command_word": "find",
+    "question_text": "Given that\nP(E) = 0.45   P(F) = 0.4   and   P(E ∩ F) = 0.15\n\nfind\n\n(a) P(E′ | F′)\n\n(2)",
+    "figures": [],
+    "answer": "0.5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(E′ | F′) = P(E′ ∩ F′)/P(F′) = 0.3/0.6, using P(E′ ∩ F′) = 1 − P(E ∪ F) = 1 − (0.45 + 0.4 − 0.15)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(E ∪ F) = 0.7",
+     "P(E′ ∩ F′) = 0.3",
+     "Divide by P(F′) = 0.6"
+    ],
+    "common_errors": [
+     "Finding P(E′ ∩ F′) as (1 − P(E)) × (1 − P(F))",
+     "Dividing by P(F) instead of P(F′)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04a",
+     "code_result": "0.5",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "find",
+    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.15\n\nfind\n\n(a) P(R′ | S′)\n\n(2)",
+    "figures": [],
+    "answer": "0.7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(R′ | S′) = P(R′ ∩ S′)/P(S′) = 0.35/0.5, using P(R′ ∩ S′) = 1 − P(R ∪ S) = 1 − (0.3 + 0.5 − 0.15)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.7",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(R ∪ S) = 0.65",
+     "P(R′ ∩ S′) = 0.35",
+     "Divide by P(S′) = 0.5"
+    ],
+    "common_errors": [
+     "Finding P(R′ ∩ S′) as (1 − P(R)) × (1 − P(S))",
+     "Dividing by P(S) instead of P(S′)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04a",
+     "code_result": "0.7",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "find",
+    "question_text": "Given that\nP(K) = 0.5   P(L) = 0.2   and   P(K ∩ L) = 0.06\n\nfind\n\n(a) P(K′ | L′)\n\n(2)",
+    "figures": [],
+    "answer": "0.45",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(K′ | L′) = P(K′ ∩ L′)/P(L′) = 0.36/0.8, using P(K′ ∩ L′) = 1 − P(K ∪ L) = 1 − (0.5 + 0.2 − 0.06)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.45",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(K ∪ L) = 0.64",
+     "P(K′ ∩ L′) = 0.36",
+     "Divide by P(L′) = 0.8"
+    ],
+    "common_errors": [
+     "Finding P(K′ ∩ L′) as (1 − P(K)) × (1 − P(L))",
+     "Dividing by P(L) instead of P(L′)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04a",
+     "code_result": "0.45",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (independence)",
+  "method_summary": "Compare P(A)P(B) with P(A ∩ B).",
+  "original_answer": "0.35 × 0.45 = 0.1575 ≠ 0.13",
+  "number_profile": {
+   "answer": "statement with values"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new numbers",
+    "command_word": "Explain",
+    "question_text": "Given that\nP(E) = 0.45   P(F) = 0.4   and   P(E ∩ F) = 0.15\n\n(a) Explain why the events E and F are not independent.\n\n(1)",
+    "figures": [],
+    "answer": "P(E) × P(F) = 0.18 ≠ 0.15 = P(E ∩ F)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "P(E) × P(F) = 0.45 × 0.4 = 0.18, which is not equal to P(E ∩ F) = 0.15 (or P(E|F) = 0.375 ≠ P(E) = 0.45)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Independent events satisfy P(E ∩ F) = P(E) × P(F)"
+    ],
+    "common_errors": [
+     "Saying the events are not mutually exclusive",
+     "Comparing without the values"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04b",
+     "code_result": "P(E) × P(F) = 0.18 ≠ 0.15 = P(E ∩ F)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "flipped: independent",
+    "command_word": "Determine",
+    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.15\n\n(a) Determine whether or not the events R and S are independent, giving a reason.\n\n(1)",
+    "figures": [],
+    "answer": "Independent: P(R) × P(S) = 0.15 = P(R ∩ S)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "P(R) × P(S) = 0.3 × 0.5 = 0.15 = P(R ∩ S), so the events are independent (or P(R|S) = 0.3 = P(R))",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Test P(R ∩ S) = P(R) × P(S)"
+    ],
+    "common_errors": [
+     "Concluding not independent because the events overlap",
+     "Stating independent with no values"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04b",
+     "code_result": "Independent: P(R) × P(S) = 0.15 = P(R ∩ S)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "Explain",
+    "question_text": "Given that\nP(K) = 0.5   P(L) = 0.2   and   P(K ∩ L) = 0.06\n\n(a) Explain why the events K and L are not independent.\n\n(1)",
+    "figures": [],
+    "answer": "P(K) × P(L) = 0.1 ≠ 0.06 = P(K ∩ L)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "P(K) × P(L) = 0.5 × 0.2 = 0.1, which is not equal to P(K ∩ L) = 0.06 (or P(K|L) = 0.3 ≠ P(K) = 0.5)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Independent events satisfy P(K ∩ L) = P(K) × P(L)"
+    ],
+    "common_errors": [
+     "Saying the events are not mutually exclusive",
+     "Comparing without the values"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04b",
+     "code_result": "P(K) × P(L) = 0.1 ≠ 0.06 = P(K ∩ L)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q04_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (Venn diagrams, independence)",
+  "method_summary": "P(B ∩ C) = P(B)P(C); fill regions; complement.",
+  "original_answer": "B ∩ C = 0.09, others 0.22, 0.13, 0.23, 0.11, 0.22; 0.44",
+  "number_profile": {
+   "givens": "2 d.p. decimals",
+   "answer": "decimals"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new numbers",
+    "command_word": "Draw",
+    "question_text": "Given that\nP(E) = 0.45   P(F) = 0.4   and   P(E ∩ F) = 0.15\n\nThe event G has P(G) = 0.25\n\nThe events E and G are mutually exclusive and the events F and G are statistically independent.\n\n(a) Draw a Venn diagram to illustrate the events E, F and G, giving the probabilities for each region. If you cannot draw the diagram, state which circles overlap and give the probability of each of the six regions (including the region outside all the circles).\n\n(5)\n\n(b) Find P([F ∪ G]′)\n\n(2)",
+    "figures": [],
+    "answer": "(a) E only 0.3, E ∩ F 0.15, F only 0.15, F ∩ G 0.1, G only 0.15, outside all circles 0.15; (b) 0.45",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) Box with F overlapping both E and G, and G not overlapping E (or three overlapping circles with 0 in A ∩ C and A ∩ B ∩ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Method for P(F ∩ G) = P(F) × P(G) = 0.4 × 0.25",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) P(F ∩ G) = 0.1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) 0.15 and their 0.1 in the correct places, and a method for their 0.15 (0.4 − 0.15 − 0.1)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Fully correct: E only 0.3, E ∩ F 0.15, F only 0.15, F ∩ G 0.1, G only 0.15, outside all circles 0.15",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) P([F ∪ G]′) = 1 − (0.15 + 0.15 + 0.1 + 0.15) or 0.3 + 0.15 (ft their diagram)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0.45",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(F ∩ G) = 0.1",
+     "F only = 0.15",
+     "G only = 0.15",
+     "Outside = 0.15",
+     "P([F ∪ G]′) = 0.45"
+    ],
+    "common_errors": [
+     "Using P(F) × P(G) in the wrong region",
+     "Putting 0.4 in the F only region instead of subtracting the overlaps",
+     "Finding P(F ∪ G) instead of its complement"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U03_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04c",
+     "code_result": "(a) E only 0.3, E ∩ F 0.15, F only 0.15, F ∩ G 0.1, G only 0.15, outside all circles 0.15; (b) 0.45",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "Draw",
+    "question_text": "Given that\nP(R) = 0.3   P(S) = 0.5   and   P(R ∩ S) = 0.15\n\nThe event T has P(T) = 0.2\n\nThe events R and T are mutually exclusive and the events S and T are statistically independent.\n\n(a) Draw a Venn diagram to illustrate the events R, S and T, giving the probabilities for each region. If you cannot draw the diagram, state which circles overlap and give the probability of each of the six regions (including the region outside all the circles).\n\n(5)\n\n(b) Find P([S ∪ T]′)\n\n(2)",
+    "figures": [],
+    "answer": "(a) R only 0.15, R ∩ S 0.15, S only 0.25, S ∩ T 0.1, T only 0.1, outside all circles 0.25; (b) 0.4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) Box with S overlapping both R and T, and T not overlapping R (or three overlapping circles with 0 in A ∩ C and A ∩ B ∩ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Method for P(S ∩ T) = P(S) × P(T) = 0.5 × 0.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) P(S ∩ T) = 0.1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) 0.15 and their 0.1 in the correct places, and a method for their 0.25 (0.5 − 0.15 − 0.1)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Fully correct: R only 0.15, R ∩ S 0.15, S only 0.25, S ∩ T 0.1, T only 0.1, outside all circles 0.25",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) P([S ∪ T]′) = 1 − (0.25 + 0.15 + 0.1 + 0.1) or 0.15 + 0.25 (ft their diagram)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0.4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(S ∩ T) = 0.1",
+     "S only = 0.25",
+     "T only = 0.1",
+     "Outside = 0.25",
+     "P([S ∪ T]′) = 0.4"
+    ],
+    "common_errors": [
+     "Using P(S) × P(T) in the wrong region",
+     "Putting 0.5 in the S only region instead of subtracting the overlaps",
+     "Finding P(S ∪ T) instead of its complement"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U03_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04c",
+     "code_result": "(a) R only 0.15, R ∩ S 0.15, S only 0.25, S ∩ T 0.1, T only 0.1, outside all circles 0.25; (b) 0.4",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "Draw",
+    "question_text": "Given that\nP(K) = 0.5   P(L) = 0.2   and   P(K ∩ L) = 0.06\n\nThe event M has P(M) = 0.3\n\nThe events K and M are mutually exclusive and the events L and M are statistically independent.\n\n(a) Draw a Venn diagram to illustrate the events K, L and M, giving the probabilities for each region. If you cannot draw the diagram, state which circles overlap and give the probability of each of the six regions (including the region outside all the circles).\n\n(5)\n\n(b) Find P([L ∪ M]′)\n\n(2)",
+    "figures": [],
+    "answer": "(a) K only 0.44, K ∩ L 0.06, L only 0.08, L ∩ M 0.06, M only 0.24, outside all circles 0.12; (b) 0.56",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) Box with L overlapping both K and M, and M not overlapping K (or three overlapping circles with 0 in A ∩ C and A ∩ B ∩ C)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Method for P(L ∩ M) = P(L) × P(M) = 0.2 × 0.3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) P(L ∩ M) = 0.06",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) 0.06 and their 0.06 in the correct places, and a method for their 0.08 (0.2 − 0.06 − 0.06)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Fully correct: K only 0.44, K ∩ L 0.06, L only 0.08, L ∩ M 0.06, M only 0.24, outside all circles 0.12",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) P([L ∪ M]′) = 1 − (0.08 + 0.06 + 0.06 + 0.24) or 0.44 + 0.12 (ft their diagram)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 0.56",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L ∩ M) = 0.06",
+     "L only = 0.08",
+     "M only = 0.24",
+     "Outside = 0.12",
+     "P([L ∪ M]′) = 0.56"
+    ],
+    "common_errors": [
+     "Using P(L) × P(M) in the wrong region",
+     "Putting 0.2 in the L only region instead of subtracting the overlaps",
+     "Finding P(L ∪ M) instead of its complement"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q04_U03_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q04c",
+     "code_result": "(a) K only 0.44, K ∩ L 0.06, L only 0.08, L ∩ M 0.06, M only 0.24, outside all circles 0.12; (b) 0.56",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_SAMP_1.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (sampling, context)",
+  "method_summary": "Testing destroys the item, so test a sample.",
+  "original_answer": "the seeds would be destroyed / none left to sell",
+  "number_profile": {
+   "answer": "statement"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Write down",
+    "question_text": "A firework maker claims that its fireworks work as designed. The company has many thousands of fireworks in stock.\n\n(a) Write down a reason why the company should not justify this claim by testing all of its fireworks.\n\n(1)",
+    "figures": [],
+    "answer": "Firing each firework uses it up, so the company would have none left to sell",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The test destroys / uses up the firework (cao): firing each firework uses it up, so there would be none left to sell",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Destructive testing: only a sample can be tested"
+    ],
+    "common_errors": [
+     "Saying it would take too long or cost too much"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05a",
+     "code_result": "Firing each firework uses it up, so the company would have none left to sell",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Write down",
+    "question_text": "A match manufacturer claims that its matches light at the first strike. The company has many thousands of matches in stock.\n\n(a) Write down a reason why the company should not justify this claim by testing all of its matches.\n\n(1)",
+    "figures": [],
+    "answer": "Striking a match uses it up, so the company would have none left to sell",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The test destroys / uses up the matche (cao): striking a match uses it up, so there would be none left to sell",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Destructive testing: only a sample can be tested"
+    ],
+    "common_errors": [
+     "Saying it would take too long or cost too much"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05a",
+     "code_result": "Striking a match uses it up, so the company would have none left to sell",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Write down",
+    "question_text": "A manufacturer of electrical fuses claims that its fuses blow when the current exceeds their rating. The company has many thousands of fuses in stock.\n\n(a) Write down a reason why the company should not justify this claim by testing all of its fuses.\n\n(1)",
+    "figures": [],
+    "answer": "Testing a fuse until it blows destroys it, so the company would have none left to sell",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The test destroys / uses up the fuse (cao): testing a fuse until it blows destroys it, so there would be none left to sell",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Destructive testing: only a sample can be tested"
+    ],
+    "common_errors": [
+     "Saying it would take too long or cost too much"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05a",
+     "code_result": "Testing a fuse until it blows destroys it, so the company would have none left to sell",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (binomial within binomial)",
+  "method_summary": "Binomial for one tray, then a second binomial for the number of trays.",
+  "original_answer": "0.149",
+  "number_profile": {
+   "answer": "3 s.f. probability"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "calculate",
+    "question_text": "A hatchery claims that 65% of its duck eggs hatch.\n\nA random selection of the duck eggs is put into 8 incubators with 20 duck eggs in each incubator.\n\n(a) Assuming that the claim is correct, calculate the probability that in at least half of the incubators, 15 or more of the duck eggs hatch.\n\n(3)",
+    "figures": [],
+    "answer": "0.108",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects a suitable model: S ~ B(20, 0.65) and T ~ B(8, p), T the number of incubators with 15 or more",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = P(S ≥ 15) = 0.2454 (accept 0.245 or better)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(T ≥ 4) = awrt 0.108",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "S ~ B(20, 0.65); p = P(S ≥ 15) = 0.2454",
+     "T ~ B(8, 0.2454)",
+     "At least half of 8 is 4: P(T ≥ 4) = 0.1075"
+    ],
+    "common_errors": [
+     "Using P(S > 15) or P(S ≤ 15)",
+     "Using P(T > half) instead of at least half",
+     "Using a single binomial with the total number of seeds"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05b",
+     "code_result": "0.108",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "calculate",
+    "question_text": "A nursery claims that 60% of its tulip bulbs flower in their first spring.\n\nA random selection of the tulip bulbs is put into 12 pots with 15 tulip bulbs in each pot.\n\n(a) Assuming that the claim is correct, calculate the probability that in at least half of the pots, 10 or more of the tulip bulbs flower.\n\n(3)",
+    "figures": [],
+    "answer": "0.343",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects a suitable model: S ~ B(15, 0.6) and T ~ B(12, p), T the number of pots with 10 or more",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = P(S ≥ 10) = 0.4032 (accept 0.403 or better)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(T ≥ 6) = awrt 0.343",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "S ~ B(15, 0.6); p = P(S ≥ 10) = 0.4032",
+     "T ~ B(12, 0.4032)",
+     "At least half of 12 is 6: P(T ≥ 6) = 0.3433"
+    ],
+    "common_errors": [
+     "Using P(S > 10) or P(S ≤ 10)",
+     "Using P(T > half) instead of at least half",
+     "Using a single binomial with the total number of seeds"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05b",
+     "code_result": "0.343",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "calculate",
+    "question_text": "A garden centre claims that 45% of its cuttings root within six weeks.\n\nA random selection of the cuttings is put into 10 trays with 16 cuttings in each tray.\n\n(a) Assuming that the claim is correct, calculate the probability that in at least half of the trays, 9 or more of the cuttings root.\n\n(3)",
+    "figures": [],
+    "answer": "0.0852",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects a suitable model: S ~ B(16, 0.45) and T ~ B(10, p), T the number of trays with 9 or more",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "p = P(S ≥ 9) = 0.2559 (accept 0.256 or better)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(T ≥ 5) = awrt 0.0852",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "S ~ B(16, 0.45); p = P(S ≥ 9) = 0.2559",
+     "T ~ B(10, 0.2559)",
+     "At least half of 10 is 5: P(T ≥ 5) = 0.0852"
+    ],
+    "common_errors": [
+     "Using P(S > 9) or P(S ≤ 9)",
+     "Using P(T > half) instead of at least half",
+     "Using a single binomial with the total number of seeds"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05b",
+     "code_result": "0.0852",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark recall: the two conditions for a normal approximation to a binomial",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q05_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_HYP_5.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (normal approximation to a binomial)",
+  "method_summary": "N(np, npq), continuity correction, comment on the probability.",
+  "original_answer": "0.0116; evidence the claim is incorrect",
+  "number_profile": {
+   "answer": "3 s.f. probability; comment"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "find",
+    "question_text": "A hatchery claims that 65% of its duck eggs hatch.\n\nA random sample of 180 duck eggs was used and 131 of them hatched.\n\n(a) Assuming that the claim is correct, use a normal approximation to find the probability that at least 131 of the duck eggs hatch.\n\n(3)\n\n(b) Using your answer to part (a), comment on whether or not the proportion of the hatchery's duck eggs that hatch is different from the claim of 65%.\n\n(1)",
+    "figures": [],
+    "answer": "(a) 0.0174; (b) The probability (0.0174) is very small, so there is evidence that the claim (65%) is incorrect (o.e.)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) X ~ N(117, 40.95) (mean 180 × 0.65, variance 180 × 0.65 × 0.35)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) P(X ≥ 131) = P(X > 130.5) = P(Z > (130.5 − 117)/√40.95) with continuity correction",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "(a) z = 2.110, probability = awrt 0.0174",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) The probability (0.0174) is very small, so there is evidence that the claim (65%) is incorrect (o.e.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ N(117, 40.95)",
+     "Continuity correction: P(X ≥ 131) = P(X > 130.5)",
+     "z = 2.110, probability 0.0174",
+     "Compare with the claim and comment"
+    ],
+    "common_errors": [
+     "Omitting the continuity correction or using the wrong half",
+     "Using the standard deviation as the variance",
+     "Saying the claim is wrong when the probability is not small"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U04_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05d",
+     "code_result": "(a) 0.0174; (b) The probability (0.0174) is very small, so there is evidence that the claim (65%) is incorrect (o.e.)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context (flipped: no evidence)",
+    "command_word": "find",
+    "question_text": "A nursery claims that 60% of its tulip bulbs flower in their first spring.\n\nA random sample of 200 tulip bulbs was used and 126 of them flowered.\n\n(a) Assuming that the claim is correct, use a normal approximation to find the probability that at least 126 of the tulip bulbs flower.\n\n(3)\n\n(b) Using your answer to part (a), comment on whether or not the proportion of the nursery's tulip bulbs that flower is different from the claim of 60%.\n\n(1)",
+    "figures": [],
+    "answer": "(a) 0.214; (b) The probability (0.214) is not small, so there is no evidence that the claim (60%) is incorrect (o.e.)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) X ~ N(120, 48) (mean 200 × 0.6, variance 200 × 0.6 × 0.4)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) P(X ≥ 126) = P(X > 125.5) = P(Z > (125.5 − 120)/√48) with continuity correction",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "(a) z = 0.794, probability = awrt 0.214",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) The probability (0.214) is not small, so there is no evidence that the claim (60%) is incorrect (o.e.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ N(120, 48)",
+     "Continuity correction: P(X ≥ 126) = P(X > 125.5)",
+     "z = 0.794, probability 0.2136",
+     "Compare with the claim and comment"
+    ],
+    "common_errors": [
+     "Omitting the continuity correction or using the wrong half",
+     "Using the standard deviation as the variance",
+     "Saying the claim is wrong when the probability is not small"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U04_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05d",
+     "code_result": "(a) 0.214; (b) The probability (0.214) is not small, so there is no evidence that the claim (60%) is incorrect (o.e.)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "find",
+    "question_text": "A garden centre claims that 45% of its cuttings root within six weeks.\n\nA random sample of 220 cuttings was used and 115 of them rooted.\n\n(a) Assuming that the claim is correct, use a normal approximation to find the probability that at least 115 of the cuttings root.\n\n(3)\n\n(b) Using your answer to part (a), comment on whether or not the proportion of the garden centre's cuttings that root is different from the claim of 45%.\n\n(1)",
+    "figures": [],
+    "answer": "(a) 0.0178; (b) The probability (0.0178) is very small, so there is evidence that the claim (45%) is incorrect (o.e.)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) X ~ N(99, 54.45) (mean 220 × 0.45, variance 220 × 0.45 × 0.55)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) P(X ≥ 115) = P(X > 114.5) = P(Z > (114.5 − 99)/√54.45) with continuity correction",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "(a) z = 2.101, probability = awrt 0.0178",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) The probability (0.0178) is very small, so there is evidence that the claim (45%) is incorrect (o.e.)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ N(99, 54.45)",
+     "Continuity correction: P(X ≥ 115) = P(X > 114.5)",
+     "z = 2.101, probability 0.0178",
+     "Compare with the claim and comment"
+    ],
+    "common_errors": [
+     "Omitting the continuity correction or using the wrong half",
+     "Using the standard deviation as the variance",
+     "Saying the claim is wrong when the probability is not small"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q05_U04_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q05d",
+     "code_result": "(a) 0.0178; (b) The probability (0.0178) is very small, so there is evidence that the claim (45%) is incorrect (o.e.)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.4"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "question_type": "mechanics (variable acceleration, vectors)",
+  "method_summary": "Integrate a (fractional power), add constant, substitute t, Pythagoras.",
+  "original_answer": "100 m s⁻¹",
+  "number_profile": {
+   "givens": "integer coefficients, t^(1/2) in j",
+   "answer": "integer speed from a Pythagorean triple"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new coefficients, constant and time",
+    "command_word": "Find",
+    "question_text": "At time t seconds, where t ≥ 0, a particle P moves so that its acceleration a m s⁻² is given by\n\na = 2ti − 3t^(1/2)j\n\nWhen t = 0, the velocity of P is 14i m s⁻¹\n\nFind the speed of P when t = 4\n\n(6)",
+    "figures": [],
+    "answer": "34 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates a with respect to t (powers of t increase by 1)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = t²i − 2t^(3/2)j (C may be omitted)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (t² + 14)i − 2t^(3/2)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 4: v = 30i − 16j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Attempts the magnitude: √(30² + 16²)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Speed = 34 m s⁻¹",
+      "accept": [
+       "ft their v"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Integrate each component",
+     "Use v = 14i when t = 0 to find the constant",
+     "Put t = 4",
+     "Find the magnitude of v using Pythagoras"
+    ],
+    "common_errors": [
+     "Integrating t^(1/2) as t^(3/2) without dividing by 3/2",
+     "Leaving out the constant, so the i component is 16",
+     "Giving the velocity vector instead of the speed",
+     "Differentiating instead of integrating"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q06_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q06",
+     "code_result": "34 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new coefficients, constant and time",
+    "command_word": "Find",
+    "question_text": "At time t seconds, where t ≥ 0, a particle Q moves so that its acceleration a m s⁻² is given by\n\na = 4ti − 9t^(1/2)j\n\nWhen t = 0, the velocity of Q is 4i m s⁻¹\n\nFind the speed of Q when t = 4\n\n(6)",
+    "figures": [],
+    "answer": "60 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates a with respect to t (powers of t increase by 1)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = 2t²i − 6t^(3/2)j (C may be omitted)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (2t² + 4)i − 6t^(3/2)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 4: v = 36i − 48j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Attempts the magnitude: √(36² + 48²)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Speed = 60 m s⁻¹",
+      "accept": [
+       "ft their v"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Integrate each component",
+     "Use v = 4i when t = 0 to find the constant",
+     "Put t = 4",
+     "Find the magnitude of v using Pythagoras"
+    ],
+    "common_errors": [
+     "Integrating t^(1/2) as t^(3/2) without dividing by 3/2",
+     "Leaving out the constant, so the i component is 32",
+     "Giving the velocity vector instead of the speed",
+     "Differentiating instead of integrating"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q06_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q06",
+     "code_result": "60 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new coefficients, constant and time",
+    "command_word": "Find",
+    "question_text": "At time t seconds, where t ≥ 0, a particle R moves so that its acceleration a m s⁻² is given by\n\na = 2ti − 6t^(1/2)j\n\nWhen t = 0, the velocity of R is 8i m s⁻¹\n\nFind the speed of R when t = 4\n\n(6)",
+    "figures": [],
+    "answer": "40 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates a with respect to t (powers of t increase by 1)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = t²i − 4t^(3/2)j (C may be omitted)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (t² + 8)i − 4t^(3/2)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 4: v = 24i − 32j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Attempts the magnitude: √(24² + 32²)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Speed = 40 m s⁻¹",
+      "accept": [
+       "ft their v"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Integrate each component",
+     "Use v = 8i when t = 0 to find the constant",
+     "Put t = 4",
+     "Find the magnitude of v using Pythagoras"
+    ],
+    "common_errors": [
+     "Integrating t^(1/2) as t^(3/2) without dividing by 3/2",
+     "Leaving out the constant, so the i component is 16",
+     "Giving the velocity vector instead of the speed",
+     "Differentiating instead of integrating"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q06_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q06",
+     "code_result": "40 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q07_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (rough inclined plane, deceleration and rest)",
+  "method_summary": "R = mg cos α; resolve along plane; F = μR; compare limiting friction with mg sin α.",
+  "original_answer": "μ = 1/4; the particle does not remain at A",
+  "number_profile": {
+   "givens": "tan α fraction, deceleration fraction of g",
+   "answer": "fraction μ and a verdict"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new angle, deceleration and verdict",
+    "command_word": "Find",
+    "question_text": "A rough ramp is inclined to the horizontal at an angle α, where tan α = 4/3\n\nA crate of mass m is placed on the ramp and then projected up a line of greatest slope of the ramp.\n\nThe coefficient of friction between the crate and the ramp is μ\n\nThe crate moves up the ramp with a constant deceleration of (11/10)g\n\n(a) Find the value of μ\n\n(6)\n\nThe crate comes to rest at the point A on the ramp.\n\n(b) Determine whether the crate will remain at A, carefully justifying your answer.\n\n(2)",
+    "figures": [],
+    "answer": "(a) μ = 1/2; (b) the crate does not remain at A; it slides down",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = mg cos α = 3/5mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves parallel to the plane (three terms, condone sign errors)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "−F − mg sin α = −(11/10)mg, that is F + 4/5mg = 11/10mg, so F = 3/10mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses F = μR",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Produces an equation in μ only: μ × 3/5mg = 3/10mg and solves",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ = 1/2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Compares μ mg cos α = 3/10mg with mg sin α = 4/5mg",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) Limiting friction μ mg cos α = 3/10mg is less than mg sin α = 4/5mg, so the crate does not remain at A (it slides back down)",
+      "accept": [
+       "ft their μ"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = mg cos α",
+     "Resolve parallel to the plane to find F",
+     "F = μR gives μ",
+     "Compare the limiting friction with the weight component down the plane"
+    ],
+    "common_errors": [
+     "Using sin α in R and cos α in the weight component",
+     "Taking the friction as acting down the plane when the particle is at rest",
+     "Concluding without comparing μ mg cos α with mg sin α",
+     "Comparing μ with sin α instead of with tan α, or not stating a conclusion"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q07_U01_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q07",
+     "code_result": "(a) μ = 1/2; (b) the crate does not remain at A; it slides down",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new angle, deceleration and verdict",
+    "command_word": "Find",
+    "question_text": "A rough slope is inclined to the horizontal at an angle α, where tan α = 7/24\n\nA block of mass m is placed on the slope and then projected up a line of greatest slope of the slope.\n\nThe coefficient of friction between the block and the slope is μ\n\nThe block moves up the slope with a constant deceleration of (3/5)g\n\n(a) Find the value of μ\n\n(6)\n\nThe block comes to rest at the point A on the slope.\n\n(b) Determine whether the block will remain at A, carefully justifying your answer.\n\n(2)",
+    "figures": [],
+    "answer": "(a) μ = 1/3; (b) the block remains at A",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = mg cos α = 24/25mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves parallel to the plane (three terms, condone sign errors)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "−F − mg sin α = −(3/5)mg, that is F + 7/25mg = 3/5mg, so F = 8/25mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses F = μR",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Produces an equation in μ only: μ × 24/25mg = 8/25mg and solves",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ = 1/3",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Compares μ mg cos α = 8/25mg with mg sin α = 7/25mg",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) Friction can hold it: μ mg cos α = 8/25mg is at least mg sin α = 7/25mg, so the block remains at A",
+      "accept": [
+       "ft their μ"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = mg cos α",
+     "Resolve parallel to the plane to find F",
+     "F = μR gives μ",
+     "Compare the limiting friction with the weight component down the plane"
+    ],
+    "common_errors": [
+     "Using sin α in R and cos α in the weight component",
+     "Taking the friction as acting down the plane when the particle is at rest",
+     "Concluding without comparing μ mg cos α with mg sin α",
+     "Comparing μ with sin α instead of with tan α, or not stating a conclusion"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q07_U01_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q07",
+     "code_result": "(a) μ = 1/3; (b) the block remains at A",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new angle, deceleration and verdict",
+    "command_word": "Find",
+    "question_text": "A rough plane is inclined to the horizontal at an angle α, where tan α = 8/15\n\nA puck of mass m is placed on the plane and then projected up a line of greatest slope of the plane.\n\nThe coefficient of friction between the puck and the plane is μ\n\nThe puck moves up the plane with a constant deceleration of (11/17)g\n\n(a) Find the value of μ\n\n(6)\n\nThe puck comes to rest at the point A on the plane.\n\n(b) Determine whether the puck will remain at A, carefully justifying your answer.\n\n(2)",
+    "figures": [],
+    "answer": "(a) μ = 1/5; (b) the puck does not remain at A; it slides down",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = mg cos α = 15/17mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves parallel to the plane (three terms, condone sign errors)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "−F − mg sin α = −(11/17)mg, that is F + 8/17mg = 11/17mg, so F = 3/17mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses F = μR",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Produces an equation in μ only: μ × 15/17mg = 3/17mg and solves",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ = 1/5",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Compares μ mg cos α = 3/17mg with mg sin α = 8/17mg",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) Limiting friction μ mg cos α = 3/17mg is less than mg sin α = 8/17mg, so the puck does not remain at A (it slides back down)",
+      "accept": [
+       "ft their μ"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = mg cos α",
+     "Resolve parallel to the plane to find F",
+     "F = μR gives μ",
+     "Compare the limiting friction with the weight component down the plane"
+    ],
+    "common_errors": [
+     "Using sin α in R and cos α in the weight component",
+     "Taking the friction as acting down the plane when the particle is at rest",
+     "Concluding without comparing μ mg cos α with mg sin α",
+     "Comparing μ with sin α instead of with tan α, or not stating a conclusion"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q07_U01_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q07",
+     "code_result": "(a) μ = 1/5; (b) the puck does not remain at A; it slides down",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q08_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (constant acceleration vectors, show that)",
+  "method_summary": "v = u + at with u due north; divide by t.",
+  "original_answer": "(0.7i − 0.1j) m s⁻²",
+  "number_profile": {
+   "givens": "1 d.p. decimals, one negative component",
+   "answer": "decimal vector given"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new craft, velocity and time",
+    "command_word": "Show that",
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively]\n\nA radio controlled model hovercraft is placed on the surface of a frozen lake.\n\nThe hovercraft is modelled as a particle.\n\nAt time t = 0, the hovercraft is at the fixed point O and is moving due north with speed 0.8 m s⁻¹\n\nRelative to O, the position vector of the hovercraft at time t seconds is r metres.\n\nAt time t = 12, the velocity of the hovercraft is (7.2i − 1.6j) m s⁻¹\n\nThe acceleration of the hovercraft is constant.\n\n(a) Show that the acceleration of the hovercraft is (0.6i − 0.2j) m s⁻²\n\n(2)",
+    "figures": [],
+    "answer": "a = (0.6i − 0.2j) m s⁻² (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses v = u + at: (7.2i − 1.6j) = 0.8j + 12a",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a = (0.6i − 0.2j) m s⁻² obtained correctly (given answer)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Use v = u + at with u = initial velocity",
+     "Divide the change in velocity by 12"
+    ],
+    "common_errors": [
+     "Taking the initial velocity as zero",
+     "Not subtracting the initial northward velocity from the j component"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q08_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q08a",
+     "code_result": "a = (0.6i − 0.2j) m s⁻² (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new craft, velocity and time",
+    "command_word": "Show that",
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively]\n\nA remote controlled toy submarine is placed on the surface of a pool.\n\nThe submarine is modelled as a particle.\n\nAt time t = 0, the submarine is at the fixed point O and is moving due north with speed 0.4 m s⁻¹\n\nRelative to O, the position vector of the submarine at time t seconds is r metres.\n\nAt time t = 10, the velocity of the submarine is (5i − 2.6j) m s⁻¹\n\nThe acceleration of the submarine is constant.\n\n(a) Show that the acceleration of the submarine is (0.5i − 0.3j) m s⁻²\n\n(2)",
+    "figures": [],
+    "answer": "a = (0.5i − 0.3j) m s⁻² (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses v = u + at: (5i − 2.6j) = 0.4j + 10a",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a = (0.5i − 0.3j) m s⁻² obtained correctly (given answer)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Use v = u + at with u = initial velocity",
+     "Divide the change in velocity by 10"
+    ],
+    "common_errors": [
+     "Taking the initial velocity as zero",
+     "Not subtracting the initial northward velocity from the j component"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q08_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q08a",
+     "code_result": "a = (0.5i − 0.3j) m s⁻² (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new craft, velocity and time",
+    "command_word": "Show that",
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively]\n\nA model speedboat is placed on the surface of a boating lake.\n\nThe speedboat is modelled as a particle.\n\nAt time t = 0, the speedboat is at the fixed point O and is moving due north with speed 1.5 m s⁻¹\n\nRelative to O, the position vector of the speedboat at time t seconds is r metres.\n\nAt time t = 20, the velocity of the speedboat is (8i − 2.5j) m s⁻¹\n\nThe acceleration of the speedboat is constant.\n\n(a) Show that the acceleration of the speedboat is (0.4i − 0.2j) m s⁻²\n\n(2)",
+    "figures": [],
+    "answer": "a = (0.4i − 0.2j) m s⁻² (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses v = u + at: (8i − 2.5j) = 1.5j + 20a",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a = (0.4i − 0.2j) m s⁻² obtained correctly (given answer)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Use v = u + at with u = initial velocity",
+     "Divide the change in velocity by 20"
+    ],
+    "common_errors": [
+     "Taking the initial velocity as zero",
+     "Not subtracting the initial northward velocity from the j component"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q08_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q08a",
+     "code_result": "a = (0.4i − 0.2j) m s⁻² (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q08_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3",
+   "EDX_MATH_MECH_KIN_7.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (constant acceleration vectors, direction vs position)",
+  "method_summary": "r = ut + ½at²; equate components of r, then of v.",
+  "original_answer": "r = 0.6t j + ½(0.7i − 0.1j)t²; t = 1.5; t = 0.75",
+  "number_profile": {
+   "givens": "1 d.p. decimals",
+   "answer": "terminating decimal t values, r with decimal coefficients"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new craft, acceleration and initial speed",
+    "command_word": "Find",
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively]\n\nA radio controlled model hovercraft is placed on the surface of a frozen lake.\n\nThe hovercraft is modelled as a particle.\n\nAt time t = 0, the hovercraft is at the fixed point O and is moving due north with speed 0.8 m s⁻¹\n\nRelative to O, the position vector of the hovercraft at time t seconds is r metres.\n\nAt time t = 12, the velocity of the hovercraft is (7.2i − 1.6j) m s⁻¹\n\nThe acceleration of the hovercraft is constant.\n\nThe acceleration of the hovercraft is (0.6i − 0.2j) m s⁻²\n\n(a) Find r in terms of t.\n\n(2)\n\n(b) Find the value of t when the hovercraft is north-east of O.\n\n(3)\n\n(c) Find the value of t when the hovercraft is moving in a north-east direction.\n\n(3)",
+    "figures": [],
+    "answer": "(a) r = (0.3t²)i + (0.8t − 0.1t²)j; (b) t = 2; (c) t = 1",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses r = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) r = 0.8t j + ½(0.6i − 0.2j)t² = (0.3t²)i + (0.8t − 0.1t²)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Equates the i and j components of their r",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) 0.3t² = 0.8t − 0.1t²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) t = 2 (reject t = 0)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses v = u + at for general t: v = 0.8j + (0.6i − 0.2j)t",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Equates the i and j components of their v",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) 0.6t = 0.8 − 0.2t, so t = 1",
+      "accept": [
+       "ft an incorrect equation"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r = ut + ½at²",
+     "Equate components of r (t > 0)",
+     "Find v at general t and equate its components"
+    ],
+    "common_errors": [
+     "In (c) equating the components of r instead of v (giving the answer to (b))",
+     "In (b) equating the components of v instead of r",
+     "Dividing by t incorrectly and leaving t = 0 as the only root",
+     "Forgetting the ½ in r = ut + ½at²"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q08_U02_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q08b",
+     "code_result": "(a) r = (0.3t²)i + (0.8t − 0.1t²)j; (b) t = 2; (c) t = 1",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new craft, acceleration and initial speed",
+    "command_word": "Find",
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively]\n\nA remote controlled toy submarine is placed on the surface of a pool.\n\nThe submarine is modelled as a particle.\n\nAt time t = 0, the submarine is at the fixed point O and is moving due north with speed 0.4 m s⁻¹\n\nRelative to O, the position vector of the submarine at time t seconds is r metres.\n\nAt time t = 10, the velocity of the submarine is (5i − 2.6j) m s⁻¹\n\nThe acceleration of the submarine is constant.\n\nThe acceleration of the submarine is (0.5i − 0.3j) m s⁻²\n\n(a) Find r in terms of t.\n\n(2)\n\n(b) Find the value of t when the submarine is north-east of O.\n\n(3)\n\n(c) Find the value of t when the submarine is moving in a north-east direction.\n\n(3)",
+    "figures": [],
+    "answer": "(a) r = (0.25t²)i + (0.4t − 0.15t²)j; (b) t = 1; (c) t = 0.5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses r = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) r = 0.4t j + ½(0.5i − 0.3j)t² = (0.25t²)i + (0.4t − 0.15t²)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Equates the i and j components of their r",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) 0.25t² = 0.4t − 0.15t²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) t = 1 (reject t = 0)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses v = u + at for general t: v = 0.4j + (0.5i − 0.3j)t",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Equates the i and j components of their v",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) 0.5t = 0.4 − 0.3t, so t = 0.5",
+      "accept": [
+       "ft an incorrect equation"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r = ut + ½at²",
+     "Equate components of r (t > 0)",
+     "Find v at general t and equate its components"
+    ],
+    "common_errors": [
+     "In (c) equating the components of r instead of v (giving the answer to (b))",
+     "In (b) equating the components of v instead of r",
+     "Dividing by t incorrectly and leaving t = 0 as the only root",
+     "Forgetting the ½ in r = ut + ½at²"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q08_U02_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q08b",
+     "code_result": "(a) r = (0.25t²)i + (0.4t − 0.15t²)j; (b) t = 1; (c) t = 0.5",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new craft, acceleration and initial speed",
+    "command_word": "Find",
+    "question_text": "[In this question i and j are horizontal unit vectors due east and due north respectively]\n\nA model speedboat is placed on the surface of a boating lake.\n\nThe speedboat is modelled as a particle.\n\nAt time t = 0, the speedboat is at the fixed point O and is moving due north with speed 1.5 m s⁻¹\n\nRelative to O, the position vector of the speedboat at time t seconds is r metres.\n\nAt time t = 20, the velocity of the speedboat is (8i − 2.5j) m s⁻¹\n\nThe acceleration of the speedboat is constant.\n\nThe acceleration of the speedboat is (0.4i − 0.2j) m s⁻²\n\n(a) Find r in terms of t.\n\n(2)\n\n(b) Find the value of t when the speedboat is north-east of O.\n\n(3)\n\n(c) Find the value of t when the speedboat is moving in a north-east direction.\n\n(3)",
+    "figures": [],
+    "answer": "(a) r = (0.2t²)i + (1.5t − 0.1t²)j; (b) t = 5; (c) t = 2.5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Uses r = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) r = 1.5t j + ½(0.4i − 0.2j)t² = (0.2t²)i + (1.5t − 0.1t²)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Equates the i and j components of their r",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) 0.2t² = 1.5t − 0.1t²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) t = 5 (reject t = 0)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses v = u + at for general t: v = 1.5j + (0.4i − 0.2j)t",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Equates the i and j components of their v",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) 0.4t = 1.5 − 0.2t, so t = 2.5",
+      "accept": [
+       "ft an incorrect equation"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r = ut + ½at²",
+     "Equate components of r (t > 0)",
+     "Find v at general t and equate its components"
+    ],
+    "common_errors": [
+     "In (c) equating the components of r instead of v (giving the answer to (b))",
+     "In (b) equating the components of v instead of r",
+     "Dividing by t incorrectly and leaving t = 0 as the only root",
+     "Forgetting the ½ in r = ut + ½at²"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q08_U02_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q08b",
+     "code_result": "(a) r = (0.2t²)i + (1.5t − 0.1t²)j; (b) t = 5; (c) t = 2.5",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q09_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (statics: ladder moments)",
+  "method_summary": "Moments about A; tan α; S in terms of W.",
+  "original_answer": "S = 3W",
+  "number_profile": {
+   "givens": "tan α fraction, integer load multiple",
+   "answer": "integer multiple of W given"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new load, angle and coefficient",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 4W\n\n(5)",
+    "figures": [],
+    "answer": "S = 4W (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or any complete method) to produce an equation in S, W and α only",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Equation correct or with one error or omission",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "W × a cos α + 4W × 2a cos α = S × 2a sin α",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses tan α = 9/8 to obtain S in terms of W only: S = (9W)/(2 tan α) = (9W)/9/4",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = 4W obtained correctly (given answer)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A",
+     "Divide by 2a cos α to get S tan α",
+     "Substitute tan α"
+    ],
+    "common_errors": [
+     "Using the length a instead of 2a for the top of the ladder",
+     "Putting the weight of the ladder at the top instead of at its midpoint",
+     "Using sin α and cos α the wrong way round in the moments",
+     "Including friction or P in the moments about A (they have zero moment)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09a",
+     "code_result": "S = 4W (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new load, angle and coefficient",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 1/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 5W\n\n(5)",
+    "figures": [],
+    "answer": "S = 5W (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or any complete method) to produce an equation in S, W and α only",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Equation correct or with one error or omission",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "W × a cos α + 5W × 2a cos α = S × 2a sin α",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses tan α = 11/10 to obtain S in terms of W only: S = (11W)/(2 tan α) = (11W)/11/5",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = 5W obtained correctly (given answer)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A",
+     "Divide by 2a cos α to get S tan α",
+     "Substitute tan α"
+    ],
+    "common_errors": [
+     "Using the length a instead of 2a for the top of the ladder",
+     "Putting the weight of the ladder at the top instead of at its midpoint",
+     "Using sin α and cos α the wrong way round in the moments",
+     "Including friction or P in the moments about A (they have zero moment)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09a",
+     "code_result": "S = 5W (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new load, angle and coefficient",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\n(a) Show that the reaction of the wall on the ladder at B has magnitude 6W\n\n(5)",
+    "figures": [],
+    "answer": "S = 6W (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or any complete method) to produce an equation in S, W and α only",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Equation correct or with one error or omission",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "W × a cos α + 6W × 2a cos α = S × 2a sin α",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses tan α = 13/12 to obtain S in terms of W only: S = (13W)/(2 tan α) = (13W)/13/6",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = 6W obtained correctly (given answer)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A",
+     "Divide by 2a cos α to get S tan α",
+     "Substitute tan α"
+    ],
+    "common_errors": [
+     "Using the length a instead of 2a for the top of the ladder",
+     "Putting the weight of the ladder at the top instead of at its midpoint",
+     "Using sin α and cos α the wrong way round in the moments",
+     "Including friction or P in the moments about A (they have zero moment)"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09a",
+     "code_result": "S = 6W (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q09_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.6",
+   "EDX_MATH_MECH_FORCES_8.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (statics: limiting friction range)",
+  "method_summary": "R = total weight; F = μR; P between S − F and S + F.",
+  "original_answer": "W ≤ P ≤ 5W",
+  "number_profile": {
+   "givens": "tan α fraction, μ fraction",
+   "answer": "integer multiples of W, both bounds positive"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new load, angle and coefficient",
+    "command_word": "Find",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 4W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
+    "figures": [],
+    "answer": "2W ≤ P ≤ 6W",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 5W (resolving vertically)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses F = μR: F = 2/5 × 5W = 2W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves horizontally: P_max = 4W + F or P_min = 4W − F",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P_max = 6W or P_min = 2W",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2W ≤ P ≤ 6W",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Resolve vertically for R",
+     "Maximum friction F = μR",
+     "Horizontally P + F = S at one extreme and P − F = S at the other"
+    ],
+    "common_errors": [
+     "Taking R as the weight of the ladder only",
+     "Adding F to P instead of to S, or giving only one end of the range",
+     "Quoting P = S − F and P = S + F without stating which is the range",
+     "Forgetting that the builder's weight acts through R"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09b",
+     "code_result": "2W ≤ P ≤ 6W",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new load, angle and coefficient",
+    "command_word": "Find",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 1/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 5W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
+    "figures": [],
+    "answer": "3W ≤ P ≤ 7W",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 6W (resolving vertically)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses F = μR: F = 1/3 × 6W = 2W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves horizontally: P_max = 5W + F or P_min = 5W − F",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P_max = 7W or P_min = 3W",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "3W ≤ P ≤ 7W",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Resolve vertically for R",
+     "Maximum friction F = μR",
+     "Horizontally P + F = S at one extreme and P − F = S at the other"
+    ],
+    "common_errors": [
+     "Taking R as the weight of the ladder only",
+     "Adding F to P instead of to S, or giving only one end of the range",
+     "Quoting P = S − F and P = S + F without stating which is the range",
+     "Forgetting that the builder's weight acts through R"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09b",
+     "code_result": "3W ≤ P ≤ 7W",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new load, angle and coefficient",
+    "command_word": "Find",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 6W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
+    "figures": [],
+    "answer": "4W ≤ P ≤ 8W",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 7W (resolving vertically)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses F = μR: F = 2/7 × 7W = 2W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves horizontally: P_max = 6W + F or P_min = 6W − F",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P_max = 8W or P_min = 4W",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "4W ≤ P ≤ 8W",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Resolve vertically for R",
+     "Maximum friction F = μR",
+     "Horizontally P + F = S at one extreme and P − F = S at the other"
+    ],
+    "common_errors": [
+     "Taking R as the weight of the ladder only",
+     "Adding F to P instead of to S, or giving only one end of the range",
+     "Quoting P = S − F and P = S + F without stating which is the range",
+     "Forgetting that the builder's weight acts through R"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09b",
+     "code_result": "4W ≤ P ≤ 8W",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q09_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.6",
+   "EDX_MATH_MECH_FORCES_8.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (statics: explain effect of weight at foot)",
+  "method_summary": "S unchanged by moments about A; R increases; μR increases.",
+  "original_answer": "Moments about A: reaction at B unchanged; R increases; maximum friction increases",
+  "number_profile": {
+   "answer": "worded explanation with the values of R and limiting friction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new load and extra weight at the foot",
+    "command_word": "Explain",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 4W. Normal reaction of the ground on the ladder at A: 5W.\n\nOften in practice, instead of pushing, a friend will simply stand on the bottom of the ladder, at A. Suppose a second helper of weight 2W stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "figures": [],
+    "answer": "Moments about A: S is unchanged at 4W; resolving vertically R increases from 5W to 7W; the maximum friction μR increases from 2W to 2.8W, so more friction is available to balance S",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A show that the reaction at B is unchanged (the extra weight at A has no moment about A): S = 4W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolving vertically shows R increases: R = 5W + 2W = 7W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 2W to 2.8W, so the ladder is less likely to slip",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A: the new weight at A does not change S",
+     "Resolve vertically: R increases",
+     "F_max = μR increases, so more friction is available"
+    ],
+    "common_errors": [
+     "Saying the weight pushes the ladder into the wall, so S increases",
+     "Saying friction is increased without saying that R (and hence μR) increases",
+     "Not stating that the wall reaction is unchanged"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U03_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09c",
+     "code_result": "Moments about A: S is unchanged at 4W; resolving vertically R increases from 5W to 7W; the maximum friction μR increases from 2W to 2.8W, so more friction is available to balance S",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new load and extra weight at the foot",
+    "command_word": "Explain",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 1/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 5W. Normal reaction of the ground on the ladder at A: 6W.\n\nOften in practice, instead of pushing, a neighbour will simply stand on the bottom of the ladder, at A. Suppose a friend of weight 3W stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "figures": [],
+    "answer": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 2W to 3W, so more friction is available to balance S",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A show that the reaction at B is unchanged (the extra weight at A has no moment about A): S = 5W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolving vertically shows R increases: R = 6W + 3W = 9W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 2W to 3W, so the ladder is less likely to slip",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A: the new weight at A does not change S",
+     "Resolve vertically: R increases",
+     "F_max = μR increases, so more friction is available"
+    ],
+    "common_errors": [
+     "Saying the weight pushes the ladder into the wall, so S increases",
+     "Saying friction is increased without saying that R (and hence μR) increases",
+     "Not stating that the wall reaction is unchanged"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U03_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09c",
+     "code_result": "Moments about A: S is unchanged at 5W; resolving vertically R increases from 6W to 9W; the maximum friction μR increases from 2W to 3W, so more friction is available to balance S",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new load and extra weight at the foot",
+    "command_word": "Explain",
+    "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/7\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA gardener of weight 6W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a colleague applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 13/12\n\nA gardener is modelled as a particle and the ladder is modelled as a uniform rod.\n\nReaction of the wall on the ladder at B: 6W. Normal reaction of the ground on the ladder at A: 7W.\n\nOften in practice, instead of pushing, a colleague will simply stand on the bottom of the ladder, at A. Suppose a colleague of weight 4W stands at A, so no force P is applied.\n\nExplain briefly how this helps to stop the ladder from slipping.\n\n(3)",
+    "figures": [],
+    "answer": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 11W; the maximum friction μR increases from 2W to (22/7)W, so more friction is available to balance S",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Moments about A show that the reaction at B is unchanged (the extra weight at A has no moment about A): S = 6W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolving vertically shows R increases: R = 7W + 4W = 11W",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Concludes that the maximum (limiting) friction available at A, μR, increases from 2W to (22/7)W, so the ladder is less likely to slip",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A: the new weight at A does not change S",
+     "Resolve vertically: R increases",
+     "F_max = μR increases, so more friction is available"
+    ],
+    "common_errors": [
+     "Saying the weight pushes the ladder into the wall, so S increases",
+     "Saying friction is increased without saying that R (and hence μR) increases",
+     "Not stating that the wall reaction is unchanged"
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q09_U03_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q09c",
+     "code_result": "Moments about A: S is unchanged at 6W; resolving vertically R increases from 7W to 11W; the maximum friction μR increases from 2W to (22/7)W, so more friction is available to balance S",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q10_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 11,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (projectile from a height)",
+  "method_summary": "Horizontal and vertical equations, eliminate t for U, then v² = u² + 2as and Pythagoras.",
+  "original_answer": "U = 15; 19 m s⁻¹",
+  "number_profile": {
+   "givens": "integer heights, tan α fraction, one 1 d.p. height",
+   "answer": "integer U; 2 s.f. speed needing rounding"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new launch, angle and landing point",
+    "command_word": "Find",
+    "question_text": "[Figure 2: the point O is 15 m vertically above sea level, at the top of a vertical drop. The stone leaves O at an angle α above the horizontal and lands at the point S on sea level, a horizontal distance of 72 m from the foot of the drop.]\n\nA girl throws a pebble with speed U m s⁻¹ from a point O at the top of a sea wall.\n\nThe point O is 15 m above sea level.\n\nThe pebble is thrown at an angle α above the horizontal, where tan α = 5/12\n\nThe pebble lands on the sea at the point S which is at a horizontal distance of 72 m from the foot of the drop.\n\nThe pebble is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the pebble when it is 10.2 m above sea level, giving your answer to 2 significant figures.\n\n(5)",
+    "figures": [],
+    "answer": "(a) U = 26; (b) 28 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion: s = ut",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 72 = U cos α × t",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Vertical motion: s = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −15 = U sin α × t − 5t²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Correct strategy: eliminates t to get U² cos² α = 5 × 72²/(72 × 5/12 + 15) = 576, so U cos α = 24",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) U = 26",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) Horizontal component U cos α = 24",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical component: v² = (10)² + 2(−10)(10.2 − 15) = (10)² + 20 × 4.8",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) v = 14 (vertical component, downwards)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(24² + 14²)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) √772 = 27.78... = 28 m s⁻¹ (2 s.f.)",
+      "accept": [
+       "ft incorrect component(s)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Horizontal: distance = U cos α × t",
+     "Vertical: displacement = U sin α × t − 5t²",
+     "Eliminate t to find U",
+     "Find the horizontal and vertical components of velocity at the given height",
+     "Combine with Pythagoras"
+    ],
+    "common_errors": [
+     "Using the angle ratios tan α as sin α or cos α",
+     "Taking the vertical displacement as +15 rather than −15",
+     "Using the height above the sea instead of the distance fallen from O in v² = u² + 2as",
+     "Giving the vertical component as the speed, or not rounding to 2 s.f."
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q10_U01_S1",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q10",
+     "code_result": "(a) U = 26; (b) 28 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new launch, angle and landing point",
+    "command_word": "Find",
+    "question_text": "[Figure 2: the point O is 16 m vertically above water level, at the top of a vertical drop. The stone leaves O at an angle α above the horizontal and lands at the point S on water level, a horizontal distance of 48 m from the foot of the drop.]\n\nA fisherman casts a lead weight with speed U m s⁻¹ from a point O at the end of a pier.\n\nThe point O is 16 m above water level.\n\nThe weight is thrown at an angle α above the horizontal, where tan α = 4/3\n\nThe weight lands on the water at the point S which is at a horizontal distance of 48 m from the foot of the drop.\n\nThe weight is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the weight when it is 8.8 m above water level, giving your answer to 2 significant figures.\n\n(5)",
+    "figures": [],
+    "answer": "(a) U = 20; (b) 23 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion: s = ut",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 48 = U cos α × t",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Vertical motion: s = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −16 = U sin α × t − 5t²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Correct strategy: eliminates t to get U² cos² α = 5 × 48²/(48 × 4/3 + 16) = 144, so U cos α = 12",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) U = 20",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) Horizontal component U cos α = 12",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical component: v² = (16)² + 2(−10)(8.8 − 16) = (16)² + 20 × 7.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) v = 20 (vertical component, downwards)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(12² + 20²)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) √544 = 23.32... = 23 m s⁻¹ (2 s.f.)",
+      "accept": [
+       "ft incorrect component(s)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Horizontal: distance = U cos α × t",
+     "Vertical: displacement = U sin α × t − 5t²",
+     "Eliminate t to find U",
+     "Find the horizontal and vertical components of velocity at the given height",
+     "Combine with Pythagoras"
+    ],
+    "common_errors": [
+     "Using the angle ratios tan α as sin α or cos α",
+     "Taking the vertical displacement as +16 rather than −16",
+     "Using the height above the sea instead of the distance fallen from O in v² = u² + 2as",
+     "Giving the vertical component as the speed, or not rounding to 2 s.f."
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q10_U01_S2",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q10",
+     "code_result": "(a) U = 20; (b) 23 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new launch, angle and landing point",
+    "command_word": "Find",
+    "question_text": "[Figure 2: the point O is 21 m vertically above ground level, at the top of a vertical drop. The stone leaves O at an angle α above the horizontal and lands at the point S on ground level, a horizontal distance of 45 m from the foot of the drop.]\n\nA boy launches a water balloon with speed U m s⁻¹ from a point O at a flat roof.\n\nThe point O is 21 m above ground level.\n\nThe balloon is thrown at an angle α above the horizontal, where tan α = 8/15\n\nThe balloon lands on the lawn at the point S which is at a horizontal distance of 45 m from the foot of the drop.\n\nThe balloon is modelled as a particle moving freely under gravity with g = 10 m s⁻²\n\nFind\n\n(a) the value of U,\n\n(6)\n\n(b) the speed of the balloon when it is 11.4 m above ground level, giving your answer to 2 significant figures.\n\n(5)",
+    "figures": [],
+    "answer": "(a) U = 17; (b) 22 m s⁻¹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion: s = ut",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) 45 = U cos α × t",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Vertical motion: s = ut + ½at²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) −21 = U sin α × t − 5t²",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Correct strategy: eliminates t to get U² cos² α = 5 × 45²/(45 × 8/15 + 21) = 225, so U cos α = 15",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) U = 17",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) Horizontal component U cos α = 15",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Vertical component: v² = (8)² + 2(−10)(11.4 − 21) = (8)² + 20 × 9.6",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) v = 16 (vertical component, downwards)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct strategy: combines components using Pythagoras: speed = √(15² + 16²)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(b) √481 = 21.93... = 22 m s⁻¹ (2 s.f.)",
+      "accept": [
+       "ft incorrect component(s)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Horizontal: distance = U cos α × t",
+     "Vertical: displacement = U sin α × t − 5t²",
+     "Eliminate t to find U",
+     "Find the horizontal and vertical components of velocity at the given height",
+     "Combine with Pythagoras"
+    ],
+    "common_errors": [
+     "Using the angle ratios tan α as sin α or cos α",
+     "Taking the vertical displacement as +21 rather than −21",
+     "Using the height above the sea instead of the distance fallen from O in v² = u² + 2as",
+     "Giving the vertical component as the speed, or not rounding to 2 s.f."
+    ],
+    "shadow_id": "EDX_9MA0_SAMPLE_03_Q10_U01_S3",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_sample_03.py::q10",
+     "code_result": "(a) U = 17; (b) 22 m s⁻¹",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_SAMPLE_03_Q10_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "2-mark recall of standard modelling improvements (air resistance, wind, size of the object); changing the numbers or context leaves the same answers.",
+  "shadows": []
+ }
+]

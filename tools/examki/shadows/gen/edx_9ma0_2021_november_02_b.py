@@ -132,7 +132,7 @@ U["Q09_U01"] = dict(type="series (infinite geometric)", method="Recognise cos(18
 
 # ---------------- Q10 logarithmic modelling ----------------
 Q10C = (dict(ctx="The braking distance, D metres, of a car travelling at speed v m/s is modelled by the formula", L="D", X="v", p1=(F(100, 100), F(115, 100)), p2=(F(148, 100), F(188, 100)), interp="the braking distance, in metres, at a speed of 1 m/s"),
-        dict(ctx="The time, T days, that a planet takes to complete one orbit of a star is modelled by the formula", L="T", X="r", p1=(F(-15, 100), F(234, 100)), p2=(F(72, 100), F(365, 100)), interp="the time, in days, to complete one orbit at a distance of 1 AU from the star"),
+        dict(ctx="The time, T days, that a planet takes to complete one orbit of a star, at a distance of r AU from the star, is modelled by the formula", L="T", X="r", p1=(F(-15, 100), F(234, 100)), p2=(F(72, 100), F(365, 100)), interp="the time, in days, to complete one orbit at a distance of 1 AU from the star"),
         dict(ctx="The time, T minutes, needed to cook a joint of meat of mass m kg is modelled by the formula", L="T", X="m", p1=(F(5, 100), F(182, 100)), p2=(F(46, 100), F(207, 100)), interp="the time, in minutes, taken to cook a joint of mass 1 kg"))
 def q10_vals(c):
     (x1, y1), (x2, y2) = c["p1"], c["p2"]; b = (y2 - y1) / (x2 - x1); la = y1 - b * x1; a = 10**float(la)
@@ -275,7 +275,7 @@ U["Q14_U01"] = dict(type="differential equations (modelling)", method="dV/dt = i
 U["Q14_U02"] = dict(type="differential equations (solve and interpret)", method="Separate variables, integrate, use initial condition, rearrange, limiting value against tank height.", profile={"answer": "decimal A and B, k reciprocal of integer; verdict yes"}, gen=q14bc, orig="h = 4.8 − 2.8e^(−t/240); tank never full (4.8 < 5)")
 
 # ---------------- Q15 water wheel ----------------
-Q15C = ((3, 1, F(5, 2), F(4, 10)), (5, 3, 4, F(3, 10)), (5, 2, F(7, 2), F(8, 10)))   # a, b, c, k
+Q15C = ((3, 1, F(5, 2), F(4, 10)), (5, 3, 4, F(5, 10)), (5, 2, F(7, 2), F(8, 10)))   # a, b, c, k
 def q15_vals(a, b, c, k):
     R2 = a * a + b * b; assert math.isqrt(R2)**2 != R2; R = math.sqrt(R2); al = math.atan2(b, a); c = float(c); k = float(k)
     assert c < R and 0 < al < math.pi / 2
@@ -312,7 +312,7 @@ def q15d():
           ("In reality, friction between the paddles and the water gradually slows the wheel after it starts to rotate.", "The model should be refined so that the angular speed decreases with t (for example replacing {k}t by a function of t whose rate of change decreases)."))
     for (a, b, c, k), (txt, an) in zip(Q15C, SC):
         an = an.format(a=a, b=b, k=dec(k))
-        base = q15_wheel(a, b, c, k) if txt[0] != "I" or "tide" not in txt else (f"The height, H metres, of a floating buoy on a tidal river above a fixed mark on the bank is modelled by the equation\n\n{q15_model(a, b, c, k)}\n\nwhere t is the time in seconds after the buoy is first observed.\n\n")
+        base = q15_wheel(a, b, c, k) if txt[0] != "I" or "tide" not in txt else (f"The height, H metres, of a floating buoy on a tidal river above a fixed mark on the bank is modelled by the equation\n\n{q15_model(a, b, c, k)}\n\nwhere t is the time in hours after the buoy is first observed.\n\n")
         t = base + f"{txt}\n\n(d) Explain how the equation of the model should be refined to take this into account.\n\n(1)"
         out.append(sh("new real-world limitation", t, an, ms(("B1", an)), [an], ["Saying the constant term should change", "Giving a general comment such as \"the model is not accurate\" without saying which part changes"], cw="Explain"))
     return out

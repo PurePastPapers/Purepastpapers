@@ -2590,7 +2590,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Binomial expansion of (1 − 1x)^−1: 1 + 1x + 1x² + …",
+      "criterion": "Binomial expansion of (1 − x)^−1: 1 + x + x² + …",
       "accept": []
      },
      {
@@ -2612,9 +2612,9 @@
     "method_steps": [
      "Substitute x = 1 and x = −2/3 in the identity to get C = 1, B = 2",
      "Constant terms give A = 0",
-     "Expand B/(3x + 2)² = 1/2 + (−3/2)x + 27/8x² and C/(1 − x) = 1 + 1x + 1x²",
+     "Expand B/(3x + 2)² = 1/2 + (−3/2)x + 27/8x² and C/(1 − x) = 1 + x + x²",
      "Add: p = 3/2, q = −1/2, r = 35/8",
-     "Valid for |3x/2| < 1 and |1x| < 1, so |x| < 2/3"
+     "Valid for |3x/2| < 1 and |x| < 1, so |x| < 2/3"
     ],
     "common_errors": [
      "Not taking out the factor b^−2 correctly when expanding (a x + b)^−2",
@@ -2679,7 +2679,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Binomial expansion of (1 − 1x)^−1: 1 + 1x + 1x² + …",
+      "criterion": "Binomial expansion of (1 − x)^−1: 1 + x + x² + …",
       "accept": []
      },
      {
@@ -2703,7 +2703,7 @@
      "Constant terms give A = 0",
      "Expand B/(4x + 3)² = 1/9 + (−8/27)x + 16/27x² and C/(1 − x) = 3 + 3x + 3x²",
      "Add: p = 28/9, q = 73/27, r = 97/27",
-     "Valid for |4x/3| < 1 and |1x| < 1, so |x| < 3/4"
+     "Valid for |4x/3| < 1 and |x| < 1, so |x| < 3/4"
     ],
     "common_errors": [
      "Not taking out the factor b^−2 correctly when expanding (a x + b)^−2",
@@ -3650,9 +3650,9 @@
    {
     "variation": "new numbers and object",
     "command_word": "find",
-    "question_text": "Figure 3 is a graph of the trajectory of a rugby ball after the rugby ball has been hit until it first hits the ground. The horizontal axis is x and the vertical axis is H; the graph starts on the H-axis at a height above the ground, rises to a maximum and then falls to the x-axis.\n\nThe vertical height, H metres, of the rugby ball above the ground has been plotted against the horizontal distance travelled, x metres, measured from where the rugby ball was hit.\n\nThe rugby ball is modelled as a particle travelling in a vertical plane above horizontal ground.\n\nGiven that the rugby ball\n\n• is hit from a point on the top of a 4 m high wall\n• reaches its maximum vertical height after travelling a horizontal distance of 60 m\n• is at a vertical height of 22 m above the ground after travelling a horizontal distance of 90 m\n\nGiven also that H is modelled as a quadratic function in x\n\n(a) find H in terms of x\n\n(5)\n\n(b) Hence find, according to the model,\n\n(i) the maximum vertical height of the rugby ball above the ground,\n\n(ii) the horizontal distance travelled by the rugby ball, from when it was hit to when it first hits the ground, giving your answer to the nearest metre.\n\n(3)",
+    "question_text": "Figure 3 is a graph of the trajectory of a rugby ball after the rugby ball has been kicked until it first hits the ground. The horizontal axis is x and the vertical axis is H; the graph starts on the H-axis at a height above the ground, rises to a maximum and then falls to the x-axis.\n\nThe vertical height, H metres, of the rugby ball above the ground has been plotted against the horizontal distance travelled, x metres, measured from where the rugby ball was kicked.\n\nThe rugby ball is modelled as a particle travelling in a vertical plane above horizontal ground.\n\nGiven that the rugby ball\n\n• is kicked from a point on the top of a 4 m high wall\n• reaches its maximum vertical height after travelling a horizontal distance of 20 m\n• is at a vertical height of 16 m above the ground after travelling a horizontal distance of 30 m\n\nGiven also that H is modelled as a quadratic function in x\n\n(a) find H in terms of x\n\n(5)\n\n(b) Hence find, according to the model,\n\n(i) the maximum vertical height of the rugby ball above the ground,\n\n(ii) the horizontal distance travelled by the rugby ball, from when it was kicked to when it first hits the ground, giving your answer to the nearest metre.\n\n(3)",
     "figures": [],
-    "answer": "(a) H = −(1/150)x² + (4/5)x + 4; (b)(i) 28 m; (ii) 125 m",
+    "answer": "(a) H = −(1/25)x² + (8/5)x + 4; (b)(i) 20 m; (ii) 42 m",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -3661,12 +3661,12 @@
      },
      {
       "mark": "M1",
-      "criterion": "Use one other piece of information, e.g. H = 22 at x = 90, or dH/dx = 0 at x = 60",
+      "criterion": "Use one other piece of information, e.g. H = 16 at x = 30, or dH/dx = 0 at x = 20",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "At least one correct equation, e.g. 8100a + 90b = 18 or 120a + b = 0",
+      "criterion": "At least one correct equation, e.g. 900a + 30b = 12 or 40a + b = 0",
       "accept": []
      },
      {
@@ -3676,30 +3676,30 @@
      },
      {
       "mark": "A1",
-      "criterion": "H = −(1/150)x² + (4/5)x + 4",
+      "criterion": "H = −(1/25)x² + (8/5)x + 4",
       "accept": []
      },
      {
       "mark": "B1",
-      "criterion": "Maximum height = 28 m",
+      "criterion": "Maximum height = 20 m",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Set H = 0 and solve: −(1/150)x² + (4/5)x + 4 = 0",
+      "criterion": "Set H = 0 and solve: −(1/25)x² + (8/5)x + 4 = 0",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "x = 125 (m), from x = awrt 124.81",
+      "criterion": "x = 42 (m), from x = awrt 42.36",
       "accept": []
      }
     ],
     "method_steps": [
-     "c = 4; vertex condition 120a + b = 0; point condition 8100a + 90b = 18",
-     "a = −1/150, b = 4/5",
-     "At x = 60: H = 28",
-     "H = 0 gives x = 124.807, so 125 m"
+     "c = 4; vertex condition 40a + b = 0; point condition 900a + 30b = 12",
+     "a = −1/25, b = 8/5",
+     "At x = 20: H = 20",
+     "H = 0 gives x = 42.361, so 42 m"
     ],
     "common_errors": [
      "Taking the maximum point to be (x, 0) or forgetting the starting height",
@@ -3711,21 +3711,21 @@
     "marks": 8,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_01.py::q12a",
-     "code_result": "(a) H = −(1/150)x² + (4/5)x + 4; (b)(i) 28 m; (ii) 125 m",
+     "code_result": "(a) H = −(1/25)x² + (8/5)x + 4; (b)(i) 20 m; (ii) 42 m",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new numbers and object",
     "command_word": "find",
-    "question_text": "Figure 3 is a graph of the trajectory of a stone after the stone has been hit until it first hits the ground. The horizontal axis is x and the vertical axis is H; the graph starts on the H-axis at a height above the ground, rises to a maximum and then falls to the x-axis.\n\nThe vertical height, H metres, of the stone above the ground has been plotted against the horizontal distance travelled, x metres, measured from where the stone was hit.\n\nThe stone is modelled as a particle travelling in a vertical plane above horizontal ground.\n\nGiven that the stone\n\n• is hit from the top of a bank of vertical height 5 m above the ground\n• reaches its maximum vertical height after travelling a horizontal distance of 40 m\n• is at a vertical height of 23 m above the ground after travelling a horizontal distance of 60 m\n\nGiven also that H is modelled as a quadratic function in x\n\n(a) find H in terms of x\n\n(5)\n\n(b) Hence find, according to the model,\n\n(i) the maximum vertical height of the stone above the ground,\n\n(ii) the horizontal distance travelled by the stone, from when it was hit to when it first hits the ground, giving your answer to the nearest metre.\n\n(3)",
+    "question_text": "Figure 3 is a graph of the trajectory of a stone after the stone has been thrown until it first hits the ground. The horizontal axis is x and the vertical axis is H; the graph starts on the H-axis at a height above the ground, rises to a maximum and then falls to the x-axis.\n\nThe vertical height, H metres, of the stone above the ground has been plotted against the horizontal distance travelled, x metres, measured from where the stone was thrown.\n\nThe stone is modelled as a particle travelling in a vertical plane above horizontal ground.\n\nGiven that the stone\n\n• is thrown from the top of a bank of vertical height 5 m above the ground\n• reaches its maximum vertical height after travelling a horizontal distance of 12 m\n• is at a vertical height of 14 m above the ground after travelling a horizontal distance of 18 m\n\nGiven also that H is modelled as a quadratic function in x\n\n(a) find H in terms of x\n\n(5)\n\n(b) Hence find, according to the model,\n\n(i) the maximum vertical height of the stone above the ground,\n\n(ii) the horizontal distance travelled by the stone, from when it was thrown to when it first hits the ground, giving your answer to the nearest metre.\n\n(3)",
     "figures": [],
-    "answer": "(a) H = −(3/200)x² + (6/5)x + 5; (b)(i) 29 m; (ii) 84 m",
+    "answer": "(a) H = −(1/12)x² + 2x + 5; (b)(i) 17 m; (ii) 26 m",
     "mark_scheme": [
      {
       "mark": "M1",
@@ -3734,12 +3734,12 @@
      },
      {
       "mark": "M1",
-      "criterion": "Use one other piece of information, e.g. H = 23 at x = 60, or dH/dx = 0 at x = 40",
+      "criterion": "Use one other piece of information, e.g. H = 14 at x = 18, or dH/dx = 0 at x = 12",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "At least one correct equation, e.g. 3600a + 60b = 18 or 80a + b = 0",
+      "criterion": "At least one correct equation, e.g. 324a + 18b = 9 or 24a + b = 0",
       "accept": []
      },
      {
@@ -3749,30 +3749,30 @@
      },
      {
       "mark": "A1",
-      "criterion": "H = −(3/200)x² + (6/5)x + 5",
+      "criterion": "H = −(1/12)x² + 2x + 5",
       "accept": []
      },
      {
       "mark": "B1",
-      "criterion": "Maximum height = 29 m",
+      "criterion": "Maximum height = 17 m",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "Set H = 0 and solve: −(3/200)x² + (6/5)x + 5 = 0",
+      "criterion": "Set H = 0 and solve: −(1/12)x² + 2x + 5 = 0",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "x = 84 (m), from x = awrt 83.97",
+      "criterion": "x = 26 (m), from x = awrt 26.28",
       "accept": []
      }
     ],
     "method_steps": [
-     "c = 5; vertex condition 80a + b = 0; point condition 3600a + 60b = 18",
-     "a = −3/200, b = 6/5",
-     "At x = 40: H = 29",
-     "H = 0 gives x = 83.970, so 84 m"
+     "c = 5; vertex condition 24a + b = 0; point condition 324a + 18b = 9",
+     "a = −1/12, b = 2",
+     "At x = 12: H = 17",
+     "H = 0 gives x = 26.283, so 26 m"
     ],
     "common_errors": [
      "Taking the maximum point to be (x, 0) or forgetting the starting height",
@@ -3784,13 +3784,13 @@
     "marks": 8,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_01.py::q12a",
-     "code_result": "(a) H = −(3/200)x² + (6/5)x + 5; (b)(i) 29 m; (ii) 84 m",
+     "code_result": "(a) H = −(1/12)x² + 2x + 5; (b)(i) 17 m; (ii) 26 m",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]

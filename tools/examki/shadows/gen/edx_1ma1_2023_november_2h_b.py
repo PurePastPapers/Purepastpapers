@@ -22,6 +22,10 @@ def q13():
         N = int(f"{d}{r}") - d; fr = F(N, 9990)
         assert math.gcd(N, 9990) > 1 and fr.denominator != 3330 and fr.numerator != 241
         shown = f"0.{d}{r[0]}{DOT}{r[1]}{r[2]}{DOT}"
+        digs = str(d) + r * 5
+        def xk(k):
+            ip = digs[:k].lstrip('0') or '0'; return f"{ip}.{digs[k:k + 6]}..."
+        s100 = xk(2); s1000 = xk(3); assert s100.startswith(str(int(f'{d}{r[0]}')) + '.') and s1000.startswith(str(int(f'{d}{r[0]}{r[1]}')) + '.')
         s1 = f"{d}.{r}{r}..."; s2 = f"{int(f'{d}{r}')}.{r}{r}..."
         # check numerically
         x = F(d, 10) + F(int(r), 10000) * F(1, 1) * F(1, 1)  # placeholder, verified below
@@ -34,7 +38,7 @@ def q13():
         out.append(sh("new recurring decimal" + (" (non-zero first digit)" if d else ""),
           f"Prove algebraically that {shown} can be written as {fr.numerator}/{fr.denominator}\n\nThe dots mark the recurring digits: the digits {r} repeat.\n\n(Total for Question 13 is 3 marks)",
           f"{fr.numerator}/{fr.denominator}",
-          ms(("M1", f"for eg, (10x =) {s1} or (100x =) ... or (1000x =) ... or (10000x =) {s2}", "Any recurring notation acceptable throughout", "Proofs with terminating decimals (less than 6 figures) score M1M1A0"),
+          ms(("M1", f"for eg, (10x =) {s1} or (100x =) {s100} or (1000x =) {s1000} or (10000x =) {s2}", "Any recurring notation acceptable throughout", "Proofs with terminating decimals (less than 6 figures) score M1M1A0"),
              ("M1", f"(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (10000x \u2212 10x =) {s2} \u2212 {s1} = {N}"),
              ("A1", f"for completing the algebra to {N}/9990 = {fr.numerator}/{fr.denominator} oe")),
           [f"Let x = {shown}", f"10x = {s1}", f"10000x = {s2}", f"9990x = {N} so x = {N}/9990 = {fr.numerator}/{fr.denominator}"],
@@ -117,7 +121,7 @@ def q15c():
         med = b[i] + (pos - cum) / fr[i] * ws[i]; med2 = b[i] + (F(n, 2) - cum) / fr[i] * ws[i]
         assert med != F(37, 2) and float(med) % 1 != 0 and abs(float(med) - round(float(med), 1)) > 0
         r = lambda z: f"{float(z):.1f}"
-        sh4 = lambda z: dec(z) if len(dec(z)) <= 7 else f"{float(z):.5g}..."
+        sh4 = lambda z: dec(z) if (F(z).denominator in (1, 2, 4, 5, 8, 10, 20, 25, 50, 100) and len(dec(z)) <= 7) else f"{float(z):.4g}\u2026"
         nn = {'t': 'times' if 'times' in what else 'lengths', 'm': 'masses'}[v]
         bars = "; ".join(f"{b[k]} to {b[k + 1]} with height {dec(fd[k])}" for k in range(5))
         out.append(sh("new histogram",

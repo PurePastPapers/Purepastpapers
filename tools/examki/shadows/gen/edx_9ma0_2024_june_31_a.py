@@ -13,7 +13,7 @@ def neg(x, d=3):
 # ---------------------------------------------------------------- Q01 binomial dice, days, normal approximation
 Q01P = (
     dict(nm="Priya", obj="a fair six-sided die", ev="lands on a five", n=12, p=F(1, 6), k=4, m=3, days=45, j=6, c=85, what="fives", unit="die"),
-    dict(nm="Callum", obj="a fair spinner with five equal sectors numbered 1 to 5", ev="lands on 4", n=10, p=F(1, 5), k=2, m=3, days=60, j=20, c=113, what="4s", unit="spinner", big=600),
+    dict(nm="Callum", obj="a fair spinner with five equal sectors numbered 1 to 5", ev="lands on 4", n=10, p=F(1, 5), k=2, m=3, days=60, j=20, c=113, what="fours", unit="spinner", big=600),
     dict(nm="Mei", obj="a fair eight-sided die", ev="lands on an 8", n=16, p=F(1, 8), k=4, m=4, days=55, j=7, c=104, what="eights", unit="die", big=880),
 )
 def q01_vals(d):
@@ -25,7 +25,8 @@ def q01_vals(d):
     assert 0.15 < pb < 0.5 and 0.05 < pk < 0.4 and 0.5 < plt < 0.95 and a3(pk) != "0.155" and a3(pb) != "0.212"
     return pk, plt, pb
 def q01_stem(d):
-    return (f"{d['nm']} {'rolls' if 'die' in d['unit'] else 'spins'} {d['obj']} {d['n']} times.\n\nThe random variable X represents the number of times the {d['unit']} {d['ev']}.\n\n")
+    first = f"{d['nm']} rolls {d['obj']} {d['n']} times." if 'die' in d['unit'] else f"{d['obj'][0].upper() + d['obj'][1:]} is spun {d['n']} times by {d['nm']}."
+    return (f"{first}\n\nThe random variable X represents the number of times the {d['unit']} {d['ev']}.\n\n")
 def q01ab():
     out = []
     for d in Q01P:
@@ -122,7 +123,7 @@ def q02d():
         t, y, sl, ic, rr, (c2, c1, c0) = q02_data(d); kf = -c1/(2*c2); Af = c0 - c1*c1/(4*c2); Bf = -c2; lo, hi = round(kf - 0.75, 1), round(kf + 0.75, 1)
         assert c2 < 0 and lo < kf < hi and lo < d['k0'] < hi and Bf > 0
         A = f"{Af:.1f}"; Bs = f"{Bf:.2f}"; v, tn = d['var'], d['tname']; ans = f"{v} = {A} {M} {Bs}({tn} {M} k)² with k between {lo:g} and {hi:g}, for example k = {round(kf):g}, close to the {tn}-value where the scatter diagram peaks"
-        out.append(sh("new context and data", q02_head(d) + f"{d['nm']} draws a scatter diagram of the data.\n\n" + q02_table(d) + f"{d['jane']} suggests an improved model using the variable u = ({tn} {M} k)², where k is a constant.\n\nShe obtains the equation {v} = {A} {M} {Bs}u\n\n(d) Choose a suitable value for k to write {d['jane']}'s improved model for {v} in terms of {tn} only.\n\n(1)", ans,
+        out.append(sh("new context and data", q02_head(d) + f"{d['nm']} draws a scatter diagram of the data.\n\n" + q02_table(d) + f"{d['jane']} suggests an improved model using the variable u = ({tn} {M} k)², where k is a constant.\n\n{'He' if d['jane'] == 'Marc' else 'She'} obtains the equation {v} = {A} {M} {Bs}u\n\n(d) Choose a suitable value for k to write {d['jane']}'s improved model for {v} in terms of {tn} only.\n\n(1)", ans,
           ms(("B1", f"A suitable value of k in the range [{lo:g}, {hi:g}], eg k = {round(kf):g}", f"Do not need k = …; accept a value embedded in the model {v} = {A} {M} {Bs}({tn} {M} k)²; isw errors in expanding the bracket")),
           [f"The maximum of the scatter diagram is near {tn} = {t[y.index(max(y))]}", "u = (t − k)² is smallest at the turning point, so k is the t-value of the maximum", f"{v} = {A} {M} {Bs}({tn} {M} k)²"], ["Choosing k from the wrong end of the data (for example k = 0 or k = " + str(d['n']) + ")", "Choosing k as the maximum value of the variable rather than its time", "Using (t + k)²"], cw="Choose"))
     return out
@@ -141,7 +142,7 @@ def q03b():
     for nm, Sx, sdm, mm, mon, sdt in Q03P:
         n = 184; m = Sx/n; Sxx = round(n*(sdt**2 + m*m), 1)
         v = Sxx/n - m*m; sd = math.sqrt(v); ss = math.sqrt((Sxx - Sx*Sx/n)/(n - 1)); assert v > 0 and 2.9 < sd < 3.8 and a3(m) != "15.2" and a3(sd) != "3.34" and a3(sd) != a3(ss)
-        out.append(sh("new totals", f"{nm} is studying the large data set for Perth in 2015\n\n{nm} intended to use all the data available to find summary statistics for the Daily Mean Air Temperature, x °C.\n\nThe correct values for the Daily Mean Air Temperature are summarised as\n\nn = {n}     Σx = {Sx:.1f}     Σx² = {Sxx:,.1f}\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
+        out.append(sh("new totals", f"Some weather data for a weather station were recorded over {n} days.\n\n{nm} summarises the daily mean air temperature, x °C, as\n\nn = {n}     Σx = {Sx:.1f}     Σx² = {Sxx:,.1f}\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
           f"mean = {a3(m)}; standard deviation = {a3(sd)}", ms(("B1", f"mean = {Sx:.1f}/{n} = awrt {a3(m)}", "Do not accept fractions or mixed numbers"), ("M1", f"√({Sxx:,.1f}/{n} − \"{m:.2f}\"²) = {sd:.3f}", "ft their mean; may be implied by an answer of " + f"{sd:.1f}" + " or better"), ("A1", f"awrt {a3(sd)}", f"Allow s = {ss:.3f} (awrt {a3(ss)}) if the correct formula or expression is seen")),
           [f"Mean = {Sx:.1f}/{n} = {m:.4f}", f"Variance = {Sxx:,.1f}/{n} − {m:.4f}² = {v:.4f}", f"Standard deviation = {sd:.4f}"], ["Forgetting to square root", "Not subtracting the square of the mean", "Using the sample standard deviation s (" + a3(ss) + ") without showing the formula"], cw="Calculate"))
     return out
@@ -149,10 +150,10 @@ def q03c():
     out = []
     for nm, Sx, sdm, mm, mon, sdt in Q03P:
         n = 184; m = Sx/n; ma = {"Dev": "June, July or August", "Nia": "June, July or August", "Rhys": "June, July or August"}[nm]; assert mm < m - 1.5 and a3(m) != "15.2"
-        out.append(sh(f"new month data; colder month (flipped)", f"{nm} is studying the large data set for Perth in 2015\n\nThe Daily Mean Air Temperature, x °C, for all {n} days has mean {a3(m)}.\n\nOne of the months from the large data set for Perth in 2015 has\n• mean x̄ = {mm}\n• standard deviation σₓ = {sdm}\n\nfor Daily Mean Air Temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
-          f"{mon} (June, July or August are all acceptable): the mean {mm} is lower than the overall mean {a3(m)}, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
-          ms(("M1", f"A reason mentioning that the mean is lower than {a3(m)} (a colder month), or suggesting a winter month", "Ignore irrelevant statements; incorrect statements that contradict score M0"), ("A1cso", f"Dep on M1: infers a single winter month, one of {ma} (southern hemisphere)", "Must name a month, not just a range of months; Perth being in the southern hemisphere alone, without a month, scores M0A0")),
-          [f"Compare {mm} with the overall mean {a3(m)}", "Lower, so a colder month", "Perth is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"], ["Choosing a month in the northern-hemisphere summer because it is colder (forgetting Perth is in the southern hemisphere)", "Saying 'a cold month' with no month named", "Naming September or October, which are warmer"], cw="Suggest"))
+        out.append(sh(f"new month data; colder month (flipped)", f"Some weather data for a weather station in the southern hemisphere were recorded on each of the {n} days from May to October.\n\n{nm} finds that the daily mean air temperature, x °C, over all {n} days has mean {a3(m)}.\n\nOne of the months from May to October has\n• mean x̄ = {mm}\n• standard deviation σₓ = {sdm}\n\nfor the daily mean air temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
+          f"{mon} (June, July or August are all acceptable): the mean {mm} is lower than the overall mean {a3(m)}, so it is a cooler month, and in the southern hemisphere the coldest months of the large data set are June to August",
+          ms(("M1", f"A reason mentioning that the mean is lower than {a3(m)} (a colder month), or suggesting a winter month", "Ignore irrelevant statements; incorrect statements that contradict score M0"), ("A1cso", f"Dep on M1: infers a single winter month, one of {ma} (southern hemisphere)", "Must name a month, not just a range of months; The station being in the southern hemisphere alone, without a month, scores M0A0")),
+          [f"Compare {mm} with the overall mean {a3(m)}", "Lower, so a colder month", "The station is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"], ["Choosing a month in the northern-hemisphere summer because it is colder (forgetting the station is in the southern hemisphere)", "Saying 'a cold month' with no month named", "Naming September or October, which are warmer"], cw="Suggest"))
     return out
 U["Q03_U02"] = dict(type="statistics (mean and sd from sums)", method="Σx/n; √(Σx²/n − mean²).", profile={"answer": "3 s.f."}, gen=q03b, orig="15.2; 3.34")
 U["Q03_U03"] = dict(type="statistics (large data set: identify month)", method="Compare month mean with overall mean; use southern hemisphere seasons.", profile={"answer": "month with reason"}, gen=q03c, orig="October")

@@ -15,6 +15,9 @@ def q04_vals(s, L, H):
     Fr = N * s; R = 1 - N * c; mu = Fr / R
     assert 0 < mu < 1 and R > 0 and N != F(9, 25) and mu != F(18, 49)
     return c, AC, N, Fr, R, mu
+def fa(x):
+    x = F(x)
+    return f"{x.numerator}a" if x.denominator == 1 else f"{x.numerator}a/{x.denominator}"
 def mg(x):
     x = F(x)
     return f"{x.numerator}Mg/{x.denominator}" if x.numerator != 1 else f"Mg/{x.denominator}"
@@ -30,17 +33,17 @@ def q04a():
     for p in Q04P:
         s, L, H, (A, B, C), ob = p; c, AC, N, Fr, R, mu = q04_vals(s, L, H)
         out.append(sh("new angle, length and rail height", q04_stem(p, False) + f"(a) show that the magnitude of the force exerted on the {ob} by the rail at {C} is {mg(N)}\n\n(3)", f"{mg(N)}",
-          ms(("M1", f"Take moments about {A}: equation in N and Mg only, using the perpendicular distance, eg {AC} = {H}a/sin α or {H}a/{fs(s)}", "M0 if no a in the equation; M0 for 5a sin α-type distances or anything using tan α"),
-             ("A1", f"N × {H}a/sin α = Mg × {fs(F(L, 2))}a cos α", "Trig need not be substituted"),
+          ms(("M1", f"Take moments about {A}: equation in N and Mg only, using the perpendicular distance, eg {A}{C} = {H}a ÷ sin α = {fa(AC)}", "M0 if no a in the equation; M0 for 5a sin α-type distances or anything using tan α"),
+             ("A1", f"N × ({H}a ÷ sin α) = Mg × {fs(F(L, 2))}a × cos α", "Trig need not be substituted"),
              ("A1*", f"N = {mg(N)} correctly obtained")),
-          [f"M({A}): N × {H}a/sin α = Mg × {fs(F(L, 2))}a cos α", f"{A}{C} = {H}a/{fs(s)} = {fs(AC)}a, cos α = {fs(c)}", f"N = Mg × {fs(F(L, 2))} × {fs(c)} ÷ {fs(AC)} = {mg(N)}"],
+          [f"M({A}): N × ({H}a ÷ sin α) = Mg × {fs(F(L, 2))}a × cos α", f"{A}{C} = {H}a ÷ sin α = {H}a ÷ {fs(s)} = {fa(AC)}, and cos α = {fs(c)}", f"N = Mg × ({fs(F(L, 2))}a × {fs(c)}) ÷ ({fa(AC)}) = {mg(N)}"],
           ["Using the length of the ladder instead of the distance AC for the moment of N", "Taking the weight to act at the top or using the wrong perpendicular distance", "Taking the rail force as vertical or horizontal instead of perpendicular to the ladder"], cw="Show that"))
     return out
 def q04b():
     out = []
     for p in Q04P:
         s, L, H, (A, B, C), ob = p; c, AC, N, Fr, R, mu = q04_vals(s, L, H); m3 = sf(float(mu), 3)
-        txt = (q04_stem(p, True) + f"(a) show that the magnitude of the force exerted on the {ob} by the rail at {C} is {mg(N)}\n\n(3)\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)")
+        txt = (q04_stem(p, True) + f"It has been shown that the magnitude of the force exerted on the {ob} by the rail at {C} is {mg(N)}\n\n(b) Hence, or otherwise, find the value of μ.\n\n(7)")
         out.append(sh("new angle, length and rail height", txt.replace("(3)\n\n(b)", "(3)\n\n(b)"), f"μ = {fs(mu)} (= {m3})",
           ms(("M1", "(b) Resolve horizontally: equation in F and N (3 terms or fewer), condone sin/cos confusion"), ("A1", f"F = {mg(N)} × sin α = {mg(Fr)}", "N must be substituted; trig need not be"),
              ("M1", "Resolve vertically: equation in R, N and Mg"), ("A1", f"R + {mg(N)} × cos α = Mg, so R = {mg(R)}", "Any two independent equations (resolving or moments) earn the first four marks"),
@@ -52,7 +55,7 @@ U["Q04_U01"] = dict(type="mechanics (statics: moments, ladder on a smooth rail)"
 U["Q04_U02"] = dict(type="mechanics (statics: limiting friction, ladder)", method="Resolve horizontally and vertically with the rail force; F = μR.", profile={"givens": "integer lengths", "answer": "fraction below 1, also given to 2 s.f."}, gen=q04b, orig="18/49 = 0.37")
 
 # Q05 ball projected at 45 degrees from the top of a cliff, lands on the ground at horizontal distance X
-Q05P = (("A small ball", "projected", "cliff", 21, 60, 20), ("A stone", "thrown", "tower", 14, 30, 15), ("A small rock", "launched", "hill", 35, 150, 30))
+Q05P = (("A small ball", "projected", "quarry wall", 21, 60, 20), ("A stone", "thrown", "tower", 14, 30, 15), ("A small rock", "launched", "cliff", 35, 150, 30))
 def q05_vals(U_, X, D):
     # -D = X - g X^2 / (U^2 cos^2 45 * 2)  with cos^2 45 = 1/2  ->  U^2 = gX^2/(X + D)
     U2 = g * X * X / (X + D); assert U2 == U_ * U_ and U_ != 28
@@ -79,7 +82,7 @@ def q05b():
     out = []
     for obj, verb, gr, U_, X, D in Q05P:
         U2, h, Hh = q05_vals(U_, X, D); n = obj.split()[-1]
-        out.append(sh("new speed, cliff height and distance", q05_stem(obj, verb, gr, U_, X, D, True) + f"(a) show that U = {U_}\n\n(b) find the greatest height of the {n} above the horizontal ground NA.\n\n(3)", f"{dec(Hh)} m",
+        out.append(sh("new speed, cliff height and distance", q05_stem(obj, verb, gr, U_, X, D, True) + f"It has been shown that U = {U_}\n\n(b) find the greatest height of the {n} above the horizontal ground NA.\n\n(3)", f"{dec(Hh)} m",
           ms(("M1", "Vertical motion for the greatest height h above O: equation in h only (allow if U is not substituted), condone sin/cos confusion and sign errors"), ("A1", f"0 = ({U_} sin 45°)² − 2gh", "A0 if U is used instead of the given value"), ("A1", f"Greatest height = {dec(Hh)} m ({dec(h)} + {D})", "cao")),
           [f"0 = ({U_} sin 45°)² − 2 × 9.8 × h, so h = {dec(U2/2)}/19.6 = {dec(h)}", f"Height above the ground = {dec(h)} + {D} = {dec(Hh)}"],
           [f"Giving only the height above O, {dec(h)} m", "Using the full speed instead of its vertical component", "Using the horizontal distance instead of the cliff height for the extra height"], cw="Find"))

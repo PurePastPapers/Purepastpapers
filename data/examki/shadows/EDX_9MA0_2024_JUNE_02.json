@@ -1614,7 +1614,7 @@
    {
     "variation": "new identity and equation",
     "command_word": "Prove",
-    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\n(a) Prove that\n\n1/(sec θ − 1) + 1/(sec θ + 1) ≡ 2 cot θ cosec θ    θ ≠ (90n)°, n ∈ ℤ\n\n(3)\n\n(b) Hence solve, for 0 < x < 90°, the equation\n\n1/(sec 2x − 1) + 1/(sec 2x + 1) =  tan 2x cosec 2x\n\nGive each answer, in degrees, to one decimal place.\n\n(4)",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\n(a) Prove that\n\n1/(sec θ − 1) + 1/(sec θ + 1) ≡ 2 cot θ cosec θ    θ ≠ (90n)°, n ∈ ℤ\n\n(3)\n\n(b) Hence solve, for 0 < x < 90°, the equation\n\n1/(sec 2x − 1) + 1/(sec 2x + 1) = tan 2x cosec 2x\n\nGive each answer, in degrees, to one decimal place.\n\n(4)",
     "figures": [],
     "answer": "(a) proof; (b) x = 27.4°, 62.6°",
     "mark_scheme": [
@@ -1635,7 +1635,7 @@
      },
      {
       "mark": "B1",
-      "criterion": "Uses (a): 2 cot 2x cosec 2x =  tan 2x cosec 2x, so 2 cot 2x =  tan 2x",
+      "criterion": "Uses (a): 2 cot 2x cosec 2x = tan 2x cosec 2x, so 2 cot 2x = tan 2x",
       "accept": []
      },
      {
@@ -1657,7 +1657,7 @@
     "method_steps": [
      "Combine into a single fraction",
      "Use the Pythagorean identity to simplify the denominator",
-     "2 cot 2x =  tan 2x, so tan²2x = 2",
+     "2 cot 2x = tan 2x, so tan²2x = 2",
      "tan 2x = ±√2 gives 2x = 54.7° and 125.3°",
      "x = 27.4°, 62.6°"
     ],
@@ -1676,7 +1676,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {

@@ -488,10 +488,10 @@ def q23():
 U["Q23_U01"] = dict(type="algebra and geometry (tangent to a circle, claim to check)", method="Gradient of radius, perpendicular gradient, tangent equation, find x-intercept, compare.", profile={"point": "integer coordinates, x negative, y positive", "claimed intercept": "terminating decimal"}, gen=q23, orig="No (tangent crosses at (−25/3, 0))")
 
 # ---------------------------------------------------------------- Q24 probability with algebra (two counters, same colour)
-Q24P = ((3, 4, ("red", "yellow", "white")), (5, 3, ("orange", "purple", "green")), (7, 2, ("pink", "blue", "green")))
+Q24P = ((3, 4, ("red", "yellow", "white"), "Kwame"), (5, 3, ("orange", "purple", "green"), "Ingrid"), (7, 2, ("pink", "blue", "green"), "Rashid"))
 def q24():
     out = []; x = sp.Symbol("x")
-    for k, b, (c1, c2, c3) in Q24P:
+    for k, b, (c1, c2, c3), nm in Q24P:
         y = k*x; g = y - x - b
         num = sp.expand(x*(x - 1) + b*(b - 1) + g*(g - 1)); den = sp.expand(y*(y - 1))
         nc = [int(num.coeff(x, i)) for i in (2, 1, 0)]; dc = [int(den.coeff(x, i)) for i in (2, 1)]
@@ -499,7 +499,7 @@ def q24():
         gs = sp.expand(g); gcoef = int(gs.coeff(x, 1)); gconst = int(gs.coeff(x, 0)); assert gcoef == k - 1 and gconst == -b
         ans = f"({poly('x', {2: nc[0], 1: nc[1], 0: nc[2]})})/({poly('x', {2: dc[0], 1: dc[1]})})"
         p_g = f"({gcoef}x − {b})/({k}x)"; p_g2 = f"({gcoef}x − {b + 1})/({k}x − 1)"
-        out.append(sh("new ratio, counters and colours", f"There is a total of y counters in a box.\nThere are x {c1} counters and {b} {c2} counters in the box.\nThe rest of the counters are {c3}.\n\nx : y = 1 : {k}\n\nFreda takes at random two counters from the box.\n\nFind, in terms of x, an expression for the probability that Freda takes two counters of the same colour.\n\nGive your answer as a fraction in the form (ax² + bx + c)/(dx² + ex) where a, b, c, d and e are integers.\n\n(Total for Question 24 is 5 marks)", ans,
+        out.append(sh("new ratio, counters and colours", f"There is a total of y counters in a box.\nThere are x {c1} counters and {b} {c2} counters in the box.\nThe rest of the counters are {c3}.\n\nx : y = 1 : {k}\n\n{nm} takes at random two counters from the box.\n\nFind, in terms of x, an expression for the probability that {nm} takes two counters of the same colour.\n\nGive your answer as a fraction in the form (ax² + bx + c)/(dx² + ex) where a, b, c, d and e are integers.\n\n(Total for Question 24 is 5 marks)", ans,
           ms(("P1", f"for using y = {k}x or x = y/{k} to obtain an expression for a probability in one variable", "This may be awarded at any time"), ("P1", f"for a correct second probability, eg (x − 1)/({k}x − 1) or {b - 1}/({k}x − 1) or ({gcoef}x − {b + 1})/({k}x − 1)"),
              ("P1", f"for forming a correct product, eg x/{k}x × (x − 1)/({k}x − 1) or {b}/{k}x × {b - 1}/({k}x − 1) or {p_g} × {p_g2}"), ("P1", f"for adding the 3 correct probabilities, eg x/{k}x × (x − 1)/({k}x − 1) + {b}/{k}x × {b - 1}/({k}x − 1) + {p_g} × {p_g2}", "Can be seen after processing of algebra"), ("A1", ans)),
           [f"y = {k}x so the number of {c3} counters is {k}x − x − {b} = {gcoef}x − {b}", f"P({c1}, {c1}) = x/({k}x) × (x − 1)/({k}x − 1), P({c2}, {c2}) = {b}/({k}x) × {b - 1}/({k}x − 1), P({c3}, {c3}) = {p_g} × {p_g2}", "Add the three probabilities over the common denominator", ans],

@@ -471,15 +471,15 @@
    {
     "variation": "new ratio and claim; Yes verdict",
     "command_word": null,
-    "question_text": "There are 72 counters in a bag.\nThere are only red counters and blue counters in the bag.\n\nnumber of red counters : number of blue counters = 5 : 3\n\nHelen has to work out how many red counters are in the bag.\nShe says,\n\n\"There are 45 red counters in the bag.\"\n\nIs Helen correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
+    "question_text": "There are 72 stickers in a bag.\nThere are only red stickers and blue stickers in the bag.\n\nnumber of red stickers : number of blue stickers = 5 : 3\n\nMarcus is asked how many red stickers are in the bag.\nMarcus says,\n\n\"There are 45 red stickers in the bag.\"\n\nIs Marcus correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
     "figures": [],
-    "answer": "Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red counters",
+    "answer": "Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red stickers",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "for Yes and a valid reason, eg compares with 5/8",
       "accept": [
-       "Accept: Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red counters",
+       "Accept: Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red stickers",
        "Not acceptable: Yes/No with no reason or an invalid reason"
       ]
      }
@@ -487,7 +487,7 @@
     "method_steps": [
      "Add the parts of the ratio: 5 + 3 = 8",
      "red is 5/8 of 72 = 45",
-     "Compare with Helen's 45"
+     "Compare with Marcus's 45"
     ],
     "common_errors": [
      "Treating the ratio as a fraction of the total with the wrong denominator",
@@ -498,7 +498,7 @@
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q03",
-     "code_result": "Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red counters",
+     "code_result": "Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red stickers",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -510,7 +510,7 @@
    {
     "variation": "new ratio and claim; No verdict",
     "command_word": null,
-    "question_text": "There are 45 beads in a bag.\nThere are only black beads and white beads in the bag.\n\nnumber of black beads : number of white beads = 2 : 3\n\nHelen has to work out how many black beads are in the bag.\nShe says,\n\n\"There are 30 black beads in the bag because 2 is 2/3 of 3 and 2/3 of 45 is 30\"\n\nIs Helen correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
+    "question_text": "There are 45 beads in a bag.\nThere are only black beads and white beads in the bag.\n\nnumber of black beads : number of white beads = 2 : 3\n\nAyesha is asked how many black beads are in the bag.\nAyesha says,\n\n\"There are 30 black beads in the bag because 2 is 2/3 of 3 and 2/3 of 45 is 30\"\n\nIs Ayesha correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
     "figures": [],
     "answer": "No: the black beads are 2/5 of the total, so there are 18 black beads, not 30",
     "mark_scheme": [
@@ -526,7 +526,7 @@
     "method_steps": [
      "Add the parts of the ratio: 2 + 3 = 5",
      "black is 2/5 of 45 = 18",
-     "Compare with Helen's 30"
+     "Compare with Ayesha's 30"
     ],
     "common_errors": [
      "Treating the ratio as a fraction of the total with the wrong denominator",
@@ -539,17 +539,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q03",
      "code_result": "No: the black beads are 2/5 of the total, so there are 18 black beads, not 30",
      "number_profile_match": true,
-     "blind_solve_answer": "No; black = 2/5 x 45 = 18 not 30",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new ratio and claim; No verdict",
     "command_word": null,
-    "question_text": "There are 60 cubes in a bag.\nThere are only green cubes and yellow cubes in the bag.\n\nnumber of green cubes : number of yellow cubes = 1 : 5\n\nHelen has to work out how many green cubes are in the bag.\nShe says,\n\n\"There are 12 green cubes in the bag because 1 is a fifth of 5 and 60 ÷ 5 = 12\"\n\nIs Helen correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
+    "question_text": "There are 60 cubes in a bag.\nThere are only green cubes and yellow cubes in the bag.\n\nnumber of green cubes : number of yellow cubes = 1 : 5\n\nTomasz is asked how many green cubes are in the bag.\nTomasz says,\n\n\"There are 12 green cubes in the bag because 1 is a fifth of 5 and 60 ÷ 5 = 12\"\n\nIs Tomasz correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
     "figures": [],
     "answer": "No: the green cubes are 1/6 of the total, so there are 10 green cubes, not 12",
     "mark_scheme": [
@@ -565,7 +565,7 @@
     "method_steps": [
      "Add the parts of the ratio: 1 + 5 = 6",
      "green is 1/6 of 60 = 10",
-     "Compare with Helen's 12"
+     "Compare with Tomasz's 12"
     ],
     "common_errors": [
      "Treating the ratio as a fraction of the total with the wrong denominator",
@@ -578,11 +578,11 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q03",
      "code_result": "No: the green cubes are 1/6 of the total, so there are 10 green cubes, not 12",
      "number_profile_match": true,
-     "blind_solve_answer": "No; green = 10 (1+5=6 parts, 60/6), not 12",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2171,7 +2171,7 @@
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "A biased dice is thrown 80 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 10 | 12 | 9 | 18 | 13 | 18\n\nGethin throws the dice twice.\n\n(a) Work out an estimate for the probability that the dice will land on 4 both times.\n\n(3)",
+    "question_text": "A biased dice is thrown 80 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 10 | 12 | 9 | 18 | 13 | 18\n\nOwen throws the dice twice.\n\n(a) Work out an estimate for the probability that the dice will land on 4 both times.\n\n(3)",
     "figures": [],
     "answer": "81/1600 (0.0506)",
     "mark_scheme": [
@@ -2209,17 +2209,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q10a",
      "code_result": "81/1600 (0.0506)",
      "number_profile_match": true,
-     "blind_solve_answer": "81/1600 = 0.050625",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "A biased spinner with five equal-looking sections is spun 50 times.\nThe table shows information about the number that the spinner lands on each time.\n\nNumber on spinner | 1 | 2 | 3 | 4 | 5\nFrequency | 9 | 14 | 6 | 12 | 9\n\nGethin spins the spinner twice.\n\n(a) Work out an estimate for the probability that the spinner will land on 2 both times.\n\n(3)",
+    "question_text": "A biased spinner with five equal-looking sections is spun 50 times.\nThe table shows information about the number that the spinner lands on each time.\n\nNumber on spinner | 1 | 2 | 3 | 4 | 5\nFrequency | 9 | 14 | 6 | 12 | 9\n\nCallum spins the spinner twice.\n\n(a) Work out an estimate for the probability that the spinner will land on 2 both times.\n\n(3)",
     "figures": [],
     "answer": "49/625 (0.0784)",
     "mark_scheme": [
@@ -2257,17 +2257,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q10a",
      "code_result": "49/625 (0.0784)",
      "number_profile_match": true,
-     "blind_solve_answer": "0.0784 (49/625)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "A biased dice is thrown 40 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 6 | 7 | 4 | 9 | 5 | 9\n\nGethin throws the dice twice.\n\n(a) Work out an estimate for the probability that the dice will land on 2 both times.\n\n(3)",
+    "question_text": "A biased dice is thrown 40 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 6 | 7 | 4 | 9 | 5 | 9\n\nDev throws the dice twice.\n\n(a) Work out an estimate for the probability that the dice will land on 2 both times.\n\n(3)",
     "figures": [],
     "answer": "49/1600 (0.0306)",
     "mark_scheme": [
@@ -2305,11 +2305,11 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q10a",
      "code_result": "49/1600 (0.0306)",
      "number_profile_match": true,
-     "blind_solve_answer": "49/1600 = 0.030625",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2340,7 +2340,7 @@
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "A biased dice is thrown 80 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 10 | 12 | 9 | 18 | 13 | 18\n\nSally is going to throw the same dice n times and record the number it lands on each time.\nShe will use her results to work out a more reliable estimate for the probability that the dice lands on 4 in one throw.\n\n(b) What can you say about the value of n?\n\n(1)",
+    "question_text": "A biased dice is thrown 80 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 10 | 12 | 9 | 18 | 13 | 18\n\nZainab is going to throw the same dice n times and record the number it lands on each time.\nZainab will use the results to work out a more reliable estimate for the probability that the dice lands on 4 in one throw.\n\n(b) What can you say about the value of n?\n\n(1)",
     "figures": [],
     "answer": "n must be greater than 80",
     "mark_scheme": [
@@ -2368,17 +2368,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q10b",
      "code_result": "n must be greater than 80",
      "number_profile_match": true,
-     "blind_solve_answer": "n greater than 80",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "A biased spinner with five equal-looking sections is spun 50 times.\nThe table shows information about the number that the spinner lands on each time.\n\nNumber on spinner | 1 | 2 | 3 | 4 | 5\nFrequency | 9 | 14 | 6 | 12 | 9\n\nSally is going to spin the same spinner n times and record the number it lands on each time.\nShe will use her results to work out a more reliable estimate for the probability that the spinner lands on 2 in one spin.\n\n(b) What can you say about the value of n?\n\n(1)",
+    "question_text": "A biased spinner with five equal-looking sections is spun 50 times.\nThe table shows information about the number that the spinner lands on each time.\n\nNumber on spinner | 1 | 2 | 3 | 4 | 5\nFrequency | 9 | 14 | 6 | 12 | 9\n\nMei is going to spin the same spinner n times and record the number it lands on each time.\nMei will use the results to work out a more reliable estimate for the probability that the spinner lands on 2 in one spin.\n\n(b) What can you say about the value of n?\n\n(1)",
     "figures": [],
     "answer": "n must be greater than 50",
     "mark_scheme": [
@@ -2406,17 +2406,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q10b",
      "code_result": "n must be greater than 50",
      "number_profile_match": true,
-     "blind_solve_answer": "n greater than 50",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "A biased dice is thrown 40 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 6 | 7 | 4 | 9 | 5 | 9\n\nSally is going to throw the same dice n times and record the number it lands on each time.\nShe will use her results to work out a more reliable estimate for the probability that the dice lands on 2 in one throw.\n\n(b) What can you say about the value of n?\n\n(1)",
+    "question_text": "A biased dice is thrown 40 times.\nThe table shows information about the number that the dice lands on each time.\n\nNumber on dice | 1 | 2 | 3 | 4 | 5 | 6\nFrequency | 6 | 7 | 4 | 9 | 5 | 9\n\nNadia is going to throw the same dice n times and record the number it lands on each time.\nNadia will use the results to work out a more reliable estimate for the probability that the dice lands on 2 in one throw.\n\n(b) What can you say about the value of n?\n\n(1)",
     "figures": [],
     "answer": "n must be greater than 40",
     "mark_scheme": [
@@ -2444,11 +2444,11 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q10b",
      "code_result": "n must be greater than 40",
      "number_profile_match": true,
-     "blind_solve_answer": "n greater than 40",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -5325,7 +5325,7 @@
    {
     "variation": "new colours and ratio",
     "command_word": null,
-    "question_text": "There are only black pens and white pens in a box.\n\nThe number of black pens is three times the number of white pens.\n\nRita takes at random one pen from the box.\nShe records the colour of the pen and then replaces it in the box.\nRita does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that Rita gets a black pen at least once and a white pen at least once.\n\n(Total for Question 22 is 2 marks)",
+    "question_text": "There are only black beads and white beads in a bag.\n\nThe number of black beads is three times the number of white beads.\n\nImani takes at random one bead from the bag.\nImani records the colour of the bead and then puts it back in the bag.\nImani does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that Imani gets a black bead at least once and a white bead at least once.\n\n(Total for Question 22 is 2 marks)",
     "figures": [],
     "answer": "1 − (3/4)ⁿ − (1/4)ⁿ",
     "mark_scheme": [
@@ -5356,17 +5356,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q22",
      "code_result": "1 − (3/4)ⁿ − (1/4)ⁿ",
      "number_profile_match": true,
-     "blind_solve_answer": "1-(3/4)^n-(1/4)^n",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new colours and ratio",
     "command_word": null,
-    "question_text": "There are only green pens and yellow pens in a box.\n\nThe number of green pens is twice the number of yellow pens.\n\nRita takes at random one pen from the box.\nShe records the colour of the pen and then replaces it in the box.\nRita does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that Rita gets a green pen at least once and a yellow pen at least once.\n\n(Total for Question 22 is 2 marks)",
+    "question_text": "There are only green buttons and yellow buttons in a bag.\n\nThe number of green buttons is twice the number of yellow buttons.\n\nJoel takes at random one button from the bag.\nJoel records the colour of the button and then puts it back in the bag.\nJoel does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that Joel gets a green button at least once and a yellow button at least once.\n\n(Total for Question 22 is 2 marks)",
     "figures": [],
     "answer": "1 − (2/3)ⁿ − (1/3)ⁿ",
     "mark_scheme": [
@@ -5397,17 +5397,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q22",
      "code_result": "1 − (2/3)ⁿ − (1/3)ⁿ",
      "number_profile_match": true,
-     "blind_solve_answer": "1-(2/3)^n-(1/3)^n",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new colours and ratio",
     "command_word": null,
-    "question_text": "There are only red pens and blue pens in a box.\n\nThe number of red pens is five times the number of blue pens.\n\nRita takes at random one pen from the box.\nShe records the colour of the pen and then replaces it in the box.\nRita does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that Rita gets a red pen at least once and a blue pen at least once.\n\n(Total for Question 22 is 2 marks)",
+    "question_text": "There are only red marbles and blue marbles in a bag.\n\nThe number of red marbles is five times the number of blue marbles.\n\nLucia takes at random one marble from the bag.\nLucia records the colour of the marble and then puts it back in the bag.\nLucia does this n times, where n ≥ 2\n\nWrite down an expression, in terms of n, for the probability that Lucia gets a red marble at least once and a blue marble at least once.\n\n(Total for Question 22 is 2 marks)",
     "figures": [],
     "answer": "1 − (5/6)ⁿ − (1/6)ⁿ",
     "mark_scheme": [
@@ -5438,11 +5438,11 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q22",
      "code_result": "1 − (5/6)ⁿ − (1/6)ⁿ",
      "number_profile_match": true,
-     "blind_solve_answer": "1-(5/6)^n-(1/6)^n",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]

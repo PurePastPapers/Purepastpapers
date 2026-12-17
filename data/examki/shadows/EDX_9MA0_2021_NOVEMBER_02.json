@@ -4026,7 +4026,7 @@
    {
     "variation": "new context",
     "command_word": "Show that",
-    "question_text": "The time, T days, that a planet takes to complete one orbit of a star is modelled by the formula\n\nT = arᵇ\n\nwhere a and b are constants.\n\n(a) Show that this relationship can be written in the form\n\nlog₁₀ T = b log₁₀ r + log₁₀ a\n\n(2)",
+    "question_text": "The time, T days, that a planet takes to complete one orbit of a star, at a distance of r AU from the star, is modelled by the formula\n\nT = arᵇ\n\nwhere a and b are constants.\n\n(a) Show that this relationship can be written in the form\n\nlog₁₀ T = b log₁₀ r + log₁₀ a\n\n(2)",
     "figures": [],
     "answer": "log₁₀ T = b log₁₀ r + log₁₀ a",
     "mark_scheme": [
@@ -4061,7 +4061,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -4192,7 +4192,7 @@
    {
     "variation": "new context and data",
     "command_word": "Find",
-    "question_text": "The time, T days, that a planet takes to complete one orbit of a star is modelled by the formula\n\nT = arᵇ\n\nwhere a and b are constants.\n\nA student recorded values of T for different values of r. The student drew a graph of log₁₀ T against log₁₀ r, with log₁₀ r on the horizontal axis, and found a straight line passing through the points (−0.15, 2.34) and (0.72, 3.65).\n\nUsing this information,\n\n(b) find a complete equation for the model in the form\n\nT = arᵇ\n\ngiving the value of a and the value of b, each to 3 significant figures.\n\n(3)\n\n(c) With reference to the model, interpret the value of the constant a.\n\n(1)",
+    "question_text": "The time, T days, that a planet takes to complete one orbit of a star, at a distance of r AU from the star, is modelled by the formula\n\nT = arᵇ\n\nwhere a and b are constants.\n\nA student recorded values of T for different values of r. The student drew a graph of log₁₀ T against log₁₀ r, with log₁₀ r on the horizontal axis, and found a straight line passing through the points (−0.15, 2.34) and (0.72, 3.65).\n\nUsing this information,\n\n(b) find a complete equation for the model in the form\n\nT = arᵇ\n\ngiving the value of a and the value of b, each to 3 significant figures.\n\n(3)\n\n(c) With reference to the model, interpret the value of the constant a.\n\n(1)",
     "figures": [],
     "answer": "T = 368r^1.51; a is the time, in days, to complete one orbit at a distance of 1 AU from the star",
     "mark_scheme": [
@@ -4241,7 +4241,7 @@
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -5921,9 +5921,9 @@
    {
     "variation": "new model",
     "command_word": "Express",
-    "question_text": "(a) Express 5cos θ − 3sin θ in the form R cos(θ + α), where R > 0 and 0 < α < π/2\n\nGive the exact value of R and the value of α in radians to 3 decimal places.\n\n(3)\n\nA water wheel is being modelled.\n\nThe wheel is free to rotate about a fixed axis through the point C.\n\nThe point P is at the end of one of the paddles of the wheel.\n\nThe water level is assumed to be horizontal and of constant height.\n\nThe vertical height, H metres, of P above the water level is modelled by the equation\n\nH = 4 + 5cos(0.3t) − 3sin(0.3t)\n\nwhere t is the time in seconds after the wheel starts rotating.\n\nUsing the model, find\n\n(b) (i) the maximum height of P above the water level,\n\n(ii) the value of t when this maximum height first occurs, giving your answer to one decimal place.\n\n(3)\n\nIn a single revolution of the wheel, P is below the water level for a total of T seconds.\n\nAccording to the model,\n\n(c) find the value of T giving your answer to 3 significant figures.\n\n(Solutions based entirely on calculator technology are not acceptable.)\n\n(4)",
+    "question_text": "(a) Express 5cos θ − 3sin θ in the form R cos(θ + α), where R > 0 and 0 < α < π/2\n\nGive the exact value of R and the value of α in radians to 3 decimal places.\n\n(3)\n\nA water wheel is being modelled.\n\nThe wheel is free to rotate about a fixed axis through the point C.\n\nThe point P is at the end of one of the paddles of the wheel.\n\nThe water level is assumed to be horizontal and of constant height.\n\nThe vertical height, H metres, of P above the water level is modelled by the equation\n\nH = 4 + 5cos(0.5t) − 3sin(0.5t)\n\nwhere t is the time in seconds after the wheel starts rotating.\n\nUsing the model, find\n\n(b) (i) the maximum height of P above the water level,\n\n(ii) the value of t when this maximum height first occurs, giving your answer to one decimal place.\n\n(3)\n\nIn a single revolution of the wheel, P is below the water level for a total of T seconds.\n\nAccording to the model,\n\n(c) find the value of T giving your answer to 3 significant figures.\n\n(Solutions based entirely on calculator technology are not acceptable.)\n\n(4)",
     "figures": [],
-    "answer": "(a) R = √34, α = 0.540; (b)(i) 4 + √34 m = 9.83 m (ii) t = 19.1; (c) T = 5.43",
+    "answer": "(a) R = √34, α = 0.540; (b)(i) 4 + √34 m = 9.83 m (ii) t = 11.5; (c) T = 3.26",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -5949,44 +5949,44 @@
      },
      {
       "mark": "M1",
-      "criterion": "0.3t + 0.540 = 2π and solves for t",
+      "criterion": "0.5t + 0.540 = 2π and solves for t",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "t = 19.1",
+      "criterion": "t = 11.5",
       "accept": [
-       "t = 19.1 to 19.15"
+       "t = 11.48 to 11.5"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "4 + √34 cos(0.3t + 0.540) = 0 ⇒ cos(0.3t + 0.540) = −4/√34 (|k| < 1)",
+      "criterion": "4 + √34 cos(0.5t + 0.540) = 0 ⇒ cos(0.5t + 0.540) = −4/√34 (|k| < 1)",
       "accept": []
      },
      {
       "mark": "dM1",
-      "criterion": "Solves cos(0.3t + 0.540) = −4/√34 for at least one value, giving 0.3t + 0.540 = 2.327... or 3.956...",
+      "criterion": "Solves cos(0.5t + 0.540) = −4/√34 for at least one value, giving 0.5t + 0.540 = 2.327... or 3.956...",
       "accept": []
      },
      {
       "mark": "dM1",
-      "criterion": "Fully correct strategy: T = (3.956... − 2.327...)/0.3",
+      "criterion": "Fully correct strategy: T = (3.956... − 2.327...)/0.5",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "T = 5.43",
+      "criterion": "T = 3.26",
       "accept": []
      }
     ],
     "method_steps": [
      "R = √(5² + 3²) = √34",
      "tan α = 3/5, α = 0.540",
-     "Maximum when cos(0.3t + α) = 1: H = 4 + √34",
-     "0.3t + 0.540 = 2π gives t = 19.1",
-     "P below the water: cos(0.3t + α) < −4/√34, between 2.327... and 3.956...",
-     "T = (3.956... − 2.327...)/0.3 = 5.43"
+     "Maximum when cos(0.5t + α) = 1: H = 4 + √34",
+     "0.5t + 0.540 = 2π gives t = 11.5",
+     "P below the water: cos(0.5t + α) < −4/√34, between 2.327... and 3.956...",
+     "T = (3.956... − 2.327...)/0.5 = 3.26"
     ],
     "common_errors": [
      "Using R = a + b or R = a − b",
@@ -6000,7 +6000,7 @@
     "marks": 10,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_02.py::q15a",
-     "code_result": "(a) R = √34, α = 0.540; (b)(i) 4 + √34 m = 9.83 m (ii) t = 19.1; (c) T = 5.43",
+     "code_result": "(a) R = √34, α = 0.540; (b)(i) 4 + √34 m = 9.83 m (ii) t = 11.5; (c) T = 3.26",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -6160,7 +6160,7 @@
    {
     "variation": "new real-world limitation",
     "command_word": "Explain",
-    "question_text": "The height, H metres, of a floating buoy on a tidal river above a fixed mark on the bank is modelled by the equation\n\nH = 4 + 5cos(0.3t) − 3sin(0.3t)\n\nwhere t is the time in seconds after the buoy is first observed.\n\nIn reality, the difference between high tide and low tide changes from day to day.\n\n(d) Explain how the equation of the model should be refined to take this into account.\n\n(1)",
+    "question_text": "The height, H metres, of a floating buoy on a tidal river above a fixed mark on the bank is modelled by the equation\n\nH = 4 + 5cos(0.5t) − 3sin(0.5t)\n\nwhere t is the time in hours after the buoy is first observed.\n\nIn reality, the difference between high tide and low tide changes from day to day.\n\n(d) Explain how the equation of the model should be refined to take this into account.\n\n(1)",
     "figures": [],
     "answer": "The model should be refined so that the amplitude (the coefficients 5 and 3 of the cosine and sine terms, so R) varies with t.",
     "mark_scheme": [

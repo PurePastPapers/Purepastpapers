@@ -423,16 +423,16 @@
    {
     "variation": "new data",
     "command_word": "Calculate",
-    "question_text": "Elena records the time, T minutes, taken by each of 40 students to complete a puzzle.\n\n| T | Frequency |\n| 5 < T ≤ 10 | 11 |\n| 10 < T ≤ 15 | 3 |\n| 15 < T ≤ 20 | 4 |\n| 20 < T ≤ 25 | 19 |\n| 25 < T ≤ 30 | 3 |\n\n(a) Calculate an estimate for the mean time.\n\n(3)",
+    "question_text": "Elena records the time, T minutes, taken by each of 40 students to complete a puzzle.\n\n| T | Frequency |\n| 5 < T ≤ 10 | 7 |\n| 10 < T ≤ 15 | 5 |\n| 15 < T ≤ 20 | 4 |\n| 20 < T ≤ 25 | 13 |\n| 25 < T ≤ 30 | 11 |\n\n(a) Calculate an estimate for the mean time.\n\n(3)",
     "figures": [],
-    "answer": "17.5 minutes",
+    "answer": "19.5 minutes",
     "mark_scheme": [
      {
       "mark": "M1",
       "criterion": "for finding 5 products within intervals (including end points) with not more than one error, may be seen near table",
       "accept": [
-       "eg 11 × 7.5 (= 82.5), 3 × 12.5 (= 37.5), 4 × 17.5 (= 70), 19 × 22.5 (= 427.5), 3 × 27.5 (= 82.5)",
-       "or for 700"
+       "eg 7 × 7.5 (= 52.5), 5 × 12.5 (= 62.5), 4 × 17.5 (= 70), 13 × 22.5 (= 292.5), 11 × 27.5 (= 302.5)",
+       "or for 780"
       ]
      },
      {
@@ -440,19 +440,19 @@
       "criterion": "for Σfx ÷ Σf",
       "accept": [
        "Σfx must come from 5 products, fx within intervals (including end points)",
-       "eg 700 ÷ 40"
+       "eg 780 ÷ 40"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for 17.5 oe",
+      "criterion": "for 19.5 oe",
       "accept": []
      }
     ],
     "method_steps": [
      "Use the midpoint of each class",
-     "Multiply each midpoint by its frequency and add: Σfx = 700",
-     "Divide by Σf = 40: 17.5"
+     "Multiply each midpoint by its frequency and add: Σfx = 780",
+     "Divide by Σf = 40: 19.5"
     ],
     "common_errors": [
      "Using the class boundaries or the class widths instead of midpoints",
@@ -463,7 +463,7 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q03a",
-     "code_result": "17.5 minutes",
+     "code_result": "19.5 minutes",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -603,7 +603,7 @@
    {
     "variation": "same data as part (a); median class above the middle class",
     "command_word": null,
-    "question_text": "Elena records the time, T minutes, taken by each of 40 students to complete a puzzle.\n\n| T | Frequency |\n| 5 < T ≤ 10 | 11 |\n| 10 < T ≤ 15 | 3 |\n| 15 < T ≤ 20 | 4 |\n| 20 < T ≤ 25 | 19 |\n| 25 < T ≤ 30 | 3 |\n\nTomas says,\n\n\"The median time is 17.5 minutes because 17.5 is the middle number in the middle group.\"\n\n(b) Is Tomas correct?\nGive a reason for your answer.\n\n(1)",
+    "question_text": "Elena records the time, T minutes, taken by each of 40 students to complete a puzzle.\n\n| T | Frequency |\n| 5 < T ≤ 10 | 7 |\n| 10 < T ≤ 15 | 5 |\n| 15 < T ≤ 20 | 4 |\n| 20 < T ≤ 25 | 13 |\n| 25 < T ≤ 30 | 11 |\n\nTomas says,\n\n\"The median time is 17.5 minutes because 17.5 is the middle number in the middle group.\"\n\n(b) Is Tomas correct?\nGive a reason for your answer.\n\n(1)",
     "figures": [],
     "answer": "No, the median is in the class 20 < T ≤ 25",
     "mark_scheme": [
@@ -618,7 +618,7 @@
     ],
     "method_steps": [
      "Total frequency 40, so the median is the 20.5th value",
-     "Cumulative frequencies: 11, 14, 18, 37, 40",
+     "Cumulative frequencies: 7, 12, 16, 29, 40",
      "The 20.5th value is in 20 < T ≤ 25, not the middle class"
     ],
     "common_errors": [
@@ -1107,38 +1107,38 @@
    {
     "variation": "new pack sizes",
     "command_word": "Work out",
-    "question_text": "Ali buys packs of balloons and boxes of pencils.\nThere are 18 balloons in each pack.\nThere are 15 pencils in each box.\n\nAli buys exactly the same number of balloons and pencils.\n\nWork out how many packs of balloons and how many boxes of pencils she could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)",
+    "question_text": "Mei buys packs of paper plates and packs of paper cups.\nThere are 12 paper plates in each pack.\nThere are 16 paper cups in each pack.\n\nMei buys exactly the same number of paper plates and paper cups.\n\nWork out how many packs of paper plates and how many packs of paper cups she could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)",
     "figures": [],
-    "answer": "5 packs of balloons and 6 boxes of pencils (or any multiple of this pairing)",
+    "answer": "4 packs of paper plates and 3 packs of paper cups (or any multiple of this pairing)",
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for start of a process to find common multiples of 18 and 15, eg writes down at least 3 multiples of 18 and at least 3 multiples of 15, or draws factor trees for both with no more than 1 error in total",
+      "criterion": "for start of a process to find common multiples of 12 and 16, eg writes down at least 3 multiples of 12 and at least 3 multiples of 16, or draws factor trees for both with no more than 1 error in total",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "for identifying a common multiple, eg 90",
+      "criterion": "for identifying a common multiple, eg 48",
       "accept": [
        "Any common multiple may be used"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for 5 packs of balloons and 6 boxes of pencils or any multiple of this pairing, eg 10, 12",
+      "criterion": "for 4 packs of paper plates and 3 packs of paper cups or any multiple of this pairing, eg 8, 6",
       "accept": [
        "Award 0 marks for a correct answer without correct supportive working"
       ]
      }
     ],
     "method_steps": [
-     "Multiples of 18: 18, 36, 54, ...",
-     "Multiples of 15: 15, 30, 45, ...",
-     "A common multiple is 90",
-     "90 ÷ 18 = 5; 90 ÷ 15 = 6"
+     "Multiples of 12: 12, 24, 36, ...",
+     "Multiples of 16: 16, 32, 48, ...",
+     "A common multiple is 48",
+     "48 ÷ 12 = 4; 48 ÷ 16 = 3"
     ],
     "common_errors": [
-     "Giving the common multiple (90) as the number of items instead of the number of packs",
+     "Giving the common multiple (48) as the number of items instead of the number of packs",
      "Adding or subtracting instead of finding a common multiple",
      "Writing the numbers of packs and boxes the wrong way round"
     ],
@@ -1146,50 +1146,50 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q05",
-     "code_result": "5 packs of balloons and 6 boxes of pencils (or any multiple of this pairing)",
+     "code_result": "4 packs of paper plates and 3 packs of paper cups (or any multiple of this pairing)",
      "number_profile_match": true,
-     "blind_solve_answer": "5 packs and 6 boxes (any multiple)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new pack sizes",
     "command_word": "Work out",
-    "question_text": "Ali buys packs of stickers and boxes of pens.\nThere are 28 stickers in each pack.\nThere are 20 pens in each box.\n\nAli buys exactly the same number of stickers and pens.\n\nWork out how many packs of stickers and how many boxes of pens she could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)",
+    "question_text": "Tomas buys boxes of screws and bags of washers.\nThere are 21 screws in each box.\nThere are 14 washers in each bag.\n\nTomas buys exactly the same number of screws and washers.\n\nWork out how many boxes of screws and how many bags of washers he could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)",
     "figures": [],
-    "answer": "5 packs of stickers and 7 boxes of pens (or any multiple of this pairing)",
+    "answer": "2 boxes of screws and 3 bags of washers (or any multiple of this pairing)",
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for start of a process to find common multiples of 28 and 20, eg writes down at least 3 multiples of 28 and at least 3 multiples of 20, or draws factor trees for both with no more than 1 error in total",
+      "criterion": "for start of a process to find common multiples of 21 and 14, eg writes down at least 3 multiples of 21 and at least 3 multiples of 14, or draws factor trees for both with no more than 1 error in total",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "for identifying a common multiple, eg 140",
+      "criterion": "for identifying a common multiple, eg 42",
       "accept": [
        "Any common multiple may be used"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for 5 packs of stickers and 7 boxes of pens or any multiple of this pairing, eg 10, 14",
+      "criterion": "for 2 boxes of screws and 3 bags of washers or any multiple of this pairing, eg 4, 6",
       "accept": [
        "Award 0 marks for a correct answer without correct supportive working"
       ]
      }
     ],
     "method_steps": [
-     "Multiples of 28: 28, 56, 84, ...",
-     "Multiples of 20: 20, 40, 60, ...",
-     "A common multiple is 140",
-     "140 ÷ 28 = 5; 140 ÷ 20 = 7"
+     "Multiples of 21: 21, 42, 63, ...",
+     "Multiples of 14: 14, 28, 42, ...",
+     "A common multiple is 42",
+     "42 ÷ 21 = 2; 42 ÷ 14 = 3"
     ],
     "common_errors": [
-     "Giving the common multiple (140) as the number of items instead of the number of packs",
+     "Giving the common multiple (42) as the number of items instead of the number of boxs",
      "Adding or subtracting instead of finding a common multiple",
      "Writing the numbers of packs and boxes the wrong way round"
     ],
@@ -1197,50 +1197,50 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q05",
-     "code_result": "5 packs of stickers and 7 boxes of pens (or any multiple of this pairing)",
+     "code_result": "2 boxes of screws and 3 bags of washers (or any multiple of this pairing)",
      "number_profile_match": true,
-     "blind_solve_answer": "5 packs and 7 boxes (any multiple)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new pack sizes",
     "command_word": "Work out",
-    "question_text": "Ali buys bags of marbles and tins of paint pens.\nThere are 27 marbles in each bag.\nThere are 21 paint pens in each tin.\n\nAli buys exactly the same number of marbles and paint pens.\n\nWork out how many bags of marbles and how many tins of paint pens she could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)",
+    "question_text": "Chloe buys bags of beads and tubs of buttons.\nThere are 35 beads in each bag.\nThere are 40 buttons in each tub.\n\nChloe buys exactly the same number of beads and buttons.\n\nWork out how many bags of beads and how many tubs of buttons she could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)",
     "figures": [],
-    "answer": "7 bags of marbles and 9 tins of paint pens (or any multiple of this pairing)",
+    "answer": "8 bags of beads and 7 tubs of buttons (or any multiple of this pairing)",
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for start of a process to find common multiples of 27 and 21, eg writes down at least 3 multiples of 27 and at least 3 multiples of 21, or draws factor trees for both with no more than 1 error in total",
+      "criterion": "for start of a process to find common multiples of 35 and 40, eg writes down at least 3 multiples of 35 and at least 3 multiples of 40, or draws factor trees for both with no more than 1 error in total",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "for identifying a common multiple, eg 189",
+      "criterion": "for identifying a common multiple, eg 280",
       "accept": [
        "Any common multiple may be used"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for 7 bags of marbles and 9 tins of paint pens or any multiple of this pairing, eg 14, 18",
+      "criterion": "for 8 bags of beads and 7 tubs of buttons or any multiple of this pairing, eg 16, 14",
       "accept": [
        "Award 0 marks for a correct answer without correct supportive working"
       ]
      }
     ],
     "method_steps": [
-     "Multiples of 27: 27, 54, 81, ...",
-     "Multiples of 21: 21, 42, 63, ...",
-     "A common multiple is 189",
-     "189 ÷ 27 = 7; 189 ÷ 21 = 9"
+     "Multiples of 35: 35, 70, 105, ...",
+     "Multiples of 40: 40, 80, 120, ...",
+     "A common multiple is 280",
+     "280 ÷ 35 = 8; 280 ÷ 40 = 7"
     ],
     "common_errors": [
-     "Giving the common multiple (189) as the number of items instead of the number of bags",
+     "Giving the common multiple (280) as the number of items instead of the number of bags",
      "Adding or subtracting instead of finding a common multiple",
      "Writing the numbers of packs and boxes the wrong way round"
     ],
@@ -1248,13 +1248,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q05",
-     "code_result": "7 bags of marbles and 9 tins of paint pens (or any multiple of this pairing)",
+     "code_result": "8 bags of beads and 7 tubs of buttons (or any multiple of this pairing)",
      "number_profile_match": true,
-     "blind_solve_answer": "7 bags and 9 tins (any multiple)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3533,7 +3533,7 @@
    {
     "variation": "new conditions",
     "command_word": null,
-    "question_text": "Zia has to set a 4-digit security passcode on her phone.\n\nEach digit of the passcode is a number from 1 to 9\nShe can use each number more than once.\n\nZia tells her friend Amber that\n    the first digit is a square number\n    the second digit is a prime number\n    the third digit is less than 5\n    the fourth digit is an even number.\n\nThe diagram shows one possible 4-digit passcode: 1  2  1  2\n\nAmber is going to have one attempt at guessing Zia's passcode.\n\nWork out the probability that Amber guesses Zia's passcode on the first attempt.\n\n(Total for Question 16 is 3 marks)",
+    "question_text": "Kofi sets a 4-digit code to lock his bike lock.\n\nEach digit of the code is a whole number from 1 to 9, and a digit can be used more than once.\n\nKofi tells Lena that\n    the first digit is a square number\n    the second digit is a prime number\n    the third digit is less than 5\n    the fourth digit is an even number.\n\nOne code that fits these clues is 1  2  1  2\n\nLena makes one guess at Kofi's code.\n\nWork out the probability that Lena's guess is correct.\n\n(Total for Question 16 is 3 marks)",
     "figures": [],
     "answer": "1/192",
     "mark_scheme": [
@@ -3566,7 +3566,7 @@
      "Including 1 as a prime number",
      "Using 9 possibilities for every digit",
      "Adding the numbers of options instead of multiplying",
-     "Forgetting that 1 is a cube and a square number"
+     "Leaving out 1 where it fits a clue (it is a square number, and a factor of every number)"
     ],
     "shadow_id": "EDX_1MA1_2023_NOVEMBER_3H_Q16_U01_S1",
     "marks": 3,
@@ -3574,9 +3574,9 @@
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q16",
      "code_result": "1/192",
      "number_profile_match": true,
-     "blind_solve_answer": "1/48",
-     "blind_solve_match": false,
-     "blind_mark_score": "2/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -3584,50 +3584,50 @@
    {
     "variation": "new conditions",
     "command_word": null,
-    "question_text": "Zia has to set a 4-digit security passcode on her phone.\n\nEach digit of the passcode is a number from 1 to 9\nShe can use each number more than once.\n\nZia tells her friend Amber that\n    the first digit is a cube number\n    the second digit is an even number\n    the third digit is greater than 4\n    the fourth digit is a prime number.\n\nThe diagram shows one possible 4-digit passcode: 1  2  5  2\n\nAmber is going to have one attempt at guessing Zia's passcode.\n\nWork out the probability that Amber guesses Zia's passcode on the first attempt.\n\n(Total for Question 16 is 3 marks)",
+    "question_text": "Maya sets a 4-digit code to lock the garden shed.\n\nEach digit of the code is a whole number from 1 to 9, and a digit can be used more than once.\n\nMaya tells Ben that\n    the first digit is a multiple of 3\n    the second digit is a square number\n    the third digit is greater than 5\n    the fourth digit is an odd number.\n\nOne code that fits these clues is 3  1  6  1\n\nBen makes one guess at Maya's code.\n\nWork out the probability that Ben's guess is correct.\n\n(Total for Question 16 is 3 marks)",
     "figures": [],
-    "answer": "1/160",
+    "answer": "1/180",
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for correctly identifying at least two of the number of options, eg 2 options for 1st digit, 4 options for 2nd digit",
+      "criterion": "for correctly identifying at least two of the number of options, eg 3 options for 1st digit, 3 options for 2nd digit",
       "accept": [
        "May be seen as part of a calculation"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for process to multiply the four numbers of options with at least three correct, eg 2 × 4 × 5 × 4 (= 160)",
+      "criterion": "for process to multiply the four numbers of options with at least three correct, eg 3 × 3 × 4 × 5 (= 180)",
       "accept": [
-       "or for process to multiply 4 fractions with at least 3 correct, eg 1/2 × 1/4 × 1/5 × 1/4 oe"
+       "or for process to multiply 4 fractions with at least 3 correct, eg 1/3 × 1/3 × 1/4 × 1/5 oe"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for 1/160 oe",
+      "criterion": "for 1/180 oe",
       "accept": []
      }
     ],
     "method_steps": [
-     "Options for each digit: 2, 4, 5, 4",
-     "Total passcodes = 160",
-     "Probability = 1/160"
+     "Options for each digit: 3, 3, 4, 5",
+     "Total passcodes = 180",
+     "Probability = 1/180"
     ],
     "common_errors": [
      "Including 1 as a prime number",
      "Using 9 possibilities for every digit",
      "Adding the numbers of options instead of multiplying",
-     "Forgetting that 1 is a cube and a square number"
+     "Leaving out 1 where it fits a clue (it is a square number, and a factor of every number)"
     ],
     "shadow_id": "EDX_1MA1_2023_NOVEMBER_3H_Q16_U01_S2",
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q16",
-     "code_result": "1/160",
+     "code_result": "1/180",
      "number_profile_match": true,
-     "blind_solve_answer": "1/160",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -3635,7 +3635,7 @@
    {
     "variation": "new conditions",
     "command_word": null,
-    "question_text": "Zia has to set a 4-digit security passcode on her phone.\n\nEach digit of the passcode is a number from 1 to 9\nShe can use each number more than once.\n\nZia tells her friend Amber that\n    the first digit is a factor of 12\n    the second digit is a multiple of 3\n    the third digit is less than 4\n    the fourth digit is an odd number.\n\nThe diagram shows one possible 4-digit passcode: 1  3  1  1\n\nAmber is going to have one attempt at guessing Zia's passcode.\n\nWork out the probability that Amber guesses Zia's passcode on the first attempt.\n\n(Total for Question 16 is 3 marks)",
+    "question_text": "Ravi sets a 4-digit code to lock his suitcase.\n\nEach digit of the code is a whole number from 1 to 9, and a digit can be used more than once.\n\nRavi tells Nia that\n    the first digit is a factor of 12\n    the second digit is a multiple of 3\n    the third digit is less than 4\n    the fourth digit is an odd number.\n\nOne code that fits these clues is 1  3  1  1\n\nNia makes one guess at Ravi's code.\n\nWork out the probability that Nia's guess is correct.\n\n(Total for Question 16 is 3 marks)",
     "figures": [],
     "answer": "1/225",
     "mark_scheme": [
@@ -3668,7 +3668,7 @@
      "Including 1 as a prime number",
      "Using 9 possibilities for every digit",
      "Adding the numbers of options instead of multiplying",
-     "Forgetting that 1 is a cube and a square number"
+     "Leaving out 1 where it fits a clue (it is a square number, and a factor of every number)"
     ],
     "shadow_id": "EDX_1MA1_2023_NOVEMBER_3H_Q16_U01_S3",
     "marks": 3,
@@ -3676,9 +3676,9 @@
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q16",
      "code_result": "1/225",
      "number_profile_match": true,
-     "blind_solve_answer": "1/225",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -4004,7 +4004,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for 0.8507 to 0.8510 and −2.350 to −2.351",
+      "criterion": "for 0.8507 to 0.8510 and −2.351 to −2.350",
       "accept": [
        "If an answer is shown in the range in working and then incorrectly rounded award full marks"
       ]
@@ -4056,7 +4056,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for 0.8840 to 0.8845 and −1.880 to −1.885",
+      "criterion": "for 0.8840 to 0.8845 and −1.885 to −1.880",
       "accept": [
        "If an answer is shown in the range in working and then incorrectly rounded award full marks"
       ]
@@ -4108,7 +4108,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for 0.9058 to 0.9060 and −1.655 to −1.660",
+      "criterion": "for 0.9058 to 0.9060 and −1.660 to −1.655",
       "accept": [
        "If an answer is shown in the range in working and then incorrectly rounded award full marks"
       ]
@@ -4164,112 +4164,112 @@
    {
     "variation": "new equation",
     "command_word": null,
-    "question_text": "Alex has to find the solutions of the quadratic equation 2k² + k − 6 = 0\nHere is his working and answer.\n\n    (2k − 3)(k + 2) = 0\n    k = 3 or k = −2\n\nWhat mistake has Alex made?\n\n(Total for Question 17(c) is 1 mark)",
+    "question_text": "Noor is solving the quadratic equation 2n² + n − 6 = 0\nHere is her working and answer.\n\n    (2n − 3)(n + 2) = 0\n    n = 3 or n = −2\n\nWhat mistake has Noor made?\n\n(Total for Question 17(c) is 1 mark)",
     "figures": [],
-    "answer": "The first bracket gives 2k = 3 so k = 3/2, not k = 3",
+    "answer": "The first bracket gives 2n = 3 so n = 3/2, not n = 3",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "for explanation",
       "accept": [
-       "Acceptable: he hasn't considered the coefficient of 2; he forgot to divide by 2; the answer k = 3 should be k = 3/2; the first bracket was not k − 3; k = 3 is wrong, he should have divided by 2",
-       "Not acceptable: one of the answers is wrong; the solutions are not correct; k = 3 is wrong"
+       "Acceptable: Noor did not take account of the coefficient 2; the division by 2 was forgotten; the answer n = 3 should be n = 3/2; the bracket (2n − 3) was treated as (n − 3); n = 3 is wrong, it should have been divided by 2",
+       "Not acceptable: one of the answers is wrong; the solutions are not correct; n = 3 is wrong"
       ]
      }
     ],
     "method_steps": [
-     "2k − 3 = 0 gives 2k = 3",
-     "k = 3/2"
+     "2n − 3 = 0 gives 2n = 3",
+     "n = 3/2"
     ],
     "common_errors": [
      "Saying the answers are wrong without saying why",
-     "Saying he should have written 2(k − 3)"
+     "Saying Noor should have written 2(n − 3)"
     ],
     "shadow_id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U04_S1",
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q17d",
-     "code_result": "The first bracket gives 2k = 3 so k = 3/2, not k = 3",
+     "code_result": "The first bracket gives 2n = 3 so n = 3/2, not n = 3",
      "number_profile_match": true,
-     "blind_solve_answer": "He did not divide by 2: from 2k-3=0, k=3/2 (not 3).",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new equation",
     "command_word": null,
-    "question_text": "Alex has to find the solutions of the quadratic equation 5k² + 13k − 6 = 0\nHere is his working and answer.\n\n    (k + 3)(5k − 2) = 0\n    k = 2 or k = −3\n\nWhat mistake has Alex made?\n\n(Total for Question 17(c) is 1 mark)",
+    "question_text": "Felix is solving the quadratic equation 5w² + 13w − 6 = 0\nHere is his working and answer.\n\n    (w + 3)(5w − 2) = 0\n    w = 2 or w = −3\n\nWhat mistake has Felix made?\n\n(Total for Question 17(c) is 1 mark)",
     "figures": [],
-    "answer": "The first bracket gives 5k = 2 so k = 2/5, not k = 2",
+    "answer": "The second bracket gives 5w = 2 so w = 2/5, not w = 2",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "for explanation",
       "accept": [
-       "Acceptable: he hasn't considered the coefficient of 5; he forgot to divide by 5; the answer k = 2 should be k = 2/5; the first bracket was not k − 2; k = 2 is wrong, he should have divided by 5",
-       "Not acceptable: one of the answers is wrong; the solutions are not correct; k = 2 is wrong"
+       "Acceptable: Felix did not take account of the coefficient 5; the division by 5 was forgotten; the answer w = 2 should be w = 2/5; the bracket (5w − 2) was treated as (w − 2); w = 2 is wrong, it should have been divided by 5",
+       "Not acceptable: one of the answers is wrong; the solutions are not correct; w = 2 is wrong"
       ]
      }
     ],
     "method_steps": [
-     "5k − 2 = 0 gives 5k = 2",
-     "k = 2/5"
+     "5w − 2 = 0 gives 5w = 2",
+     "w = 2/5"
     ],
     "common_errors": [
      "Saying the answers are wrong without saying why",
-     "Saying he should have written 5(k − 2)"
+     "Saying Felix should have written 5(w − 2)"
     ],
     "shadow_id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U04_S2",
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q17d",
-     "code_result": "The first bracket gives 5k = 2 so k = 2/5, not k = 2",
+     "code_result": "The second bracket gives 5w = 2 so w = 2/5, not w = 2",
      "number_profile_match": true,
-     "blind_solve_answer": "He did not divide by 5: 5k-2=0 gives k=2/5 (not 2).",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new equation",
     "command_word": null,
-    "question_text": "Alex has to find the solutions of the quadratic equation 4k² + 7k − 15 = 0\nHere is his working and answer.\n\n    (4k − 5)(k + 3) = 0\n    k = 5 or k = −3\n\nWhat mistake has Alex made?\n\n(Total for Question 17(c) is 1 mark)",
+    "question_text": "Hana is solving the quadratic equation 4t² + 7t − 15 = 0\nHere is her working and answer.\n\n    (4t − 5)(t + 3) = 0\n    t = 5 or t = −3\n\nWhat mistake has Hana made?\n\n(Total for Question 17(c) is 1 mark)",
     "figures": [],
-    "answer": "The first bracket gives 4k = 5 so k = 5/4, not k = 5",
+    "answer": "The first bracket gives 4t = 5 so t = 5/4, not t = 5",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "for explanation",
       "accept": [
-       "Acceptable: he hasn't considered the coefficient of 4; he forgot to divide by 4; the answer k = 5 should be k = 5/4; the first bracket was not k − 5; k = 5 is wrong, he should have divided by 4",
-       "Not acceptable: one of the answers is wrong; the solutions are not correct; k = 5 is wrong"
+       "Acceptable: Hana did not take account of the coefficient 4; the division by 4 was forgotten; the answer t = 5 should be t = 5/4; the bracket (4t − 5) was treated as (t − 5); t = 5 is wrong, it should have been divided by 4",
+       "Not acceptable: one of the answers is wrong; the solutions are not correct; t = 5 is wrong"
       ]
      }
     ],
     "method_steps": [
-     "4k − 5 = 0 gives 4k = 5",
-     "k = 5/4"
+     "4t − 5 = 0 gives 4t = 5",
+     "t = 5/4"
     ],
     "common_errors": [
      "Saying the answers are wrong without saying why",
-     "Saying he should have written 4(k − 5)"
+     "Saying Hana should have written 4(t − 5)"
     ],
     "shadow_id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U04_S3",
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q17d",
-     "code_result": "The first bracket gives 4k = 5 so k = 5/4, not k = 5",
+     "code_result": "The first bracket gives 4t = 5 so t = 5/4, not t = 5",
      "number_profile_match": true,
-     "blind_solve_answer": "He did not divide by 4: 4k-5=0 gives k=5/4 (not 5).",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -5502,9 +5502,9 @@
    {
     "variation": "new figures",
     "command_word": null,
-    "question_text": "Ebony makes some bracelets to sell.\n\nThe materials to make all the bracelets cost £320, correct to the nearest £5\nEbony sells all the bracelets for a total of £1240, correct to the nearest £5\n\nThe total time taken to make and sell all these bracelets was 85 hours, correct to the nearest hour.\n\nEbony uses this method to calculate her hourly rate of pay\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for someone of Ebony's age is £9.80\n\nBy considering bounds, determine if Ebony's hourly rate of pay was definitely more than £9.80\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)",
+    "question_text": "Jamal makes candles to sell at a market.\n\nThe materials to make all the candles cost £320, correct to the nearest £5\nJamal sells all the candles for a total of £1240, correct to the nearest £5\n\nThe total time taken to make and sell all the candles was 85 hours, correct to the nearest hour.\n\nJamal works out an hourly rate of pay using this method\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for a worker of Jamal's age is £9.80\n\nBy considering bounds, determine if Jamal's hourly rate of pay was definitely more than £9.80\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)",
     "figures": [],
-    "answer": "Yes: the lower bound of her hourly rate is £10.70, which is more than £9.80, so she definitely earned more than £9.80",
+    "answer": "Yes: the lower bound of Jamal's hourly rate is £10.70, which is more than £9.80, so Jamal definitely earned more than £9.80 an hour",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -5549,11 +5549,11 @@
     "marks": 4,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q22",
-     "code_result": "Yes: the lower bound of her hourly rate is £10.70, which is more than £9.80, so she definitely earned more than £9.80",
+     "code_result": "Yes: the lower bound of Jamal's hourly rate is £10.70, which is more than £9.80, so Jamal definitely earned more than £9.80 an hour",
      "number_profile_match": true,
-     "blind_solve_answer": "Yes, definitely more than £9.80 (lower bound of rate 10.70)",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -5561,9 +5561,9 @@
    {
     "variation": "new figures (conclusion flipped)",
     "command_word": null,
-    "question_text": "Ebony makes some bracelets to sell.\n\nThe materials to make all the bracelets cost £250, correct to the nearest £5\nEbony sells all the bracelets for a total of £940, correct to the nearest £5\n\nThe total time taken to make and sell all these bracelets was 64 hours, correct to the nearest hour.\n\nEbony uses this method to calculate her hourly rate of pay\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for someone of Ebony's age is £10.70\n\nBy considering bounds, determine if Ebony's hourly rate of pay was definitely more than £10.70\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)",
+    "question_text": "Freya makes greetings cards to sell at a market.\n\nThe materials to make all the greetings cards cost £250, correct to the nearest £5\nFreya sells all the greetings cards for a total of £940, correct to the nearest £5\n\nThe total time taken to make and sell all the greetings cards was 64 hours, correct to the nearest hour.\n\nFreya works out an hourly rate of pay using this method\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for a worker of Freya's age is £10.70\n\nBy considering bounds, determine if Freya's hourly rate of pay was definitely more than £10.70\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)",
     "figures": [],
-    "answer": "No: the lower bound of her hourly rate is £10.62, which is less than £10.70, so she did not definitely earn more than £10.70",
+    "answer": "No: the lower bound of Freya's hourly rate is £10.62, which is less than £10.70, so Freya did not definitely earn more than £10.70 an hour",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -5608,11 +5608,11 @@
     "marks": 4,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q22",
-     "code_result": "No: the lower bound of her hourly rate is £10.62, which is less than £10.70, so she did not definitely earn more than £10.70",
+     "code_result": "No: the lower bound of Freya's hourly rate is £10.62, which is less than £10.70, so Freya did not definitely earn more than £10.70 an hour",
      "number_profile_match": true,
-     "blind_solve_answer": "No, not definitely more: lower bound 10.62 < 10.70",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -5620,9 +5620,9 @@
    {
     "variation": "new figures (conclusion flipped)",
     "command_word": null,
-    "question_text": "Ebony makes some bracelets to sell.\n\nThe materials to make all the bracelets cost £410, correct to the nearest £5\nEbony sells all the bracelets for a total of £1385, correct to the nearest £5\n\nThe total time taken to make and sell all these bracelets was 120 hours, correct to the nearest hour.\n\nEbony uses this method to calculate her hourly rate of pay\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for someone of Ebony's age is £8.10\n\nBy considering bounds, determine if Ebony's hourly rate of pay was definitely more than £8.10\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)",
+    "question_text": "Mateo makes wooden toys to sell at a market.\n\nThe materials to make all the wooden toys cost £410, correct to the nearest £5\nMateo sells all the wooden toys for a total of £1385, correct to the nearest £5\n\nThe total time taken to make and sell all the wooden toys was 120 hours, correct to the nearest hour.\n\nMateo works out an hourly rate of pay using this method\n\nHourly rate of pay = (total selling price − total cost of materials) ÷ (total time taken)\n\nThe minimum hourly rate of pay for a worker of Mateo's age is £8.10\n\nBy considering bounds, determine if Mateo's hourly rate of pay was definitely more than £8.10\nYou must show all your working.\n\n(Total for Question 22 is 4 marks)",
     "figures": [],
-    "answer": "No: the lower bound of her hourly rate is £8.05, which is less than £8.10, so she did not definitely earn more than £8.10",
+    "answer": "No: the lower bound of Mateo's hourly rate is £8.05, which is less than £8.10, so Mateo did not definitely earn more than £8.10 an hour",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -5667,11 +5667,11 @@
     "marks": 4,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_3h.py::q22",
-     "code_result": "No: the lower bound of her hourly rate is £8.05, which is less than £8.10, so she did not definitely earn more than £8.10",
+     "code_result": "No: the lower bound of Mateo's hourly rate is £8.05, which is less than £8.10, so Mateo did not definitely earn more than £8.10 an hour",
      "number_profile_match": true,
-     "blind_solve_answer": "No, not definitely more: lower bound 8.05 < 8.10",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }

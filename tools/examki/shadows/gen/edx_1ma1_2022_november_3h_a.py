@@ -169,7 +169,7 @@ def q09b():
         t1 = tx(dec(a), m); t2 = tx(dec(b), n); t3 = tx(dec(c), p)
         numm, nex = stdform(a*b*F(10)**(m+n)); 
         out.append(sh("new numbers", f"(b) Work out ({t1} × {t2}) ÷ ({t3})\nGive your answer in standard form.\n\n(2)", tx(dec(mant), ex),
-          ms(("M1", f"for {dec(a*b)} × 10{sup(m+n)} oe (numerator), or {dec(a*b/c)} × 10{sup(m+n-p)} oe, or for {dec(mant)} × 10ⁿ where n ≠ {ex}, or for the ordinary number {dec(val)}", "If the answer (for 2 marks) is seen in working and then rounded or truncated, award full marks"), ("A1", "cao")),
+          ms(("M1", f"for {dec(a*b)} × 10{sup(m+n)} oe (numerator), or a correct non-standard form, eg {dec(mant*10)} × 10{sup(ex-1)} or {dec(mant/10)} × 10{sup(ex+1)}, or for {dec(mant)} × 10ⁿ where n ≠ {ex}, or for the ordinary number {dec(val)}", "If the answer (for 2 marks) is seen in working and then rounded or truncated, award full marks"), ("A1", "cao")),
           [f"Numerator: {dec(a)} × {dec(b)} = {dec(a*b)} and powers {m} + ({n}) = {m+n}", f"Divide: {dec(a*b/c)} × 10{sup(m+n-p)}", f"Standard form: {tx(dec(mant), ex)}"], ["Adding the powers in the denominator instead of subtracting", "Answer not in standard form", "Wrong sign of the power"], cw="Work out"))
     return out
 U["Q09_U01"] = dict(type="number (standard form to ordinary number)", method="Move the decimal point.", profile={"answer": "decimal, negative power"}, gen=q09a, orig="0.000675")
@@ -193,7 +193,7 @@ def q10():
             return s
         second = f"{poly(a1, b1, c1)} − {'' if a2 == 1 else a2}x² {'−' if b2 < 0 else '+'} {abs(b2)}x {'−' if c2 < 0 else '+'} {abs(c2)}"
         wr = pl(*wrong).replace("0x²", "").strip(); rt = pl(*right)
-        out.append(sh("new expressions", f"Peter has to subtract ({poly(*B)}) from ({poly(*A)})\n\nHere is his working\n\n({poly(*A)}) − ({poly(*B)})\n= {second}\n= {wr}\n\nExplain what is wrong with Peter's working.\n\n(Total for Question 10 is 1 mark)",
+        out.append(sh("new expressions", f"Gareth has to subtract ({poly(*B)}) from ({poly(*A)})\n\nHere is his working\n\n({poly(*A)}) − ({poly(*B)})\n= {second}\n= {wr}\n\nExplain what is wrong with Gareth's working.\n\n(Total for Question 10 is 1 mark)",
           f"He should have + {abs(b2)}x and + {abs(c2)} on the second line (subtracting a negative gives a positive); the correct answer is {rt}",
           ms(("C1", "for full explanation indicating the problem with the negative signs", f"Acceptable: he should have +{abs(b2)}x + {abs(c2)} on the second line; he should have done − − {abs(c2)} and − − {abs(b2)}x; two minuses make a plus which he didn't account for", "Not acceptable: he has not expanded the brackets; he did not collect the terms")),
           [f"− (−{abs(b2)}x) = +{abs(b2)}x", f"− (−{abs(c2)}) = +{abs(c2)}", f"Correct answer: {rt}"], ["Saying he has not expanded the brackets", "Not saying which terms have the wrong sign"], cw="Explain"))
@@ -217,7 +217,7 @@ def q12():
     out = []
     for dg, ex in (("4.6", 1), ("0.83", 2), ("7.3", 1)):
         lo = Decimal(dg); hi = lo + Decimal(1).scaleb(-ex); assert lo != Decimal("1.2")
-        out.append(sh("new truncated value", f"Martin used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down {dg}\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)", f"{lo} ≤ P < {hi}",
+        out.append(sh("new truncated value", f"Idris used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down {dg}\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)", f"{lo} ≤ P < {hi}",
           ms(("B1", f"for {lo} in the correct position"), ("B1", f"for {hi} in the correct position", f"Accept {hi - Decimal(1).scaleb(-ex-1)}99… (9 recurring)")), [f"Truncated to {ex} d.p., so the true value is at least {lo}", f"and less than {lo} + {Decimal(1).scaleb(-ex)} = {hi}"], ["Using half the place value (rounding bounds)", "Using ≤ with the upper bound", "Writing the bounds in the wrong order"], cw="Complete"))
     return out
 U["Q12_U01"] = dict(type="number (error interval, truncation)", method="Lower bound is the written value; upper bound adds one unit of the last digit.", profile={"answer": "interval with ≤ and <"}, gen=q12, orig="1.2 ≤ P < 1.3")
@@ -238,7 +238,7 @@ def q13():
         start = ' starting at (0, 0)' if kind == 'mid' else ''
         miss_txt = "label missing on the horizontal axis" if miss == "horizontal" else "label missing on the vertical (cumulative frequency) axis"
         err2 = f"points plotted at the midpoints of the class intervals (at {', '.join(str(x) for x in xs)}) instead of at the upper ends ({', '.join(str(w*(i+1)) for i in range(5))})" if kind == "mid" else f"points plotted at the lower ends of the class intervals (at {', '.join(str(x) for x in xs)}) instead of at the upper ends ({', '.join(str(w*(i+1)) for i in range(5))})"
-        out.append(sh("new data; " + miss_txt, f"Chen has this information about {what}.\n\n{lab} | Cumulative frequency\n{rows}\n\nChen draws a cumulative frequency graph for the information in the table.\nHe plots the points {pts} and joins them with a smooth curve{start}. Each point is plotted at {pos}.\n{axis}\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
+        out.append(sh("new data; " + miss_txt, f"Dmitri has this information about {what}.\n\n{lab} | Cumulative frequency\n{rows}\n\nDmitri draws a cumulative frequency graph for the information in the table.\nHe plots the points {pts} and joins them with a smooth curve{start}. Each point is plotted at {pos}.\n{axis}\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
           f"{miss_txt.capitalize()}; {err2}",
           ms(("C1", f"Makes reference to the fact that the {'horizontal' if miss == 'horizontal' else 'vertical'} axis has no label"), ("C1", f"Makes reference to the fact that the points have not been plotted at the top end of the class intervals, eg plotted at {'midpoints' if kind == 'mid' else 'the lower ends'}")),
           ["Check each axis for a label", "Cumulative frequency points go at the upper class boundaries"], ["Saying the curve should be straight lines", "Saying the graph should start at the first point", "Only identifying one error"],

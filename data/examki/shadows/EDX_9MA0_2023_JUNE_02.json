@@ -2826,11 +2826,11 @@
     }
    },
    {
-    "variation": "new dimensions, rate inversely proportional to h²",
+    "variation": "new dimensions, rate inversely proportional to the cube root of h",
     "command_word": "Show that",
-    "question_text": "A tank in the shape of a cuboid is being filled with oil.\n\nThe base of the tank measures 10 m by 6 m and the height of the tank is 3 m. (The tank is drawn as a cuboid with the base labelled 10 m and 6 m and the height labelled 3 m, with the oil at depth h m.)\n\nAt time t minutes after the oil started flowing into the tank the depth of the oil was h m and the volume of oil in the tank was V m³.\n\nIn a model of this situation\n\n• the sides of the tank have negligible thickness\n• the rate of change of V is inversely proportional to the square of h\n\nShow that\n\ndh/dt = λ/h²\n\nwhere λ is a constant.\n\n(3)",
+    "question_text": "A tank in the shape of a cuboid is being filled with oil.\n\nThe base of the tank measures 10 m by 6 m and the height of the tank is 1.728 m. (The tank is drawn as a cuboid with the base labelled 10 m and 6 m and the height labelled 1.728 m, with the oil at depth h m.)\n\nAt time t minutes after the oil started flowing into the tank the depth of the oil was h m and the volume of oil in the tank was V m³.\n\nIn a model of this situation\n\n• the sides of the tank have negligible thickness\n• the rate of change of V is inversely proportional to the cube root of h\n\nShow that\n\ndh/dt = λ/∛h\n\nwhere λ is a constant.\n\n(3)",
     "figures": [],
-    "answer": "dh/dt = λ/h²",
+    "answer": "dh/dt = λ/∛h",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -2839,12 +2839,12 @@
      },
      {
       "mark": "M1",
-      "criterion": "Chain rule dh/dt = dh/dV × dV/dt with dV/dt = k/h², dV/dh correctly placed",
+      "criterion": "Chain rule dh/dt = dh/dV × dV/dt with dV/dt = k/∛h, dV/dh correctly placed",
       "accept": []
      },
      {
       "mark": "A1*",
-      "criterion": "dh/dt = (1/60) × k/h² = λ/h² with all steps shown; a different letter for the constant, or an explicit λ = k/60",
+      "criterion": "dh/dt = (1/60) × k/∛h = λ/∛h with all steps shown; a different letter for the constant, or an explicit λ = k/60",
       "accept": [
        "Do not allow the same letter k for both constants without comment"
       ]
@@ -2852,11 +2852,11 @@
     ],
     "method_steps": [
      "V = 60h so dV/dh = 60",
-     "dV/dt = k/h²",
-     "dh/dt = dh/dV × dV/dt = (1/60) × k/h² = λ/h²"
+     "dV/dt = k/∛h",
+     "dh/dt = dh/dV × dV/dt = (1/60) × k/∛h = λ/∛h"
     ],
     "common_errors": [
-     "Writing dh/dt = dV/dh × dV/dt = 60k/h²",
+     "Writing dh/dt = dV/dh × dV/dt = 60k/∛h",
      "Using the same constant k for both, so that no new constant λ is introduced",
      "Leaving out an explicit link between dh/dt and the stated rate of change of V"
     ],
@@ -2864,13 +2864,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_9ma0_2023_june_02.py::q11a",
-     "code_result": "dh/dt = λ/h²",
+     "code_result": "dh/dt = λ/∛h",
      "number_profile_match": true,
-     "blind_solve_answer": "dh/dt=lambda/h^2, lambda=c/60",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3051,61 +3051,61 @@
    {
     "variation": "different rate law and numbers",
     "command_word": "Use",
-    "question_text": "A tank in the shape of a cuboid is being filled with oil. The base of the tank measures 10 m by 6 m and the height of the tank is 3 m.\n\nAt time t minutes after the oil started flowing into the tank the depth of the oil was h m. In a model of this situation,\n\ndh/dt = λ/h²\n\nwhere λ is a constant.\n\nGiven that\n\n• initially the depth of the oil in the tank was 1.5 m\n• exactly 6 minutes after the oil started flowing into the tank the depth was 2.1 m\n\n(b) use the model to find an equation linking h with t, giving your answer in the form\n\nh³ = At + B\n\nwhere A and B are constants to be found.\n\n(5)\n\n(c) Hence find the time taken, from when the oil started flowing into the tank, for the tank to be completely full.\n\n(2)",
+    "question_text": "A tank in the shape of a cuboid is being filled with oil. The base of the tank measures 10 m by 6 m and the height of the tank is 1.728 m.\n\nAt time t minutes after the oil started flowing into the tank the depth of the oil was h m. In a model of this situation,\n\ndh/dt = λ/∛h\n\nwhere λ is a constant.\n\nGiven that\n\n• initially the depth of the oil in the tank was 0.125 m\n• exactly 5 minutes after the oil started flowing into the tank the depth was 1 m\n\n(b) use the model to find an equation linking h with t, giving your answer in the form\n\nh^(4/3) = At + B\n\nwhere A and B are constants to be found.\n\n(5)\n\n(c) Hence find the time taken, from when the oil started flowing into the tank, for the tank to be completely full.\n\n(2)",
     "figures": [],
-    "answer": "h³ = 0.981t + 3.375; t = 24.1 minutes",
+    "answer": "h^(4/3) = 0.1875t + 0.0625; t = 10.7 minutes",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "Separates the variables and integrates both sides, to h³/3 = ...t",
+      "criterion": "Separates the variables and integrates both sides, to (3/4)h^(4/3) = ...t",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "h³/3 = λt + c",
+      "criterion": "(3/4)h^(4/3) = λt + c",
       "accept": []
      },
      {
       "mark": "dM1",
-      "criterion": "Substitutes t = 0 and h = 1.5 and attempts to find the constant",
+      "criterion": "Substitutes t = 0 and h = 0.125 and attempts to find the constant",
       "accept": []
      },
      {
       "mark": "ddM1",
-      "criterion": "Substitutes t = 6 and h = 2.1 with their constant and attempts to find λ (or A)",
+      "criterion": "Substitutes t = 5 and h = 1 with their constant and attempts to find λ (or A)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "h³ = 0.981t + 3.375 oe",
+      "criterion": "h^(4/3) = 0.1875t + 0.0625 oe",
       "accept": [
        "Allow 3 s.f. for the constants only if exact values are not given"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "Substitutes h = 3 into their equation of the required form and finds t",
+      "criterion": "Substitutes h = 1.728 into their equation of the required form and finds t",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "awrt 24.1 minutes",
+      "criterion": "awrt 10.7 minutes",
       "accept": [
        "Units are required; accept min or mins"
       ]
      }
     ],
     "method_steps": [
-     "∫ h² dh = ∫ λ dt",
-     "h³/3 = λt + c",
-     "t = 0, h = 1.5: constant found",
-     "t = 6, h = 2.1: λ found",
-     "h³ = 0.981t + 3.375",
-     "h = 3: t = 24.1 minutes"
+     "∫ h^(1/3) dh = ∫ λ dt",
+     "(3/4)h^(4/3) = λt + c",
+     "t = 0, h = 0.125: constant found",
+     "t = 5, h = 1: λ found",
+     "h^(4/3) = 0.1875t + 0.0625",
+     "h = 1.728: t = 10.7 minutes"
     ],
     "common_errors": [
      "Integrating with the wrong power (for example ∫ h dh as h² instead of h²/2)",
-     "Using λ before finding the constant of integration, or mixing up t = 0 with t = 6",
+     "Using λ before finding the constant of integration, or mixing up t = 0 with t = 5",
      "Giving the time without units, or giving m instead of minutes",
      "Substituting the wrong height in (c) (the depth h, not the volume)"
     ],
@@ -3113,13 +3113,13 @@
     "marks": 7,
     "verification": {
      "code_file": "gen/edx_9ma0_2023_june_02.py::q11b",
-     "code_result": "h³ = 0.981t + 3.375; t = 24.1 minutes",
+     "code_result": "h^(4/3) = 0.1875t + 0.0625; t = 10.7 minutes",
      "number_profile_match": true,
-     "blind_solve_answer": "(b) h^3=0.981t+3.375; (c) t=24.1 min (24.08)",
-     "blind_solve_match": true,
-     "blind_mark_score": "7/7",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3193,7 +3193,7 @@
    {
     "variation": "new context",
     "command_word": "Find",
-    "question_text": "The number of subscribers to two video streaming companies is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = |t − 4| + 2    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = 10 − |2t − 8|    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = 4) and the graph of N_B (an upside-down V with its highest point at t = 4) over a 8-year period, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n(a) Find the initial difference between the number of subscribers to company A and the number of subscribers to company B.\n\n(2)",
+    "question_text": "The number of subscribers to two video streaming companies is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = |t − 4| + 2    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = 10 − |2t − 8|    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = 4) and the graph of N_B (an upside-down V with its highest point at t = 4) over an 8-year period, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n(a) Find the initial difference between the number of subscribers to company A and the number of subscribers to company B.\n\n(2)",
     "figures": [],
     "answer": "4000 subscribers",
     "mark_scheme": [
@@ -3225,11 +3225,11 @@
      "code_file": "gen/edx_9ma0_2023_june_02.py::q12a",
      "code_result": "4000 subscribers",
      "number_profile_match": true,
-     "blind_solve_answer": "4 thousand (4000)",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -3345,7 +3345,7 @@
    {
     "variation": "new context",
     "command_word": "Suggest",
-    "question_text": "The number of subscribers to two video streaming companies is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = |t − 4| + 2    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = 10 − |2t − 8|    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = 4) and the graph of N_B (an upside-down V with its highest point at t = 4) over a 8-year period, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\nAt time t = T company A reduced its subscription prices. Before this time the number of subscribers to company A had been decreasing, and after it the number of subscribers increased.\n\n(b) Suggest a value for T, giving a reason for your answer.\n\n(2)",
+    "question_text": "The number of subscribers to two video streaming companies is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = |t − 4| + 2    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = 10 − |2t − 8|    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = 4) and the graph of N_B (an upside-down V with its highest point at t = 4) over an 8-year period, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\nAt time t = T company A reduced its subscription prices. Before this time the number of subscribers to company A had been decreasing, and after it the number of subscribers increased.\n\n(b) Suggest a value for T, giving a reason for your answer.\n\n(2)",
     "figures": [],
     "answer": "T = 4; this is when company A had its lowest number of subscribers (after this N_A increases)",
     "mark_scheme": [
@@ -3526,7 +3526,7 @@
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "Forms a valid equation with the modulus signs removed, e.g. −t + 6 = 2t + 2 or t + −2 = 18 − 2t",
+      "criterion": "Forms a valid equation with the modulus signs removed, e.g. −t + 6 = 2t + 2 or t − 2 = 18 − 2t",
       "accept": [
        "Any equation or inequality sign"
       ]
@@ -3558,7 +3558,7 @@
     ],
     "method_steps": [
      "Left of t = 4: N_A = 6 − t, N_B = 2 + 2t, equal at t = 4/3",
-     "Right of t = 4: N_A = t + −2, N_B = 18 − 2t, equal at t = 20/3",
+     "Right of t = 4: N_A = t − 2, N_B = 18 − 2t, equal at t = 20/3",
      "N_A is above N_B outside the two crossing points (N_A(0) > N_B(0))",
      "{t ∈ ℝ: t < 4/3} ∪ {t ∈ ℝ: t > 20/3}"
     ],
@@ -3590,7 +3590,7 @@
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "Forms a valid equation with the modulus signs removed, e.g. −t + 9 = 4t + 2 or t + −1 = 42 − 4t",
+      "criterion": "Forms a valid equation with the modulus signs removed, e.g. −t + 9 = 4t + 2 or t − 1 = 42 − 4t",
       "accept": [
        "Any equation or inequality sign"
       ]
@@ -3622,7 +3622,7 @@
     ],
     "method_steps": [
      "Left of t = 5: N_A = 9 − t, N_B = 2 + 4t, equal at t = 7/5",
-     "Right of t = 5: N_A = t + −1, N_B = 42 − 4t, equal at t = 43/5",
+     "Right of t = 5: N_A = t − 1, N_B = 42 − 4t, equal at t = 43/5",
      "N_A is above N_B outside the two crossing points (N_A(0) > N_B(0))",
      "{t ∈ ℝ: t < 7/5} ∪ {t ∈ ℝ: t > 43/5}"
     ],
@@ -3709,7 +3709,7 @@
    {
     "variation": "new context",
     "command_word": "State",
-    "question_text": "The number of subscribers to two video streaming companies is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = |t − 4| + 2    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = 10 − |2t − 8|    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = 4) and the graph of N_B (an upside-down V with its highest point at t = 4) over a 8-year period, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n(d) State a limitation of the model used for company B.\n\n(1)",
+    "question_text": "The number of subscribers to two video streaming companies is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = |t − 4| + 2    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = 10 − |2t − 8|    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = 4) and the graph of N_B (an upside-down V with its highest point at t = 4) over an 8-year period, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n(d) State a limitation of the model used for company B.\n\n(1)",
     "figures": [],
     "answer": "N_B becomes negative for t > 9, which is impossible for a number of subscribers",
     "mark_scheme": [
@@ -3735,11 +3735,11 @@
      "code_file": "gen/edx_9ma0_2023_june_02.py::q12d",
      "code_result": "N_B becomes negative for t > 9, which is impossible for a number of subscribers",
      "number_profile_match": true,
-     "blind_solve_answer": "N_B becomes negative for t>9, impossible",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {

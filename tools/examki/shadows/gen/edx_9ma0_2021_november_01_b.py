@@ -58,6 +58,7 @@ U["Q08_U01"] = dict(type="exponential modelling", method="Find A, then k from a 
 
 # ---------------- Q09 partial fractions and binomial ----------------
 Q09P = ((3, 2, 1, 2, 1), (4, 3, 1, 1, 3), (7, 2, 3, 3, 2))  # a, b, c, B, C
+def tm(c, v="x"): return v if c == 1 else f"{c}{v}"
 def q09():
     out = []
     for a, b, c, B, C in Q09P:
@@ -84,12 +85,12 @@ def q09():
                     ("M1", f"Write ({a}x + {b})^−2 = {b}^−2(1 + {fs(F(a, b))}x)^−2 (factor taken out), or direct expansion giving {fs(F(1, b*b))} + …"),
                     ("M1", f"Binomial expansion of (1 + {fs(F(a, b))}x)^−2 to the x² term: 1 − 2({fs(F(a, b))}x) + 3({fs(F(a, b))}x)²"),
                     ("A1", f"B/({a}x + {b})² = {fs(p1)} + ({fs(q1)})x + {fs(r1)}x² + …"),
-                    ("M1", f"Binomial expansion of (1 − {c}x)^−1: 1 + {c}x + {c*c}x² + …"),
+                    ("M1", f"Binomial expansion of (1 − {tm(c)})^−1: 1 + {tm(c)} + {tm(c*c, "x²")} + …"),
                     ("dM1", "Fully correct strategy: use their B and C, and add the two expansions"),
                     ("A1", f"p = {fs(p)}, q = {fs(q)}, r = {fs(r)}"),
                     ("B1", f"|x| < {fs(lim)} (not the wider range |x| < {fs(F(1, c))}; do not accept two ranges)"))
         out.append(sh(("new factors", "new numbers", "different second factor")[len(out)], stem, f"(a) B = {B}, C = {C}, A = 0; (b) p = {fs(p)}, q = {fs(q)}, r = {fs(r)}; |x| < {fs(lim)}", scheme,
-                      [f"Substitute x = {fs(F(1, c))} and x = −{fs(lim)} in the identity to get C = {C}, B = {B}", f"Constant terms give A = {A}", f"Expand B/({a}x + {b})² = {fs(p1)} + ({fs(q1)})x + {fs(r1)}x² and C/({fac}) = {C} + {C*c}x + {C*c*c}x²", f"Add: p = {fs(p)}, q = {fs(q)}, r = {fs(r)}", f"Valid for |{a}x/{b}| < 1 and |{c}x| < 1, so |x| < {fs(lim)}"],
+                      [f"Substitute x = {fs(F(1, c))} and x = −{fs(lim)} in the identity to get C = {C}, B = {B}", f"Constant terms give A = {A}", f"Expand B/({a}x + {b})² = {fs(p1)} + ({fs(q1)})x + {fs(r1)}x² and C/({fac}) = {C} + {tm(C*c)} + {tm(C*c*c, "x²")}", f"Add: p = {fs(p)}, q = {fs(q)}, r = {fs(r)}", f"Valid for |{a}x/{b}| < 1 and |{tm(c)}| < 1, so |x| < {fs(lim)}"],
                       ["Not taking out the factor b^−2 correctly when expanding (a x + b)^−2", "Forgetting to use the coefficient (a/b) squared in the third term", "Giving the range from the wrong factor, or both ranges", "Writing the proof that A = 0 without showing the substitution"], cw="find"))
     return out
 U["Q09_U01"] = dict(type="algebra (partial fractions and binomial expansion)", method="Find B, C by substitution, show A = 0, expand each term binomially, add, state validity.", profile={"givens": "integers", "answer": "simplified fractions p, q, r; |x| < fraction"}, gen=q09, orig="B = 1, C = 2, A = 0; 9/4 + (11/4)x + (203/16)x²; |x| < 2/5")
@@ -181,8 +182,8 @@ U["Q11_U02"] = dict(type="integration by parts twice (exact area)", method="Inte
 
 # ---------------- Q12 quadratic trajectory model ----------------
 Q12P = ((4, 100, F(-1, 200), 140, "golf ball", "the top of a platform of vertical height 4 m above the ground"),
-        (4, 60, F(-1, 150), 90, "rugby ball", "a point on the top of a 4 m high wall"),
-        (5, 40, F(-3, 200), 60, "stone", "the top of a bank of vertical height 5 m above the ground"))
+        (4, 20, F(-1, 25), 30, "rugby ball", "a point on the top of a 4 m high wall"),
+        (5, 12, F(-1, 12), 18, "stone", "the top of a bank of vertical height 5 m above the ground"))
 def hstr(a, b, h0):
     t = f"−{cstr(-a)}x²" if a < 0 else f"{cstr(a)}x²"
     bc = "" if abs(b) == 1 else cstr(abs(b))
@@ -190,12 +191,13 @@ def hstr(a, b, h0):
 def q12a():
     out = []
     for h0, xm, a, x1, obj, start in Q12P:
+        vb = {'golf ball': 'hit', 'rugby ball': 'kicked', 'stone': 'thrown'}[obj]
         b = -2*a*xm; H1 = h0 + a*x1*x1 + b*x1; mx = h0 - a*xm*xm
         assert H1 == int(H1) and mx == int(mx) and a < 0 and b > 0 and x1 > xm and H1 > h0
         D = b*b - 4*a*h0; rt = (-float(b) - math.sqrt(float(D)))/(2*float(a)); rn = round(rt)
         assert abs(abs(rt - rn) - 0.5) > 0.1 and rt > x1 and rt != rn
         eq1 = f"{2*xm}a + b = 0"; eq2 = f"{x1*x1}a + {x1}b = {int(H1) - h0}"
-        stem = (f"Figure 3 is a graph of the trajectory of a {obj} after the {obj} has been hit until it first hits the ground. The horizontal axis is x and the vertical axis is H; the graph starts on the H-axis at a height above the ground, rises to a maximum and then falls to the x-axis.\n\nThe vertical height, H metres, of the {obj} above the ground has been plotted against the horizontal distance travelled, x metres, measured from where the {obj} was hit.\n\nThe {obj} is modelled as a particle travelling in a vertical plane above horizontal ground.\n\nGiven that the {obj}\n\n• is hit from {start}\n• reaches its maximum vertical height after travelling a horizontal distance of {xm} m\n• is at a vertical height of {int(H1)} m above the ground after travelling a horizontal distance of {x1} m\n\nGiven also that H is modelled as a quadratic function in x\n\n(a) find H in terms of x\n\n(5)\n\n(b) Hence find, according to the model,\n\n(i) the maximum vertical height of the {obj} above the ground,\n\n(ii) the horizontal distance travelled by the {obj}, from when it was hit to when it first hits the ground, giving your answer to the nearest metre.\n\n(3)")
+        stem = (f"Figure 3 is a graph of the trajectory of a {obj} after the {obj} has been {vb} until it first hits the ground. The horizontal axis is x and the vertical axis is H; the graph starts on the H-axis at a height above the ground, rises to a maximum and then falls to the x-axis.\n\nThe vertical height, H metres, of the {obj} above the ground has been plotted against the horizontal distance travelled, x metres, measured from where the {obj} was {vb}.\n\nThe {obj} is modelled as a particle travelling in a vertical plane above horizontal ground.\n\nGiven that the {obj}\n\n• is {vb} from {start}\n• reaches its maximum vertical height after travelling a horizontal distance of {xm} m\n• is at a vertical height of {int(H1)} m above the ground after travelling a horizontal distance of {x1} m\n\nGiven also that H is modelled as a quadratic function in x\n\n(a) find H in terms of x\n\n(5)\n\n(b) Hence find, according to the model,\n\n(i) the maximum vertical height of the {obj} above the ground,\n\n(ii) the horizontal distance travelled by the {obj}, from when it was {vb} to when it first hits the ground, giving your answer to the nearest metre.\n\n(3)")
         Hs = hstr(a, b, h0)
         scheme = ms(("M1", f"Use the model H = ax² + bx + c with H = {h0} at x = 0 to get c = {h0}"), ("M1", f"Use one other piece of information, e.g. H = {int(H1)} at x = {x1}, or dH/dx = 0 at x = {xm}"),
                     ("A1", f"At least one correct equation, e.g. {eq2} or {eq1}"), ("dM1", "Use both pieces of information to solve for a and b"), ("A1", f"H = {Hs}"),

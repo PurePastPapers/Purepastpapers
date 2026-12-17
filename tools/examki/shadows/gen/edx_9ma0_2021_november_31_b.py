@@ -81,9 +81,9 @@ def q05a():
           [f"P(H < k) = {d['pc']/100:.2f}, so z = {z:.4f} (inverse normal)", f"(k − {d['m']})/{d['s']} = {z:.4f}", f"k = {d['m']} − {abs(z):.4f} × {d['s']} = {k:.3f}, so {k1}"],
           [f"Using {d['pc']/10:g}% or 0.{d['pc']} instead of 0.{d['pc']:02d} (wrong power of ten)", "Using +z instead of −z (giving a value above the mean)", "Using the variance instead of the standard deviation"], cw="Find"))
     return out
-Q05B = (dict(who="The heights of males from a country are normally distributed with", what="males", m=178.0, s=7.0, lo=160, hi=188, x=170),
-        dict(who="The heights of adult females from a country are normally distributed with", what="females", m=164.2, s=5.8, lo=150, hi=172, x=158),
-        dict(who="The heights of boys aged 16 in a region are normally distributed with", what="boys aged 16", m=172.4, s=6.6, lo=156, hi=181, x=166))
+Q05B = (dict(who="The heights of males from a country are normally distributed with", what="males", m=177.4, s=6.8, lo=160, hi=187, x=170),
+        dict(who="The heights of adult females from a country are normally distributed with", what="females", m=158.7, s=5.9, lo=145, hi=166, x=154),
+        dict(who="The heights of males from a different country are normally distributed with", what="males", m=172.3, s=6.4, lo=156, hi=181, x=166))
 def q05_data(d):
     m, s = d['m'], d['s']; pb = ncdf(d['hi'], m, s) - ncdf(d['lo'], m, s); pn = ncdf(d['hi'], m, s) - ncdf(d['x'], m, s); pc = pn / pb
     assert a3(pb) != "0.915" and a3(pc) != "0.847" and a3(pb) != a3(pc) and 0.8 < pb < 0.97 and 0.7 < pc < 0.95 and pn < pb and d['lo'] < d['x'] < m < d['hi']

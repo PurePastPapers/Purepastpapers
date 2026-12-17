@@ -140,7 +140,7 @@ def surdform(s2):
     r = str(rad.args[0]); n, d = int(co.p), int(co.q)
     top = (f"{n}" if n != 1 else "") + f"√{r}"
     return top + (f"/{d}" if d != 1 else ""), float(S)
-Q04P = ((F(1, 2), F(2), 9, 7, 36, "bearing"), (F(1, 2), F(3, 2), 9, 5, 36, "bearing"), (F(1, 2), F(3, 2), 4, 9, 16, "bearing"))
+Q04P = ((F(1, 2), F(2), 9, 7, 36, "bearing"), (F(1, 2), F(3, 2), 9, 5, 144, "bearing"), (F(1, 2), F(3, 2), 4, 9, 16, "bearing"))
 def q04():
     out = []
     for a, b, t0, c, T, _ in Q04P:

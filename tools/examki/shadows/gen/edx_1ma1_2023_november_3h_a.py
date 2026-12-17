@@ -56,7 +56,7 @@ def q03data(i):
         fr = [rng.randint(3, N // 2) for _ in range(4)]; fr.append(N - sum(fr))
         if fr[4] < 3: continue
         tot = sum(f * m for f, m in zip(fr, mids)); mean = tot / N
-        if (mean * 10).denominator != 1 or (mean * 10) % 10 == 0 or mean == F("24.6"): continue
+        if (mean * 10).denominator != 1 or (mean * 10) % 10 == 0 or mean == F("24.6") or mean == mids[2]: continue
         cum = 0; cls = None
         for j, f in enumerate(fr):
             cum += f
@@ -79,7 +79,7 @@ def q03a():
 def q03b():
     out = []
     for i in range(3):
-        d = q03data(i); j = d["cls"]; assert j != 2; mid2 = dec(d["mids"][2]); pos = dec(F(d["N"] + 1, 2)); b = d["b"]; v = d["v"]
+        d = q03data(i); j = d["cls"]; assert j != 2; mid2 = dec(d["mids"][2]); assert d["mean"] != d["mids"][2]; assert sum(d["fr"][:j]) < F(d["N"], 2) and sum(d["fr"][:j + 1]) >= F(d["N"], 2) + 1; pos = dec(F(d["N"] + 1, 2)); b = d["b"]; v = d["v"]
         cl = f"{b[j]} < {v} ≤ {b[j + 1]}"
         out.append(sh(f"same data as part (a); median class {'above' if j > 2 else 'below'} the middle class", f"{d['ctx']}\n\n{q03tab(d)}\n\n{d['who']} says,\n\n\"The median {d['noun']} is {mid2} {d['unit']} because {mid2} is the middle number in the middle group.\"\n\n(b) Is {d['who']} correct?\nGive a reason for your answer.\n\n(1)",
           f"No, the median is in the class {cl}", ms(("C1", "for No and reason", f"Acceptable: No, the median is in the interval {cl}; No, the median is in the group containing the {pos}th {d['noun']}; No, the frequencies are not the same for each group / frequency not taken into account", f"Not acceptable: No, the median is {dec(d['mids'][j])}; No, the median is {'higher' if j > 2 else 'lower'} than {mid2}; {cl} on its own; Yes, ...")),
@@ -123,10 +123,10 @@ U["Q04_U02"] = dict(type="algebra (linear inequality, greatest integer)", method
 # ---------- Q05 common multiples
 def q05():
     out = []
-    for a, b, na, nb, ctx in ((18, 15, "packs of balloons", "boxes of pencils", ("balloons", "pencils", "pack", "box")), (28, 20, "packs of stickers", "boxes of pens", ("stickers", "pens", "pack", "box")), (27, 21, "bags of marbles", "tins of paint pens", ("marbles", "paint pens", "bag", "tin"))):
+    for a, b, na, nb, ctx, who, pr in ((12, 16, "packs of paper plates", "packs of paper cups", ("paper plates", "paper cups", "pack", "pack"), "Mei", "she"), (21, 14, "boxes of screws", "bags of washers", ("screws", "washers", "box", "bag"), "Tomas", "he"), (35, 40, "bags of beads", "tubs of buttons", ("beads", "buttons", "bag", "tub"), "Chloe", "she")):
         L = math.lcm(a, b); x, y = L // a, L // b; assert (x, y) != (4, 5) and math.gcd(x, y) == 1
         n1, n2, u1, u2 = ctx
-        out.append(sh("new pack sizes", f"Ali buys {na} and {nb}.\nThere are {a} {n1} in each {u1}.\nThere are {b} {n2} in each {u2}.\n\nAli buys exactly the same number of {n1} and {n2}.\n\nWork out how many {na} and how many {nb} she could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)", f"{x} {na} and {y} {nb} (or any multiple of this pairing)",
+        out.append(sh("new pack sizes", f"{who} buys {na} and {nb}.\nThere are {a} {n1} in each {u1}.\nThere are {b} {n2} in each {u2}.\n\n{who} buys exactly the same number of {n1} and {n2}.\n\nWork out how many {na} and how many {nb} {pr} could have bought.\nYou must show all your working.\n\n(Total for Question 5 is 3 marks)", f"{x} {na} and {y} {nb} (or any multiple of this pairing)",
           ms(("P1", f"for start of a process to find common multiples of {a} and {b}, eg writes down at least 3 multiples of {a} and at least 3 multiples of {b}, or draws factor trees for both with no more than 1 error in total"), ("P1", f"for identifying a common multiple, eg {L}", "Any common multiple may be used"), ("A1", f"for {x} {na} and {y} {nb} or any multiple of this pairing, eg {2*x}, {2*y}", "Award 0 marks for a correct answer without correct supportive working")),
           [f"Multiples of {a}: {', '.join(str(a*k) for k in range(1, 4))}, ...", f"Multiples of {b}: {', '.join(str(b*k) for k in range(1, 4))}, ...", f"A common multiple is {L}", f"{L} ÷ {a} = {x}; {L} ÷ {b} = {y}"], [f"Giving the common multiple ({L}) as the number of items instead of the number of {u1}s", "Adding or subtracting instead of finding a common multiple", "Writing the numbers of packs and boxes the wrong way round"], cw="Work out"))
     return out

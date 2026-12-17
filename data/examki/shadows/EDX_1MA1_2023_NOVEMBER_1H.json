@@ -358,7 +358,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a correct first step using a rule of indices, eg 2¹¹ (= 2^11) or 2² or 2¹",
+      "criterion": "for a correct first step using a rule of indices, eg 2¹¹ (= 2^11) or 2² or 2",
       "accept": [
        "or for 2 × 2 × 2 × 2 × 2 × 2 × 2 or 128"
       ]
@@ -402,7 +402,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a correct first step using a rule of indices, eg 3¹² (= 3^12) or 3⁵ or 3¹",
+      "criterion": "for a correct first step using a rule of indices, eg 3¹² (= 3^12) or 3⁵ or 3",
       "accept": [
        "or for 3 × 3 × 3 × 3 × 3 × 3 × 3 × 3 × 3 or 19683"
       ]
@@ -800,7 +800,7 @@
    {
     "variation": "new context and numbers",
     "command_word": null,
-    "question_text": "The mean length of 5 ropes is 3.6 m.\n\nNawal measured the length of one of the ropes as 8 m.\n\n(a) Work out the mean length of the other 4 ropes.\n\n(3)",
+    "question_text": "The mean length of 5 ropes is 3.6 m.\n\nImran measured the length of one of the ropes as 8 m.\n\n(a) Work out the mean length of the other 4 ropes.\n\n(3)",
     "figures": [],
     "answer": "2.5 m",
     "mark_scheme": [
@@ -836,17 +836,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04a",
      "code_result": "2.5 m",
      "number_profile_match": true,
-     "blind_solve_answer": "2.5 m",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context and numbers",
     "command_word": null,
-    "question_text": "The mean mass of 5 parcels is 5.4 kg.\n\nNawal measured the mass of one of the parcels as 9 kg.\n\n(a) Work out the mean mass of the other 4 parcels.\n\n(3)",
+    "question_text": "The mean mass of 5 parcels is 5.4 kg.\n\nChloe measured the mass of one of the parcels as 9 kg.\n\n(a) Work out the mean mass of the other 4 parcels.\n\n(3)",
     "figures": [],
     "answer": "4.5 kg",
     "mark_scheme": [
@@ -882,17 +882,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04a",
      "code_result": "4.5 kg",
      "number_profile_match": true,
-     "blind_solve_answer": "4.5 kg",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context and numbers",
     "command_word": null,
-    "question_text": "The mean length of 5 leaves is 6.4 cm.\n\nNawal measured the length of one of the leaves as 10 cm.\n\n(a) Work out the mean length of the other 4 leaves.\n\n(3)",
+    "question_text": "The mean length of 5 leaves is 6.4 cm.\n\nDev measured the length of one of the leaves as 10 cm.\n\n(a) Work out the mean length of the other 4 leaves.\n\n(3)",
     "figures": [],
     "answer": "5.5 cm",
     "mark_scheme": [
@@ -928,11 +928,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04a",
      "code_result": "5.5 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "5.5 cm",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -962,7 +962,7 @@
    {
     "variation": "new context (mean increases)",
     "command_word": null,
-    "question_text": "The mean length of 5 ropes is 3.6 m.\n\nNawal measured the length of one of the ropes as 8 m.\n\n(a) The mean length of the other 4 ropes is 2.5 m.\n\nNawal made a mistake.\nThe length of that one was not 8 m.\nIt was 3 m.\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
+    "question_text": "The mean length of 5 ropes is 3.6 m.\n\nImran measured the length of one of the ropes as 8 m.\n\nThe mean length of the other 4 ropes is 2.5 m.\n\nImran made a mistake.\nThe length of that one was not 8 m.\nIt was 3 m.\n\nHow does this affect the mean length of the other 4 ropes given above?\n\n(1)",
     "figures": [],
     "answer": "The mean increases (by 1.25 m), to 3.75 m",
     "mark_scheme": [
@@ -991,17 +991,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04b",
      "code_result": "The mean increases (by 1.25 m), to 3.75 m",
      "number_profile_match": true,
-     "blind_solve_answer": "It increases (from 2.5 to 3.75 m)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Stated 4-rope mean 2.5 in the question; I recomputed from the 5-rope mean 3.6 which is consistent."
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context (mean decreases)",
     "command_word": null,
-    "question_text": "The mean mass of 5 parcels is 5.4 kg.\n\nNawal measured the mass of one of the parcels as 9 kg.\n\n(a) The mean mass of the other 4 parcels is 4.5 kg.\n\nNawal made a mistake.\nThe mass of that one was not 9 kg.\nIt was 17 kg.\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
+    "question_text": "The mean mass of 5 parcels is 5.4 kg.\n\nChloe measured the mass of one of the parcels as 9 kg.\n\nThe mean mass of the other 4 parcels is 4.5 kg.\n\nChloe made a mistake.\nThe mass of that one was not 9 kg.\nIt was 17 kg.\n\nHow does this affect the mean mass of the other 4 parcels given above?\n\n(1)",
     "figures": [],
     "answer": "The mean decreases (by 2 kg), to 2.5 kg",
     "mark_scheme": [
@@ -1030,17 +1030,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04b",
      "code_result": "The mean decreases (by 2 kg), to 2.5 kg",
      "number_profile_match": true,
-     "blind_solve_answer": "It decreases (from 4.5 to 2.5 kg)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context (mean increases)",
     "command_word": null,
-    "question_text": "The mean length of 5 leaves is 6.4 cm.\n\nNawal measured the length of one of the leaves as 10 cm.\n\n(a) The mean length of the other 4 leaves is 5.5 cm.\n\nNawal made a mistake.\nThe length of that one was not 10 cm.\nIt was 4 cm.\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
+    "question_text": "The mean length of 5 leaves is 6.4 cm.\n\nDev measured the length of one of the leaves as 10 cm.\n\nThe mean length of the other 4 leaves is 5.5 cm.\n\nDev made a mistake.\nThe length of that one was not 10 cm.\nIt was 4 cm.\n\nHow does this affect the mean length of the other 4 leaves given above?\n\n(1)",
     "figures": [],
     "answer": "The mean increases (by 1.5 cm), to 7 cm",
     "mark_scheme": [
@@ -1069,11 +1069,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q04b",
      "code_result": "The mean increases (by 1.5 cm), to 7 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "It increases (from 5.5 to 7 cm)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -1319,7 +1319,7 @@
    {
     "variation": "new expressions and context",
     "command_word": null,
-    "question_text": "Mano has three shelves of books.\nThere are x books on shelf A.\nThere are (2x + 3) books on shelf B.\nThere are (3x − 4) books on shelf C.\nThere is a total of 53 books on the three shelves.\nAll the books have the same mass.\nThe books on shelf B have a total mass of 5250 g.\n\nWork out the total mass of the books on shelf A.\n\n(Total for Question 7 is 5 marks)",
+    "question_text": "Tariq has three shelves of books.\nThere are x books on shelf A.\nThere are (2x + 3) books on shelf B.\nThere are (3x − 4) books on shelf C.\nThere is a total of 53 books on the three shelves.\nAll the books have the same mass.\nThe books on shelf B have a total mass of 5250 g.\n\nWork out the total mass of the books on shelf A.\n\n(Total for Question 7 is 5 marks)",
     "figures": [],
     "answer": "2250 g",
     "mark_scheme": [
@@ -1367,17 +1367,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q07",
      "code_result": "2250 g",
      "number_profile_match": true,
-     "blind_solve_answer": "2250 g",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new expressions and context",
     "command_word": null,
-    "question_text": "Mano has three shelves of tins of paint.\nThere are x tins of paint on shelf A.\nThere are (4x + 1) tins of paint on shelf B.\nThere are (x − 3) tins of paint on shelf C.\nThere is a total of 70 tins of paint on the three shelves.\nAll the tins of paint have the same mass.\nThe tins of paint on shelf B have a total mass of 19600 g.\n\nWork out the total mass of the tins of paint on shelf A.\n\n(Total for Question 7 is 5 marks)",
+    "question_text": "Elena has three shelves of tins of paint.\nThere are x tins of paint on shelf A.\nThere are (4x + 1) tins of paint on shelf B.\nThere are (x − 3) tins of paint on shelf C.\nThere is a total of 70 tins of paint on the three shelves.\nAll the tins of paint have the same mass.\nThe tins of paint on shelf B have a total mass of 19600 g.\n\nWork out the total mass of the tins of paint on shelf A.\n\n(Total for Question 7 is 5 marks)",
     "figures": [],
     "answer": "4800 g",
     "mark_scheme": [
@@ -1388,7 +1388,7 @@
      },
      {
       "mark": "P1",
-      "criterion": "for substituting \"12\" into either (4x + 1) or (x − 3), eg 4 × \"12\" + 1 (= 49) or 1 × \"12\" − 3 (= 9)",
+      "criterion": "for substituting \"12\" into either (4x + 1) or (x − 3), eg 4 × \"12\" + 1 (= 49) or \"12\" − 3 (= 9)",
       "accept": []
      },
      {
@@ -1425,17 +1425,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q07",
      "code_result": "4800 g",
      "number_profile_match": true,
-     "blind_solve_answer": "4800 g",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new expressions and context",
     "command_word": null,
-    "question_text": "Mano has three shelves of bags of flour.\nThere are x bags of flour on shelf A.\nThere are (3x + 2) bags of flour on shelf B.\nThere are (2x − 1) bags of flour on shelf C.\nThere is a total of 43 bags of flour on the three shelves.\nAll the bags of flour have the same mass.\nThe bags of flour on shelf B have a total mass of 8050 g.\n\nWork out the total mass of the bags of flour on shelf A.\n\n(Total for Question 7 is 5 marks)",
+    "question_text": "Kwame has three shelves of bags of flour.\nThere are x bags of flour on shelf A.\nThere are (3x + 2) bags of flour on shelf B.\nThere are (2x − 1) bags of flour on shelf C.\nThere is a total of 43 bags of flour on the three shelves.\nAll the bags of flour have the same mass.\nThe bags of flour on shelf B have a total mass of 8050 g.\n\nWork out the total mass of the bags of flour on shelf A.\n\n(Total for Question 7 is 5 marks)",
     "figures": [],
     "answer": "2450 g",
     "mark_scheme": [
@@ -1483,11 +1483,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q07",
      "code_result": "2450 g",
      "number_profile_match": true,
-     "blind_solve_answer": "2450 g",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2589,7 +2589,7 @@
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "Ben recorded the number of visitors to a museum on each of 60 days.\n\nFrom the box plot, the least number was 150, the lower quartile 340, the median 420, the upper quartile 560, and the range 500\n\nOn some of these 60 days there were fewer than 560 visitors.\n\n(b) Work out an estimate for the number of days there were fewer than 560 visitors.\n\n(2)",
+    "question_text": "Ben recorded the number of visitors to a museum on each of 60 days.\n\nFrom the box plot, the least number was 150, the lower quartile 340, the median 420, the upper quartile 560, and the range 500\n\nOn some of these 60 days there were fewer than 560 visitors.\n\n(b) Work out an estimate for the number of days on which there were fewer than 560 visitors.\n\n(2)",
     "figures": [],
     "answer": "45",
     "mark_scheme": [
@@ -2619,9 +2619,9 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11b",
      "code_result": "45",
      "number_profile_match": true,
-     "blind_solve_answer": "45",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2629,7 +2629,7 @@
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "Priya recorded the number of minutes it took to walk to school on each of 100 days.\n\nFrom the box plot, the least number was 12, the lower quartile 26, the median 31, the upper quartile 42, and the range 38\n\nOn some of these 100 days there were fewer than 42 minutes.\n\n(b) Work out an estimate for the number of days there were fewer than 42 minutes.\n\n(2)",
+    "question_text": "Priya recorded the number of minutes it took to walk to school on each of 100 days.\n\nFrom the box plot, the least number was 12, the lower quartile 26, the median 31, the upper quartile 42, and the range 38\n\nOn some of these 100 days the walk took less than 42 minutes.\n\n(b) Work out an estimate for the number of days on which the walk took less than 42 minutes.\n\n(2)",
     "figures": [],
     "answer": "75",
     "mark_scheme": [
@@ -2659,9 +2659,9 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11b",
      "code_result": "75",
      "number_profile_match": true,
-     "blind_solve_answer": "75",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2669,7 +2669,7 @@
    {
     "variation": "new data",
     "command_word": null,
-    "question_text": "Jo recorded the number of customers in a cafe on each of 48 days.\n\nFrom the box plot, the least number was 80, the lower quartile 215, the median 260, the upper quartile 380, and the range 360\n\nOn some of these 48 days there were fewer than 380 customers.\n\n(b) Work out an estimate for the number of days there were fewer than 380 customers.\n\n(2)",
+    "question_text": "Jo recorded the number of customers in a cafe on each of 48 days.\n\nFrom the box plot, the least number was 80, the lower quartile 215, the median 260, the upper quartile 380, and the range 360\n\nOn some of these 48 days there were fewer than 380 customers.\n\n(b) Work out an estimate for the number of days on which there were fewer than 380 customers.\n\n(2)",
     "figures": [],
     "answer": "36",
     "mark_scheme": [
@@ -2699,9 +2699,9 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q11b",
      "code_result": "36",
      "number_profile_match": true,
-     "blind_solve_answer": "36",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -2917,7 +2917,7 @@
    {
     "variation": "new ratio and volume",
     "command_word": null,
-    "question_text": "Solid P and Solid Q are similar.\nThe ratio of the height of Solid P to the height of Solid Q is 2 : 3\nThe volume of Solid P is 20 cm³\n\nWork out the volume of Solid Q.\n\n(Total for Question 13 is 3 marks)",
+    "question_text": "Solid P and solid Q are similar.\nThe ratio of the height of solid P to the height of solid Q is 2 : 3\nThe volume of solid P is 20 cm³\n\nWork out the volume of solid Q.\n\n(Total for Question 13 is 3 marks)",
     "figures": [],
     "answer": "67.5 cm³",
     "mark_scheme": [
@@ -2955,17 +2955,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q13",
      "code_result": "67.5 cm³",
      "number_profile_match": true,
-     "blind_solve_answer": "67.5 cm^3",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new ratio and volume",
     "command_word": null,
-    "question_text": "Cone A and cone B are similar.\nThe ratio of the base radius of Cone A to the base radius of cone B is 2 : 7\nThe volume of Cone A is 4 cm³\n\nWork out the volume of cone B.\n\n(Total for Question 13 is 3 marks)",
+    "question_text": "Cone A and cone B are similar.\nThe ratio of the base radius of cone A to the base radius of cone B is 2 : 7\nThe volume of cone A is 4 cm³\n\nWork out the volume of cone B.\n\n(Total for Question 13 is 3 marks)",
     "figures": [],
     "answer": "171.5 cm³",
     "mark_scheme": [
@@ -3003,17 +3003,17 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q13",
      "code_result": "171.5 cm³",
      "number_profile_match": true,
-     "blind_solve_answer": "171.5 cm^3",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new ratio and volume",
     "command_word": null,
-    "question_text": "Bottle X and bottle Y are similar.\nThe ratio of the height of Bottle X to the height of bottle Y is 2 : 5\nThe volume of Bottle X is 28 cm³\n\nWork out the volume of bottle Y.\n\n(Total for Question 13 is 3 marks)",
+    "question_text": "Bottle X and bottle Y are similar.\nThe ratio of the height of bottle X to the height of bottle Y is 2 : 5\nThe volume of bottle X is 28 cm³\n\nWork out the volume of bottle Y.\n\n(Total for Question 13 is 3 marks)",
     "figures": [],
     "answer": "437.5 cm³",
     "mark_scheme": [
@@ -3051,11 +3051,11 @@
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q13",
      "code_result": "437.5 cm³",
      "number_profile_match": true,
-     "blind_solve_answer": "437.5 cm^3",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -3139,7 +3139,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for 125^(2/3) = (3th root of 125)^2 or 5^2 or (125^2)^(1/3), or (1/2)^(−4) = 1/(1/2)^4 or 2^4",
+      "criterion": "for 125^(2/3) = (cube root of 125)^2 or 5^2 or (125^2)^(1/3), or (1/2)^(−4) = 1/(1/2)^4 or 2^4",
       "accept": []
      },
      {
@@ -3253,7 +3253,7 @@
    {
     "variation": "new curve and time",
     "command_word": null,
-    "question_text": "A ball rolls down a slope from rest.\n\nThe distance-time graph shows the distance (d metres) rolled t seconds after the start. The graph is a smooth curve; it is given here only as this table of points on the curve:\nt = 0: d = 0, t = 1: d = 7, t = 2: d = 22, t = 3: d = 45, t = 4: d = 76, t = 5: d = 115, t = 6: d = 162, t = 7: d = 217\n\nWork out an estimate for the gradient of the graph at t = 4\nUse the table: find the gradient of the chord joining the points either side of t = 4 (this approximates the tangent at t = 4).\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)",
+    "question_text": "A ball is pushed down a slope.\n\nThe distance-time graph shows the distance (d metres) rolled t seconds after the start. The graph is a smooth curve; it is given here only as this table of points on the curve:\nt = 0: d = 0, t = 1: d = 5, t = 2: d = 14, t = 3: d = 27, t = 4: d = 44, t = 5: d = 65, t = 6: d = 90, t = 7: d = 119\n\nWork out an estimate for the gradient of the graph at t = 4\nUse the table: find the gradient of the chord joining the points either side of t = 4 (this approximates the tangent at t = 4).\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)",
     "figures": [
      {
       "type": "line_graph",
@@ -3266,55 +3266,55 @@
        ],
        [
         1,
-        7
+        5
        ],
        [
         2,
-        22
+        14
        ],
        [
         3,
-        45
+        27
        ],
        [
         4,
-        76
+        44
        ],
        [
         5,
-        115
+        65
        ],
        [
         6,
-        162
+        90
        ],
        [
         7,
-        217
+        119
        ]
       ],
       "caption": "Smooth curve through the points"
      }
     ],
-    "answer": "35 m/s (accept 31 to 39)",
+    "answer": "19 m/s (accept 17 to 21)",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for using the table values either side of t = 4, ie d = 45 at t = 3 and d = 115 at t = 5, to form a chord (or for a tangent at t = 4 drawn on a sketch of the curve)",
+      "criterion": "for using the table values either side of t = 4, ie d = 27 at t = 3 and d = 65 at t = 5, to form a chord (or for a tangent at t = 4 drawn on a sketch of the curve)",
       "accept": [
        "The values used must be seen to award any marks"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a complete method to find the gradient from the tangent, eg 115 − 45 over 5 − 3, ie (70) ÷ 2",
+      "criterion": "for a complete method to find the gradient from the tangent, eg 65 − 27 over 5 − 3, ie (38) ÷ 2",
       "accept": [
        "Accept a chord using other table values close to t = 4 if the method is complete"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 31 to 39 or ft acceptable tangent",
+      "criterion": "for answer in the range 17 to 21 or ft acceptable tangent",
       "accept": [
        "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working"
       ]
@@ -3322,8 +3322,8 @@
     ],
     "method_steps": [
      "Draw a tangent at t = 4 (or use the values at t = 3 and t = 5)",
-     "Gradient = change in d ÷ change in t = (115 − 45) ÷ 2",
-     "= 35"
+     "Gradient = change in d ÷ change in t = (65 − 27) ÷ 2",
+     "= 19"
     ],
     "common_errors": [
      "Dividing d by t at t = 4 (the gradient of a line from the origin)",
@@ -3335,7 +3335,7 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q15",
-     "code_result": "35 m/s (accept 31 to 39)",
+     "code_result": "19 m/s (accept 17 to 21)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -3347,7 +3347,7 @@
    {
     "variation": "new curve and time",
     "command_word": null,
-    "question_text": "A car accelerates from rest along a straight road.\n\nThe distance-time graph shows the distance (d metres) travelled t seconds after the start. The graph is a smooth curve; it is given here only as this table of points on the curve:\nt = 0: d = 0, t = 1: d = 8, t = 2: d = 28, t = 3: d = 60, t = 4: d = 104, t = 5: d = 160, t = 6: d = 228, t = 7: d = 308\n\nWork out an estimate for the gradient of the graph at t = 3\nUse the table: find the gradient of the chord joining the points either side of t = 3 (this approximates the tangent at t = 3).\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)",
+    "question_text": "A car accelerates along a straight road.\n\nThe distance-time graph shows the distance (d metres) travelled t seconds after the start. The graph is a smooth curve; it is given here only as this table of points on the curve:\nt = 0: d = 0, t = 1: d = 4, t = 2: d = 10, t = 3: d = 18, t = 4: d = 28, t = 5: d = 40, t = 6: d = 54, t = 7: d = 70\n\nWork out an estimate for the gradient of the graph at t = 5\nUse the table: find the gradient of the chord joining the points either side of t = 5 (this approximates the tangent at t = 5).\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)",
     "figures": [
      {
       "type": "line_graph",
@@ -3360,67 +3360,67 @@
        ],
        [
         1,
-        8
+        4
        ],
        [
         2,
-        28
+        10
        ],
        [
         3,
-        60
+        18
        ],
        [
         4,
-        104
+        28
        ],
        [
         5,
-        160
+        40
        ],
        [
         6,
-        228
+        54
        ],
        [
         7,
-        308
+        70
        ]
       ],
       "caption": "Smooth curve through the points"
      }
     ],
-    "answer": "38 m/s (accept 33 to 43)",
+    "answer": "13 m/s (accept 11 to 15)",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for using the table values either side of t = 3, ie d = 28 at t = 2 and d = 104 at t = 4, to form a chord (or for a tangent at t = 3 drawn on a sketch of the curve)",
+      "criterion": "for using the table values either side of t = 5, ie d = 28 at t = 4 and d = 54 at t = 6, to form a chord (or for a tangent at t = 5 drawn on a sketch of the curve)",
       "accept": [
        "The values used must be seen to award any marks"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a complete method to find the gradient from the tangent, eg 104 − 28 over 4 − 2, ie (76) ÷ 2",
+      "criterion": "for a complete method to find the gradient from the tangent, eg 54 − 28 over 6 − 4, ie (26) ÷ 2",
       "accept": [
-       "Accept a chord using other table values close to t = 3 if the method is complete"
+       "Accept a chord using other table values close to t = 5 if the method is complete"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 33 to 43 or ft acceptable tangent",
+      "criterion": "for answer in the range 11 to 15 or ft acceptable tangent",
       "accept": [
        "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working"
       ]
      }
     ],
     "method_steps": [
-     "Draw a tangent at t = 3 (or use the values at t = 2 and t = 4)",
-     "Gradient = change in d ÷ change in t = (104 − 28) ÷ 2",
-     "= 38"
+     "Draw a tangent at t = 5 (or use the values at t = 4 and t = 6)",
+     "Gradient = change in d ÷ change in t = (54 − 28) ÷ 2",
+     "= 13"
     ],
     "common_errors": [
-     "Dividing d by t at t = 3 (the gradient of a line from the origin)",
+     "Dividing d by t at t = 5 (the gradient of a line from the origin)",
      "Drawing a chord instead of a tangent",
      "Reading values from the graph incorrectly",
      "Leaving the answer as a fraction with non-integer parts"
@@ -3429,7 +3429,7 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q15",
-     "code_result": "38 m/s (accept 33 to 43)",
+     "code_result": "13 m/s (accept 11 to 15)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -3441,7 +3441,7 @@
    {
     "variation": "new curve and time",
     "command_word": null,
-    "question_text": "A skier starts from rest at the top of a slope.\n\nThe distance-time graph shows the distance (d metres) skied t seconds after the start. The graph is a smooth curve; it is given here only as this table of points on the curve:\nt = 0: d = 0, t = 1: d = 7, t = 2: d = 20, t = 3: d = 39, t = 4: d = 64, t = 5: d = 95, t = 6: d = 132, t = 7: d = 175\n\nWork out an estimate for the gradient of the graph at t = 5\nUse the table: find the gradient of the chord joining the points either side of t = 5 (this approximates the tangent at t = 5).\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)",
+    "question_text": "A skier sets off down a slope.\n\nThe distance-time graph shows the distance (d metres) skied t seconds after the start. The graph is a smooth curve; it is given here only as this table of points on the curve:\nt = 0: d = 0, t = 1: d = 5, t = 2: d = 12, t = 3: d = 21, t = 4: d = 32, t = 5: d = 45, t = 6: d = 60, t = 7: d = 77\n\nWork out an estimate for the gradient of the graph at t = 5\nUse the table: find the gradient of the chord joining the points either side of t = 5 (this approximates the tangent at t = 5).\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)",
     "figures": [
      {
       "type": "line_graph",
@@ -3454,55 +3454,55 @@
        ],
        [
         1,
-        7
+        5
        ],
        [
         2,
-        20
+        12
        ],
        [
         3,
-        39
+        21
        ],
        [
         4,
-        64
+        32
        ],
        [
         5,
-        95
+        45
        ],
        [
         6,
-        132
+        60
        ],
        [
         7,
-        175
+        77
        ]
       ],
       "caption": "Smooth curve through the points"
      }
     ],
-    "answer": "34 m/s (accept 30 to 38)",
+    "answer": "14 m/s (accept 12 to 16)",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for using the table values either side of t = 5, ie d = 64 at t = 4 and d = 132 at t = 6, to form a chord (or for a tangent at t = 5 drawn on a sketch of the curve)",
+      "criterion": "for using the table values either side of t = 5, ie d = 32 at t = 4 and d = 60 at t = 6, to form a chord (or for a tangent at t = 5 drawn on a sketch of the curve)",
       "accept": [
        "The values used must be seen to award any marks"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "for a complete method to find the gradient from the tangent, eg 132 − 64 over 6 − 4, ie (68) ÷ 2",
+      "criterion": "for a complete method to find the gradient from the tangent, eg 60 − 32 over 6 − 4, ie (28) ÷ 2",
       "accept": [
        "Accept a chord using other table values close to t = 5 if the method is complete"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 30 to 38 or ft acceptable tangent",
+      "criterion": "for answer in the range 12 to 16 or ft acceptable tangent",
       "accept": [
        "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working"
       ]
@@ -3510,8 +3510,8 @@
     ],
     "method_steps": [
      "Draw a tangent at t = 5 (or use the values at t = 4 and t = 6)",
-     "Gradient = change in d ÷ change in t = (132 − 64) ÷ 2",
-     "= 34"
+     "Gradient = change in d ÷ change in t = (60 − 32) ÷ 2",
+     "= 14"
     ],
     "common_errors": [
      "Dividing d by t at t = 5 (the gradient of a line from the origin)",
@@ -3523,7 +3523,7 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_november_1h.py::q15",
-     "code_result": "34 m/s (accept 30 to 38)",
+     "code_result": "14 m/s (accept 12 to 16)",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
@@ -5203,7 +5203,7 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for using the cosine rule for any angle, eg (√10)² = 4² + 3√2² − 2 × 4 × 3√2 × cos B",
+      "criterion": "for using the cosine rule for any angle, eg (√10)² = 4² + (3√2)² − 2 × 4 × 3√2 × cos B",
       "accept": [
        "May be any angle; check diagram for working"
       ]
@@ -5275,7 +5275,7 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for using the cosine rule for any angle, eg (√7)² = 4² + 3√3² − 2 × 4 × 3√3 × cos B",
+      "criterion": "for using the cosine rule for any angle, eg (√7)² = 4² + (3√3)² − 2 × 4 × 3√3 × cos B",
       "accept": [
        "May be any angle; check diagram for working"
       ]

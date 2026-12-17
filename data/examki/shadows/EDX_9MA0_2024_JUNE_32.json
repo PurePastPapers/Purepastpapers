@@ -1082,9 +1082,9 @@
    {
     "variation": "new exponents, time and constant",
     "command_word": "Find",
-    "question_text": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\n[In this question, i is a unit vector due east and j is a unit vector due north. Position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, t ≥ 1, the position vector of a particle P is r metres, where\n\nr = c t^(1/2) i − (5/9)t^(3/2) j\n\nand c is a constant.\n\nWhen t = 9, the bearing of P from O is 135°\n\n(a) Show that c = 5\n\n(3)\n\n(b) Find the speed of P when t = 9\n\n(4)\n\nWhen t = T, P is accelerating in the direction of (−i − 12j).\n\n(c) Find the value of T.\n\n(4)",
+    "question_text": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\n[In this question, i is a unit vector due east and j is a unit vector due north. Position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, t ≥ 1, the position vector of a particle P is r metres, where\n\nr = c t^(1/2) i − (5/9)t^(3/2) j\n\nand c is a constant.\n\nWhen t = 9, the bearing of P from O is 135°\n\n(a) Show that c = 5\n\n(3)\n\n(b) Find the speed of P when t = 9\n\n(4)\n\nWhen t = T, P is accelerating in the direction of (−i − 48j).\n\n(c) Find the value of T.\n\n(4)",
     "figures": [],
-    "answer": "(a) c = 5 (shown); (b) 5√10/6 (≈ 2.64) m s⁻¹; (c) T = 36",
+    "answer": "(a) c = 5 (shown); (b) 5√10/6 (≈ 2.64) m s⁻¹; (c) T = 144",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -1135,14 +1135,14 @@
      },
      {
       "mark": "M1",
-      "criterion": "Uses a ratio of components: (5/12t^(−1/2)) / (5/4t^(−3/2)) = 12, forming an equation in T only",
+      "criterion": "Uses a ratio of components: (5/12t^(−1/2)) / (5/4t^(−3/2)) = 48, forming an equation in T only",
       "accept": [
        "Condone sign error or the reciprocal"
       ]
      },
      {
       "mark": "A1",
-      "criterion": "T = 36",
+      "criterion": "T = 144",
       "accept": []
      }
     ],
@@ -1151,8 +1151,8 @@
      "v = dr/dt = (5/2)t^(−1/2)i − (5/6)t^(1/2)j",
      "At t = 9: v = 5/6i − 5/2j, speed = 5√10/6 = 2.64 m s⁻¹",
      "a = dv/dt = −(5/4)t^(−3/2)i − (5/12)t^(−1/2)j",
-     "a is parallel to (−i − 12j): 5/12t^(−1/2) = 12 × 5/4t^(−3/2)",
-     "T = 36"
+     "a is parallel to (−i − 48j): 5/12t^(−1/2) = 48 × 5/4t^(−3/2)",
+     "T = 144"
     ],
     "common_errors": [
      "Using the wrong bearing (a 45° angle measured from the wrong axis)",
@@ -1164,13 +1164,13 @@
     "marks": 11,
     "verification": {
      "code_file": "gen/edx_9ma0_2024_june_32.py::q04",
-     "code_result": "(a) c = 5 (shown); (b) 5√10/6 (≈ 2.64) m s⁻¹; (c) T = 36",
+     "code_result": "(a) c = 5 (shown); (b) 5√10/6 (≈ 2.64) m s⁻¹; (c) T = 144",
      "number_profile_match": true,
      "blind_solve_answer": null,
      "blind_solve_match": null,
      "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
