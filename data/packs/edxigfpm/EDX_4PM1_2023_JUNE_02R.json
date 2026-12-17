@@ -4206,9 +4206,20 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.612656,
+              0.958,
+              0.810848
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 29,
@@ -4229,7 +4240,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.612656,
+              0.958,
+              0.810848
+            ]
+          }
+        ],
+        "part_display_review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38"
       },
       "part_label": "(a)"
     },

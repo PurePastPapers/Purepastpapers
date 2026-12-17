@@ -2105,7 +2105,8 @@
       "scheme_question_number": "8(c)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_02/Q08_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_02/Q08_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_02/Q08_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_02/Q08_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2192,8 +2193,33 @@
         ],
         "part_scheme_check": "verified",
         "question_region_box": "CropBox",
-        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
-        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f"
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ]
       },
       "part_label": "(c)"
     },

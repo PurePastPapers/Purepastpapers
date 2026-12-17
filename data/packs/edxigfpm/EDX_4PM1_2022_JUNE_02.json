@@ -1371,7 +1371,8 @@
       "scheme_question_number": "6(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q06_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q06_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q06_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1427,9 +1428,20 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q06_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 15,
@@ -1451,9 +1463,21 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives.",
-        "part_display_review_source": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741"
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ]
       },
       "part_label": "(a)"
     },
@@ -1624,7 +1648,7 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives.",
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
         "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
         "part_display_review_source": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741"
       },
@@ -1672,7 +1696,8 @@
       "scheme_question_number": "7",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_full.webp",
-        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_stem.webp\" alt=\"Shared source stem for question 7\" />"
+        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_stem.webp\" alt=\"Shared source stem for question 7\" />",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1727,7 +1752,35 @@
         "prerequisite_statements": [],
         "context_basis": "independent",
         "qualification_code": "4PM1",
-        "part_display": "scheme_only"
+        "part_display": "scheme_only",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "part_display_review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741"
       },
       "part_label": "(a)(i)"
     },
@@ -1917,7 +1970,8 @@
       "scheme_question_number": "7",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_full.webp",
-        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_U03_context.webp\" alt=\"Shared source stem for question 7\" />"
+        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_U03_context.webp\" alt=\"Shared source stem for question 7\" />",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_02/Q07_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1972,7 +2026,35 @@
         "prerequisite_statements": [],
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
-        "part_display": "scheme_only"
+        "part_display": "scheme_only",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "part_display_review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741"
       },
       "part_label": "(a)(ii)"
     },

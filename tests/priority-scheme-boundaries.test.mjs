@@ -479,3 +479,17 @@ test('Asymptote tasks carry the complete denominator, intercepts and printed poi
   assert.ok(ef.provenance.context_regions.some(r => r.page === 26 && r.bbox[1] < .474 && r.bbox[3] > .504));
   assert.deepEqual(ef.depends_on_question_ids,['EDX_4PM1_2025_JUNE_02R_Q10_U01']);
 });
+
+test('A direction to use a formula on page 2 supplies that sitting’s trigonometric identities', () => {
+  for (const [paper,ref,first,last] of [
+    ['2021_JUNE_01','Q11_U01',.609,.791],
+    ['2022_JANUARY_01R','Q10_U02',.609,.791],
+    ['2024_JUNE_02R','Q11_U01',.626,.808],
+    ['2025_NOVEMBER_01','Q11_U01',.636,.821],
+  ]) {
+    const q = internationalFurther(paper,ref);
+    assert.ok(q.context.stem_image_url,q.question_id);
+    assert.ok(q.provenance.context_regions.some(r => r.page === 2 && r.bbox[1] <= first && r.bbox[3] >= last));
+    if (paper === '2022_JANUARY_01R') assert.ok(q.provenance.context_regions.some(r => r.page === 28));
+  }
+});

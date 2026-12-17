@@ -2500,7 +2500,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_stem.webp\" alt=\"Shared source stem for question 8\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2578,8 +2579,34 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e"
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ]
       },
       "part_label": "(i)(a)"
     },
@@ -2774,7 +2801,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_U03_context.webp\" alt=\"Shared source stem for question 8\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q08_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2870,8 +2898,34 @@
             ]
           }
         ],
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e"
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ]
       },
       "part_label": "(ii)"
     },

@@ -2780,7 +2780,8 @@
       "scheme_question_number": "9(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_02/Q09_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_02/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_02/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_02/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2836,9 +2837,20 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q09_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 21,
@@ -2859,7 +2871,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.602374,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "part_display_review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
       "part_label": "(a)"
     },

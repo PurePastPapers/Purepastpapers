@@ -1617,7 +1617,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "9",
       "context": {
-        "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01/Q09_full.webp"
+        "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01/Q09_full.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1683,10 +1684,34 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_reasons": [],
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper.",
         "part_display_review_source": "ba28d57c675096ee506fd761a20238d88b708aee24f21a7b5a8fe104bf785293",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.603116,
+              0.958,
+              0.812315
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.042,
+              0.603116,
+              0.958,
+              0.812315
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },
