@@ -10,6 +10,7 @@ import { examkiAccess } from '../../data/examki.js';
 import { elapsedMs } from '../../data/sessions.js';
 import { currentStreak, totals } from '../../engine/analytics.js';
 import { doodle } from '../doodles.js';
+import { pickGreeting } from '../greetings.js';
 import { icon } from '../icons.js';
 import { addSubjectButton, addSubjectTile, loadStudent, subjectCard, subjectSummary, wireColourPicker } from '../student.js';
 import { confirmDialog, fmtPercent } from '../ui.js';
@@ -56,7 +57,7 @@ export async function mount(element, context) {
   setHtml(
     element,
     html`<header class="dash-hello">
-        <h1 tabindex="-1">Hello, ${user.is_demo ? 'Demo' : firstName}</h1>
+        <h1 tabindex="-1">${pickGreeting(user.is_demo ? 'Demo' : firstName)}</h1>
         <p class="hand">where would you like to go?</p>
       </header>
       <div data-homework-strip></div>
