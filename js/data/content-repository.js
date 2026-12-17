@@ -152,10 +152,11 @@ export function getPackIndex() {
 /** Enabled packs for one subject. An index entry may name its `subject_id`; an
  * entry without one is loaded for every subject (local and older packs). */
 async function getPacks(subjectId) {
-  const index = await getPackIndex();
+  const [index, bundled] = await Promise.all([getPackIndex(), subjectPackFile(subjectId)]);
   const wanted = (index.packs || []).filter((entry) => entry.enabled !== false && (!entry.subject_id || entry.subject_id === subjectId));
-  const bundled = await subjectPackFile(subjectId, wanted);
-  if (bundled) return [...bundled, readLocalPack()];
+  if (Array.isArray(bundled) && bundled.length === wanted.length && bundled.every((pack, i) => pack?.file === wanted[i].file)) {
+    return [...bundled, readLocalPack()];
+  }
   const packs = await Promise.all(wanted.map((entry) => {
     if (!packPromises.has(entry.file)) {
       packPromises.set(entry.file, fetchJson(`packs/${entry.file}`).then((pack) => ({ ...pack, file: entry.file })).catch((error) => {
@@ -168,16 +169,12 @@ async function getPacks(subjectId) {
   return [...packs, readLocalPack()];
 }
 
-/** A subject's packs from its single cached file, in index order, when the data cache
- * has one that matches the index; null to load the packs one by one. */
-async function subjectPackFile(subjectId, wanted) {
+/** Read the published subject file while the index loads. The caller checks its order and membership. */
+async function subjectPackFile(subjectId) {
   const hash = (await getDataManifest())?.packs?.[subjectId];
-  if (!hash || wanted.some(entry => packPromises.has(entry.file))) return null;
+  if (typeof hash !== 'string') return null;
   try {
-    const packs = await fetchCached(hash);
-    if (!Array.isArray(packs) || packs.length !== wanted.length || packs.some((pack, i) => pack.file !== wanted[i].file)) return null;
-    for (const pack of packs) packPromises.set(pack.file, Promise.resolve(pack));
-    return packs;
+    return await fetchCached(hash);
   } catch {
     return null;
   }
@@ -202,17 +199,27 @@ function ownerOf(specPointId, subjects) {
   return owner?.subject_id || null;
 }
 
-async function loadBundle(subjectId) {
-  const subjects = await getSubjects();
-  const subject = subjects.find((candidate) => candidate.subject_id === subjectId);
-  if (!subject) throw new Error(`Unknown subject "${subjectId}".`);
-
-  const [spec, basePapers, baseQuestions, packs] = await Promise.all([
+function loadBundleFiles(subjectId) {
+  return Promise.all([
     ensureSpec(subjectId),
     fetchJson(`papers/${subjectId}.json`),
     fetchJson(`questions/${subjectId}.json`),
     getPacks(subjectId),
+    getTextbooks(subjectId),
   ]);
+}
+
+async function loadBundle(subjectId) {
+  const subjectsRequest = getSubjects();
+  const subjectRequest = subjectsRequest.then(subjects => subjects.find(candidate => candidate.subject_id === subjectId));
+  // A published pack identifies a known subject. Start its requests alongside the
+  // subject catalogue, and keep validation first for original-file fallbacks.
+  const filesRequest = getDataManifest().then(manifest => typeof manifest?.packs?.[subjectId] === 'string'
+    ? loadBundleFiles(subjectId)
+    : subjectRequest.then(subject => subject && loadBundleFiles(subjectId)));
+  const [subjects, subject, files] = await Promise.all([subjectsRequest, subjectRequest, filesRequest]);
+  if (!subject) throw new Error(`Unknown subject "${subjectId}".`);
+  const [spec, basePapers, baseQuestions, packs, textbooks] = files;
 
   const papersById = new Map(basePapers.map((paper) => [paper.paper_id, { ...paper }]));
   const questionsById = new Map(baseQuestions.map((question) => [question.question_id, question]));
@@ -224,7 +231,6 @@ async function loadBundle(subjectId) {
       if (question.subject_id === subjectId) questionsById.set(question.question_id, question);
     }
   }
-  const textbooks = await getTextbooks(subjectId);
   if (textbooks) for (const [id, question] of questionsById) {
     questionsById.set(id, textbooks.index.attach(question, textbooks.links[id]));
   }

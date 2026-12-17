@@ -17,7 +17,7 @@ import { buildClaudeExport, plainText } from '../../examki/export.js?v=export-2'
 import { earnedFullMarks } from '../../examki/scheduler.js?v=grades-1';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
-import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
+import { bindExamkiAi, createExamkiAiCatalogue } from '../examki-ai.js?v=examki-reviews-2';
 import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
@@ -59,6 +59,7 @@ export async function mount(element, context) {
   if (!current()) return;
 
   const study = context.options?.mode === 'study';
+  const getAiCatalogue = createExamkiAiCatalogue(owner);
   const askedSubject = typeof context.query?.subject === 'string' && context.query.subject ? context.query.subject : null;
   let focusId = null;
   context.setTitle(study ? 'Examki study' : 'Examki');
@@ -725,7 +726,11 @@ export async function mount(element, context) {
       if (!model || !current()) return;
       const item = study && model.items[0];
       question = item ? presentItem(item) : null;
-      if (question) restoreDraft();
+      if (question) {
+        restoreDraft();
+        // Check coverage while the pupil is working. No answer is sent here.
+        void getAiCatalogue().catch(() => {});
+      }
       stage = study ? (question ? 'answer' : 'empty') : 'home';
       const delay = model.nextDue - model.now;
       if (stage === 'empty' && delay < 2_147_000_000) reviewTimer = setTimeout(() => next(false), delay + 500);
@@ -961,7 +966,7 @@ export async function mount(element, context) {
         draw(true);
         const markingForm = $('[data-review-form]', element);
         stopAi = bindExamkiAi(element, {
-          parts: question.parts, draft, ink, owner,
+          parts: question.parts, draft, ink, owner, getCatalogue: getAiCatalogue,
           active: () => current() && stage === 'mark' && markingForm.isConnected,
         });
         return;

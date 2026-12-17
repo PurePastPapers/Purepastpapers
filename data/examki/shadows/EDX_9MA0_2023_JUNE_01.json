@@ -1,0 +1,5320 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_INT_8.2"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_ALG_2.1"
+  ],
+  "question_type": "integration (fractional powers)",
+  "method_summary": "Expand to powers of x, integrate term by term.",
+  "original_answer": "(4/15)x^(5/2) − (10/9)x^(3/2) + c",
+  "number_profile": {
+   "answer": "fraction coefficients, + c"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new coefficients",
+    "command_word": "Find",
+    "question_text": "Find\n\n∫ (√x (3x − 7))/2 dx\n\nwriting each term in simplest form.\n\n(4)",
+    "figures": [],
+    "answer": "(3/5)x^(5/2) − (7/3)x^(3/2) + c",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Multiply out: ...x^(3/2) + ...x^(1/2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(3/2)x^(3/2) − (7/2)x^(1/2)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Increase a fractional power by one: x^(3/2) → x^(5/2) or x^(1/2) → x^(3/2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(3/5)x^(5/2) − (7/3)x^(3/2) + c",
+      "accept": [
+       "Must include + c and simplest form"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Integrand = (3/2)x^(3/2) − (7/2)x^(1/2)",
+     "∫ = (3/2)(2/5)x^(5/2) − (7/2)(2/3)x^(3/2) + c",
+     "= (3/5)x^(5/2) − (7/3)x^(3/2) + c"
+    ],
+    "common_errors": [
+     "Forgetting + c",
+     "Multiplying by the new power instead of dividing",
+     "Not simplifying the coefficients"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q01_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q01",
+     "code_result": "(3/5)x^(5/2) − (7/3)x^(3/2) + c",
+     "number_profile_match": true,
+     "blind_solve_answer": "(3/5)x^(5/2) - (7/3)x^(3/2) + c",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "blind checker: Assumes /2 divides whole product"
+    }
+   },
+   {
+    "variation": "new coefficients",
+    "command_word": "Find",
+    "question_text": "Find\n\n∫ (√x (4x − 3))/5 dx\n\nwriting each term in simplest form.\n\n(4)",
+    "figures": [],
+    "answer": "(8/25)x^(5/2) − (2/5)x^(3/2) + c",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Multiply out: ...x^(3/2) + ...x^(1/2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(4/5)x^(3/2) − (3/5)x^(1/2)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Increase a fractional power by one: x^(3/2) → x^(5/2) or x^(1/2) → x^(3/2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(8/25)x^(5/2) − (2/5)x^(3/2) + c",
+      "accept": [
+       "Must include + c and simplest form"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Integrand = (4/5)x^(3/2) − (3/5)x^(1/2)",
+     "∫ = (4/5)(2/5)x^(5/2) − (3/5)(2/3)x^(3/2) + c",
+     "= (8/25)x^(5/2) − (2/5)x^(3/2) + c"
+    ],
+    "common_errors": [
+     "Forgetting + c",
+     "Multiplying by the new power instead of dividing",
+     "Not simplifying the coefficients"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q01_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q01",
+     "code_result": "(8/25)x^(5/2) − (2/5)x^(3/2) + c",
+     "number_profile_match": true,
+     "blind_solve_answer": "(8/25)x^(5/2) - (2/5)x^(3/2) + c",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "blind checker: Assumes /5 divides whole product"
+    }
+   },
+   {
+    "variation": "new coefficients",
+    "command_word": "Find",
+    "question_text": "Find\n\n∫ (√x (5x − 2))/3 dx\n\nwriting each term in simplest form.\n\n(4)",
+    "figures": [],
+    "answer": "(2/3)x^(5/2) − (4/9)x^(3/2) + c",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Multiply out: ...x^(3/2) + ...x^(1/2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(5/3)x^(3/2) − (2/3)x^(1/2)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Increase a fractional power by one: x^(3/2) → x^(5/2) or x^(1/2) → x^(3/2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(2/3)x^(5/2) − (4/9)x^(3/2) + c",
+      "accept": [
+       "Must include + c and simplest form"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Integrand = (5/3)x^(3/2) − (2/3)x^(1/2)",
+     "∫ = (5/3)(2/5)x^(5/2) − (2/3)(2/3)x^(3/2) + c",
+     "= (2/3)x^(5/2) − (4/9)x^(3/2) + c"
+    ],
+    "common_errors": [
+     "Forgetting + c",
+     "Multiplying by the new power instead of dividing",
+     "Not simplifying the coefficients"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q01_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q01",
+     "code_result": "(2/3)x^(5/2) − (4/9)x^(3/2) + c",
+     "number_profile_match": true,
+     "blind_solve_answer": "(2/3)x^(5/2) - (4/9)x^(3/2) + c",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "blind checker: Assumes /3 divides whole product"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (factor theorem with a parameter)",
+  "method_summary": "f(a) = 0 and factor out a.",
+  "original_answer": "a(4a² + 5a − 6) = 0",
+  "number_profile": {
+   "answer": "a(quadratic) = 0"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new cubic",
+    "command_word": "Show that",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = 2x³ + 3x² − 8x + 6a    x ∈ ℝ\n\nwhere a is a positive constant.\n\nGiven (x − a) is a factor of f(x),\n\n(a) show that\n\na(2a² + 3a − 2) = 0\n\n(2)",
+    "figures": [],
+    "answer": "a(2a² + 3a − 2) = 0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Attempt f(a) = 0: 2a³ + 3a² − 8a + 6a = 0, and take out a factor of a",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a(2a² + 3a − 2) = 0 with no errors",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(a) = 2a³ + 3a² − 8a + 6a = 0",
+     "2a³ + 3a² − 2a = 0",
+     "a(2a² + 3a − 2) = 0"
+    ],
+    "common_errors": [
+     "Using f(−a) = 0",
+     "Not combining the a terms"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q02_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q02a",
+     "code_result": "a(2a² + 3a − 2) = 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "f(a)=2a^3+3a^2-8a+6a=a(2a^2+3a-2)=0",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new cubic",
+    "command_word": "Show that",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = 3x³ + 4x² − 11x + 7a    x ∈ ℝ\n\nwhere a is a positive constant.\n\nGiven (x − a) is a factor of f(x),\n\n(a) show that\n\na(3a² + 4a − 4) = 0\n\n(2)",
+    "figures": [],
+    "answer": "a(3a² + 4a − 4) = 0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Attempt f(a) = 0: 3a³ + 4a² − 11a + 7a = 0, and take out a factor of a",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a(3a² + 4a − 4) = 0 with no errors",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(a) = 3a³ + 4a² − 11a + 7a = 0",
+     "3a³ + 4a² − 4a = 0",
+     "a(3a² + 4a − 4) = 0"
+    ],
+    "common_errors": [
+     "Using f(−a) = 0",
+     "Not combining the a terms"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q02_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q02a",
+     "code_result": "a(3a² + 4a − 4) = 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "f(a)=3a^3+4a^2-11a+7a=a(3a^2+4a-4)=0",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new cubic",
+    "command_word": "Show that",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = 5x³ + 7x² − 9x + 3a    x ∈ ℝ\n\nwhere a is a positive constant.\n\nGiven (x − a) is a factor of f(x),\n\n(a) show that\n\na(5a² + 7a − 6) = 0\n\n(2)",
+    "figures": [],
+    "answer": "a(5a² + 7a − 6) = 0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Attempt f(a) = 0: 5a³ + 7a² − 9a + 3a = 0, and take out a factor of a",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a(5a² + 7a − 6) = 0 with no errors",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(a) = 5a³ + 7a² − 9a + 3a = 0",
+     "5a³ + 7a² − 6a = 0",
+     "a(5a² + 7a − 6) = 0"
+    ],
+    "common_errors": [
+     "Using f(−a) = 0",
+     "Not combining the a terms"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q02_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q02a",
+     "code_result": "a(5a² + 7a − 6) = 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "f(a)=5a^3+7a^2-9a+3a=a(5a^2+7a-6)=0",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.6",
+   "EDX_MATH_PURE_ALG_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (solve cubic exactly)",
+  "method_summary": "Positive root for a; cubic reduces to x(quadratic) = 0; formula.",
+  "original_answer": "a = 3/4; x = 0, (−5 ± √185)/8",
+  "number_profile": {
+   "answer": "fraction a; 0 and surd roots"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new cubic",
+    "command_word": "Find",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = 2x³ + 3x² − 8x + 6a    x ∈ ℝ\n\nwhere a is a positive constant.\n\nGiven (x − a) is a factor of f(x), a(2a² + 3a − 2) = 0\n\n(b) Hence\n\n(i) find the value of a\n\n(ii) use algebra to find the exact solutions of the equation\n\nf(x) = 3\n\n(4)",
+    "figures": [],
+    "answer": "(i) a = 1/2; (ii) x = 0, x = (−3 ± √73)/4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "a = 1/2 only (a > 0)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitute a: 2x³ + 3x² − 8x + 3 = 3, so 2x³ + 3x² − 8x = 0, and attempt to solve",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "x = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = (−3 ± √73)/4 oe (exact)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "2a² + 3a − 2 = 0 factorises; positive root a = 1/2",
+     "f(x) = 3 ⇒ x(2x² + 3x − 8) = 0",
+     "x = 0 or x = (−3 ± √73)/4"
+    ],
+    "common_errors": [
+     "Dividing by x and losing x = 0",
+     "Keeping the negative value of a",
+     "Decimal answers instead of exact"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q02_U02_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q02b",
+     "code_result": "(i) a = 1/2; (ii) x = 0, x = (−3 ± √73)/4",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=1/2; x=0, x=(-3±√73)/4",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new cubic",
+    "command_word": "Find",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = 3x³ + 4x² − 11x + 7a    x ∈ ℝ\n\nwhere a is a positive constant.\n\nGiven (x − a) is a factor of f(x), a(3a² + 4a − 4) = 0\n\n(b) Hence\n\n(i) find the value of a\n\n(ii) use algebra to find the exact solutions of the equation\n\nf(x) = 14/3\n\n(4)",
+    "figures": [],
+    "answer": "(i) a = 2/3; (ii) x = 0, x = (−2 ± √37)/3",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "a = 2/3 only (a > 0)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitute a: 3x³ + 4x² − 11x + 14/3 = 14/3, so 3x³ + 4x² − 11x = 0, and attempt to solve",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "x = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = (−4 ± √148)/6 oe (exact)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "3a² + 4a − 4 = 0 factorises; positive root a = 2/3",
+     "f(x) = 14/3 ⇒ x(3x² + 4x − 11) = 0",
+     "x = 0 or x = (−4 ± √148)/6"
+    ],
+    "common_errors": [
+     "Dividing by x and losing x = 0",
+     "Keeping the negative value of a",
+     "Decimal answers instead of exact"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q02_U02_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q02b",
+     "code_result": "(i) a = 2/3; (ii) x = 0, x = (−2 ± √37)/3",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=2/3; x=0, x=(-2±√37)/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new cubic",
+    "command_word": "Find",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = 5x³ + 7x² − 9x + 3a    x ∈ ℝ\n\nwhere a is a positive constant.\n\nGiven (x − a) is a factor of f(x), a(5a² + 7a − 6) = 0\n\n(b) Hence\n\n(i) find the value of a\n\n(ii) use algebra to find the exact solutions of the equation\n\nf(x) = 9/5\n\n(4)",
+    "figures": [],
+    "answer": "(i) a = 3/5; (ii) x = 0, x = (−7 ± √229)/10",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "a = 3/5 only (a > 0)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitute a: 5x³ + 7x² − 9x + 9/5 = 9/5, so 5x³ + 7x² − 9x = 0, and attempt to solve",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "x = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = (−7 ± √229)/10 oe (exact)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "5a² + 7a − 6 = 0 factorises; positive root a = 3/5",
+     "f(x) = 9/5 ⇒ x(5x² + 7x − 9) = 0",
+     "x = 0 or x = (−7 ± √229)/10"
+    ],
+    "common_errors": [
+     "Dividing by x and losing x = 0",
+     "Keeping the negative value of a",
+     "Decimal answers instead of exact"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q02_U02_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q02b",
+     "code_result": "(i) a = 3/5; (ii) x = 0, x = (−7 ± √229)/10",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=3/5; x=0, x=(-7±√229)/10",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "vectors (3D magnitude)",
+  "method_summary": "Pythagoras in 3D.",
+  "original_answer": "√38",
+  "number_profile": {
+   "answer": "unsimplifiable surd"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new vectors",
+    "command_word": "Show that",
+    "question_text": "Relative to a fixed origin O\n\n• the point A has position vector 6i + j + 2k\n\n• the point B has position vector 3i + 2j + ak\n\nwhere a is a positive integer.\n\n(a) Show that |OA→| = √41\n\n(1)",
+    "figures": [],
+    "answer": "|OA→| = √41",
+    "mark_scheme": [
+     {
+      "mark": "B1*",
+      "criterion": "√(6² + 1² + 2²) = √41",
+      "accept": [
+       "Must see how √41 is found"
+      ]
+     }
+    ],
+    "method_steps": [
+     "|OA| = √(6² + 1² + 2²) = √41"
+    ],
+    "common_errors": [
+     "Adding the components without squaring"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q03_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q03a",
+     "code_result": "|OA→| = √41",
+     "number_profile_match": true,
+     "blind_solve_answer": "|OA|=√(36+1+4)=√41",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Show that",
+    "question_text": "Relative to a fixed origin O\n\n• the point A has position vector 2i + 7j + 3k\n\n• the point B has position vector 4i + j + ak\n\nwhere a is a positive integer.\n\n(a) Show that |OA→| = √62\n\n(1)",
+    "figures": [],
+    "answer": "|OA→| = √62",
+    "mark_scheme": [
+     {
+      "mark": "B1*",
+      "criterion": "√(2² + 7² + 3²) = √62",
+      "accept": [
+       "Must see how √62 is found"
+      ]
+     }
+    ],
+    "method_steps": [
+     "|OA| = √(2² + 7² + 3²) = √62"
+    ],
+    "common_errors": [
+     "Adding the components without squaring"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q03_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q03a",
+     "code_result": "|OA→| = √62",
+     "number_profile_match": true,
+     "blind_solve_answer": "|OA|=√(4+49+9)=√62",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Show that",
+    "question_text": "Relative to a fixed origin O\n\n• the point A has position vector 3i + 6j + k\n\n• the point B has position vector 5i + 3j + ak\n\nwhere a is a positive integer.\n\n(a) Show that |OA→| = √46\n\n(1)",
+    "figures": [],
+    "answer": "|OA→| = √46",
+    "mark_scheme": [
+     {
+      "mark": "B1*",
+      "criterion": "√(3² + 6² + 1²) = √46",
+      "accept": [
+       "Must see how √46 is found"
+      ]
+     }
+    ],
+    "method_steps": [
+     "|OA| = √(3² + 6² + 1²) = √46"
+    ],
+    "common_errors": [
+     "Adding the components without squaring"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q03_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q03a",
+     "code_result": "|OA→| = √46",
+     "number_profile_match": true,
+     "blind_solve_answer": "|OA|=√(9+36+1)=√46",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_ALG_2.5"
+  ],
+  "question_type": "vectors (magnitude inequality)",
+  "method_summary": "Form inequality, smallest integer.",
+  "original_answer": "5",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "Relative to a fixed origin O\n\n• the point A has position vector 6i + j + 2k\n\n• the point B has position vector 3i + 2j + ak\n\nwhere a is a positive integer.\n\n|OA→| = √41\n\n(b) Find the smallest value of a for which\n\n|OB→| > |OA→|\n\n(2)",
+    "figures": [],
+    "answer": "a = 6",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "|OB| = √(3² + 2² + a²) = √(13 + a²) and test a positive integer, or solve 13 + a² > 41",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "a = 6",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "13 + a² > 41",
+     "a² > 28",
+     "a = 5: 38 (not enough); a = 6: 49 > 41",
+     "a = 6"
+    ],
+    "common_errors": [
+     "Giving a non-integer value",
+     "Giving a = 5 (equality or less)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q03_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q03b",
+     "code_result": "a = 6",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=6",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "Relative to a fixed origin O\n\n• the point A has position vector 2i + 7j + 3k\n\n• the point B has position vector 4i + j + ak\n\nwhere a is a positive integer.\n\n|OA→| = √62\n\n(b) Find the smallest value of a for which\n\n|OB→| > |OA→|\n\n(2)",
+    "figures": [],
+    "answer": "a = 7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "|OB| = √(4² + 1² + a²) = √(17 + a²) and test a positive integer, or solve 17 + a² > 62",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "a = 7",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "17 + a² > 62",
+     "a² > 45",
+     "a = 6: 53 (not enough); a = 7: 66 > 62",
+     "a = 7"
+    ],
+    "common_errors": [
+     "Giving a non-integer value",
+     "Giving a = 6 (equality or less)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q03_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q03b",
+     "code_result": "a = 7",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "Relative to a fixed origin O\n\n• the point A has position vector 3i + 6j + k\n\n• the point B has position vector 5i + 3j + ak\n\nwhere a is a positive integer.\n\n|OA→| = √46\n\n(b) Find the smallest value of a for which\n\n|OB→| > |OA→|\n\n(2)",
+    "figures": [],
+    "answer": "a = 4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "|OB| = √(5² + 3² + a²) = √(34 + a²) and test a positive integer, or solve 34 + a² > 46",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "a = 4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "34 + a² > 46",
+     "a² > 12",
+     "a = 3: 43 (not enough); a = 4: 50 > 46",
+     "a = 4"
+    ],
+    "common_errors": [
+     "Giving a non-integer value",
+     "Giving a = 3 (equality or less)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q03_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q03b",
+     "code_result": "a = 4",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.2",
+   "EDX_MATH_PURE_DIFF_7.3"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_ALG_2.3"
+  ],
+  "question_type": "trig (small angle approximation)",
+  "method_summary": "cos x ≈ 1 − x²/2, 3TQ, small root.",
+  "original_answer": "−0.243",
+  "number_profile": {
+   "answer": "3 d.p. negative"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new derivative",
+    "command_word": "Use",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = f(x) where x ∈ ℝ\n\nGiven that\n\n• f′(x) = 3x + (2/3)cos x\n\n• the curve has a stationary point with x coordinate α\n\n• α is small\n\n(a) use the small angle approximation for cos x to estimate the value of α to 3 decimal places.\n\n(3)",
+    "figures": [],
+    "answer": "α = −0.217",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute cos x ≈ 1 − x²/2: 3α + (2/3)(1 − α²/2) = 0",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Form a 3TQ, eg α² − 9α − 2 = 0, and solve",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "α = −0.217 only",
+      "accept": [
+       "The other root is not small"
+      ]
+     }
+    ],
+    "method_steps": [
+     "3α + (2/3)(1 − α²/2) = 0",
+     "α² − 9α − 2 = 0",
+     "α = 9/2 − √89/2 = −0.217 (the other root is large)"
+    ],
+    "common_errors": [
+     "Using cos x ≈ 1",
+     "Keeping both roots",
+     "Using cos x ≈ 1 − x²"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q04_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q04a",
+     "code_result": "α = −0.217",
+     "number_profile_match": true,
+     "blind_solve_answer": "alpha=-0.217",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new derivative",
+    "command_word": "Use",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = f(x) where x ∈ ℝ\n\nGiven that\n\n• f′(x) = 4x + (1/3)cos x\n\n• the curve has a stationary point with x coordinate α\n\n• α is small\n\n(a) use the small angle approximation for cos x to estimate the value of α to 3 decimal places.\n\n(3)",
+    "figures": [],
+    "answer": "α = −0.083",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute cos x ≈ 1 − x²/2: 4α + (1/3)(1 − α²/2) = 0",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Form a 3TQ, eg α² − 24α − 2 = 0, and solve",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "α = −0.083 only",
+      "accept": [
+       "The other root is not small"
+      ]
+     }
+    ],
+    "method_steps": [
+     "4α + (1/3)(1 − α²/2) = 0",
+     "α² − 24α − 2 = 0",
+     "α = 12 − √146 = −0.083 (the other root is large)"
+    ],
+    "common_errors": [
+     "Using cos x ≈ 1",
+     "Keeping both roots",
+     "Using cos x ≈ 1 − x²"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q04_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q04a",
+     "code_result": "α = −0.083",
+     "number_profile_match": true,
+     "blind_solve_answer": "alpha=-0.083",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new derivative",
+    "command_word": "Use",
+    "question_text": "In this question you must show all stages of your working.\n\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = f(x) where x ∈ ℝ\n\nGiven that\n\n• f′(x) = x + (1/5)cos x\n\n• the curve has a stationary point with x coordinate α\n\n• α is small\n\n(a) use the small angle approximation for cos x to estimate the value of α to 3 decimal places.\n\n(3)",
+    "figures": [],
+    "answer": "α = −0.196",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute cos x ≈ 1 − x²/2: α + (1/5)(1 − α²/2) = 0",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Form a 3TQ, eg α² − 10α − 2 = 0, and solve",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "α = −0.196 only",
+      "accept": [
+       "The other root is not small"
+      ]
+     }
+    ],
+    "method_steps": [
+     "α + (1/5)(1 − α²/2) = 0",
+     "α² − 10α − 2 = 0",
+     "α = 5 − 3√3 = −0.196 (the other root is large)"
+    ],
+    "common_errors": [
+     "Using cos x ≈ 1",
+     "Keeping both roots",
+     "Using cos x ≈ 1 − x²"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q04_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q04a",
+     "code_result": "α = −0.196",
+     "number_profile_match": true,
+     "blind_solve_answer": "alpha=-0.196",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_DIFF_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "differentiation (tangent)",
+  "method_summary": "Gradient f′(0); y = mx + c.",
+  "original_answer": "y = (1/2)x + 3",
+  "number_profile": {
+   "answer": "fraction gradient"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new derivative and point",
+    "command_word": "Find",
+    "question_text": "The curve C has equation y = f(x) where x ∈ ℝ\n\nf′(x) = 3x + (2/3)cos x\n\nThe point P(0, −2) lies on C\n\n(b) Find the equation of the tangent to the curve at P, giving your answer in the form y = mx + c, where m and c are constants to be found.\n\n(2)",
+    "figures": [],
+    "answer": "y = (2/3)x − 2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "f′(0) = (2/3)cos 0 = 2/3 and use with (0, −2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = (2/3)x − 2",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "m = f′(0) = 0 + 2/3 × 1 = 2/3",
+     "y = (2/3)x − 2"
+    ],
+    "common_errors": [
+     "Using cos 0 = 0",
+     "Using the stationary point instead of P"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q04_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q04b",
+     "code_result": "y = (2/3)x − 2",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=(2/3)x-2",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new derivative and point",
+    "command_word": "Find",
+    "question_text": "The curve C has equation y = f(x) where x ∈ ℝ\n\nf′(x) = 4x + (1/3)cos x\n\nThe point P(0, 5) lies on C\n\n(b) Find the equation of the tangent to the curve at P, giving your answer in the form y = mx + c, where m and c are constants to be found.\n\n(2)",
+    "figures": [],
+    "answer": "y = (1/3)x + 5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "f′(0) = (1/3)cos 0 = 1/3 and use with (0, 5)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = (1/3)x + 5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "m = f′(0) = 0 + 1/3 × 1 = 1/3",
+     "y = (1/3)x + 5"
+    ],
+    "common_errors": [
+     "Using cos 0 = 0",
+     "Using the stationary point instead of P"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q04_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q04b",
+     "code_result": "y = (1/3)x + 5",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=(1/3)x+5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new derivative and point",
+    "command_word": "Find",
+    "question_text": "The curve C has equation y = f(x) where x ∈ ℝ\n\nf′(x) = x + (1/5)cos x\n\nThe point P(0, 4) lies on C\n\n(b) Find the equation of the tangent to the curve at P, giving your answer in the form y = mx + c, where m and c are constants to be found.\n\n(2)",
+    "figures": [],
+    "answer": "y = (1/5)x + 4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "f′(0) = (1/5)cos 0 = 1/5 and use with (0, 4)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = (1/5)x + 4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "m = f′(0) = 0 + 1/5 × 1 = 1/5",
+     "y = (1/5)x + 4"
+    ],
+    "common_errors": [
+     "Using cos 0 = 0",
+     "Using the stationary point instead of P"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q04_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q04b",
+     "code_result": "y = (1/5)x + 4",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=(1/5)x+4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_NUM_9.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "numerical methods (trapezium rule)",
+  "method_summary": "Trapezium rule with unknown ordinates.",
+  "original_answer": "a + 2b = 51",
+  "number_profile": {
+   "givens": "1 d.p. y values, 2 d.p. area",
+   "answer": "linear equation"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new table",
+    "command_word": "Show that",
+    "question_text": "A continuous curve has equation y = f(x).\n\nThe table shows corresponding values of x and y for this curve, where a and b are constants.\n\nx: 1 | 1.2 | 1.4 | 1.6 | 1.8 | 2\ny: a | 12.4 | b | 17.6 | 16.1 | 11.3\n\nThe trapezium rule is used, with all the y values in the table, to find an approximate area under the curve between x = 1 and x = 2\n\nGiven that this area is 14.15\n\n(a) show that a + 2b = 38\n\n(3)",
+    "figures": [],
+    "answer": "a + 2b = 38",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "h = 0.2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "½ × 0.2 × {a + 11.3 + 2(12.4 + b + 17.6 + 16.1)} = 14.15",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a + 2b = 38 from correct working",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "h = 0.2",
+     "0.1(a + 11.3 + 2b + 92.2) = 14.15",
+     "a + 2b + 103.5 = 141.5",
+     "a + 2b = 38"
+    ],
+    "common_errors": [
+     "Using h = 1/6 (counting ordinates not strips)",
+     "Doubling the end ordinates"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q05_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q05a",
+     "code_result": "a + 2b = 38",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Show that",
+    "question_text": "A continuous curve has equation y = f(x).\n\nThe table shows corresponding values of x and y for this curve, where a and b are constants.\n\nx: 0 | 0.4 | 0.8 | 1.2 | 1.6 | 2\ny: a | 9.6 | b | 5.8 | 6.4 | 8.2\n\nThe trapezium rule is used, with all the y values in the table, to find an approximate area under the curve between x = 0 and x = 2\n\nGiven that this area is 15.56\n\n(a) show that a + 2b = 26\n\n(3)",
+    "figures": [],
+    "answer": "a + 2b = 26",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "h = 0.4",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "½ × 0.4 × {a + 8.2 + 2(9.6 + b + 5.8 + 6.4)} = 15.56",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a + 2b = 26 from correct working",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "h = 0.4",
+     "0.2(a + 8.2 + 2b + 43.6) = 15.56",
+     "a + 2b + 51.8 = 77.8",
+     "a + 2b = 26"
+    ],
+    "common_errors": [
+     "Using h = 1/6 (counting ordinates not strips)",
+     "Doubling the end ordinates"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q05_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q05a",
+     "code_result": "a + 2b = 26",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Show that",
+    "question_text": "A continuous curve has equation y = f(x).\n\nThe table shows corresponding values of x and y for this curve, where a and b are constants.\n\nx: 2 | 2.2 | 2.4 | 2.6 | 2.8 | 3\ny: a | 7.5 | b | 14.2 | 12.9 | 9.6\n\nThe trapezium rule is used, with all the y values in the table, to find an approximate area under the curve between x = 2 and x = 3\n\nGiven that this area is 10.88\n\n(a) show that a + 2b = 30\n\n(3)",
+    "figures": [],
+    "answer": "a + 2b = 30",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "h = 0.2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "½ × 0.2 × {a + 9.6 + 2(7.5 + b + 14.2 + 12.9)} = 10.88",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a + 2b = 30 from correct working",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "h = 0.2",
+     "0.1(a + 9.6 + 2b + 69.2) = 10.88",
+     "a + 2b + 78.8 = 108.8",
+     "a + 2b = 30"
+    ],
+    "common_errors": [
+     "Using h = 1/6 (counting ordinates not strips)",
+     "Doubling the end ordinates"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q05_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q05a",
+     "code_result": "a + 2b = 30",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (simultaneous equations)",
+  "method_summary": "Sum gives a + b; solve.",
+  "original_answer": "a = 5, b = 23",
+  "number_profile": {
+   "answer": "integers"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A continuous curve has equation y = f(x).\n\nThe table shows corresponding values of x and y for this curve, where a and b are constants.\n\nx: 1 | 1.2 | 1.4 | 1.6 | 1.8 | 2\ny: a | 12.4 | b | 17.6 | 16.1 | 11.3\n\nThe trapezium rule gives a + 2b = 38\n\nGiven also that the sum of all the y values in the table is 80.4\n\n(b) find the value of a and the value of b\n\n(3)",
+    "figures": [],
+    "answer": "a = 8, b = 15",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "a + 12.4 + b + 17.6 + 16.1 + 11.3 = 80.4 ⇒ a + b = 23, and solve with a + 2b = 38",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 8 or b = 15",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 8 and b = 15",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a + b = 80.4 − 57.4 = 23",
+     "Subtract from a + 2b = 38: b = 15",
+     "a = 8"
+    ],
+    "common_errors": [
+     "Arithmetic slips with the decimals",
+     "Solving the simultaneous equations the wrong way round"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q05_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q05b",
+     "code_result": "a = 8, b = 15",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=8, b=15",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A continuous curve has equation y = f(x).\n\nThe table shows corresponding values of x and y for this curve, where a and b are constants.\n\nx: 0 | 0.4 | 0.8 | 1.2 | 1.6 | 2\ny: a | 9.6 | b | 5.8 | 6.4 | 8.2\n\nThe trapezium rule gives a + 2b = 26\n\nGiven also that the sum of all the y values in the table is 49\n\n(b) find the value of a and the value of b\n\n(3)",
+    "figures": [],
+    "answer": "a = 12, b = 7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "a + 9.6 + b + 5.8 + 6.4 + 8.2 = 49 ⇒ a + b = 19, and solve with a + 2b = 26",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 12 or b = 7",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 12 and b = 7",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a + b = 49 − 30 = 19",
+     "Subtract from a + 2b = 26: b = 7",
+     "a = 12"
+    ],
+    "common_errors": [
+     "Arithmetic slips with the decimals",
+     "Solving the simultaneous equations the wrong way round"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q05_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q05b",
+     "code_result": "a = 12, b = 7",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=12, b=7",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A continuous curve has equation y = f(x).\n\nThe table shows corresponding values of x and y for this curve, where a and b are constants.\n\nx: 2 | 2.2 | 2.4 | 2.6 | 2.8 | 3\ny: a | 7.5 | b | 14.2 | 12.9 | 9.6\n\nThe trapezium rule gives a + 2b = 30\n\nGiven also that the sum of all the y values in the table is 61.2\n\n(b) find the value of a and the value of b\n\n(3)",
+    "figures": [],
+    "answer": "a = 4, b = 13",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "a + 7.5 + b + 14.2 + 12.9 + 9.6 = 61.2 ⇒ a + b = 17, and solve with a + 2b = 30",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 4 or b = 13",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 4 and b = 13",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a + b = 61.2 − 44.2 = 17",
+     "Subtract from a + 2b = 30: b = 13",
+     "a = 4"
+    ],
+    "common_errors": [
+     "Arithmetic slips with the decimals",
+     "Solving the simultaneous equations the wrong way round"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q05_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q05b",
+     "code_result": "a = 4, b = 13",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=4, b=13",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "logarithms (power law)",
+  "method_summary": "Root as a power.",
+  "original_answer": "(1/2)a",
+  "number_profile": {
+   "answer": "fraction × a"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new base and root",
+    "command_word": "Express",
+    "question_text": "a = log3 x    b = log3(x + 9)\n\nExpress in terms of a and/or b\n\n(a) log3 ∛x\n\n(1)",
+    "figures": [],
+    "answer": "(1/3)a",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(1/3)a oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "log3 ∛x = 1/3 log3 x = (1/3)a"
+    ],
+    "common_errors": [
+     "Writing √a",
+     "Sign error for a reciprocal"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06a",
+     "code_result": "(1/3)a",
+     "number_profile_match": true,
+     "blind_solve_answer": "a/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base and root",
+    "command_word": "Express",
+    "question_text": "a = log5 x    b = log5(x + 25)\n\nExpress in terms of a and/or b\n\n(a) log5 1/√x\n\n(1)",
+    "figures": [],
+    "answer": "−(1/2)a",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "−(1/2)a oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "log5 1/√x = −1/2 log5 x = −(1/2)a"
+    ],
+    "common_errors": [
+     "Writing √a",
+     "Sign error for a reciprocal"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06a",
+     "code_result": "−(1/2)a",
+     "number_profile_match": true,
+     "blind_solve_answer": "-a/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base and root",
+    "command_word": "Express",
+    "question_text": "a = log2 x    b = log2(x + 4)\n\nExpress in terms of a and/or b\n\n(a) log2 ⁴√x\n\n(1)",
+    "figures": [],
+    "answer": "(1/4)a",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(1/4)a oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "log2 ⁴√x = 1/4 log2 x = (1/4)a"
+    ],
+    "common_errors": [
+     "Writing √a",
+     "Sign error for a reciprocal"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06a",
+     "code_result": "(1/4)a",
+     "number_profile_match": true,
+     "blind_solve_answer": "a/4",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q06_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "logarithms (product law)",
+  "method_summary": "Factorise, addition law.",
+  "original_answer": "a + b",
+  "number_profile": {
+   "answer": "a + b form"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new expression",
+    "command_word": "Express",
+    "question_text": "a = log3 x    b = log3(x + 9)\n\nExpress in terms of a and/or b\n\n(b) log3(x³ + 9x²)\n\n(2)",
+    "figures": [],
+    "answer": "2a + b",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Factorise: log3 x²(x + 9) and use the addition law",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2a + b",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x³ + 9x² = x²(x + 9)",
+     "log3 x²(x + 9) = 2 log3 x + log3(x + 9)",
+     "2a + b"
+    ],
+    "common_errors": [
+     "log(A × B) = log A × log B",
+     "Not factorising first"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06b",
+     "code_result": "2a + b",
+     "number_profile_match": true,
+     "blind_solve_answer": "2a+b",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new expression",
+    "command_word": "Express",
+    "question_text": "a = log5 x    b = log5(x + 25)\n\nExpress in terms of a and/or b\n\n(b) log5(x⁴ + 25x³)\n\n(2)",
+    "figures": [],
+    "answer": "3a + b",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Factorise: log5 x³(x + 25) and use the addition law",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "3a + b",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x⁴ + 25x³ = x³(x + 25)",
+     "log5 x³(x + 25) = 3 log5 x + log5(x + 25)",
+     "3a + b"
+    ],
+    "common_errors": [
+     "log(A × B) = log A × log B",
+     "Not factorising first"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06b",
+     "code_result": "3a + b",
+     "number_profile_match": true,
+     "blind_solve_answer": "3a+b",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new expression",
+    "command_word": "Express",
+    "question_text": "a = log2 x    b = log2(x + 4)\n\nExpress in terms of a and/or b\n\n(b) log2(4x² + 16x)\n\n(2)",
+    "figures": [],
+    "answer": "2 + a + b",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Factorise: log2 4x(x + 4) and use the addition law",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2 + a + b",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "4x² + 16x = 4x(x + 4)",
+     "log2 4x(x + 4) = log2 4 + log2 x + log2(x + 4)",
+     "2 + a + b"
+    ],
+    "common_errors": [
+     "log(A × B) = log A × log B",
+     "Not factorising first"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06b",
+     "code_result": "2 + a + b",
+     "number_profile_match": true,
+     "blind_solve_answer": "2+a+b",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q06_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "logarithms (single fraction)",
+  "method_summary": "Single fraction, then laws.",
+  "original_answer": "3 + b − a",
+  "number_profile": {
+   "answer": "n + b − a"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new base and constant",
+    "command_word": "Express",
+    "question_text": "a = log3 x    b = log3(x + 9)\n\nExpress in terms of a and/or b\n\n(c) log3(9 + 81/x)\n\nGive your answer in simplest form.\n\n(3)",
+    "figures": [],
+    "answer": "2 + b − a",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Single fraction: 9(x + 9)/x",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Laws of logs with log3 9 = 2: 2 + log3(x + 9) − log3 x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2 + b − a",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "9 + 81/x = 9(x + 9)/x",
+     "log3 9 + log3(x + 9) − log3 x",
+     "2 + b − a"
+    ],
+    "common_errors": [
+     "Splitting log of a sum into a sum of logs",
+     "Writing log3 9 ≠ 2"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U03_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06c",
+     "code_result": "2 + b − a",
+     "number_profile_match": true,
+     "blind_solve_answer": "2+b-a",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base and constant",
+    "command_word": "Express",
+    "question_text": "a = log5 x    b = log5(x + 25)\n\nExpress in terms of a and/or b\n\n(c) log5(5 + 125/x)\n\nGive your answer in simplest form.\n\n(3)",
+    "figures": [],
+    "answer": "1 + b − a",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Single fraction: 5(x + 25)/x",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Laws of logs with log5 5 = 1: 1 + log5(x + 25) − log5 x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "1 + b − a",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "5 + 125/x = 5(x + 25)/x",
+     "log5 5 + log5(x + 25) − log5 x",
+     "1 + b − a"
+    ],
+    "common_errors": [
+     "Splitting log of a sum into a sum of logs",
+     "Writing log5 5 ≠ 1"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U03_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06c",
+     "code_result": "1 + b − a",
+     "number_profile_match": true,
+     "blind_solve_answer": "1+b-a",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base and constant",
+    "command_word": "Express",
+    "question_text": "a = log2 x    b = log2(x + 4)\n\nExpress in terms of a and/or b\n\n(c) log2(16 + 64/x)\n\nGive your answer in simplest form.\n\n(3)",
+    "figures": [],
+    "answer": "4 + b − a",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Single fraction: 16(x + 4)/x",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Laws of logs with log2 16 = 4: 4 + log2(x + 4) − log2 x",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "4 + b − a",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "16 + 64/x = 16(x + 4)/x",
+     "log2 16 + log2(x + 4) − log2 x",
+     "4 + b − a"
+    ],
+    "common_errors": [
+     "Splitting log of a sum into a sum of logs",
+     "Writing log2 16 ≠ 4"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q06_U03_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q06c",
+     "code_result": "4 + b − a",
+     "number_profile_match": true,
+     "blind_solve_answer": "4+b-a",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q07_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "functions (range)",
+  "method_summary": "√ ≥ 0 shifted.",
+  "original_answer": "f(x) > 3",
+  "number_profile": {
+   "answer": "inequality"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": "State",
+    "question_text": "The function f is defined by\n\nf(x) = 2 + √(x − 5)    x ∈ ℝ, x > 5\n\n(a) State the range of f\n\n(1)",
+    "figures": [],
+    "answer": "f(x) > 2",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "f(x) > 2 oe",
+      "accept": [
+       "Accept f > 2"
+      ]
+     }
+    ],
+    "method_steps": [
+     "√(x − 5) > 0 for x > 5",
+     "so f(x) > 2"
+    ],
+    "common_errors": [
+     "Using ≥",
+     "Giving the domain"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07a",
+     "code_result": "f(x) > 2",
+     "number_profile_match": true,
+     "blind_solve_answer": "f(x)>2",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "State",
+    "question_text": "The function f is defined by\n\nf(x) = 4 + √(x − 1)    x ∈ ℝ, x > 1\n\n(a) State the range of f\n\n(1)",
+    "figures": [],
+    "answer": "f(x) > 4",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "f(x) > 4 oe",
+      "accept": [
+       "Accept f > 4"
+      ]
+     }
+    ],
+    "method_steps": [
+     "√(x − 1) > 0 for x > 1",
+     "so f(x) > 4"
+    ],
+    "common_errors": [
+     "Using ≥",
+     "Giving the domain"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07a",
+     "code_result": "f(x) > 4",
+     "number_profile_match": true,
+     "blind_solve_answer": "f(x)>4",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "State",
+    "question_text": "The function f is defined by\n\nf(x) = 5 + √(x − 3)    x ∈ ℝ, x > 3\n\n(a) State the range of f\n\n(1)",
+    "figures": [],
+    "answer": "f(x) > 5",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "f(x) > 5 oe",
+      "accept": [
+       "Accept f > 5"
+      ]
+     }
+    ],
+    "method_steps": [
+     "√(x − 3) > 0 for x > 3",
+     "so f(x) > 5"
+    ],
+    "common_errors": [
+     "Using ≥",
+     "Giving the domain"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07a",
+     "code_result": "f(x) > 5",
+     "number_profile_match": true,
+     "blind_solve_answer": "f(x)>5",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q07_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "functions (inverse)",
+  "method_summary": "Swap and rearrange; domain = range of f.",
+  "original_answer": "(x − 3)² + 2, x > 3",
+  "number_profile": {
+   "answer": "inverse with domain"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 2 + √(x − 5)    x ∈ ℝ, x > 5\n\n(b) Find f⁻¹\n\n(3)",
+    "figures": [],
+    "answer": "f⁻¹(x) = (x − 2)² + 5, x > 2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "y = 2 + √(x − 5) ⇒ x = (y − 2)² + 5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "f⁻¹(x) = (x − 2)² + 5",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "x > 2",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "√(x − 5) = y − 2",
+     "x = (y − 2)² + 5",
+     "f⁻¹(x) = (x − 2)² + 5, domain x > 2 (range of f)"
+    ],
+    "common_errors": [
+     "Forgetting the domain",
+     "Writing (x − 2²) + 5"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07b",
+     "code_result": "f⁻¹(x) = (x − 2)² + 5, x > 2",
+     "number_profile_match": true,
+     "blind_solve_answer": "f^-1(x)=(x-2)^2+5, x>2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 4 + √(x − 1)    x ∈ ℝ, x > 1\n\n(b) Find f⁻¹\n\n(3)",
+    "figures": [],
+    "answer": "f⁻¹(x) = (x − 4)² + 1, x > 4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "y = 4 + √(x − 1) ⇒ x = (y − 4)² + 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "f⁻¹(x) = (x − 4)² + 1",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "x > 4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "√(x − 1) = y − 4",
+     "x = (y − 4)² + 1",
+     "f⁻¹(x) = (x − 4)² + 1, domain x > 4 (range of f)"
+    ],
+    "common_errors": [
+     "Forgetting the domain",
+     "Writing (x − 4²) + 1"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07b",
+     "code_result": "f⁻¹(x) = (x − 4)² + 1, x > 4",
+     "number_profile_match": true,
+     "blind_solve_answer": "f^-1(x)=(x-4)^2+1, x>4",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 5 + √(x − 3)    x ∈ ℝ, x > 3\n\n(b) Find f⁻¹\n\n(3)",
+    "figures": [],
+    "answer": "f⁻¹(x) = (x − 5)² + 3, x > 5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "y = 5 + √(x − 3) ⇒ x = (y − 5)² + 3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "f⁻¹(x) = (x − 5)² + 3",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "x > 5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "√(x − 3) = y − 5",
+     "x = (y − 5)² + 3",
+     "f⁻¹(x) = (x − 5)² + 3, domain x > 5 (range of f)"
+    ],
+    "common_errors": [
+     "Forgetting the domain",
+     "Writing (x − 5²) + 3"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07b",
+     "code_result": "f⁻¹(x) = (x − 5)² + 3, x > 5",
+     "number_profile_match": true,
+     "blind_solve_answer": "f^-1(x)=(x-5)^2+3, x>5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q07_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "functions (composite)",
+  "method_summary": "Inner function first.",
+  "original_answer": "15/2",
+  "number_profile": {
+   "answer": "fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new functions",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 2 + √(x − 5)    x ∈ ℝ, x > 5\n\nThe function g is defined by\n\ng(x) = 8/(x − 2)    x ∈ ℝ, x ≠ 2\n\n(c) Find gf(14)\n\n(2)",
+    "figures": [],
+    "answer": "8/3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "f(14) = 2 + √9 = 5, then g(5)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "8/3 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(14) = 5",
+     "g(5) = 8/(5 − 2) = 8/3"
+    ],
+    "common_errors": [
+     "Working out fg instead of gf"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07c",
+     "code_result": "8/3",
+     "number_profile_match": true,
+     "blind_solve_answer": "8/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new functions",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 4 + √(x − 1)    x ∈ ℝ, x > 1\n\nThe function g is defined by\n\ng(x) = 12/(x − 4)    x ∈ ℝ, x ≠ 4\n\n(c) Find gf(26)\n\n(2)",
+    "figures": [],
+    "answer": "12/5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "f(26) = 4 + √25 = 9, then g(9)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "12/5 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(26) = 9",
+     "g(9) = 12/(9 − 4) = 12/5"
+    ],
+    "common_errors": [
+     "Working out fg instead of gf"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07c",
+     "code_result": "12/5",
+     "number_profile_match": true,
+     "blind_solve_answer": "12/5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new functions",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 5 + √(x − 3)    x ∈ ℝ, x > 3\n\nThe function g is defined by\n\ng(x) = 20/(x − 5)    x ∈ ℝ, x ≠ 5\n\n(c) Find gf(12)\n\n(2)",
+    "figures": [],
+    "answer": "20/3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "f(12) = 5 + √9 = 8, then g(8)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "20/3 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f(12) = 8",
+     "g(8) = 20/(8 − 5) = 20/3"
+    ],
+    "common_errors": [
+     "Working out fg instead of gf"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07c",
+     "code_result": "20/3",
+     "number_profile_match": true,
+     "blind_solve_answer": "20/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q07_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.8"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_ALG_2.3"
+  ],
+  "question_type": "functions (equation)",
+  "method_summary": "Difference of two squares; reject negative.",
+  "original_answer": "2√6",
+  "number_profile": {
+   "answer": "simplified surd"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new functions",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 2 + √(x − 5)    x ∈ ℝ, x > 5\n\nThe function g is defined by\n\ng(x) = 8/(x − 2)    x ∈ ℝ, x ≠ 2\n\n(d) Find the exact value of the constant a for which\n\nf(a² + 5) = g(a)\n\n(2)",
+    "figures": [],
+    "answer": "a = 2√3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "2 + √(a²) = 8/(a − 2) ⇒ (a + 2)(a − 2) = 8, a quadratic in a",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 2√3 only",
+      "accept": [
+       "Reject the negative root"
+      ]
+     }
+    ],
+    "method_steps": [
+     "f(a² + 5) = 2 + a (a > 0)",
+     "(2 + a)(a − 2) = 8",
+     "a² = 12",
+     "a = 2√3"
+    ],
+    "common_errors": [
+     "Keeping the negative root",
+     "Writing √(a² + 5)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U04_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07d",
+     "code_result": "a = 2√3",
+     "number_profile_match": true,
+     "blind_solve_answer": "a = 2√3",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new functions",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 4 + √(x − 1)    x ∈ ℝ, x > 1\n\nThe function g is defined by\n\ng(x) = 12/(x − 4)    x ∈ ℝ, x ≠ 4\n\n(d) Find the exact value of the constant a for which\n\nf(a² + 1) = g(a)\n\n(2)",
+    "figures": [],
+    "answer": "a = 2√7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "4 + √(a²) = 12/(a − 4) ⇒ (a + 4)(a − 4) = 12, a quadratic in a",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 2√7 only",
+      "accept": [
+       "Reject the negative root"
+      ]
+     }
+    ],
+    "method_steps": [
+     "f(a² + 1) = 4 + a (a > 0)",
+     "(4 + a)(a − 4) = 12",
+     "a² = 28",
+     "a = 2√7"
+    ],
+    "common_errors": [
+     "Keeping the negative root",
+     "Writing √(a² + 1)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U04_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07d",
+     "code_result": "a = 2√7",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=2√7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new functions",
+    "command_word": "Find",
+    "question_text": "The function f is defined by\n\nf(x) = 5 + √(x − 3)    x ∈ ℝ, x > 3\n\nThe function g is defined by\n\ng(x) = 20/(x − 5)    x ∈ ℝ, x ≠ 5\n\n(d) Find the exact value of the constant a for which\n\nf(a² + 3) = g(a)\n\n(2)",
+    "figures": [],
+    "answer": "a = 3√5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "5 + √(a²) = 20/(a − 5) ⇒ (a + 5)(a − 5) = 20, a quadratic in a",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 3√5 only",
+      "accept": [
+       "Reject the negative root"
+      ]
+     }
+    ],
+    "method_steps": [
+     "f(a² + 3) = 5 + a (a > 0)",
+     "(5 + a)(a − 5) = 20",
+     "a² = 45",
+     "a = 3√5"
+    ],
+    "common_errors": [
+     "Keeping the negative root",
+     "Writing √(a² + 3)"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q07_U04_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q07d",
+     "code_result": "a = 3√5",
+     "number_profile_match": true,
+     "blind_solve_answer": "a = 3√5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q08_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "radians (arc length)",
+  "method_summary": "l = rθ.",
+  "original_answer": "12",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new angle and arc",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.2 radians\n\n• arc length CDE = 22 m\n\n• AOG is a straight line of length 12 m\n\n(a) Show that OC = 10 m.\n\n(2)",
+    "figures": [],
+    "answer": "OC = 10 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "OC × 2.2 = 22",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "OC = 10 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "l = rθ ⇒ r = 22/2.2 = 10"
+    ],
+    "common_errors": [
+     "Using degrees",
+     "Using area formula"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08a",
+     "code_result": "OC = 10 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "OC=10",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new angle and arc",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.4 radians\n\n• arc length CDE = 33.6 m\n\n• AOG is a straight line of length 18 m\n\n(a) Show that OC = 14 m.\n\n(2)",
+    "figures": [],
+    "answer": "OC = 14 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "OC × 2.4 = 33.6",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "OC = 14 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "l = rθ ⇒ r = 33.6/2.4 = 14"
+    ],
+    "common_errors": [
+     "Using degrees",
+     "Using area formula"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08a",
+     "code_result": "OC = 14 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "OC=14",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new angle and arc",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.5 radians\n\n• arc length CDE = 20 m\n\n• AOG is a straight line of length 10 m\n\n(a) Show that OC = 8 m.\n\n(2)",
+    "figures": [],
+    "answer": "OC = 8 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "OC × 2.5 = 20",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "OC = 8 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "l = rθ ⇒ r = 20/2.5 = 8"
+    ],
+    "common_errors": [
+     "Using degrees",
+     "Using area formula"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08a",
+     "code_result": "OC = 8 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "OC=8",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q08_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "radians (angles on a line)",
+  "method_summary": "(π − θ)/2.",
+  "original_answer": "0.421",
+  "number_profile": {
+   "answer": "3 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.2 radians\n\n• arc length CDE = 22 m\n\n• AOG is a straight line of length 12 m\n\n(b) Show that the size of angle AOB is 0.471 radians correct to 3 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "angle AOB = 0.471 rad",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "2 × AOB = π − 2.2",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "AOB = (π − 2.2)/2 = 0.4708… = 0.471",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Angles on a straight line: 2∠AOB + 2.2 = π",
+     "∠AOB = 0.47080 = 0.471"
+    ],
+    "common_errors": [
+     "Using 180 instead of π",
+     "Forgetting to halve"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08b",
+     "code_result": "angle AOB = 0.471 rad",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.471",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.4 radians\n\n• arc length CDE = 33.6 m\n\n• AOG is a straight line of length 18 m\n\n(b) Show that the size of angle AOB is 0.371 radians correct to 3 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "angle AOB = 0.371 rad",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "2 × AOB = π − 2.4",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "AOB = (π − 2.4)/2 = 0.3708… = 0.371",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Angles on a straight line: 2∠AOB + 2.4 = π",
+     "∠AOB = 0.37080 = 0.371"
+    ],
+    "common_errors": [
+     "Using 180 instead of π",
+     "Forgetting to halve"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08b",
+     "code_result": "angle AOB = 0.371 rad",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.371",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.5 radians\n\n• arc length CDE = 20 m\n\n• AOG is a straight line of length 10 m\n\n(b) Show that the size of angle AOB is 0.321 radians correct to 3 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "angle AOB = 0.321 rad",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "2 × AOB = π − 2.5",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "AOB = (π − 2.5)/2 = 0.3208… = 0.321",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Angles on a straight line: 2∠AOB + 2.5 = π",
+     "∠AOB = 0.32080 = 0.321"
+    ],
+    "common_errors": [
+     "Using 180 instead of π",
+     "Forgetting to halve"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08b",
+     "code_result": "angle AOB = 0.321 rad",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.321",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q08_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "radians (sector + triangle area)",
+  "method_summary": "Sector ½r²θ + 2 × ½ab sin C.",
+  "original_answer": "214",
+  "number_profile": {
+   "answer": "nearest integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new stage",
+    "command_word": "Find",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.2 radians\n\n• arc length CDE = 22 m\n\n• AOG is a straight line of length 12 m\n\nOC = 10 m and angle AOB = 0.471 radians to 3 decimal places.\n\nGiven that the total length of the front of the stage, BCDEF, is 29 m,\n\n(c) find the total area of the stage, giving your answer to the nearest square metre.\n\n(6)",
+    "figures": [],
+    "answer": "147 m²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sector area = ½ × 10² × 2.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "= 110 (m²)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "OB = 10 + (29 − 22)/2 = 13.5 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Triangle area = ½ × 13.5 × 6 × sin 0.471 (= 18.4)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Total = 110 + 2 × 18.4",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 147 (m²)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sector = 110",
+     "BC = (29 − 22)/2 = 3.5, OB = 13.5",
+     "OA = 6",
+     "Each triangle = ½ × 13.5 × 6 × sin 0.471 = 18.37",
+     "Total = 146.74 ≈ 147"
+    ],
+    "common_errors": [
+     "Using OB = OC",
+     "Only one triangle",
+     "Calculator in degrees"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U03_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08c",
+     "code_result": "147 m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "147 m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": "blind checker: Figure not given; assumed B lies on line OC produced"
+    }
+   },
+   {
+    "variation": "new stage",
+    "command_word": "Find",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.4 radians\n\n• arc length CDE = 33.6 m\n\n• AOG is a straight line of length 18 m\n\nOC = 14 m and angle AOB = 0.371 radians to 3 decimal places.\n\nGiven that the total length of the front of the stage, BCDEF, is 40 m,\n\n(c) find the total area of the stage, giving your answer to the nearest square metre.\n\n(6)",
+    "figures": [],
+    "answer": "291 m²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sector area = ½ × 14² × 2.4",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "= 235.2 (m²)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "OB = 14 + (40 − 33.6)/2 = 17.2 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Triangle area = ½ × 17.2 × 9 × sin 0.371 (= 28.0)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Total = 235.2 + 2 × 28.0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 291 (m²)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sector = 235.2",
+     "BC = (40 − 33.6)/2 = 3.2, OB = 17.2",
+     "OA = 9",
+     "Each triangle = ½ × 17.2 × 9 × sin 0.371 = 28.05",
+     "Total = 291.29 ≈ 291"
+    ],
+    "common_errors": [
+     "Using OB = OC",
+     "Only one triangle",
+     "Calculator in degrees"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U03_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08c",
+     "code_result": "291 m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "291 m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": "blind checker: Figure not given; assumed B on OC produced"
+    }
+   },
+   {
+    "variation": "new stage",
+    "command_word": "Find",
+    "question_text": "[Figure 1: plan view of a stage. Back of stage AOG is a straight line with O its midpoint; triangles ABO and GFO either side of a sector OCDEO (centre O); B, C, D, E, F form the front of the stage; OCB and OEF are straight lines, so B lies on OC produced and F lies on OE produced.]\n\nFigure 1 shows the plan view of a stage.\n\nThe plan view shows two congruent triangles ABO and GFO joined to a sector OCDEO of a circle, centre O, where\n\n• angle COE = 2.5 radians\n\n• arc length CDE = 20 m\n\n• AOG is a straight line of length 10 m\n\nOC = 8 m and angle AOB = 0.321 radians to 3 decimal places.\n\nGiven that the total length of the front of the stage, BCDEF, is 25 m,\n\n(c) find the total area of the stage, giving your answer to the nearest square metre.\n\n(6)",
+    "figures": [],
+    "answer": "97 m²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sector area = ½ × 8² × 2.5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "= 80 (m²)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "OB = 8 + (25 − 20)/2 = 10.5 m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Triangle area = ½ × 10.5 × 5 × sin 0.321 (= 8.3)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Total = 80 + 2 × 8.3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 97 (m²)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Sector = 80",
+     "BC = (25 − 20)/2 = 2.5, OB = 10.5",
+     "OA = 5",
+     "Each triangle = ½ × 10.5 × 5 × sin 0.321 = 8.28",
+     "Total = 96.55 ≈ 97"
+    ],
+    "common_errors": [
+     "Using OB = OC",
+     "Only one triangle",
+     "Calculator in degrees"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q08_U03_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q08c",
+     "code_result": "97 m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "97 m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": "blind checker: Figure not given; assumed B on OC produced"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q09_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_SEQ_4.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "sequences (geometric: form equation)",
+  "method_summary": "Common ratio equal.",
+  "original_answer": "3k² − 62k + 40 = 0",
+  "number_profile": {
+   "answer": "quadratic in k"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new terms",
+    "command_word": "Show that",
+    "question_text": "The first three terms of a geometric sequence are\n\n2k + 1    6 − 2k    k + 12\n\nwhere k is a constant.\n\n(a) Show that k satisfies the equation\n\n2k² − 49k + 24 = 0\n\n(2)",
+    "figures": [],
+    "answer": "2k² − 49k + 24 = 0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(6 − 2k)/(2k + 1) = (k + 12)/(6 − 2k) or (6 − 2k)² = (2k + 1)(k + 12)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "2k² − 49k + 24 = 0",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(6 − 2k)² = (2k + 1)(k + 12)",
+     "Expand and collect: 2k² − 49k + 24 = 0"
+    ],
+    "common_errors": [
+     "Using a common difference",
+     "Expansion sign errors"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q09_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q09a",
+     "code_result": "2k² − 49k + 24 = 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": "Show that",
+    "question_text": "The first three terms of a geometric sequence are\n\n2k + 5    10 − 2k    k + 13\n\nwhere k is a constant.\n\n(a) Show that k satisfies the equation\n\n2k² − 71k + 35 = 0\n\n(2)",
+    "figures": [],
+    "answer": "2k² − 71k + 35 = 0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(10 − 2k)/(2k + 5) = (k + 13)/(10 − 2k) or (10 − 2k)² = (2k + 5)(k + 13)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "2k² − 71k + 35 = 0",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(10 − 2k)² = (2k + 5)(k + 13)",
+     "Expand and collect: 2k² − 71k + 35 = 0"
+    ],
+    "common_errors": [
+     "Using a common difference",
+     "Expansion sign errors"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q09_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q09a",
+     "code_result": "2k² − 71k + 35 = 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": "Show that",
+    "question_text": "The first three terms of a geometric sequence are\n\n2k + 7    11 − 2k    k + 12\n\nwhere k is a constant.\n\n(a) Show that k satisfies the equation\n\n2k² − 75k + 37 = 0\n\n(2)",
+    "figures": [],
+    "answer": "2k² − 75k + 37 = 0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(11 − 2k)/(2k + 7) = (k + 12)/(11 − 2k) or (11 − 2k)² = (2k + 7)(k + 12)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "2k² − 75k + 37 = 0",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(11 − 2k)² = (2k + 7)(k + 12)",
+     "Expand and collect: 2k² − 75k + 37 = 0"
+    ],
+    "common_errors": [
+     "Using a common difference",
+     "Expansion sign errors"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q09_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q09a",
+     "code_result": "2k² − 75k + 37 = 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q09_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_SEQ_4.5"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_ALG_2.3"
+  ],
+  "question_type": "sequences (geometric: convergence, S∞)",
+  "method_summary": "|r| < 1; a/(1 − r).",
+  "original_answer": "k = 20, S∞ = 256/7",
+  "number_profile": {
+   "answer": "integer k; fraction S∞"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new terms",
+    "command_word": "Find",
+    "question_text": "The first three terms of a geometric sequence are\n\n2k + 1    6 − 2k    k + 12\n\nwhere k is a constant and k satisfies 2k² − 49k + 24 = 0\n\nGiven that the sequence converges,\n\n(b) (i) find the value of k, giving a reason for your answer,\n\n(ii) find the value of S∞\n\n(5)",
+    "figures": [],
+    "answer": "(i) k = 24 (k = 1/2 gives r = 5/2, |r| > 1); (ii) S∞ = 49/(1 − (−6/7)) = 343/13",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Solve: k = 1/2 or k = 24",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Find r for at least one value",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = 24 with reason: r = −6/7, |r| < 1 (k = 1/2 gives r = 5/2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "S∞ = a/(1 − r) with their a and r, |r| < 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "S∞ = 343/13",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "k = 1/2: r = 5/2 (diverges)",
+     "k = 24: terms 49, −42, 36; r = −6/7",
+     "S∞ = 49/(1 + 6/7) = 343/13"
+    ],
+    "common_errors": [
+     "Choosing the k with |r| > 1",
+     "Sign error in 1 − r with negative r"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q09_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q09b",
+     "code_result": "(i) k = 24 (k = 1/2 gives r = 5/2, |r| > 1); (ii) S∞ = 49/(1 − (−6/7)) = 343/13",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=24 (k=1/2 gives r=2.5, |r|>1 diverges; k=24 r=-6/7); S∞=343/13",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": "Find",
+    "question_text": "The first three terms of a geometric sequence are\n\n2k + 5    10 − 2k    k + 13\n\nwhere k is a constant and k satisfies 2k² − 71k + 35 = 0\n\nGiven that the sequence converges,\n\n(b) (i) find the value of k, giving a reason for your answer,\n\n(ii) find the value of S∞\n\n(5)",
+    "figures": [],
+    "answer": "(i) k = 35 (k = 1/2 gives r = 3/2, |r| > 1); (ii) S∞ = 75/(1 − (−4/5)) = 125/3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Solve: k = 1/2 or k = 35",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Find r for at least one value",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = 35 with reason: r = −4/5, |r| < 1 (k = 1/2 gives r = 3/2)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "S∞ = a/(1 − r) with their a and r, |r| < 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "S∞ = 125/3",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "k = 1/2: r = 3/2 (diverges)",
+     "k = 35: terms 75, −60, 48; r = −4/5",
+     "S∞ = 75/(1 + 4/5) = 125/3"
+    ],
+    "common_errors": [
+     "Choosing the k with |r| > 1",
+     "Sign error in 1 − r with negative r"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q09_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q09b",
+     "code_result": "(i) k = 35 (k = 1/2 gives r = 3/2, |r| > 1); (ii) S∞ = 75/(1 − (−4/5)) = 125/3",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=35 (k=1/2 gives r=1.5); S∞=125/3",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": "Find",
+    "question_text": "The first three terms of a geometric sequence are\n\n2k + 7    11 − 2k    k + 12\n\nwhere k is a constant and k satisfies 2k² − 75k + 37 = 0\n\nGiven that the sequence converges,\n\n(b) (i) find the value of k, giving a reason for your answer,\n\n(ii) find the value of S∞\n\n(5)",
+    "figures": [],
+    "answer": "(i) k = 37 (k = 1/2 gives r = 5/4, |r| > 1); (ii) S∞ = 81/(1 − (−7/9)) = 729/16",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Solve: k = 1/2 or k = 37",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Find r for at least one value",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = 37 with reason: r = −7/9, |r| < 1 (k = 1/2 gives r = 5/4)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "S∞ = a/(1 − r) with their a and r, |r| < 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "S∞ = 729/16",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "k = 1/2: r = 5/4 (diverges)",
+     "k = 37: terms 81, −63, 49; r = −7/9",
+     "S∞ = 81/(1 + 7/9) = 729/16"
+    ],
+    "common_errors": [
+     "Choosing the k with |r| > 1",
+     "Sign error in 1 − r with negative r"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q09_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q09b",
+     "code_result": "(i) k = 37 (k = 1/2 gives r = 5/4, |r| > 1); (ii) S∞ = 81/(1 − (−7/9)) = 729/16",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=37 (k=1/2 gives r=1.25); S∞=729/16",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q10_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_COORD_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "circles (centre and radius)",
+  "method_summary": "Complete the square.",
+  "original_answer": "(−3k, k); √(10k² − 7)",
+  "number_profile": {
+   "answer": "in terms of k"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new circle",
+    "command_word": "Find",
+    "question_text": "A circle C has equation\n\nx² + y² + 2kx − 2ky + 5 = 0\n\nwhere k is a constant.\n\n(a) Find in terms of k,\n\n(i) the coordinates of the centre of C\n\n(ii) the radius of C\n\n(3)",
+    "figures": [],
+    "answer": "(i) (−k, k); (ii) √(2k² − 5)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Complete the square: (x ± ...k)² + (y ± ...k)² = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Centre (−k, k)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Radius √(2k² − 5)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(x + k)² + (y − k)² = 2k² − 5",
+     "Centre (−k, k), radius √(2k² − 5)"
+    ],
+    "common_errors": [
+     "Sign of the centre coordinates",
+     "Forgetting to subtract the constant"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q10_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q10a",
+     "code_result": "(i) (−k, k); (ii) √(2k² − 5)",
+     "number_profile_match": true,
+     "blind_solve_answer": "centre (-k,k); radius √(2k^2-5)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new circle",
+    "command_word": "Find",
+    "question_text": "A circle C has equation\n\nx² + y² + 2kx − 2ky + 3 = 0\n\nwhere k is a constant.\n\n(a) Find in terms of k,\n\n(i) the coordinates of the centre of C\n\n(ii) the radius of C\n\n(3)",
+    "figures": [],
+    "answer": "(i) (−k, k); (ii) √(2k² − 3)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Complete the square: (x ± ...k)² + (y ± ...k)² = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Centre (−k, k)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Radius √(2k² − 3)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(x + k)² + (y − k)² = 2k² − 3",
+     "Centre (−k, k), radius √(2k² − 3)"
+    ],
+    "common_errors": [
+     "Sign of the centre coordinates",
+     "Forgetting to subtract the constant"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q10_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q10a",
+     "code_result": "(i) (−k, k); (ii) √(2k² − 3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "centre (-k,k); radius √(2k^2-3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new circle",
+    "command_word": "Find",
+    "question_text": "A circle C has equation\n\nx² + y² + 6kx − 2ky + 9 = 0\n\nwhere k is a constant.\n\n(a) Find in terms of k,\n\n(i) the coordinates of the centre of C\n\n(ii) the radius of C\n\n(3)",
+    "figures": [],
+    "answer": "(i) (−3k, k); (ii) √(10k² − 9)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Complete the square: (x ± ...k)² + (y ± ...k)² = ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Centre (−3k, k)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Radius √(10k² − 9)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(x + 3k)² + (y − k)² = 10k² − 9",
+     "Centre (−3k, k), radius √(10k² − 9)"
+    ],
+    "common_errors": [
+     "Sign of the centre coordinates",
+     "Forgetting to subtract the constant"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q10_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q10a",
+     "code_result": "(i) (−3k, k); (ii) √(10k² − 9)",
+     "number_profile_match": true,
+     "blind_solve_answer": "centre (-3k,k); radius √(10k^2-9)",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q10_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_COORD_3.2",
+   "EDX_MATH_PURE_ALG_2.3",
+   "EDX_MATH_PURE_ALG_2.5"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_ALG_2.4"
+  ],
+  "question_type": "circles (line intersects twice)",
+  "method_summary": "Substitute, discriminant > 0, outside region.",
+  "original_answer": "k < 7 − √85, k > 7 + √85",
+  "number_profile": {
+   "answer": "surd bounds"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new circle and line",
+    "command_word": "Find",
+    "question_text": "A circle C has equation\n\nx² + y² + 2kx − 2ky + 5 = 0\n\nwhere k is a constant.\n\nThe line with equation y = 2x − 1 intersects C at 2 distinct points.\n\n(b) Find the range of possible values of k.\n\n(6)",
+    "figures": [],
+    "answer": "k < 3 − √35 or k > 3 + √35",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute y = 2x − 1 into C",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct 3TQ in x: 5x² + x(−2k − 4) + 2k + 6 = 0",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Use b² − 4ac > 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k² − 6k − 26 > 0 oe",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solve the quadratic and choose the outside region",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k < 3 − √35, k > 3 + √35",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Substitute: 5x² + x(−2k − 4) + 2k + 6 = 0",
+     "Discriminant > 0: k² − 6k − 26 > 0",
+     "Critical values k = 3 − √35, 3 + √35",
+     "Outside region"
+    ],
+    "common_errors": [
+     "Choosing the inside region",
+     "Using ≥ 0",
+     "Errors expanding (mx + n)²"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q10_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q10b",
+     "code_result": "k < 3 − √35 or k > 3 + √35",
+     "number_profile_match": true,
+     "blind_solve_answer": "k<3-√35 or k>3+√35",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new circle and line",
+    "command_word": "Find",
+    "question_text": "A circle C has equation\n\nx² + y² + 2kx − 2ky + 3 = 0\n\nwhere k is a constant.\n\nThe line with equation y = 2x − 2 intersects C at 2 distinct points.\n\n(b) Find the range of possible values of k.\n\n(6)",
+    "figures": [],
+    "answer": "k < 6 − √55 or k > 6 + √55",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute y = 2x − 2 into C",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct 3TQ in x: 5x² + x(−2k − 8) + 4k + 7 = 0",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Use b² − 4ac > 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k² − 12k − 19 > 0 oe",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solve the quadratic and choose the outside region",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k < 6 − √55, k > 6 + √55",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Substitute: 5x² + x(−2k − 8) + 4k + 7 = 0",
+     "Discriminant > 0: k² − 12k − 19 > 0",
+     "Critical values k = 6 − √55, 6 + √55",
+     "Outside region"
+    ],
+    "common_errors": [
+     "Choosing the inside region",
+     "Using ≥ 0",
+     "Errors expanding (mx + n)²"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q10_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q10b",
+     "code_result": "k < 6 − √55 or k > 6 + √55",
+     "number_profile_match": true,
+     "blind_solve_answer": "k<6-√55 or k>6+√55",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new circle and line",
+    "command_word": "Find",
+    "question_text": "A circle C has equation\n\nx² + y² + 6kx − 2ky + 9 = 0\n\nwhere k is a constant.\n\nThe line with equation y = x − 3 intersects C at 2 distinct points.\n\n(b) Find the range of possible values of k.\n\n(6)",
+    "figures": [],
+    "answer": "k < 3 − 3√7/2 or k > 3 + 3√7/2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute y = x − 3 into C",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct 3TQ in x: 2x² + x(4k − 6) + 6k + 18 = 0",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Use b² − 4ac > 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "4k² − 24k − 27 > 0 oe",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solve the quadratic and choose the outside region",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k < 3 − 3√7/2, k > 3 + 3√7/2",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Substitute: 2x² + x(4k − 6) + 6k + 18 = 0",
+     "Discriminant > 0: 4k² − 24k − 27 > 0",
+     "Critical values k = 3 − 3√7/2, 3 + 3√7/2",
+     "Outside region"
+    ],
+    "common_errors": [
+     "Choosing the inside region",
+     "Using ≥ 0",
+     "Errors expanding (mx + n)²"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q10_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q10b",
+     "code_result": "k < 3 − 3√7/2 or k > 3 + 3√7/2",
+     "number_profile_match": true,
+     "blind_solve_answer": "k<(6-3√7)/2 or k>(6+3√7)/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q11_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "exponentials (log graph intercept)",
+  "method_summary": "a = 10^intercept.",
+  "original_answer": "£1000",
+  "number_profile": {
+   "answer": "power of 10"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new item and line",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a straight line graph of log₁₀ V against t through (0, 5) and (10, 5.13)]\n\nThe value, V pounds, of a house, t years after it was bought, is modelled by\n\nV = abᵗ\n\nwhere a and b are constants.\n\nFigure 2 shows the linear relationship between log₁₀ V and t.\n\nThe line passes through the points (0, 5) and (10, 5.13) as shown.\n\nUsing these points,\n\n(a) find the initial value of the house,\n\n(2)",
+    "figures": [],
+    "answer": "£100,000",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "log₁₀ a = 5 or V = 10^5 at t = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "£100,000",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t = 0: log₁₀ V = 5",
+     "V = 10^5 = 100,000"
+    ],
+    "common_errors": [
+     "Giving £5",
+     "Using ln instead of log₁₀"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q11_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q11a",
+     "code_result": "£100,000",
+     "number_profile_match": true,
+     "blind_solve_answer": "£100000",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new item and line",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a straight line graph of log₁₀ V against t through (0, 4) and (5, 3.82)]\n\nThe value, V pounds, of a car, t years after it was bought, is modelled by\n\nV = abᵗ\n\nwhere a and b are constants.\n\nFigure 2 shows the linear relationship between log₁₀ V and t.\n\nThe line passes through the points (0, 4) and (5, 3.82) as shown.\n\nUsing these points,\n\n(a) find the initial value of the car,\n\n(2)",
+    "figures": [],
+    "answer": "£10,000",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "log₁₀ a = 4 or V = 10^4 at t = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "£10,000",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t = 0: log₁₀ V = 4",
+     "V = 10^4 = 10,000"
+    ],
+    "common_errors": [
+     "Giving £4",
+     "Using ln instead of log₁₀"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q11_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q11a",
+     "code_result": "£10,000",
+     "number_profile_match": true,
+     "blind_solve_answer": "£10000",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new item and line",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a straight line graph of log₁₀ V against t through (0, 2) and (4, 1.94)]\n\nThe value, V pounds, of a pair of headphones, t months after it was bought, is modelled by\n\nV = abᵗ\n\nwhere a and b are constants.\n\nFigure 2 shows the linear relationship between log₁₀ V and t.\n\nThe line passes through the points (0, 2) and (4, 1.94) as shown.\n\nUsing these points,\n\n(a) find the initial value of the pair of headphones,\n\n(2)",
+    "figures": [],
+    "answer": "£100",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "log₁₀ a = 2 or V = 10^2 at t = 0",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "£100",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t = 0: log₁₀ V = 2",
+     "V = 10^2 = 100"
+    ],
+    "common_errors": [
+     "Giving £2",
+     "Using ln instead of log₁₀"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q11_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q11a",
+     "code_result": "£100",
+     "number_profile_match": true,
+     "blind_solve_answer": "£100",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q11_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.6",
+   "EDX_MATH_PURE_EXP_6.7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "exponentials (fit and evaluate model)",
+  "method_summary": "Gradient = log b; substitute; compare.",
+  "original_answer": "V = 1000 × 0.953ᵗ; reliable",
+  "number_profile": {
+   "answer": "model + verdict"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data; verdict flipped to not reliable",
+    "command_word": "Find; Evaluate",
+    "question_text": "[Figure 2: a straight line graph of log₁₀ V against t through (0, 5) and (10, 5.13)]\n\nThe value, V pounds, of a house, t years after it was bought, is modelled by\n\nV = abᵗ\n\nwhere a and b are constants.\n\nFigure 2 shows the linear relationship between log₁₀ V and t.\n\nThe line passes through the points (0, 5) and (10, 5.13) as shown.\n\nUsing these points,\n\n(b) find a complete equation for V in terms of t, giving the exact value of a and giving the value of b to 3 significant figures.\n\n(3)\n\nExactly 20 years after it was bought, the value of the house was £240,000\n\n(c) Use this information to evaluate the reliability of the model.\n\n(2)",
+    "figures": [],
+    "answer": "(b) V = 100,000 × 1.03ᵗ; (c) Not reliable: the model gives £181,970, a long way from £240,000",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Gradient = (5.13 − 5)/10 = 0.013, so log₁₀ b = 0.013",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "b = 10^0.013",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "V = 100,000 × 1.03ᵗ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitute t = 20: V = 181,970",
+      "accept": [
+       "Accept £180,611 from the rounded b = 1.03"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Not reliable, comparing £181,970 with £240,000",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "log₁₀ V = 5 + 0.013t",
+     "b = 10^0.013 = 1.03",
+     "t = 20: V = 100,000 × 1.03^20 ≈ 181,970",
+     "Not reliable: the model gives £181,970, a long way from £240,000"
+    ],
+    "common_errors": [
+     "Using the gradient as b",
+     "Comparing without calculating the model value",
+     "Using t in years when the model is in months"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q11_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q11b",
+     "code_result": "(b) V = 100,000 × 1.03ᵗ; (c) Not reliable: the model gives £181,970, a long way from £240,000",
+     "number_profile_match": true,
+     "blind_solve_answer": "V=100000*(1.03)^t (b=10^0.013=1.0304); t=20 gives 181970 vs 240000, model underestimates ~24%, so not reliable",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Find; Evaluate",
+    "question_text": "[Figure 2: a straight line graph of log₁₀ V against t through (0, 4) and (5, 3.82)]\n\nThe value, V pounds, of a car, t years after it was bought, is modelled by\n\nV = abᵗ\n\nwhere a and b are constants.\n\nFigure 2 shows the linear relationship between log₁₀ V and t.\n\nThe line passes through the points (0, 4) and (5, 3.82) as shown.\n\nUsing these points,\n\n(b) find a complete equation for V in terms of t, giving the exact value of a and giving the value of b to 3 significant figures.\n\n(3)\n\nExactly 10 years after it was bought, the value of the car was £4,400\n\n(c) Use this information to evaluate the reliability of the model.\n\n(2)",
+    "figures": [],
+    "answer": "(b) V = 10,000 × 0.920ᵗ; (c) Reliable: the model gives £4,365, close to £4,400",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Gradient = (3.82 − 4)/5 = −0.036, so log₁₀ b = −0.036",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "b = 10^-0.036",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "V = 10,000 × 0.920ᵗ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitute t = 10: V = 4,365",
+      "accept": [
+       "Accept £4,344 from the rounded b = 0.920"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reliable, comparing £4,365 with £4,400",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "log₁₀ V = 4 − 0.036t",
+     "b = 10^-0.036 = 0.920",
+     "t = 10: V = 10,000 × 0.920^10 ≈ 4,365",
+     "Reliable: the model gives £4,365, close to £4,400"
+    ],
+    "common_errors": [
+     "Using the gradient as b",
+     "Comparing without calculating the model value",
+     "Using t in years when the model is in months"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q11_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q11b",
+     "code_result": "(b) V = 10,000 × 0.920ᵗ; (c) Reliable: the model gives £4,365, close to £4,400",
+     "number_profile_match": true,
+     "blind_solve_answer": "V=10000*(0.920)^t (b=10^-0.036=0.9204); t=10 gives 4365 vs 4400 (<1% diff) so model reliable",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Find; Evaluate",
+    "question_text": "[Figure 2: a straight line graph of log₁₀ V against t through (0, 2) and (4, 1.94)]\n\nThe value, V pounds, of a pair of headphones, t months after it was bought, is modelled by\n\nV = abᵗ\n\nwhere a and b are constants.\n\nFigure 2 shows the linear relationship between log₁₀ V and t.\n\nThe line passes through the points (0, 2) and (4, 1.94) as shown.\n\nUsing these points,\n\n(b) find a complete equation for V in terms of t, giving the exact value of a and giving the value of b to 3 significant figures.\n\n(3)\n\nExactly 24 months after it was bought, the value of the pair of headphones was £45\n\n(c) Use this information to evaluate the reliability of the model.\n\n(2)",
+    "figures": [],
+    "answer": "(b) V = 100 × 0.966ᵗ; (c) Reliable: the model gives £44, close to £45",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Gradient = (1.94 − 2)/4 = −0.015, so log₁₀ b = −0.015",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "b = 10^-0.015",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "V = 100 × 0.966ᵗ",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitute t = 24: V = 44",
+      "accept": [
+       "Accept £44 from the rounded b = 0.966"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reliable, comparing £44 with £45",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "log₁₀ V = 2 − 0.015t",
+     "b = 10^-0.015 = 0.966",
+     "t = 24: V = 100 × 0.966^24 ≈ 44",
+     "Reliable: the model gives £44, close to £45"
+    ],
+    "common_errors": [
+     "Using the gradient as b",
+     "Comparing without calculating the model value",
+     "Using t in years when the model is in months"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q11_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q11b",
+     "code_result": "(b) V = 100 × 0.966ᵗ; (c) Reliable: the model gives £44, close to £45",
+     "number_profile_match": true,
+     "blind_solve_answer": "V=100*(0.966)^t (b=10^-0.015=0.9661); t=24 gives 43.65 vs 45 (3% diff) so model reasonably reliable",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q12_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_DIFF_7.1"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.6"
+  ],
+  "question_type": "differentiation (first principles, trig)",
+  "method_summary": "Compound angles, group, standard limits.",
+  "original_answer": "cos x",
+  "number_profile": {
+   "answer": "given derivative"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": "Show that",
+    "question_text": "y = cos x\n\nwhere x is measured in radians.\n\nUse differentiation from first principles to show that\n\ndy/dx = −sin x\n\nYou may\n• use without proof the formulae for sin(A ± B) and cos(A ± B)\n• assume that as h → 0, (sin h)/h → 1 and (cos h − 1)/h → 0\n\n(5)",
+    "figures": [],
+    "answer": "dy/dx = −sin x",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Uses f(x + h) for y = cos x, eg cos (x + h)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the compound angle formula(e) to expand",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Gradient of chord: [f(x + h) − f(x)]/h, grouped into (sin h)/h and (cos h − 1)/h terms",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct expression after grouping",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "Uses the limits as h → 0 to reach dy/dx = −sin x",
+      "accept": [
+       "Must state h → 0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "f(x + h) − f(x) for f(x) = cos x",
+     "Expand with compound angle formulae",
+     "Group: (...)(cos h − 1)/h + (...)(sin h)/h",
+     "As h → 0: dy/dx = −sin x"
+    ],
+    "common_errors": [
+     "Not mentioning h → 0",
+     "Sign error in cos(x + h) = cos x cos h − sin x sin h",
+     "Quoting the result instead of proving it"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q12_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q12",
+     "code_result": "dy/dx = −sin x",
+     "number_profile_match": true,
+     "blind_solve_answer": "proof: [cos(x+h)-cos x]/h = cos x (cos h-1)/h - sin x sin h/h -> -sin x",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Show that",
+    "question_text": "y = 2 sin x + cos x\n\nwhere x is measured in radians.\n\nUse differentiation from first principles to show that\n\ndy/dx = 2 cos x − sin x\n\nYou may\n• use without proof the formulae for sin(A ± B) and cos(A ± B)\n• assume that as h → 0, (sin h)/h → 1 and (cos h − 1)/h → 0\n\n(5)",
+    "figures": [],
+    "answer": "dy/dx = 2 cos x − sin x",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Uses f(x + h) for y = 2 sin x + cos x, eg 2 sin (x + h) + cos (x + h)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the compound angle formula(e) to expand",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Gradient of chord: [f(x + h) − f(x)]/h, grouped into (sin h)/h and (cos h − 1)/h terms",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct expression after grouping",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "Uses the limits as h → 0 to reach dy/dx = 2 cos x − sin x",
+      "accept": [
+       "Must state h → 0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "f(x + h) − f(x) for f(x) = 2 sin x + cos x",
+     "Expand with compound angle formulae",
+     "Group: (...)(cos h − 1)/h + (...)(sin h)/h",
+     "As h → 0: dy/dx = 2 cos x − sin x"
+    ],
+    "common_errors": [
+     "Not mentioning h → 0",
+     "Sign error in cos(x + h) = cos x cos h − sin x sin h",
+     "Quoting the result instead of proving it"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q12_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q12",
+     "code_result": "dy/dx = 2 cos x − sin x",
+     "number_profile_match": true,
+     "blind_solve_answer": "proof: derivative of sin x is cos x and cos x is -sin x via first principles -> 2cos x - sin x",
+     "blind_solve_match": false,
+     "blind_mark_score": "2/5",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker gave only an outline of the expansion; final result correct"
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": "Show that",
+    "question_text": "y = sin x − 3 cos x\n\nwhere x is measured in radians.\n\nUse differentiation from first principles to show that\n\ndy/dx = cos x + 3 sin x\n\nYou may\n• use without proof the formulae for sin(A ± B) and cos(A ± B)\n• assume that as h → 0, (sin h)/h → 1 and (cos h − 1)/h → 0\n\n(5)",
+    "figures": [],
+    "answer": "dy/dx = cos x + 3 sin x",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Uses f(x + h) for y = sin x − 3 cos x, eg sin (x + h) − 3 cos (x + h)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the compound angle formula(e) to expand",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Gradient of chord: [f(x + h) − f(x)]/h, grouped into (sin h)/h and (cos h − 1)/h terms",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct expression after grouping",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "Uses the limits as h → 0 to reach dy/dx = cos x + 3 sin x",
+      "accept": [
+       "Must state h → 0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "f(x + h) − f(x) for f(x) = sin x − 3 cos x",
+     "Expand with compound angle formulae",
+     "Group: (...)(cos h − 1)/h + (...)(sin h)/h",
+     "As h → 0: dy/dx = cos x + 3 sin x"
+    ],
+    "common_errors": [
+     "Not mentioning h → 0",
+     "Sign error in cos(x + h) = cos x cos h − sin x sin h",
+     "Quoting the result instead of proving it"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q12_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q12",
+     "code_result": "dy/dx = cos x + 3 sin x",
+     "number_profile_match": true,
+     "blind_solve_answer": "proof -> cos x + 3 sin x",
+     "blind_solve_match": false,
+     "blind_mark_score": "2/5",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker gave only an outline of the expansion; final result correct"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q13_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.11",
+   "EDX_MATH_PURE_ALG_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (quadratic)",
+  "method_summary": "Vertex form; use start point.",
+  "original_answer": "H = 60 − 0.145(t − 20)²; 2 m",
+  "number_profile": {
+   "answer": "decimal b; integer height"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new heights and time",
+    "command_word": "Find; Use",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 57 m\n\n• a carriage starts a circuit at a vertical height of 3 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 15)²\n\nwhere a and b are positive constants.\n\n(a) Find a complete equation for the model.\n\n(3)\n\n(b) Use the model to determine the height of the carriage above the ground when t = 30\n\n(1)",
+    "figures": [],
+    "answer": "(a) H = 57 − 0.24(t − 15)²; (b) 3 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "a = 57",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Use (0, 3): 3 = 57 − b(15)²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "H = 57 − 0.24(t − 15)²",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) 3 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Maximum 57 at t = 15: a = 57",
+     "3 = 57 − 225b ⇒ b = 0.24",
+     "t = 30: H = 57 − 0.24 × 225 = 3"
+    ],
+    "common_errors": [
+     "Using a = start height",
+     "Arithmetic with b"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13a",
+     "code_result": "(a) H = 57 − 0.24(t − 15)²; (b) 3 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) H = 57 - 0.24(t-15)^2 (a=57, b=6/25) (b) 3 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new heights and time",
+    "command_word": "Find; Use",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 40 m\n\n• a carriage starts a circuit at a vertical height of 4 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 10)²\n\nwhere a and b are positive constants.\n\n(a) Find a complete equation for the model.\n\n(3)\n\n(b) Use the model to determine the height of the carriage above the ground when t = 20\n\n(1)",
+    "figures": [],
+    "answer": "(a) H = 40 − 0.36(t − 10)²; (b) 4 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "a = 40",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Use (0, 4): 4 = 40 − b(10)²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "H = 40 − 0.36(t − 10)²",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) 4 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Maximum 40 at t = 10: a = 40",
+     "4 = 40 − 100b ⇒ b = 0.36",
+     "t = 20: H = 40 − 0.36 × 100 = 4"
+    ],
+    "common_errors": [
+     "Using a = start height",
+     "Arithmetic with b"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13a",
+     "code_result": "(a) H = 40 − 0.36(t − 10)²; (b) 4 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "H=40-0.36(t-10)^2; (b) 4",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new heights and time",
+    "command_word": "Find; Use",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 70 m\n\n• a carriage starts a circuit at a vertical height of 6 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 20)²\n\nwhere a and b are positive constants.\n\n(a) Find a complete equation for the model.\n\n(3)\n\n(b) Use the model to determine the height of the carriage above the ground when t = 40\n\n(1)",
+    "figures": [],
+    "answer": "(a) H = 70 − 0.16(t − 20)²; (b) 6 m",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "a = 70",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Use (0, 6): 6 = 70 − b(20)²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "H = 70 − 0.16(t − 20)²",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(b) 6 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Maximum 70 at t = 20: a = 70",
+     "6 = 70 − 400b ⇒ b = 0.16",
+     "t = 40: H = 70 − 0.16 × 400 = 6"
+    ],
+    "common_errors": [
+     "Using a = start height",
+     "Arithmetic with b"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13a",
+     "code_result": "(a) H = 70 − 0.16(t − 20)²; (b) 6 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "H=70-0.16(t-20)^2; (b) 6",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q13_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.3",
+   "EDX_MATH_PURE_ALG_2.11"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (trig model)",
+  "method_summary": "Amplitude and midline; phase from start.",
+  "original_answer": "H = 29 cos(9t + 180)° + 31",
+  "number_profile": {
+   "answer": "α = 180, integer β"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new heights and time",
+    "command_word": "Find",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 57 m\n\n• a carriage starts a circuit at a vertical height of 3 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 15)²\n\nwhere a and b are positive constants.\n\nIn an alternative model, the vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is given by\n\nH = 27 cos(12t + α)° + β    0 ≤ α < 360°\n\nwhere α and β are constants.\n\n(c) Find a complete equation for the alternative model.\n\n(2)",
+    "figures": [],
+    "answer": "H = 27 cos(12t + 180)° + 30",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "β = 30 (or α = 180)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "H = 27 cos(12t + 180)° + 30",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Max 57 = 27 + β ⇒ β = 30",
+     "t = 0: 3 = 27 cos α + 30 ⇒ cos α = −1 ⇒ α = 180"
+    ],
+    "common_errors": [
+     "α = 0",
+     "β = 57"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13b",
+     "code_result": "H = 27 cos(12t + 180)° + 30",
+     "number_profile_match": true,
+     "blind_solve_answer": "H = 27cos(12t+180)° + 30",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new heights and time",
+    "command_word": "Find",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 40 m\n\n• a carriage starts a circuit at a vertical height of 4 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 10)²\n\nwhere a and b are positive constants.\n\nIn an alternative model, the vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is given by\n\nH = 18 cos(18t + α)° + β    0 ≤ α < 360°\n\nwhere α and β are constants.\n\n(c) Find a complete equation for the alternative model.\n\n(2)",
+    "figures": [],
+    "answer": "H = 18 cos(18t + 180)° + 22",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "β = 22 (or α = 180)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "H = 18 cos(18t + 180)° + 22",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Max 40 = 18 + β ⇒ β = 22",
+     "t = 0: 4 = 18 cos α + 22 ⇒ cos α = −1 ⇒ α = 180"
+    ],
+    "common_errors": [
+     "α = 0",
+     "β = 40"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13b",
+     "code_result": "H = 18 cos(18t + 180)° + 22",
+     "number_profile_match": true,
+     "blind_solve_answer": "H=18cos(18t+180)°+22",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new heights and time",
+    "command_word": "Find",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 70 m\n\n• a carriage starts a circuit at a vertical height of 6 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 20)²\n\nwhere a and b are positive constants.\n\nIn an alternative model, the vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is given by\n\nH = 32 cos(9t + α)° + β    0 ≤ α < 360°\n\nwhere α and β are constants.\n\n(c) Find a complete equation for the alternative model.\n\n(2)",
+    "figures": [],
+    "answer": "H = 32 cos(9t + 180)° + 38",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "β = 38 (or α = 180)",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "H = 32 cos(9t + 180)° + 38",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Max 70 = 32 + β ⇒ β = 38",
+     "t = 0: 6 = 32 cos α + 38 ⇒ cos α = −1 ⇒ α = 180"
+    ],
+    "common_errors": [
+     "α = 0",
+     "β = 70"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13b",
+     "code_result": "H = 32 cos(9t + 180)° + 38",
+     "number_profile_match": true,
+     "blind_solve_answer": "H=32cos(9t+180)°+38",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q13_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.11",
+   "EDX_MATH_PURE_TRIG_5.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "modelling (evaluate)",
+  "method_summary": "Periodic vs quadratic.",
+  "original_answer": "periodic",
+  "number_profile": {
+   "answer": "reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new ride length",
+    "command_word": "Give",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 57 m\n\n• a carriage starts a circuit at a vertical height of 3 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 15)²\n\nwhere a and b are positive constants.\n\nIn an alternative model the height is given by a periodic (cosine) function.\n\nGiven that the carriage moves continuously for 3 minutes,\n\n(d) give a reason why the alternative model would be more appropriate.\n\n(1)",
+    "figures": [],
+    "answer": "The carriage completes several circuits in 3 minutes; the cosine model repeats every 30 s, but the quadratic model has only one maximum and its height falls below the ground soon after t = 30 s",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The alternative model is periodic so models repeated circuits, or the quadratic gives negative heights / only one circuit",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Think about what happens after one circuit"
+    ],
+    "common_errors": [
+     "Saying it is more accurate with no reason"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13c",
+     "code_result": "The carriage completes several circuits in 3 minutes; the cosine model repeats every 30 s, but the quadratic model has only one maximum and its height falls below the ground soon after t = 30 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "The quadratic model gives negative heights (below ground) for large t, whereas the carriage keeps completing circuits so height should be periodic.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new ride length",
+    "command_word": "Give",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 40 m\n\n• a carriage starts a circuit at a vertical height of 4 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 10)²\n\nwhere a and b are positive constants.\n\nIn an alternative model the height is given by a periodic (cosine) function.\n\nGiven that the carriage moves continuously for 2 minutes,\n\n(d) give a reason why the alternative model would be more appropriate.\n\n(1)",
+    "figures": [],
+    "answer": "The carriage completes several circuits in 2 minutes; the cosine model repeats every 20 s, but the quadratic model has only one maximum and its height falls below the ground soon after t = 20 s",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The alternative model is periodic so models repeated circuits, or the quadratic gives negative heights / only one circuit",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Think about what happens after one circuit"
+    ],
+    "common_errors": [
+     "Saying it is more accurate with no reason"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13c",
+     "code_result": "The carriage completes several circuits in 2 minutes; the cosine model repeats every 20 s, but the quadratic model has only one maximum and its height falls below the ground soon after t = 20 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "The quadratic model gives negative heights for large t (e.g. H<0 for t>20), but the carriage keeps repeating circuits so the height is periodic.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   },
+   {
+    "variation": "new ride length",
+    "command_word": "Give",
+    "question_text": "On a roller coaster ride, passengers travel in carriages around a track.\n\nOn the ride, carriages complete multiple circuits of the track such that\n\n• the maximum vertical height of a carriage above the ground is 70 m\n\n• a carriage starts a circuit at a vertical height of 6 m above the ground\n\n• the ground is horizontal\n\nThe vertical height, H m, of a carriage above the ground, t seconds after the carriage starts the first circuit, is modelled by the equation\n\nH = a − b(t − 20)²\n\nwhere a and b are positive constants.\n\nIn an alternative model the height is given by a periodic (cosine) function.\n\nGiven that the carriage moves continuously for 4 minutes,\n\n(d) give a reason why the alternative model would be more appropriate.\n\n(1)",
+    "figures": [],
+    "answer": "The carriage completes several circuits in 4 minutes; the cosine model repeats every 40 s, but the quadratic model has only one maximum and its height falls below the ground soon after t = 40 s",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The alternative model is periodic so models repeated circuits, or the quadratic gives negative heights / only one circuit",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Think about what happens after one circuit"
+    ],
+    "common_errors": [
+     "Saying it is more accurate with no reason"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q13_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q13c",
+     "code_result": "The carriage completes several circuits in 4 minutes; the cosine model repeats every 40 s, but the quadratic model has only one maximum and its height falls below the ground soon after t = 40 s",
+     "number_profile_match": true,
+     "blind_solve_answer": "The quadratic model gives negative heights for large t (H<0 for t>40), but the carriage keeps repeating circuits so height is periodic.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q14_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_PROOF_1.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "proof (parity)",
+  "method_summary": "Expand; factorise/consider cases; conclude.",
+  "original_answer": "odd",
+  "number_profile": {
+   "answer": "proof"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new expression",
+    "command_word": "Prove",
+    "question_text": "Prove, using algebra, that\n\n(n + 3)³ − n³\n\nis odd for all n ∈ ℕ\n\n(4)",
+    "figures": [],
+    "answer": "9n² + 27n + 27 = 9n(n + 3) + 27; n(n + 3) is even (one of n, n + 3 is even), so 9n(n + 3) is even and adding 27 gives odd",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Expand and simplify: 9n² + 27n + 27",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Consider n even and n odd, or factorise to show the structure",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "9n² + 27n + 27 = 9n(n + 3) + 27",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Full conclusion: n(n + 3) is even (one of n, n + 3 is even), so 9n(n + 3) is even and adding 27 gives odd, so (n + 3)³ − n³ is odd",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Expand: 9n² + 27n + 27 = 9n(n + 3) + 27",
+     "n(n + 3) is even (one of n, n + 3 is even), so 9n(n + 3) is even and adding 27 gives odd"
+    ],
+    "common_errors": [
+     "Checking a few values instead of proving",
+     "Expanding (n + k)³ incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q14_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q14",
+     "code_result": "9n² + 27n + 27 = 9n(n + 3) + 27; n(n + 3) is even (one of n, n + 3 is even), so 9n(n + 3) is even and adding 27 gives odd",
+     "number_profile_match": true,
+     "blind_solve_answer": "proof: 9(n^2+3n+3); n(n+3) even so bracket odd; 9*odd=odd",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new expression",
+    "command_word": "Prove",
+    "question_text": "Prove, using algebra, that\n\n(n + 1)³ + n³\n\nis odd for all n ∈ ℕ\n\n(4)",
+    "figures": [],
+    "answer": "2n³ + 3n² + 3n + 1 = 2n³ + 3n(n + 1) + 1; 2n³ is even and n(n + 1) is even, so even + even + 1 is odd",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Expand and simplify: 2n³ + 3n² + 3n + 1",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Consider n even and n odd, or factorise to show the structure",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2n³ + 3n² + 3n + 1 = 2n³ + 3n(n + 1) + 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Full conclusion: 2n³ is even and n(n + 1) is even, so even + even + 1 is odd, so (n + 1)³ + n³ is odd",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Expand: 2n³ + 3n² + 3n + 1 = 2n³ + 3n(n + 1) + 1",
+     "2n³ is even and n(n + 1) is even, so even + even + 1 is odd"
+    ],
+    "common_errors": [
+     "Checking a few values instead of proving",
+     "Expanding (n + k)³ incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q14_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q14",
+     "code_result": "2n³ + 3n² + 3n + 1 = 2n³ + 3n(n + 1) + 1; 2n³ is even and n(n + 1) is even, so even + even + 1 is odd",
+     "number_profile_match": true,
+     "blind_solve_answer": "proof: (2n+1)(n^2+n+1); n^2+n even so second factor odd; odd*odd odd",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new expression (flipped to even)",
+    "command_word": "Prove",
+    "question_text": "Prove, using algebra, that\n\n(n + 2)³ − n³\n\nis even for all n ∈ ℕ\n\n(4)",
+    "figures": [],
+    "answer": "6n² + 12n + 8 = 2(3n² + 6n + 4); it is 2 × an integer, so it is even",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Expand and simplify: 6n² + 12n + 8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Consider n even and n odd, or factorise to show the structure",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "6n² + 12n + 8 = 2(3n² + 6n + 4)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Full conclusion: it is 2 × an integer, so it is even, so (n + 2)³ − n³ is even",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Expand: 6n² + 12n + 8 = 2(3n² + 6n + 4)",
+     "it is 2 × an integer, so it is even"
+    ],
+    "common_errors": [
+     "Checking a few values instead of proving",
+     "Expanding (n + k)³ incorrectly"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q14_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q14",
+     "code_result": "6n² + 12n + 8 = 2(3n² + 6n + 4); it is 2 × an integer, so it is even",
+     "number_profile_match": true,
+     "blind_solve_answer": "proof: 2(3n^2+6n+4) even",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q15_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_DIFF_7.4",
+   "EDX_MATH_PURE_DIFF_7.3"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_PURE_DIFF_7.2"
+  ],
+  "question_type": "differentiation (quotient/product rule, exponentials)",
+  "method_summary": "Product + chain rule; set numerator = 0; rearrange.",
+  "original_answer": "A = −4, B = −4",
+  "number_profile": {
+   "answer": "constants and given equation"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new constants",
+    "command_word": "Show that",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 5xeˣ / √(e³ˣ − 3)    x > (1/3) ln 3\n\n(a) Show that\n\nf′(x) = 5eˣ(e³ˣ(2 − x) + Ax + B) / (2(e³ˣ − 3)^(3/2))\n\nwhere A and B are constants to be found.\n\n(5)\n\n(b) Hence show that the x coordinates of the turning points of the curve are solutions of the equation\n\nx = (2e³ˣ − 6)/(e³ˣ + 6)\n\n(2)",
+    "figures": [],
+    "answer": "A = −6, B = −6; turning points where e³ˣ(2 − x) − 6x − 6 = 0, ie x = (2e³ˣ − 6)/(e³ˣ + 6)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Product rule on 5xeˣ: 5(xeˣ + eˣ)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "d/dx (e³ˣ − 3)^(1/2) = (3/2)e³ˣ(e³ˣ − 3)^(−1/2)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Quotient (or product) rule with all parts",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "A = −6, B = −6",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Set e³ˣ(2 − x) − 6x − 6 = 0 and collect x terms",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "x = (2e³ˣ − 6)/(e³ˣ + 6)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f′ = 5eˣ[2(1 + x)(e³ˣ − 3) − 3xe³ˣ] / (2(e³ˣ − 3)^(3/2))",
+     "Numerator bracket: e³ˣ(2 − x) − 6x − 6",
+     "2e³ˣ − 6 = x(e³ˣ + 6) ⇒ x = (2e³ˣ − 6)/(e³ˣ + 6)"
+    ],
+    "common_errors": [
+     "Missing the chain rule factor 3",
+     "Sign errors collecting x terms"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U01_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15a",
+     "code_result": "A = −6, B = −6; turning points where e³ˣ(2 − x) − 6x − 6 = 0, ie x = (2e³ˣ − 6)/(e³ˣ + 6)",
+     "number_profile_match": true,
+     "blind_solve_answer": "A=-6, B=-6",
+     "blind_solve_match": false,
+     "blind_mark_score": "5/7",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker left out part (b) (the given equation); A and B correct"
+    }
+   },
+   {
+    "variation": "new constants",
+    "command_word": "Show that",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 3xeˣ / √(e³ˣ − 4)    x > (1/3) ln 4\n\n(a) Show that\n\nf′(x) = 3eˣ(e³ˣ(2 − x) + Ax + B) / (2(e³ˣ − 4)^(3/2))\n\nwhere A and B are constants to be found.\n\n(5)\n\n(b) Hence show that the x coordinates of the turning points of the curve are solutions of the equation\n\nx = (2e³ˣ − 8)/(e³ˣ + 8)\n\n(2)",
+    "figures": [],
+    "answer": "A = −8, B = −8; turning points where e³ˣ(2 − x) − 8x − 8 = 0, ie x = (2e³ˣ − 8)/(e³ˣ + 8)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Product rule on 3xeˣ: 3(xeˣ + eˣ)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "d/dx (e³ˣ − 4)^(1/2) = (3/2)e³ˣ(e³ˣ − 4)^(−1/2)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Quotient (or product) rule with all parts",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "A = −8, B = −8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Set e³ˣ(2 − x) − 8x − 8 = 0 and collect x terms",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "x = (2e³ˣ − 8)/(e³ˣ + 8)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f′ = 3eˣ[2(1 + x)(e³ˣ − 4) − 3xe³ˣ] / (2(e³ˣ − 4)^(3/2))",
+     "Numerator bracket: e³ˣ(2 − x) − 8x − 8",
+     "2e³ˣ − 8 = x(e³ˣ + 8) ⇒ x = (2e³ˣ − 8)/(e³ˣ + 8)"
+    ],
+    "common_errors": [
+     "Missing the chain rule factor 3",
+     "Sign errors collecting x terms"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U01_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15a",
+     "code_result": "A = −8, B = −8; turning points where e³ˣ(2 − x) − 8x − 8 = 0, ie x = (2e³ˣ − 8)/(e³ˣ + 8)",
+     "number_profile_match": true,
+     "blind_solve_answer": "A=-8, B=-8",
+     "blind_solve_match": false,
+     "blind_mark_score": "5/7",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker left out part (b) (the given equation); A and B correct"
+    }
+   },
+   {
+    "variation": "new constants",
+    "command_word": "Show that",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 4xeˣ / √(e³ˣ − 5)    x > (1/3) ln 5\n\n(a) Show that\n\nf′(x) = 4eˣ(e³ˣ(2 − x) + Ax + B) / (2(e³ˣ − 5)^(3/2))\n\nwhere A and B are constants to be found.\n\n(5)\n\n(b) Hence show that the x coordinates of the turning points of the curve are solutions of the equation\n\nx = (2e³ˣ − 10)/(e³ˣ + 10)\n\n(2)",
+    "figures": [],
+    "answer": "A = −10, B = −10; turning points where e³ˣ(2 − x) − 10x − 10 = 0, ie x = (2e³ˣ − 10)/(e³ˣ + 10)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Product rule on 4xeˣ: 4(xeˣ + eˣ)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "d/dx (e³ˣ − 5)^(1/2) = (3/2)e³ˣ(e³ˣ − 5)^(−1/2)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Quotient (or product) rule with all parts",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "A = −10, B = −10",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Set e³ˣ(2 − x) − 10x − 10 = 0 and collect x terms",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "x = (2e³ˣ − 10)/(e³ˣ + 10)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "f′ = 4eˣ[2(1 + x)(e³ˣ − 5) − 3xe³ˣ] / (2(e³ˣ − 5)^(3/2))",
+     "Numerator bracket: e³ˣ(2 − x) − 10x − 10",
+     "2e³ˣ − 10 = x(e³ˣ + 10) ⇒ x = (2e³ˣ − 10)/(e³ˣ + 10)"
+    ],
+    "common_errors": [
+     "Missing the chain rule factor 3",
+     "Sign errors collecting x terms"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U01_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15a",
+     "code_result": "A = −10, B = −10; turning points where e³ˣ(2 − x) − 10x − 10 = 0, ie x = (2e³ˣ − 10)/(e³ˣ + 10)",
+     "number_profile_match": true,
+     "blind_solve_answer": "A=-10, B=-10",
+     "blind_solve_match": false,
+     "blind_mark_score": "5/7",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker left out part (b) (the given equation); A and B correct"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q15_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_NUM_9.2"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Drawing a staircase diagram on a supplied printed graph: a text shadow cannot give the diagram to draw on.",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q15_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_NUM_9.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "numerical methods (fixed point iteration)",
+  "method_summary": "Substitute, iterate.",
+  "original_answer": "x₂ = 1.502, β = 1.968",
+  "number_profile": {
+   "answer": "3 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new constant and start",
+    "command_word": "Find",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 5xeˣ / √(e³ˣ − 3)    x > (1/3) ln 3\n\nThe equation x = (2e³ˣ − 6)/(e³ˣ + 6) has two positive roots α and β where β > α\n\nA student uses the iteration formula\n\nxₙ₊₁ = (2e^(3xₙ) − 6)/(e^(3xₙ) + 6)\n\nUse the iteration formula with x₁ = 1, to find, to 3 decimal places,\n\n(d) (i) the value of x₂\n\n(ii) the value of β\n\n(3)",
+    "figures": [],
+    "answer": "(i) x₂ = 1.310; (ii) β = 1.949",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute 1 into the formula",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x₂ = awrt 1.310",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "β = 1.949",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x₂ = (2e^3 − 6)/(e^3 + 6) = 1.30996",
+     "Iterate until stable: β = 1.949"
+    ],
+    "common_errors": [
+     "Calculator in degrees mode irrelevant, but rounding too early",
+     "Stopping after x₃"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U03_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15c",
+     "code_result": "(i) x₂ = 1.310; (ii) β = 1.949",
+     "number_profile_match": true,
+     "blind_solve_answer": "x2=1.310; beta=1.949",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new constant and start",
+    "command_word": "Find",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 3xeˣ / √(e³ˣ − 4)    x > (1/3) ln 4\n\nThe equation x = (2e³ˣ − 8)/(e³ˣ + 8) has two positive roots α and β where β > α\n\nA student uses the iteration formula\n\nxₙ₊₁ = (2e^(3xₙ) − 8)/(e^(3xₙ) + 8)\n\nUse the iteration formula with x₁ = 1, to find, to 3 decimal places,\n\n(d) (i) the value of x₂\n\n(ii) the value of β\n\n(3)",
+    "figures": [],
+    "answer": "(i) x₂ = 1.145; (ii) β = 1.928",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute 1 into the formula",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x₂ = awrt 1.145",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "β = 1.928",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x₂ = (2e^3 − 8)/(e^3 + 8) = 1.14547",
+     "Iterate until stable: β = 1.928"
+    ],
+    "common_errors": [
+     "Calculator in degrees mode irrelevant, but rounding too early",
+     "Stopping after x₃"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U03_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15c",
+     "code_result": "(i) x₂ = 1.145; (ii) β = 1.928",
+     "number_profile_match": true,
+     "blind_solve_answer": "x2=1.145; beta=1.928",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new constant and start",
+    "command_word": "Find",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 4xeˣ / √(e³ˣ − 5)    x > (1/3) ln 5\n\nThe equation x = (2e³ˣ − 10)/(e³ˣ + 10) has two positive roots α and β where β > α\n\nA student uses the iteration formula\n\nxₙ₊₁ = (2e^(3xₙ) − 10)/(e^(3xₙ) + 10)\n\nUse the iteration formula with x₁ = 1.5, to find, to 3 decimal places,\n\n(d) (i) the value of x₂\n\n(ii) the value of β\n\n(3)",
+    "figures": [],
+    "answer": "(i) x₂ = 1.700; (ii) β = 1.904",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitute 1.5 into the formula",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x₂ = awrt 1.700",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "β = 1.904",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x₂ = (2e^4.5 − 10)/(e^4.5 + 10) = 1.70005",
+     "Iterate until stable: β = 1.904"
+    ],
+    "common_errors": [
+     "Calculator in degrees mode irrelevant, but rounding too early",
+     "Stopping after x₃"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U03_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15c",
+     "code_result": "(i) x₂ = 1.700; (ii) β = 1.904",
+     "number_profile_match": true,
+     "blind_solve_answer": "x2=1.700; beta=1.904",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2023_JUNE_01_Q15_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_NUM_9.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "numerical methods (sign change)",
+  "method_summary": "Interval ±0.0005, sign change, continuity.",
+  "original_answer": "α = 0.432",
+  "number_profile": {
+   "answer": "verification"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new constant",
+    "command_word": "Show that",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 5xeˣ / √(e³ˣ − 3)    x > (1/3) ln 3\n\nThe equation x = (2e³ˣ − 6)/(e³ˣ + 6) has two positive roots α and β where β > α\n\nUsing a suitable interval and a suitable function that should be stated\n\n(e) show that α = 0.676 to 3 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "g(x) = x − (2e³ˣ − 6)/(e³ˣ + 6): g(0.6755) = 0.000249, g(0.6765) = −0.00097; sign change and g continuous, so α = 0.676",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Choose [0.6755, 0.6765] and a suitable function, eg g(x) = x − (2e³ˣ − 6)/(e³ˣ + 6), and evaluate both",
+      "accept": []
+     },
+     {
+      "mark": "A1cao",
+      "criterion": "Both values correct to 1 s.f. (0.0002, −0.001), sign change, continuous, conclusion",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "g(0.6755) = 0.0002486",
+     "g(0.6765) = −0.0009703",
+     "Sign change and g is continuous, so the root is in the interval",
+     "α = 0.676 to 3 d.p."
+    ],
+    "common_errors": [
+     "Using an interval that is too wide",
+     "No conclusion"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U04_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15e",
+     "code_result": "g(x) = x − (2e³ˣ − 6)/(e³ˣ + 6): g(0.6755) = 0.000249, g(0.6765) = −0.00097; sign change and g continuous, so α = 0.676",
+     "number_profile_match": true,
+     "blind_solve_answer": "g(x)=x(e^3x+6)-2e^3x+6 (or x-(2e^3x-6)/(e^3x+6)); g(0.6755)>0, g(0.6765)<0 (sign change) so alpha=0.676",
+     "blind_solve_match": false,
+     "blind_mark_score": "1/2",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker did not quote the function values; sign change and conclusion correct"
+    }
+   },
+   {
+    "variation": "new constant",
+    "command_word": "Show that",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 3xeˣ / √(e³ˣ − 4)    x > (1/3) ln 4\n\nThe equation x = (2e³ˣ − 8)/(e³ˣ + 8) has two positive roots α and β where β > α\n\nUsing a suitable interval and a suitable function that should be stated\n\n(e) show that α = 0.853 to 3 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "g(x) = x − (2e³ˣ − 8)/(e³ˣ + 8): g(0.8525) = 0.000632, g(0.8535) = −0.000493; sign change and g continuous, so α = 0.853",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Choose [0.8525, 0.8535] and a suitable function, eg g(x) = x − (2e³ˣ − 8)/(e³ˣ + 8), and evaluate both",
+      "accept": []
+     },
+     {
+      "mark": "A1cao",
+      "criterion": "Both values correct to 1 s.f. (0.0006, −0.0005), sign change, continuous, conclusion",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "g(0.8525) = 0.0006321",
+     "g(0.8535) = −0.0004933",
+     "Sign change and g is continuous, so the root is in the interval",
+     "α = 0.853 to 3 d.p."
+    ],
+    "common_errors": [
+     "Using an interval that is too wide",
+     "No conclusion"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U04_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15e",
+     "code_result": "g(x) = x − (2e³ˣ − 8)/(e³ˣ + 8): g(0.8525) = 0.000632, g(0.8535) = −0.000493; sign change and g continuous, so α = 0.853",
+     "number_profile_match": true,
+     "blind_solve_answer": "g(x)=x-(2e^3x-8)/(e^3x+8); g(0.8525)>0, g(0.8535)<0 so alpha=0.853",
+     "blind_solve_match": false,
+     "blind_mark_score": "1/2",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker did not quote the function values; sign change and conclusion correct"
+    }
+   },
+   {
+    "variation": "new constant",
+    "command_word": "Show that",
+    "question_text": "A curve has equation y = f(x), where\n\nf(x) = 4xeˣ / √(e³ˣ − 5)    x > (1/3) ln 5\n\nThe equation x = (2e³ˣ − 10)/(e³ˣ + 10) has two positive roots α and β where β > α\n\nUsing a suitable interval and a suitable function that should be stated\n\n(e) show that α = 0.997 to 3 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "g(x) = x − (2e³ˣ − 10)/(e³ˣ + 10): g(0.9965) = 0.000659, g(0.9975) = −0.000344; sign change and g continuous, so α = 0.997",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Choose [0.9965, 0.9975] and a suitable function, eg g(x) = x − (2e³ˣ − 10)/(e³ˣ + 10), and evaluate both",
+      "accept": []
+     },
+     {
+      "mark": "A1cao",
+      "criterion": "Both values correct to 1 s.f. (0.0007, −0.0003), sign change, continuous, conclusion",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "g(0.9965) = 0.0006592",
+     "g(0.9975) = −0.000344",
+     "Sign change and g is continuous, so the root is in the interval",
+     "α = 0.997 to 3 d.p."
+    ],
+    "common_errors": [
+     "Using an interval that is too wide",
+     "No conclusion"
+    ],
+    "shadow_id": "EDX_9MA0_2023_JUNE_01_Q15_U04_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2023_june_01.py::q15e",
+     "code_result": "g(x) = x − (2e³ˣ − 10)/(e³ˣ + 10): g(0.9965) = 0.000659, g(0.9975) = −0.000344; sign change and g continuous, so α = 0.997",
+     "number_profile_match": true,
+     "blind_solve_answer": "g(x)=x-(2e^3x-10)/(e^3x+10); g(0.9965)>0, g(0.9975)<0 so alpha=0.997",
+     "blind_solve_match": false,
+     "blind_mark_score": "1/2",
+     "facts_checked": [],
+     "notes": "Blind checker lost marks for incomplete working only (answers match): checker did not quote the function values; sign change and conclusion correct"
+    }
+   }
+  ]
+ }
+]
