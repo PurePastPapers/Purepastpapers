@@ -1400,6 +1400,12 @@ export async function mount(element, context) {
   const timed = () => state.mode === 'timed_test';
   const sourceTypes = () => SOURCE_CHOICES.find((choice) => choice.id === state.source).types.filter((type) => enabledSourceTypes().includes(type));
   const scopedPool = () => pool.filter((question) => sourceTypes().includes(question.source_type));
+  function changeSource(source) {
+    state.source = source;
+    // Each AI version has its own paper id. Keep an explicit sitting when
+    // broadening the source, but never hold on to an unreachable sitting.
+    if (state.paper && !scopedPool().some(q => q.paper_id === state.paper)) state.paper = '';
+  }
   // Tiers in force: a search naming a tier or one of its paper codes ("higher", "1BH") is an
   // explicit choice of that tier; otherwise the Tier control (saved tier by default).
   const subjectPapers = [...bundle.papersById.values()].filter((paper) => paper.subject_id === subjectId);
@@ -1994,7 +2000,8 @@ export async function mount(element, context) {
       : studyOptions.filter(field => !['material', 'section', 'eligibility'].includes(field.key)).slice(0, 2);
     const otherFields = studyOptions.filter(field => !mainFields.includes(field));
     const more = metadataControls(true, otherFields);
-    const moreCount = otherFields.filter(f => state.study[f.key]).length + state.years.length + state.qualifications.length + [state.series, tiered ? '' : state.tier, state.paper].filter(Boolean).length;
+    const moreCount = otherFields.filter(f => state.study[f.key]).length + state.years.length + state.qualifications.length +
+      [state.series, tiered ? '' : state.tier, state.paper, state.source !== 'official'].filter(Boolean).length;
     const pop = (key, label, value, body, wide = false) => html`<details class="fpop" data-section="fpop-${key}">
         <summary class="fpop__btn"><span class="fpop__label">${label}</span><span class="fpop__value ${['Any', 'All', 'Year, paper'].includes(value) ? '' : 'is-set'}">${value}</span>${icon('chevronDown', { size: 14 })}</summary>
         <div class="fpop__panel ${wide ? 'fpop__panel--wide' : ''}">${body}</div>
@@ -2274,6 +2281,7 @@ export async function mount(element, context) {
       ...(activeFocus() !== null ? [{key: 'focus', label: `${activeFocus().length} spec points selected`}] : []),
       ...(activeTextbookFocus() !== null ? [{key: 'textbookFocus', label: `${activeTextbookFocus().length} textbook subsections selected`}] : []),
       ...(coveredOnly() ? [{key: 'learnedOnly', label: 'Topics I’ve covered'}] : []),
+      ...(state.source !== 'official' ? [{key: 'source', label: state.source === 'both' ? 'Official and AI questions' : 'AI questions'}] : []),
       ...state.qualifications.map(value => ({key: 'qualifications', value, label: qualificationLabel(value)})),
       ...state.markStatuses.map((value) => ({key: 'markStatuses', value, label: PROGRESS_FILTERS[value]})),
       ...(state.sampleMode !== 'all' ? [{key: 'sampleMode', label: state.sampleMode === 'hide' ? 'Hide demo content' : 'Demo content only'}] : []),
@@ -2281,7 +2289,8 @@ export async function mount(element, context) {
       ...(customMarks ? [{key: 'markRange', label: `Marks: ${state.markMin || '0'}–${state.markMax || 'any'}`}] : []),
       ...state.bands.map((value) => ({key: 'bands', value, label: bandOptions.find((b) => b.id === value)?.label || value})),
       ...state.years.map((value) => ({key: 'years', value, label: `Year: ${value}`})),
-      ...['series', ...(tiered ? [] : ['tier']), 'paper'].filter((key) => state[key]).map((key) => ({key, label: `${key}: ${state[key]}`})),
+      ...['series', ...(tiered ? [] : ['tier'])].filter(key => state[key]).map(key => ({key, label: `${key}: ${state[key]}`})),
+      ...(state.paper ? [{key: 'paper', label: bundle.papersById.has(state.paper) ? paperOptionLabel(bundle.papersById.get(state.paper)) : 'Unavailable sitting'}] : []),
       ...(state.search ? [{key: 'search', label: `Search: ${state.search}`}] : []),
     ];
     const namedTiers = searchIntent().tiers;
@@ -2670,6 +2679,7 @@ export async function mount(element, context) {
     else if (key === 'textbookFocus') state.textbookFocus = null;
     else if (key === 'range') { state.rangeFrom = ''; state.rangeTo = ''; }
     else if (key === 'learnedOnly') state.learnedOnly = false;
+    else if (key === 'source') changeSource('official');
     else if (key === 'sampleMode') state[key] = 'all';
     else if (key === 'difficulties' || key === 'bands' || key === 'years' || key === 'markStatuses' || key === 'qualifications') state[key] = state[key].filter((value) => value !== button.dataset.chipValue);
     else state[key] = '';
@@ -2692,7 +2702,7 @@ export async function mount(element, context) {
     updateCustomLength();
   });
   on(element, 'click', '[data-difficulty]', (event, button) => change(() => (state.difficulty = button.dataset.difficulty)));
-  on(element, 'click', '[data-source]', (event, button) => change(() => (state.source = button.dataset.source)));
+  on(element, 'click', '[data-source]', (event, button) => change(() => changeSource(button.dataset.source)));
   on(element, 'click', '[data-clear-group]', (event, button) => change(() => (state[button.dataset.clearGroup] = [])));
   on(element, 'click', '[data-remove-focus]', (event, button) => change(() => (state[focusKey()] = manualFocus().filter(id => id !== button.dataset.removeFocus))));
   on(element, 'change', '[data-topic-organisation]', (event, input) => change(() => { state.topicOrganisation = input.value; }));

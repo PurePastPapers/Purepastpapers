@@ -30,7 +30,7 @@ const pupilClassesView = () => import('./ui/views/pupil-classes.js?v=school-onbo
 const joinView = () => import('./ui/views/join-class.js?v=school-progress-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=mistakes-1-paper-ink-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=mistakes-1'))[name] });
-const papersView = () => import('./ui/views/papers.js?v=set-from-1-teacher-view-1');
+const papersView = () => import('./ui/views/papers.js?v=set-from-1-teacher-view-1-practice-audit-1');
 const comingSoonView = () => import('./ui/views/coming-soon.js?v=ai-marking-pilot-1');
 let flashcardsStyles;
 function flashcardsView() {
@@ -64,8 +64,8 @@ const ROUTES = [
   { path: '/subjects', load: () => import('./ui/views/subjects.js?v=schools-4') },
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
-  { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=paper-scripts-2') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1-teacher-view-1-answer-editor-2') },
+  { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=paper-scripts-2-practice-audit-1') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1-teacher-view-1-answer-editor-2-practice-audit-1') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
   { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1-paper-ink-1-answer-editor-1-whole-test-5'), layout: 'focus' },

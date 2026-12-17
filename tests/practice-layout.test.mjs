@@ -719,3 +719,37 @@ test('a long saved test heading wraps and keeps touch saving usable', { skip }, 
     assert.equal(result.maxMarks, snapshot.totalMarks);
   } finally { await page.close(); }
 });
+
+test('Switching practice source clears only incompatible sittings and labels the active source', { skip }, async () => {
+  const { page, errors } = await demoPage({ width: 1366, height: 900 });
+  try {
+    assert.equal(await page.locator('[data-source]').count(),0);
+    await page.goto(BASE + '#/practice?subject=EDX_ALEVEL_MATH_9MA0&mode=individual');
+    const more = page.locator('[data-section="fpop-more"]');
+    const sitting = page.locator('[data-filter="paper"]');
+    const source = id => page.locator('[data-source="' + id + '"]');
+    const open = async () => {
+      if (!await more.evaluate(box => box.open)) await more.locator('summary').click();
+    };
+    await source('official').waitFor({ state: 'attached' });
+    await open();
+    const id = await sitting.locator('option:not([value=""])').first().getAttribute('value');
+    await sitting.selectOption(id);
+    await open();
+    await source('both').click();
+    assert.equal(await sitting.inputValue(),id);
+    await open();
+    await source('ai').click();
+    assert.equal(await sitting.inputValue(),'');
+    assert.ok(await page.locator('[data-select]').count() > 0);
+    assert.ok(await page.locator('.ai-note').count() > 0);
+    assert.ok((await sitting.locator('option:not([value=""])').allTextContents()).every(s => /AI version/.test(s)));
+    await page.reload();
+    await page.locator('[data-clear-chip="source"]').click();
+    assert.equal(await source('official').getAttribute('aria-checked'),'true');
+    assert.equal(await page.locator('.ai-note').count(),0);
+    assert.deepEqual(errors,[]);
+  } finally {
+    await page.close();
+  }
+});
