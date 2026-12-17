@@ -610,6 +610,10 @@ def build_paper(paper, sources, spec_points, subject, write):
         literature.apply(pk, questions)
     if languages and pid in languages.REVIEW:
         languages.apply(pk, questions, assets, qp, ms, draw=write)
+    if code == '8136':
+        sys.path.insert(0, str(REPO))
+        from tools.boards.aqa import economics_rows
+        economics_rows.apply(pid, questions, assets, qp, ms, render, draw=write)
     if code == '8382' and write:
         sys.path.insert(0, str(REPO))
         from tools.boards.aqa import statistics_review
