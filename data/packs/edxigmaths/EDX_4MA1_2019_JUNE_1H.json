@@ -337,7 +337,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_U02_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -364,7 +365,7 @@
             "page": 5,
             "bbox": [
               0.042001,
-              0.129814,
+              0.126113,
               0.957999,
               0.290143
             ]
@@ -400,7 +401,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "27bec6e0f0eb16ddbda4eacd10da1d092766aff344f398c0258ae96d469ba161"
       },
       "part_label": "(b)"
     },
@@ -450,7 +465,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q02_U03_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -513,7 +529,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "part_display_review": "The average cycling speed also uses the printed details of the return trip.",
+        "part_display_review_source": "27bec6e0f0eb16ddbda4eacd10da1d092766aff344f398c0258ae96d469ba161"
       },
       "part_label": "(c)"
     },
@@ -2693,7 +2723,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q13_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q13_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q13_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q13_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1H/Q13_U03_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2720,7 +2751,7 @@
             "page": 15,
             "bbox": [
               0.042001,
-              0.129814,
+              0.127596,
               0.957999,
               0.505287
             ]
@@ -2755,7 +2786,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.127596
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "27bec6e0f0eb16ddbda4eacd10da1d092766aff344f398c0258ae96d469ba161"
       },
       "part_label": "(c)"
     },

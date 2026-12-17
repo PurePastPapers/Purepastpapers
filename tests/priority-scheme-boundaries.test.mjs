@@ -342,3 +342,34 @@ test('The cumulative frequency graph belongs to the drawing task and supports bo
   assert.ok(parts[0].provenance.source_regions.some(r => r.page === 11 && r.bbox[3] > .57));
   for (const q of parts.slice(1)) assert.deepEqual(q.depends_on_question_ids,[parts[0].question_id]);
 });
+
+test('International Maths gives the cumulative frequency table, drawing grid and each selected estimate in order', () => {
+  for (const [paper,number,page,end] of [
+    ['2022_JUNE_2H','13',13,.677],
+    ['2024_JUNE_2H','13',13,.61],
+    ['2024_NOVEMBER_2H','13',15,.56],
+  ]) {
+    const [table,draw,one,two] = [1,2,3,4].map(i => internationalPart(paper,'Q' + number + '_U0' + i));
+    assert.ok(draw.provenance.source_regions.some(r => r.page === page && r.bbox[1] < .07 && r.bbox[3] >= end));
+    assert.deepEqual(draw.depends_on_question_ids,[table.question_id]);
+    for (const q of [one,two]) assert.deepEqual(q.depends_on_question_ids,[draw.question_id]);
+  }
+  const d = internationalPart('2022_JUNE_2H','Q13_U04');
+  assert.ok(d.context.lead_in_image_url);
+  assert.ok(d.provenance.lead_in_regions.some(r => r.page === 13 && r.bbox[1] < .694 && r.bbox[3] > .728));
+});
+
+test('Page turns bring in the new grid, data, rule or condition even when the task already has a shared introduction', () => {
+  for (const [paper,ref,page,end] of [
+    ['2018_JUNE_1FR','Q17_U03',19,.66],
+    ['2018_JUNE_1H','Q10_U02',13,.115],
+    ['2020_JANUARY_2F','Q11_U04',11,.225],
+    ['2023_JUNE_1H','Q04_U03',7,.55],
+    ['2024_JUNE_2F','Q02_U05',5,.45],
+    ['2025_JUNE_2HR','Q14_U03',15,.25],
+  ]) {
+    const q = internationalPart(paper,ref);
+    const r = [...(q.provenance.lead_in_regions || []), ...(q.provenance.context_regions || [])];
+    assert.ok(r.some(x => x.page === page && x.bbox[3] > end),q.question_id);
+  }
+});

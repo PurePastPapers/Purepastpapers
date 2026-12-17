@@ -2266,7 +2266,7 @@
             "page": 15,
             "bbox": [
               0.041997,
-              0.557526,
+              0.547,
               0.958003,
               0.696002
             ]
@@ -2289,18 +2289,17 @@
         "part_display": "refined",
         "context_regions": [
           {
-            "page": 14,
+            "page": 15,
             "bbox": [
-              0.041997,
-              0.323971,
-              0.958003,
-              0.759859
+              0.042,
+              0.052,
+              0.958,
+              0.547
             ]
           }
         ],
-        "context_includes_stem_image": "Q12_stem.webp",
         "context_reasons": [
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2313,7 +2312,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.547
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "229b918e051ecdc1a10292a859e0dd6c1594d4fb9c10296185a610b2042427ad"
       },
       "part_label": "(c)"
     },

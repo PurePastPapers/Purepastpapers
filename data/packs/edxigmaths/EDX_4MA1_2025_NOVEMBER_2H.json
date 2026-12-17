@@ -2343,7 +2343,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2025_NOVEMBER_2H/Q14_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2025_NOVEMBER_2H/Q14_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2025_NOVEMBER_2H/Q14_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2025_NOVEMBER_2H/Q14_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2025_NOVEMBER_2H/Q14_U03_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2370,7 +2371,7 @@
             "page": 15,
             "bbox": [
               0.041997,
-              0.114441,
+              0.111276,
               0.958003,
               0.456325
             ]
@@ -2405,7 +2406,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.111276
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(c)"
     },

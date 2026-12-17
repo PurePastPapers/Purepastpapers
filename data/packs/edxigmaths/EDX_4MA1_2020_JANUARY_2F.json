@@ -3323,7 +3323,7 @@
             "page": 11,
             "bbox": [
               0.041997,
-              0.240128,
+              0.23368,
               0.958003,
               0.317851
             ]
@@ -3344,9 +3344,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.23368
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 9,
@@ -3358,7 +3369,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.23368
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "58d5203d30e9993a32ac27459955b546481df936458d85417a516747ef43a27b"
       },
       "part_label": "(b)"
     },
@@ -3405,7 +3430,7 @@
       "scheme_question_number": "11(c)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_2F/Q11_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_2F/Q11_U04_context.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_2F/Q11_U03_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_2F/Q11_scheme.webp"
       },
       "provenance": {
@@ -3454,9 +3479,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.23368
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 9,
@@ -3468,7 +3504,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.23368
+            ]
+          }
+        ],
+        "part_display_review": "Use the boiling and freezing points table for both comparisons.",
+        "part_display_review_source": "58d5203d30e9993a32ac27459955b546481df936458d85417a516747ef43a27b"
       },
       "part_label": "(c)"
     },
@@ -3567,21 +3617,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "Dr Strauss is going to cool chlorine from its boiling point to its freezing point. °C. He knows that it will take 2 minutes for the temperature of the chlorine to go down 10",
         "context_regions": [
           {
             "page": 11,
             "bbox": [
-              0.041997,
-              0.43075,
-              0.958003,
-              0.472328
+              0.042,
+              0.052,
+              0.958,
+              0.23368
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.04,
+              0.427,
+              0.96,
+              0.472
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3594,7 +3651,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.23368
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.04,
+              0.427,
+              0.96,
+              0.472
+            ]
+          }
+        ],
+        "part_display_review": "Include the boiling and freezing points table with the cooling rule.",
+        "part_display_review_source": "58d5203d30e9993a32ac27459955b546481df936458d85417a516747ef43a27b"
       },
       "part_label": "(d)"
     },

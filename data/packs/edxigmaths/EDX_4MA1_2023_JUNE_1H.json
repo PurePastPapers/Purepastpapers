@@ -520,7 +520,7 @@
             "page": 7,
             "bbox": [
               0.041997,
-              0.569221,
+              0.562315,
               0.958003,
               0.680405
             ]
@@ -541,9 +541,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.562315
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -555,7 +566,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.562315
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "d392fddea7059cb7a166dbaa9f371ab2fd2cf8078dac68cecd7b10795a01e0bb"
       },
       "part_label": "(b)"
     },
@@ -602,7 +627,7 @@
       "scheme_question_number": "4(c)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1H/Q04_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1H/Q04_U03_context.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1H/Q04_U02_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2023_JUNE_1H/Q04_scheme.webp"
       },
       "provenance": {
@@ -651,9 +676,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.562315
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -665,7 +701,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.562315
+            ]
+          }
+        ],
+        "part_display_review": "The rotation is drawn on the second grid, with shapes P and Q.",
+        "part_display_review_source": "d392fddea7059cb7a166dbaa9f371ab2fd2cf8078dac68cecd7b10795a01e0bb"
       },
       "part_label": "(c)"
     },

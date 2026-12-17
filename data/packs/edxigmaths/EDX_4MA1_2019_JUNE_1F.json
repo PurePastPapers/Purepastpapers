@@ -4091,7 +4091,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_U02_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -4118,7 +4119,7 @@
             "page": 15,
             "bbox": [
               0.042001,
-              0.129814,
+              0.126113,
               0.957999,
               0.290143
             ]
@@ -4154,7 +4155,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "46ad5e8ec8c8749df1afbc17c663cfc14eb265f8f37b97f781f34edef68ae87b"
       },
       "part_label": "(b)"
     },
@@ -4204,7 +4219,8 @@
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_full.webp",
         "stem_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_scheme.webp",
+        "lead_in_image_url": "assets/edxigmaths/EDX_4MA1_2019_JUNE_1F/Q15_U03_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -4267,7 +4283,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "part_display_review": "The average cycling speed also uses the printed details of the return trip.",
+        "part_display_review_source": "46ad5e8ec8c8749df1afbc17c663cfc14eb265f8f37b97f781f34edef68ae87b"
       },
       "part_label": "(c)"
     },

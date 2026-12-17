@@ -459,7 +459,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.114441,
+              0.111276,
               0.958003,
               0.286215
             ]
@@ -480,9 +480,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.111276
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -494,7 +505,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.111276
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "ca8566ba46b7dc8d2b69244b573e5f7df5e36af635dafcfe8e55179b8b6a7ea5"
       },
       "part_label": "(c)"
     },
@@ -590,21 +615,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "The diagram shows shape L drawn on a centimetre grid. L",
         "context_regions": [
           {
             "page": 5,
             "bbox": [
-              0.041997,
-              0.287075,
-              0.958003,
-              0.462605
+              0.04,
+              0.285,
+              0.96,
+              0.469
             ]
           }
         ],
-        "context_includes_stem_image": "Q02_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -617,7 +640,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.04,
+              0.285,
+              0.96,
+              0.469
+            ]
+          }
+        ],
+        "part_display_review": "Use the new shape L grid for the perimeter.",
+        "part_display_review_source": "ca8566ba46b7dc8d2b69244b573e5f7df5e36af635dafcfe8e55179b8b6a7ea5"
       },
       "part_label": "(d)"
     },
@@ -664,7 +701,7 @@
       "scheme_question_number": "2(e)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2024_JUNE_2F/Q02_full.webp",
-        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2024_JUNE_2F/Q02_U05_context.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2024_JUNE_2F/Q02_U04_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2024_JUNE_2F/Q02_scheme.webp"
       },
       "provenance": {
@@ -713,9 +750,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.04,
+              0.285,
+              0.96,
+              0.469
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -727,7 +775,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.04,
+              0.285,
+              0.96,
+              0.469
+            ]
+          }
+        ],
+        "part_display_review": "The area is read independently from the same shape L grid.",
+        "part_display_review_source": "ca8566ba46b7dc8d2b69244b573e5f7df5e36af635dafcfe8e55179b8b6a7ea5"
       },
       "part_label": "(e)"
     },

@@ -4371,7 +4371,7 @@
             "page": 19,
             "bbox": [
               0.041997,
-              0.342656,
+              0.339021,
               0.958003,
               0.872103
             ]
@@ -4392,9 +4392,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q19_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.339021
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 13,
@@ -4406,7 +4417,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 19,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.339021
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "00e0c107d375a38a31732f0e225a5b69701357f6d1299dee4bbb4d2c88591ef0"
       },
       "part_label": "(b)"
     },

@@ -2499,7 +2499,6 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "25 workers spent more than W hours working from home.",
         "context_regions": [
           {
             "page": 12,
@@ -2507,24 +2506,12 @@
               0.041997,
               0.370167,
               0.958003,
-              0.924117
-            ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.256115
+              0.926493
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "builds on the previous answer",
-          "earlier figure or data",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2537,11 +2524,37 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.370167,
+              0.958003,
+              0.926493
+            ]
+          }
+        ],
+        "lead_in_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.04,
+              0.227003,
+              0.96,
+              0.255935
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4MA1_2024_JUNE_2HR_Q11_U01",
+        "part_display_review": "The estimate uses the cumulative frequency graph. Other readings of that graph are separate tasks.",
+        "part_display_review_source": "319109c94aa2f9f7b8224d3725fce07e07c15247ec7a6c39f2c320e3e6884ca9"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [
-        "EDX_4MA1_2024_JUNE_2HR_Q11_U02"
+        "EDX_4MA1_2024_JUNE_2HR_Q11_U01"
       ],
       "lead_in_overlap": {
         "lead": "assets/edxigmaths/EDX_4MA1_2024_JUNE_2HR/Q11_U03_leadin.webp",

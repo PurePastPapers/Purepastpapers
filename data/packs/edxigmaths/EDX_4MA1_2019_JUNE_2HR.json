@@ -2152,7 +2152,6 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "One of the 100 adults is chosen at random.",
         "context_regions": [
           {
             "page": 10,
@@ -2160,24 +2159,12 @@
               0.042001,
               0.371195,
               0.957999,
-              0.874087
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.042001,
-              0.068076,
-              0.957999,
-              0.3046
+              0.876462
             ]
           }
         ],
-        "context_includes_stem_image": "Q13_stem.webp",
         "context_reasons": [
-          "builds on the previous answer",
-          "earlier figure or data",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2190,11 +2177,37 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042001,
+              0.371195,
+              0.957999,
+              0.876462
+            ]
+          }
+        ],
+        "lead_in_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.04,
+              0.276706,
+              0.96,
+              0.304154
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4MA1_2019_JUNE_2HR_Q13_U01",
+        "part_display_review": "The estimate uses the cumulative frequency graph. Other readings of that graph are separate tasks.",
+        "part_display_review_source": "70abb384a4809ca373efc5b350d64118688dd430511f9990889a75a0521c015e"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [
-        "EDX_4MA1_2019_JUNE_2HR_Q13_U02"
+        "EDX_4MA1_2019_JUNE_2HR_Q13_U01"
       ],
       "lead_in_overlap": {
         "lead": "assets/edxigmaths/EDX_4MA1_2019_JUNE_2HR/Q13_U03_leadin.webp",
@@ -3259,7 +3272,7 @@
             "page": 17,
             "bbox": [
               0.042001,
-              0.395645,
+              0.389466,
               0.957999,
               0.836448
             ]
@@ -3280,9 +3293,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q18_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.389466
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 10,
@@ -3294,7 +3318,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 17,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.389466
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "70abb384a4809ca373efc5b350d64118688dd430511f9990889a75a0521c015e"
       },
       "part_label": "(d)"
     },

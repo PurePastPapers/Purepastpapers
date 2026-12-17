@@ -1704,9 +1704,16 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_from_linked_part": "EDX_4MA1_2020_NOVEMBER_1HR_Q11_U01",
+        "part_display_review": "The instruction says to draw the graph for the student’s completed table.",
+        "part_display_review_source": "8cd02ab5addb994da98f538bf65692b00e1f473be11a664bc05d37d83585e7aa"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4MA1_2020_NOVEMBER_1HR_Q11_U01"
+      ]
     },
     {
       "question_id": "EDX_4MA1_2020_NOVEMBER_1HR_Q11_U03",
@@ -1807,13 +1814,12 @@
               0.041997,
               0.069328,
               0.958003,
-              0.728666
+              0.731041
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "builds on the previous answer"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1826,7 +1832,22 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.731041
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4MA1_2020_NOVEMBER_1HR_Q11_U02",
+        "part_display_review": "The estimate uses the cumulative frequency graph. Other readings of that graph are separate tasks.",
+        "part_display_review_source": "8cd02ab5addb994da98f538bf65692b00e1f473be11a664bc05d37d83585e7aa"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [

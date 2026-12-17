@@ -2199,7 +2199,8 @@
       "scheme_question_number": "6(e)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q06_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q06_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q06_U05_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2226,7 +2227,7 @@
             "page": 9,
             "bbox": [
               0.041997,
-              0.254598,
+              0.253709,
               0.958003,
               0.517073
             ]
@@ -2247,9 +2248,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q06_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.253709
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -2261,7 +2273,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 9,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.253709
+            ]
+          }
+        ],
+        "part_display_review": "Include the information printed before the task on the continuation page. Keep the first line clear of the diagram or condition above it.",
+        "part_display_review_source": "ae8708e95b7e627ac22d4f962faea596a4f0f5bb24b20f54a2a4f713a3cf2d3c"
       },
       "part_label": "(e)"
     },
