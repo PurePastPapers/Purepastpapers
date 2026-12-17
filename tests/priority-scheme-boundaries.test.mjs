@@ -452,3 +452,30 @@ test('Further Pure links computed results and keeps supplied identities availabl
   assert.ok(q.provenance.source_regions[0].bbox[1] > .148);
   assert.ok(q.provenance.context_regions.some(r => r.page === 18 && r.bbox[3] > .145));
 });
+
+test('Further Pure graph tasks retain the whole table and give the labelled grid once in a linked estimate', () => {
+  for (const [paper,no,page,edge] of [['2019_JUNE_01R','08',20,.21],['2021_JUNE_02','07',20,.23]]) {
+    const table = internationalFurther(paper,'Q' + no + '_U01');
+    const plot = internationalFurther(paper,'Q' + no + '_U02');
+    const estimate = internationalFurther(paper,'Q' + no + '_U03');
+    assert.ok(table.provenance.source_regions.some(r => r.page === page && r.bbox[3] > edge));
+    assert.ok(!table.context.stem_image_url);
+    assert.ok(plot.provenance.source_regions.at(-1).bbox[1] < .07);
+    assert.equal(estimate.provenance.context_from_linked_part,plot.question_id);
+    assert.deepEqual(estimate.provenance.source_regions.map(r => r.page),[page]);
+  }
+});
+test('Asymptote tasks carry the complete denominator, intercepts and printed point into the correct parts', () => {
+  const asymptote = internationalFurther('2020_JANUARY_02R','Q11_U04');
+  assert.ok(asymptote.provenance.context_regions[0].bbox[3] > .109);
+  for (const [paper,no,i] of [['2022_JANUARY_02','10',3],['2022_JUNE_02R','10',4],['2024_NOVEMBER_02','10',3],['2025_JUNE_02','10',3]]) {
+    const get = n => internationalFurther(paper,'Q' + no + '_U0' + n);
+    assert.deepEqual(get(i).depends_on_question_ids,[get(1).question_id,get(2).question_id]);
+  }
+  const slope = internationalFurther('2025_JUNE_02','Q10_U04');
+  const point = slope.provenance.context_regions.at(-1);
+  assert.ok(point.page === 26 && point.bbox[1] < .358 && point.bbox[3] > .396);
+  const ef = internationalFurther('2025_JUNE_02R','Q10_U06');
+  assert.ok(ef.provenance.context_regions.some(r => r.page === 26 && r.bbox[1] < .474 && r.bbox[3] > .504));
+  assert.deepEqual(ef.depends_on_question_ids,['EDX_4PM1_2025_JUNE_02R_Q10_U01']);
+});

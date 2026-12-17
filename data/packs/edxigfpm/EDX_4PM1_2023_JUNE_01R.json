@@ -847,7 +847,7 @@
             "page": 9,
             "bbox": [
               0.071,
-              0.078,
+              0.057,
               0.935,
               0.728
             ]
@@ -909,7 +909,7 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
         "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
         "question_region_box": "CropBox"
       },
@@ -959,7 +959,8 @@
       "scheme_question_number": "4(c)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q04_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q04_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q04_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q04_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -998,42 +999,6 @@
               0.28189911,
               0.958027282,
               0.37462908
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.714391691
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.041972718,
-              0.894658754,
-              0.958027282,
-              0.931750742
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.742581602
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041972718,
-              0.889465875,
-              0.958027282,
-              0.926557864
             ]
           }
         ],
@@ -1091,30 +1056,35 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "source_region_page_pixels": [
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ]
+        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
         ],
-        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part.",
-        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.728
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 9,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.728
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2023_JUNE_01R_Q04_U01"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [

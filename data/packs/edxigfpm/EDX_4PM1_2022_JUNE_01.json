@@ -1243,26 +1243,17 @@
           {
             "page": 16,
             "bbox": [
-              0.041997,
-              0.065151,
-              0.958003,
-              0.130229
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.041997,
-              0.146863,
-              0.958003,
-              0.274166
+              0.042,
+              0.062,
+              0.958,
+              0.274
             ]
           },
           {
             "page": 17,
             "bbox": [
               0.071,
-              0.078,
+              0.057,
               0.935,
               0.721
             ]
@@ -1324,8 +1315,8 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
-        "part_display_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Keep the two rows of the table and the drawing instruction together.",
+        "part_display_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Keep the two rows of the table and the drawing instruction together.",
         "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2",
         "question_region_box": "CropBox"
       },
@@ -1435,26 +1426,17 @@
         "part_display": "refined",
         "context_regions": [
           {
-            "page": 16,
+            "page": 17,
             "bbox": [
-              0.041997,
-              0.065151,
-              0.958003,
-              0.130229
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.041997,
-              0.146863,
-              0.958003,
-              0.212988
+              0.071,
+              0.057,
+              0.935,
+              0.721
             ]
           }
         ],
         "context_reasons": [
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1495,9 +1477,22 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
-        "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2"
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Keep the two rows of the table and the drawing instruction together.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid.",
+        "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.721
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2022_JUNE_01_Q06_U01"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [
@@ -1548,7 +1543,8 @@
       "scheme_question_number": "6(d)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01/Q06_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01/Q06_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01/Q06_U03_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1587,42 +1583,6 @@
               0.37611276,
               0.958027282,
               0.475519288
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.709940653
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.041972718,
-              0.890207715,
-              0.958027282,
-              0.927299703
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.738130564
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.041972718,
-              0.885014837,
-              0.958027282,
-              0.925074184
             ]
           }
         ],
@@ -1680,31 +1640,36 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "source_region_page_pixels": [
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ]
+        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Keep the two rows of the table and the drawing instruction together.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+        "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
         ],
-        "full_scheme_review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
-        "part_display_review_source": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2"
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.721
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.721
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2022_JUNE_01_Q06_U01"
       },
       "part_label": "(d)",
       "depends_on_question_ids": [

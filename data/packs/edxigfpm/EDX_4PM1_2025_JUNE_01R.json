@@ -1571,7 +1571,6 @@
       "scheme_question_number": "7(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01R/Q07_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01R/Q07_U01_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01R/Q07_scheme.webp"
       },
       "provenance": {
@@ -1619,7 +1618,7 @@
               0.041997,
               0.067619,
               0.958003,
-              0.201661
+              0.196588
             ]
           }
         ],
@@ -1637,8 +1636,6 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q07_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
           {
@@ -1660,7 +1657,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table.",
+        "part_display_review_source": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973"
       },
       "part_label": "(a)"
     },
@@ -1752,7 +1752,7 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.193788,
+              0.196588,
               0.958003,
               0.246771
             ]
@@ -1761,9 +1761,9 @@
             "page": 15,
             "bbox": [
               0.071,
-              0.078,
+              0.057,
               0.935,
-              0.899
+              0.888353
             ]
           }
         ],
@@ -1785,16 +1785,15 @@
           {
             "page": 14,
             "bbox": [
-              0.041997,
-              0.067619,
-              0.958003,
-              0.193788
+              0.042,
+              0.063,
+              0.958,
+              0.196588
             ]
           }
         ],
-        "context_includes_stem_image": "Q07_stem.webp",
         "context_reasons": [
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1826,9 +1825,20 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them. Finish after the last negative tick, above the instruction for a spare grid. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
         "part_display_review_source": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.063,
+              0.958,
+              0.196588
+            ]
+          }
+        ]
       },
       "part_label": "(b)"
     },
@@ -1926,24 +1936,6 @@
               0.958003,
               0.336992
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.911973
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.932104
-            ]
           }
         ],
         "original_parts": [
@@ -1961,9 +1953,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q07_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.888353
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 17,
@@ -2021,8 +2024,21 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part.",
-        "part_display_review_source": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973"
+        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+        "part_display_review_source": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 15,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.888353
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2025_JUNE_01R_Q07_U02"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [

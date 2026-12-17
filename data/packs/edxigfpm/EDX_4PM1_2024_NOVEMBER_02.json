@@ -559,7 +559,6 @@
       "scheme_question_number": "4(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_02/Q04_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_02/Q04_U01_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_02/Q04_scheme.webp"
       },
       "provenance": {
@@ -598,7 +597,7 @@
               0.041997,
               0.068321,
               0.958003,
-              0.237607
+              0.23368
             ]
           }
         ],
@@ -616,8 +615,6 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
           {
@@ -648,7 +645,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
       "part_label": "(a)"
     },
@@ -731,7 +731,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.231893,
+              0.23368,
               0.958003,
               0.282693
             ]
@@ -740,7 +740,7 @@
             "page": 9,
             "bbox": [
               0.071,
-              0.078,
+              0.057,
               0.935,
               0.53
             ]
@@ -764,16 +764,15 @@
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.068321,
-              0.958003,
-              0.231893
+              0.042,
+              0.063,
+              0.958,
+              0.23368
             ]
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -805,9 +804,20 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
         "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.063,
+              0.958,
+              0.23368
+            ]
+          }
+        ]
       },
       "part_label": "(b)"
     },
@@ -896,42 +906,6 @@
               0.958027282,
               0.377596439
             ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.511127596
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.041972718,
-              0.859050445,
-              0.958027282,
-              0.914688427
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.539317507
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041972718,
-              0.887240356,
-              0.958027282,
-              0.924332344
-            ]
           }
         ],
         "original_parts": [
@@ -949,9 +923,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.53
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 12,
@@ -1000,30 +985,21 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "source_region_page_pixels": [
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ]
+        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 9,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.53
+            ]
+          }
         ],
-        "part_display_review": "The estimate needs the curve drawn on the grid in the earlier part.",
-        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
+        "context_from_linked_part": "EDX_4PM1_2024_NOVEMBER_02_Q04_U02"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [
@@ -3309,17 +3285,48 @@
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.149873,
-              0.958003,
-              0.175976
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.143175,
+              0.958,
+              0.175
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
-        "context_reasons": [],
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.143175,
+              0.958,
+              0.175
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },
@@ -3418,18 +3425,49 @@
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.240098,
-              0.958003,
-              0.266202
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.235905,
+              0.958,
+              0.266
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
-        "context_reasons": [],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_check": "joint_tariff_whole_question",
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.235905,
+              0.958,
+              0.266
+            ]
+          }
+        ]
       },
       "part_label": "(b)(i)–(ii)"
     },
@@ -3512,7 +3550,7 @@
             "page": 29,
             "bbox": [
               0.071,
-              0.078,
+              0.057,
               0.935,
               0.481
             ]
@@ -3532,9 +3570,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q10_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 23,
@@ -3556,11 +3605,26 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
         "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          }
+        ]
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_NOVEMBER_02_Q10_U01",
+        "EDX_4PM1_2024_NOVEMBER_02_Q10_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_NOVEMBER_02_Q10_U04",
@@ -3655,21 +3719,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "Point A lies on C such that the gradient of C at A is parallel to the line 4 y(cid:31)x(cid:30)7 with equation The normal to C at A intersects the x-axis at point D and the y-axis at point E Given that the x coordinate of A is positive,",
         "context_regions": [
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.408705,
-              0.958003,
-              0.495381
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.405,
+              0.958,
+              0.495
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3692,9 +3763,29 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
+        "part_display_review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
         "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.143175
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.405,
+              0.958,
+              0.495
+            ]
+          }
+        ]
       },
       "part_label": "(d)"
     }

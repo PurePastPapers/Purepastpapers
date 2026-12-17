@@ -3344,7 +3344,7 @@
     ],
     "scheme_source_sha256": "29cba5f04a48c460164dbef1b5b9ae4437b0ee46dd001d930dc4c012d61e886b",
     "marks": 4,
-    "review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table.",
     "source_regions": [
       {
         "page": 24,
@@ -3359,13 +3359,15 @@
         "page": 25,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.834
         ]
       }
     ],
-    "question_region_box": "CropBox"
+    "question_region_box": "CropBox",
+    "context_regions": [],
+    "context_reasons": []
   },
   "EDX_4PM1_2022_JANUARY_01R_Q09_U02": {
     "source_sha256": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8",
@@ -3418,10 +3420,37 @@
     ],
     "scheme_source_sha256": "29cba5f04a48c460164dbef1b5b9ae4437b0ee46dd001d930dc4c012d61e886b",
     "marks": 5,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
     "add_dependencies": [
       "EDX_4PM1_2022_JANUARY_01R_Q09_U01"
-    ]
+    ],
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041972718,
+          0.370919881,
+          0.958027282,
+          0.434718101
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 25,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.834
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2022_JANUARY_01R_Q09_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JANUARY_02R_Q03_U01": {
     "source_sha256": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c",
@@ -3766,31 +3795,22 @@
     ],
     "scheme_source_sha256": "d4b548ddd41cadbdf0536a9375b7752c9481bed38c098ff554793fc3dbb01a1c",
     "marks": 4,
-    "review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Use the complete printed Q6 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Keep the two rows of the table and the drawing instruction together.",
     "source_regions": [
       {
         "page": 16,
         "bbox": [
-          0.041997,
-          0.065151,
-          0.958003,
-          0.130229
-        ]
-      },
-      {
-        "page": 16,
-        "bbox": [
-          0.041997,
-          0.146863,
-          0.958003,
-          0.274166
+          0.042,
+          0.062,
+          0.958,
+          0.274
         ]
       },
       {
         "page": 17,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.721
         ]
@@ -3840,10 +3860,26 @@
     ],
     "scheme_source_sha256": "d4b548ddd41cadbdf0536a9375b7752c9481bed38c098ff554793fc3dbb01a1c",
     "marks": 3,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid.",
     "add_dependencies": [
       "EDX_4PM1_2022_JUNE_01_Q06_U01"
-    ]
+    ],
+    "context_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.721
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2022_JUNE_01_Q06_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JUNE_01_Q06_U03": {
     "source_sha256": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2",
@@ -3887,10 +3923,37 @@
     ],
     "scheme_source_sha256": "d4b548ddd41cadbdf0536a9375b7752c9481bed38c098ff554793fc3dbb01a1c",
     "marks": 4,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
     "add_dependencies": [
       "EDX_4PM1_2022_JUNE_01_Q06_U01"
-    ]
+    ],
+    "source_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.041972718,
+          0.37611276,
+          0.958027282,
+          0.475519288
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.721
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2022_JUNE_01_Q06_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JUNE_01_Q07_U01": {
     "source_sha256": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2",
@@ -4539,7 +4602,7 @@
     ],
     "scheme_source_sha256": "894cf19d651bbeb140fb016965f941b38cca0aa4ce66ea680faf553502d15640",
     "marks": 4,
-    "review": "Use the complete printed Q5 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Use the complete printed Q5 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
     "source_regions": [
       {
         "page": 12,
@@ -4554,7 +4617,7 @@
         "page": 13,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.591
         ]
@@ -4595,10 +4658,37 @@
     ],
     "scheme_source_sha256": "894cf19d651bbeb140fb016965f941b38cca0aa4ce66ea680faf553502d15640",
     "marks": 3,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
     "add_dependencies": [
       "EDX_4PM1_2022_JUNE_02R_Q05_U01"
-    ]
+    ],
+    "source_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.041972718,
+          0.24851632,
+          0.958027282,
+          0.308605341
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.591
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2022_JUNE_02R_Q05_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JUNE_02R_Q09_U01": {
     "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
@@ -4659,7 +4749,23 @@
     ],
     "scheme_source_sha256": "894cf19d651bbeb140fb016965f941b38cca0aa4ce66ea680faf553502d15640",
     "marks": 2,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.159
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2022_JUNE_02R_Q10_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JUNE_02R_Q10_U03": {
     "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
@@ -4694,7 +4800,23 @@
     ],
     "scheme_source_sha256": "894cf19d651bbeb140fb016965f941b38cca0aa4ce66ea680faf553502d15640",
     "marks": 4,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.159
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2022_JUNE_02R_Q10_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2023_JANUARY_01_Q01_U01": {
     "source_sha256": "d87c7a569385d069221c12d375135cd713682745ca873795e6369ac514409bbf",
@@ -5150,7 +5272,7 @@
     ],
     "scheme_source_sha256": "291fc4aa984a02d5b015440ba6887f8a4e340ee7f059e7f7546a2ae9ff2a6072",
     "marks": 4,
-    "review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
     "source_regions": [
       {
         "page": 16,
@@ -5165,7 +5287,7 @@
         "page": 17,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.566
         ]
@@ -5224,10 +5346,37 @@
     ],
     "scheme_source_sha256": "291fc4aa984a02d5b015440ba6887f8a4e340ee7f059e7f7546a2ae9ff2a6072",
     "marks": 6,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
     "add_dependencies": [
       "EDX_4PM1_2023_JANUARY_01_Q07_U01"
-    ]
+    ],
+    "source_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.041972718,
+          0.358308605,
+          0.958027282,
+          0.458456973
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.566
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2023_JANUARY_01_Q07_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2023_JANUARY_01_Q08_U01": {
     "source_sha256": "d87c7a569385d069221c12d375135cd713682745ca873795e6369ac514409bbf",
@@ -7225,7 +7374,7 @@
     ],
     "scheme_source_sha256": "bfd9823992501c8ed2fd76fdd2252c20152753de6f3cb65b9ef2dc7a0498dc6c",
     "marks": 2,
-    "review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods.",
+    "review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods. Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table.",
     "scheme_regions": [
       {
         "page": 16,
@@ -7245,7 +7394,21 @@
           0.108123
         ]
       }
-    ]
+    ],
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.068476,
+          0.958003,
+          0.196588
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02_Q07_U02": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -7280,13 +7443,13 @@
     ],
     "scheme_source_sha256": "bfd9823992501c8ed2fd76fdd2252c20152753de6f3cb65b9ef2dc7a0498dc6c",
     "marks": 2,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
     "source_regions": [
       {
         "page": 14,
         "bbox": [
           0.041997,
-          0.194227,
+          0.196588,
           0.958003,
           0.245031
         ]
@@ -7295,13 +7458,27 @@
         "page": 15,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.534
         ]
       }
     ],
-    "question_region_box": "CropBox"
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.196588
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2025_JUNE_02_Q07_U03": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -7345,10 +7522,37 @@
     ],
     "scheme_source_sha256": "bfd9823992501c8ed2fd76fdd2252c20152753de6f3cb65b9ef2dc7a0498dc6c",
     "marks": 6,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
     "add_dependencies": [
       "EDX_4PM1_2025_JUNE_02_Q07_U02"
-    ]
+    ],
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041972718,
+          0.245548961,
+          0.958027282,
+          0.335311573
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.534
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2025_JUNE_02_Q07_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02_Q09_U01": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -7930,7 +8134,7 @@
         "page": 20,
         "bbox": [
           0.042001,
-          0.228189,
+          0.226261,
           0.957999,
           0.27474
         ]
@@ -7939,15 +8143,29 @@
         "page": 21,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.719
         ]
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.226261
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2019_JUNE_01R_Q08_U03": {
     "source_sha256": "35c4b83403ef175ffb20f3106f0d17e09989b8bba41f9020809f7cfc1d931352",
@@ -7955,7 +8173,23 @@
       "EDX_4PM1_2019_JUNE_01R_Q08_U02"
     ],
     "marks": 3,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid.",
+    "context_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.719
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2019_JUNE_01R_Q08_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2019_JUNE_01R_Q08_U04": {
     "source_sha256": "35c4b83403ef175ffb20f3106f0d17e09989b8bba41f9020809f7cfc1d931352",
@@ -7963,7 +8197,34 @@
       "EDX_4PM1_2019_JUNE_01R_Q08_U02"
     ],
     "marks": 4,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.041972718,
+          0.337537092,
+          0.958027282,
+          0.398367953
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.719
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2019_JUNE_01R_Q08_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2019_JUNE_02_Q07_U01": {
     "source_sha256": "ce7943ff218ae2dbc42980475f83626f7f943a6bac6f7bfbd20c9949f159e5a6",
@@ -8281,7 +8542,7 @@
       "(b)(ii)"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Keep the complete denominator x + 1.",
     "context_regions": [
       {
         "page": 36,
@@ -8289,7 +8550,7 @@
           0.042,
           0.053,
           0.958,
-          0.107
+          0.111276
         ]
       }
     ],
@@ -8465,15 +8726,29 @@
         "page": 9,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.596
         ]
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them. Start the scored task immediately below its printed setup.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Start the scored task immediately below its printed setup. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.237389
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2020_NOVEMBER_02R_Q04_U04": {
     "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
@@ -8481,7 +8756,34 @@
       "EDX_4PM1_2020_NOVEMBER_02R_Q04_U02"
     ],
     "marks": 5,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041972718,
+          0.387982196,
+          0.958027282,
+          0.495548961
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.596
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2020_NOVEMBER_02R_Q04_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2021_JUNE_01_Q02_U01": {
     "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
@@ -8684,7 +8986,7 @@
         "page": 20,
         "bbox": [
           0.041997,
-          0.255627,
+          0.247774,
           0.958003,
           0.34056
         ]
@@ -8693,15 +8995,29 @@
         "page": 21,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.662
         ]
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.247774
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2021_JUNE_02_Q07_U03": {
     "source_sha256": "bb209ba9a09eff1534cbb88ae8fd2480f7fea902ab557f38953a1ed0360b1fa8",
@@ -8709,7 +9025,34 @@
       "EDX_4PM1_2021_JUNE_02_Q07_U02"
     ],
     "marks": 5,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.041972718,
+          0.341246291,
+          0.958027282,
+          0.465133531
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.662
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2021_JUNE_02_Q07_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2021_NOVEMBER_01_Q03_U01": {
     "source_sha256": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd",
@@ -8809,15 +9152,29 @@
         "page": 23,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.899
         ]
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them. Start the scored task immediately below its printed setup.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Start the scored task immediately below its printed setup. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.253825
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2021_NOVEMBER_02_Q08_U03": {
     "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
@@ -8825,7 +9182,34 @@
       "EDX_4PM1_2021_NOVEMBER_02_Q08_U02"
     ],
     "marks": 5,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.038345,
+          0.309016,
+          0.961655,
+          0.368284
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 23,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.899
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2021_NOVEMBER_02_Q08_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JANUARY_01_Q03_U01": {
     "source_sha256": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970",
@@ -9068,15 +9452,15 @@
           0.042,
           0.053,
           0.958,
-          0.119747
+          0.119
         ]
       }
     ],
     "context_reasons": [
-      "Printed information before this part"
+      "Printed setup for this part"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JANUARY_02_Q10_U04": {
@@ -9131,14 +9515,14 @@
         "page": 25,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.721
         ]
       }
     ],
     "marks": 4,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JANUARY_02_Q08_U03": {
@@ -9147,7 +9531,7 @@
       "EDX_4PM1_2022_JANUARY_02_Q08_U01"
     ],
     "marks": 5,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
     "source_regions": [
       {
         "page": 24,
@@ -9156,42 +9540,6 @@
           0.387982,
           0.958027282,
           0.454005935
-        ]
-      },
-      {
-        "page": 25,
-        "bbox": [
-          0.041972718,
-          0.045252226,
-          0.958027282,
-          0.709940653
-        ]
-      },
-      {
-        "page": 25,
-        "bbox": [
-          0.041972718,
-          0.890207715,
-          0.958027282,
-          0.932492582
-        ]
-      },
-      {
-        "page": 27,
-        "bbox": [
-          0.041972718,
-          0.045252226,
-          0.958027282,
-          0.726261128
-        ]
-      },
-      {
-        "page": 27,
-        "bbox": [
-          0.041972718,
-          0.90727003,
-          0.958027282,
-          0.941394659
         ]
       }
     ],
@@ -9227,15 +9575,34 @@
         "page": 33,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.553
         ]
       }
     ],
     "marks": 3,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.119
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2022_JANUARY_02_Q10_U01",
+      "EDX_4PM1_2022_JANUARY_02_Q10_U02"
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2022_JANUARY_02_Q10_U01"
   },
   "EDX_4PM1_2022_JANUARY_02_Q10_U05": {
     "source_sha256": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f",
@@ -9400,15 +9767,47 @@
         "page": 33,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.451
         ]
       }
     ],
     "marks": 5,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.145401
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.266,
+          0.958,
+          0.293027
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.339021,
+          0.958,
+          0.402
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2022_JUNE_02_Q11_U05": {
     "source_sha256": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
@@ -9424,8 +9823,58 @@
       }
     ],
     "marks": 4,
-    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
-    "question_region_box": "CropBox"
+    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.145401
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.208457,
+          0.958,
+          0.265
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.266,
+          0.958,
+          0.293027
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.339021,
+          0.958,
+          0.402
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.481454,
+          0.958,
+          0.511
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2022_JUNE_02R_Q03_U01": {
     "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
@@ -9551,15 +10000,15 @@
           0.042,
           0.053,
           0.958,
-          0.159374
+          0.159
         ]
       }
     ],
     "context_reasons": [
-      "Printed information before this part"
+      "Printed setup for this part"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JUNE_02R_Q11_U02": {
@@ -9614,15 +10063,42 @@
         "page": 31,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.54
         ]
       }
     ],
     "marks": 3,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.159
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.302,
+          0.958,
+          0.347
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2022_JUNE_02R_Q10_U01",
+      "EDX_4PM1_2022_JUNE_02R_Q10_U02"
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2022_JUNE_02R_Q10_U05": {
     "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
@@ -9638,8 +10114,40 @@
       }
     ],
     "marks": 7,
-    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
-    "question_region_box": "CropBox"
+    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.159
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.302,
+          0.958,
+          0.347
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.426,
+          0.958,
+          0.488
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2023_JANUARY_01R_Q07_U04": {
     "source_sha256": "d91bb7d0a08f6db75b5807107f6c0d7b21b034fb55fcf58c80678632ef3bae43",
@@ -9943,14 +10451,14 @@
         "page": 9,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.728
         ]
       }
     ],
     "marks": 4,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2023_JUNE_01R_Q04_U02": {
@@ -9959,7 +10467,34 @@
       "EDX_4PM1_2023_JUNE_01R_Q04_U01"
     ],
     "marks": 5,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041972718,
+          0.28189911,
+          0.958027282,
+          0.37462908
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.728
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2023_JUNE_01R_Q04_U01",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2023_JUNE_02_Q08_U04": {
     "source_sha256": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f",
@@ -10098,7 +10633,7 @@
       "(a)(ii)"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup. This is also the introduction for the sketch.",
     "source_regions": [
       {
         "page": 24,
@@ -10168,14 +10703,14 @@
         "page": 25,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.712
         ]
       }
     ],
     "marks": 3,
-    "review": "Include the original facing grid or axes with the instruction to draw on them. Retain the earlier calculated result needed here, with its own mark limit. This standalone part needs the same original diagram or equation.",
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Retain the earlier calculated result needed here, with its own mark limit. This standalone part needs the same original diagram or equation. Keep the complete continuation heading and top of the vertical axis.",
     "question_region_box": "CropBox",
     "context_regions": [
       {
@@ -10453,7 +10988,31 @@
       "(a)(ii)"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award."
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.143175
+        ]
+      },
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.143175,
+          0.958,
+          0.175
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2024_NOVEMBER_02_Q10_U02": {
     "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
@@ -10463,7 +11022,31 @@
       "(b)(ii)"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award."
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.143175
+        ]
+      },
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.235905,
+          0.958,
+          0.266
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2024_NOVEMBER_02_Q04_U02": {
     "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
@@ -10472,7 +11055,7 @@
         "page": 8,
         "bbox": [
           0.041997,
-          0.231893,
+          0.23368,
           0.958003,
           0.282693
         ]
@@ -10481,15 +11064,29 @@
         "page": 9,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.53
         ]
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.23368
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2024_NOVEMBER_02_Q04_U03": {
     "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
@@ -10497,7 +11094,34 @@
       "EDX_4PM1_2024_NOVEMBER_02_Q04_U02"
     ],
     "marks": 4,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041972718,
+          0.283382789,
+          0.958027282,
+          0.377596439
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.53
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2024_NOVEMBER_02_Q04_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2024_NOVEMBER_02_Q10_U03": {
     "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
@@ -10515,15 +11139,33 @@
         "page": 29,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.481
         ]
       }
     ],
     "marks": 3,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.143175
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2024_NOVEMBER_02_Q10_U01",
+      "EDX_4PM1_2024_NOVEMBER_02_Q10_U02"
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2024_NOVEMBER_02_Q10_U04": {
     "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
@@ -10539,8 +11181,31 @@
       }
     ],
     "marks": 11,
-    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
-    "question_region_box": "CropBox"
+    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.143175
+        ]
+      },
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.405,
+          0.958,
+          0.495
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2025_JUNE_01R_Q08_U02": {
     "source_sha256": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
@@ -10583,7 +11248,7 @@
         "page": 14,
         "bbox": [
           0.041997,
-          0.193788,
+          0.196588,
           0.958003,
           0.246771
         ]
@@ -10592,15 +11257,29 @@
         "page": 15,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
-          0.899
+          0.888353
         ]
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Finish after the last negative tick, above the instruction for a spare grid. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.196588
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2025_JUNE_01R_Q07_U03": {
     "source_sha256": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
@@ -10608,7 +11287,34 @@
       "EDX_4PM1_2025_JUNE_01R_Q07_U02"
     ],
     "marks": 6,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.247631,
+          0.958003,
+          0.336992
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.888353
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2025_JUNE_01R_Q07_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02_Q10_U01": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -10635,15 +11341,15 @@
           0.042,
           0.053,
           0.958,
-          0.156316
+          0.147626
         ]
       }
     ],
     "context_reasons": [
-      "Printed information before this part"
+      "Printed setup for this part"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02_Q10_U03": {
@@ -10655,22 +11361,41 @@
           0.041997,
           0.303499,
           0.958003,
-          0.364386
+          0.355341
         ]
       },
       {
         "page": 27,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.531
         ]
       }
     ],
     "marks": 3,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. End before the numerator of the coordinates used in (d). Keep the complete continuation heading and top of the vertical axis. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.147626
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_02_Q10_U01",
+      "EDX_4PM1_2025_JUNE_02_Q10_U02"
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2025_JUNE_02_Q10_U01"
   },
   "EDX_4PM1_2025_JUNE_02_Q10_U05": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -10686,25 +11411,25 @@
       }
     ],
     "marks": 7,
-    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
     "question_region_box": "CropBox",
     "context_regions": [
       {
         "page": 26,
         "bbox": [
           0.042,
-          0.054,
+          0.053,
           0.958,
-          0.15
+          0.147626
         ]
       },
       {
         "page": 26,
         "bbox": [
           0.042,
-          0.353,
+          0.355341,
           0.958,
-          0.514095
+          0.514
         ]
       }
     ],
@@ -10724,7 +11449,7 @@
         "page": 26,
         "bbox": [
           0.041997,
-          0.091036,
+          0.19362,
           0.958003,
           0.264494
         ]
@@ -10737,15 +11462,15 @@
           0.042,
           0.053,
           0.958,
-          0.091036
+          0.19362
         ]
       }
     ],
     "context_reasons": [
-      "Printed information before this part"
+      "Printed setup for this part"
     ],
     "marks": 3,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02R_Q10_U05": {
@@ -10757,22 +11482,49 @@
           0.041997,
           0.400692,
           0.958003,
-          0.478213
+          0.471068
         ]
       },
       {
         "page": 27,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.704
         ]
       }
     ],
     "marks": 3,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. End above the fraction defining the gradient at E and F. Keep the complete continuation heading and top of the vertical axis. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.19362
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.352,
+          0.958,
+          0.396142
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_02R_Q10_U02",
+      "EDX_4PM1_2025_JUNE_02R_Q10_U03"
+    ]
   },
   "EDX_4PM1_2025_JUNE_02R_Q10_U06": {
     "source_sha256": "021bb0c3caaef1a5d9d0d979fb38ecb9f873be55d94bab9f0093832c2b0b695f",
@@ -10788,8 +11540,34 @@
       }
     ],
     "marks": 6,
-    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
-    "question_region_box": "CropBox"
+    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.19362
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.471068,
+          0.958,
+          0.50816
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_02R_Q10_U01"
+    ]
   },
   "EDX_4PM1_2025_NOVEMBER_01_Q08_U02": {
     "source_sha256": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd",
@@ -10798,7 +11576,7 @@
         "page": 22,
         "bbox": [
           0.041997,
-          0.193173,
+          0.195846,
           0.958003,
           0.244498
         ]
@@ -10807,15 +11585,29 @@
         "page": 23,
         "bbox": [
           0.071,
-          0.078,
+          0.057,
           0.935,
           0.54
         ]
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
-    "question_region_box": "CropBox"
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis. Start the scored task immediately below its printed setup. Supply the prescribed table of values for the drawing, keeping the grid with its own task.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.063,
+          0.958,
+          0.195846
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2025_NOVEMBER_01_Q08_U04": {
     "source_sha256": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd",
@@ -10823,7 +11615,34 @@
       "EDX_4PM1_2025_NOVEMBER_01_Q08_U02"
     ],
     "marks": 5,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041972718,
+          0.335311573,
+          0.958027282,
+          0.396142433
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 23,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.54
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2025_NOVEMBER_01_Q08_U02",
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_NOVEMBER_02_Q03_U01": {
     "source_sha256": "26aa78e77ce4dad46740d377c814a101b7e319ea35a47defdbb75e47c42f62b4",
@@ -12041,7 +12860,7 @@
           0.042,
           0.053,
           0.958,
-          0.107
+          0.111276
         ]
       }
     ],
@@ -12055,7 +12874,7 @@
     ],
     "question_region_box": "CropBox",
     "marks": 3,
-    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit. Keep the complete denominator x + 1."
   },
   "EDX_4PM1_2020_JANUARY_02R_Q11_U04": {
     "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
@@ -12066,7 +12885,7 @@
           0.042,
           0.053,
           0.958,
-          0.107
+          0.111276
         ]
       }
     ],
@@ -12076,7 +12895,7 @@
     "share_context_with": "EDX_4PM1_2020_JANUARY_02R_Q11_U02",
     "question_region_box": "CropBox",
     "marks": 7,
-    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Keep the complete denominator x + 1."
   },
   "EDX_4PM1_2020_NOVEMBER_01_Q11_U02": {
     "source_sha256": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
@@ -12283,7 +13102,9 @@
     ],
     "question_region_box": "CropBox",
     "marks": 2,
-    "review": "End after the allocation, before the new equation, figure or instruction."
+    "review": "End after the allocation, before the new equation, figure or instruction. Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table.",
+    "context_regions": [],
+    "context_reasons": []
   },
   "EDX_4PM1_2020_NOVEMBER_02R_Q10_U02": {
     "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
@@ -12566,7 +13387,7 @@
           0.038345,
           0.144645,
           0.961655,
-          0.195449
+          0.187761
         ]
       }
     ],
@@ -12586,7 +13407,7 @@
     ],
     "question_region_box": "CropBox",
     "marks": 3,
-    "review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup."
+    "review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup. End after the allocation, before the new equation, figure or instruction."
   },
   "EDX_4PM1_2021_NOVEMBER_02_Q08_U01": {
     "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
@@ -12603,7 +13424,9 @@
     ],
     "question_region_box": "CropBox",
     "marks": 2,
-    "review": "End after the allocation, before the new equation, figure or instruction."
+    "review": "End after the allocation, before the new equation, figure or instruction. Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table.",
+    "context_regions": [],
+    "context_reasons": []
   },
   "EDX_4PM1_2021_NOVEMBER_02_Q10_U01": {
     "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
@@ -13492,7 +14315,30 @@
     ],
     "question_region_box": "CropBox",
     "marks": 3,
-    "review": "End after the allocation, before the new equation, figure or instruction."
+    "review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.147626
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.355341,
+          0.958,
+          0.402077
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2025_JUNE_02_Q11_U02": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -13988,5 +14834,354 @@
     "question_region_box": "CropBox",
     "marks": 4,
     "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2019_JUNE_01R_Q08_U01": {
+    "source_sha256": "35c4b83403ef175ffb20f3106f0d17e09989b8bba41f9020809f7cfc1d931352",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.042001,
+          0.06809,
+          0.957999,
+          0.226261
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02R_Q04_U03": {
+    "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
+    "context_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.596
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2020_NOVEMBER_02R_Q04_U02",
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "The graph comes from the earlier drawing task. A standalone preview retains the labelled grid."
+  },
+  "EDX_4PM1_2021_JUNE_02_Q07_U01": {
+    "source_sha256": "bb209ba9a09eff1534cbb88ae8fd2480f7fea902ab557f38953a1ed0360b1fa8",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.041997,
+          0.06831,
+          0.958003,
+          0.247774
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table."
+  },
+  "EDX_4PM1_2022_JANUARY_02_Q10_U02": {
+    "source_sha256": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.119
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2022_JANUARY_02_Q10_U01",
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2022_JUNE_02_Q11_U01": {
+    "source_sha256": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.145401
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2022_JUNE_02_Q11_U02": {
+    "source_sha256": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.145401
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.208457,
+          0.958,
+          0.293027
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2022_JUNE_02_Q11_U03": {
+    "source_sha256": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.145401
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.208457,
+          0.958,
+          0.339021
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2024_NOVEMBER_02_Q04_U01": {
+    "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041997,
+          0.068321,
+          0.958003,
+          0.23368
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table."
+  },
+  "EDX_4PM1_2025_JUNE_01R_Q07_U01": {
+    "source_sha256": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.067619,
+          0.958003,
+          0.196588
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table."
+  },
+  "EDX_4PM1_2025_JUNE_02_Q10_U02": {
+    "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.147626
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2025_JUNE_02_Q10_U01",
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2025_JUNE_02R_Q10_U02": {
+    "source_sha256": "021bb0c3caaef1a5d9d0d979fb38ecb9f873be55d94bab9f0093832c2b0b695f",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.19362
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2025_JUNE_02R_Q10_U01",
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_02R_Q10_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2025_JUNE_02R_Q10_U03": {
+    "source_sha256": "021bb0c3caaef1a5d9d0d979fb38ecb9f873be55d94bab9f0093832c2b0b695f",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.19362
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2025_JUNE_02R_Q10_U01",
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_02R_Q10_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2025_JUNE_02R_Q10_U04": {
+    "source_sha256": "021bb0c3caaef1a5d9d0d979fb38ecb9f873be55d94bab9f0093832c2b0b695f",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.19362
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2025_JUNE_02R_Q10_U01",
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_02R_Q10_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2025_NOVEMBER_01_Q08_U01": {
+    "source_sha256": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041997,
+          0.068135,
+          0.958003,
+          0.195846
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Include all table rows and their allocation before the instruction to plot. The printed prompt contains the entire task. The facing grid and spare copy belong to the graph, not this table."
+  },
+  "EDX_4PM1_2025_NOVEMBER_01_Q08_U03": {
+    "source_sha256": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd",
+    "context_regions": [
+      {
+        "page": 23,
+        "bbox": [
+          0.071,
+          0.057,
+          0.935,
+          0.54
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2025_NOVEMBER_01_Q08_U02",
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "The graph comes from the earlier drawing task. A standalone preview retains the labelled grid."
+  },
+  "EDX_4PM1_2021_NOVEMBER_01_Q09_U03": {
+    "source_sha256": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd",
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.187761,
+          0.958,
+          0.274
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "Start with the complete definition of the series, after the previous sum."
   }
 }

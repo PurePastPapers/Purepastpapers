@@ -2172,7 +2172,7 @@
             "page": 17,
             "bbox": [
               0.071,
-              0.078,
+              0.057,
               0.935,
               0.566
             ]
@@ -2234,8 +2234,8 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
-        "part_display_review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
+        "full_scheme_review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
+        "part_display_review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
         "part_display_review_source": "d87c7a569385d069221c12d375135cd713682745ca873795e6369ac514409bbf",
         "question_region_box": "CropBox"
       },
@@ -2285,7 +2285,8 @@
       "scheme_question_number": "7(c)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_01/Q07_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_01/Q07_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_01/Q07_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_01/Q07_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2333,42 +2334,6 @@
               0.358308605,
               0.958027282,
               0.458456973
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.555637982
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.041972718,
-              0.903560831,
-              0.958027282,
-              0.942878338
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.041972718,
-              0.045252226,
-              0.958027282,
-              0.588278932
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.041972718,
-              0.902818991,
-              0.958027282,
-              0.942136499
             ]
           }
         ],
@@ -2435,31 +2400,36 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "source_region_page_pixels": [
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ],
-          [
-            953,
-            1348
-          ]
+        "full_scheme_review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them. Keep the complete continuation heading and top of the vertical axis.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part. The graph comes from the earlier drawing task. A standalone preview retains the labelled grid. Use the completed grid from the drawing task. Omit the repeated blank grid and its optional spare copy from the estimate.",
+        "part_display_review_source": "d87c7a569385d069221c12d375135cd713682745ca873795e6369ac514409bbf",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
         ],
-        "full_scheme_review": "Use the complete printed Q7 table through its own final row, including worked figures and alternatives. Include the original facing grid or axes with the instruction to draw on them.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The estimate needs the curve drawn on the grid in the earlier part.",
-        "part_display_review_source": "d87c7a569385d069221c12d375135cd713682745ca873795e6369ac514409bbf"
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.566
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 17,
+            "bbox": [
+              0.071,
+              0.057,
+              0.935,
+              0.566
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2023_JANUARY_01_Q07_U01"
       },
       "part_label": "(c)",
       "depends_on_question_ids": [

@@ -1922,7 +1922,7 @@
               0.038345,
               0.144645,
               0.961655,
-              0.195449
+              0.187761
             ]
           }
         ],
@@ -1997,7 +1997,7 @@
             ]
           }
         ],
-        "part_display_review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup.",
+        "part_display_review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup. End after the allocation, before the new equation, figure or instruction.",
         "part_display_review_source": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd"
       },
       "part_label": "(b)"
@@ -2113,21 +2113,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "∑ (a) Show that (5r – 1) = (3 + 5n) 9 2 r= 1 (3) 20 ∑ (b) Hence, or otherwise, evaluate (5r – 1) 10 r= (3) n ∑ The sum of the first n terms of an arithmetic series is S where S = (5r – 1) n n r= 1 The rth term of this series is u r Given that S = 12u + 52 n n + 1",
         "context_regions": [
           {
             "page": 22,
             "bbox": [
-              0.038345,
-              0.118603,
-              0.961655,
-              0.276303
+              0.042,
+              0.187761,
+              0.958,
+              0.274
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2158,7 +2156,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.187761,
+              0.958,
+              0.274
+            ]
+          }
+        ],
+        "part_display_review": "Start with the complete definition of the series, after the previous sum.",
+        "part_display_review_source": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd"
       },
       "part_label": "(c)"
     },
