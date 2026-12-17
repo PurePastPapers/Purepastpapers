@@ -25,7 +25,15 @@ function attemptable(question, paper) {
 
 /** Supported scoring units before the student's filters. */
 export function testPool(pool, papersById) {
-  return pool.filter(question => attemptable(question, papersById.get(question.paper_id)));
+  const eligible = pool.filter(question => attemptable(question, papersById.get(question.paper_id)));
+  const available = new Set(eligible.map(q => q.question_id));
+  // A paper or study choice can hide an earlier part. Avoid rebuilding it
+  // from the full catalogue when Practice later collapses the visible rows.
+  return eligible.filter(q => {
+    const group = q.linked_group;
+    const needed = group?.prerequisite_question_ids || group?.question_ids || q.depends_on_question_ids || [];
+    return needed.every(id => available.has(id));
+  });
 }
 
 /** Linked entries are only attemptable if all their scored parts are available. */

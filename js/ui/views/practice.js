@@ -21,7 +21,7 @@ import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, findSwap, minutesOf, orderTest } from '../../engine/test-builder.js';
 import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
-import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
+import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, restorePracticeSelection, retiredLinkedMembers } from '../../engine/linked-parts.js';
 import { practiceFormulaeLinks, practiceReferencePanel } from '../assessment-resources.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
@@ -515,24 +515,19 @@ export async function mount(element, context) {
   // A linked group is selected by its group id (engine/linked-parts.js).
   let resultIds = []; // ids of every question matching the filters, in list order
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
-  const visibleQuestionIds = bundle.unscopedQuestions ? new Set(bundle.questions.map((question) => question.question_id)) : null;
+  const questionBank = testPool(practicePool(bundle), bundle.papersById);
   const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
   // Older selections stored groups that also included independent siblings. Keep all
   // of those selected questions under the current groups and individual question ids.
   const oldGroups = state.selectionVersion < 1 && selected.some((id) => id.startsWith('LINKED_'))
     ? linkGroups(bundle.questionsById, bundle.papersById, { includeSiblingParts: true })
     : new Map();
-  state.selected = [...new Set(selected.flatMap((id) => oldGroups.get(id) || retiredLinkedMembers(id, bundle.questionsById) || [id])
-    .map((id) => bundle.questionsById.get(id)?.linked_group?.id || id)
-    .filter((id) => {
-      const entry = entryOf(id);
-      return entry && (!visibleQuestionIds || (entry.part_ids || [id]).every((partId) => visibleQuestionIds.has(partId)));
-    }))];
+  state.selected = restorePracticeSelection(
+    selected.flatMap(id => oldGroups.get(id) || retiredLinkedMembers(id, bundle.questionsById) || [id]),
+    bundle.questionsById, questionBank);
   state.selectionVersion = 1;
   save();
 
-  const availableQuestions = practicePool(bundle);
-  const questionBank = testPool(availableQuestions, bundle.papersById);
   const pool = questionsForScience(questionBank, viewScience, spec, specIndex);
   const emptyBank = () => emptyState({
     iconName: 'file',

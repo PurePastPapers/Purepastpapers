@@ -139,7 +139,14 @@ export function linkGroups(questionsById, papersById = new Map(), { includeSibli
     if (includeSiblingParts) continue;
     // Multiple terminal parts have independent follow-ups. Offer each with its own
     // prerequisite chain, preserving the component ID for saved and full-paper sessions.
-    const split = members.filter((id) => !prerequisitesOfOtherParts.has(id)).length > 1;
+    // A full paper can follow a coding question with a separately marked
+    // screenshot from a local program. Keep the original group for the paper
+    // and old attempts, but offer the program alone in custom practice.
+    const split = members.filter((id) => !prerequisitesOfOtherParts.has(id)).length > 1
+      || members.some(id => {
+        const q = questionsById.get(id);
+        return q.response_type === 'external_execution_evidence' && q.include_in_custom_pool === false;
+      });
     const choices = [];
     const closures = new Map();
     if (split) {
@@ -241,6 +248,26 @@ function practiceGroup(question) {
   return group?.branches ? group.branches.find((choice) => choice.target_id === question.question_id) : group;
 }
 
+// A result card, an old full-group selection and a single score ID are not
+// interchangeable when one prompt has several independent follow-ups.
+export function restorePracticeSelection(ids, questionsById, pool) {
+  const allowed = new Set(pool.map(q => q.question_id));
+  const selected = new Set();
+  for (const id of ids) {
+    const q = questionsById.get(id);
+    const key = q ? practiceGroup(q)?.id || id : id;
+    const entry = questionsById.get(key) || groupEntry(key, questionsById);
+    if (!entry) continue;
+    if ((entry.part_ids || [key]).every(part => allowed.has(part))) selected.add(key);
+    else if (entry.parts?.some(p => p.response_type === 'external_execution_evidence' && p.include_in_custom_pool === false)) {
+      for (const part of entry.parts) {
+        if (part.response_type === 'source_code' && allowed.has(part.question_id)) selected.add(part.question_id);
+      }
+    }
+  }
+  return [...selected];
+}
+
 /** "(a)–(d)" from the first and last part labels. */
 export function partRange(parts, contiguous = true) {
   if (!contiguous) return parts.map((part) => part.part_label).filter(Boolean).join(', ');
@@ -314,7 +341,9 @@ export function expandLinkedIds(ids, questionsById) {
   const seen = new Set();
   for (const id of ids) {
     const question = questionsById.get(id) || groupEntry(id, questionsById);
-    const members = question?.linked_group?.prerequisite_question_ids || question?.part_ids || question?.linked_group?.question_ids || [id];
+    // A saved whole-group ID refers to every printed member. The first
+    // member's own (possibly one-part) prerequisite path is only for a raw ID.
+    const members = question?.part_ids || question?.linked_group?.prerequisite_question_ids || question?.linked_group?.question_ids || [id];
     for (const member of members) {
       if (seen.has(member)) continue;
       seen.add(member);
