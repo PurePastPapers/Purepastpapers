@@ -592,3 +592,17 @@ test('Ancient History starts at the question heading instead of a number in a le
   assert.ok(covers(rows('2025_JUNE_01','Q17_P01'),42,.19,.8));
   assert.ok(covers(rows('2023_JUNE_01','Q06_P01'),18,.221,.31));
 });
+
+test('Classical Civilisation keeps marks above a reference and starts the new section on its own task', () => {
+  const rows = (sitting, ref) => {
+    const q = paper('ocrgcseclassciv', 'OCR_J199_' + sitting)
+      .find(q => (q.part_label || q.question_number) === ref);
+    return q.provenance.scheme_regions;
+  };
+  assert.ok(covers(rows('2022_JUNE_23','8(b)'),11,.858,.89));
+  assert.ok(covers(rows('2022_JUNE_23','14'),20,.82,.862));
+  assert.ok(covers(rows('2022_JUNE_23','15(a)'),21,.173,.35));
+  assert.equal(rows('2022_JUNE_23','14').at(-1).page, 20);
+  assert.equal(rows('2024_JUNE_11','8').at(-1).page, 14);
+  assert.ok(covers(rows('2024_JUNE_11','9(a)'),15,.13,.37));
+});
