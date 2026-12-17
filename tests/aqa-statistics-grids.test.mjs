@@ -33,6 +33,24 @@ test('AQA 8382 specimen keeps printed 8(d)–(h), stable IDs, 9(a) and 80 marks'
   assert.ok(!at('9(b)').depends_on_question_ids?.length);
 });
 
+test('Foundation specimen choices appear with their own instruction, including multi-select', () => {
+  const { at } = load('SAMPLE_1F');
+  for (const [part, page, low, high, marks] of [
+    ['1(a)', 2, 92, 207, 1], ['1(b)', 2, 270, 360, 1],
+    ['1(c)', 2, 425, 540, 2], ['4(a)', 6, 53, 125, 2],
+  ]) {
+    const q = at(part);
+    const [region] = q.provenance.question_regions;
+    assert.equal(region.page, page);
+    assert.equal(q.marks, marks);
+    assert.ok(region.bbox[1] * 841.92 <= low && region.bbox[3] * 841.92 > high, part);
+    assert.ok(region.bbox[1] * 841.92 > low - 20, part);
+  }
+  for (const part of ['1(b)', '1(c)']) {
+    assert.ok(at(part).context.intros.some(i => /brothers/.test(i.label)));
+  }
+});
+
 test('graphs, templates and response tables are on the task where the student needs them', () => {
   for (const [edition, name, page, bottom] of [
     ['2020_NOVEMBER_1H', '16(g)', 27, 404],

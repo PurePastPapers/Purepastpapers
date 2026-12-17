@@ -111,6 +111,7 @@ SETUP = {
         ('given_iqr', '5(d)', 'Given spread of the app scores', 5, 619, 663),
     ],
     'SAMPLE_1F': [
+        ('brothers', '1(b) 1(c)', 'Tom’s survey about brothers', 2, 86, 111),
         ('pack_contents', '3(b) 3(c)', 'Pack label and recorded numbers of bars', 4, 48, 382),
         ('covers', '6(b)', 'Josh’s phone cover colours', 8, 48, 186),
         ('phone_brands', '8(b) 8(c) 8(d)', 'Phone brands in Samantha’s class', 12, 48, 337),
@@ -163,6 +164,9 @@ PROMPTS = {
     '2023_JUNE_1H': {'18(d)': (27, 61, 536)},
     '2025_JUNE_1H': {'5(c)': (7, 292, 746)},
     'SAMPLE_1F': {
+        # The choice rows sit below the mark allocation in this specimen.
+        '1(a)': (2, 86, 214), '1(b)': (2, 263, 367), '1(c)': (2, 418, 547),
+        '4(a)': (6, 47, 132),
         '2(a)': (3, 47, 513), '3(c)': (5, 48, 388),
         '5(a)': (7, 47, 189), '6(a)': (8, 48, 386), '8(b)': (12, 471, 611),
         '8(c)': (13, 47, 790), '11(a)': (18, 47, 300),

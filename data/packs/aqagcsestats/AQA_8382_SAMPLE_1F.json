@@ -110,7 +110,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P01.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P01_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P01_official_scheme.webp"
       },
@@ -124,10 +124,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.1086,
-              0.9748,
-              0.20058
+              0.0604717,
+              0.1021475,
+              0.9053954,
+              0.2541809
             ]
           }
         ],
@@ -179,12 +179,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P02.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P02_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P02_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Tom’s survey about brothers",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_brothers.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -193,10 +200,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.22595,
-              0.9748,
-              0.3826
+              0.0604717,
+              0.3123812,
+              0.9053954,
+              0.4359084
             ]
           }
         ],
@@ -213,7 +220,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0604717,
+              0.1021475,
+              0.9053954,
+              0.1318415
+            ]
+          }
+        ]
       },
       "scheme_question_number": "1(b)"
     },
@@ -248,12 +266,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P03.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P03_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q01_P03_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Tom’s survey about brothers",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/given_brothers.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -262,10 +287,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.50389,
-              0.9748,
-              0.59639
+              0.0604717,
+              0.4964842,
+              0.9053954,
+              0.6497054
             ]
           }
         ],
@@ -282,7 +307,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0604717,
+              0.1021475,
+              0.9053954,
+              0.1318415
+            ]
+          }
+        ]
       },
       "scheme_question_number": "1(c)"
     },
@@ -810,7 +846,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P10.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P10_task.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P10_official_scheme.webp"
       },
@@ -824,10 +860,10 @@
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.10366
+              0.0604717,
+              0.0558248,
+              0.9053954,
+              0.1567845
             ]
           }
         ],
@@ -3757,5 +3793,5 @@
       }
     }
   ],
-  "build_signature": "545bcc3c6ec4eb4db71e6239319a53f661673d2159c87e9b2f3d9097ebcdc487"
+  "build_signature": "0a176505a2082ca587b0e3928cb551658e84887e8524501963b6808244cf00d3"
 }
