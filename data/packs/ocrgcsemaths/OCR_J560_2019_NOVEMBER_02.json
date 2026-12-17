@@ -39,6 +39,7 @@
         "OCR_J560_2019_NOVEMBER_02_Q07_U02",
         "OCR_J560_2019_NOVEMBER_02_Q07_U03",
         "OCR_J560_2019_NOVEMBER_02_Q08_U01",
+        "OCR_J560_2019_NOVEMBER_02_Q08_R01",
         "OCR_J560_2019_NOVEMBER_02_Q08_U02",
         "OCR_J560_2019_NOVEMBER_02_Q09_U01",
         "OCR_J560_2019_NOVEMBER_02_Q09_U02",
@@ -76,8 +77,8 @@
       "resources_only": false,
       "question_source_sha256": "9068ab9f7444316aac9dd190bf2f418aaa653487b757545b5537956d2fa11b85",
       "scheme_source_sha256": "6fdc1f1e5298a4dd86e411caed80a6e6e250be567aa7c61b9fb51c2dd6f5a8f0",
-      "coverage_status": "partial",
-      "available_marks": 98
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -1786,9 +1787,9 @@
             "page": 8,
             "bbox": [
               36,
-              149.46139526367188,
+              151.776,
               805.5999755859375,
-              213.5413818359375
+              190.22592
             ]
           }
         ],
@@ -1797,6 +1798,111 @@
         "tag_confidence": 0.76
       },
       "part_label": "(a)(i)",
+      "parent_question_id": "OCR_J560_2019_NOVEMBER_02_Q08"
+    },
+    {
+      "question_id": "OCR_J560_2019_NOVEMBER_02_Q08_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2019,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2019_NOVEMBER_02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "02",
+      "tier": "Foundation",
+      "question_number": "8",
+      "scheme_question_number": "8(a)(ii)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_S4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(ii) the range of the five amounts. (ii) £ ....................................................... [2]",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/622935-question-paper-paper-2.pdf#page=6"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/622935-question-paper-paper-2.pdf#page=6",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/622946-mark-scheme-paper-2.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2019_NOVEMBER_02/Q08_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2019_NOVEMBER_02/Q08_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2019_NOVEMBER_02/Q08_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2019_NOVEMBER_02/Q08_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/622935-question-paper-paper-2.pdf#page=6",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/622946-mark-scheme-paper-2.pdf#page=8",
+        "question_source_sha256": "9068ab9f7444316aac9dd190bf2f418aaa653487b757545b5537956d2fa11b85",
+        "scheme_source_sha256": "6fdc1f1e5298a4dd86e411caed80a6e6e250be567aa7c61b9fb51c2dd6f5a8f0",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(a)(ii)"
+        ],
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              27,
+              251.60842895507812,
+              568.2760009765625,
+              354.3414001464844
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              27,
+              41.74691390991211,
+              568.2760009765625,
+              119.78642272949219
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              36,
+              190.22592,
+              805.5999755859375,
+              216.71232
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)(ii)",
       "parent_question_id": "OCR_J560_2019_NOVEMBER_02_Q08"
     },
     {
@@ -1892,7 +1998,7 @@
             "page": 8,
             "bbox": [
               36,
-              213.5413818359375,
+              216.71232,
               805.5999755859375,
               264.8113708496094
             ]

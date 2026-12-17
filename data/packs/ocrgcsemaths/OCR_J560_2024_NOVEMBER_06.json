@@ -35,6 +35,7 @@
         "OCR_J560_2024_NOVEMBER_06_Q07",
         "OCR_J560_2024_NOVEMBER_06_Q08_U01",
         "OCR_J560_2024_NOVEMBER_06_Q08_U02",
+        "OCR_J560_2024_NOVEMBER_06_Q08_R01",
         "OCR_J560_2024_NOVEMBER_06_Q09_U01",
         "OCR_J560_2024_NOVEMBER_06_Q09_U02",
         "OCR_J560_2024_NOVEMBER_06_Q10",
@@ -55,6 +56,7 @@
         "OCR_J560_2024_NOVEMBER_06_Q20",
         "OCR_J560_2024_NOVEMBER_06_Q21",
         "OCR_J560_2024_NOVEMBER_06_Q22_U01",
+        "OCR_J560_2024_NOVEMBER_06_Q22_R01",
         "OCR_J560_2024_NOVEMBER_06_Q22_U02"
       ],
       "full_paper_pdf_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf",
@@ -64,8 +66,8 @@
       "resources_only": false,
       "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
       "scheme_source_sha256": "762c581bbecb77908843e7c61e090026ef8c046c5e2d659609472a88026044f0",
-      "coverage_status": "partial",
-      "available_marks": 97
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -1374,7 +1376,7 @@
               36,
               423.4617614746094,
               805.9199829101562,
-              529.0
+              446.25188
             ]
           }
         ],
@@ -1384,6 +1386,114 @@
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q08"
+    },
+    {
+      "question_id": "OCR_J560_2024_NOVEMBER_06_Q08_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2024,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2024_NOVEMBER_06",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "06",
+      "tier": "Higher",
+      "question_number": "8",
+      "scheme_question_number": "8(b)(ii)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_N4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(ii) Work out the correct five-digit passcode. (ii) ........................................................... [2]",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
+        "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
+        "scheme_source_sha256": "762c581bbecb77908843e7c61e090026ef8c046c5e2d659609472a88026044f0",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(b)(ii)"
+        ],
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              27,
+              486.1315612792969,
+              568.2760009765625,
+              770.37353515625
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              27,
+              291.10150146484375,
+              568.2760009765625,
+              340.79052734375
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              36,
+              446.25188,
+              805.9199829101562,
+              525.25084
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(b)(ii)",
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q08",
+      "depends_on_question_ids": [
+        "OCR_J560_2024_NOVEMBER_06_Q08_U01"
+      ]
     },
     {
       "question_id": "OCR_J560_2024_NOVEMBER_06_Q09_U01",
@@ -3346,9 +3456,9 @@
             "page": 21,
             "bbox": [
               36,
-              86.26177215576172,
+              86.02374,
               805.9199829101562,
-              121.7817611694336
+              121.68341
             ]
           }
         ],
@@ -3358,6 +3468,112 @@
       },
       "part_label": "(a)(i)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q22"
+    },
+    {
+      "question_id": "OCR_J560_2024_NOVEMBER_06_Q22_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2024,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2024_NOVEMBER_06",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "06",
+      "tier": "Higher",
+      "question_number": "22",
+      "scheme_question_number": "22(a)(ii)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_A16"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(ii) y Not to scale 4 O 4 x (ii) ........................................................... [1]",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=20"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=20",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q22_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q22_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q22_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q22_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=20",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=21",
+        "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
+        "scheme_source_sha256": "762c581bbecb77908843e7c61e090026ef8c046c5e2d659609472a88026044f0",
+        "printed_tariffs": [
+          1
+        ],
+        "original_parts": [
+          "(a)(ii)"
+        ],
+        "source_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              27,
+              365.2529296875,
+              568.2760009765625,
+              554.666015625
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              27,
+              42.25291442871094,
+              568.2760009765625,
+              153.8741912841797
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              36,
+              121.68341,
+              805.9199829101562,
+              145.67481
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)(ii)",
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q22",
+      "scheme_source_note": "OCR labels the second graph as row b (ii) in the mark scheme."
     },
     {
       "question_id": "OCR_J560_2024_NOVEMBER_06_Q22_U02",
@@ -3441,9 +3657,9 @@
             "page": 21,
             "bbox": [
               36,
-              121.7817611694336,
+              145.67481,
               805.9199829101562,
-              529.0
+              192.70509
             ]
           }
         ],
@@ -3452,7 +3668,8 @@
         "tag_confidence": 0.55
       },
       "part_label": "(b)",
-      "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q22"
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q22",
+      "scheme_source_note": "OCR labels the row for p and r as c in the mark scheme."
     }
   ]
 }

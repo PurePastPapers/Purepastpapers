@@ -23,6 +23,8 @@
       "duration_minutes": 120,
       "question_ids": [
         "OCR_6993_2025_JUNE_01_Q01",
+        "OCR_6993_2025_JUNE_01_Q02",
+        "OCR_6993_2025_JUNE_01_Q03",
         "OCR_6993_2025_JUNE_01_Q04",
         "OCR_6993_2025_JUNE_01_Q05_U01",
         "OCR_6993_2025_JUNE_01_Q05_U02",
@@ -40,6 +42,7 @@
         "OCR_6993_2025_JUNE_01_Q11_U02",
         "OCR_6993_2025_JUNE_01_Q12_U01",
         "OCR_6993_2025_JUNE_01_Q12_U02",
+        "OCR_6993_2025_JUNE_01_Q12_R01",
         "OCR_6993_2025_JUNE_01_Q12_U03",
         "OCR_6993_2025_JUNE_01_Q12_U04",
         "OCR_6993_2025_JUNE_01_Q12_U05",
@@ -63,8 +66,8 @@
       "resources_only": false,
       "question_source_sha256": "3275b865e763be79ec2e895609d423462bc8578018e1082ea9be6d862728ceaa",
       "scheme_source_sha256": "987f34ff59fdc0556d9867d18d0b01b25ca90efd87f6cca4b92885e598442beb",
-      "coverage_status": "partial",
-      "available_marks": 91
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -147,15 +150,193 @@
             "page": 10,
             "bbox": [
               36,
-              84.84800720214844,
+              87.15485,
               805.9199829101562,
-              169.6719207763672
+              272.7161
             ]
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
+      }
+    },
+    {
+      "question_id": "OCR_6993_2025_JUNE_01_Q02",
+      "subject_id": "OCR_FSMQ_ADDMATHS_6993",
+      "subject": "Additional Mathematics (FSMQ)",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "6993",
+      "qualification_code": "6993",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_6993_2025_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "01",
+      "tier": null,
+      "question_number": "2",
+      "scheme_question_number": "2",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_6993_ALG_A3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "2 In this question you must show detailed reasoning. Solve the inequality 7 1 3 (x - 2 ) + 1 1 16 . [3]",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=3"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=3",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=3",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf#page=10",
+        "question_source_sha256": "3275b865e763be79ec2e895609d423462bc8578018e1082ea9be6d862728ceaa",
+        "scheme_source_sha256": "987f34ff59fdc0556d9867d18d0b01b25ca90efd87f6cca4b92885e598442beb",
+        "printed_tariffs": [
+          3
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              27,
+              400.65625,
+              568.2760009765625,
+              450.8970947265625
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              36,
+              319.27012,
+              805.9199829101562,
+              420.65312
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      }
+    },
+    {
+      "question_id": "OCR_6993_2025_JUNE_01_Q03",
+      "subject_id": "OCR_FSMQ_ADDMATHS_6993",
+      "subject": "Additional Mathematics (FSMQ)",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "6993",
+      "qualification_code": "6993",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_6993_2025_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "01",
+      "tier": null,
+      "question_number": "3",
+      "scheme_question_number": "3",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_6993_ALG_A1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Determine the exact value of the expression in the question.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=4"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=4",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=4",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf#page=11",
+        "question_source_sha256": "3275b865e763be79ec2e895609d423462bc8578018e1082ea9be6d862728ceaa",
+        "scheme_source_sha256": "987f34ff59fdc0556d9867d18d0b01b25ca90efd87f6cca4b92885e598442beb",
+        "printed_tariffs": [
+          3
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              27,
+              62.52513122558594,
+              568.2760009765625,
+              86.77113342285156
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              36,
+              71.31934,
+              805.9199829101562,
+              168.83275
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
       }
     },
     {
@@ -214,7 +395,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=4",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf#page=10",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf#page=11",
         "question_source_sha256": "3275b865e763be79ec2e895609d423462bc8578018e1082ea9be6d862728ceaa",
         "scheme_source_sha256": "987f34ff59fdc0556d9867d18d0b01b25ca90efd87f6cca4b92885e598442beb",
         "printed_tariffs": [
@@ -235,21 +416,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 10,
-            "bbox": [
-              36,
-              169.6719207763672,
-              805.9199829101562,
-              544.5159912109375
-            ]
-          },
-          {
             "page": 11,
             "bbox": [
               36,
-              72.0119857788086,
+              262.95285,
               805.9199829101562,
-              544.5159912109375
+              401.48381
             ]
           }
         ],
@@ -1950,9 +2122,9 @@
             "page": 19,
             "bbox": [
               36,
-              110.88801574707031,
+              113.17033,
               805.9199829101562,
-              544.5159912109375
+              262.35753
             ]
           }
         ],
@@ -1962,6 +2134,112 @@
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2025_JUNE_01_Q12"
+    },
+    {
+      "question_id": "OCR_6993_2025_JUNE_01_Q12_R01",
+      "subject_id": "OCR_FSMQ_ADDMATHS_6993",
+      "subject": "Additional Mathematics (FSMQ)",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "6993",
+      "qualification_code": "6993",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_6993_2025_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "01",
+      "tier": null,
+      "question_number": "12",
+      "scheme_question_number": "12(c)",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_6993_NUM_N1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Charlie attempts to solve the equation using an iterative formula.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=12"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=12",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q12_R01_context.webp",
+        "full_question_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q12_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q12_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocraddmaths/OCR_6993_2025_JUNE_01/Q12_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753118-question-paper.pdf#page=12",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753120-mark-scheme.pdf#page=19",
+        "question_source_sha256": "3275b865e763be79ec2e895609d423462bc8578018e1082ea9be6d862728ceaa",
+        "scheme_source_sha256": "987f34ff59fdc0556d9867d18d0b01b25ca90efd87f6cca4b92885e598442beb",
+        "printed_tariffs": [
+          3
+        ],
+        "original_parts": [
+          "(c)"
+        ],
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              27,
+              203.93516540527344,
+              568.2760009765625,
+              241.17713928222656
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              27,
+              60.93113708496094,
+              568.2760009765625,
+              85.17713928222656
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              36,
+              262.35753,
+              805.9199829101562,
+              407.37748
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(c)",
+      "parent_question_id": "OCR_6993_2025_JUNE_01_Q12",
+      "scheme_source_note": "OCR labels the iteration marking row 12(c)(i) for Question 12(c)."
     },
     {
       "question_id": "OCR_6993_2025_JUNE_01_Q12_U03",

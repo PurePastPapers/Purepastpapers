@@ -22,6 +22,7 @@
       "total_marks": 100,
       "duration_minutes": 120,
       "question_ids": [
+        "OCR_6993_2024_JUNE_01_Q01",
         "OCR_6993_2024_JUNE_01_Q02",
         "OCR_6993_2024_JUNE_01_Q03_U01",
         "OCR_6993_2024_JUNE_01_Q03_U02",
@@ -70,11 +71,100 @@
       "resources_only": false,
       "question_source_sha256": "38f51c1e2a977c8edbf304e1763d1334f2804ed5e0367ff5e70e9f30f94f262a",
       "scheme_source_sha256": "fa0c02acd647fc53a024c2575d03b60f52208dbcfd371f0dd6b16c31c80a5220",
-      "coverage_status": "partial",
-      "available_marks": 98
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
+    {
+      "question_id": "OCR_6993_2024_JUNE_01_Q01",
+      "subject_id": "OCR_FSMQ_ADDMATHS_6993",
+      "subject": "Additional Mathematics (FSMQ)",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "6993",
+      "qualification_code": "6993",
+      "year": 2024,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_6993_2024_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "01",
+      "tier": null,
+      "question_number": "1",
+      "scheme_question_number": "1",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_6993_ALG_A3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "1 Solve the inequality 2 - (x + 1 ) 2 7 . [2]",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=3"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=3",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocraddmaths/OCR_6993_2024_JUNE_01/Q01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocraddmaths/OCR_6993_2024_JUNE_01/Q01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=3",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=8",
+        "question_source_sha256": "38f51c1e2a977c8edbf304e1763d1334f2804ed5e0367ff5e70e9f30f94f262a",
+        "scheme_source_sha256": "fa0c02acd647fc53a024c2575d03b60f52208dbcfd371f0dd6b16c31c80a5220",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              27,
+              42.25291442871094,
+              568.2760009765625,
+              82.45814514160156
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              36,
+              87.73248,
+              805.5999755859375,
+              162.192
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      }
+    },
     {
       "question_id": "OCR_6993_2024_JUNE_01_Q02",
       "subject_id": "OCR_FSMQ_ADDMATHS_6993",
@@ -154,9 +244,9 @@
             "page": 8,
             "bbox": [
               36,
-              86.82597351074219,
+              209.45088,
               805.5999755859375,
-              545.4674072265625
+              304.80193
             ]
           }
         ],

@@ -305,7 +305,7 @@ def paper_meta(code, row):
 
 
 def build_pack(code, paper, row, sources):
-    from tools.boards.ocr import reviewed_sections
+    from tools.boards.ocr import reviewed_sections, written_recoveries
     qual = QUALS[code]
     qpath = local(sources, code, row['question_paper']['url'])
     mpath = local(sources, code, row['mark_scheme']['url'])
@@ -348,6 +348,7 @@ def build_pack(code, paper, row, sources):
         msha = hashlib.sha256(mpath.read_bytes()).hexdigest()
         crops, questions, held = {}, [], []
         full_regions = {q.number: q.regions for q in extracted}
+        written_recoveries.recover(pid, qsha, msha, units, schemes, full_regions, qdoc)
 
         def crop(doc, regions, name):
             if name not in crops:
@@ -364,14 +365,21 @@ def build_pack(code, paper, row, sources):
         counter = {}
         for u in units:
             n, label = u['question'], u['part']
-            if n in excluded:
+            review = u.get('review', {})
+            if n in excluded and not review.get('independent'):
                 held.append({'label': n + label, 'marks': u['marks'], 'reason': 'OCR removed material for copyright.'})
                 continue
             if (n, label) not in schemes or not schemes[(n, label)]:
                 held.append({'label': n + label, 'marks': u['marks'], 'reason': 'Mark scheme band not located.'})
                 continue
-            counter[n] = counter.get(n, 0) + 1
-            name = f'Q{int(n):02}' + (f'_U{counter[n]:02}' if label else '')
+            # Keep every old ID when inserting a previously missed part.
+            if review.get('restore'):
+                name = review['id']
+            else:
+                counter[n] = counter.get(n, 0) + 1
+                name = f'Q{int(n):02}' + (f'_U{counter[n]:02}' if label else '')
+                if review and review['id'] != name:
+                    raise ValueError(f'{pid}: reviewed ID changed for {n}{label}')
             qid = f'{pid}_{name}'
             resources = [{'kind': 'question_pdf', 'label': 'Official full question paper (PDF)',
                           'url': f"{row['question_paper']['url']}#page={u['question_regions'][0]['page']}"}]
@@ -381,7 +389,7 @@ def build_pack(code, paper, row, sources):
                    'full_scheme_pdf_url': row['mark_scheme']['url'], 'official_scheme_required': True}
             if u['context_regions']:
                 ctx['stem_image_url'] = crop(qdoc, u['context_regions'], f'{name}_context.webp')
-            if label and len(full_regions[n]) <= 3:
+            if label and len(full_regions[n]) <= 3 and not review.get('independent'):
                 ctx['full_question_image_url'] = crop(qdoc, full_regions[n], f'Q{int(n):02}_full.webp')
             scheme = schemes[(n, label)]
             if isinstance(scheme, dict):
@@ -417,6 +425,16 @@ def build_pack(code, paper, row, sources):
             }
             if label:
                 record.update(part_label=label, parent_question_id=f'{pid}_Q{int(n):02}')
+            if review.get('restore'):
+                record['primary_spec_points'] = review['points']
+                record['provenance'].update(reviewer_type='script', part_scheme_check='reviewed_printed_row',
+                                            tag_review='source_reviewed', tag_basis='Reviewed printed task and marking criteria')
+            if review.get('preview'):
+                record['preview_text'] = review['preview']
+            if review.get('note'):
+                record['scheme_source_note'] = review['note']
+            if review.get('requires'):
+                record['depends_on_question_ids'] = [pid + '_' + review['requires']]
             questions.append(record)
     if not questions:
         raise ValueError('no publishable parts')
@@ -428,11 +446,13 @@ def build_pack(code, paper, row, sources):
         pack_paper['insert_pdf_url'] = insert['url']
     if held:
         pack_paper.update(coverage_status='partial', available_marks=available)
+    written_recoveries.finalise(pack_paper, questions, held)
     if code == 'J560':
         from tools.boards.common import table_rows
         table_rows.apply('j560', pid, questions, crops, qpath, mpath)
     entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)
-    return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(questions), 'marks': available,
+    return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(questions),
+                               'marks': pack_paper.get('available_marks', available),
                                'held': held}
 
 
@@ -497,7 +517,8 @@ def build(sources, codes):
                 ledger.append({'paper_id': paper['paper_id'], 'status': 'catalogue_only', 'reason': str(error)[:300]})
                 continue
             paper['resources_only'] = False
-            for key in ('coverage_status', 'available_marks', 'insert_pdf_url', 'full_paper_pdf_url',
+            for key in ('coverage_status', 'available_marks', 'practice_coverage_note', 'excluded_questions',
+                        'insert_pdf_url', 'full_paper_pdf_url',
                         'official_source_url', 'question_source_sha256', 'assessment_resources', 'assessment_note'):
                 if key in pack_paper:
                     paper[key] = pack_paper[key]

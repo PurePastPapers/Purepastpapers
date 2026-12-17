@@ -42,6 +42,7 @@
         "OCR_J560_2019_NOVEMBER_05_Q12_U02",
         "OCR_J560_2019_NOVEMBER_05_Q12_U03",
         "OCR_J560_2019_NOVEMBER_05_Q13_U01",
+        "OCR_J560_2019_NOVEMBER_05_Q13_R01",
         "OCR_J560_2019_NOVEMBER_05_Q13_U02",
         "OCR_J560_2019_NOVEMBER_05_Q14",
         "OCR_J560_2019_NOVEMBER_05_Q15_U01",
@@ -62,8 +63,8 @@
       "resources_only": false,
       "question_source_sha256": "abdd9194d7ebe966cc0b248f559a3e3cfe6628e0a2a80047512afe629ec65980",
       "scheme_source_sha256": "b55579074934cb389c26eb1274c00171f8fa19babcc6535c3e71e6d5ea969ed0",
-      "coverage_status": "partial",
-      "available_marks": 99
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -2009,9 +2010,9 @@
             "page": 11,
             "bbox": [
               36,
-              255.99139404296875,
+              258.37633,
               805.5999755859375,
-              314.49139404296875
+              287.95777
             ]
           }
         ],
@@ -2020,6 +2021,100 @@
         "tag_confidence": 1.0
       },
       "part_label": "(a)(i)",
+      "parent_question_id": "OCR_J560_2019_NOVEMBER_05_Q13"
+    },
+    {
+      "question_id": "OCR_J560_2019_NOVEMBER_05_Q13_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2019,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2019_NOVEMBER_05",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "05",
+      "tier": "Higher",
+      "question_number": "13",
+      "scheme_question_number": "13(a)(ii)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_N10"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Write the fraction as a recurring decimal.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/622938-question-paper-paper-5.pdf#page=10"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/622938-question-paper-paper-5.pdf#page=10",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/622949-mark-scheme-paper-5.pdf",
+        "official_scheme_required": true,
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2019_NOVEMBER_05/Q13_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2019_NOVEMBER_05/Q13_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2019_NOVEMBER_05/Q13_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/622938-question-paper-paper-5.pdf#page=10",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/622949-mark-scheme-paper-5.pdf#page=11",
+        "question_source_sha256": "abdd9194d7ebe966cc0b248f559a3e3cfe6628e0a2a80047512afe629ec65980",
+        "scheme_source_sha256": "b55579074934cb389c26eb1274c00171f8fa19babcc6535c3e71e6d5ea969ed0",
+        "printed_tariffs": [
+          1
+        ],
+        "original_parts": [
+          "(a)(ii)"
+        ],
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              27,
+              142.45712280273438,
+              568.2760009765625,
+              219.20509338378906
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              36,
+              287.95777,
+              805.5999755859375,
+              317.59873
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)(ii)",
       "parent_question_id": "OCR_J560_2019_NOVEMBER_05_Q13"
     },
     {
@@ -2105,9 +2200,9 @@
             "page": 11,
             "bbox": [
               36,
-              314.49139404296875,
+              317.59873,
               805.5999755859375,
-              553.391357421875
+              553.53601
             ]
           }
         ],

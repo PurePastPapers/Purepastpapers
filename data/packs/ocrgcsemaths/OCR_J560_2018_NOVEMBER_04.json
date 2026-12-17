@@ -23,6 +23,8 @@
       "duration_minutes": 90,
       "question_ids": [
         "OCR_J560_2018_NOVEMBER_04_Q01",
+        "OCR_J560_2018_NOVEMBER_04_Q02_R01",
+        "OCR_J560_2018_NOVEMBER_04_Q02_R02",
         "OCR_J560_2018_NOVEMBER_04_Q03",
         "OCR_J560_2018_NOVEMBER_04_Q04",
         "OCR_J560_2018_NOVEMBER_04_Q05",
@@ -62,8 +64,8 @@
       "resources_only": false,
       "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
       "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
-      "coverage_status": "partial",
-      "available_marks": 95
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -122,7 +124,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=2",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=3",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=6",
         "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
         "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
         "printed_tariffs": [
@@ -143,12 +145,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 6,
             "bbox": [
               36,
-              395.7417907714844,
+              78.7013,
               805.9199829101562,
-              550.9369506835938
+              282.59841
             ]
           }
         ],
@@ -156,6 +158,216 @@
         "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
         "tag_confidence": 0.64
       }
+    },
+    {
+      "question_id": "OCR_J560_2018_NOVEMBER_04_Q02_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2018,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2018_NOVEMBER_04",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "04",
+      "tier": "Higher",
+      "question_number": "2",
+      "scheme_question_number": "2(a)",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_R11"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(a) Use this information to show that he could run 5 kilometres in less than 14 minutes. [4]",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=2"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=2",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=2",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=7",
+        "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
+        "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
+        "printed_tariffs": [
+          4
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              27,
+              433.5884094238281,
+              568.2760009765625,
+              458.34039306640625
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              27,
+              407.58441162109375,
+              568.2760009765625,
+              432.3363952636719
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              36,
+              78.7013,
+              805.9199829101562,
+              357.48966
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)",
+      "parent_question_id": "OCR_J560_2018_NOVEMBER_04_Q02"
+    },
+    {
+      "question_id": "OCR_J560_2018_NOVEMBER_04_Q02_R02",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2018,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2018_NOVEMBER_04",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "04",
+      "tier": "Higher",
+      "question_number": "2",
+      "scheme_question_number": "2(b)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_R11"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(b) Hector tries to run 5 kilometres in less than 14 minutes. Give one reason why he might not achieve this. ...................................................",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=2"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=2",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_R02_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_R02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2018_NOVEMBER_04/Q02_R02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=2",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=7",
+        "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
+        "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
+        "printed_tariffs": [
+          1
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              27,
+              680.5933837890625,
+              568.2760009765625,
+              788.1471557617188
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              27,
+              407.58441162109375,
+              568.2760009765625,
+              432.3363952636719
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              36,
+              357.48966,
+              805.9199829101562,
+              408.62765
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(b)",
+      "parent_question_id": "OCR_J560_2018_NOVEMBER_04_Q02"
     },
     {
       "question_id": "OCR_J560_2018_NOVEMBER_04_Q03",
@@ -212,7 +424,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=3",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=4",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=7",
         "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
         "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
         "printed_tariffs": [
@@ -233,12 +445,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 4,
+            "page": 7,
             "bbox": [
               36,
-              70.65843963623047,
+              408.62765,
               805.9199829101562,
-              197.9659423828125
+              447.02579
             ]
           }
         ],
@@ -302,7 +514,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=4",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=4",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=8",
         "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
         "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
         "printed_tariffs": [
@@ -323,12 +535,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 4,
+            "page": 8,
             "bbox": [
               36,
-              197.9659423828125,
+              78.7013,
               805.9199829101562,
-              236.053955078125
+              262.298
             ]
           }
         ],
@@ -392,7 +604,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=5",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=4",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=8",
         "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
         "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
         "printed_tariffs": [
@@ -413,12 +625,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 4,
+            "page": 8,
             "bbox": [
               36,
-              236.053955078125,
+              262.298,
               805.9199829101562,
-              400.41748046875
+              379.57604
             ]
           }
         ],
@@ -482,7 +694,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/563120-question-paper-paper-4.pdf#page=6",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=4",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/563142-mark-scheme-paper-4.pdf#page=8",
         "question_source_sha256": "0b31691ffbc982a7b2a9212d11ee1e4284df0ae56d537905c78f9f2df8a7b861",
         "scheme_source_sha256": "18fe76f61da333a8653c96254a3c669ffa68cee046bb4180896b37bd17adfca9",
         "printed_tariffs": [
@@ -503,48 +715,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 4,
-            "bbox": [
-              36,
-              400.41748046875,
-              805.9199829101562,
-              550.9369506835938
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              36,
-              45,
-              805.9199829101562,
-              550.9369506835938
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              36,
-              79.79105377197266,
-              805.9199829101562,
-              550.946533203125
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              36,
-              79.79105377197266,
-              805.9199829101562,
-              550.946533203125
-            ]
-          },
-          {
             "page": 8,
             "bbox": [
               36,
-              79.79105377197266,
+              379.57604,
               805.9199829101562,
-              550.946533203125
+              516.02338
             ]
           }
         ],

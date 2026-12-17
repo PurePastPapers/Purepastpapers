@@ -68,7 +68,8 @@
         "OCR_J560_2022_NOVEMBER_03_Q24_U03",
         "OCR_J560_2022_NOVEMBER_03_Q24_U04",
         "OCR_J560_2022_NOVEMBER_03_Q25_U01",
-        "OCR_J560_2022_NOVEMBER_03_Q25_U02"
+        "OCR_J560_2022_NOVEMBER_03_Q25_U02",
+        "OCR_J560_2022_NOVEMBER_03_Q26"
       ],
       "full_paper_pdf_url": "https://www.ocr.org.uk/Images/691746-question-paper-paper-3.pdf",
       "full_mark_scheme_pdf_url": "https://www.ocr.org.uk/Images/691712-mark-scheme-paper-3.pdf",
@@ -77,8 +78,8 @@
       "resources_only": false,
       "question_source_sha256": "33b0e3b292aa93f9ca41cdcbecdf0a01cb2db6d1d62c918229d56d67d4bbbccb",
       "scheme_source_sha256": "1855ee564a80d508af7b844599fd070c847f3d39b491c900a4cd02d35207858c",
-      "coverage_status": "partial",
-      "available_marks": 96
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -4806,6 +4807,95 @@
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2022_NOVEMBER_03_Q25"
+    },
+    {
+      "question_id": "OCR_J560_2022_NOVEMBER_03_Q26",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2022,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2022_NOVEMBER_03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "03",
+      "tier": "Foundation",
+      "question_number": "26",
+      "scheme_question_number": "26",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_J560_G19"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "26 Triangles ABC and DEF are mathematically similar. Angle ABC = Angle DEF. A 25 cm C E Not to scale 15 cm 7 cm F B 10 cm D Calculate the perimeter of triangle ",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/691746-question-paper-paper-3.pdf#page=22"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/691746-question-paper-paper-3.pdf#page=22",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/691712-mark-scheme-paper-3.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2022_NOVEMBER_03/Q26.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2022_NOVEMBER_03/Q26_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/691746-question-paper-paper-3.pdf#page=22",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/691712-mark-scheme-paper-3.pdf#page=22",
+        "question_source_sha256": "33b0e3b292aa93f9ca41cdcbecdf0a01cb2db6d1d62c918229d56d67d4bbbccb",
+        "scheme_source_sha256": "1855ee564a80d508af7b844599fd070c847f3d39b491c900a4cd02d35207858c",
+        "printed_tariffs": [
+          4
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              27,
+              41.74691390991211,
+              568.2760009765625,
+              563.3051147460938
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              36,
+              78.34411,
+              805.9199829101562,
+              218.06572
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      }
     }
   ]
 }

@@ -33,9 +33,12 @@
         "OCR_J204_2025_JUNE_01_Q09",
         "OCR_J204_2025_JUNE_01_Q10",
         "OCR_J204_2025_JUNE_01_Q11",
+        "OCR_J204_2025_JUNE_01_Q12",
         "OCR_J204_2025_JUNE_01_Q13",
         "OCR_J204_2025_JUNE_01_Q14",
         "OCR_J204_2025_JUNE_01_Q15",
+        "OCR_J204_2025_JUNE_01_Q16_R01",
+        "OCR_J204_2025_JUNE_01_Q16_R02",
         "OCR_J204_2025_JUNE_01_Q17_U01",
         "OCR_J204_2025_JUNE_01_Q17_U02",
         "OCR_J204_2025_JUNE_01_Q17_U03",
@@ -56,7 +59,28 @@
       "question_source_sha256": "f3fca3455bf69754b8fa475e27e73e935d3361307710c1e9425b715e7451fdf8",
       "scheme_source_sha256": "9485bcc29ba266be25b808ccee1d1d8fe347f105ce513ca3e537e0cc35e34a63",
       "coverage_status": "partial",
-      "available_marks": 59
+      "available_marks": 46,
+      "practice_coverage_note": "The public OCR paper omits material from the business case studies. You can practise the general questions that do not need those details.",
+      "excluded_questions": [
+        {
+          "question_number": "16(b)",
+          "marks": 6,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        },
+        {
+          "question_number": "16(c)",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        },
+        {
+          "question_number": "16(d)(ii)",
+          "marks": 7,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        }
+      ]
     }
   ],
   "questions": [
@@ -944,6 +968,85 @@
       }
     },
     {
+      "question_id": "OCR_J204_2025_JUNE_01_Q12",
+      "subject_id": "OCR_GCSE_BUS_J204",
+      "subject": "Business",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J204",
+      "qualification_code": "J204",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J204_2025_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "01",
+      "tier": null,
+      "question_number": "12",
+      "scheme_question_number": "12",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_J204_BUS_P1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "12 The organisation chart of a company is shown. Managing Director Business Human Finance Operations Support Resources Manager Manager Manager Manager 9 assista",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=6"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=6",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753376-mark-scheme-business-1-business-activity-marketing-and-people.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q12.webp",
+        "mark_scheme_html": "<p>Correct answer: <strong>A</strong></p>",
+        "mark_scheme_image_url": ""
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=6",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753376-mark-scheme-business-1-business-activity-marketing-and-people.pdf",
+        "question_source_sha256": "f3fca3455bf69754b8fa475e27e73e935d3361307710c1e9425b715e7451fdf8",
+        "scheme_source_sha256": "9485bcc29ba266be25b808ccee1d1d8fe347f105ce513ca3e537e0cc35e34a63",
+        "printed_tariffs": [
+          1
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              27,
+              42.25291442871094,
+              568.2760009765625,
+              450.4574890136719
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      }
+    },
+    {
       "question_id": "OCR_J204_2025_JUNE_01_Q13",
       "subject_id": "OCR_GCSE_BUS_J204",
       "subject": "Business",
@@ -1185,6 +1288,192 @@
       }
     },
     {
+      "question_id": "OCR_J204_2025_JUNE_01_Q16_R01",
+      "subject_id": "OCR_GCSE_BUS_J204",
+      "subject": "Business",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J204",
+      "qualification_code": "J204",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J204_2025_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "01",
+      "tier": null,
+      "question_number": "16",
+      "scheme_question_number": "16(a)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J204_BUS_B2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(a) Explain one purpose of planning business activity. .........................................................................................................",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=8"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=8",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753376-mark-scheme-business-1-business-activity-marketing-and-people.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q16_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q16_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=8",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753376-mark-scheme-business-1-business-activity-marketing-and-people.pdf#page=8",
+        "question_source_sha256": "f3fca3455bf69754b8fa475e27e73e935d3361307710c1e9425b715e7451fdf8",
+        "scheme_source_sha256": "9485bcc29ba266be25b808ccee1d1d8fe347f105ce513ca3e537e0cc35e34a63",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              27,
+              313.11541748046875,
+              568.2760009765625,
+              437.3734130859375
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              36,
+              76.43909,
+              805.9199829101562,
+              433.39297
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)",
+      "parent_question_id": "OCR_J204_2025_JUNE_01_Q16"
+    },
+    {
+      "question_id": "OCR_J204_2025_JUNE_01_Q16_R02",
+      "subject_id": "OCR_GCSE_BUS_J204",
+      "subject": "Business",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J204",
+      "qualification_code": "J204",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J204_2025_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "01",
+      "tier": null,
+      "question_number": "16",
+      "scheme_question_number": "16(d)(i)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J204_BUS_P3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(d) (i) Other than pay, identify two financial methods of motivation. 1 ........................................................................................",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=10"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=10",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753376-mark-scheme-business-1-business-activity-marketing-and-people.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q16_R02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q16_R02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753264-question-paper-business-1-business-activity-marketing-and-people.pdf#page=10",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753376-mark-scheme-business-1-business-activity-marketing-and-people.pdf#page=11",
+        "question_source_sha256": "f3fca3455bf69754b8fa475e27e73e935d3361307710c1e9425b715e7451fdf8",
+        "scheme_source_sha256": "9485bcc29ba266be25b808ccee1d1d8fe347f105ce513ca3e537e0cc35e34a63",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(d)(i)"
+        ],
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              27,
+              70.09745788574219,
+              568.2760009765625,
+              159.35353088378906
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              36,
+              63.28252,
+              805.9199829101562,
+              154.60461
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(d)(i)",
+      "parent_question_id": "OCR_J204_2025_JUNE_01_Q16"
+    },
+    {
       "question_id": "OCR_J204_2025_JUNE_01_Q17_U01",
       "subject_id": "OCR_GCSE_BUS_J204",
       "subject": "Business",
@@ -1343,7 +1632,7 @@
         "official_scheme_required": true,
         "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_U02_context.webp",
         "full_question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_full.webp",
-        "required_stimulus_unavailable": "The public question paper omits Text 2 about Denby Pottery, required for the contextual marks."
+        "required_stimulus_unavailable": "The public OCR paper omits the Denby case study needed for application marks (PDF page 11)."
       },
       "content": {
         "question_html": "",
@@ -1459,7 +1748,7 @@
         "official_scheme_required": true,
         "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_U03_context.webp",
         "full_question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_full.webp",
-        "required_stimulus_unavailable": "The public question paper omits Text 2 about Denby Pottery, required for the contextual marks."
+        "required_stimulus_unavailable": "The public OCR paper omits the Denby case study needed for application marks (PDF page 11)."
       },
       "content": {
         "question_html": "",
@@ -1575,7 +1864,7 @@
         "official_scheme_required": true,
         "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_U04_context.webp",
         "full_question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_full.webp",
-        "required_stimulus_unavailable": "The public question paper omits Text 2 about Denby Pottery, required for the contextual marks."
+        "required_stimulus_unavailable": "The public OCR paper omits the Denby case study needed for application marks (PDF page 11)."
       },
       "content": {
         "question_html": "",
@@ -1701,7 +1990,7 @@
         "official_scheme_required": true,
         "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_U05_context.webp",
         "full_question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_full.webp",
-        "required_stimulus_unavailable": "The public question paper omits Text 2 about Denby Pottery, required for the contextual marks."
+        "required_stimulus_unavailable": "The public OCR paper omits the Denby case study needed for application marks (PDF page 11)."
       },
       "content": {
         "question_html": "",
@@ -1826,7 +2115,7 @@
         "official_scheme_required": true,
         "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_U06_context.webp",
         "full_question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_01/Q17_full.webp",
-        "required_stimulus_unavailable": "The public question paper omits Text 2 about Denby Pottery, required for the contextual marks."
+        "required_stimulus_unavailable": "The public OCR paper omits the Denby case study needed for application marks (PDF page 11)."
       },
       "content": {
         "question_html": "",

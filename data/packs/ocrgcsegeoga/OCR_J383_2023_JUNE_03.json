@@ -42,6 +42,7 @@
         "OCR_J383_2023_JUNE_03_Q03_U02",
         "OCR_J383_2023_JUNE_03_Q03_U03",
         "OCR_J383_2023_JUNE_03_Q03_U04",
+        "OCR_J383_2023_JUNE_03_Q04_R01",
         "OCR_J383_2023_JUNE_03_Q04_U01",
         "OCR_J383_2023_JUNE_03_Q04_U02",
         "OCR_J383_2023_JUNE_03_Q04_U03",
@@ -58,8 +59,8 @@
       "question_source_sha256": "9df6368936632fac3d0f9c72c118a6d5c44ac9b34171549e4f023c969fdc21b3",
       "scheme_source_sha256": "15cc2bfe6c9991f56d6239742d9f972364afd700c830c609f2ed61ceb8947522",
       "insert_pdf_url": "https://www.ocr.org.uk/Images/704797-question-paper-geographical-skills-resource-booklet.pdf",
-      "coverage_status": "partial",
-      "available_marks": 78
+      "coverage_status": "complete",
+      "available_marks": 80
     }
   ],
   "questions": [
@@ -2276,15 +2277,6 @@
               805.7999877929688,
               531.8200073242188
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              36,
-              77.1300048828125,
-              805.7999877929688,
-              176.89503479003906
-            ]
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
@@ -2293,6 +2285,117 @@
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_J383_2023_JUNE_03_Q03"
+    },
+    {
+      "question_id": "OCR_J383_2023_JUNE_03_Q04_R01",
+      "subject_id": "OCR_GCSE_GEOG_J383",
+      "subject": "Geography A",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J383",
+      "qualification_code": "J383",
+      "year": 2023,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J383_2023_JUNE_03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "03",
+      "tier": null,
+      "question_number": "4",
+      "scheme_question_number": "4(a)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J383_SKILL_F1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(a) Look at Fig. 7 in the Resource Booklet, which shows the coastal fieldwork data collection. Suggest two ways the students might improve the map of site locat",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/704796-question-paper-geographical-skills.pdf#page=9"
+          },
+          {
+            "kind": "source_booklet",
+            "label": "Official resource booklet (PDF)",
+            "url": "https://www.ocr.org.uk/Images/704797-question-paper-geographical-skills-resource-booklet.pdf"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/704796-question-paper-geographical-skills.pdf#page=9",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/images/704895-mark-scheme-geographical-skills.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsegeoga/OCR_J383_2023_JUNE_03/Q04_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsegeoga/OCR_J383_2023_JUNE_03/Q04_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsegeoga/OCR_J383_2023_JUNE_03/Q04_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsegeoga/OCR_J383_2023_JUNE_03/Q04_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/704796-question-paper-geographical-skills.pdf#page=9",
+        "scheme_source_url": "https://www.ocr.org.uk/images/704895-mark-scheme-geographical-skills.pdf#page=17",
+        "question_source_sha256": "9df6368936632fac3d0f9c72c118a6d5c44ac9b34171549e4f023c969fdc21b3",
+        "scheme_source_sha256": "15cc2bfe6c9991f56d6239742d9f972364afd700c830c609f2ed61ceb8947522",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              27,
+              147.60342407226562,
+              568.2760009765625,
+              263.369384765625
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              27,
+              108.59744262695312,
+              568.2760009765625,
+              145.79039001464844
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              36,
+              76.44936,
+              805.7999877929688,
+              179.27495
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)",
+      "parent_question_id": "OCR_J383_2023_JUNE_03_Q04",
+      "scheme_source_note": "The row labelled 4(a)(i) covers both marks for 4(a)."
     },
     {
       "question_id": "OCR_J383_2023_JUNE_03_Q04_U01",
@@ -2392,9 +2495,9 @@
             "page": 17,
             "bbox": [
               36,
-              176.89503479003906,
+              179.27495,
               805.7999877929688,
-              531.8200073242188
+              521.3918
             ]
           }
         ],

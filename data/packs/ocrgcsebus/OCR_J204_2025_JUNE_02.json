@@ -37,6 +37,9 @@
         "OCR_J204_2025_JUNE_02_Q13",
         "OCR_J204_2025_JUNE_02_Q14",
         "OCR_J204_2025_JUNE_02_Q15",
+        "OCR_J204_2025_JUNE_02_Q16_R01",
+        "OCR_J204_2025_JUNE_02_Q16_R02",
+        "OCR_J204_2025_JUNE_02_Q16_R03",
         "OCR_J204_2025_JUNE_02_Q17_U01",
         "OCR_J204_2025_JUNE_02_Q17_U02",
         "OCR_J204_2025_JUNE_02_Q17_U03",
@@ -58,7 +61,46 @@
       "question_source_sha256": "80026f5c492b3161d43aa3b125c6e6e7d85eed7a946be18263bf0362f1f1768e",
       "scheme_source_sha256": "db4bdc77bbdf17b8f78edda59ddd523d3223e46de35cfea517bcc204530db3d1",
       "coverage_status": "partial",
-      "available_marks": 51
+      "available_marks": 42,
+      "practice_coverage_note": "The public OCR paper omits material from the business case studies. You can practise the general questions that do not need those details.",
+      "excluded_questions": [
+        {
+          "question_number": "16(c)(i)",
+          "marks": 2,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        },
+        {
+          "question_number": "16(c)(ii)",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        },
+        {
+          "question_number": "16(e)(i)",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        },
+        {
+          "question_number": "16(e)(ii)",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        },
+        {
+          "question_number": "16(e)(iii)",
+          "marks": 3,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        },
+        {
+          "question_number": "18(e)",
+          "marks": 9,
+          "compulsory": true,
+          "reason": "The public OCR paper omits material needed to apply this answer to the business."
+        }
+      ]
     }
   ],
   "questions": [
@@ -1270,6 +1312,285 @@
       }
     },
     {
+      "question_id": "OCR_J204_2025_JUNE_02_Q16_R01",
+      "subject_id": "OCR_GCSE_BUS_J204",
+      "subject": "Business",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J204",
+      "qualification_code": "J204",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J204_2025_JUNE_02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "02",
+      "tier": null,
+      "question_number": "16",
+      "scheme_question_number": "16(a)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J204_BUS_O1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(a) State two production processes. 1 ..........................................................................................................................",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=8"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=8",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q16_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q16_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=8",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf#page=8",
+        "question_source_sha256": "80026f5c492b3161d43aa3b125c6e6e7d85eed7a946be18263bf0362f1f1768e",
+        "scheme_source_sha256": "db4bdc77bbdf17b8f78edda59ddd523d3223e46de35cfea517bcc204530db3d1",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              27,
+              559.2015380859375,
+              568.2760009765625,
+              648.4559936523438
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              36,
+              85.36889,
+              805.9199829101562,
+              186.87095
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)",
+      "parent_question_id": "OCR_J204_2025_JUNE_02_Q16"
+    },
+    {
+      "question_id": "OCR_J204_2025_JUNE_02_Q16_R02",
+      "subject_id": "OCR_GCSE_BUS_J204",
+      "subject": "Business",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J204",
+      "qualification_code": "J204",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J204_2025_JUNE_02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "02",
+      "tier": null,
+      "question_number": "16",
+      "scheme_question_number": "16(b)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J204_BUS_B3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(b) State two reasons why a business may aim to be environmentally friendly. 1 .................................................................................",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=9"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=9",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q16_R02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q16_R02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=9",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf#page=8",
+        "question_source_sha256": "80026f5c492b3161d43aa3b125c6e6e7d85eed7a946be18263bf0362f1f1768e",
+        "scheme_source_sha256": "db4bdc77bbdf17b8f78edda59ddd523d3223e46de35cfea517bcc204530db3d1",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              27,
+              42.25291442871094,
+              568.2760009765625,
+              146.3515167236328
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              36,
+              186.87095,
+              805.9199829101562,
+              355.04885
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(b)",
+      "parent_question_id": "OCR_J204_2025_JUNE_02_Q16"
+    },
+    {
+      "question_id": "OCR_J204_2025_JUNE_02_Q16_R03",
+      "subject_id": "OCR_GCSE_BUS_J204",
+      "subject": "Business",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J204",
+      "qualification_code": "J204",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J204_2025_JUNE_02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "02",
+      "tier": null,
+      "question_number": "16",
+      "scheme_question_number": "16(d)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J204_BUS_B3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(d) Explain one way climate change may affect a business. ......................................................................................................",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=9"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=9",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q16_R03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q16_R03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=9",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf#page=10",
+        "question_source_sha256": "80026f5c492b3161d43aa3b125c6e6e7d85eed7a946be18263bf0362f1f1768e",
+        "scheme_source_sha256": "db4bdc77bbdf17b8f78edda59ddd523d3223e46de35cfea517bcc204530db3d1",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(d)"
+        ],
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              27,
+              616.251220703125,
+              568.2760009765625,
+              744.51318359375
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              36,
+              85.36889,
+              805.9199829101562,
+              333.91499
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(d)",
+      "parent_question_id": "OCR_J204_2025_JUNE_02_Q16"
+    },
+    {
       "question_id": "OCR_J204_2025_JUNE_02_Q17_U01",
       "subject_id": "OCR_GCSE_BUS_J204",
       "subject": "Business",
@@ -2166,7 +2487,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Analyse one likely impact on Gymshark Ltd’s customer service of using technology such as Artificial Intelligence (AI) within its app. ......................",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "context": {
         "official_resources": [
           {
@@ -2178,7 +2499,8 @@
         "full_question_pdf_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=15",
         "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U02_context.webp"
+        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U02_context.webp",
+        "required_stimulus_unavailable": "The public OCR paper omits the Gymshark case study needed for application marks (PDF page 15)."
       },
       "content": {
         "question_html": "",
@@ -2280,7 +2602,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "(c) Analyse one advantage for Gymshark Ltd of operating as a multinational company (MNC). ......................................................................",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "context": {
         "official_resources": [
           {
@@ -2292,7 +2614,8 @@
         "full_question_pdf_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=16",
         "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U03_context.webp"
+        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U03_context.webp",
+        "required_stimulus_unavailable": "The public OCR paper omits the Gymshark case study needed for application marks (PDF page 15)."
       },
       "content": {
         "question_html": "",
@@ -2394,7 +2717,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "(d) (i) Analyse one advantage and one disadvantage for Gymshark Ltd of raising additional finance by issuing shares. Advantage .................................",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "context": {
         "official_resources": [
           {
@@ -2406,7 +2729,8 @@
         "full_question_pdf_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=17",
         "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U04_context.webp"
+        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U04_context.webp",
+        "required_stimulus_unavailable": "The public OCR paper omits the Gymshark case study needed for application marks (PDF page 15)."
       },
       "content": {
         "question_html": "",
@@ -2508,7 +2832,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Recommend whether Gymshark Ltd should use a share issue or retained profit to fund future expansion. ......................................................",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "context": {
         "official_resources": [
           {
@@ -2520,7 +2844,8 @@
         "full_question_pdf_url": "https://www.ocr.org.uk/Images/753265-question-paper-business-2-operations-finance-and-influences-on-business.pdf#page=18",
         "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753377-mark-scheme-business-2-operations-finance-and-influences-on-business.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U05_context.webp"
+        "stem_image_url": "assets/ocrgcsebus/OCR_J204_2025_JUNE_02/Q18_U05_context.webp",
+        "required_stimulus_unavailable": "The public OCR paper omits the Gymshark case study needed for application marks (PDF page 15)."
       },
       "content": {
         "question_html": "",
@@ -2570,27 +2895,9 @@
             "page": 23,
             "bbox": [
               36,
-              85.78880310058594,
+              85.36889,
               805.9199829101562,
-              544.5159912109375
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              36,
-              81.1800308227539,
-              805.9199829101562,
-              544.5159912109375
-            ]
-          },
-          {
-            "page": 25,
-            "bbox": [
-              36,
-              81.1800308227539,
-              805.9199829101562,
-              544.5159912109375
+              509.11767
             ]
           }
         ],

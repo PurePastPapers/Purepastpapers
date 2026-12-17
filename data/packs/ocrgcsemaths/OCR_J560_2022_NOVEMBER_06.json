@@ -36,6 +36,7 @@
         "OCR_J560_2022_NOVEMBER_06_Q06_U03",
         "OCR_J560_2022_NOVEMBER_06_Q06_U04",
         "OCR_J560_2022_NOVEMBER_06_Q07_U01",
+        "OCR_J560_2022_NOVEMBER_06_Q07_R01",
         "OCR_J560_2022_NOVEMBER_06_Q08",
         "OCR_J560_2022_NOVEMBER_06_Q09",
         "OCR_J560_2022_NOVEMBER_06_Q10",
@@ -66,8 +67,8 @@
       "resources_only": false,
       "question_source_sha256": "fd6b14133de7f585d88e645207247ac20ee243aaf0d95309adce7f2581a6840b",
       "scheme_source_sha256": "17dbaea16454aa9cfe9d7aaaa4e9bbf0cc25a9a3b5fa73c1aebec245b6f81953",
-      "coverage_status": "partial",
-      "available_marks": 96
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -1541,9 +1542,9 @@
             "page": 11,
             "bbox": [
               36,
-              174.96003,
+              175.02408,
               805.9199829101562,
-              285.1392517089844
+              398.8644
             ]
           }
         ],
@@ -1552,6 +1553,112 @@
         "tag_confidence": 0.55
       },
       "part_label": "(a)",
+      "parent_question_id": "OCR_J560_2022_NOVEMBER_06_Q07"
+    },
+    {
+      "question_id": "OCR_J560_2022_NOVEMBER_06_Q07_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2022,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2022_NOVEMBER_06",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "06",
+      "tier": "Higher",
+      "question_number": "7",
+      "scheme_question_number": "7(b)",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_G17",
+        "OCR_J560_R9"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(b) The child rearranges the cubes in a 4 by 1 by 1 arrangement to form a different cuboid. Calculate the percentage increase in surface area for this cuboid co",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/691749-question-paper-paper-6.pdf#page=8"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/691749-question-paper-paper-6.pdf#page=8",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/691715-mark-scheme-paper-6.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2022_NOVEMBER_06/Q07_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2022_NOVEMBER_06/Q07_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2022_NOVEMBER_06/Q07_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2022_NOVEMBER_06/Q07_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/691749-question-paper-paper-6.pdf#page=8",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/691715-mark-scheme-paper-6.pdf#page=12",
+        "question_source_sha256": "fd6b14133de7f585d88e645207247ac20ee243aaf0d95309adce7f2581a6840b",
+        "scheme_source_sha256": "17dbaea16454aa9cfe9d7aaaa4e9bbf0cc25a9a3b5fa73c1aebec245b6f81953",
+        "printed_tariffs": [
+          4
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              27,
+              470.55828857421875,
+              568.2760009765625,
+              750.1820068359375
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              27,
+              52.19718090820312,
+              568.2760009765625,
+              288.76827502441404
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              36,
+              71.85512,
+              805.9199829101562,
+              401.42428
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(b)",
       "parent_question_id": "OCR_J560_2022_NOVEMBER_06_Q07"
     },
     {
@@ -1609,7 +1716,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/691749-question-paper-paper-6.pdf#page=9",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/691715-mark-scheme-paper-6.pdf#page=11",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/691715-mark-scheme-paper-6.pdf#page=12",
         "question_source_sha256": "fd6b14133de7f585d88e645207247ac20ee243aaf0d95309adce7f2581a6840b",
         "scheme_source_sha256": "17dbaea16454aa9cfe9d7aaaa4e9bbf0cc25a9a3b5fa73c1aebec245b6f81953",
         "printed_tariffs": [
@@ -1630,21 +1737,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 11,
-            "bbox": [
-              36,
-              285.1392517089844,
-              805.9199829101562,
-              542.6079711914062
-            ]
-          },
-          {
             "page": 12,
             "bbox": [
               36,
-              69.8310317993164,
+              401.42428,
               805.9199829101562,
-              542.6079711914062
+              528.34651
             ]
           }
         ],

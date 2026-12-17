@@ -32,6 +32,8 @@
         "OCR_J383_2024_JUNE_03_Q01_U08",
         "OCR_J383_2024_JUNE_03_Q01_U09",
         "OCR_J383_2024_JUNE_03_Q02_U01",
+        "OCR_J383_2024_JUNE_03_Q02_R01",
+        "OCR_J383_2024_JUNE_03_Q02_R02",
         "OCR_J383_2024_JUNE_03_Q02_U02",
         "OCR_J383_2024_JUNE_03_Q02_U03",
         "OCR_J383_2024_JUNE_03_Q03_U01",
@@ -57,8 +59,8 @@
       "question_source_sha256": "fbc33d8b8c6ebcbc6cfc616581abd92f65484534b26d4eafcf822774a24ee05a",
       "scheme_source_sha256": "46004379ee5dd83bf23bf1ae0bd67924935a681da4f3da906bdab18dcf98c8ca",
       "insert_pdf_url": "https://www.ocr.org.uk/Images/727569-question-paper-geographical-skills-resource-booklet.pdf",
-      "coverage_status": "partial",
-      "available_marks": 77
+      "coverage_status": "complete",
+      "available_marks": 80
     }
   ],
   "questions": [
@@ -1186,9 +1188,9 @@
             "page": 13,
             "bbox": [
               36,
-              74.16138458251953,
+              76.4832,
               806.4000244140625,
-              325.6913757324219
+              99.696
             ]
           }
         ],
@@ -1197,6 +1199,226 @@
         "tag_confidence": 0.67
       },
       "part_label": "(a)(i)",
+      "parent_question_id": "OCR_J383_2024_JUNE_03_Q02"
+    },
+    {
+      "question_id": "OCR_J383_2024_JUNE_03_Q02_R01",
+      "subject_id": "OCR_GCSE_GEOG_J383",
+      "subject": "Geography A",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J383",
+      "qualification_code": "J383",
+      "year": 2024,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J383_2024_JUNE_03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "03",
+      "tier": null,
+      "question_number": "2",
+      "scheme_question_number": "2(a)(ii)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J383_SKILL_F2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(ii) Which region of the world had the fewest doctors per 1000 people? A Central Africa B Europe C North America D South America Write the correct letter in the",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727568-question-paper-geographical-skills.pdf#page=5"
+          },
+          {
+            "kind": "source_booklet",
+            "label": "Official resource booklet (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727569-question-paper-geographical-skills-resource-booklet.pdf"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/727568-question-paper-geographical-skills.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/images/727663-mark-scheme-geographical-skills.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/727568-question-paper-geographical-skills.pdf#page=5",
+        "scheme_source_url": "https://www.ocr.org.uk/images/727663-mark-scheme-geographical-skills.pdf#page=13",
+        "question_source_sha256": "fbc33d8b8c6ebcbc6cfc616581abd92f65484534b26d4eafcf822774a24ee05a",
+        "scheme_source_sha256": "46004379ee5dd83bf23bf1ae0bd67924935a681da4f3da906bdab18dcf98c8ca",
+        "printed_tariffs": [
+          1
+        ],
+        "original_parts": [
+          "(a)(ii)"
+        ],
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              27,
+              170.09849548339844,
+              568.2760009765625,
+              283.3414306640625
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              27,
+              61.09544372558594,
+              568.2760009765625,
+              94.09947204589844
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              36,
+              99.696,
+              806.4000244140625,
+              125.40864
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)(ii)",
+      "parent_question_id": "OCR_J383_2024_JUNE_03_Q02"
+    },
+    {
+      "question_id": "OCR_J383_2024_JUNE_03_Q02_R02",
+      "subject_id": "OCR_GCSE_GEOG_J383",
+      "subject": "Geography A",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J383",
+      "qualification_code": "J383",
+      "year": 2024,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J383_2024_JUNE_03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities / Mixed",
+      "component": "03",
+      "tier": null,
+      "question_number": "2",
+      "scheme_question_number": "2(a)(iii)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J383_HUM_D1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(iii) Suggest two reasons for the patterns shown in Fig. 4. 1 ..................................................................................................",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727568-question-paper-geographical-skills.pdf#page=5"
+          },
+          {
+            "kind": "source_booklet",
+            "label": "Official resource booklet (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727569-question-paper-geographical-skills-resource-booklet.pdf"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/727568-question-paper-geographical-skills.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/images/727663-mark-scheme-geographical-skills.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_R02_context.webp",
+        "full_question_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_R02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsegeoga/OCR_J383_2024_JUNE_03/Q02_R02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/727568-question-paper-geographical-skills.pdf#page=5",
+        "scheme_source_url": "https://www.ocr.org.uk/images/727663-mark-scheme-geographical-skills.pdf#page=13",
+        "question_source_sha256": "fbc33d8b8c6ebcbc6cfc616581abd92f65484534b26d4eafcf822774a24ee05a",
+        "scheme_source_sha256": "46004379ee5dd83bf23bf1ae0bd67924935a681da4f3da906bdab18dcf98c8ca",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(a)(iii)"
+        ],
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              27,
+              311.09246826171875,
+              568.2760009765625,
+              448.3524475097656
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              27,
+              61.09544372558594,
+              568.2760009765625,
+              94.09947204589844
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              36,
+              125.40864,
+              806.4000244140625,
+              328.84801
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)(iii)",
       "parent_question_id": "OCR_J383_2024_JUNE_03_Q02"
     },
     {
@@ -1306,9 +1528,9 @@
             "page": 13,
             "bbox": [
               36,
-              325.6913757324219,
+              328.84801,
               806.4000244140625,
-              402.59136962890625
+              404.97409
             ]
           }
         ],
@@ -1417,9 +1639,9 @@
             "page": 13,
             "bbox": [
               36,
-              402.59136962890625,
+              404.97409,
               806.4000244140625,
-              545.4674072265625
+              544.31041
             ]
           }
         ],

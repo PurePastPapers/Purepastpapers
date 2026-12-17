@@ -49,6 +49,7 @@
         "OCR_J560_2024_NOVEMBER_04_Q14_U01",
         "OCR_J560_2024_NOVEMBER_04_Q14_U02",
         "OCR_J560_2024_NOVEMBER_04_Q15_U01",
+        "OCR_J560_2024_NOVEMBER_04_Q15_R01",
         "OCR_J560_2024_NOVEMBER_04_Q16",
         "OCR_J560_2024_NOVEMBER_04_Q17",
         "OCR_J560_2024_NOVEMBER_04_Q18_U01",
@@ -66,8 +67,8 @@
       "resources_only": false,
       "question_source_sha256": "e684ff6264dab9862604d0fcaaf8e08e6b30812887050b84a8e6d51f664d0adc",
       "scheme_source_sha256": "2022b3a2bcb145fe2af4c122c4e0275f78e4284314b0acf4a307368bd8308cac",
-      "coverage_status": "partial",
-      "available_marks": 98
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -2776,7 +2777,7 @@
               36,
               186.12001,
               805.9199829101562,
-              209.41932678222656
+              230.62697
             ]
           }
         ],
@@ -2785,6 +2786,111 @@
         "tag_confidence": 0.55
       },
       "part_label": "(a)",
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_04_Q15"
+    },
+    {
+      "question_id": "OCR_J560_2024_NOVEMBER_04_Q15_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2024,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2024_NOVEMBER_04",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "04",
+      "tier": "Higher",
+      "question_number": "15",
+      "scheme_question_number": "15(b)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_P9"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(b) One of the students is chosen at random. Find the probability that, in the last week, this student had travelled to school by car given that they had also t",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/741972-question-paper-paper-4.pdf#page=14"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/741972-question-paper-paper-4.pdf#page=14",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/741965-mark-scheme-paper-4.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_04/Q15_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_04/Q15_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_04/Q15_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_04/Q15_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/741972-question-paper-paper-4.pdf#page=14",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/741965-mark-scheme-paper-4.pdf#page=15",
+        "question_source_sha256": "e684ff6264dab9862604d0fcaaf8e08e6b30812887050b84a8e6d51f664d0adc",
+        "scheme_source_sha256": "2022b3a2bcb145fe2af4c122c4e0275f78e4284314b0acf4a307368bd8308cac",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              27,
+              543.570556640625,
+              568.2760009765625,
+              736.8204956054688
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              27,
+              42.25291442871094,
+              568.2760009765625,
+              252.7255096435547
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              36,
+              230.62697,
+              805.9199829101562,
+              264.73881
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_04_Q15"
     },
     {
@@ -2866,9 +2972,9 @@
             "page": 15,
             "bbox": [
               36,
-              209.41932678222656,
+              264.73881,
               805.9199829101562,
-              529.0
+              518.88092
             ]
           }
         ],

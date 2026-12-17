@@ -27,6 +27,9 @@
         "OCR_J560_2023_JUNE_06_Q02_U02",
         "OCR_J560_2023_JUNE_06_Q03_U01",
         "OCR_J560_2023_JUNE_06_Q03_U02",
+        "OCR_J560_2023_JUNE_06_Q03_R01",
+        "OCR_J560_2023_JUNE_06_Q04_R01",
+        "OCR_J560_2023_JUNE_06_Q04_R02",
         "OCR_J560_2023_JUNE_06_Q05",
         "OCR_J560_2023_JUNE_06_Q06_U01",
         "OCR_J560_2023_JUNE_06_Q06_U02",
@@ -63,8 +66,8 @@
       "resources_only": false,
       "question_source_sha256": "1de7a916fbe869061d42ed4277a66daf4c04b24b7bcc46ba4bb3d37a9484210f",
       "scheme_source_sha256": "fd88425adee2a6786a0069d12240399d0970eb7ad742bdd0ce0dbd4d5cba56fa",
-      "coverage_status": "partial",
-      "available_marks": 95
+      "coverage_status": "complete",
+      "available_marks": 100
     }
   ],
   "questions": [
@@ -551,9 +554,9 @@
             "page": 10,
             "bbox": [
               36,
-              225.31999,
+              225.32862,
               805.9199829101562,
-              238.4144287109375
+              268.48932
             ]
           }
         ],
@@ -563,6 +566,308 @@
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2023_JUNE_06_Q03"
+    },
+    {
+      "question_id": "OCR_J560_2023_JUNE_06_Q03_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2023,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2023_JUNE_06",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "06",
+      "tier": "Higher",
+      "question_number": "3",
+      "scheme_question_number": "3(c)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_P5"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(c) Explain why Ling’s results are likely to give a better estimate of the probability of choosing a red counter from the bag than Riley’s results. ............",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=4"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=4",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q03_R01_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q03_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q03_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q03_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=4",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf#page=10",
+        "question_source_sha256": "1de7a916fbe869061d42ed4277a66daf4c04b24b7bcc46ba4bb3d37a9484210f",
+        "scheme_source_sha256": "fd88425adee2a6786a0069d12240399d0970eb7ad742bdd0ce0dbd4d5cba56fa",
+        "printed_tariffs": [
+          1
+        ],
+        "original_parts": [
+          "(c)"
+        ],
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              27,
+              671.4282836914062,
+              568.2760009765625,
+              761.1903076171875
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              27,
+              52.19718090820312,
+              568.2760009765625,
+              245.83188427734376
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              27,
+              382.2180666503906,
+              568.2760009765625,
+              522.8136990966797
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              36,
+              268.48932,
+              805.9199829101562,
+              357.5492
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(c)",
+      "parent_question_id": "OCR_J560_2023_JUNE_06_Q03"
+    },
+    {
+      "question_id": "OCR_J560_2023_JUNE_06_Q04_R01",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2023,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2023_JUNE_06",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "06",
+      "tier": "Higher",
+      "question_number": "4",
+      "scheme_question_number": "4(a)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_R13"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "4 (a) The time taken to complete a journey halves as the speed doubles. On the axes below, sketch a graph to show this relationship. Time taken O Speed [2]",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=5"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf",
+        "official_scheme_required": true,
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q04_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q04_R01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q04_R01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=5",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf#page=10",
+        "question_source_sha256": "1de7a916fbe869061d42ed4277a66daf4c04b24b7bcc46ba4bb3d37a9484210f",
+        "scheme_source_sha256": "fd88425adee2a6786a0069d12240399d0970eb7ad742bdd0ce0dbd4d5cba56fa",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              27,
+              41.74691390991211,
+              568.2760009765625,
+              305.28631591796875
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              36,
+              357.5492,
+              805.9199829101562,
+              508.58188
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(a)",
+      "parent_question_id": "OCR_J560_2023_JUNE_06_Q04"
+    },
+    {
+      "question_id": "OCR_J560_2023_JUNE_06_Q04_R02",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2023,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2023_JUNE_06",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "06",
+      "tier": "Higher",
+      "question_number": "4",
+      "scheme_question_number": "4(b)",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_R10"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(b) It takes 40 minutes to fill a garden pond using water from 5 identical hose pipes. Assuming the rate of flow of water from each hose pipe is the same, work ",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=5"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=5",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf",
+        "official_scheme_required": true,
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q04_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q04_R02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2023_JUNE_06/Q04_R02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "script",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=5",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf#page=11",
+        "question_source_sha256": "1de7a916fbe869061d42ed4277a66daf4c04b24b7bcc46ba4bb3d37a9484210f",
+        "scheme_source_sha256": "fd88425adee2a6786a0069d12240399d0970eb7ad742bdd0ce0dbd4d5cba56fa",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              27,
+              306.5382995605469,
+              568.2760009765625,
+              604.29931640625
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              36,
+              62.62766,
+              805.9199829101562,
+              107.27667
+            ]
+          }
+        ],
+        "part_scheme_check": "reviewed_printed_row",
+        "tag_basis": "Reviewed printed task and marking criteria"
+      },
+      "part_label": "(b)",
+      "parent_question_id": "OCR_J560_2023_JUNE_06_Q04"
     },
     {
       "question_id": "OCR_J560_2023_JUNE_06_Q05",
@@ -619,7 +924,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/705055-question-paper-paper-6.pdf#page=6",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf#page=10",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/705062-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "1de7a916fbe869061d42ed4277a66daf4c04b24b7bcc46ba4bb3d37a9484210f",
         "scheme_source_sha256": "fd88425adee2a6786a0069d12240399d0970eb7ad742bdd0ce0dbd4d5cba56fa",
         "printed_tariffs": [
@@ -640,21 +945,12 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 10,
-            "bbox": [
-              36,
-              238.4144287109375,
-              805.9199829101562,
-              563.3200073242188
-            ]
-          },
-          {
             "page": 11,
             "bbox": [
               36,
-              63.36579895019531,
+              107.27667,
               805.9199829101562,
-              322.84002
+              322.84204
             ]
           }
         ],
