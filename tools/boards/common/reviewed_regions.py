@@ -37,6 +37,25 @@ def apply(review, pid, questions, assets, qp, ms, render):
             raise ValueError(f'{uid}: source changed')
         if q['marks'] != spec['marks']:
             raise ValueError(f'{uid}: tariff changed')
+        if spec.get('booklet'):
+            booklet = paper['booklet']
+            areas = booklet['areas']
+            figures = []
+            pdf = pv['question_source_url'].split('#')[0]
+            for i, area in enumerate(areas, 1):
+                n = area['page']
+                if not 1 <= n <= len(qp):
+                    raise ValueError(f'{uid}: invalid source booklet page')
+                name = f'Booklet_{n}.webp'
+                if name not in assets:
+                    assets[name] = render(qp, [area])
+                suffix = f' ({i} of {len(areas)})' if len(areas) > 1 else ''
+                figures.append({'label': booklet['label'] + suffix, 'source': 'question_paper',
+                                'image_url': prefix + name, 'official_url': f'{pdf}#page={n}'})
+            if q['context'].get('figures') not in (None, figures):
+                raise ValueError(f'{uid}: conflicting booklet figures')
+            q['context']['figures'] = figures
+            pv['context_regions'] = deepcopy(areas)
         # A fragment attached to the wrong part can also appear in the
         # search snippet, or turn an opening "A" into a choice-only editor.
         for key_name in ('preview_text', 'multiple_choice', 'part_label',

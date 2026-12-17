@@ -40,6 +40,32 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('Citizenship has the complete extract, options and essay advice before a student answers', () => {
+  const p = paper('edxcitizen', 'EDX_1CS0_2023_JUNE_01');
+  const source = p.find(q => q.question_number === '2');
+  assert.ok(covers(source.provenance.source_regions, 5, .12, .437));
+  assert.match(source.preview_text, /Explain the significance/);
+  const old = paper('edxcitizen', 'EDX_1CS0_2020_NOVEMBER_01');
+  assert.ok(covers(old.find(q => q.part_label === '4(b)').provenance.source_regions, 8, .29, .403));
+  assert.ok(covers(old.at(-1).provenance.source_regions, 20, .20, .27));
+  let count = 0;
+  for (const [pid, review] of Object.entries(read('tools/boards/common/table-1cs0.json'))) {
+    const number = pid.endsWith('_01') ? '7' : '2';
+    for (const q of paper('edxcitizen', pid)) {
+      if (q.question_number !== number) continue;
+      const figs = q.context.figures;
+      assert.deepEqual(q.provenance.context_regions, review.booklet.areas);
+      assert.equal(figs.length, review.booklet.areas.length);
+      for (const [i, figure] of figs.entries()) {
+        assert.ok(figure.label.startsWith(number === '7' ? 'Source D' : 'Source A'));
+        assert.ok(figure.official_url.endsWith('#page=' + review.booklet.areas[i].page));
+      }
+      count++;
+    }
+  }
+  assert.equal(count, 56);
+});
+
 test('PE keeps the answer under the prompt, the figure with its tasks and the last marking line', () => {
   const p23 = paper('eqpe', 'EDUQAS_C550QS_2023_SUMMER_1');
   assert.ok(covers(p23[21].provenance.source_regions, 10, .54, .755));
