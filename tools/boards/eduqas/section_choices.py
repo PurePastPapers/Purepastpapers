@@ -29,6 +29,8 @@ def correct_units(review, paper, questions, qr, mr, asset, assets):
     unused = set()
     leads = {name: asset(f"{name}_lead.webp", qr.crop(regions))
              for name, regions in review.get("lead", {}).items()}
+    rubrics = {name: asset(f"{name}_scheme.webp", mr.crop(spec["regions"]))
+               for name, spec in review.get("rubrics", {}).items()}
     for key, rule in review.get("parts", {}).items():
         uid = f"{pid}_{key}"
         label = rule["label"]
@@ -72,6 +74,20 @@ def correct_units(review, paper, questions, qr, mr, asset, assets):
             context["stem_image_url"] = by_id[f"{pid}_{rule['stem_from']}"]["context"]["stem_image_url"]
         if "note" in rule:
             q["scheme_source_note"] = rule["note"]
+        if "option" in rule:
+            q.update(section=rule["section"], study_option=rule["option"])
+        if rubric := rule.get("rubric"):
+            if previous := q["content"].get("mark_scheme_image_url"):
+                unused.add(previous)
+            spec = review["rubrics"][rubric]
+            q["content"]["mark_scheme_image_url"] = rubrics[rubric]
+            q["provenance"]["scheme_regions"] = spec["regions"]
+            q.update(scheme_scope="part", scheme_question_number=label)
+        if pages := (review["rubrics"][rubric]["pages"] if rubric else rule.get("pages")):
+            source = paper["full_mark_scheme_pdf_url"].split("#", 1)[0]
+            grid, start, end = pages
+            q["scheme_pdf_pages"] = dict(grid=grid, indicative=start, end=end)
+            q["provenance"]["scheme_source_url"] = f"{source}#page={grid}"
         if "requires" in rule:
             earlier = {item["question_id"] for item in questions[:questions.index(q)]}
             required = [f"{pid}_{key}" for key in rule["requires"]]
@@ -169,6 +185,32 @@ def sociology(review, paper, questions):
                  if first else "Answer the compulsory inequalities question and one essay in Section A. In Section B, choose a topic and one of its two essays.")
 
 
+def media(review, paper, questions):
+    groups, labels = [], []
+    sections = ["Television", "Magazines", "Online media"]
+    for i, size in enumerate(review["groups"]):
+        rows = [q for q in questions if q["section"] == "Section " + "ABC"[i]]
+        options = list(dict.fromkeys(q["study_option"] for q in rows))
+        if len(options) != size:
+            raise ValueError("Wrong number of set-product options")
+        if size == 1:
+            continue  # The online comparison is compulsory in the newer editions.
+        group, names = [], []
+        for name in options:
+            parts = [q for q in rows if q["study_option"] == name]
+            if sum(q["marks"] for q in parts) != 30:
+                raise ValueError(f"{name}: expected a 30-mark option")
+            group.append([q["question_id"] for q in parts])
+            numbers = " + ".join(q["part_label"] for q in parts)
+            names.append(f"{numbers} · {name}")
+        groups.append(group)
+        labels.append(names)
+    paper.update(choice_groups=groups, choice_choose=[1] * len(groups), choice_option_labels=labels,
+                 choice_group_labels=[f"{s} · Choose one option" for s in sections[:len(groups)]],
+                 choice_note="Answer the questions for your chosen products in each section." if len(groups) == 3
+                 else "Question 70 is included. Choose one product from each of its two printed groups.")
+
+
 def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
     review = reviews().get(paper["paper_id"])
     if not review:
@@ -187,3 +229,5 @@ def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
                      choice_group_labels=["Section A · Choose three applications", "Section B · Choose one controversy"],
                      choice_option_labels=[labels[:6], labels[6:]],
                      choice_note="Answer each chosen application in full.")
+    elif questions[0]["spec_code"] == "A680QS":
+        media(review, paper, questions)

@@ -134,3 +134,29 @@ test('Research methods supplies each personal investigation and avoids summary-o
     }
   }
 });
+
+test('Media choices retain set products and the per-sitting lists for compulsory online products', () => {
+  const papers = packs('eqalmedia', /^EDUQAS_A680QS.*_2\.json$/);
+  assert.ok(papers.length >= 7);
+  for (const pack of papers) {
+    const { papers: [paper], questions } = pack;
+    checkChoices(pack, paper.year >= 2024 ? [[3, 1], [3, 1]] : [[3, 1], [3, 1], [2, 1]], 90);
+    assert.equal(new Set(questions.map(q => q.part_label)).size, questions.length);
+    for (const q of questions) {
+      assert.ok(q.study_option && q.section);
+      assert.equal(questionSchemePdfLinks(q).length, 2);
+      assert.equal(q.provenance.scheme_regions[0].page, q.scheme_pdf_pages.grid);
+      assert.equal(q.provenance.scheme_regions.at(-1).page, q.scheme_pdf_pages.end);
+      if (q.part_label === '70') {
+        assert.ok(q.provenance.source_regions[0].bbox[3] > 0.45);
+        assert.match(q.preview_text, /Group 1.*Group 2/);
+      } else {
+        assert.ok(q.context.lead_in_image_url, q.question_id);
+      }
+      if (paper.year >= 2023) assert.match(q.part_label, /^\d[012]$/);
+    }
+    if (paper.year === 2020) {
+      assert.deepEqual(questions.slice(-6).map(q => q.part_label), ['5', '6', '7(a)', '7(b)', '8(a)', '8(b)']);
+    }
+  }
+});

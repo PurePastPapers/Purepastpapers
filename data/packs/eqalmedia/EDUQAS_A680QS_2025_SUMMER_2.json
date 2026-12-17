@@ -36,13 +36,61 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/media-studies-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/h21eljoc/eduqas-a-level-media-studies-report-s25-e.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/h21eljoc/eduqas-a-level-media-studies-report-s25-e.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A680QS_2025_SUMMER_2_Q01_P01",
+            "EDUQAS_A680QS_2025_SUMMER_2_Q01_P02"
+          ],
+          [
+            "EDUQAS_A680QS_2025_SUMMER_2_Q02_P03",
+            "EDUQAS_A680QS_2025_SUMMER_2_Q02_P04"
+          ],
+          [
+            "EDUQAS_A680QS_2025_SUMMER_2_Q03_P05",
+            "EDUQAS_A680QS_2025_SUMMER_2_Q03_P06"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A680QS_2025_SUMMER_2_Q04_P07"
+          ],
+          [
+            "EDUQAS_A680QS_2025_SUMMER_2_Q05_P08"
+          ],
+          [
+            "EDUQAS_A680QS_2025_SUMMER_2_Q06_P09"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_option_labels": [
+        [
+          "11 + 12 · Peaky Blinders and The Bridge",
+          "21 + 22 · Black Mirror and The Returned",
+          "31 + 32 · Killing Eve and Tehran"
+        ],
+        [
+          "40 · Woman and Adbusters",
+          "50 · Woman’s Realm and Huck",
+          "60 · Vogue and The Big Issue"
+        ]
+      ],
+      "choice_group_labels": [
+        "Television · Choose one option",
+        "Magazines · Choose one option"
+      ],
+      "choice_note": "Question 70 is included. Choose one product from each of its two printed groups."
     }
   ],
   "questions": [
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q01_P01",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q01",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q11",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -58,8 +106,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "1",
-      "part_label": "1(a)",
+      "question_number": "11",
+      "part_label": "11",
       "marks": 15,
       "estimated_minutes": 25,
       "difficulty": "hard",
@@ -74,11 +122,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q01_P01.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q01_P01_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid5_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "1(a)",
-      "context": {},
+      "scheme_question_number": "11",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -99,20 +149,49 @@
           {
             "page": 5,
             "bbox": [
-              0.060472,
-              0.11155,
-              0.920513,
-              0.137992
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "15 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.209468,
+              0.93,
+              0.235499
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=5"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 11.",
+      "section": "Section A",
+      "study_option": "Peaky Blinders and The Bridge",
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 6,
+        "end": 6
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q01_P02",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q01",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q12",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -128,8 +207,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "1",
-      "part_label": "1(b)",
+      "question_number": "12",
+      "part_label": "12",
       "marks": 15,
       "estimated_minutes": 25,
       "difficulty": "hard",
@@ -144,11 +223,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q01_P02.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q01_P02_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid7_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "1(b)",
-      "context": {},
+      "scheme_question_number": "12",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set1_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -169,20 +250,58 @@
           {
             "page": 7,
             "bbox": [
-              0.060472,
-              0.081359,
-              0.920513,
-              0.134452
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "15 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.209468,
+              0.93,
+              0.235499
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=7"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 12.",
+      "section": "Section A",
+      "study_option": "Peaky Blinders and The Bridge",
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 8,
+        "end": 9
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q02_P03",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q02",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q21",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -198,8 +317,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "2",
-      "part_label": "2(a)",
+      "question_number": "21",
+      "part_label": "21",
       "marks": 15,
       "estimated_minutes": 25,
       "difficulty": "hard",
@@ -214,11 +333,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q02_P03.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q02_P03_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid5_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "2(a)",
-      "context": {},
+      "scheme_question_number": "21",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -237,22 +358,51 @@
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 5,
             "bbox": [
-              0.060472,
-              0.153076,
-              0.920513,
-              0.206145
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "15 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.394765,
+              0.93,
+              0.420796
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=5"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 21.",
+      "section": "Section A",
+      "study_option": "Black Mirror and The Returned",
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 6,
+        "end": 6
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q02_P04",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q02",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q22",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -268,8 +418,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "2",
-      "part_label": "2(b)",
+      "question_number": "22",
+      "part_label": "22",
       "marks": 15,
       "estimated_minutes": 25,
       "difficulty": "hard",
@@ -284,11 +434,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q02_P04.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q02_P04_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid7_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "2(b)",
-      "context": {},
+      "scheme_question_number": "22",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set2_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -309,20 +461,58 @@
           {
             "page": 7,
             "bbox": [
-              0.060472,
-              0.153076,
-              0.920513,
-              0.206145
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "15 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.394765,
+              0.93,
+              0.420796
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=7"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 22.",
+      "section": "Section A",
+      "study_option": "Black Mirror and The Returned",
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 8,
+        "end": 9
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q03_P05",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q03",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q31",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -338,8 +528,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "3",
-      "part_label": "3(a)",
+      "question_number": "31",
+      "part_label": "31",
       "marks": 15,
       "estimated_minutes": 25,
       "difficulty": "hard",
@@ -354,11 +544,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q03_P05.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q03_P05_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid5_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "3(a)",
-      "context": {},
+      "scheme_question_number": "31",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -377,31 +569,51 @@
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 5,
             "bbox": [
-              0.060472,
-              0.224889,
-              0.920513,
-              0.810505
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           },
           {
-            "page": 8,
+            "page": 6,
             "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.602276
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "15 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.580063,
+              0.93,
+              0.606094
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=5"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 31.",
+      "section": "Section A",
+      "study_option": "Killing Eve and Tehran",
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 6,
+        "end": 6
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q03_P06",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q03",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q32",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -417,8 +629,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "3",
-      "part_label": "3(b)",
+      "question_number": "32",
+      "part_label": "32",
       "marks": 15,
       "estimated_minutes": 25,
       "difficulty": "hard",
@@ -433,11 +645,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q03_P06.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q03_P06_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid7_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "3(b)",
-      "context": {},
+      "scheme_question_number": "32",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set3_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -458,29 +672,58 @@
           {
             "page": 7,
             "bbox": [
-              0.060472,
-              0.224889,
-              0.920513,
-              0.810505
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           },
           {
             "page": 8,
             "bbox": [
-              0.060472,
-              0.081479,
-              0.920513,
-              0.602276
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "15 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.06,
+              0.580063,
+              0.93,
+              0.606094
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=7"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 32.",
+      "section": "Section A",
+      "study_option": "Killing Eve and Tehran",
+      "scheme_pdf_pages": {
+        "grid": 7,
+        "indicative": 8,
+        "end": 9
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q04_P07",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q04",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q40",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -496,8 +739,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "4",
-      "part_label": "4",
+      "question_number": "40",
+      "part_label": "40",
       "marks": 30,
       "estimated_minutes": 50,
       "difficulty": "hard",
@@ -512,11 +755,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q04_P07.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q04_P07_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid10_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "4",
-      "context": {},
+      "scheme_question_number": "40",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set4_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -537,20 +782,67 @@
           {
             "page": 10,
             "bbox": [
-              0.060472,
-              0.126542,
-              0.920513,
-              0.196573
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "30 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.180961,
+              0.93,
+              0.206991
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=10"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 40.",
+      "section": "Section B",
+      "study_option": "Woman and Adbusters",
+      "scheme_pdf_pages": {
+        "grid": 10,
+        "indicative": 12,
+        "end": 13
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q05_P08",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q05",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q50",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -566,8 +858,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "5",
-      "part_label": "5",
+      "question_number": "50",
+      "part_label": "50",
       "marks": 30,
       "estimated_minutes": 50,
       "difficulty": "hard",
@@ -582,11 +874,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q05_P08.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q05_P08_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid10_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "5",
-      "context": {},
+      "scheme_question_number": "50",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set5_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -607,20 +901,67 @@
           {
             "page": 10,
             "bbox": [
-              0.060472,
-              0.216765,
-              0.920513,
-              0.286795
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "30 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.337725,
+              0.93,
+              0.363782
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=10"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 50.",
+      "section": "Section B",
+      "study_option": "Woman’s Realm and Huck",
+      "scheme_pdf_pages": {
+        "grid": 10,
+        "indicative": 12,
+        "end": 13
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q06_P09",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q06",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q60",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -636,8 +977,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "6",
-      "part_label": "6",
+      "question_number": "60",
+      "part_label": "60",
       "marks": 30,
       "estimated_minutes": 50,
       "difficulty": "hard",
@@ -652,11 +993,13 @@
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q06_P09.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q06_P09_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid10_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "6",
-      "context": {},
+      "scheme_question_number": "60",
+      "context": {
+        "lead_in_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/set6_lead.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -677,38 +1020,67 @@
           {
             "page": 10,
             "bbox": [
-              0.060472,
-              0.306844,
-              0.920513,
-              0.905853
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           },
           {
             "page": 11,
             "bbox": [
-              0.060472,
-              0.085469,
-              0.920513,
-              0.776261
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.060472,
-              0.081621,
-              0.920513,
-              0.854735
+              0.045,
+              0.048,
+              0.959,
+              0.934
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "30 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "lead_in_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.06,
+              0.494515,
+              0.93,
+              0.520572
+            ]
+          }
+        ],
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=10"
+      },
+      "scheme_source_note": "The board gives a shared grid and examples for several options. Use the guidance for 60.",
+      "section": "Section B",
+      "study_option": "Vogue and The Big Issue",
+      "scheme_pdf_pages": {
+        "grid": 10,
+        "indicative": 12,
+        "end": 13
       }
     },
     {
       "question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q07_P10",
-      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q07",
+      "parent_question_id": "EDUQAS_A680QS_2025_SUMMER_2_Q70",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A680QS_2025_SUMMER_2",
@@ -724,8 +1096,8 @@
       "year": 2025,
       "series": "Summer",
       "component": "2",
-      "question_number": "7",
-      "part_label": "7",
+      "question_number": "70",
+      "part_label": "70",
       "marks": 30,
       "estimated_minutes": 50,
       "difficulty": "hard",
@@ -733,17 +1105,17 @@
         "EDUQAS_A680QS_COMPONENT_2"
       ],
       "crossover_spec_points": [],
-      "preview_text": "How useful is semiotic theory for analysing online media products? Refer to Roland Barthes’ semiotic theory and one product from Group 1 and one product from Gr",
+      "preview_text": "How useful is semiotic theory for analysing online media products? Refer to Roland Barthes’ semiotic theory and one product from Group 1 and one product from Group 2 in your response.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q07_P10.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/Q07_P10_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalmedia/EDUQAS_A680QS_2025_SUMMER_2/grid14_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "7",
+      "scheme_question_number": "70",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -754,10 +1126,10 @@
           {
             "page": 4,
             "bbox": [
-              0.060476,
-              0.254588,
-              0.920581,
-              0.341909
+              0.06,
+              0.252203,
+              0.93,
+              0.515515
             ]
           }
         ],
@@ -765,42 +1137,51 @@
           {
             "page": 14,
             "bbox": [
-              0.060472,
-              0.111576,
-              0.920513,
-              0.843999
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           },
           {
             "page": 15,
             "bbox": [
-              0.060472,
-              0.085469,
-              0.920513,
-              0.718679
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           },
           {
             "page": 16,
             "bbox": [
-              0.060472,
-              0.081359,
-              0.920513,
-              0.893521
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.060472,
-              0.081359,
-              0.920513,
-              0.864165
+              0.045,
+              0.048,
+              0.959,
+              0.934
             ]
           }
         ],
         "difficulty_basis": "30 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-A680U20-1-ms.pdf#page=14"
+      },
+      "scheme_source_note": "The grid covers the permitted online products for this sitting.",
+      "section": "Section C",
+      "study_option": "Online products",
+      "scheme_pdf_pages": {
+        "grid": 14,
+        "indicative": 16,
+        "end": 17
       }
     }
   ],

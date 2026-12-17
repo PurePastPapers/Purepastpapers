@@ -517,7 +517,7 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     for n, u in enumerate(units, start=1):
         base = f"Q{int(u['q']):02d}_P{n:02d}"
         regions_ms, scope = found[u["label"]]
-        if replacements.get(base, {}).get("scheme"):
+        if {"scheme", "rubric"}.intersection(replacements.get(base, {})):
             # Some boxed numbers resolve to a whole section or more than
             # twenty pages. The edition-checked crop is rendered below.
             scheme_url = None
