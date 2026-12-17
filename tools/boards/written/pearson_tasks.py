@@ -89,6 +89,20 @@ def apply(paper, questions, assets, qp, ms, render):
         if key in units:
             raise ValueError(f'{pid} {key}: unexpected duplicate of restored task')
         units[key] = unit(paper, key, spec, pinned, assets, qp, ms, render)
+    for key, replacements in changes.get('replace', {}).items():
+        # Saved tests may still refer to the combined card. Retain its
+        # original paper, content, references and maximum for reopening.
+        old = units.pop(key)
+        if sum(units[k]['marks'] for k in replacements) != old['marks']:
+            raise ValueError(f'{pid} {key}: component tariffs changed')
+        old.update(historical_only=True, include_in_custom_pool=False)
+        archive.append(old)
+    for key, points in changes.get('points', {}).items():
+        q = units[key]
+        if isinstance(points, str):
+            points = [points]
+        q['primary_spec_points'] = [f'EDX_{paper["spec_code"]}_{point}' for point in points]
+        q['provenance'].update(tag_basis='Printed task and assessment grid', tag_confidence=0.95)
     grids = changes.get('spag', {})
     if grids.keys() - units.keys():
         raise ValueError(f'{pid}: no essay for writing assessment')

@@ -49,7 +49,7 @@ test('each Pearson History and Geography route counts the marks printed on its c
     }
   }
   assert.equal(grids,122);
-  assert.equal(recovered.size,59);
+  assert.equal(recovered.size,63);
   assert.equal(all.length,166);
 });
 
@@ -101,7 +101,7 @@ test('the right History sources accompany independent analysis without copying t
     for (const q of questions) {
       const id = q.question_id.slice(p.paper_id.length + 1);
       let labels = [];
-      if (sources && id==='Q02A') labels = ['Source A','Source B'];
+      if (sources && ['Q02A','Q02A_U01'].includes(id)) labels = ['Source A','Source B'];
       if (sources && id==='Q02B') labels = [q.preview_text.match(/Study (Source [AB])/)[1]];
       if (interpretations) {
         if (id==='Q01' && p.paper_id!=='EDX_1HI0_2019_JUNE_33') labels = ['Source A'];
@@ -120,7 +120,7 @@ test('the right History sources accompany independent analysis without copying t
       }
     }
   }
-  assert.equal(tagged,190);
+  assert.equal(tagged,192);
 });
 
 test('embedded resource booklets stay discoverable beside the top-of-file paper link', async () => {
@@ -137,4 +137,39 @@ test('embedded resource booklets stay discoverable beside the top-of-file paper 
     count++;
   }
   assert.equal(count,31);
+});
+
+test('two merged rows retain their saved scores and offer independent printed tasks', () => {
+  for (const [pid,old,second,cap] of [
+    ['EDX_1HI0_2019_JUNE_10','Q02A','Q02B',4],
+    ['EDX_1GB0_2021_NOVEMBER_01','Q02D','Q02E',8],
+  ]) {
+    const {papers:[p],questions} = all.find(row => row.papers[0].paper_id===pid);
+    const byKey = key => questions.find(q => q.question_id===pid+'_'+key);
+    const parent = byKey(old), first = byKey(old+'_U01'), last = byKey(second);
+    assert.equal(parent.historical_only,true);
+    assert.equal(parent.include_in_custom_pool,false);
+    assert.ok(!p.question_ids.includes(parent.question_id));
+    assert.equal(parent.marks,8+cap);
+    assert.equal(first.marks,8);
+    assert.equal(last.marks,cap);
+    assert.equal(p.question_ids.indexOf(last.question_id),p.question_ids.indexOf(first.question_id)+1);
+    assert.ok(!last.depends_on_question_ids?.length);
+    assert.ok(first.provenance.source_regions.at(-1).page < last.provenance.source_regions[0].page);
+    assert.ok(first.provenance.scheme_regions.at(-1).page < last.provenance.scheme_regions[0].page);
+    if (cap===4) assert.deepEqual(last.context.figures.map(f=>f.label),['Source A']);
+    else assert.equal(byKey('Q02E_SPAG').context.spag_for_question_id,last.question_id);
+  }
+});
+
+test('the June 2018 equivalent King John options stay on B2 and the 2025 UK employment task ends at (b)', () => {
+  for (const {papers:[p],questions} of all) {
+    const q5 = key => questions.find(q=>q.question_id===p.paper_id+'_Q05'+key);
+    if (/^EDX_1HI0_2018_JUNE_2[02468]$/.test(p.paper_id))
+      assert.deepEqual(q5('C').primary_spec_points,['EDX_1HI0_B2_KT2','EDX_1HI0_B2_KT3']);
+    if (p.paper_id==='EDX_1GB0_2025_JUNE_02') {
+      assert.ok(q5('B').provenance.source_regions.at(-1).bbox[3] < q5('C').provenance.source_regions[0].bbox[1]);
+      assert.deepEqual(q5('B').primary_spec_points,['EDX_1GB0_HUM_D2']);
+    }
+  }
 });

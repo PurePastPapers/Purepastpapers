@@ -205,7 +205,12 @@
   },
   "EDX_1GB0_2021_NOVEMBER_01": {
     "spag": {
-      "Q02D": {"q": [{"page": 17, "bbox": [0.069913, 0.357393, 0.908, 0.388053]}], "s": [{"page": 20, "bbox": [0.055, 0.079773, 0.945, 0.667286]}]}
+      "Q02E": {"q": [{"page": 17, "bbox": [0.069913, 0.357393, 0.908, 0.388053]}], "s": [{"page": 20, "bbox": [0.055, 0.079773, 0.945, 0.667286]}]}
+    },
+    "replace": {"Q02D": ["Q02D_U01", "Q02E"]},
+    "add": {
+      "Q02D_U01": {"marks": 8, "point": "HUM_D1", "q": [{"page": 14, "bbox": [0.055, 0.06746, 0.945, 0.60842]}, {"page": 14, "bbox": [0.055, 0.69673, 0.945, 0.7841]}, {"page": 15, "bbox": [0.055, 0.06592, 0.945, 0.15483]}, {"page": 15, "bbox": [0.055, 0.21296, 0.945, 0.23858]}, {"page": 15, "bbox": [0.055, 0.34682, 0.945, 0.37244]}], "s": [{"page": 16, "bbox": [0.055, 0.479815, 0.945, 0.878884]}, {"page": 17, "bbox": [0.055, 0.07963, 0.945, 0.704711]}], "preview": "(d) Study Figure 6, which shows the value of trade between the United States and its six most important trading partners from January to June 2017. Canada 139.9 150.4 China 59.2 229.9 Mexico 118.8 155.1 Japan 32.8 66.7 Germany 26.1 56.7 Key: Exports South Korea 24.5 35.7 Imports All ﬁgures are in bi"},
+      "Q02E": {"marks": 8, "point": "HUM_D1", "q": [{"page": 16, "bbox": [0.055, 0.06592, 0.945, 0.20576]}], "s": [{"page": 18, "bbox": [0.055, 0.079696, 0.945, 0.893994]}, {"page": 19, "bbox": [0.055, 0.109134, 0.945, 0.642773]}, {"page": 20, "bbox": [0.055, 0.079773, 0.945, 0.667286]}], "preview": "(e) For a named emerging country, assess the view that economic growth always has a negative impact upon the environment."}
     }
   },
   "EDX_1GB0_2021_NOVEMBER_02": {
@@ -321,7 +326,8 @@
     },
     "spag": {
       "Q07": {"q": [{"page": 18, "bbox": [0.078, 0.187696, 0.908, 0.218356]}], "s": [{"page": 14, "bbox": [0.055, 0.061546, 0.945, 0.585088]}]}
-    }
+    },
+    "points": {"Q05B": "HUM_D2"}
   },
   "EDX_1GB0_2025_JUNE_03": {
     "add": {
@@ -349,15 +355,23 @@
       "Q06": {"q": [{"page": 10, "bbox": [0.070034, 0.686594, 0.908, 0.715943]}], "s": [{"page": 12, "bbox": [0.055, 0.080399, 0.97732, 0.332118]}]}
     }
   },
+  "EDX_1HI0_2018_JUNE_20": {
+    "points": {"Q05C": ["B2_KT2", "B2_KT3"]}
+  },
+  "EDX_1HI0_2018_JUNE_22": {
+    "points": {"Q05C": ["B2_KT2", "B2_KT3"]}
+  },
   "EDX_1HI0_2018_JUNE_24": {
     "add": {
       "Q02": {"marks": 8, "point": "P3_KT2", "q": [{"page": 4, "bbox": [0.055, 0.064979, 0.913, 0.225415]}], "s": [{"page": 5, "bbox": [0.055, 0.079359, 0.945, 0.588007]}, {"page": 6, "bbox": [0.055, 0.055452, 0.945, 0.461617]}], "preview": "2 Write a narrative account analysing the key events of the conflict with the Plains Indians in the years 1862-64. You may use the following in your answer: Little Crow Colonel Chivington You must also use information of your own."}
-    }
+    },
+    "points": {"Q05C": ["B2_KT2", "B2_KT3"]}
   },
   "EDX_1HI0_2018_JUNE_26": {
     "add": {
       "Q02": {"marks": 8, "point": "P4_KT3", "q": [{"page": 4, "bbox": [0.055, 0.065207, 0.913, 0.225418]}], "s": [{"page": 5, "bbox": [0.055, 0.005365, 0.945, 0.50111]}, {"page": 6, "bbox": [0.055, 0.055452, 0.945, 0.461617]}], "preview": "Write a narrative account analysing the key events of détente during the 1970s. You may use the following in your answer: SALT 1 (1972) Afghanistan (1979) You must also use information of your own."}
-    }
+    },
+    "points": {"Q05C": ["B2_KT2", "B2_KT3"]}
   },
   "EDX_1HI0_2018_JUNE_27": {
     "add": {
@@ -367,7 +381,8 @@
   "EDX_1HI0_2018_JUNE_28": {
     "add": {
       "Q02": {"marks": 8, "point": "P5_KT2", "q": [{"page": 4, "bbox": [0.055, 0.064979, 0.913, 0.208786]}], "s": [{"page": 5, "bbox": [0.055, 0.011638, 0.945, 0.894062]}], "preview": "2 Write a narrative account analysing Egypt’s relations with Israel in the years 1973–77. You may use the following in your answer: Yom Kippur War (1973) President Sadat You must also use information of your own."}
-    }
+    },
+    "points": {"Q05C": ["B2_KT2", "B2_KT3"]}
   },
   "EDX_1HI0_2018_JUNE_29": {
     "add": {
@@ -398,6 +413,11 @@
     "spag": {
       "Q05": {"q": [{"page": 10, "bbox": [0.078, 0.390985, 0.908, 0.419303]}], "s": [{"page": 12, "bbox": [0.055, 0.080399, 0.94567, 0.332118]}]},
       "Q06": {"q": [{"page": 10, "bbox": [0.078, 0.660553, 0.908, 0.68887]}], "s": [{"page": 14, "bbox": [0.055, 0.052027, 0.94832, 0.303746]}]}
+    },
+    "replace": {"Q02A": ["Q02A_U01", "Q02B"]},
+    "add": {
+      "Q02A_U01": {"marks": 8, "point": "10_HE", "q": [{"page": 3, "bbox": [0.055, 0.09453, 0.945, 0.61273]}], "s": [{"page": 5, "bbox": [0.04583, 0.08734, 0.945, 0.927084]}, {"page": 6, "bbox": [0.04583, 0.055175, 0.945, 0.430901]}], "preview": "2 (a) Study Sources A and B in the Sources Booklet. How useful are Sources A and B for an enquiry into the link between poverty and crime in Whitechapel? Explain your answer, using Sources A and B and your knowledge of the historical context. 2 (b) Study Source A. How could you follow up Source A to"},
+      "Q02B": {"marks": 4, "point": "10_HE", "q": [{"page": 5, "bbox": [0.055, 0.09453, 0.945, 0.84903]}], "s": [{"page": 7, "bbox": [0.055, 0.053025, 0.945, 0.495625]}], "preview": "2 (b) Study Source A. How could you follow up Source A to find out more about the link between poverty and crime in Whitechapel? In your answer, you must give the question you would ask and the type of source you could use. Complete the table below."}
     }
   },
   "EDX_1HI0_2019_JUNE_11": {
@@ -486,7 +506,7 @@
   "EDX_1HI0_2020_NOVEMBER_B2": {
     "add": {
       "Q01B": {"marks": 12, "point": "B2_KT2", "q": [{"page": 3, "bbox": [0.055, 0.064195, 0.913, 0.223002]}], "s": [{"page": 5, "bbox": [0.055, 0.086796, 0.945, 0.736347]}, {"page": 6, "bbox": [0.055, 0.084845, 0.945, 0.477377]}], "preview": "(b) Explain why King John lost control of Normandy. You may use the following in your answer:  King John’s marriage  Chateau Gaillard You must also use information of your own."},
-      "Q01C": {"marks": 16, "point": "B2_KT2", "q": [{"page": 6, "bbox": [0.055, 0.063667, 0.913, 0.552956]}], "s": [{"page": 7, "bbox": [0.055, 0.082804, 0.945, 0.866432]}, {"page": 8, "bbox": [0.055, 0.080853, 0.945, 0.658788]}, {"page": 9, "bbox": [0.055, 0.080568, 0.945, 0.829328]}, {"page": 10, "bbox": [0.055, 0.080853, 0.945, 0.688443]}], "preview": "Choose one of two statements about King Richard I and King John. (c) (i) ‘Religion was the main motive for King Richard I’s involvement in the Third Crusade.’ How far do you agree? Explain your answer. You may use the following in your answer:  the Pope  reputation You must also use information of"}
+      "Q01C": {"marks": 16, "point": ["B2_KT2", "B2_KT3"], "q": [{"page": 6, "bbox": [0.055, 0.063667, 0.913, 0.552956]}], "s": [{"page": 7, "bbox": [0.055, 0.082804, 0.945, 0.866432]}, {"page": 8, "bbox": [0.055, 0.080853, 0.945, 0.658788]}, {"page": 9, "bbox": [0.055, 0.080568, 0.945, 0.829328]}, {"page": 10, "bbox": [0.055, 0.080853, 0.945, 0.688443]}], "preview": "Choose one of two statements about King Richard I and King John. (c) (i) ‘Religion was the main motive for King Richard I’s involvement in the Third Crusade.’ How far do you agree? Explain your answer. You may use the following in your answer:  the Pope  reputation You must also use information of"}
     }
   },
   "EDX_1HI0_2022_JUNE_30": {

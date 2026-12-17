@@ -8,6 +8,8 @@ from _geog import GEOG
 REVIEWS = Path(__file__).resolve().parents[2] / 'boards/written/pearson-tasks.json'
 POINTS = {}
 for pid, review in json.loads(REVIEWS.read_bytes()).items():
+    for key, points in review.get('points', {}).items():
+        POINTS[f'{pid}_{key}'] = points
     for key, item in review.get('add', {}).items():
         POINTS[f'{pid}_{key}'] = item['point']
     for key in review.get('spag', {}):

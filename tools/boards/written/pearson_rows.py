@@ -67,7 +67,7 @@ def apply(paper, questions, assets, qp, ms, render):
         raise ValueError(f'{pid}: published source changed')
     for uid, q in by_id.items():
         old = previous.get(uid)
-        if not old or old.get('historical_only'):
+        if not old or (pid == SPLIT and old.get('historical_only')):
             continue
         if q['marks'] != old['marks']:
             raise ValueError(f'{uid}: published limit changed')

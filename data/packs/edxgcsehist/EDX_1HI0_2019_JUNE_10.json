@@ -22,7 +22,8 @@
       "is_sample": false,
       "question_ids": [
         "EDX_1HI0_2019_JUNE_10_Q01",
-        "EDX_1HI0_2019_JUNE_10_Q02A",
+        "EDX_1HI0_2019_JUNE_10_Q02A_U01",
+        "EDX_1HI0_2019_JUNE_10_Q02B",
         "EDX_1HI0_2019_JUNE_10_Q03",
         "EDX_1HI0_2019_JUNE_10_Q04",
         "EDX_1HI0_2019_JUNE_10_Q05",
@@ -136,16 +137,16 @@
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
+        "tag_confidence": 0.95,
         "tag_review": "model_inferred",
-        "tag_basis": "Paper 1 questions 1-2 are the historic environment",
-        "tag_confidence": 0.95
+        "tag_basis": "Paper 1 questions 1-2 are the historic environment"
       },
       "primary_spec_points": [
         "EDX_1HI0_10_HE"
       ]
     },
     {
-      "question_id": "EDX_1HI0_2019_JUNE_10_Q02A",
+      "question_id": "EDX_1HI0_2019_JUNE_10_Q02A_U01",
       "parent_question_id": "EDX_1HI0_2019_JUNE_10_Q02",
       "paper_id": "EDX_1HI0_2019_JUNE_10",
       "subject_id": "EDX_GCSE_HIST_1HI0",
@@ -165,13 +166,13 @@
       "year": 2019,
       "series": "June",
       "question_number": "02",
-      "marks": 12,
-      "estimated_minutes": 17,
-      "difficulty": "hard",
+      "marks": 8,
+      "estimated_minutes": 12,
+      "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
       "preview_text": "2 (a) Study Sources A and B in the Sources Booklet. How useful are Sources A and B for an enquiry into the link between poverty and crime in Whitechapel? Explain your answer, using Sources A and B and your knowledge of the historical context. 2 (b) Study Source A. How could you follow up Source A to",
-      "scheme_scope": "full_question",
+      "scheme_scope": "part",
       "context": {
         "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf#page=3",
         "official_resources": [
@@ -196,8 +197,8 @@
         ]
       },
       "content": {
-        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02A_prompt.webp",
-        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02A_scheme.webp"
+        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02A_U01_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02A_U01_scheme.webp"
       },
       "provenance": {
         "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf",
@@ -212,15 +213,6 @@
               0.09453,
               0.945,
               0.61273
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.055,
-              0.09453,
-              0.945,
-              0.84903
             ]
           }
         ],
@@ -242,21 +234,12 @@
               0.945,
               0.430901
             ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.055,
-              0.053025,
-              0.945,
-              0.495625
-            ]
           }
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
-        "tag_basis": "Paper 1 questions 1-2 are the historic environment",
+        "tag_basis": "Printed task and assessment grid",
         "tag_confidence": 0.95,
         "context_regions": [
           {
@@ -283,6 +266,104 @@
         "EDX_1HI0_10_HE"
       ],
       "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_1HI0_2019_JUNE_10_Q02B",
+      "parent_question_id": "EDX_1HI0_2019_JUNE_10_Q02",
+      "paper_id": "EDX_1HI0_2019_JUNE_10",
+      "subject_id": "EDX_GCSE_HIST_1HI0",
+      "qualifications": [
+        "1HI0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "History",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1HI0",
+      "qualification_code": "1HI0",
+      "component": "10",
+      "module_id": "10",
+      "year": 2019,
+      "series": "June",
+      "question_number": "02",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "2 (b) Study Source A. How could you follow up Source A to find out more about the link between poverty and crime in Whitechapel? In your answer, you must give the question you would ask and the type of source you could use. Complete the table below.",
+      "scheme_scope": "part",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf#page=5",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf"
+          }
+        ],
+        "figures": [
+          {
+            "label": "Source A",
+            "source": "question_paper",
+            "image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Reference_A.webp",
+            "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf#page=18"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02B_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02B_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_rms_20190822.pdf",
+        "question_source_sha256": "276ea9d9ddbc0b6e515566060f5cdb65502d47a3aa1e2cae1824ab6f73ea8991",
+        "scheme_source_sha256": "c260888df465b0fb74118a736e069513498913f6b45a009f043be6fab7b0b83c",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.09453,
+              0.945,
+              0.84903
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.055,
+              0.053025,
+              0.945,
+              0.495625
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "Printed task and assessment grid",
+        "tag_confidence": 0.95,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.054,
+              0.105046,
+              0.922,
+              0.39448
+            ]
+          }
+        ]
+      },
+      "primary_spec_points": [
+        "EDX_1HI0_10_HE"
+      ],
+      "part_label": "(b)"
     },
     {
       "question_id": "EDX_1HI0_2019_JUNE_10_Q03",
@@ -354,9 +435,9 @@
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
+        "tag_confidence": 0.7,
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "keyword rules"
       },
       "primary_spec_points": [
         "EDX_1HI0_10_KT3",
@@ -442,9 +523,9 @@
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
+        "tag_confidence": 0.7,
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "keyword rules"
       },
       "primary_spec_points": [
         "EDX_1HI0_10_KT4"
@@ -529,9 +610,9 @@
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
+        "tag_confidence": 0.7,
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "keyword rules"
       },
       "primary_spec_points": [
         "EDX_1HI0_10_KT1"
@@ -699,9 +780,9 @@
         ],
         "review_status": "automated_source_checks",
         "reviewer_type": "model",
+        "tag_confidence": 0.7,
         "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_basis": "keyword rules"
       },
       "primary_spec_points": [
         "EDX_1HI0_10_KT3"
@@ -789,6 +870,147 @@
       "depends_on_question_ids": [
         "EDX_1HI0_2019_JUNE_10_Q06"
       ]
+    },
+    {
+      "question_id": "EDX_1HI0_2019_JUNE_10_Q02A",
+      "parent_question_id": "EDX_1HI0_2019_JUNE_10_Q02",
+      "paper_id": "EDX_1HI0_2019_JUNE_10",
+      "subject_id": "EDX_GCSE_HIST_1HI0",
+      "qualifications": [
+        "1HI0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "History",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1HI0",
+      "qualification_code": "1HI0",
+      "component": "10",
+      "module_id": "10",
+      "year": 2019,
+      "series": "June",
+      "question_number": "02",
+      "marks": 12,
+      "estimated_minutes": 17,
+      "difficulty": "hard",
+      "include_in_custom_pool": false,
+      "crossover_spec_points": [],
+      "preview_text": "2 (a) Study Sources A and B in the Sources Booklet. How useful are Sources A and B for an enquiry into the link between poverty and crime in Whitechapel? Explain your answer, using Sources A and B and your knowledge of the historical context. 2 (b) Study Source A. How could you follow up Source A to",
+      "scheme_scope": "full_question",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf#page=3",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf"
+          }
+        ],
+        "figures": [
+          {
+            "label": "Source A",
+            "source": "question_paper",
+            "image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Reference_A.webp",
+            "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf#page=18"
+          },
+          {
+            "label": "Source B",
+            "source": "question_paper",
+            "image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Reference_B.webp",
+            "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf#page=19"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsehist/EDX_1HI0_2019_JUNE_10/Q02A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_que_20190604.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_10_rms_20190822.pdf",
+        "question_source_sha256": "276ea9d9ddbc0b6e515566060f5cdb65502d47a3aa1e2cae1824ab6f73ea8991",
+        "scheme_source_sha256": "c260888df465b0fb74118a736e069513498913f6b45a009f043be6fab7b0b83c",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.055,
+              0.09453,
+              0.945,
+              0.61273
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.09453,
+              0.945,
+              0.84903
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.04583,
+              0.08734,
+              0.945,
+              0.927084
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.04583,
+              0.055175,
+              0.945,
+              0.430901
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.055,
+              0.053025,
+              0.945,
+              0.495625
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_confidence": 0.95,
+        "tag_review": "model_inferred",
+        "tag_basis": "Paper 1 questions 1-2 are the historic environment",
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.054,
+              0.105046,
+              0.922,
+              0.39448
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.054,
+              0.078364,
+              0.922,
+              0.74829
+            ]
+          }
+        ]
+      },
+      "primary_spec_points": [
+        "EDX_1HI0_10_HE"
+      ],
+      "part_label": "(a)",
+      "historical_only": true
     }
   ]
 }
