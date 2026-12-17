@@ -40,6 +40,16 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('Computer Science keeps the printed table, grid, flowchart and final trace row', () => {
+  for (const [key, page, top, bottom] of [
+    ['2023_JUNE_01_Q01_P01', 2, .27, .425],
+    ['2023_JUNE_01_Q04_P26', 15, .16, .79],
+    ['2023_JUNE_01_Q05_P37', 24, .44, .84],
+    ['2025_JUNE_01_Q05_P29', 17, .31, .784],
+    ['2025_JUNE_01_Q05_P32', 20, .60, .93],
+  ]) assert.ok(covers(part('edxcs', 'EDX_1CP2_' + key).source_regions, page, top, bottom), key);
+});
+
 test('Citizenship has the complete extract, options and essay advice before a student answers', () => {
   const p = paper('edxcitizen', 'EDX_1CS0_2023_JUNE_01');
   const source = p.find(q => q.question_number === '2');
