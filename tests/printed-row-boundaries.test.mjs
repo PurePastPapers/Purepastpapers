@@ -1347,3 +1347,13 @@ test('Economics tables, graph paper, pie charts and response choices stay with t
   assert.ok(covers(qp('2022_JUNE_02_Q14_P14'), 8, .57, .63));
   assert.ok(covers(qp('2024_JUNE_02_Q23_P25'), 16, .33, .41));
 });
+
+test('Business retains the Boston Matrix, all four options, and both break-even charts', () => {
+  const boston = paper('aqabus', 'AQA_8132_2020_AUTUMN_P2').find(q => q.scheme_question_number === '1.4');
+  assert.equal(boston.multiple_choice, true);
+  assert.ok(covers(boston.provenance.source_regions, 3, .365, .852));
+  for (const [year, bottom] of [['2020_AUTUMN', .502], ['2025_JUNE', .453]]) {
+    const p = part('aqabus', 'AQA_8132_' + year + '_P2_Q01_P11');
+    assert.ok(covers(p.source_regions, 6, .13, bottom));
+  }
+});

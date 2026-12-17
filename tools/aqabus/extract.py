@@ -106,6 +106,22 @@ def post_tariff_task_rows(page, tariff, following, prompt):
     return []
 
 
+def include_break_even_chart(page, unit):
+    # These charts appear after [2 marks]. One has a caption, the other
+    # is just an image. Neither has a numbered citation in the question.
+    if not re.search(r'\bbreak[- ]even chart below\b', unit['text'], re.I):
+        return
+    bottom = unit['tariff']['bottom']
+    charts = [image for image in page.images
+              if bottom <= image['top'] < bottom + 60 and image['width'] > 240
+              and 100 < image['height'] < page.height / 2]
+    last = unit['regions'][-1]
+    if (len(charts) != 1 or last['page'] != page.page_number or
+            charts[0]['bottom'] > page.height - 45 or unit['marks'] != 2):
+        raise ValueError(f"{unit['label']}: verify the break-even chart layout")
+    last['bbox'][3] = max(last['bbox'][3], round((charts[0]['bottom'] + 6) / page.height, 6))
+
+
 def gcse_choice_rules(cover_text):
     """GCSE covers: Answer two questions in Section C, or Answer Question 3 and one other question in Section C."""
     rules = []
@@ -347,9 +363,14 @@ def extract(path):
                             last_j = j
                         else:
                             break
+                    # A label like 'X below' can refer to the diagram
+                    # *between* the tariff and A-D, without naming Figure 1.
+                    # The caption detector can also include the options.
+                    below = any('labelled X below' in r['text'] for _, r in current['rows'])
                     for j in range(i, last_j + 1):
-                        if not RUBRIC.match(stream[j][1]['text']):
-                            current['rows'].append(stream[j])
+                        p, r = stream[j]
+                        if not RUBRIC.match(r['text']):
+                            current['rows'].append((p, {**r, 'figure': None}) if below else (p, r))
                     i = last_j + 1
                     current['options'] = 4
                 prompt = ' '.join(r['text'] for _, r in current['rows'] if not r.get('figure'))
@@ -443,6 +464,7 @@ def extract(path):
                      'regions': regions(u['rows']), 'text': text, 'figures': figure_refs(text),
                      'figures_printed': sorted({r['figure'] for _, r in u['rows'] if r.get('figure')}),
                      'tariff': u['tariff']}
+            include_break_even_chart(pdf.pages[u['tariff']['page'] - 1], entry)
             if u.get('spag_marks'):
                 entry['spag_marks'] = u['spag_marks']
             if u.get('followup_tariffs'):
