@@ -57,8 +57,10 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             pdf = pv['question_source_url'].split('#')[0]
             link = {'kind': 'question_pdf', 'label': item['label'], 'url': f'{pdf}#page={page}'}
             links = q['context'].setdefault('official_resources', [])
-            if link not in links:
-                links.append(link)
+            # A first question can start on the page containing the external
+            # link. Keep the descriptive figure label when both URLs match.
+            links[:] = [v for v in links if v.get('url') != link['url'] or v.get('kind') != link['kind']]
+            links.append(link)
         if spec.get('booklet'):
             # In Drama each play has a separate extract within the same PDF.
             tag = spec['booklet']

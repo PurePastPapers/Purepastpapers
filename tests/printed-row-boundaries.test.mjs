@@ -689,3 +689,40 @@ test('OCR Geography supplies all three SPaG marks and completes the case study o
     }
   }
 });
+
+test('Only verified Media Studies Figure 1 editions restore the first question and its scheme', () => {
+  const catalogue = read('data/papers/AQA_ALEVEL_MEDIA_7572.json');
+  for (const [sitting, topic, title, first] of [
+    ['2024_JUNE_01','L','Skyfall',4], ['2025_JUNE_01','L','National Trust',4],
+    ['SAMPLE_01','L','Fendi',4], ['SAMPLE_02','R','Empire',5],
+  ]) {
+    const id = 'AQA_7572_' + sitting;
+    const {papers:[p],questions} = read('data/packs/aqaalmedia/' + id + '.json');
+    const q = questions[0];
+    assert.equal(q.question_id,id+'_Q01');
+    assert.equal(q.marks,sitting.endsWith('01') ? 8 : 9);
+    assert.deepEqual(q.primary_spec_points,['AQA_7572_TF_' + topic]);
+    assert.equal(q.provenance.source_regions.at(-1).page,3);
+    assert.deepEqual(q.provenance.scheme_regions.map(r=>r.page),[first,first+1]);
+    assert.ok(q.context.official_resources.some(r=>r.label.includes(title) && r.url === p.full_paper_pdf_url+'#page=2'));
+    assert.deepEqual(p.question_ids,questions.map(q=>q.question_id));
+    assert.equal(questions.reduce((sum,q)=>sum+q.marks,0),84);
+    assert.ok(questions.every(q=>q.include_in_custom_pool && !q.context.required_stimulus_unavailable));
+    for (const row of [p,catalogue.find(c=>c.paper_id===id)]) {
+      assert.notEqual(row.coverage_status,'partial');
+      assert.equal(row.available_marks ?? row.total_marks,84);
+      assert.match(row.practice_coverage_note,/page 2/);
+    }
+  }
+  for (const year of [2022,2023,2024,2025]) {
+    for (const code of year < 2024 ? ['01','02'] : ['02']) {
+      const id = 'AQA_7572_'+year+'_JUNE_'+code;
+      const {papers:[p],questions} = read('data/packs/aqaalmedia/' + id + '.json');
+      assert.equal(p.coverage_status,'partial');
+      assert.equal(p.available_marks,code==='01' ? 64 : 75);
+      assert.equal(p.available_marks,questions.reduce((sum,q)=>sum+(q.context.required_stimulus_unavailable ? 0 : q.marks),0));
+      assert.match(p.practice_coverage_note,/Figure 1/);
+      assert.equal(questions[0].question_number,'2');
+    }
+  }
+});

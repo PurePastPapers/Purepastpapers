@@ -22,6 +22,7 @@
       "year": null,
       "series": "Sample",
       "question_ids": [
+        "AQA_7572_SAMPLE_01_Q01",
         "AQA_7572_SAMPLE_01_Q02",
         "AQA_7572_SAMPLE_01_Q03",
         "AQA_7572_SAMPLE_01_Q04",
@@ -38,11 +39,129 @@
       "scheme_source_sha256": "4df280dfb5f06ee5c6430c2508510d3cf4926bd1d028c7773af18c19710b557d",
       "choice_groups": [],
       "choice_choose": [],
-      "coverage_status": "partial",
-      "available_marks": 76
+      "coverage_status": "complete",
+      "available_marks": 84,
+      "practice_coverage_note": "For Figure 1, open page 2 of the official PDF and follow AQA’s external link to the image."
     }
   ],
   "questions": [
+    {
+      "question_id": "AQA_7572_SAMPLE_01_Q01",
+      "subject_id": "AQA_ALEVEL_MEDIA_7572",
+      "subject": "Media Studies",
+      "board": "AQA",
+      "level": "A-Level",
+      "spec_code": "7572",
+      "qualification_code": "7572",
+      "year": null,
+      "series": "Sample",
+      "is_as": false,
+      "is_official_sample": true,
+      "paper_id": "AQA_7572_SAMPLE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "component": "1",
+      "question_number": "1",
+      "scheme_question_number": "01",
+      "section": "Section A",
+      "marks": 8,
+      "estimated_minutes": 11,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "AQA_7572_TF_L"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "How are values and ideologies constructed by the use of media language in Figure 1?",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/1f924a9f2c1934c2952e448f083000f9a9ec265f.pdf#page=3"
+          },
+          {
+            "kind": "question_pdf",
+            "label": "Figure 1 · Fendi advertisement · follow the link on AQA page 2",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/1f924a9f2c1934c2952e448f083000f9a9ec265f.pdf#page=2"
+          }
+        ],
+        "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/1f924a9f2c1934c2952e448f083000f9a9ec265f.pdf#page=3",
+        "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/d7dbf23e4be379f1046c7f7b5df2d7ef48e1a2b6.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqaalmedia/AQA_7572_SAMPLE_01/CTX_159d73afc829.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqaalmedia/AQA_7572_SAMPLE_01/Q01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqaalmedia/AQA_7572_SAMPLE_01/Q01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/1f924a9f2c1934c2952e448f083000f9a9ec265f.pdf#page=3",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/d7dbf23e4be379f1046c7f7b5df2d7ef48e1a2b6.pdf#page=4",
+        "question_source_sha256": "f540771d02d01afc409caf2267fba1c71f19466a11a38c5e977aed1868192a59",
+        "scheme_source_sha256": "4df280dfb5f06ee5c6430c2508510d3cf4926bd1d028c7773af18c19710b557d",
+        "printed_tariffs": [
+          8
+        ],
+        "original_parts": [
+          "01"
+        ],
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.090792,
+              0.075263,
+              0.912871,
+              0.13437
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.103222,
+              0.229132,
+              0.930928,
+              0.3538
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.060472,
+              0.100164,
+              0.946247,
+              0.940612
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.060472,
+              0.095568,
+              0.946247,
+              0.940612
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_confidence": 1,
+        "tag_basis": "Printed task and assessment guidance"
+      }
+    },
     {
       "question_id": "AQA_7572_SAMPLE_01_Q02",
       "subject_id": "AQA_ALEVEL_MEDIA_7572",

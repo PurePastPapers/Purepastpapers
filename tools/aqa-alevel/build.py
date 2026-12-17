@@ -25,7 +25,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 import alayout  # noqa: E402
-from tools.boards.aqa import environmental_tasks  # noqa: E402
+from tools.boards.aqa import environmental_tasks, media_figures  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 
@@ -71,7 +71,8 @@ def build_paper(code, paper, docs, sources, subject):
             return f'assets/{slug}/{pid}/{name}'
         for u in units:
             label, parent = u['label'], u['parent']
-            if u['removed']:
+            if u['removed'] and not (code == '7572' and media_figures.has_reviewed_link(
+                    pid, label, u['marks'], qsha, msha)):
                 held.append({'label': label, 'marks': u['marks'], 'reason': 'AQA removed source material for copyright.'})
                 continue
             name = 'Q' + label.replace('.', '_')
@@ -149,8 +150,11 @@ def build_paper(code, paper, docs, sources, subject):
         with fitz.open(qpath) as qdoc, fitz.open(mpath) as mdoc:
             environmental_tasks.apply(pack_paper, questions, crops, qdoc, mdoc)
     if code == '7572':
-        from tools.boards.common import table_rows
-        table_rows.apply(code, pid, questions, crops, qpath, mpath)
+        available = media_figures.apply(pack_paper, questions, crops, qpath, mpath)
+        for q in questions:
+            reason = q['context'].get('required_stimulus_unavailable')
+            if reason:
+                held.append({'label': q['scheme_question_number'], 'marks': q['marks'], 'reason': reason})
     entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)
     return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(pack_paper['question_ids']),
                                'marks': available, 'held': held, 'choice_groups': [len(g) for g in pack_groups]}
@@ -184,7 +188,7 @@ def run(sources, codes):
                 ledger.append({'paper_id': pid, 'status': 'catalogue_only', 'reason': str(error)[:300]})
                 continue
             paper.update(resources_only=False, question_ids=[])
-            for key in ('coverage_status', 'available_marks', 'insert_pdf_url'):
+            for key in ('coverage_status', 'available_marks', 'insert_pdf_url', 'practice_coverage_note'):
                 if key in pack_paper:
                     paper[key] = pack_paper[key]
             if entry not in index['packs']:
