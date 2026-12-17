@@ -1300,3 +1300,22 @@ test('Synergy answer labels, equations and steps belong to the correct part', ()
   assert.ok(lake.bbox[1] > .3 && lake.bbox[1] < .37 && lake.bbox[3] > .79);
   assert.ok(!v('2021_NOVEMBER_1F_Q03_2').context_regions.some(a => a.page === 11 && a.bbox[1] > .5));
 });
+
+test('AQA equations, direction and calculated answer formats stay below their own prompts', () => {
+  for (const [bank, ref, next, page, top, bottom] of [
+    ['aqagcsebio', '8461_2023_JUNE_1F_Q03_1', 2, 10, .33, .355],
+    ['aqagcsechem', '8462_2020_NOVEMBER_1H_Q06_3', 4, 17, .24, .266],
+    ['aqagcsechem', '8462_2021_NOVEMBER_1F_Q05_3', 4, 19, .635, .66],
+    ['aqagcsechem', '8462_2022_JUNE_2F_Q06_1', 2, 26, .745, .771],
+    ['aqagcsephysics', '8463_SAMPLE_1F_Q06_3', 4, 18, .688, .727],
+    ['aqagcsephysics', '8463_SAMPLE_2H_Q08_2', 3, 23, .87, .88]
+  ]) {
+    assert.ok(covers(part(bank, 'AQA_' + ref).source_regions, page, top, bottom), ref);
+    const after = part(bank, 'AQA_' + ref.slice(0, -1) + next).context_regions;
+    assert.ok(after.length && after.every(a => a.page !== page || a.bbox[3] < top), ref);
+  }
+  const cube = part('aqasynergy', 'AQA_8465_2023_JUNE_1F_Q05_4');
+  assert.ok(covers(cube.source_regions, 23, .49, .794));
+  const scale = part('aqasynergy', 'AQA_8465_2025_JUNE_3F_Q10_1');
+  assert.ok(covers(scale.source_regions, 44, .486, .505));
+});
