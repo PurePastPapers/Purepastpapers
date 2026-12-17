@@ -81,7 +81,7 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_PHOTO"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -92,8 +92,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q01_P01_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -102,10 +110,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.05369,
-              0.9748,
-              0.6030042
+              0.052,
+              0.519448,
+              0.907,
+              0.599777
             ]
           }
         ],
@@ -113,36 +121,57 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.42724,
-              0.9748,
-              0.65715
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.423703,
+              0.952,
+              0.664932
             ]
           },
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.79426
+              0.052,
+              0.094675,
+              0.952,
+              0.797137
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.53909
+              0.052,
+              0.094465,
+              0.952,
+              0.541967
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.37
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.081697,
+              0.907,
+              0.479134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q01_P02",
@@ -168,7 +197,7 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_PHOTO"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -179,8 +208,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q01_P02_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -189,10 +226,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.60161,
-              0.9748,
-              0.6772542
+              0.052,
+              0.599777,
+              0.907,
+              0.673961
             ]
           }
         ],
@@ -200,36 +237,57 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.42724,
-              0.9748,
-              0.65715
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.423703,
+              0.952,
+              0.664932
             ]
           },
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.79426
+              0.052,
+              0.094675,
+              0.952,
+              0.797137
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.53909
+              0.052,
+              0.094465,
+              0.952,
+              0.541967
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.39
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.081697,
+              0.907,
+              0.479134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q01_P03",
@@ -255,7 +313,7 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_PHOTO"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -266,8 +324,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q01_P03_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -276,10 +342,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.67587,
-              0.9748,
-              0.7515142
+              0.052,
+              0.673961,
+              0.907,
+              0.748145
             ]
           }
         ],
@@ -287,36 +353,57 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.42724,
-              0.9748,
-              0.65715
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.423703,
+              0.952,
+              0.664932
             ]
           },
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.79426
+              0.052,
+              0.094675,
+              0.952,
+              0.797137
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.53909
+              0.052,
+              0.094465,
+              0.952,
+              0.541967
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.39
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.081697,
+              0.907,
+              0.479134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q01_P04",
@@ -342,7 +429,7 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_PHOTO"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -353,8 +440,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q01_P04_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -363,10 +458,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.75013,
-              0.9748,
-              0.8257742
+              0.052,
+              0.748145,
+              0.907,
+              0.822329
             ]
           }
         ],
@@ -374,36 +469,57 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.42724,
-              0.9748,
-              0.65715
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.423703,
+              0.952,
+              0.664932
             ]
           },
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.79426
+              0.052,
+              0.094675,
+              0.952,
+              0.797137
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.53909
+              0.052,
+              0.094465,
+              0.952,
+              0.541967
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.39
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.081697,
+              0.907,
+              0.479134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q01_P05",
@@ -429,7 +545,7 @@
       "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_PHOTO"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -440,8 +556,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q01_P05_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -450,10 +574,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.82453,
-              0.9748,
-              0.9024
+              0.052,
+              0.822329,
+              0.907,
+              0.902
             ]
           }
         ],
@@ -461,36 +585,57 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.42724,
-              0.9748,
-              0.65715
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.423703,
+              0.952,
+              0.664932
             ]
           },
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.79426
+              0.052,
+              0.094675,
+              0.952,
+              0.797137
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.53909
+              0.052,
+              0.094465,
+              0.952,
+              0.541967
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.36
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.081697,
+              0.907,
+              0.479134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q02_P06",
@@ -537,56 +682,66 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.05363,
-              0.9748,
-              0.33268
+              0.052,
+              0.080214,
+              0.907,
+              0.902
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.91558
+              0.052,
+              0.094465,
+              0.952,
+              0.918451
             ]
           },
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.09681,
-              0.9748,
-              0.89871
+              0.052,
+              0.09553,
+              0.952,
+              0.901583
             ]
           },
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.09696,
-              0.9748,
-              0.90518
+              0.052,
+              0.095673,
+              0.952,
+              0.908054
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.5296
+              0.052,
+              0.094675,
+              0.952,
+              0.54606
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Write about 50 words"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q03_P07",
@@ -612,7 +767,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_GRAM"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -623,8 +778,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q03_P07_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -633,29 +796,68 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.06017,
-              0.9748,
-              0.47267
+              0.052,
+              0.295347,
+              0.907,
+              0.478392
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.58988,
-              0.9748,
-              0.87128
+              0.052,
+              0.586341,
+              0.952,
+              0.686718
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.683677,
+              0.952,
+              0.717455
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.841254,
+              0.952,
+              0.874153
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.054,
+              0.907,
+              0.263258
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Grammar"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q03_P08",
@@ -681,7 +883,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_GRAM"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -692,8 +894,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q03_P08_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -702,29 +912,68 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.49913,
-              0.9748,
-              0.66324
+              0.052,
+              0.485258,
+              0.907,
+              0.669045
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.58988,
-              0.9748,
-              0.87128
+              0.052,
+              0.586341,
+              0.952,
+              0.686718
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.713601,
+              0.952,
+              0.747379
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.841254,
+              0.952,
+              0.874153
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.054,
+              0.907,
+              0.263258
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Grammar"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q03_P09",
@@ -750,7 +999,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_GRAM"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -761,8 +1010,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q03_P09_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -771,29 +1028,68 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.6897,
-              0.9748,
-              0.8538
+              0.052,
+              0.675911,
+              0.907,
+              0.858955
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.58988,
-              0.9748,
-              0.87128
+              0.052,
+              0.586341,
+              0.952,
+              0.686718
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.743669,
+              0.952,
+              0.777446
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.841254,
+              0.952,
+              0.874153
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.054,
+              0.907,
+              0.263258
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Grammar"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q03_P10",
@@ -819,8 +1115,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1",
-        "AQA_8662_THEME_S1"
+        "AQA_8662_THEME_GRAM"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -831,8 +1126,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q03_P10_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -841,29 +1144,68 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.06017,
-              0.9748,
-              0.22709
+              0.052,
+              0.054,
+              0.907,
+              0.232843
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.58988,
-              0.9748,
-              0.87128
+              0.052,
+              0.586341,
+              0.952,
+              0.686718
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.773737,
+              0.952,
+              0.807514
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.841254,
+              0.952,
+              0.874153
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.054,
+              0.907,
+              0.263258
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Grammar"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q03_P11",
@@ -889,7 +1231,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_GRAM"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -900,8 +1242,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q03_P11_scheme.webp"
       },
-      "scheme_scope": "question",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "51d12f498da64fdd46fd120e3abc69347a7f5a66fad2f4aecf4ee1885b2e36f3",
@@ -910,29 +1260,68 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.25355,
-              0.9748,
-              0.41765
+              0.052,
+              0.240451,
+              0.907,
+              0.423496
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.58988,
-              0.9748,
-              0.87128
+              0.052,
+              0.586341,
+              0.952,
+              0.686718
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.803804,
+              0.952,
+              0.837582
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.841254,
+              0.952,
+              0.874153
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.054,
+              0.907,
+              0.263258
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Grammar"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q04_P12",
@@ -979,137 +1368,84 @@
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.05369,
-              0.9748,
-              0.91404
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.0252,
-              0.06017,
-              0.9748,
-              0.08987
+              0.052,
+              0.080214,
+              0.907,
+              0.718006
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.91703
+              0.052,
+              0.094465,
+              0.952,
+              0.921202
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.0252,
-              0.09738,
-              0.9748,
-              0.81841
+              0.052,
+              0.092055,
+              0.952,
+              0.82128
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.11625,
-              0.9748,
-              0.90906
+              0.052,
+              0.107021,
+              0.952,
+              0.911932
             ]
           },
           {
             "page": 14,
             "bbox": [
-              0.0252,
-              0.09748,
-              0.9748,
-              0.937
+              0.052,
+              0.094818,
+              0.952,
+              0.935
             ]
           },
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.11297,
-              0.9748,
-              0.93648
+              0.052,
+              0.109427,
+              0.952,
+              0.935
             ]
           },
           {
             "page": 16,
             "bbox": [
-              0.0252,
-              0.1123,
-              0.9748,
-              0.85088
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.66906
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.0252,
-              0.10214,
-              0.9748,
-              0.80695
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.86671
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.93684
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.0252,
-              0.09815,
-              0.9748,
-              0.88007
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.0252,
-              0.098,
-              0.9748,
-              0.38006
+              0.052,
+              0.109637,
+              0.952,
+              0.172604
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Translate into German"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q05_P13",
@@ -1146,7 +1482,7 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q05_P13_scheme.webp"
       },
-      "scheme_scope": "question",
+      "scheme_scope": "part",
       "context": {},
       "provenance": {
         "extractor": "aqa-written-bank-v1",
@@ -1156,38 +1492,93 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.15268,
-              0.9748,
-              0.46839
+              0.052,
+              0.253338,
+              0.907,
+              0.902
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 22,
+            "page": 4,
             "bbox": [
-              0.0252,
-              0.38343,
-              0.9748,
-              0.90686
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
             ]
           },
           {
-            "page": 23,
+            "page": 16,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.60411
+              0.052,
+              0.198798,
+              0.952,
+              0.853755
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.094465,
+              0.952,
+              0.671929
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.809819
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.094465,
+              0.952,
+              0.86958
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.094465,
+              0.952,
+              0.935
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.052,
+              0.094608,
+              0.952,
+              0.895832
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.052,
+              0.094465,
+              0.952,
+              0.382934
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section B"
+      "section": "Section B",
+      "assessment_section": "Write about 90 words"
     },
     {
       "question_id": "AQA_8662_SAMPLE_WF_Q05_P14",
@@ -1224,7 +1615,7 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_WF/Q05_P14_scheme.webp"
       },
-      "scheme_scope": "question",
+      "scheme_scope": "part",
       "context": {},
       "provenance": {
         "extractor": "aqa-written-bank-v1",
@@ -1234,39 +1625,94 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.07724,
-              0.9748,
-              0.36135
+              0.052,
+              0.130564,
+              0.907,
+              0.881953
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.356434,
+              0.952,
+              0.405318
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.198798,
+              0.952,
+              0.853755
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.094465,
+              0.952,
+              0.671929
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.809819
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.094465,
+              0.952,
+              0.86958
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.094465,
+              0.952,
+              0.935
+            ]
+          },
+          {
             "page": 22,
             "bbox": [
-              0.0252,
-              0.38343,
-              0.9748,
-              0.90686
+              0.052,
+              0.379893,
+              0.952,
+              0.921488
             ]
           },
           {
             "page": 23,
             "bbox": [
-              0.0252,
-              0.09733,
-              0.9748,
-              0.60411
+              0.052,
+              0.094675,
+              0.952,
+              0.606987
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section B"
+      "section": "Section B",
+      "assessment_section": "Write about 90 words"
     }
   ],
-  "build_signature": "5fbe0c2fc74374acbe3b398f0136cf2e17f488d8a64ad22c54dec27fb7ed3490"
+  "build_signature": "4e11704c959b1111ec779ecee4b48268c5cf281f97e99754ebfc6972c8d30da4"
 }

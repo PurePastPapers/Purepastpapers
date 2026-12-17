@@ -98,7 +98,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -109,29 +109,28 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q01_P01_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Lifestyle",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p2.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
         "mark_scheme_sha256": "51a485cd01949b9ae51a8fe796ca7b379f07862031417ad521b8b9394a1c56f6",
         "question_regions": [
           {
-            "page": 2,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.46688
-            ]
-          },
-          {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.05927,
-              0.9748,
-              0.24773
+              0.052,
+              0.110629,
+              0.907,
+              0.276611
             ]
           }
         ],
@@ -139,18 +138,48 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.33409,
-              0.9748,
-              0.36159
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.30539,
+              0.952,
+              0.361989
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.082439,
+              0.907,
+              0.480617
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q02_P02",
@@ -176,8 +205,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1",
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -188,8 +216,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q02_P02_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Lifestyle",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p2.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -198,10 +234,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.3222,
-              0.9748,
-              0.44677
+              0.052,
+              0.309442,
+              0.907,
+              0.460588
             ]
           }
         ],
@@ -209,18 +245,48 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.4003,
-              0.9748,
-              0.42779
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.371596,
+              0.952,
+              0.428195
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.082439,
+              0.907,
+              0.480617
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q03_P03",
@@ -246,7 +312,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -257,8 +323,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q03_P03_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Lifestyle",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p2.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -267,10 +341,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.50894,
-              0.9748,
-              0.63264
+              0.052,
+              0.495644,
+              0.907,
+              0.646047
             ]
           }
         ],
@@ -278,18 +352,48 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.46658,
-              0.9748,
-              0.494
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.437802,
+              0.952,
+              0.494496
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.31
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.082439,
+              0.907,
+              0.480617
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q04_P04",
@@ -315,7 +419,6 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1",
         "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
@@ -327,8 +430,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q04_P04_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Lifestyle",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p2.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -337,10 +448,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.69478,
-              0.9748,
-              0.81921
+              0.052,
+              0.681846,
+              0.907,
+              0.832249
             ]
           }
         ],
@@ -348,18 +459,48 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.53281,
-              0.9748,
-              0.56023
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.504032,
+              0.952,
+              0.560701
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.082439,
+              0.907,
+              0.480617
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q05_P05",
@@ -385,8 +526,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_L3",
-        "AQA_8662_THEME_S2"
+        "AQA_8662_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -397,8 +537,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q05_P05_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Media headlines",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p4.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -407,10 +555,10 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.56059
+              0.052,
+              0.50408,
+              0.907,
+              0.57038
             ]
           }
         ],
@@ -418,18 +566,39 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.59901,
-              0.9748,
-              0.62643
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.570309,
+              0.952,
+              0.626907
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.50408
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q06_P06",
@@ -455,7 +624,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_L4"
+        "AQA_8662_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -466,8 +635,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q06_P06_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Media headlines",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p4.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -476,10 +653,10 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.6116755,
-              0.9748,
-              0.65736
+              0.052,
+              0.605501,
+              0.907,
+              0.667561
             ]
           }
         ],
@@ -487,18 +664,39 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.66522,
-              0.9748,
-              0.69264
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.636515,
+              0.952,
+              0.693113
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.50408
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q07_P07",
@@ -524,7 +722,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -535,8 +733,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q07_P07_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Media headlines",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p4.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -545,10 +751,10 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.72721,
-              0.9748,
-              0.75293
+              0.052,
+              0.700457,
+              0.907,
+              0.763258
             ]
           }
         ],
@@ -556,18 +762,39 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.73142,
-              0.9748,
-              0.75884
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.70272,
+              0.952,
+              0.759319
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.29
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.50408
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q08_P08",
@@ -604,29 +831,33 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q08_P08_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Relationships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p6.webp"
+          },
+          {
+            "source": "question_paper",
+            "label": "Questions 8 to 10",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_opinion.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
         "mark_scheme_sha256": "51a485cd01949b9ae51a8fe796ca7b379f07862031417ad521b8b9394a1c56f6",
         "question_regions": [
           {
-            "page": 6,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.81011
-            ]
-          },
-          {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.05927,
-              0.9748,
-              0.26384
+              0.052,
+              0.21365,
+              0.907,
+              0.271418
             ]
           }
         ],
@@ -634,18 +865,48 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.79763,
-              0.9748,
-              0.82512
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.768926,
+              0.952,
+              0.825548
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.818154
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.21365
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q09_P09",
@@ -682,8 +943,21 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q09_P09_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Relationships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p6.webp"
+          },
+          {
+            "source": "question_paper",
+            "label": "Questions 8 to 10",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_opinion.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -692,10 +966,10 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.3175,
-              0.9748,
-              0.34323
+              0.052,
+              0.294671,
+              0.907,
+              0.350053
             ]
           }
         ],
@@ -703,18 +977,48 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.86386,
-              0.9748,
-              0.89135
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.835156,
+              0.952,
+              0.891754
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.35
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.818154
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.21365
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q10_P10",
@@ -740,7 +1044,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_I1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -751,8 +1055,21 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q10_P10_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Relationships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p6.webp"
+          },
+          {
+            "source": "question_paper",
+            "label": "Questions 8 to 10",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_opinion.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -761,29 +1078,59 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.3797372,
-              0.9748,
-              0.42098
+              0.052,
+              0.372564,
+              0.907,
+              0.427947
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.12676,
-              0.9748,
-              0.15418
+              0.052,
+              0.098055,
+              0.952,
+              0.154653
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.31
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.818154
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.21365
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q11_P11",
@@ -820,8 +1167,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q11_P11_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Relationships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p6.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -830,29 +1185,50 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.4715,
-              0.9748,
-              0.54398
+              0.052,
+              0.463474,
+              0.907,
+              0.610439
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.19299,
-              0.9748,
-              0.29552
+              0.052,
+              0.164284,
+              0.952,
+              0.294999
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.818154
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q12_P12",
@@ -889,8 +1265,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q12_P12_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Climate change",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p8.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -899,29 +1283,50 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.86111
+              0.052,
+              0.686573,
+              0.907,
+              0.874534
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.33331,
-              0.9748,
-              0.36073
+              0.052,
+              0.304606,
+              0.952,
+              0.361205
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.686573
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q13_P13",
@@ -958,8 +1363,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q13_P13_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Climate change",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p8.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -968,29 +1381,50 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.0774,
-              0.9748,
-              0.21723
+              0.052,
+              0.064635,
+              0.907,
+              0.230617
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.39952,
-              0.9748,
-              0.42701
+              0.052,
+              0.370812,
+              0.952,
+              0.427411
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.686573
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q14_P14",
@@ -1016,7 +1450,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_L3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1027,8 +1461,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q14_P14_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Climate change",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p8.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1037,29 +1479,50 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.26165,
-              0.9748,
-              0.40088
+              0.052,
+              0.248611,
+              0.907,
+              0.414593
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.46572,
-              0.9748,
-              0.49321
+              0.052,
+              0.437018,
+              0.952,
+              0.49364
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.27
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.686573
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q15_P15",
@@ -1085,7 +1548,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_L3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1096,8 +1559,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q15_P15_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Climate change",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p8.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1106,29 +1577,50 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.44464,
-              0.9748,
-              0.58446
+              0.052,
+              0.431846,
+              0.907,
+              0.597828
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.53202,
-              0.9748,
-              0.55944
+              0.052,
+              0.503248,
+              0.952,
+              0.559918
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.21
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.686573
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q16_P16",
@@ -1154,7 +1646,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_L3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1165,8 +1657,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q16_P16_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Climate change",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p8.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1175,29 +1675,50 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.62829,
-              0.9748,
-              0.76811
+              0.052,
+              0.61508,
+              0.907,
+              0.781804
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.59823,
-              0.9748,
-              0.62565
+              0.052,
+              0.569453,
+              0.952,
+              0.626123
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.32
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.686573
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q17_P17",
@@ -1234,48 +1755,77 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q17_P17_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "My village",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p10.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
         "mark_scheme_sha256": "51a485cd01949b9ae51a8fe796ca7b379f07862031417ad521b8b9394a1c56f6",
         "question_regions": [
           {
-            "page": 10,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.62886
-            ]
-          },
-          {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.05927,
-              0.9748,
-              0.16471
+              0.052,
+              0.102003,
+              0.907,
+              0.230617
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.66443,
-              0.9748,
-              0.81564
+              0.052,
+              0.635731,
+              0.952,
+              0.819182
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.667561
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.102003
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q18_P18",
@@ -1301,7 +1851,7 @@
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_L1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1312,8 +1862,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q18_P18_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "My village",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p10.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1322,29 +1880,59 @@
           {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.27569,
-              0.9748,
-              0.31607
+              0.052,
+              0.262706,
+              0.907,
+              0.382694
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.12676,
-              0.9748,
-              0.35759
+              0.052,
+              0.098055,
+              0.952,
+              0.359851
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.44
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.667561
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.102003
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q19_P19",
@@ -1370,7 +1958,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_L1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1381,8 +1969,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q19_P19_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "My village",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p10.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1391,29 +1987,59 @@
           {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.42696,
-              0.9748,
-              0.58161
+              0.052,
+              0.414042,
+              0.907,
+              0.594861
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.39859,
-              0.9748,
-              0.42601
+              0.052,
+              0.369886,
+              0.952,
+              0.426484
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.39
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.667561
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.102003
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q20_P20",
@@ -1439,7 +2065,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I2"
+        "AQA_8662_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1450,48 +2076,77 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q20_P20_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Influencers",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p12.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
         "mark_scheme_sha256": "51a485cd01949b9ae51a8fe796ca7b379f07862031417ad521b8b9394a1c56f6",
         "question_regions": [
           {
-            "page": 12,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.5556
-            ]
-          },
-          {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.05927,
-              0.9748,
-              0.14888
+              0.052,
+              0.101632,
+              0.907,
+              0.190558
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.46479,
-              0.9748,
-              0.54954
+              0.052,
+              0.436092,
+              0.952,
+              0.545451
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.592635
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.101632
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q21_P21",
@@ -1517,7 +2172,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I2"
+        "AQA_8662_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1528,8 +2183,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q21_P21_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Influencers",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p12.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1538,29 +2201,59 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.22001,
-              0.9748,
-              0.27652
+              0.052,
+              0.207068,
+              0.907,
+              0.317412
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.58419,
-              0.9748,
-              0.71523
+              0.052,
+              0.555485,
+              0.952,
+              0.726608
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.592635
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.101632
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q22_P22",
@@ -1586,7 +2279,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1598,7 +2291,15 @@
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q22_P22_scheme.webp"
       },
       "scheme_scope": "question",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Influencers",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p12.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1607,29 +2308,59 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.34707,
-              0.9748,
-              0.38812
+              0.052,
+              0.334665,
+              0.907,
+              0.430172
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.76535,
-              0.9748,
-              0.86548
+              0.052,
+              0.736571,
+              0.952,
+              0.861395
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.23
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.592635
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.101632
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q23_P23",
@@ -1655,7 +2386,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1666,8 +2397,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q23_P23_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Influencers",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p12.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1676,29 +2415,59 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.45991,
-              0.9748,
-              0.5003
+              0.052,
+              0.446682,
+              0.907,
+              0.54219
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.12676,
-              0.9748,
-              0.17444
+              0.052,
+              0.098055,
+              0.952,
+              0.179763
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.27
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.592635
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.101632
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q24_P24",
@@ -1724,7 +2493,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1735,8 +2504,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q24_P24_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Influencers",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p12.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1745,29 +2522,59 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.57142,
-              0.9748,
-              0.72614
+              0.052,
+              0.5587,
+              0.907,
+              0.739519
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.21807,
-              0.9748,
-              0.24549
+              0.052,
+              0.189299,
+              0.952,
+              0.245968
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.34
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.592635
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.101632
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q25_P25",
@@ -1804,48 +2611,77 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q25_P25_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Technology",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p14.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
         "mark_scheme_sha256": "51a485cd01949b9ae51a8fe796ca7b379f07862031417ad521b8b9394a1c56f6",
         "question_regions": [
           {
-            "page": 14,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.53078
-            ]
-          },
-          {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.05927,
-              0.9748,
-              0.26384
+              0.052,
+              0.21365,
+              0.907,
+              0.271418
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.28428,
-              0.9748,
-              0.3117
+              0.052,
+              0.255504,
+              0.952,
+              0.312174
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.568154
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.21365
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q26_P26",
@@ -1871,7 +2707,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1882,8 +2718,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q26_P26_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Technology",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p14.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1892,29 +2736,59 @@
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.3175,
-              0.9748,
-              0.34323
+              0.052,
+              0.294671,
+              0.907,
+              0.350053
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.35048,
-              0.9748,
-              0.37791
+              0.052,
+              0.321781,
+              0.952,
+              0.37838
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.33
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.568154
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.21365
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q27_P27",
@@ -1940,7 +2814,6 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1",
         "AQA_8662_THEME_I2"
       ],
       "crossover_spec_points": [],
@@ -1952,8 +2825,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q27_P27_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Technology",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p14.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -1962,29 +2843,59 @@
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.3797372,
-              0.9748,
-              0.42098
+              0.052,
+              0.372564,
+              0.907,
+              0.427947
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.41669,
-              0.9748,
-              0.44411
+              0.052,
+              0.387987,
+              0.952,
+              0.444586
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.568154
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.21365
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q28_P28",
@@ -2010,7 +2921,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2021,8 +2932,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q28_P28_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Technology",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p14.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2031,29 +2950,59 @@
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.473,
-              0.9748,
-              0.4934664
+              0.052,
+              0.450457,
+              0.907,
+              0.519193
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.4829,
-              0.9748,
-              0.51041
+              0.052,
+              0.454193,
+              0.952,
+              0.510815
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.568154
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.21365
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q29_P29",
@@ -2079,7 +3028,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2090,48 +3039,77 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q29_P29_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Eating habits",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p16.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
         "mark_scheme_sha256": "51a485cd01949b9ae51a8fe796ca7b379f07862031417ad521b8b9394a1c56f6",
         "question_regions": [
           {
-            "page": 16,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.4627
-            ]
-          },
-          {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.05927,
-              0.9748,
-              0.26654
+              0.052,
+              0.215134,
+              0.907,
+              0.273644
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.54913,
-              0.9748,
-              0.57662
+              0.052,
+              0.520423,
+              0.952,
+              0.577021
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.491745
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.215134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q30_P30",
@@ -2157,7 +3135,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2168,8 +3146,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q30_P30_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Eating habits",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p16.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2178,29 +3164,59 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.3046872,
-              0.9748,
-              0.34593
+              0.052,
+              0.297638,
+              0.907,
+              0.353021
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.6154,
-              0.9748,
-              0.64282
+              0.052,
+              0.586628,
+              0.952,
+              0.643298
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.491745
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.215134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q31_P31",
@@ -2226,7 +3242,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2237,8 +3253,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q31_P31_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Eating habits",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p16.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2247,29 +3271,59 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.39796,
-              0.9748,
-              0.42368
+              0.052,
+              0.375531,
+              0.907,
+              0.430172
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.68161,
-              0.9748,
-              0.70903
+              0.052,
+              0.652834,
+              0.952,
+              0.709504
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.27
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.491745
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.215134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q32_P32",
@@ -2295,7 +3349,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2306,8 +3360,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q32_P32_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Eating habits",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p16.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2316,29 +3378,59 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.47652,
-              0.9748,
-              0.50144
+              0.052,
+              0.452682,
+              0.907,
+              0.508065
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.74781,
-              0.9748,
-              0.77523
+              0.052,
+              0.719111,
+              0.952,
+              0.77571
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.25
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.491745
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.215134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q33_P33",
@@ -2364,7 +3456,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I3"
+        "AQA_8662_THEME_L2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2375,8 +3467,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q33_P33_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Eating habits",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p16.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2385,29 +3485,59 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.55346,
-              0.9748,
-              0.57919
+              0.052,
+              0.530576,
+              0.907,
+              0.585958
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.81402,
-              0.9748,
-              0.84146
+              0.052,
+              0.785317,
+              0.952,
+              0.84194
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.26
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.491745
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.069828,
+              0.907,
+              0.215134
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q34_P34",
@@ -2433,7 +3563,6 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1",
         "AQA_8662_THEME_I3"
       ],
       "crossover_spec_points": [],
@@ -2445,48 +3574,77 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q34_P34_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Football championships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p18.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
         "mark_scheme_sha256": "51a485cd01949b9ae51a8fe796ca7b379f07862031417ad521b8b9394a1c56f6",
         "question_regions": [
           {
-            "page": 18,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.62544
-            ]
-          },
-          {
             "page": 19,
             "bbox": [
-              0.0252,
-              0.05927,
-              0.9748,
-              0.26234
+              0.052,
+              0.110629,
+              0.907,
+              0.275869
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.88025,
-              0.9748,
-              0.90767
+              0.052,
+              0.851547,
+              0.952,
+              0.908145
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.662368
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q35_P35",
@@ -2512,7 +3670,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2523,8 +3681,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q35_P35_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Football championships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p18.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2533,29 +3699,59 @@
           {
             "page": 19,
             "bbox": [
-              0.0252,
-              0.32109,
-              0.9748,
-              0.45982
+              0.052,
+              0.307958,
+              0.907,
+              0.473199
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.12676,
-              0.9748,
-              0.15418
+              0.052,
+              0.098055,
+              0.952,
+              0.154653
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.23
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.662368
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q36_P36",
@@ -2581,7 +3777,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2592,8 +3788,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q36_P36_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Football championships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p18.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2602,29 +3806,59 @@
           {
             "page": 19,
             "bbox": [
-              0.0252,
-              0.5179,
-              0.9748,
-              0.64233
+              0.052,
+              0.505288,
+              0.907,
+              0.655691
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.30339
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.19299,
-              0.9748,
-              0.22041
+              0.052,
+              0.164284,
+              0.952,
+              0.220883
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.24
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.662368
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q37_P37",
@@ -2650,7 +3884,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_I3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2661,8 +3895,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q37_P37_scheme.webp"
       },
-      "scheme_scope": "part",
-      "context": {},
+      "scheme_scope": "question",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Football championships",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_p18.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2671,38 +3913,59 @@
           {
             "page": 19,
             "bbox": [
-              0.0252,
-              0.71545,
-              0.9748,
-              0.83988
+              0.052,
+              0.702617,
+              0.907,
+              0.853021
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 7,
+            "page": 3,
             "bbox": [
-              0.0252,
-              0.25919,
-              0.9748,
-              0.28661
+              0.052,
+              0.089,
+              0.952,
+              0.30339
             ]
           },
           {
-            "page": 8,
+            "page": 7,
             "bbox": [
-              0.0252,
-              0.10308,
-              0.9748,
-              0.21385
+              0.052,
+              0.23049,
+              0.952,
+              0.287089
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.26
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.662368
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.108214
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Reading comprehension"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q38_P38",
@@ -2723,12 +3986,11 @@
       "series": "Sample",
       "component": "RH",
       "question_number": "38",
-      "part_label": "38",
+      "part_label": "Sentence 1",
       "marks": 2,
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1",
         "AQA_8662_THEME_TR"
       ],
       "crossover_spec_points": [],
@@ -2741,7 +4003,15 @@
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q38_P38_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Translation instructions",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_translation.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2750,10 +4020,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.22599
+              0.052,
+              0.181009,
+              0.907,
+              0.29219
             ]
           }
         ],
@@ -2761,27 +4031,40 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.21173,
-              0.9748,
-              0.89506
+              0.114,
+              0.089,
+              0.952,
+              0.21314
             ]
           },
           {
-            "page": 9,
+            "page": 8,
             "bbox": [
-              0.0252,
-              0.09688,
-              0.9748,
-              0.30472
+              0.114,
+              0.20994,
+              0.952,
+              0.384178
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.181009
+            ]
+          }
+        ]
       },
-      "section": "Section B"
+      "section": "Section B",
+      "printed_reference": "Q38 · Sentence 1",
+      "assessment_section": "Translate into English"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q38_P39",
@@ -2802,12 +4085,12 @@
       "series": "Sample",
       "component": "RH",
       "question_number": "38",
-      "part_label": "38#1",
+      "part_label": "Sentence 2",
       "marks": 2,
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_TR"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2818,8 +4101,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q38_P39_scheme.webp"
       },
-      "scheme_scope": "shared",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Translation instructions",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_translation.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2828,10 +4119,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.30567,
-              0.9748,
-              0.34672
+              0.052,
+              0.296831,
+              0.907,
+              0.412368
             ]
           }
         ],
@@ -2839,27 +4130,40 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.21173,
-              0.9748,
-              0.89506
+              0.114,
+              0.089,
+              0.952,
+              0.21314
             ]
           },
           {
-            "page": 9,
+            "page": 8,
             "bbox": [
-              0.0252,
-              0.09688,
-              0.9748,
-              0.30472
+              0.114,
+              0.380978,
+              0.952,
+              0.555239
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.181009
+            ]
+          }
+        ]
       },
-      "section": "Section B"
+      "section": "Section B",
+      "printed_reference": "Q38 · Sentence 2",
+      "assessment_section": "Translate into English"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q38_P40",
@@ -2880,12 +4184,12 @@
       "series": "Sample",
       "component": "RH",
       "question_number": "38",
-      "part_label": "38#2",
+      "part_label": "Sentence 3",
       "marks": 2,
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_TR"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2896,8 +4200,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q38_P40_scheme.webp"
       },
-      "scheme_scope": "shared",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Translation instructions",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_translation.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2906,10 +4218,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.44136,
-              0.9748,
-              0.48241
+              0.052,
+              0.433537,
+              0.907,
+              0.548125
             ]
           }
         ],
@@ -2917,27 +4229,40 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.21173,
-              0.9748,
-              0.89506
+              0.114,
+              0.089,
+              0.952,
+              0.21314
             ]
           },
           {
-            "page": 9,
+            "page": 8,
             "bbox": [
-              0.0252,
-              0.09688,
-              0.9748,
-              0.30472
+              0.114,
+              0.552039,
+              0.952,
+              0.757135
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.181009
+            ]
+          }
+        ]
       },
-      "section": "Section B"
+      "section": "Section B",
+      "printed_reference": "Q38 · Sentence 3",
+      "assessment_section": "Translate into English"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q38_P41",
@@ -2958,12 +4283,12 @@
       "series": "Sample",
       "component": "RH",
       "question_number": "38",
-      "part_label": "38#3",
+      "part_label": "Sentence 4",
       "marks": 2,
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_TR"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2974,8 +4299,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q38_P41_scheme.webp"
       },
-      "scheme_scope": "shared",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Translation instructions",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_translation.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -2984,10 +4317,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.57705,
-              0.9748,
-              0.6181
+              0.052,
+              0.569018,
+              0.907,
+              0.683881
             ]
           }
         ],
@@ -2995,27 +4328,40 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.21173,
-              0.9748,
-              0.89506
+              0.114,
+              0.089,
+              0.952,
+              0.21314
             ]
           },
           {
-            "page": 9,
+            "page": 8,
             "bbox": [
-              0.0252,
-              0.09688,
-              0.9748,
-              0.30472
+              0.114,
+              0.753935,
+              0.952,
+              0.912803
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.181009
+            ]
+          }
+        ]
       },
-      "section": "Section B"
+      "section": "Section B",
+      "printed_reference": "Q38 · Sentence 4",
+      "assessment_section": "Translate into English"
     },
     {
       "question_id": "AQA_8662_SAMPLE_RH_Q38_P42",
@@ -3036,12 +4382,12 @@
       "series": "Sample",
       "component": "RH",
       "question_number": "38",
-      "part_label": "38#4",
+      "part_label": "Sentence 5",
       "marks": 2,
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8662_THEME_I1"
+        "AQA_8662_THEME_TR"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -3052,8 +4398,16 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/Q38_P42_scheme.webp"
       },
-      "scheme_scope": "shared",
-      "context": {},
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Translation instructions",
+            "image_url": "assets/aqagcsegerm/AQA_8662_SAMPLE_RH/source_translation.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6edb592bfb8c8511a2ce87858ddd33ce3e7c934c5353b7b00a27114f5620cd97",
@@ -3062,10 +4416,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.71274,
-              0.9748,
-              0.75379
+              0.052,
+              0.704917,
+              0.907,
+              0.819638
             ]
           }
         ],
@@ -3073,28 +4427,41 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.21173,
-              0.9748,
-              0.89506
+              0.114,
+              0.089,
+              0.952,
+              0.21314
             ]
           },
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.09688,
-              0.9748,
-              0.30472
+              0.114,
+              0.124968,
+              0.952,
+              0.299229
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.181009
+            ]
+          }
+        ]
       },
-      "section": "Section B"
+      "section": "Section B",
+      "printed_reference": "Q38 · Sentence 5",
+      "assessment_section": "Translate into English"
     }
   ],
-  "build_signature": "17833c2642556486e1dab87ea3a933552d8462cd783e17a2591f7bf59901bf96"
+  "build_signature": "e735ce16d21c1f6ca898fac5bab40a249e88ca69cf54f30f3034104bc5ca67ca"
 }

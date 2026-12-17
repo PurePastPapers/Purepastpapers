@@ -92,7 +92,7 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_WH/Q01_P01_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {},
       "provenance": {
         "extractor": "aqa-written-bank-v1",
@@ -102,92 +102,84 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.05369,
-              0.9748,
-              0.92865
-            ]
-          },
-          {
-            "page": 3,
-            "bbox": [
-              0.0252,
-              0.05921,
-              0.9748,
-              0.0889
+              0.052,
+              0.068,
+              0.907,
+              0.789223
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.319281,
+              0.952,
+              0.363868
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.17096,
-              0.9748,
-              0.919
+              0.052,
+              0.126543,
+              0.952,
+              0.931152
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.1044,
-              0.9748,
-              0.85977
+              0.052,
+              0.092078,
+              0.952,
+              0.862644
             ]
           },
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.09927,
-              0.9748,
-              0.9336
+              0.052,
+              0.092078,
+              0.952,
+              0.935
             ]
           },
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.09599,
-              0.9748,
-              0.9259
+              0.052,
+              0.096612,
+              0.952,
+              0.928774
             ]
           },
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.09585,
-              0.9748,
-              0.72419
+              0.052,
+              0.096469,
+              0.952,
+              0.727062
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.09585,
-              0.9748,
-              0.67915
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.0252,
-              0.09585,
-              0.9748,
-              0.12322
+              0.052,
+              0.096469,
+              0.952,
+              0.682022
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Translate into French"
     },
     {
       "question_id": "AQA_8652_SAMPLE_WH_Q02_P02",
@@ -213,9 +205,12 @@
       "estimated_minutes": 22,
       "difficulty": "hard",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_MIX"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "AQA_8652_THEME_I2",
+        "AQA_8652_THEME_I4"
+      ],
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -234,38 +229,102 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.13695,
-              0.9748,
-              0.43834
+              0.052,
+              0.224407,
+              0.907,
+              0.881953
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.319281,
+              0.952,
+              0.363868
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.052,
+              0.118561,
+              0.952,
+              0.824018
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.096469,
+              0.952,
+              0.685585
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.935
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.111121,
+              0.952,
+              0.735328
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.052,
+              0.096469,
+              0.952,
+              0.934048
+            ]
+          },
+          {
             "page": 16,
             "bbox": [
-              0.0252,
-              0.22598,
-              0.9748,
-              0.884
+              0.052,
+              0.092078,
+              0.952,
+              0.211324
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.2266,
+              0.952,
+              0.898512
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.09585,
-              0.9748,
-              0.34859
+              0.052,
+              0.096469,
+              0.952,
+              0.351468
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section B"
+      "section": "Section B",
+      "assessment_section": "Write about 90 words"
     },
     {
       "question_id": "AQA_8652_SAMPLE_WH_Q02_P03",
@@ -293,7 +352,9 @@
       "primary_spec_points": [
         "AQA_8652_THEME_L1"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "AQA_8652_THEME_L4"
+      ],
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -312,38 +373,102 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.05921,
-              0.9748,
-              0.3293
+              0.052,
+              0.11684,
+              0.907,
+              0.891596
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.319281,
+              0.952,
+              0.363868
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.052,
+              0.118561,
+              0.952,
+              0.824018
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.096469,
+              0.952,
+              0.685585
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.935
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.111121,
+              0.952,
+              0.735328
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.052,
+              0.096469,
+              0.952,
+              0.934048
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.211324
+            ]
+          },
+          {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.35144,
-              0.9748,
-              0.85649
+              0.052,
+              0.352063,
+              0.952,
+              0.873431
             ]
           },
           {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.09585,
-              0.9748,
-              0.57353
+              0.052,
+              0.096469,
+              0.952,
+              0.546332
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section B"
+      "section": "Section B",
+      "assessment_section": "Write about 90 words"
     },
     {
       "question_id": "AQA_8652_SAMPLE_WH_Q03_P04",
@@ -369,7 +494,6 @@
       "estimated_minutes": 38,
       "difficulty": "hard",
       "primary_spec_points": [
-        "AQA_8652_THEME_L1",
         "AQA_8652_THEME_L2"
       ],
       "crossover_spec_points": [],
@@ -391,47 +515,111 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.05363,
-              0.9748,
-              0.44176
+              0.052,
+              0.224407,
+              0.907,
+              0.88492
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.319281,
+              0.952,
+              0.363868
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.576859,
+              0.952,
+              0.935
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.898273
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.096469,
+              0.952,
+              0.930867
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.883454
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.052,
+              0.111121,
+              0.952,
+              0.935
+            ]
+          },
+          {
             "page": 23,
             "bbox": [
-              0.0252,
-              0.59591,
-              0.9748,
-              0.79834
+              0.052,
+              0.092078,
+              0.952,
+              0.596075
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.052,
+              0.596528,
+              0.952,
+              0.815278
             ]
           },
           {
             "page": 24,
             "bbox": [
-              0.0252,
-              0.09599,
-              0.9748,
-              0.87802
+              0.052,
+              0.096612,
+              0.952,
+              0.880888
             ]
           },
           {
             "page": 25,
             "bbox": [
-              0.0252,
-              0.09585,
-              0.9748,
-              0.2284
+              0.052,
+              0.096469,
+              0.952,
+              0.231278
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section C"
+      "section": "Section C",
+      "assessment_section": "Write about 150 words"
     },
     {
       "question_id": "AQA_8652_SAMPLE_WH_Q03_P05",
@@ -457,7 +645,7 @@
       "estimated_minutes": 38,
       "difficulty": "hard",
       "primary_spec_points": [
-        "AQA_8652_THEME_I2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -478,39 +666,103 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.05921,
-              0.9748,
-              0.31758
+              0.052,
+              0.11684,
+              0.907,
+              0.879727
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.319281,
+              0.952,
+              0.363868
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.576859,
+              0.952,
+              0.935
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.898273
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.096469,
+              0.952,
+              0.930867
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.883454
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.052,
+              0.111121,
+              0.952,
+              0.935
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.052,
+              0.092078,
+              0.952,
+              0.596075
+            ]
+          },
+          {
             "page": 25,
             "bbox": [
-              0.0252,
-              0.24608,
-              0.9748,
-              0.76427
+              0.052,
+              0.246697,
+              0.952,
+              0.778933
             ]
           },
           {
             "page": 26,
             "bbox": [
-              0.0252,
-              0.09585,
-              0.9748,
-              0.77097
+              0.052,
+              0.096469,
+              0.952,
+              0.773847
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section C"
+      "section": "Section C",
+      "assessment_section": "Write about 150 words"
     }
   ],
-  "build_signature": "bf8d04acb61ab0552d18a78d9d15a9dad409123e93ad1962263c5c032dc5bbf9"
+  "build_signature": "b809acf11f5a604b0aa7cdc9736ec2b0607f52ae5348b2469923663fab1f8909"
 }

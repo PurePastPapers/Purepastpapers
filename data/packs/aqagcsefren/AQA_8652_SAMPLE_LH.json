@@ -114,12 +114,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q01_P01_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "School life",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p2.webp"
           }
         ]
       },
@@ -131,10 +139,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.39259
+              0.052,
+              0.337908,
+              0.907,
+              0.403466
             ]
           }
         ],
@@ -142,18 +150,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.32635,
-              0.97481,
-              0.35585
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.297556,
+              0.952,
+              0.354432
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.083181,
+              0.907,
+              0.337908
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q02_P02",
@@ -179,7 +208,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_S1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -190,12 +219,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q02_P02_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "School life",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p2.webp"
           }
         ]
       },
@@ -207,10 +244,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.4448633,
-              0.9748,
-              0.48766
+              0.052,
+              0.437098,
+              0.907,
+              0.499905
             ]
           }
         ],
@@ -218,18 +255,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.39219,
-              0.97481,
-              0.42211
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.363823,
+              0.952,
+              0.420272
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.33
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.083181,
+              0.907,
+              0.337908
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q03_P03",
@@ -255,7 +313,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_S1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -266,12 +324,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q03_P03_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "School life",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p2.webp"
           }
         ]
       },
@@ -283,10 +349,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.5416633,
-              0.9748,
-              0.58617
+              0.052,
+              0.5339,
+              0.907,
+              0.597086
             ]
           }
         ],
@@ -294,18 +360,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.45846,
-              0.97481,
-              0.48838
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.430091,
+              0.952,
+              0.48654
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.43
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.083181,
+              0.907,
+              0.337908
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q04_P04",
@@ -331,7 +418,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_S1"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -342,12 +429,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q04_P04_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "School life",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p2.webp"
           }
         ]
       },
@@ -359,19 +454,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.65625,
-              0.9748,
-              0.68124
-            ]
-          },
-          {
-            "page": 4,
-            "bbox": [
-              0.0252,
-              0.07506,
-              0.9748,
-              0.10006
+              0.052,
+              0.630679,
+              0.907,
+              0.693525
             ]
           }
         ],
@@ -379,18 +465,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.52473,
-              0.97481,
-              0.55465
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.495931,
+              0.952,
+              0.552808
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.28
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.083181,
+              0.907,
+              0.337908
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q05_P05",
@@ -416,8 +523,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I1",
-        "AQA_8652_THEME_I2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -433,7 +539,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A Belgian singer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p4.webp"
           }
         ]
       },
@@ -445,10 +559,10 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.10516,
-              0.9748,
-              0.40029
+              0.052,
+              0.214487,
+              0.907,
+              0.422754
             ]
           }
         ],
@@ -456,18 +570,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.59142,
-              0.97481,
-              0.62134
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.562626,
+              0.952,
+              0.619503
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.162092
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q05_P06",
@@ -493,8 +628,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_S1",
-        "AQA_8652_THEME_S2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -510,7 +644,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A Belgian singer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p4.webp"
           }
         ]
       },
@@ -522,10 +664,10 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.44571,
-              0.9748,
-              0.62066
+              0.052,
+              0.434813,
+              0.907,
+              0.64308
             ]
           }
         ],
@@ -533,18 +675,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.65812,
-              0.97481,
-              0.68804
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.629322,
+              0.952,
+              0.686198
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.162092
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q06_P07",
@@ -570,7 +733,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -586,7 +749,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A Belgian singer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p4.webp"
           }
         ]
       },
@@ -598,10 +769,10 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.05713,
-              0.9748,
-              0.29506
+              0.052,
+              0.109145,
+              0.907,
+              0.318154
             ]
           }
         ],
@@ -609,18 +780,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.72481,
-              0.97481,
-              0.75473
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.696017,
+              0.952,
+              0.752893
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.54
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.162092
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q06_P08",
@@ -646,7 +838,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -662,7 +854,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A Belgian singer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p4.webp"
           }
         ]
       },
@@ -674,10 +874,10 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.35563,
-              0.9748,
-              0.53042
+              0.052,
+              0.344309,
+              0.907,
+              0.553318
             ]
           }
         ],
@@ -685,18 +885,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.79108,
-              0.97481,
-              0.821
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.762712,
+              0.952,
+              0.819161
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.162092
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q07_P09",
@@ -722,7 +943,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I1"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -733,12 +954,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q07_P09_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A Belgian singer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p4.webp"
           }
         ]
       },
@@ -750,19 +979,10 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.60551,
-              0.9748,
-              0.90816
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.0252,
-              0.07506,
-              0.9748,
-              0.10006
+              0.052,
+              0.594309,
+              0.907,
+              0.803318
             ]
           }
         ],
@@ -770,18 +990,39 @@
           {
             "page": 4,
             "bbox": [
-              0.02519,
-              0.85777,
-              0.97481,
-              0.8877
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.829407,
+              0.952,
+              0.885856
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.162092
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q08_P10",
@@ -807,7 +1048,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I1"
+        "AQA_8652_THEME_MIX"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -823,7 +1064,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A supermarket offer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p6.webp"
           }
         ]
       },
@@ -835,29 +1084,50 @@
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.10516,
-              0.9748,
-              0.44632
+              0.052,
+              0.304249,
+              0.907,
+              0.468748
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02519,
-              0.12669,
-              0.97481,
-              0.15662
+              0.052,
+              0.097898,
+              0.952,
+              0.154774
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.2
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.252967
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q08_P11",
@@ -883,7 +1153,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_MIX"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -899,7 +1169,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A supermarket offer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p6.webp"
           }
         ]
       },
@@ -911,29 +1189,50 @@
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.48918,
-              0.9748,
-              0.61981
+              0.052,
+              0.47784,
+              0.907,
+              0.642338
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02519,
-              0.19339,
-              0.97481,
-              0.22331
+              0.052,
+              0.164593,
+              0.952,
+              0.221469
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.21
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.252967
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q09_P12",
@@ -959,7 +1258,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_MIX"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -970,12 +1269,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q09_P12_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A supermarket offer",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p6.webp"
           }
         ]
       },
@@ -987,29 +1294,50 @@
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.70784,
-              0.9748,
-              0.83863
+              0.052,
+              0.696682,
+              0.907,
+              0.861181
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02519,
-              0.26008,
-              0.97481,
-              0.29001
+              0.052,
+              0.231288,
+              0.952,
+              0.288165
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.24
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.252967
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q10_P13",
@@ -1035,7 +1363,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_L4"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1051,7 +1379,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Reunion Island",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p7.webp"
           }
         ]
       },
@@ -1063,29 +1399,50 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.05713,
-              0.9748,
-              0.2801
+              0.052,
+              0.228582,
+              0.907,
+              0.324089
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02519,
-              0.32635,
-              0.97481,
-              0.38979
+              0.052,
+              0.297983,
+              0.952,
+              0.407446
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.168303
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q10_P14",
@@ -1111,7 +1468,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_L4"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1127,7 +1484,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Reunion Island",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p7.webp"
           }
         ]
       },
@@ -1139,29 +1504,50 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.33681,
-              0.9748,
-              0.3772
+              0.052,
+              0.325763,
+              0.907,
+              0.42127
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02519,
-              0.44606,
-              0.97481,
-              0.50865
+              0.052,
+              0.417265,
+              0.952,
+              0.526728
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.168303
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q11_P15",
@@ -1187,7 +1573,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_L4"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1203,7 +1589,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Reunion Island",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p7.webp"
           }
         ]
       },
@@ -1215,29 +1609,50 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.49331,
-              0.9748,
-              0.53372
+              0.052,
+              0.482291,
+              0.907,
+              0.577798
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02519,
-              0.56534,
-              0.97481,
-              0.62835
+              0.052,
+              0.536547,
+              0.952,
+              0.64601
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.36
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.168303
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q11_P16",
@@ -1263,7 +1678,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_L4"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1279,7 +1694,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Reunion Island",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p7.webp"
           }
         ]
       },
@@ -1291,29 +1714,50 @@
           {
             "page": 7,
             "bbox": [
-              0.0252,
-              0.5904,
-              0.9748,
-              0.63093
+              0.052,
+              0.57873,
+              0.907,
+              0.674237
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 5,
             "bbox": [
-              0.02519,
-              0.68462,
-              0.97481,
-              0.74038
+              0.052,
+              0.655829,
+              0.952,
+              0.765292
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.32
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.168303
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q12_P17",
@@ -1339,7 +1783,7 @@
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_L1"
+        "AQA_8652_THEME_I3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1350,12 +1794,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q12_P17_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "The Tour de France",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p8.webp"
           }
         ]
       },
@@ -1367,29 +1819,59 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.26656
+              0.052,
+              0.215228,
+              0.907,
+              0.353763
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.77511,
+              0.952,
+              0.884573
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.12669,
-              0.97481,
-              0.18971
+              0.052,
+              0.097898,
+              0.952,
+              0.207361
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.198718
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q13_P18",
@@ -1431,7 +1913,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "The Tour de France",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p8.webp"
           }
         ]
       },
@@ -1443,29 +1933,50 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.42775,
-              0.9748,
-              0.46813
+              0.052,
+              0.416267,
+              0.907,
+              0.511774
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.24597,
-              0.97481,
-              0.31627
+              0.052,
+              0.21718,
+              0.952,
+              0.326643
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.3
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.198718
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q13_P19",
@@ -1507,7 +2018,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "The Tour de France",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p8.webp"
           }
         ]
       },
@@ -1519,29 +2038,50 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.52483,
-              0.9748,
-              0.56536
+              0.052,
+              0.513448,
+              0.907,
+              0.608955
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.36526,
-              0.97481,
-              0.43596
+              0.052,
+              0.336889,
+              0.952,
+              0.446352
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.29
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.198718
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q14_P20",
@@ -1578,12 +2118,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q14_P20_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "The Tour de France",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p8.webp"
           }
         ]
       },
@@ -1595,38 +2143,50 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.08219,
-              0.9748,
-              0.90828
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.0252,
-              0.07506,
-              0.9748,
-              0.10006
+              0.052,
+              0.075021,
+              0.907,
+              0.309994
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.48454,
-              0.97481,
-              0.51446
+              0.052,
+              0.456171,
+              0.952,
+              0.51262
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.25
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.198718
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q15_P21",
@@ -1652,7 +2212,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1668,7 +2228,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A podcast",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p10.webp"
           }
         ]
       },
@@ -1680,29 +2248,50 @@
           {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.10516,
-              0.9748,
-              0.26584
+              0.052,
+              0.214487,
+              0.907,
+              0.309994
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.55123,
-              0.97481,
-              0.60699
+              0.052,
+              0.522866,
+              0.952,
+              0.632329
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.163205
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q15_P22",
@@ -1728,7 +2317,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1744,7 +2333,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A podcast",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p10.webp"
           }
         ]
       },
@@ -1756,29 +2353,50 @@
           {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.32256,
-              0.9748,
-              0.36294
+              0.052,
+              0.311668,
+              0.907,
+              0.407175
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.67051,
-              0.97481,
-              0.73353
+              0.052,
+              0.642148,
+              0.952,
+              0.751611
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.163205
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q16_P23",
@@ -1804,7 +2422,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1820,7 +2438,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A podcast",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p10.webp"
           }
         ]
       },
@@ -1832,29 +2458,50 @@
           {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.05713,
-              0.9748,
-              0.29506
+              0.052,
+              0.109145,
+              0.907,
+              0.318154
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.79022,
-              0.97481,
-              0.82015
+              0.052,
+              0.761429,
+              0.952,
+              0.818306
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.163205
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q16_P24",
@@ -1880,7 +2527,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1896,7 +2543,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A podcast",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p10.webp"
           }
         ]
       },
@@ -1908,29 +2563,50 @@
           {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.35563,
-              0.9748,
-              0.54555
+              0.052,
+              0.344309,
+              0.907,
+              0.568154
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 6,
             "bbox": [
-              0.02519,
-              0.85649,
-              0.97481,
-              0.88641
+              0.052,
+              0.828124,
+              0.952,
+              0.884573
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.163205
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q17_P25",
@@ -1956,8 +2632,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I3",
-        "AQA_8652_THEME_L1"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -1968,12 +2643,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q17_P25_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A podcast",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p10.webp"
           }
         ]
       },
@@ -1985,38 +2668,50 @@
           {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.63644,
-              0.9748,
-              0.90702
-            ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.0252,
-              0.07506,
-              0.9748,
-              0.10006
+              0.052,
+              0.624724,
+              0.907,
+              0.833733
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.12669,
-              0.97481,
-              0.15662
+              0.052,
+              0.097898,
+              0.952,
+              0.154774
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.163205
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q18_P26",
@@ -2042,7 +2737,7 @@
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_S2"
+        "AQA_8652_THEME_I3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2053,12 +2748,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q18_P26_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A reality TV show",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p12.webp"
           }
         ]
       },
@@ -2070,29 +2773,50 @@
           {
             "page": 12,
             "bbox": [
-              0.0252,
-              0.10516,
-              0.9748,
-              0.49493
+              0.052,
+              0.445264,
+              0.907,
+              0.507323
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.19339,
-              0.97481,
-              0.2806
+              0.052,
+              0.164593,
+              0.952,
+              0.274056
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.42127
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q19_P27",
@@ -2118,7 +2842,7 @@
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I1"
+        "AQA_8652_THEME_I3"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2129,12 +2853,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q19_P27_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A reality TV show",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p12.webp"
           }
         ]
       },
@@ -2146,38 +2878,50 @@
           {
             "page": 12,
             "bbox": [
-              0.0252,
-              0.56973,
-              0.9748,
-              0.59472
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.26827
+              0.052,
+              0.544671,
+              0.907,
+              0.607472
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.31267,
-              0.97481,
-              0.39988
+              0.052,
+              0.283875,
+              0.952,
+              0.393338
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.24
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.42127
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q20_P28",
@@ -2203,7 +2947,7 @@
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_S1"
+        "AQA_8652_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2214,12 +2958,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q20_P28_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Radio news stories",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p14.webp"
           }
         ]
       },
@@ -2231,29 +2983,50 @@
           {
             "page": 14,
             "bbox": [
-              0.0252,
-              0.32199,
-              0.9748,
-              0.58403
+              0.052,
+              0.136128,
+              0.907,
+              0.424237
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.43195,
-              0.97481,
-              0.51916
+              0.052,
+              0.403156,
+              0.952,
+              0.51262
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.136128
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q21_P29",
@@ -2279,7 +3052,7 @@
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_L2"
+        "AQA_8652_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2290,12 +3063,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q21_P29_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Radio news stories",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p14.webp"
           }
         ]
       },
@@ -2307,38 +3088,50 @@
           {
             "page": 14,
             "bbox": [
-              0.0252,
-              0.64185,
-              0.9748,
-              0.90947
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.0252,
-              0.05713,
-              0.9748,
-              0.22308
+              0.052,
+              0.452797,
+              0.907,
+              0.74397
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.55123,
-              0.97481,
-              0.63844
+              0.052,
+              0.522866,
+              0.952,
+              0.632329
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.136128
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q22_P30",
@@ -2364,7 +3157,7 @@
       "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I1"
+        "AQA_8652_THEME_I2"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2375,12 +3168,20 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q22_P30_scheme.webp"
       },
-      "scheme_scope": "part",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Radio news stories",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p14.webp"
           }
         ]
       },
@@ -2392,38 +3193,50 @@
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.27677,
-              0.9748,
-              0.90739
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.0252,
-              0.07506,
-              0.9748,
-              0.10006
+              0.052,
+              0.090599,
+              0.907,
+              0.378985
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.67051,
-              0.97481,
-              0.75773
+              0.052,
+              0.642148,
+              0.952,
+              0.751611
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.15
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.136128
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q23_P31",
@@ -2449,8 +3262,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I2",
-        "AQA_8652_THEME_I3"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2466,7 +3278,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A celebrity from Senegal",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p16.webp"
           }
         ]
       },
@@ -2478,29 +3298,50 @@
           {
             "page": 16,
             "bbox": [
-              0.0252,
-              0.13524,
-              0.9748,
-              0.44533
+              0.052,
+              0.258997,
+              0.907,
+              0.468006
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.79022,
-              0.97481,
-              0.82015
+              0.052,
+              0.761429,
+              0.952,
+              0.818306
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.192136
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q23_P32",
@@ -2526,7 +3367,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_I2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2542,7 +3383,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A celebrity from Senegal",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p16.webp"
           }
         ]
       },
@@ -2554,29 +3403,50 @@
           {
             "page": 16,
             "bbox": [
-              0.0252,
-              0.49075,
-              0.9748,
-              0.6657
+              0.052,
+              0.479323,
+              0.907,
+              0.688332
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 7,
             "bbox": [
-              0.02519,
-              0.85649,
-              0.97481,
-              0.88641
+              0.052,
+              0.828124,
+              0.952,
+              0.884573
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.192136
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q24_P33",
@@ -2602,7 +3472,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_S2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2618,7 +3488,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A celebrity from Senegal",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p16.webp"
           }
         ]
       },
@@ -2630,29 +3508,50 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.05713,
-              0.9748,
-              0.31003
+              0.052,
+              0.123982,
+              0.907,
+              0.332991
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 8,
             "bbox": [
-              0.02519,
-              0.12669,
-              0.97481,
-              0.15662
+              0.052,
+              0.097898,
+              0.952,
+              0.154774
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.192136
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q24_P34",
@@ -2678,7 +3577,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "AQA_8652_THEME_S2"
+        "AQA_8652_THEME_I5"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2694,7 +3593,15 @@
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
+          }
+        ],
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "A celebrity from Senegal",
+            "image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/source_p16.webp"
           }
         ]
       },
@@ -2706,69 +3613,54 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.35563,
-              0.9748,
-              0.53042
+              0.052,
+              0.344309,
+              0.907,
+              0.553318
             ]
           }
         ],
         "scheme_regions": [
           {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.089,
+              0.952,
+              0.295556
+            ]
+          },
+          {
             "page": 8,
             "bbox": [
-              0.02519,
-              0.19339,
-              0.97481,
-              0.22331
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.02519,
-              0.10517,
-              0.97481,
-              0.90156
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.02519,
-              0.09669,
-              0.97481,
-              0.88913
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.02519,
-              0.0979,
-              0.97481,
-              0.80062
-            ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.02519,
-              0.0979,
-              0.97481,
-              0.4103
+              0.052,
+              0.164593,
+              0.952,
+              0.221469
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.192136
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "assessment_section": "Listening comprehension"
     },
     {
       "question_id": "AQA_8652_SAMPLE_LH_Q24_P35",
-      "parent_question_id": "AQA_8652_SAMPLE_LH_Q24",
+      "parent_question_id": "AQA_8652_SAMPLE_LH_DICTATION",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "AQA_8652_SAMPLE_LH",
@@ -2784,13 +3676,12 @@
       "year": null,
       "series": "Sample",
       "component": "LH",
-      "question_number": "24",
-      "part_label": "24.2#1",
+      "question_number": "B",
       "marks": 10,
       "estimated_minutes": 9,
       "difficulty": "hard",
       "primary_spec_points": [
-        "AQA_8652_THEME_S2"
+        "AQA_8652_THEME_DICT"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -2801,12 +3692,13 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefren/AQA_8652_SAMPLE_LH/Q24_P35_scheme.webp"
       },
-      "scheme_scope": "shared",
+      "scheme_scope": "question",
       "context": {
         "official_resources": [
           {
             "label": "Listening audio (MP3)",
-            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3"
+            "url": "https://cdn.sanity.io/files/p28bar15/green/3f45c781ea4cba8e218f2cc9d2bad93e1d866e35.mp3",
+            "kind": "audio"
           }
         ]
       },
@@ -2818,66 +3710,68 @@
           {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.05642,
-              0.9748,
-              0.35867
+              0.052,
+              0.082439,
+              0.907,
+              0.745454
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.310736
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 8,
-            "bbox": [
-              0.02519,
-              0.19339,
-              0.97481,
-              0.22331
-            ]
-          },
-          {
             "page": 9,
             "bbox": [
-              0.02519,
-              0.10517,
-              0.97481,
-              0.90156
+              0.052,
+              0.101569,
+              0.952,
+              0.904431
             ]
           },
           {
             "page": 10,
             "bbox": [
-              0.02519,
-              0.09669,
-              0.97481,
-              0.88913
+              0.052,
+              0.095368,
+              0.952,
+              0.892009
             ]
           },
           {
             "page": 11,
             "bbox": [
-              0.02519,
-              0.0979,
-              0.97481,
-              0.80062
+              0.052,
+              0.094301,
+              0.952,
+              0.803493
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.02519,
-              0.0979,
-              0.97481,
-              0.4103
+              0.052,
+              0.094301,
+              0.952,
+              0.413177
             ]
           }
         ],
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
       },
-      "section": "Section B"
+      "section": "Section B",
+      "printed_reference": "Section B · Dictation",
+      "assessment_section": "Dictation"
     }
   ],
-  "build_signature": "5a294b9eaf17a0228f4fad2e660df197f9d1fc4d31461a983aae0987fff41d3f"
+  "build_signature": "a3a1d0d1bf1c134dfcf4c4ed97e637801bc5592448f5b7b71a50a472245790dd"
 }

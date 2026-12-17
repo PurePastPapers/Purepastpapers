@@ -1,1238 +1,1740 @@
 {
- "pack_id": "aqa_8692_sample_wf",
- "papers": [
-  {
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "subject": "Spanish",
-   "board": "AQA",
-   "level": "GCSE",
-   "spec_code": "8692",
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "paper_type": "real_past_paper",
-   "is_sample": false,
-   "is_official_sample": true,
-   "is_as": false,
-   "qualification_code": "8692",
-   "paper_code": "WF",
-   "official_paper_code": "8692/WF",
-   "tier": "Foundation",
-   "title": "Official specimen · Paper 4 Writing (Foundation)",
-   "total_marks": 50,
-   "duration_minutes": 70,
-   "year": null,
-   "series": "Sample",
-   "resources_only": false,
-   "question_ids": [
-    "AQA_8692_SAMPLE_WF_Q01_P01",
-    "AQA_8692_SAMPLE_WF_Q01_P02",
-    "AQA_8692_SAMPLE_WF_Q01_P03",
-    "AQA_8692_SAMPLE_WF_Q01_P04",
-    "AQA_8692_SAMPLE_WF_Q01_P05",
-    "AQA_8692_SAMPLE_WF_Q02_P06",
-    "AQA_8692_SAMPLE_WF_Q03_P07",
-    "AQA_8692_SAMPLE_WF_Q03_P08",
-    "AQA_8692_SAMPLE_WF_Q03_P09",
-    "AQA_8692_SAMPLE_WF_Q03_P10",
-    "AQA_8692_SAMPLE_WF_Q03_P11",
-    "AQA_8692_SAMPLE_WF_Q04_P12",
-    "AQA_8692_SAMPLE_WF_Q05_P13",
-    "AQA_8692_SAMPLE_WF_Q05_P14"
-   ],
-   "full_paper_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/5f27038b2cf6ad858be063d5755ecc913721f47f.pdf",
-   "full_mark_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/18e50ac5eed12b1aa1800a190e726d9f1086b0b3.pdf",
-   "official_source_url": "https://www.aqa.org.uk/subjects/spanish/gcse/spanish-8692/assessment-resources",
-   "choice_groups": [
-    [
-     [
-      "AQA_8692_SAMPLE_WF_Q05_P13"
-     ],
-     [
-      "AQA_8692_SAMPLE_WF_Q05_P14"
-     ]
-    ]
-   ],
-   "choice_choose": [
-    1
-   ]
-  }
- ],
- "questions": [
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q01_P01",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "1",
-   "part_label": "1.1",
-   "marks": 2,
-   "estimated_minutes": 3,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1A",
-    "AQA_8692_TH_3B"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P01.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P01_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.0252,
-       0.05369,
-       0.9748,
-       0.59087
+  "pack_id": "aqa_8692_sample_wf",
+  "papers": [
+    {
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "subject": "Spanish",
+      "board": "AQA",
+      "level": "GCSE",
+      "spec_code": "8692",
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "paper_type": "real_past_paper",
+      "is_sample": false,
+      "is_official_sample": true,
+      "is_as": false,
+      "qualification_code": "8692",
+      "paper_code": "WF",
+      "official_paper_code": "8692/WF",
+      "tier": "Foundation",
+      "title": "Official specimen · Paper 4 Writing (Foundation)",
+      "total_marks": 50,
+      "duration_minutes": 70,
+      "year": null,
+      "series": "Sample",
+      "resources_only": false,
+      "question_ids": [
+        "AQA_8692_SAMPLE_WF_Q01_P01",
+        "AQA_8692_SAMPLE_WF_Q01_P02",
+        "AQA_8692_SAMPLE_WF_Q01_P03",
+        "AQA_8692_SAMPLE_WF_Q01_P04",
+        "AQA_8692_SAMPLE_WF_Q01_P05",
+        "AQA_8692_SAMPLE_WF_Q02_P06",
+        "AQA_8692_SAMPLE_WF_Q03_P07",
+        "AQA_8692_SAMPLE_WF_Q03_P08",
+        "AQA_8692_SAMPLE_WF_Q03_P09",
+        "AQA_8692_SAMPLE_WF_Q03_P10",
+        "AQA_8692_SAMPLE_WF_Q03_P11",
+        "AQA_8692_SAMPLE_WF_Q04_P12",
+        "AQA_8692_SAMPLE_WF_Q05_P13",
+        "AQA_8692_SAMPLE_WF_Q05_P14"
+      ],
+      "full_paper_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/5f27038b2cf6ad858be063d5755ecc913721f47f.pdf",
+      "full_mark_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/18e50ac5eed12b1aa1800a190e726d9f1086b0b3.pdf",
+      "official_source_url": "https://www.aqa.org.uk/subjects/spanish/gcse/spanish-8692/assessment-resources",
+      "choice_groups": [
+        [
+          [
+            "AQA_8692_SAMPLE_WF_Q05_P13"
+          ],
+          [
+            "AQA_8692_SAMPLE_WF_Q05_P14"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1
       ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.0252,
-       0.189,
-       0.9748,
-       0.75224
-      ]
-     },
-     {
-      "page": 6,
-      "bbox": [
-       0.0252,
-       0.09731,
-       0.9748,
-       0.76457
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q01_P02",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "1",
-   "part_label": "1.2",
-   "marks": 2,
-   "estimated_minutes": 3,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1A"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P02.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P02_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.0252,
-       0.58733,
-       0.9748,
-       0.66513
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.0252,
-       0.189,
-       0.9748,
-       0.75224
-      ]
-     },
-     {
-      "page": 6,
-      "bbox": [
-       0.0252,
-       0.09731,
-       0.9748,
-       0.76457
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q01_P03",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "1",
-   "part_label": "1.3",
-   "marks": 2,
-   "estimated_minutes": 3,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1A"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P03.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P03_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.0252,
-       0.66166,
-       0.9748,
-       0.73946
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.0252,
-       0.189,
-       0.9748,
-       0.75224
-      ]
-     },
-     {
-      "page": 6,
-      "bbox": [
-       0.0252,
-       0.09731,
-       0.9748,
-       0.76457
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q01_P04",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "1",
-   "part_label": "1.4",
-   "marks": 2,
-   "estimated_minutes": 3,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1A"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P04.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P04_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.0252,
-       0.73592,
-       0.9748,
-       0.81372
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.0252,
-       0.189,
-       0.9748,
-       0.75224
-      ]
-     },
-     {
-      "page": 6,
-      "bbox": [
-       0.0252,
-       0.09731,
-       0.9748,
-       0.76457
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q01_P05",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "1",
-   "part_label": "1.5",
-   "marks": 2,
-   "estimated_minutes": 3,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1A"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P05.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P05_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.0252,
-       0.81025,
-       0.9748,
-       0.88805
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.0252,
-       0.189,
-       0.9748,
-       0.75224
-      ]
-     },
-     {
-      "page": 6,
-      "bbox": [
-       0.0252,
-       0.09731,
-       0.9748,
-       0.76457
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q02_P06",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q02",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "2",
-   "part_label": "2",
-   "marks": 10,
-   "estimated_minutes": 14,
-   "difficulty": "hard",
-   "primary_spec_points": [
-    "AQA_8692_TH_2A"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": true,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q02_P06.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q02_P06_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 3,
-      "bbox": [
-       0.0252,
-       0.07726,
-       0.9748,
-       0.31799
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 7,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.88754
-      ]
-     },
-     {
-      "page": 8,
-      "bbox": [
-       0.0252,
-       0.09687,
-       0.9748,
-       0.93112
-      ]
-     },
-     {
-      "page": 9,
-      "bbox": [
-       0.0252,
-       0.09687,
-       0.9748,
-       0.85836
-      ]
-     },
-     {
-      "page": 10,
-      "bbox": [
-       0.0252,
-       0.09738,
-       0.9748,
-       0.57525
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q03_P07",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "3",
-   "part_label": "3.1",
-   "marks": 1,
-   "estimated_minutes": 1,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1C"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P07.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P07_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 4,
-      "bbox": [
-       0.0252,
-       0.07726,
-       0.9748,
-       0.47492
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 10,
-      "bbox": [
-       0.0252,
-       0.61579,
-       0.9748,
-       0.90497
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q03_P08",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "3",
-   "part_label": "3.2",
-   "marks": 1,
-   "estimated_minutes": 1,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1C",
-    "AQA_8692_TH_3C"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P08.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P08_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 4,
-      "bbox": [
-       0.0252,
-       0.50139,
-       0.9748,
-       0.65002
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 10,
-      "bbox": [
-       0.0252,
-       0.61579,
-       0.9748,
-       0.90497
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q03_P09",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "3",
-   "part_label": "3.3",
-   "marks": 1,
-   "estimated_minutes": 1,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1C"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P09.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P09_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 4,
-      "bbox": [
-       0.0252,
-       0.67656,
-       0.9748,
-       0.8252
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 10,
-      "bbox": [
-       0.0252,
-       0.61579,
-       0.9748,
-       0.90497
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q03_P10",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "3",
-   "part_label": "3.4",
-   "marks": 1,
-   "estimated_minutes": 1,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_1C"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P10.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P10_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.0252,
-       0.07807,
-       0.9748,
-       0.22671
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 10,
-      "bbox": [
-       0.0252,
-       0.61579,
-       0.9748,
-       0.90497
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q03_P11",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "3",
-   "part_label": "3.5",
-   "marks": 1,
-   "estimated_minutes": 1,
-   "difficulty": "easy",
-   "primary_spec_points": [
-    "AQA_8692_TH_3A"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P11.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P11_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.0252,
-       0.25317,
-       0.9748,
-       0.40181
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 10,
-      "bbox": [
-       0.0252,
-       0.61579,
-       0.9748,
-       0.90497
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q04_P12",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q04",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "4",
-   "part_label": "4",
-   "marks": 10,
-   "estimated_minutes": 14,
-   "difficulty": "hard",
-   "primary_spec_points": [
-    "AQA_8692_TH_3B",
-    "AQA_8692_TH_3C"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": true,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q04_P12.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q04_P12_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 6,
-      "bbox": [
-       0.0252,
-       0.07726,
-       0.9748,
-       0.91404
-      ]
-     },
-     {
-      "page": 7,
-      "bbox": [
-       0.0252,
-       0.06005,
-       0.9748,
-       0.08982
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 11,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.91422
-      ]
-     },
-     {
-      "page": 12,
-      "bbox": [
-       0.0252,
-       0.101,
-       0.9748,
-       0.81523
-      ]
-     },
-     {
-      "page": 13,
-      "bbox": [
-       0.0252,
-       0.10133,
-       0.9748,
-       0.87492
-      ]
-     },
-     {
-      "page": 14,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.78734
-      ]
-     },
-     {
-      "page": 15,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.69556
-      ]
-     },
-     {
-      "page": 16,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.38004
-      ]
-     },
-     {
-      "page": 17,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.77293
-      ]
-     },
-     {
-      "page": 18,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.66999
-      ]
-     },
-     {
-      "page": 19,
-      "bbox": [
-       0.0252,
-       0.10218,
-       0.9748,
-       0.7993
-      ]
-     },
-     {
-      "page": 20,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.85505
-      ]
-     },
-     {
-      "page": 21,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.92958
-      ]
-     },
-     {
-      "page": 22,
-      "bbox": [
-       0.0252,
-       0.1003,
-       0.9748,
-       0.88853
-      ]
-     },
-     {
-      "page": 23,
-      "bbox": [
-       0.0252,
-       0.09798,
-       0.9748,
-       0.35003
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q05_P13",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q05",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "5",
-   "part_label": "5.1",
-   "marks": 15,
-   "estimated_minutes": 21,
-   "difficulty": "hard",
-   "primary_spec_points": [
-    "AQA_8692_TH_3A"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": true,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P13.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P13_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 7,
-      "bbox": [
-       0.0252,
-       0.1377,
-       0.9748,
-       0.4688
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 23,
-      "bbox": [
-       0.0252,
-       0.35341,
-       0.9748,
-       0.81983
-      ]
-     },
-     {
-      "page": 24,
-      "bbox": [
-       0.0252,
-       0.09731,
-       0.9748,
-       0.54388
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section B"
-  },
-  {
-   "question_id": "AQA_8692_SAMPLE_WF_Q05_P14",
-   "parent_question_id": "AQA_8692_SAMPLE_WF_Q05",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "AQA_8692_SAMPLE_WF",
-   "subject_id": "AQA_GCSE_SPAN_8692",
-   "board": "AQA",
-   "level": "GCSE",
-   "subject": "Spanish",
-   "spec_code": "8692",
-   "qualification_code": "8692",
-   "is_as": false,
-   "is_official_sample": true,
-   "subject_category": "Languages",
-   "year": null,
-   "series": "Sample",
-   "component": "WF",
-   "question_number": "5",
-   "part_label": "5.2",
-   "marks": 15,
-   "estimated_minutes": 21,
-   "difficulty": "hard",
-   "primary_spec_points": [
-    "AQA_8692_TH_2B"
-   ],
-   "crossover_spec_points": [],
-   "include_in_custom_pool": true,
-   "extended_response": true,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P14.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P14_scheme.webp"
-   },
-   "scheme_scope": "question",
-   "context": {},
-   "provenance": {
-    "extractor": "aqa-written-bank-v1",
-    "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
-    "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
-    "question_regions": [
-     {
-      "page": 9,
-      "bbox": [
-       0.0252,
-       0.07736,
-       0.9748,
-       0.33204
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 23,
-      "bbox": [
-       0.0252,
-       0.35341,
-       0.9748,
-       0.81983
-      ]
-     },
-     {
-      "page": 24,
-      "bbox": [
-       0.0252,
-       0.09731,
-       0.9748,
-       0.54388
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section B"
-  }
- ],
- "build_signature": "056fc59185b708a53153ad15c77409a31b70c8e9f871ab43d75dda45b0834678"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q01_P01",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "1",
+      "part_label": "1.1",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4C"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P01_scheme.webp"
+      },
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.505353,
+              0.907,
+              0.584941
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.408751,
+              0.952,
+              0.649966
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.094678,
+              0.952,
+              0.755117
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.767444
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.467264
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q01_P02",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "1",
+      "part_label": "1.2",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4C"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P02_scheme.webp"
+      },
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.584941,
+              0.907,
+              0.659125
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.408751,
+              0.952,
+              0.649966
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.094678,
+              0.952,
+              0.755117
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.767444
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.467264
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q01_P03",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "1",
+      "part_label": "1.3",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4C"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P03_scheme.webp"
+      },
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.659125,
+              0.907,
+              0.73368
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.408751,
+              0.952,
+              0.649966
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.094678,
+              0.952,
+              0.755117
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.767444
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.467264
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q01_P04",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "1",
+      "part_label": "1.4",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4C"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P04.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P04_scheme.webp"
+      },
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.73368,
+              0.907,
+              0.808234
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.408751,
+              0.952,
+              0.649966
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.094678,
+              0.952,
+              0.755117
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.767444
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.467264
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q01_P05",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "1",
+      "part_label": "1.5",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4C"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P05.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q01_P05_scheme.webp"
+      },
+      "scheme_scope": "shared",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Photo · Write one sentence for each part you select",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_photo.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.808234,
+              0.907,
+              0.893822
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.408751,
+              0.952,
+              0.649966
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.094678,
+              0.952,
+              0.755117
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.767444
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.467264
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Describe a photo"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q02_P06",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "2",
+      "part_label": "2",
+      "marks": 10,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "AQA_8692_TH_2A"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q02_P06.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q02_P06_scheme.webp"
+      },
+      "scheme_scope": "question",
+      "context": {},
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.89308
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.890417
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.052,
+              0.095604,
+              0.952,
+              0.933994
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.052,
+              0.095396,
+              0.952,
+              0.861237
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.094749,
+              0.952,
+              0.591029
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
+      },
+      "section": "Section A",
+      "assessment_section": "Write about 50 words"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q03_P07",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "3",
+      "part_label": "3.1",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4D"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P07.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P07_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.313151,
+              0.907,
+              0.480617
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.612286,
+              0.952,
+              0.712499
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.709563,
+              0.952,
+              0.743239
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.875037,
+              0.952,
+              0.907839
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.281062
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Grammar"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q03_P08",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "3",
+      "part_label": "3.2",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4D"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P08.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P08_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.488226,
+              0.907,
+              0.655691
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.612286,
+              0.952,
+              0.712499
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.739566,
+              0.952,
+              0.773242
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.875037,
+              0.952,
+              0.907839
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.281062
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Grammar"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q03_P09",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "3",
+      "part_label": "3.3",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4D"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P09.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P09_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.662558,
+              0.907,
+              0.830766
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.612286,
+              0.952,
+              0.712499
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.76964,
+              0.952,
+              0.803316
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.875037,
+              0.952,
+              0.907839
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.281062
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Grammar"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q03_P10",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "3",
+      "part_label": "3.4",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4D"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P10.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P10_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.064635,
+              0.907,
+              0.232843
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.612286,
+              0.952,
+              0.712499
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.799714,
+              0.952,
+              0.83339
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.875037,
+              0.952,
+              0.907839
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.281062
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Grammar"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q03_P11",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "3",
+      "part_label": "3.5",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "AQA_8692_TH_4D"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P11.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q03_P11_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "context": {
+        "figures": [
+          {
+            "source": "question_paper",
+            "label": "Grammar instructions and example",
+            "image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/source_grammar.webp"
+          }
+        ]
+      },
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.052,
+              0.239709,
+              0.907,
+              0.407917
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.612286,
+              0.952,
+              0.712499
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.829717,
+              0.952,
+              0.863393
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.052,
+              0.875037,
+              0.952,
+              0.907839
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.281062
+            ]
+          }
+        ]
+      },
+      "section": "Section A",
+      "assessment_section": "Grammar"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q04_P12",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q04",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "4",
+      "part_label": "4",
+      "marks": 10,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "AQA_8692_TH_4B"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q04_P12.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q04_P12_scheme.webp"
+      },
+      "scheme_scope": "question",
+      "context": {},
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.052,
+              0.068,
+              0.907,
+              0.702427
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.921488
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.818106
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.878461
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.790215
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.698428
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.382912
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
+      },
+      "section": "Section A",
+      "assessment_section": "Translate into Spanish"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q05_P13",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q05",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "5",
+      "part_label": "5.1",
+      "marks": 15,
+      "estimated_minutes": 21,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "AQA_8692_TH_3A"
+      ],
+      "crossover_spec_points": [
+        "AQA_8692_TH_3C"
+      ],
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P13.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P13_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "context": {},
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.052,
+              0.25408,
+              0.907,
+              0.902
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.116633,
+              0.952,
+              0.775801
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.672867
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.802177
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.857927
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.932449
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.178828
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.052,
+              0.192098,
+              0.952,
+              0.903387
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.352904
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
+      },
+      "section": "Section B",
+      "assessment_section": "Write about 90 words"
+    },
+    {
+      "question_id": "AQA_8692_SAMPLE_WF_Q05_P14",
+      "parent_question_id": "AQA_8692_SAMPLE_WF_Q05",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "AQA_8692_SAMPLE_WF",
+      "subject_id": "AQA_GCSE_SPAN_8692",
+      "board": "AQA",
+      "level": "GCSE",
+      "subject": "Spanish",
+      "spec_code": "8692",
+      "qualification_code": "8692",
+      "is_as": false,
+      "is_official_sample": true,
+      "subject_category": "Languages",
+      "year": null,
+      "series": "Sample",
+      "component": "WF",
+      "question_number": "5",
+      "part_label": "5.2",
+      "marks": 15,
+      "estimated_minutes": 21,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "AQA_8692_TH_2B"
+      ],
+      "crossover_spec_points": [
+        "AQA_8692_TH_2C"
+      ],
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P14.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqagcsespan/AQA_8692_SAMPLE_WF/Q05_P14_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "context": {},
+      "provenance": {
+        "extractor": "aqa-written-bank-v1",
+        "question_paper_sha256": "e94bc0dfdd3eaae6aac5d509368f7b1d085f26c568af735c361d4694e99db890",
+        "mark_scheme_sha256": "9aeebdcaed82ce12058575c80b5a4d4ef34ff50c2f4908b6b3e84454be235d97",
+        "question_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.052,
+              0.130564,
+              0.907,
+              0.891596
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.052,
+              0.341547,
+              0.952,
+              0.39026
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.052,
+              0.116633,
+              0.952,
+              0.775801
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.672867
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.802177
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.857927
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.052,
+              0.094469,
+              0.952,
+              0.932449
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.052,
+              0.092055,
+              0.952,
+              0.178828
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.052,
+              0.349902,
+              0.952,
+              0.834686
+            ]
+          },
+          {
+            "page": 24,
+            "bbox": [
+              0.052,
+              0.094678,
+              0.952,
+              0.546753
+            ]
+          }
+        ],
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed exercise, task instructions and AQA GCSE themes for first exams in 2026",
+        "tag_confidence": 1
+      },
+      "section": "Section B",
+      "assessment_section": "Write about 90 words"
+    }
+  ],
+  "build_signature": "c04655fd77857d1f0fb68fc564bad8a8d841eb6dab0667d6b4d0a324f58f1ad7"
 }

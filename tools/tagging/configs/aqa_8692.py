@@ -1,5 +1,5 @@
 SUBJECT = 'AQA_GCSE_SPAN_8692'; STEM = 'AQA_8692'
-SOURCE_NOTE = 'AQA GCSE Spanish (8692, first exams 2026) themes and topics, plus dictation and translation; questions tagged by keyword rules (on OCR text of question images) and a text model'
+SOURCE_NOTE = 'AQA GCSE Spanish (8692, first exams 2026) themes and topics. Specimens reviewed against the printed exercises.'
 SECTIONS = [{'code': 'TH', 'title': 'Themes', 'components': None, 'topics': [
  {'code': '1', 'title': 'Theme 1: People and lifestyle', 'points': [
   ('1A', 'Identity and relationships with others', r'famil|madre|padre|herman|amig|novi|pareja|relaci|casar|boda|llevarse|personalidad|car[aá]cter|family|friend|brother|sister|mother|father|relationship|marri|personality'),
@@ -15,4 +15,6 @@ SECTIONS = [{'code': 'TH', 'title': 'Themes', 'components': None, 'topics': [
   ('3C', 'The environment and where people live', r'medio ambiente|reciclar|contamina|basura|energ[ií]a|clima|ciudad|pueblo|barrio|casa|vivir|campo|environment|recycl|pollut|rubbish|energy|climate|town|city|village|house|home|live|countryside|area|region')]},
  {'code': '4', 'title': 'Skills', 'points': [
   ('4A', 'Dictation', r'dictation|dictado|write down the|you will hear.{0,40}sentences|transcri'),
-  ('4B', 'Translation', r'translat|traduc|into english|into spanish|al ingl[eé]s|al espa[nñ]ol')]}]}]
+  ('4B', 'Translation', r'translat|traduc|into english|into spanish|al ingl[eé]s|al espa[nñ]ol'),
+  ('4C', 'Describe a photo', r'what is in this photo|describe the photo'),
+  ('4D', 'Grammar', r'using your knowledge of grammar')]}]}]

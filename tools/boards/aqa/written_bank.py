@@ -555,6 +555,13 @@ def build_paper(paper, sources, spec_points, subject, write):
         return None, 'empty mark scheme crop'
     pid = paper['paper_id']
     point = spec_points.get(paper['paper_code'])
+    languages = None
+    if code in ('8652', '8662', '8692'):
+        sys.path.insert(0, str(REPO))
+        from tools.boards.aqa import language_samples as languages
+        if pid in languages.REVIEW:
+            # Component placeholders have been retired in these courses.
+            point = next(iter(languages.REVIEW[pid]['units'].values()))['points'][0]
     if not point:
         return None, f"no spec point for component {paper['paper_code']}"
     slug = slug_of(subject['subject_id'])
@@ -569,7 +576,7 @@ def build_paper(paper, sources, spec_points, subject, write):
         qid = f"{pid}_{qn}_P{n + 1:02d}"
         ids[u['label']] = qid
         scope, sregions = schemes[u['label']]
-        if write:
+        if write and not (languages and pid in languages.REVIEW):
             qimg = render(qp, u['regions'])
             simg = render(ms, sregions)
             assets[f'{qid[len(pid) + 1:]}.webp'] = qimg
@@ -601,6 +608,8 @@ def build_paper(paper, sources, spec_points, subject, write):
     pk.pop('catalogue_verified', None)
     if literature and pid in literature.REVIEW:
         literature.apply(pk, questions)
+    if languages and pid in languages.REVIEW:
+        languages.apply(pk, questions, assets, qp, ms, draw=write)
     if code == '8382' and write:
         sys.path.insert(0, str(REPO))
         from tools.boards.aqa import statistics_review
@@ -635,6 +644,13 @@ def main():
         spec_points = {p['code']: p['id'] for sec in spec['sections'] for t in sec['topics'] for p in t['points']}
         papers_path = REPO / f'data/papers/{sid}.json'
         papers = json.loads(papers_path.read_text())
+        if code in ('8652', '8662', '8692') and not any(p['paper_code'] in spec_points for p in papers):
+            # Partial source caches must never remove other tiers from the index.
+            sys.path.insert(0, str(REPO))
+            from tools.boards.aqa import language_samples
+            done = language_samples.replay(a.sources, a.write, code, available_only=True)
+            report[code] = {'subject_id': sid, 'reviewed_replays': done, 'papers': len(papers)}
+            continue
         if code == '8382' and not any(p['paper_code'] in spec_points for p in papers):
             # After topic tagging there are no component placeholder points. Running the
             # old classifier here would import zero papers or discard the reviewed work.
