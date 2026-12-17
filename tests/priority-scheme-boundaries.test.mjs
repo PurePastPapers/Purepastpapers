@@ -104,3 +104,36 @@ test('Further Pure Q6 and A-level Maths Q3 stop before the next heading or rubri
     ['Q03_U01', 5, 'full_scheme_regions', [8, 9]],
   ]);
 });
+
+test('International GCSE Maths keeps alternatives with the right question and shows the whole marking row', () => {
+  const bank = 'edxigmaths';
+  const file = 'part-display-overrides.json';
+  checkPaper(bank, 'EDX_4MA1_2018_JUNE_2FR', file, [['Q21_U04', 2, 'scheme_regions', [13, 13]]]);
+  checkPaper(bank, 'EDX_4MA1_2019_JUNE_2H', file, [['Q03_U03', 2, 'scheme_regions', [6, 7]]]);
+  checkPaper(bank, 'EDX_4MA1_2022_JUNE_2H', file, [
+    ['Q22_U01', 7, 'full_scheme_regions', [25, 26, 27]],
+    ['Q23_U01', 1, 'full_scheme_regions', [27]],
+  ]);
+  const paper = load('packs/edxigmaths/EDX_4MA1_2021_NOVEMBER_1F.json');
+  const [first, second] = paper.questions.filter(q => q.question_number === '21');
+  assert.deepEqual(second.depends_on_question_ids, [first.question_id]);
+  assert.deepEqual([first.marks, second.marks], [3, 2]);
+  for (const part of [first, second]) {
+    assert.match(part.scheme_source_note, /5 marks/);
+    assert.deepEqual(part.provenance.scheme_regions.map(region => region.page), [18]);
+  }
+});
+
+test('GCSE Maths part schemes retain the alternative method and final explanation across a page turn', () => {
+  const reviews = load('imports/gcsemaths/display-reviews.json');
+  for (const [code, number, page, end] of [['2H', '20', 19, .49], ['3H', '8', 12, .18]]) {
+    const id = 'EDX_1MA1_2019_JUNE_' + code;
+    const unit = load('packs/gcsemaths/' + id + '.json').questions.find(
+      q => q.question_number === number && q.part_label === '(b)');
+    const last = unit.provenance.part_scheme_regions.at(-1);
+    assert.equal(last.page, page);
+    assert.ok(last.bbox[3] >= end);
+    const name = unit.content.mark_scheme_image_url.split('/').at(-1);
+    assert.deepEqual(reviews[id].assets[name].regions, unit.provenance.part_scheme_regions);
+  }
+});

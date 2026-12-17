@@ -234,7 +234,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', type=Path, required=True)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--slug', choices=('maths', 'fmaths', 'edxigfpm'), default='maths')
+    parser.add_argument('--slug', choices=('maths', 'fmaths', 'edxigfpm', 'edxigmaths'), default='maths')
     args = parser.parse_args()
     count, _ = apply_overrides(args.sources, SourceRenderer, args.root, require_sources=True, slug=args.slug)
     print(f'Regenerated {count} reviewed Maths part displays')
