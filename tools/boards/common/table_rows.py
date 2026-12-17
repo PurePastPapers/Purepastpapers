@@ -31,4 +31,7 @@ if __name__ == '__main__':
     parser.add_argument('sources', type=Path)
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    reviewed_regions.replay(review(args.code), args.sources, render, args.write)
+    entries = review(args.code)
+    slug = next(iter(entries.values()))['bank']
+    indent = 1 if slug.startswith(('edx', 'btec', 'wjec')) else 2
+    reviewed_regions.replay(entries, args.sources, render, args.write, indent=indent)
