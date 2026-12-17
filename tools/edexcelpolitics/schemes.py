@@ -6,7 +6,8 @@ from extract import lines, region
 REF = re.compile(r'^([1-7])\s*(?:\(([abc])\)|([abc]))?\s*\.?\)?(?:\s+((?:Using|Evaluate|Examine|Analyse|Analyze|To what|With reference|Assess)\b.*))?$', re.I)
 GUIDE = re.compile(r'^Guidelines\s+for\s+', re.I)
 GRID = re.compile(r'^Level\s*(?:Mark|$)', re.I)
-PUBLISHER = re.compile(r'^(?:Pearson Education Limited\. Registered|Pearson Edexcel Level 3 Advanced GCE in Politics|August 2022 ©|'
+PUBLISHER = re.compile(r'^(?:Pearson Education Limited\. Registered|with its registered office at 80 Strand, London|'
+                       r'Pearson Edexcel Level 3 Advanced GCE in Politics|August 2022 ©|'
                        r'For information about Pearson Qualifications|Registered Office:|VAT Reg No)', re.I)
 
 
@@ -72,9 +73,12 @@ def positions_to_regions(doc, pages, start, end):
         page = doc[i]
         lo = start[1] if i == start[0] else 0
         hi = end[1] if i == end[0] else page.rect.height - 10
-        boxes = [l.box for l in pages[i] if lo - .2 <= l.box[1] < hi - .2 and not re.fullmatch(r'\d{1,3}', l.text)]
-        if not boxes:
+        rows = [l for l in pages[i] if lo - .2 <= l.box[1] < hi - .2 and not re.fullmatch(r'\d{1,3}', l.text)]
+        # A new indicative-content table sometimes starts just above the
+        # boundary. Its column headings alone do not belong to the prior grid.
+        if all(l.text.lower() in {'question number', 'question', 'number', 'indicative content'} for l in rows):
             continue
+        boxes = [l.box for l in rows]
         x0, x1 = min(b[0] for b in boxes), max(b[2] for b in boxes)
         y0, y1 = min(b[1] for b in boxes), max(b[3] for b in boxes)
         # Use the actual next-row boundary even on pages split across two items.

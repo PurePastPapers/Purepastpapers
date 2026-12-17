@@ -17,14 +17,22 @@ REVIEWED_ROW_TOPS = {
     },
     # June 2019, Paper 1
     'f4944ae20299b9c5b9cc206674dac617da9d1b506704de919e103bd9f9982c3a': {
-        '6(a)': (9, 97), '6(b)(i)': (9, 197), '6(b)(ii)': (9, 356),
-        '6(c)': (9, 400), '6(d)': (9, 413), '9': (12, 297), '11': (14, 87),
-        '12(b)': (15, 219), '13': (16, 87), '14(a)(ii)': (17, 164.9),
+        '6(a)': (9, 97), '6(b)(i)': (9, 198.5), '6(b)(ii)': (9, 356),
+        '6(c)': (9, 400), '6(d)': (9, 414.3), '9': (12, 297), '11': (14, 87),
+        '12(b)': (15, 220.7), '13': (16, 87), '14(a)(ii)': (17, 164.9),
         '15(b)': (18, 363.9), '16(a)': (19, 109),
     },
     # June 2019, Paper 2
     '249ba6f263e889677addf1f640f763049cc71484febb9e70bd0367c098cf6d89': {
         '13(a)': (14, 84), '17(b)': (20, 411.3),
+    },
+    # November 2020 Paper 1. The Newton-Raphson method is above the centred label.
+    'fd488d2d0e3f4eb6d7a616eab15f55462fdd2a1004299cca6f603f93b4f54520': {
+        '14(b)(ii)': (18, 420),
+    },
+    # November 2021 Paper 3. Probability rules and the first binomial calculation.
+    'f00e3227886af96c1a012dfda23ec11cdad639fcfedc81ac00c9091d47c81e48': {
+        '14(a)': (17, 84.7), '17(c)': (20, 413.4),
     },
 }
 # June 2018 Paper 3 prints a complete alternative method for 17(a).
@@ -181,6 +189,13 @@ def extract_archived_schemes(doc, units, *, source_sha256=None):
         if inside:
             (end_page, _), last, _ = inside[0]
             bottom = nearest_rule(tables[end_page][2], last.box[3], before=False)
+            # A subtotal's font box can extend past the rule. Constrain its
+            # fallback padding to the printed start of the next question cell.
+            if end_page == award_end[0]:
+                stops = [r[3] for r in tables[end_page][2] if r[0] < 50
+                         and last.box[1] + 5 < r[1] < bottom - 2 and -4 < award_end[1] - r[1] < 15]
+                if stops:
+                    bottom = min(stops) + .45
         elif next_label in row_tops:
             end_page, bottom = award_end
         elif following[0] < len(doc):

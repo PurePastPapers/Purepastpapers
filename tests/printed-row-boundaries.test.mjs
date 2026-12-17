@@ -823,3 +823,33 @@ test('J560 topics reflect the calculation, graph or data being assessed', () => 
   check('2023_JUNE_06', '3(b)', 'P3');
   check('2025_JUNE_04', '22', 'P9', 'P6');
 });
+
+test('AQA A-level Maths marking rows start before the first method mark, even with a centred label', () => {
+  const rows = id => part('aqamaths', 'AQA_7357_' + id).scheme_regions;
+  assert.ok(covers(rows('2020_NOVEMBER_01_Q14_U03'), 18, .501, .696));
+  assert.ok(covers(rows('2021_NOVEMBER_03_Q14_U01'), 17, .116, .51));
+  assert.ok(covers(rows('2021_NOVEMBER_03_Q17_U03'), 20, .507, .72));
+  assert.ok(covers(rows('2022_JUNE_03_Q18_U01'), 27, .116, .73));
+  for (const id of ['2020_NOVEMBER_01_Q04_U01', '2020_NOVEMBER_02_Q07_U01']) {
+    const a = rows(id).at(-1);
+    const b = rows(id.replace('_U01', '_U02'))[0];
+    assert.equal(a.page, b.page);
+    assert.ok(a.bbox[3] - b.bbox[1] < .002);
+  }
+  for (const id of ['2025_JUNE_01_Q14_U01', '2025_JUNE_03_Q18_U02']) {
+    const parts = rows(id);
+    assert.equal(parts.length, 2);
+    assert.ok(parts[1].bbox[3] > .3);
+  }
+});
+
+test('Edexcel Politics levels end before the next essay heading and publisher address', () => {
+  const bank = 'edexcelpolitics';
+  for (const id of ['2024_JUNE_01_Q03A_U01', '2024_JUNE_01_Q03B_U01',
+    '2023_JUNE_3A_Q03A_U01', '2023_JUNE_3A_Q03C_U01', '2020_OCTOBER_02_Q07B_U01',
+    '2020_OCTOBER_3A_Q03C_U01', '2025_JUNE_3B_Q03C_U01']) {
+    const v = part(bank, 'EDX_9PL0_' + id);
+    assert.ok(v.scheme_regions.every(r => r.bbox[3] - r.bbox[1] > .021), id);
+    assert.deepEqual(v.scheme_regions, [...v.scheme_guidance_regions, ...v.scheme_indicative_regions]);
+  }
+});

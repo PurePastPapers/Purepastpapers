@@ -311,6 +311,14 @@ def extract_schemes(doc, units):
         if prev[:2] == (pi, y):
             raise ValueError(f'Ambiguous duplicated scheme label {label} at {pi+1}:{y}')
         safe_headers = [h for h in headings if 0 < y-h.box[1] < 55 and (pi, h.box[1]) > prev[:2]]
+        # A tall first cell may centre the label below the first mark
+        # (e.g. 7357/3 June 2022 Q18a). Require an actual award above it.
+        if not safe_headers and prev[0] != pi and len(headings) == 1:
+            header = headings[0]
+            above = [l for l in lines if header.box[1] < l.box[1] < y]
+            if (any(295 < l.box[0] < 385 and re.fullmatch(r'[MAB]\d', l.text) for l in above)
+                    and not any('total' in l.text.lower() for l in above)):
+                safe_headers.append(header)
         start_line = safe_headers[-1] if safe_headers else line
         top = nearest_rule(rules, start_line.box[1])
         number = re.match(r'\d+', label).group(0)
@@ -339,7 +347,15 @@ def extract_schemes(doc, units):
             x0 = min([r[0] for r in hrules if y0-1 <= r[1] <= y1+1] or [32]) - .5
             x1 = max([r[2] for r in hrules if y0-1 <= r[1] <= y1+1] or [page.rect.width - 32]) + .5
             if y1 > y0 + 4:
-                result[label].append(region(page, (max(28, x0), y0, min(page.rect.width-25, x1), y1)))
+                band = region(page, (max(28, x0), y0, min(page.rect.width-25, x1), y1))
+                # A repeated label can re-include a whole continuation header.
+                # Keep it once, without discarding any distinct marking row.
+                if result[label] and result[label][-1]['page'] == band['page']:
+                    left, start, right, end = result[label][-1]['bbox']
+                    l, t, r, b = band['bbox']
+                    if l <= left and t <= start and r >= right and b >= end:
+                        result[label].pop()
+                result[label].append(band)
     if verified != set(expected):
         raise ValueError(f'Missing verified scheme tariffs: {set(expected) - verified}')
     return dict(result)
