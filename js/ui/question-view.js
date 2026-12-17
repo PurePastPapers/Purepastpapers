@@ -181,7 +181,12 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
 
 /** Plain-text opening of a question, for list cards. */
 export function questionSnippet(question, length = 220) {
-  if (question.preview_text) return question.preview_text;
+  const work = question.study_option || question.work?.title || question.route_title;
+  const heading = [work, question.resit_only ? 'Resit only' : '', question.assessment_section, question.named_poems?.join(' and ')].filter(Boolean).join(' · ');
+  if (question.preview_text) {
+    if (!heading || question.preview_text.includes(heading)) return question.preview_text;
+    return heading + ' — ' + question.preview_text;
+  }
   const template = document.createElement('template');
   template.innerHTML = sanitizeHtml(question.content?.question_html)
     .toString()
@@ -196,6 +201,7 @@ export function questionSnippet(question, length = 220) {
     if (numerator && denominator) fraction.textContent = `(${numerator.textContent.trim()})/(${denominator.textContent.trim()})`;
   }
   const text = template.content.textContent.replace(/\s+/g, ' ').trim();
+  if (!text && heading) return heading;
   if (!text) return question.content?.question_image_url ? 'Question shown as an image.' : 'No preview available.';
   return text.length > length ? `${text.slice(0, length).trimEnd()}…` : text;
 }

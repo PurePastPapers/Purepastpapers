@@ -13,6 +13,9 @@ import { hasValidMark } from './analytics.js';
 import { collapseLinked, collapseLocked } from './linked-parts.js';
 import { matchesTextbookSelection } from './textbook-index.js';
 
+// Allow unaccented titles and straight or curly apostrophes. Retain maths symbols and spec codes.
+const searchText = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, '').toLowerCase();
+
 /**
  * Every leaf spec point a student must have learned to be given this question. A part
  * linked to other parts of its question (content-repository adds `dependency_spec_points`)
@@ -201,8 +204,8 @@ export function filterQuestions(questions, criteria = {}, context) {
   );
   const bands = criteria.markBands?.length ? criteria.markBands : null;
   const study = criteria.search || Object.keys(criteria.study || {}).length
-    ? (context.study || createStudyFilters(questions, papersById)).compile(criteria.study, criteria.search) : null;
-  const search = (study?.search || '').toLowerCase();
+    ? (context.study || createStudyFilters(questions, papersById, specIndex, context.subject)).compile(criteria.study, criteria.search) : null;
+  const search = searchText(study?.search || '');
   const poolOnly = criteria.poolOnly !== false;
   const learnedOnly = criteria.learnedOnly !== false;
 
@@ -255,9 +258,8 @@ export function filterQuestions(questions, criteria = {}, context) {
       const specText = [...(question.primary_spec_points || []), ...(question.crossover_spec_points || [])]
         .map((id) => specIndex.label(id)).join(' ');
       const textbookText = (question.textbook_references || []).map(ref => `${ref.book} ${(ref.aliases || []).join(' ')} Year ${ref.year} ${ref.code} ${ref.title}`).join(' ');
-      const haystack = `${question.question_number} ${question.part_label || ''} ${question.paper_id || ''} ${question.content?.question_html || ''} ${question.preview_text || ''} ${question.qualification_code || ''} ${specText} ${textbookText}`
-        .replace(/<[^>]+>/g, ' ')
-        .toLowerCase();
+      const haystack = searchText(`${study.text?.(question) || ''} ${question.question_number} ${question.part_label || ''} ${question.paper_id || ''} ${question.content?.question_html || ''} ${question.preview_text || ''} ${question.qualification_code || ''} ${specText} ${textbookText}`
+        .replace(/<[^>]+>/g, ' '));
       if (!search.split(/\s+/).every(term => haystack.includes(term))) continue;
     }
     if (learnedOnly) {

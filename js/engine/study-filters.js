@@ -1,5 +1,6 @@
 // A student's way into a task is separate from the points it assesses. Keep
 // selections serialisable and apply them alongside the normal coverage gates.
+import { createAssessmentFilters } from './assessment-filters.js';
 import { aliases, canUse, filmTask, movementOf } from './film-study.js';
 
 const english = 'AQA_GCSE_ENGLANG_8700';
@@ -72,10 +73,11 @@ function studyRow(q, paper, isFilm) {
   return row;
 }
 
-export function createStudyFilters(questions, papersById = new Map()) {
+export function createStudyFilters(questions, papersById = new Map(), specIndex, course) {
   const subject = questions[0]?.subject_id;
   const isFilm = filmCourses.has(subject);
   const isEnglish = subject === english;
+  const assessment = !isFilm && !isEnglish && createAssessmentFilters(questions, papersById, specIndex, course);
   const rows = new Map(questions.map(q => [q.question_id, studyRow(q, papersById.get(q.paper_id), isFilm)]));
   const all = [...rows.values()];
   const films = unique(all.flatMap(row => row.choices?.flat(2) || [])).sort((a, b) => a.localeCompare(b, 'en'));
@@ -104,13 +106,14 @@ export function createStudyFilters(questions, papersById = new Map()) {
   }
 
   function compile(values = {}, input = '') {
+    const extra = assessment && assessment.compile(values, input);
     let search = input;
     const selected = filmsIn(values);
     const typed = isFilm && input ? filmSearch(input, titles) : { names: [], text: input };
     const requested = unique(selected.concat(typed.names));
     const duplicate = new Set(selected).size !== selected.length;
     let number, question, skill;
-    search = typed.text;
+    search = extra ? extra.search : typed.text;
     if (isEnglish || isFilm) {
       search = search.replace(/\b(?:paper|component|p)\s*([12])(?=\b|q\d)/i, (_, p) => { number = p; return ' '; })
         .replace(/\b(?:question|q)\s*0*(\d+)\b/i, (_, n) => { question = n; return ' '; });
@@ -123,6 +126,7 @@ export function createStudyFilters(questions, papersById = new Map()) {
     const matches = q => {
       const row = rows.get(q.question_id);
       if (!row || (values.material && values.material !== row.material)) return false;
+      if (extra && !extra.matches(q)) return false;
       if (number && row.number !== number) return false;
       if (question && parseInt(q.question_number, 10) !== Number(question)) return false;
       if (isEnglish && (!fitsSkill(values.skill, row) || !fitsSkill(skill, row))) return false;
@@ -135,10 +139,15 @@ export function createStudyFilters(questions, papersById = new Map()) {
       }
       return true;
     };
-    return { search: search.trim(), matches };
+    return { search: search.trim(), matches, text: extra?.text };
   }
 
   function controls(values = {}, pool = questions) {
+    if (assessment) {
+      const scoped = values.material ? pool.filter(q => rows.get(q.question_id)?.material === values.material) : pool;
+      const sources = values.material || new Set(pool.map(q => rows.get(q.question_id)?.material)).size > 1 ? fields : [];
+      return [...assessment.controls(values, scoped), ...sources];
+    }
     if (!isFilm) return fields;
     const current = [...fields];
     const allowed = pool.map(q => rows.get(q.question_id)).filter(r => r && (!values.section || r.section === values.section));

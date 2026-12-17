@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { createStudyFilters } from '../js/engine/study-filters.js';
+import { createSpecIndex } from '../js/engine/spec-index.js';
+import { filterQuestions } from '../js/engine/filter-engine.js';
+
+const read = path => JSON.parse(readFileSync('data/' + path + '.json'));
+const index = read('packs/index').packs;
+const fixture = code => {
+  const subject = read('subjects').find(s => s.subject_id.endsWith('_' + code));
+  const sid = subject.subject_id;
+  const packs = index.filter(r => r.subject_id === sid && r.enabled !== false)
+    .map(r => read('packs/' + r.file.slice(0, -5)));
+  const papers = new Map(packs.flatMap(a => a.papers).map(p => [p.paper_id, p]));
+  const qs = packs.flatMap(a => a.questions).filter(q => !q.historical_only && q.include_in_custom_pool);
+  const specIndex = createSpecIndex();
+  specIndex.add(read('specs/' + sid));
+  const study = createStudyFilters(qs, papers, specIndex, subject);
+  const options = (key, values, pool) => study.controls(values, pool).find(f => f.key === key)?.options || [];
+  function check(criteria, keep) {
+    const result = filterQuestions(qs, {learnedOnly:false, ...criteria}, {specIndex, papersById: papers, study});
+    const ids = rows => rows.map(q => q.question_id).sort();
+    const expected = qs.filter(q => keep(q, papers.get(q.paper_id)));
+    assert.ok(expected.length && expected.length < qs.length, code + ' must have positive and negative controls');
+    assert.deepEqual(ids(result.matches), ids(expected));
+  }
+  return {qs, papers, study, options, check, specIndex};
+};
+
+test('calculator choice and printed paper numbers work across years without leaking tiers', () => {
+  for (const code of ['1MA1', '8300', 'J560', '8365']) {
+    const {check, options} = fixture(code);
+    assert.equal(options('calculator').length, 2, code);
+    const non = (q, p) => code === 'J560' ? ['02','05'].includes(p.paper_code) : p.paper_code.startsWith('1');
+    check({study:{calculator:'no'}}, non);
+    check({study:{calculator:'yes'}}, (q,p) => !non(q,p));
+    if (code === '1MA1') {
+      assert.equal(options('family').length, 3);
+      check({study:{family:'1MA1/1'},tiers:['Higher']}, (q,p) => p.paper_code === '1H');
+    }
+  }
+});
+
+test('specific works, part skills and earlier resit texts remain discoverable', () => {
+  const {check, options, qs, study} = fixture('8702');
+  check({study:{work:'Macbeth'}}, q => q.study_option === 'Macbeth');
+  check({search:'Macbeth'}, q => q.study_option === 'Macbeth');
+  const onlyMacbeth = qs.filter(q => q.study_option === 'Macbeth');
+  assert.equal(options('work',{},onlyMacbeth).length,0);
+  assert.ok(options('work',{work:'Macbeth'},[]).some(o => o.value === 'Macbeth'));
+  assert.deepEqual(study.change({work:'Macbeth'},'work',''),{});
+  const ocr = fixture('J352');
+  ocr.check({study:{task:'Compare extracts'}}, q => q.assessment_section === 'Compare extracts');
+  const eduqas = fixture('A720QS');
+  eduqas.check({study:{eligibility:'ordinary'}}, q => !q.resit_only);
+  eduqas.check({study:{eligibility:'resit'}}, q => q.resit_only);
+});
+
+test('history sources, interpretations and essays are different searches', () => {
+  const {check,options} = fixture('7042');
+  check({study:{task:'Sources'}}, q => q.section === 'Section A' && q.option.startsWith('2'));
+  check({study:{task:'Interpretations'}}, q => q.section === 'Section A' && q.option.startsWith('1'));
+  check({study:{task:'Essays'}}, q => q.section === 'Section B');
+  assert.ok(options('family').some(o => o.label.includes('Crusades')));
+  const edx = fixture('1HI0');
+  const opt = edx.options('route').find(o => o.label.includes('Whitechapel'));
+  assert.ok(opt);
+  edx.check({study:{route:opt.value}}, q => q.primary_spec_points.some(id => edx.specIndex.lineage(id).at(-1)?.title.includes('Whitechapel')));
+});
+
+test('practice mode, audio, practical and named texts use the relevant evidence', () => {
+  const {check,options} = fixture('9FR0');
+  const text = options('work').find(o => /Intouchables/.test(o.label));
+  assert.ok(text);
+  check({study:{work:text.value}}, q => q.work?.title === text.label);
+  const spanish = fixture('9SP0');
+  spanish.check({study:{format:'audio'}}, q => q.context.official_resources?.some(r => r.kind === 'audio'));
+  const science = fixture('1SC0');
+  science.check({study:{format:'practical'},tiers:['Higher']}, q => q.tier === 'Higher' &&
+    q.primary_spec_points.some(id => science.specIndex.lineage(id).some(n => /core practical/i.test(n.title))));
+  const physics = fixture('9PH0');
+  physics.check({study:{format:'choice'}}, q => q.question_type === 'multiple_choice');
+});
+
+test('semantic paper searches keep AS and A level separate and do not confuse different numbers', () => {
+  const {check,options} = fixture('9ET0');
+  assert.ok(options('family').some(o => o.value === '8ET0/01' && /AS/.test(o.label)));
+  assert.ok(options('family').some(o => o.value === '9ET0/01' && /A-Level/i.test(o.label)));
+  check({study:{family:'8ET0/01'}}, (q,p) => p.spec_code === '8ET0' && p.paper_code === '01');
+  const eng = fixture('1EN0');
+  eng.check({search:'Paper 1 Question 2'}, (q,p) => Number(p.paper_code) === 1 && Number.parseInt(q.question_number,10) === 2);
+});
+
+test('named poems are the ones in the task, not everything in a printed list', () => {
+  for (const [code,poem,ref] of [
+    ['8702','Kamikaze',q => q.named_poems?.includes('Kamikaze')],
+    ['J352','The Orange',q => q.named_poems?.includes('The Orange')],
+    ['1ET0','My Father Would Not Show Us',q => q.preview_text?.includes('Re-read My Father Would Not Show Us')],
+    ['A720QS','The Apparition',q => q.preview_text?.includes('Re-read The Apparition on page')],
+  ]) {
+    const {check,options} = fixture(code);
+    assert.ok(options('poem').some(o => o.value === poem));
+    check({study:{poem}},ref);
+  }
+  const p = fixture('9ET0');
+  p.check({study:{poem:'Genetics (Sinéad Morrissey)'}}, q => q.primary_spec_points.includes('EDX_ENGLIT_MODERN_PD.15'));
+});
+
+test('separate religions from papers and combine old and current component labels', () => {
+  const {options,check,specIndex} = fixture('1RA0');
+  assert.equal(options('family').length,4);
+  check({study:{route:'Islam'}}, q => q.primary_spec_points.some(id => specIndex.lineage(id).at(-1)?.title.endsWith(' · Islam')));
+  const fm = fixture('9FM0');
+  fm.check({study:{family:'9FM0/4B'}}, (q,p) => p.spec_code === '9FM0' && ['P4B','4E'].includes(p.paper_code));
+  const politics = fixture('7152');
+  const labels = politics.options('section').map(o => o.label.toLowerCase().replaceAll('–','-'));
+  assert.equal(new Set(labels).size,labels.length);
+});
+
+test('History task types follow the separate exam structures', () => {
+  const ocr = fixture('H505');
+  ocr.check({study:{task:'Sources'}}, (q,p) => p.paper_code.startsWith('Y1') && q.section === 'A');
+  ocr.check({study:{task:'Interpretations'}}, (q,p) => p.paper_code.startsWith('Y3') && q.section === 'A');
+  const edx = fixture('9HI0');
+  edx.check({study:{task:'Sources'}}, q => /\bsources?\b/i.test(q.preview_text));
+  edx.check({study:{task:'Interpretations'}}, q => /\b(?:extracts?|historians?|interpretations?)\b/i.test(q.preview_text));
+  const ig = fixture('4HI1');
+  ig.check({study:{task:'Author’s impression'}}, q => /^what impression/i.test(q.preview_text));
+});
