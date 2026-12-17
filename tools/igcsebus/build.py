@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gcsemaths'))
 from render import SourceRenderer  # noqa: E402  (shared renderer)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schemes import scheme_index  # noqa: E402  (4BS1 scheme layout)
+import choice_rows  # noqa: E402
 
 SUBJECT = 'EDX_IGCSE_BUS_4BS1'
 SLUG = 'edxigbus'
@@ -174,9 +175,12 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
             body += [(page, top, bottom, text, x) for top, bottom, text, x in rows[page - 1]
                      if b * h - 2 <= top < d * h and (ANSWER.search(text) or not FURNITURE.search(text))]
 
+        printed_options = choice_rows.answer_rows(body)
+
         def option(row):
-            # Options are indented past the body text (x >= 106pt); "A factory took ..." is not.
-            return bool(OPTION.match(row[3])) and (row[3].startswith('Select') or row[4] >= 100)
+            # A complete run can also have shallower indentation or just letters.
+            return row in printed_options or (bool(OPTION.match(row[3])) and
+                                              (row[3].startswith('Select') or row[4] >= 100))
 
         def label_index(part):
             begin = part['start']
@@ -230,6 +234,8 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
                     if page != part['page'] or not (option(row) or TARIFF.match(text)):
                         break
                     end = bottom
+                    if row in printed_options and re.match(r'^D(?:\s|$)', text):
+                        break  # The next case may begin "A customer ...".
                 return (part['page'], (end + 7) / sizes[part['page'] - 1][1])
             last = question['regions'][-1]
             return (last['page'], last['bbox'][3])
@@ -261,6 +267,8 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
             if not whole:
                 for part in chosen:
                     regions.extend(clip(question['regions'], part_start(part), part_end(part)))
+            regions = choice_rows.reviewed(paper['paper_id'], candidate['source_sha256'],
+                                           question['number'], ui, unit['parts'], marks, regions)
             image = full_image if whole else root / f"Q{int(question['number']):02}_U{ui:02}.webp"
             if not whole: renderer.render(regions, image)
             # 4BS1 schemes box every printed part separately: a unit shows only its own boxes.
@@ -358,6 +366,7 @@ def build_job(job):
         return {'paper_id': paper_id, 'status': 'awaiting_review_or_source'}
     target = repo/'data/packs'/SLUG/f'{paper_id}.json'
     signature = hashlib.sha256(b'igcsebus-build-v6' + candidate.read_bytes() + review.read_bytes()).hexdigest()
+    signature = choice_rows.signature(paper_id, signature)
     try:
         if target.exists():
             existing = json.loads(target.read_text())
