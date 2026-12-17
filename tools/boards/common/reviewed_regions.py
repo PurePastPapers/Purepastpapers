@@ -58,7 +58,7 @@ def apply(review, pid, questions, assets, qp, ms, render):
             assets[url[len(prefix):]] = render(source, areas)
 
 
-def replay(review, sources, render, write=False):
+def replay(review, sources, render, write=False, *, amend=None, indent=2):
     for pid, spec in review.items():
         slug = spec['bank']
         path = ROOT / 'data/packs' / slug / (pid + '.json')
@@ -73,14 +73,20 @@ def replay(review, sources, render, write=False):
                 raise ValueError(f'{pid}: incorrect publisher file')
         with fitz.open(files[0]) as qp, fitz.open(files[1]) as ms:
             apply(review, pid, pack['questions'], updated, qp, ms, render)
+            if amend:
+                amend(pack['papers'][0], pack['questions'], updated, qp, ms, render)
         changed = pack != old
         for name, raw in updated.items():
             entry = {'sha256': sha256(raw).hexdigest(), 'base64': b64encode(raw).decode()}
-            changed |= entry != table['assets'][name]
+            changed |= entry != table['assets'].get(name)
             table['assets'][name] = entry
         if changed:
             if not write:
                 raise ValueError(f'{pid}: stale reviewed crops')
             write_json(images, table, compact=True)
-            write_json(path, pack)
+            if pack != old:
+                if indent == 2:
+                    write_json(path, pack)
+                else:
+                    path.write_text(json.dumps(pack, ensure_ascii=False, indent=indent) + '\n')
         print(pid, len(updated), 'updated' if changed else 'verified', flush=True)

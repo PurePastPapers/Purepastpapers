@@ -24,7 +24,8 @@
    "question_ids": [
     "EDX_1RB0_2020_NOVEMBER_3G_Q01_P01",
     "EDX_1RB0_2020_NOVEMBER_3G_Q01_P02",
-    "EDX_1RB0_2020_NOVEMBER_3G_Q01_P03",
+    "EDX_1RB0_2020_NOVEMBER_3G_Q01_P03_C",
+    "EDX_1RB0_2020_NOVEMBER_3G_Q01_P03_D",
     "EDX_1RB0_2020_NOVEMBER_3G_Q02_P04",
     "EDX_1RB0_2020_NOVEMBER_3G_Q02_P05",
     "EDX_1RB0_2020_NOVEMBER_3G_Q02_P06",
@@ -33,7 +34,10 @@
     "EDX_1RB0_2020_NOVEMBER_3G_Q03_P09",
     "EDX_1RB0_2020_NOVEMBER_3G_Q03_P10",
     "EDX_1RB0_2020_NOVEMBER_3G_Q03_P11",
-    "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12"
+    "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_A",
+    "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_B",
+    "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_C",
+    "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_D"
    ],
    "official_source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/religious-studies-b-2016.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
    "full_paper_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf",
@@ -124,9 +128,9 @@
       "page": 4,
       "bbox": [
        0.04,
-       0.160397,
+       0.116917,
        0.96,
-       0.373382
+       0.392418
       ]
      }
     ],
@@ -224,9 +228,9 @@
       "page": 4,
       "bbox": [
        0.04,
-       0.446003,
+       0.402523,
        0.96,
-       0.696718
+       0.715902
       ]
      }
     ],
@@ -236,7 +240,7 @@
    }
   },
   {
-   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q01_P03",
+   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q01_P03_C",
    "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q01",
    "source_type": "real_past_paper",
    "is_sample": false,
@@ -255,9 +259,9 @@
    "component": "3G",
    "question_number": "1",
    "part_label": "1(c)",
-   "marks": 20,
-   "estimated_minutes": 21,
-   "difficulty": "hard",
+   "marks": 5,
+   "estimated_minutes": 5,
+   "difficulty": "medium",
    "introduced_year": 10,
    "primary_spec_points": [
     "EDX_1RB0_3G_Q1"
@@ -265,13 +269,13 @@
    "crossover_spec_points": [],
    "preview_text": "(c) Explain two Sikh beliefs about life after death. In your answer you must refer to a source of wisdom and authority. (5)",
    "include_in_custom_pool": true,
-   "extended_response": true,
+   "extended_response": false,
    "multiple_choice": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03.webp",
+    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03_C.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03_scheme.webp"
+    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03_C_scheme.webp"
    },
    "scheme_scope": "part",
    "context": {
@@ -294,7 +298,7 @@
     "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
     "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
     "printed_tariffs": [
-     20
+     5
     ],
     "original_parts": [
      "1(c)"
@@ -308,7 +312,89 @@
        0.96,
        0.138192
       ]
-     },
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 5,
+      "bbox": [
+       0.04,
+       0.086462,
+       0.96,
+       0.702418
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "paper section (question number)",
+    "tag_confidence": 0.95
+   }
+  },
+  {
+   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q01_P03_D",
+   "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q01",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1RB0_2020_NOVEMBER_3G",
+   "subject_id": "EDX_GCSE_RS_1RB0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Religious Studies B",
+   "spec_code": "1RB0",
+   "qualification_code": "1RB0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Humanities (Essay)",
+   "year": 2020,
+   "series": "November",
+   "component": "3G",
+   "question_number": "1",
+   "part_label": "1(d)",
+   "marks": 15,
+   "estimated_minutes": 15,
+   "difficulty": "hard",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1RB0_3G_Q1"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "In this question, 3 of the marks awarded will be for your spelling, punctuation and grammar and your use of specialist terminology. *(d) “The best way to understand God is by reading the Mool Mantar.” Evaluate this statement considering arg",
+   "include_in_custom_pool": true,
+   "extended_response": true,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03_D.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03_D_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=4"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=4",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=4",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=6",
+    "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
+    "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
+    "printed_tariffs": [
+     15
+    ],
+    "original_parts": [
+     "1(d)"
+    ],
+    "source_regions": [
      {
       "page": 4,
       "bbox": [
@@ -321,39 +407,30 @@
     ],
     "scheme_regions": [
      {
-      "page": 5,
-      "bbox": [
-       0.04,
-       0.129943,
-       0.96,
-       0.702468
-      ]
-     },
-     {
       "page": 6,
       "bbox": [
        0.04,
-       0.091458,
+       0.086462,
        0.96,
-       0.87262
+       0.872569
       ]
      },
      {
       "page": 7,
       "bbox": [
        0.04,
-       0.091458,
+       0.086462,
        0.96,
-       0.723525
+       0.723474
       ]
      },
      {
       "page": 8,
       "bbox": [
        0.04,
-       0.090852,
+       0.085856,
        0.96,
-       0.460347
+       0.630899
       ]
      }
     ],
@@ -400,7 +477,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q02_P04_scheme.webp"
    },
-   "scheme_scope": "question",
+   "scheme_scope": "part",
    "context": {
     "official_resources": [
      {
@@ -417,7 +494,7 @@
     "extractor": "edexcel-gcse-chop-v1",
     "review_status": "auto_reconciled",
     "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=6",
-    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=8",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=9",
     "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
     "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
     "printed_tariffs": [
@@ -439,48 +516,12 @@
     ],
     "scheme_regions": [
      {
-      "page": 8,
-      "bbox": [
-       0.04,
-       0.445852,
-       0.96,
-       0.630949
-      ]
-     },
-     {
       "page": 9,
       "bbox": [
        0.04,
-       0.091458,
+       0.086462,
        0.96,
-       0.797014
-      ]
-     },
-     {
-      "page": 10,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.740347
-      ]
-     },
-     {
-      "page": 11,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.853832
-      ]
-     },
-     {
-      "page": 12,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.818222
+       0.41863
       ]
      }
     ],
@@ -527,7 +568,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q02_P05_scheme.webp"
    },
-   "scheme_scope": "question",
+   "scheme_scope": "part",
    "context": {
     "official_resources": [
      {
@@ -544,7 +585,7 @@
     "extractor": "edexcel-gcse-chop-v1",
     "review_status": "auto_reconciled",
     "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=6",
-    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=8",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=9",
     "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
     "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
     "printed_tariffs": [
@@ -575,48 +616,12 @@
     ],
     "scheme_regions": [
      {
-      "page": 8,
-      "bbox": [
-       0.04,
-       0.445852,
-       0.96,
-       0.630949
-      ]
-     },
-     {
       "page": 9,
       "bbox": [
        0.04,
-       0.091458,
+       0.426917,
        0.96,
-       0.797014
-      ]
-     },
-     {
-      "page": 10,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.740347
-      ]
-     },
-     {
-      "page": 11,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.853832
-      ]
-     },
-     {
-      "page": 12,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.818222
+       0.796963
       ]
      }
     ],
@@ -663,7 +668,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q02_P06_scheme.webp"
    },
-   "scheme_scope": "question",
+   "scheme_scope": "part",
    "context": {
     "official_resources": [
      {
@@ -680,7 +685,7 @@
     "extractor": "edexcel-gcse-chop-v1",
     "review_status": "auto_reconciled",
     "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=6",
-    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=8",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=10",
     "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
     "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
     "printed_tariffs": [
@@ -711,48 +716,12 @@
     ],
     "scheme_regions": [
      {
-      "page": 8,
-      "bbox": [
-       0.04,
-       0.445852,
-       0.96,
-       0.630949
-      ]
-     },
-     {
-      "page": 9,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.797014
-      ]
-     },
-     {
       "page": 10,
       "bbox": [
        0.04,
-       0.091458,
+       0.086462,
        0.96,
-       0.740347
-      ]
-     },
-     {
-      "page": 11,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.853832
-      ]
-     },
-     {
-      "page": 12,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.818222
+       0.740296
       ]
      }
     ],
@@ -799,7 +768,7 @@
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q02_P07_scheme.webp"
    },
-   "scheme_scope": "question",
+   "scheme_scope": "part",
    "context": {
     "official_resources": [
      {
@@ -816,7 +785,7 @@
     "extractor": "edexcel-gcse-chop-v1",
     "review_status": "auto_reconciled",
     "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=6",
-    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=8",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=11",
     "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
     "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
     "printed_tariffs": [
@@ -847,48 +816,21 @@
     ],
     "scheme_regions": [
      {
-      "page": 8,
-      "bbox": [
-       0.04,
-       0.445852,
-       0.96,
-       0.630949
-      ]
-     },
-     {
-      "page": 9,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.797014
-      ]
-     },
-     {
-      "page": 10,
-      "bbox": [
-       0.04,
-       0.091458,
-       0.96,
-       0.740347
-      ]
-     },
-     {
       "page": 11,
       "bbox": [
        0.04,
-       0.091458,
+       0.086462,
        0.96,
-       0.853832
+       0.853781
       ]
      },
      {
       "page": 12,
       "bbox": [
        0.04,
-       0.091458,
+       0.086462,
        0.96,
-       0.818222
+       0.818171
       ]
      }
     ],
@@ -1077,9 +1019,9 @@
       "page": 13,
       "bbox": [
        0.04,
-       0.415549,
+       0.372068,
        0.96,
-       0.703995
+       0.713327
       ]
      }
     ],
@@ -1307,6 +1249,508 @@
    }
   },
   {
+   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_A",
+   "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1RB0_2020_NOVEMBER_3G",
+   "subject_id": "EDX_GCSE_RS_1RB0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Religious Studies B",
+   "spec_code": "1RB0",
+   "qualification_code": "1RB0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Humanities (Essay)",
+   "year": 2020,
+   "series": "November",
+   "component": "3G",
+   "question_number": "4",
+   "part_label": "4(a)",
+   "marks": 3,
+   "estimated_minutes": 3,
+   "difficulty": "medium",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1RB0_3G_Q4"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "Question 4: Equality 4 (a) Outline three Sikh teachings about racial discrimination. (3)",
+   "include_in_custom_pool": true,
+   "extended_response": false,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_A.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_A_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=14"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=14",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=14",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=18",
+    "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
+    "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
+    "printed_tariffs": [
+     3
+    ],
+    "original_parts": [
+     "4(a)"
+    ],
+    "source_regions": [
+     {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.064,
+       0.96,
+       0.144
+      ]
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 18,
+      "bbox": [
+       0.04,
+       0.086462,
+       0.96,
+       0.399842
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "paper section (question number)",
+    "tag_confidence": 0.95
+   }
+  },
+  {
+   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_B",
+   "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1RB0_2020_NOVEMBER_3G",
+   "subject_id": "EDX_GCSE_RS_1RB0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Religious Studies B",
+   "spec_code": "1RB0",
+   "qualification_code": "1RB0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Humanities (Essay)",
+   "year": 2020,
+   "series": "November",
+   "component": "3G",
+   "question_number": "4",
+   "part_label": "4(b)",
+   "marks": 4,
+   "estimated_minutes": 4,
+   "difficulty": "medium",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1RB0_3G_Q4"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "(b) Explain two reasons why Sikhs may support human rights. (4)",
+   "include_in_custom_pool": true,
+   "extended_response": false,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_B.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_B_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=14"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=14",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=14",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=18",
+    "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
+    "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
+    "printed_tariffs": [
+     4
+    ],
+    "original_parts": [
+     "4(b)"
+    ],
+    "source_regions": [
+     {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.402,
+       0.96,
+       0.456
+      ]
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 18,
+      "bbox": [
+       0.04,
+       0.409947,
+       0.96,
+       0.817721
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "paper section (question number)",
+    "tag_confidence": 0.95
+   },
+   "scheme_source_note": "Pearson labels this row 3(b) in the scheme. It covers human rights, the topic of 4(b). The earlier 3(b) asks about the Golden Temple."
+  },
+  {
+   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_C",
+   "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1RB0_2020_NOVEMBER_3G",
+   "subject_id": "EDX_GCSE_RS_1RB0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Religious Studies B",
+   "spec_code": "1RB0",
+   "qualification_code": "1RB0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Humanities (Essay)",
+   "year": 2020,
+   "series": "November",
+   "component": "3G",
+   "question_number": "4",
+   "part_label": "4(c)",
+   "marks": 5,
+   "estimated_minutes": 5,
+   "difficulty": "medium",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1RB0_3G_Q4"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "(c) Explain two Sikh teachings about social justice. In your answer you must refer to a source of wisdom and authority. (5)",
+   "include_in_custom_pool": true,
+   "extended_response": false,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_C.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_C_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=15"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=15",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=15",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=19",
+    "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
+    "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
+    "printed_tariffs": [
+     5
+    ],
+    "original_parts": [
+     "4(c)"
+    ],
+    "source_regions": [
+     {
+      "page": 15,
+      "bbox": [
+       0.04,
+       0.069323,
+       0.96,
+       0.138192
+      ]
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 19,
+      "bbox": [
+       0.04,
+       0.086462,
+       0.96,
+       0.723933
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "paper section (question number)",
+    "tag_confidence": 0.95
+   }
+  },
+  {
+   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12_D",
+   "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1RB0_2020_NOVEMBER_3G",
+   "subject_id": "EDX_GCSE_RS_1RB0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Religious Studies B",
+   "spec_code": "1RB0",
+   "qualification_code": "1RB0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Humanities (Essay)",
+   "year": 2020,
+   "series": "November",
+   "component": "3G",
+   "question_number": "4",
+   "part_label": "4(d)",
+   "marks": 12,
+   "estimated_minutes": 12,
+   "difficulty": "hard",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1RB0_3G_Q4"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "(d) “Sikhs must help the poor.” Evaluate this statement considering arguments for and against. In your response you should: • refer to Sikh teachings • refer to relevant ethical arguments • reach a justified conclusion. (12)",
+   "include_in_custom_pool": true,
+   "extended_response": true,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_D.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q04_P12_D_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=16"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=16",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=16",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=20",
+    "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
+    "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
+    "printed_tariffs": [
+     12
+    ],
+    "original_parts": [
+     "4(d)"
+    ],
+    "source_regions": [
+     {
+      "page": 16,
+      "bbox": [
+       0.04,
+       0.069323,
+       0.96,
+       0.216572
+      ]
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 20,
+      "bbox": [
+       0.04,
+       0.086462,
+       0.96,
+       0.872569
+      ]
+     },
+     {
+      "page": 21,
+      "bbox": [
+       0.04,
+       0.086462,
+       0.96,
+       0.818171
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "paper section (question number)",
+    "tag_confidence": 0.95
+   }
+  },
+  {
+   "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q01_P03",
+   "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q01",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1RB0_2020_NOVEMBER_3G",
+   "subject_id": "EDX_GCSE_RS_1RB0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Religious Studies B",
+   "spec_code": "1RB0",
+   "qualification_code": "1RB0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Humanities (Essay)",
+   "year": 2020,
+   "series": "November",
+   "component": "3G",
+   "question_number": "1",
+   "part_label": "1(c)",
+   "marks": 20,
+   "estimated_minutes": 21,
+   "difficulty": "hard",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1RB0_3G_Q1"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "(c) Explain two Sikh beliefs about life after death. In your answer you must refer to a source of wisdom and authority. (5)",
+   "include_in_custom_pool": false,
+   "extended_response": true,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxrsb/EDX_1RB0_2020_NOVEMBER_3G/Q01_P03_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=3"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=3",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_que_20201114.pdf#page=3",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/religious-studies-b/2016/exam-materials/1RB0_3G_msc_20210211.pdf#page=5",
+    "question_source_sha256": "914a55f4ff94a211009cc06076a9fef0c07a6552490e9f7438b441496ce4be4a",
+    "scheme_source_sha256": "0b8157a1f8ef33e67f6dd613fcad075626c98d5be5f77dfce86d3af78f1cafe0",
+    "printed_tariffs": [
+     20
+    ],
+    "original_parts": [
+     "1(c)"
+    ],
+    "source_regions": [
+     {
+      "page": 3,
+      "bbox": [
+       0.04,
+       0.069323,
+       0.96,
+       0.138192
+      ]
+     },
+     {
+      "page": 4,
+      "bbox": [
+       0.04,
+       0.069323,
+       0.96,
+       0.245051
+      ]
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 5,
+      "bbox": [
+       0.04,
+       0.129943,
+       0.96,
+       0.702468
+      ]
+     },
+     {
+      "page": 6,
+      "bbox": [
+       0.04,
+       0.091458,
+       0.96,
+       0.87262
+      ]
+     },
+     {
+      "page": 7,
+      "bbox": [
+       0.04,
+       0.091458,
+       0.96,
+       0.723525
+      ]
+     },
+     {
+      "page": 8,
+      "bbox": [
+       0.04,
+       0.090852,
+       0.96,
+       0.460347
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "paper section (question number)",
+    "tag_confidence": 0.95
+   },
+   "historical_only": true
+  },
+  {
    "question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04_P12",
    "parent_question_id": "EDX_1RB0_2020_NOVEMBER_3G_Q04",
    "source_type": "real_past_paper",
@@ -1335,7 +1779,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Question 4: Equality 4 (a) Outline three Sikh teachings about racial discrimination. (3) (b) Explain two reasons why Sikhs may support human rights. (4) (c) Explain two Sikh teachings about social justice. In your answer you must refer to a",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -1440,7 +1884,8 @@
     "tag_review": "model_inferred",
     "tag_basis": "paper section (question number)",
     "tag_confidence": 0.95
-   }
+   },
+   "historical_only": true
   }
  ],
  "build_signature": "aa02fb2144adca447b4b6d61f2a589bfe31cd404e9ae4ef65a96a679d5a26613"

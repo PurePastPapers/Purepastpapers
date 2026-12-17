@@ -330,6 +330,9 @@ def build_paper(sid, cfg, row, cache, write):
         sys.path.insert(0, str(REPO))
     from tools.boards.common import printed_context
     printed_context.apply(pid, questions)
+    if code in ('1RA0', '1RB0'):
+        from tools.boards.edexcel import gcse_rs
+        gcse_rs.apply(pk, questions, assets, qp, ms)
     paper.update(question_source_sha256=qhash, scheme_source_sha256=mhash)
     return paper, {'paper': pk, 'questions': questions, 'assets': assets}, 'ok' + (f' (whole questions {merged})' if merged else '')
 
