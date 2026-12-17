@@ -493,3 +493,16 @@ test('A direction to use a formula on page 2 supplies that sitting’s trigonome
     if (paper === '2022_JANUARY_01R') assert.ok(q.provenance.context_regions.some(r => r.page === 28));
   }
 });
+
+test('International Maths references the result the student calculated and keeps the neighbouring independent question separate', () => {
+  for (const [paper,no,i] of [
+    ['2018_JUNE_1F','16',5], ['2018_JUNE_1H','03',5], ['2018_JUNE_1FR','07',2],
+    ['2021_JANUARY_2F','02',2], ['2023_JUNE_1F','03',2], ['2025_JUNE_2F','02',2], ['2018_JUNE_2H','14',3],
+  ]) {
+    const q = internationalPart(paper,'Q' + no + '_U0' + i);
+    const prior = internationalPart(paper,'Q' + no + '_U0' + (i - 1));
+    assert.deepEqual(q.depends_on_question_ids,[prior.question_id],q.question_id);
+  }
+  assert.equal(internationalPart('2022_JANUARY_2H','Q21_U02').depends_on_question_ids?.length ?? 0,0);
+  assert.equal(internationalPart('2018_JUNE_1H','Q11_U02').depends_on_question_ids?.length ?? 0,0);
+});

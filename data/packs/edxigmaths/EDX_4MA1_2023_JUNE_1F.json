@@ -1216,9 +1216,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The bar chart uses the student’s completed frequency table from (a).",
+        "part_display_review_source": "eb43ba76ec7af026a8f09f03bfb0db3528a809404320b5ae4f8b29debe5c8145"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4MA1_2023_JUNE_1F_Q03_U01"
+      ]
     },
     {
       "question_id": "EDX_4MA1_2023_JUNE_1F_Q04_U01",

@@ -2386,13 +2386,12 @@
               0.041997,
               0.340825,
               0.958003,
-              0.91351
+              0.915885
             ]
           }
         ],
-        "context_includes_stem_image": "Q14_stem.webp",
         "context_reasons": [
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2414,9 +2413,27 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.041997,
+              0.340825,
+              0.958003,
+              0.915885
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4MA1_2018_JUNE_2H_Q14_U02",
+        "part_display_review": "The estimates use the curve drawn in (b) and a new straight line on that grid.",
+        "part_display_review_source": "b0845778da341dfcbf25d8834836e8cf3d6e6073b5405afb8887fa1c39262634"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4MA1_2018_JUNE_2H_Q14_U02"
+      ]
     },
     {
       "question_id": "EDX_4MA1_2018_JUNE_2H_Q15_U01",

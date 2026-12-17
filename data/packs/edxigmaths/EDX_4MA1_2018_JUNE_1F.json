@@ -4423,9 +4423,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The instruction “Hence, solve” requires the previous factorisation.",
+        "part_display_review_source": "415e136a2edde7331954f489a429107444c4c6b0b8961fdd56dcd4027f936d4e"
       },
-      "part_label": "(d)(ii)"
+      "part_label": "(d)(ii)",
+      "depends_on_question_ids": [
+        "EDX_4MA1_2018_JUNE_1F_Q16_U04"
+      ]
     },
     {
       "question_id": "EDX_4MA1_2018_JUNE_1F_Q17_U01",
