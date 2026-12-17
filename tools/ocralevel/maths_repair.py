@@ -30,6 +30,7 @@ warnings.filterwarnings('ignore')
 import pypdfium2 as pdfium
 
 from tools.boards.common.packs import write_pack
+from tools.boards.common import table_rows
 from tools.boards.ocr.science import asset_name, render
 from tools.boards.ocr.science_layout import digest
 from tools.ocralevel.build import layout_with_schemes
@@ -88,6 +89,12 @@ def scheme_repairs(spath, qs):
         complete[q['question_number']] = complete.get(q['question_number'], True) and own
     out = {}
     for q, lab in zip(qs, labels):
+        # Strict label rows alone exclude named appendix examples, notes
+        # and methods continued across page turns. Preserve reviewed spans.
+        pid, _, suffix = q['question_id'].rpartition('_Q')
+        reviewed = table_rows.review('ocr-alevel').get(pid, {}).get('units', {}).get('Q' + suffix, {})
+        if reviewed.get('s') == q['provenance']['scheme_regions']:
+            continue
         if not complete[q['question_number']]:
             continue
         L = norm(lab)

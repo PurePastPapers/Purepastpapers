@@ -1050,3 +1050,30 @@ test('AQA Level 2 Further Maths keeps both alternatives for 1(b) and excludes su
   assert.ok(covers(s('SAMPLE_02', '17_P24'), 11, .18, .39));
   assert.deepEqual(s('2023_JUNE_01', '02_P03').map(r => r.page), [6]);
 });
+
+test('OCR Maths A keeps the main method, alternatives and worked continuations', () => {
+  const scheme = suffix => part('ocrmatha', 'OCR_H240_' + suffix).scheme_regions;
+  const logs = scheme('2023_JUNE_03_Q01_W');
+  assert.ok(covers(logs, 9, .25, .89));
+  assert.ok(covers(logs, 10, .11, .56));
+  assert.ok(covers(scheme('2023_JUNE_02_Q10_W'), 23, .125, .85));
+  assert.ok(covers(scheme('2022_JUNE_02_Q13_b'), 26, .14, .82));
+  assert.ok(covers(scheme('2025_JUNE_02_Q08_W'), 20, .09, .82));
+});
+
+test('OCR appendices and MEI marking instructions follow their printed question references', () => {
+  const pages = key => part('ocrmatha', 'OCR_H240_2025_JUNE_01_Q' + key).scheme_regions.map(r => r.page);
+  assert.equal(pages('12_b').at(-1), 32);
+  for (const [key, p] of [['05_b_ii', 33], ['05_c', 34], ['11_b', 35]]) assert.equal(pages(key).at(-1), p);
+  const questions = paper('ocrmei', 'OCR_H640_2024_JUNE_03');
+  assert.equal(questions.length, 28);
+  for (const q of questions) {
+    const s = q.provenance.scheme_regions;
+    assert.ok(s[0].page < 28 && s.at(-1).page >= 28 && s.at(-1).page <= 32, q.question_id);
+  }
+  for (const key of ['a', 'b']) {
+    const scheme = part('ocrmei', 'OCR_H640_2019_JUNE_01_Q12_' + key).scheme_regions;
+    assert.ok(covers(scheme, 16, .13, .33));
+    assert.ok(scheme.some(z => z.page === 16 && z.bbox[1] > .34));
+  }
+});
