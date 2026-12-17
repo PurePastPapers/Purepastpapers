@@ -23,6 +23,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.boards.aqa.maths import LOST, extract_questions, extract_schemes, render  # noqa: E402
 from tools.boards.aqa.maths_archive import extract_archived_schemes  # noqa: E402
+from tools.boards.aqa import further_maths_prompts  # noqa: E402
 from tools.boards.aqa.further_maths_review import apply_review  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 
@@ -124,6 +125,7 @@ def build_paper(code, paper, qpath, mpath, qp, ms, subject):
                 record.update(part_label=u.part, scheme_part=u.part, parent_question_id=f'{pid}_Q{int(u.number):02}')
             questions.append(record)
             prior = u
+        further_maths_prompts.restore(pid, questions, assets, qdoc, mdoc)
     pack_paper = {k: v for k, v in paper.items() if k not in ('resources_only', 'catalogue_verified')}
     pack_paper.update(resources_only=False, question_ids=[q['question_id'] for q in questions],
                       question_source_sha256=qsha, scheme_source_sha256=msha)

@@ -1357,3 +1357,49 @@ test('Business retains the Boston Matrix, all four options, and both break-even 
     assert.ok(covers(p.source_regions, 6, .13, bottom));
   }
 });
+
+test('Archived A-level maths schemes include the printed solution below the last assessment row', () => {
+  const web = part('aqamaths', 'AQA_7357_2019_JUNE_01_Q07_U05').scheme_regions;
+  assert.ok(web.some(r => r.page === 11 && r.bbox[2] >= .93 && r.bbox[3] >= .9));
+  const discrete = ref => part('aqaalfmath', 'AQA_7367_' + ref).scheme_regions;
+  assert.ok(covers(discrete('2019_JUNE_3D_Q04_U01'), 7, .113, .27));
+  assert.ok(covers(discrete('2019_JUNE_3D_Q07_U03'), 12, .469, .81));
+  assert.ok(covers(discrete('2020_NOVEMBER_3D_Q07_U01'), 13, .136, .477));
+  assert.ok(covers(discrete('2023_JUNE_3D_Q07_U03'), 13, .094, .406));
+  const a = part('aqaalfmath', 'AQA_7367_2021_NOVEMBER_3M_Q07_U01');
+  const b = part('aqaalfmath', 'AQA_7367_2021_NOVEMBER_3M_Q07_U02');
+  assert.ok(covers(a.source_regions, 10, .66, .793));
+  assert.deepEqual(a.context_regions, b.context_regions);
+});
+
+test('Reviewed Further Maths prompts, diagrams and supplied results survive a rebuild', () => {
+  const records = read('tools/boards/aqa/further-maths-prompts.json');
+  for (const [pid, review] of Object.entries(records)) {
+    const rows = paper('aqaalfmath', pid);
+    const images = read('data/aqaalfmath-assets/' + pid + '.json').assets;
+    const url = item => 'assets/aqaalfmath/' + pid + '/' + item.name;
+    for (const [key, rule] of Object.entries(review.units)) {
+      const id = pid + '_' + key;
+      const q = rows.find(q => q.question_id === id);
+      const v = q.provenance;
+      assert.equal(v.question_source_sha256, review.qp, id);
+      assert.equal(v.scheme_source_sha256, review.ms, id);
+      assert.deepEqual(v.original_parts, [rule.label], id);
+      assert.equal(q.marks, rule.marks, id);
+      if (rule.after) assert.deepEqual(q.depends_on_question_ids, rule.after.map(k => pid + '_' + k), id);
+      if (rule.prompt) {
+        assert.deepEqual(v.source_regions, rule.prompt.areas, id);
+        assert.equal(q.content.question_image_url, url(rule.prompt), id);
+      }
+      if (rule.context) {
+        assert.deepEqual(v.context_regions, rule.context.flatMap(c => c.areas), id);
+        assert.deepEqual([q.context.stem_image_url, ...(q.context.intros || []).map(c => c.image_url)].filter(Boolean),
+          rule.context.map(url), id);
+        assert.deepEqual((q.context.intros || []).map(c => c.label), rule.context.map(c => c.label).filter(Boolean), id);
+      }
+      for (const item of [rule.prompt, ...(rule.context || [])].filter(Boolean)) {
+        assert.equal(images[item.name].sha256, item.sha256, id);
+      }
+    }
+  }
+});

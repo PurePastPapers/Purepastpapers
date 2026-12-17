@@ -140,6 +140,37 @@ def archive_entries(doc, expected):
     return starts, totals, awards, tables
 
 
+def include_solution_diagrams(doc, digest, expected, rows):
+    """Some archived solutions sit outside the text or even after the total."""
+    def edge(label, page, marks, *, top=None, bottom=None):
+        row = rows[label][-1]
+        if expected[label] != marks or row['page'] != page:
+            raise ValueError(f'{label}: recheck the diagram and mark row')
+        height = doc[page - 1].rect.height
+        if top is not None:
+            row['bbox'][1] = min(row['bbox'][1], round(top / height, 7))
+        if bottom is not None:
+            row['bbox'][3] = max(row['bbox'][3], round(bottom / height, 7))
+
+    if digest == 'f4944ae20299b9c5b9cc206674dac617da9d1b506704de919e103bd9f9982c3a':
+        # 7357 June 2019 Paper 1. The cobweb diagram is wider than the row.
+        if expected['7(d)(ii)'] != 2 or rows['7(d)(ii)'][-1]['page'] != 11:
+            raise ValueError('Check the cobweb solution')
+        rows['7(d)(ii)'].append(region(doc[10], (34, 401, 566, 767)))
+    elif digest == '1e72a715f0384c28d66f0db8da1fb1affdd35ae09800f1f3616cda1e6cb97934':
+        # 7367 June 2019 Discrete. Graph and labelled residual network.
+        edge('4(a)', 7, 1, top=78)
+        edge('7(b)(i)', 12, 2, bottom=694)
+    elif digest == 'fa0f34b58f73bd104c5905593f8fbb0bb27f61352bc19644f0d858a7f5163dce':
+        # November 2020. The feasible region starts the next page, above (b).
+        if expected['7(a)'] != 8 or rows['7(a)'][-1]['page'] != 12:
+            raise ValueError('Check the linear programming solution')
+        rows['7(a)'].append(region(doc[12], (42, 98, 565, 415)))
+    elif digest == 'e22d642a2beaaba0d9e7cb54d5d8e13ffa771ef111913de11281c4b2b6a746c9':
+        # June 2023. Scheduling chart above the subtotal.
+        edge('7(b)', 13, 3, top=71)
+
+
 def extract_archived_schemes(doc, units, *, source_sha256=None):
     """Reconcile exact unit marks with printed row totals or individual awards."""
     expected = {unit.label: unit.marks for unit in units}
@@ -238,4 +269,5 @@ def extract_archived_schemes(doc, units, *, source_sha256=None):
                 result[label].append(region(page, (max(28, x0), y0, min(page.rect.width - 25, x1), y1)))
     if result.keys() != expected.keys():
         raise ValueError(f'No crop for {expected.keys() - result.keys()}')
+    include_solution_diagrams(doc, source_sha256, expected, result)
     return dict(result)

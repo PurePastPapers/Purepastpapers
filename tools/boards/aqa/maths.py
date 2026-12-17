@@ -211,7 +211,14 @@ def extract_questions(doc):
             if tail:
                 tail_graphics = [box for box in images if box[1] > limit]
                 if tail_graphics or any(not ANSWER_RULE.fullmatch(line.text) for line in tail):
-                    bridge.append(make_band(doc, pi, left, right, [line.box for line in tail] + tail_graphics))
+                    band = make_band(doc, pi, left, right, [line.box for line in tail] + tail_graphics)
+                    # In 7367 Mechanics, the two reason fields complete (a).
+                    # They do not introduce (b) or replace the original diagram.
+                    if (not tail_graphics and re.fullmatch(r'Reason 1 _+ Reason 2 _+', ' '.join(
+                            line.text for line in tail)) and re.search(r'\btwo reasons\b', ' '.join(texts), re.I)):
+                        bands.append(band)
+                    else:
+                        bridge.append(band)
         if bands:
             segments.append(Segment(number, part, mark, bands, ' '.join(texts), bridge, found_mc))
     units = [s for s in segments if s.marks is not None]
@@ -361,9 +368,9 @@ def extract_schemes(doc, units):
     return dict(result)
 
 
-def render(doc, regions, *, zoom=1.55):
+def render(doc, regions, *, zoom=1.55, gap=9, align="left"):
     """Render losslessly with the PDF CropBox, the same geometry as text extraction."""
-    images = []
+    images, starts = [], []
     for band in regions:
         page = doc[band['page']-1]
         x0, y0, x1, y1 = band['bbox']
@@ -374,16 +381,23 @@ def render(doc, regions, *, zoom=1.55):
         if sum(histogram[:155]) < 14:
             raise ValueError(f'Inkless crop from page {band["page"]}: {band["bbox"]}')
         images.append(image)
+        starts.append(pix.x)
     if not images:
         raise ValueError('No crop regions')
     result = images[0]
     if len(images) > 1:
-        gap = 9
-        result = Image.new('RGB', (max(i.width for i in images), sum(i.height for i in images) +
-                                   gap * (len(images)-1)), 'white')
+        width = max(i.width for i in images)
+        offsets = {
+            'left': [0] * len(images),
+            'center': [(width - image.width) // 2 for image in images],
+            'page': [x - min(starts) for x in starts],
+        }[align]
+        width = max(x + i.width for x, i in zip(offsets, images))
+        height = sum(i.height for i in images) + gap * (len(images)-1)
+        result = Image.new('RGB', (width, height), 'white')
         y = 0
-        for image in images:
-            result.paste(image, (0, y))
+        for x, image in zip(offsets, images):
+            result.paste(image, (x, y))
             y += image.height + gap
     sink = BytesIO()
     result.save(sink, 'WEBP', lossless=True, method=4)
