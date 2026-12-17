@@ -185,3 +185,22 @@ test('Biology keeps the next answer out of the preceding scheme and includes it 
     }
   }
 });
+
+test('Physics answers do not show the next multiple-choice key or administrative instructions', () => {
+  const read = id => load('packs/physics/EDX_' + id + '.json').questions;
+  for (const [id, count] of [['8PH0_2016_JUNE_01', 8], ['9PH0_2022_JUNE_01', 10], ['8PH0_SAMPLE_01', 8], ['9PH0_SAMPLE_02', 10]]) {
+    const rows = read(id).slice(0, count);
+    for (const [i, q] of rows.entries()) {
+      assert.equal(q.marks, 1);
+      if (!i) continue;
+      const last = rows[i - 1].provenance.scheme_regions.at(-1);
+      const first = q.provenance.scheme_regions[0];
+      assert.ok(last.page < first.page || (last.page === first.page && last.bbox[3] <= first.bbox[1]), q.question_id);
+    }
+  }
+  const graph = read('8PH0_2016_JUNE_01')[2];
+  assert.ok(graph.provenance.scheme_regions[0].bbox[1] <= .315);
+  for (const [id, start] of [['9PH0_2021_OCTOBER_03', 6], ['9PH0_2022_JUNE_01', 6], ['9PH0_2022_JUNE_03', 6], ['9PH0_2023_JUNE_03', 7]]) {
+    assert.equal(read(id)[0].provenance.scheme_regions[0].page, start);
+  }
+});

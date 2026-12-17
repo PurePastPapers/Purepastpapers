@@ -3,6 +3,7 @@
 import argparse
 import base64
 import hashlib
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -32,6 +33,12 @@ def resolve_source(sources, paper, provenance, key, kind):
 
 
 def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_sources=False, slug='maths'):
+    if slug == 'physics':
+        # Physics coordinates refer to the CropBox, including the rotated SAM tables.
+        spec = importlib.util.spec_from_file_location('physics_render', ROOT / 'tools/physics/render.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        renderer_type = module.SourceRenderer
     reviewed = json.loads((root / f'data/imports/{slug}/part-display-overrides.json').read_text())
     by_paper = {}
     for qid, entry in reviewed.items():
@@ -56,7 +63,9 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
             scheme_renderer = None
             if any('scheme_regions' in entry or 'full_scheme_regions' in entry for entry in entries.values()):
                 scheme, scheme_offset = resolve_source(sources, paper, first, 'scheme', 'ms')
-                if scheme is None:
+                # The publisher's Physics collation has sideways pages. Its extracted
+                # component from prepare_samples.py is rotated and checksum-pinned.
+                if scheme is None or (slug == 'physics' and scheme_offset and '_SAMPLE_' in paper):
                     missing.append(paper)
                     continue
                 scheme_renderer = renderer_type(str(scheme))
@@ -234,7 +243,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', type=Path, required=True)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--slug', choices=('maths', 'fmaths', 'edxigfpm', 'edxigmaths', 'biology'), default='maths')
+    parser.add_argument('--slug', choices=('maths', 'fmaths', 'edxigfpm', 'edxigmaths', 'biology', 'physics'), default='maths')
     args = parser.parse_args()
     count, _ = apply_overrides(args.sources, SourceRenderer, args.root, require_sources=True, slug=args.slug)
-    print(f'Regenerated {count} reviewed Maths part displays')
+    print(f'Regenerated {count} reviewed part displays')
