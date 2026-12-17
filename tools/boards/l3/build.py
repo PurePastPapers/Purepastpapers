@@ -264,6 +264,11 @@ def build_paper(sid, cfg, cand, cache, subject, write):
     pk = dict(paper)
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions]})
     pk.pop('catalogue_verified', None)
+    if sid == 'BTEC_L3_APPSCI':
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        from tools.boards.common import table_rows
+        table_rows.apply('appsci', pid, questions, assets, qp, ms)
     return paper, {'paper': pk, 'questions': questions, 'assets': assets}, 'ok'
 
 

@@ -37,6 +37,11 @@ def apply(review, pid, questions, assets, qp, ms, render):
             raise ValueError(f'{uid}: source changed')
         if q['marks'] != spec['marks']:
             raise ValueError(f'{uid}: tariff changed')
+        # A fragment attached to the wrong part can also appear in the
+        # search snippet, or turn an opening "A" into a choice-only editor.
+        for key_name in ('preview_text', 'multiple_choice'):
+            if key_name in spec:
+                q[key_name] = spec[key_name]
         for role, source, field, region_key in (
             ('q', qp, 'question_image_url', 'source_regions' if 'source_regions' in pv else 'question_regions'),
             ('s', ms, 'mark_scheme_image_url', 'part_scheme_regions' if pv.get('part_scheme_regions') else 'scheme_regions'),

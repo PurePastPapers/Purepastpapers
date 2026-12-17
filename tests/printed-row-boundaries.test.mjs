@@ -40,6 +40,29 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('Applied Science instructions retain the printed equation, missing words, diagrams and rows', () => {
+  for (const [key, page, top, bottom] of [
+    ['2023_JANUARY_U1B_Q02_P06', 4, .408, .56],
+    ['2023_JANUARY_U1C_Q02_P07', 4, .48, .52],
+    ['2023_JANUARY_U1P_Q02_P05', 4, .15, .35],
+    ['2023_JUNE_U1P_Q01_P04', 3, .53, .742],
+    ['2018_JUNE_U5B_Q04_P16', 12, .595, .891],
+    ['2018_JUNE_U5C_Q05_P16', 9, .882, .9],
+    ['2022_JUNE_U5C_Q03_P18', 11, .58, .645],
+    ['2024_JUNE_U5P_Q03_P09', 5, .35, .507],
+  ]) assert.ok(covers(part('btecappsci', 'BTEC_APPSCI_' + key).question_regions, page, top, bottom), key);
+});
+
+test('The sentence about a longitudinal wave is a written response and belongs to (ii)', () => {
+  const [first, second] = paper('btecappsci', 'BTEC_APPSCI_2024_JANUARY_U1P');
+  assert.equal(first.multiple_choice, false);
+  assert.doesNotMatch(first.preview_text, /longitudinal wave passes/);
+  assert.match(second.preview_text, /longitudinal wave passes/);
+  assert.ok(covers(second.provenance.question_regions, 2, .408, .45));
+  const next = paper('edxpsych', 'EDX_1PS0_2020_NOVEMBER_02').find(q => q.part_label === '3(e)');
+  assert.match(next.preview_text, /^\(e\) Becca/);
+});
+
 for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
   test('Published geometry matches the edition and tariff in ' + file, () => {
     for (const [pid, spec] of Object.entries(read('tools/boards/common/' + file))) {
@@ -47,6 +70,8 @@ for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
       for (const [key, unit] of Object.entries(spec.units)) {
         const id = pid + '_' + key, q = questions.get(id), pv = q.provenance;
         assert.equal(q.marks, unit.marks, id);
+        if ('preview_text' in unit) assert.equal(q.preview_text, unit.preview_text, id);
+        if ('multiple_choice' in unit) assert.equal(q.multiple_choice, unit.multiple_choice, id);
         assert.equal(pv.question_source_sha256 || pv.question_paper_sha256, spec.qp, id);
         assert.equal(pv.scheme_source_sha256 || pv.mark_scheme_sha256, spec.ms, id);
         if (unit.q) assert.deepEqual(pv.source_regions || pv.question_regions, unit.q, id);
