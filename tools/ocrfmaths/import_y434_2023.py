@@ -53,6 +53,10 @@ def common(regions):
     return out
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
+# Stop before the unrelated, empty Q2(b) exemplar template after Q9(d).
+last = next(u for u in byq['9'] if u['part'] == '(d)')['scheme_regions'][-1]
+assert last['page'] == 15
+last['bbox'][3] = 348
 # Reviewed against the printed numerical methods questions and scheme.
 # Carry shared data introduced after earlier parts.
 for number,source_part,targets in [('1','(b)',['(c)','(d)']),('2','(c)',['(d)']),('6','(b)(i)',['(b)(ii)']),('7','(b)(i)',['(b)(ii)']),('8','(b)',['(c)','(d)','(e)']),('9','(c)',['(d)'])]:

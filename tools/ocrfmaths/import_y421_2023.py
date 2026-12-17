@@ -55,7 +55,10 @@ units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
 # Carry forward statements and diagrams introduced between printed parts.
 # Split omitted part labels and prevent later questions leaking into prior schemes.
-overrides={('3','(a)'):[(10,77,212)],('3','(b)'):[(10,212,390)],('4','(b)'):[(11,273,438)],('5','(b)'):[(12,193,429)],('6','(b)'):[(13,123,310)],('6','(c)'):[(13,310,382)],('9','(b)'):[(18,77,210)],('10','(b)'):[(19,365,529)],('10','(c)'):[(20,77,298)],('12','(a)(i)'):[(23,77,123)],('12','(a)(ii)'):[(23,123,487)],('12','(b)'):[(24,77,492)],('13','(b)'):[(25,177,273)],('13','(c)'):[(25,273,305)],('13','(d)'):[(25,305,455)],('13','(e)'):[(26,77,343)],('13','(f)'):[(27,77,219)]}
+overrides={('3','(a)'):[(10,77,212)],('3','(b)'):[(10,212,390)],('4','(b)'):[(11,273,438)],('5','(b)'):[(12,193,429)],('6','(b)'):[(13,123,310)],('6','(c)'):[(13,310,382)],('9','(b)'):[(18,77,210)],('10','(b)'):[(19,365,529)],('12','(a)(i)'):[(23,77,123)],('12','(a)(ii)'):[(23,123,487)],('12','(b)'):[(24,77,492)],('13','(b)'):[(25,177,273)],('13','(c)'):[(25,273,305)],('13','(d)'):[(25,305,455)],('13','(f)'):[(27,77,219)]}
+# The totals are followed by shaded alternative methods in the same tables.
+overrides[('10', '(c)')] = [(20, 77, 539)]
+overrides[('13', '(e)')] = [(26, 77, 478)]
 for u in units:
     key=(u['question'],u['part'])
     if key in overrides:u['scheme_regions']=[{'page':page,'bbox':[40,lo,800,hi]} for page,lo,hi in overrides[key]]

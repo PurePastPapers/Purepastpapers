@@ -53,6 +53,13 @@ def common(regions):
     return out
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
+# OCR gives examples of B1 (7a) and A1 (10c) at the back of the scheme.
+# The printed condition for the method mark is on the first page of 10c.
+for number, part, pages in [('7', '(a)', [(36, 63, 508)]),
+                           ('10', '(c)', [(37, 63, 529), (38, 62, 142)])]:
+    unit = next(u for u in byq[number] if u['part'] == part)
+    unit['scheme_regions'].extend({'page': n, 'bbox': [34, top, 808, end]}
+                                  for n, top, end in pages)
 # Q5(a) contains three-column vectors extending above and below its baseline.
 # Keep the full vector symbols with the question and remove the redundant sliver.
 byq['5'][0]['question_regions']=[region(2,555,615)]

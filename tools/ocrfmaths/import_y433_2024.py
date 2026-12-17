@@ -53,6 +53,9 @@ def common(regions):
     return out
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
+# Both methods printed after the final answer are headed 'Question 6c'.
+next(u for u in byq['6'] if u['part'] == '(c)')['scheme_regions'].append(
+    {'page': 19, 'bbox': [34, 54, 812, 492]})
 # Carry forward statements and diagrams introduced between printed parts.
 # Split nested references whose automatic anchors were missing, and remove
 # later answers incorrectly absorbed into the preceding part's crop.

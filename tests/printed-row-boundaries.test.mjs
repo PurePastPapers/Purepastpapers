@@ -1490,3 +1490,14 @@ test('Students marking one transformation or tally can leave the next task unans
   assert.ok(v('Q07_U01').part_scheme_regions.at(-1).bbox[3] < .34);
   assert.ok(v('Q07_U02').part_scheme_regions.at(-1).bbox[1] > .316);
 });
+
+test('OCR Further Maths includes shaded solutions and named appendix examples only for the addressed part', () => {
+  const rows = suffix => part('ocrfmaths', 'OCR_H645_' + suffix).part_scheme_regions;
+  assert.ok(covers(rows('2023_JUNE_Y421_Q10_U03'), 20, .56, .887));
+  assert.ok(covers(rows('2023_JUNE_Y421_Q13_U05'), 26, .62, .785));
+  assert.deepEqual(rows('2024_JUNE_Y420_Q07_U01').map(v => v.page), [16,36]);
+  assert.deepEqual(rows('2024_JUNE_Y420_Q10_U03').map(v => v.page), [20,37,38]);
+  assert.ok(covers(rows('2024_JUNE_Y421_Q04_U02'), 35, .13, .778));
+  assert.ok(covers(rows('2024_JUNE_Y433_Q06_U03'), 19, .109, .803));
+  assert.ok(rows('2023_JUNE_Y434_Q09_U04').at(-1).bbox[3] < .65);
+});

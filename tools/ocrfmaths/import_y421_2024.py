@@ -53,6 +53,9 @@ def common(regions):
     return out
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
+# The examples specify which answers earn the final two marks for 4(b).
+next(u for u in byq['4'] if u['part'] == '(b)')['scheme_regions'].append(
+    {'page': 35, 'bbox': [34, 63, 812, 476]})
 # Carry forward statements and diagrams introduced between printed parts.
 # Headerless continuation pages contain distinct later answers. Override
 # source bands rather than allowing the previous anchor to absorb them.
