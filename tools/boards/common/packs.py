@@ -11,8 +11,9 @@ from pathlib import Path
 from PIL import Image
 
 if __package__:
-    from . import official_awards, stimulus_review
+    from . import coverage_notes, official_awards, stimulus_review
 else:  # legacy board builders add this directory to sys.path
+    import coverage_notes
     import official_awards
     import stimulus_review
 
@@ -51,6 +52,7 @@ def write_pack(slug, paper, questions, assets, *, repo=ROOT):
         raise ValueError(f"{pid}: inconsistent unit")
     stimulus_review.apply(paper, questions)
     official_awards.apply(paper, questions)
+    coverage_notes.apply(paper, questions)
     pack = {"pack_id": pid.lower(), "papers": [{**paper, "question_ids": ids}], "questions": questions}
     prefix = f"assets/{slug}/{pid}/"
     references = set(re.findall(re.escape(prefix) + r"([A-Za-z0-9_]+\.webp)", json.dumps(pack)))

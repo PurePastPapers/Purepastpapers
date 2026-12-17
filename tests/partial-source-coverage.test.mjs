@@ -121,3 +121,24 @@ test('OCR Ancient History depth studies and Classical Civilisation essay pairs a
   assert.equal(restored,13);
   assert.equal(routes,47);
 });
+
+test('Partial papers explain credited figures, publisher removals and review holds at the right scope', () => {
+  const reviews = read('tools/boards/common/coverage-notes.json');
+  const index = read('data/packs/index.json').packs.filter(item=>item.enabled!==false);
+  for (const [pid,entry] of Object.entries(reviews)) {
+    const path = index.find(i=>i.file.endsWith('/'+pid+'.json')).file;
+    const {papers:[paper],questions} = read('data/packs/'+path);
+    assert.equal(paper.coverage_status,'partial');
+    assert.equal(paper.available_marks,entry.available);
+    assert.equal(paper.question_ids.length,entry.units);
+    assert.equal(paper.practice_coverage_note,entry.note,pid);
+    for (const {provenance:v} of questions) assert.equal(v.question_source_sha256 || v.question_paper_sha256,entry.qp);
+    assert.ok(String(paperCoverageDetails(paper)).includes(entry.note),pid);
+    assert.equal(canSitPaper(paper,{hasQuestions:true,hasPaperPdf:true}),false,pid);
+  }
+  assert.match(reviews.AQA_8464_2025_JUNE_B2H.note,/Q5.*Figure 5.*Q4\.1.*review/);
+  assert.match(reviews.AQA_7582_SAMPLE_02.note,/AQA removed Figure 2.*Q6/);
+  assert.match(reviews.AQA_7136_2022_JUNE_02.note,/Context 1.*80 marks/);
+  assert.match(reviews.OCR_H420_2025_JUNE_01.note,/OCR removed.*Q9/);
+  assert.match(reviews.OCR_H556_2018_JUNE_02.note,/Only Q1 and Q6/);
+});
