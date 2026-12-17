@@ -533,3 +533,31 @@ for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
     }
   });
 }
+
+test('GCSE Media provides the printed advertisement or cover without a scored prerequisite', () => {
+  const media = id => paper('aqagcsemedia', 'AQA_8572_' + id + '_01');
+  for (const [sitting, labels, page] of [
+    ['2022_JUNE', ['2'], 2], ['2024_JUNE', ['2'], 2],
+    ['2024_JUNE', ['5.2', '5.3', '5.4'], 10], ['2025_JUNE', ['3','4'], 6],
+    ['SAMPLE', ['4.2','4.3'], 7],
+  ]) {
+    for (const label of labels) {
+      const q = media(sitting).find(q => (q.part_label || q.question_number) === label);
+      assert.equal(q.provenance.context_regions[0].page, page, q.question_id);
+      assert.equal(q.context.figures[0].source, 'question_paper');
+      assert.ok(q.context.figures[0].official_url.endsWith('#page=' + page));
+      assert.ok(!q.depends_on_question_ids?.length);
+    }
+  }
+  const sample = media('SAMPLE');
+  for (const [label, marks, pages] of [
+    ['3', 8, [7,8]], ['4.1', 2, [9]], ['4.2', 6, [10,11]], ['4.3', 12, [12,13]],
+    ['8', 6, [17,18]], ['9', 20, [18,19,20]],
+  ]) {
+    const q = sample.find(q => (q.part_label || q.question_number) === label);
+    assert.equal(q.marks, marks);
+    assert.deepEqual(q.provenance.scheme_regions.map(r => r.page), pages);
+  }
+  assert.ok(sample.at(-2).provenance.scheme_regions.at(-1).bbox[3] <
+    sample.at(-1).provenance.scheme_regions[0].bbox[1]);
+});
