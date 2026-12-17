@@ -62,3 +62,26 @@ test('an omitted illustration does not suppress unrelated tasks or a supplied va
     }
   }
 });
+
+test('Media Studies keeps definitions and holds only tasks requiring a missing clip or picture', () => {
+  for (const sitting of ['2020_NOVEMBER','2021_NOVEMBER','2022_JUNE','2023_JUNE','2024_JUNE','SAMPLE']) {
+    const id = 'AQA_8572_' + sitting + '_02';
+    const {qs, pool, offered} = runReview(id);
+    const intro = [...qs.values()].filter(q => q.question_number === '1');
+    assert.ok(intro.length >= 3);
+    assert.ok(pool.has(intro[0].question_id) && offered.has(intro[0].question_id));
+    for (const q of intro.slice(1)) {
+      assert.match(q.context.required_stimulus_unavailable, /extract/);
+      assert.ok(!pool.has(q.question_id) && !offered.has(q.question_id));
+    }
+  }
+  for (const [id, end] of [
+    ['AQA_8572_2021_NOVEMBER_01','Q04_P04'], ['AQA_8572_SAMPLE_01','Q02_P02'],
+    ['AQA_7572_2022_JUNE_01','Q02'], ['AQA_7572_2023_JUNE_01','Q02'],
+  ]) {
+    const {qs,pool,offered} = runReview(id);
+    const uid = id + '_' + end;
+    assert.ok(qs.get(uid).context.required_stimulus_unavailable);
+    assert.ok(!pool.has(uid) && !offered.has(uid));
+  }
+});
