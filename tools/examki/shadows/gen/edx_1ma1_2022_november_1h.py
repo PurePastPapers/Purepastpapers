@@ -494,9 +494,9 @@ def q24a():
     return out
 def q24b():
     out = []
-    cases = (("a solid hemisphere and a solid cone", "a hemisphere of radius r and a cone with base radius r, slant height l and vertical height h", "Total surface area of hemisphere = 3πr²      Curved area of cone = πrl", "The total surface area of the hemisphere is equal to the total surface area of the cone.", "3πr² = πr² + πrl", 2),
-             ("a solid sphere and a solid cone", "a sphere of radius r and a cone with base radius r, slant height l and vertical height h", "Surface area of sphere = 4πr²      Curved area of cone = πrl", "The surface area of the sphere is equal to the curved surface area of the cone.", "4πr² = πrl", 4),
-             ("a solid sphere and a solid cone", "a sphere of radius r and a cone with base radius r, slant height l and vertical height h", "Surface area of sphere = 4πr²      Curved area of cone = πrl", "The total surface area of the cone is 3/2 times the surface area of the sphere.", "πr² + πrl = (3/2) × 4πr²", 5))
+    cases = (("a solid hemisphere and a solid cone", "a hemisphere of radius r and a cone with base radius r, slant height l and vertical height h", "Total surface area of hemisphere = 3πr²      Curved surface area of cone = πrl (the circular base has area πr²)", "The total surface area of the hemisphere (curved surface and flat face) is equal to the total surface area of the cone (curved surface and base).", "3πr² = πr² + πrl", 2),
+             ("a solid sphere and a solid cone", "a sphere of radius r and a cone with base radius r, slant height l and vertical height h", "Surface area of sphere = 4πr²      Curved surface area of cone = πrl (the circular base has area πr²)", "The surface area of the sphere is equal to the curved surface area of the cone (the base is not included).", "4πr² = πrl", 4),
+             ("a solid sphere and a solid cone", "a sphere of radius r and a cone with base radius r, slant height l and vertical height h", "Surface area of sphere = 4πr²      Curved surface area of cone = πrl (the circular base has area πr²)", "The total surface area of the cone (curved surface and base) is 3/2 times the surface area of the sphere.", "πr² + πrl = (3/2) × 4πr²", 5))
     for what, dg, forms, stmt, eq, L in cases:
         n = L*L - 1; assert n != 8 and not sp.sqrt(n).is_Integer; ans = f"1 : √{n}"
         simp = sp.sqrt(n); alt = [] if simp.is_Pow else [f"oe, eg 1 : {str(simp).replace('sqrt(', '√').replace(')', '').replace('*', '')}"]

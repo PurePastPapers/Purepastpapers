@@ -1647,7 +1647,7 @@
    {
     "variation": "new amount and rates",
     "command_word": null,
-    "question_text": "Ben invests £5200 for 2 years in a account paying compound interest.\nIn the first year, the rate of interest is 2%\nIn the second year, the rate of interest is 1.5%\n\nWork out the value of Ben's investment at the end of 2 years.\n\n(Total for Question 6 is 3 marks)",
+    "question_text": "Ben invests £5200 for 2 years in an account paying compound interest.\nIn the first year, the rate of interest is 2%\nIn the second year, the rate of interest is 1.5%\n\nWork out the value of Ben's investment at the end of 2 years.\n\n(Total for Question 6 is 3 marks)",
     "figures": [],
     "answer": "£5383.56",
     "mark_scheme": [
@@ -1687,11 +1687,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q06",
      "code_result": "£5383.56",
      "number_profile_match": true,
-     "blind_solve_answer": "£5383.56",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -3839,7 +3839,7 @@
    {
     "variation": "k decreases (answer changed)",
     "command_word": null,
-    "question_text": "The number of bacteria in a culture at the start of the year n is P_n\nThe number of bacteria in a culture at the start of year (n + 1) is P_(n+1), where P_(n+1) = kP_n\n\nGiven that k has a constant value of 1.18, the number of bacteria in a culture takes 5 years to double.\n\nThe value of k actually decreases year on year from its value of 1.18 in year 1\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
+    "question_text": "The number of bacteria in a culture at the start of the year n is P_n\nThe number of bacteria in a culture at the start of year (n + 1) is P_(n+1), where P_(n+1) = kP_n\n\nGiven that k has a constant value of 1.18, the number of bacteria in a culture takes 5 years to double (this was the answer to an earlier part of the question).\n\nThe value of k actually decreases year on year from its value of 1.18 in year 1\n\n(b) How does this affect the number of years, 5, that it takes for the number of bacteria in a culture to double?\n\n(1)",
     "figures": [],
     "answer": "It will take longer than 5 years to double (the answer increases)",
     "mark_scheme": [
@@ -3847,8 +3847,8 @@
       "mark": "C1",
       "criterion": "for explanation",
       "accept": [
-       "Acceptable examples: it will increase; the number of years will go up; we can't tell (as we don't know how much it is decreasing by); it will be an underestimate",
-       "Not acceptable examples: it will decrease; it will be an overestimate"
+       "Acceptable examples: it will increase; the number of years will go up; it will take longer than 5 years; the answer of 5 will be an underestimate",
+       "Not acceptable examples: it will decrease; it will be an overestimate; we can't tell; it will stay the same"
       ]
      }
     ],
@@ -3866,17 +3866,17 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q12b",
      "code_result": "It will take longer than 5 years to double (the answer increases)",
      "number_profile_match": true,
-     "blind_solve_answer": "It takes more than 5 years (longer) to double.",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "k decreases (answer changed)",
     "command_word": null,
-    "question_text": "The number of fish in a lake at the start of the year n is P_n\nThe number of fish in a lake at the start of year (n + 1) is P_(n+1), where P_(n+1) = kP_n\n\nGiven that k has a constant value of 1.09, the number of fish in a lake takes 9 years to double.\n\nThe value of k actually decreases year on year from its value of 1.09 in year 1\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
+    "question_text": "The number of fish in a lake at the start of the year n is P_n\nThe number of fish in a lake at the start of year (n + 1) is P_(n+1), where P_(n+1) = kP_n\n\nGiven that k has a constant value of 1.09, the number of fish in a lake takes 9 years to double (this was the answer to an earlier part of the question).\n\nThe value of k actually decreases year on year from its value of 1.09 in year 1\n\n(b) How does this affect the number of years, 9, that it takes for the number of fish in a lake to double?\n\n(1)",
     "figures": [],
     "answer": "It will take longer than 9 years to double (the answer increases)",
     "mark_scheme": [
@@ -3884,8 +3884,8 @@
       "mark": "C1",
       "criterion": "for explanation",
       "accept": [
-       "Acceptable examples: it will increase; the number of years will go up; we can't tell (as we don't know how much it is decreasing by); it will be an underestimate",
-       "Not acceptable examples: it will decrease; it will be an overestimate"
+       "Acceptable examples: it will increase; the number of years will go up; it will take longer than 9 years; the answer of 9 will be an underestimate",
+       "Not acceptable examples: it will decrease; it will be an overestimate; we can't tell; it will stay the same"
       ]
      }
     ],
@@ -3903,17 +3903,17 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q12b",
      "code_result": "It will take longer than 9 years to double (the answer increases)",
      "number_profile_match": true,
-     "blind_solve_answer": "It takes more than 9 years (longer) to double.",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "k decreases (answer changed)",
     "command_word": null,
-    "question_text": "The number of deer in a forest at the start of the year n is P_n\nThe number of deer in a forest at the start of year (n + 1) is P_(n+1), where P_(n+1) = kP_n\n\nGiven that k has a constant value of 1.07, the number of deer in a forest takes 11 years to double.\n\nThe value of k actually decreases year on year from its value of 1.07 in year 1\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
+    "question_text": "The number of deer in a forest at the start of the year n is P_n\nThe number of deer in a forest at the start of year (n + 1) is P_(n+1), where P_(n+1) = kP_n\n\nGiven that k has a constant value of 1.07, the number of deer in a forest takes 11 years to double (this was the answer to an earlier part of the question).\n\nThe value of k actually decreases year on year from its value of 1.07 in year 1\n\n(b) How does this affect the number of years, 11, that it takes for the number of deer in a forest to double?\n\n(1)",
     "figures": [],
     "answer": "It will take longer than 11 years to double (the answer increases)",
     "mark_scheme": [
@@ -3921,8 +3921,8 @@
       "mark": "C1",
       "criterion": "for explanation",
       "accept": [
-       "Acceptable examples: it will increase; the number of years will go up; we can't tell (as we don't know how much it is decreasing by); it will be an underestimate",
-       "Not acceptable examples: it will decrease; it will be an overestimate"
+       "Acceptable examples: it will increase; the number of years will go up; it will take longer than 11 years; the answer of 11 will be an underestimate",
+       "Not acceptable examples: it will decrease; it will be an overestimate; we can't tell; it will stay the same"
       ]
      }
     ],
@@ -3940,11 +3940,11 @@
      "code_file": "gen/edx_1ma1_2022_november_2h.py::q12b",
      "code_result": "It will take longer than 11 years to double (the answer increases)",
      "number_profile_match": true,
-     "blind_solve_answer": "It takes more than 11 years (longer) to double.",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4004,7 +4004,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 17.8 to 17.8",
+      "criterion": "for answer in the range 17.8 to 17.81",
       "accept": [
        "If a correct answer within the range is shown in working but incorrectly rounded award full marks"
       ]
@@ -4024,12 +4024,12 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q13_U01_S1",
     "marks": 2,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q13",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q13",
      "code_result": "17.8 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "17.8 cm",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -4062,7 +4062,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for answer in the range 20.1 to 20.12",
+      "criterion": "for answer in the range 20.1 to 20.13",
       "accept": [
        "If a correct answer within the range is shown in working but incorrectly rounded award full marks"
       ]
@@ -4082,12 +4082,12 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q13_U01_S2",
     "marks": 2,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q13",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q13",
      "code_result": "20.1 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "20.1 cm",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -4140,12 +4140,12 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q13_U01_S3",
     "marks": 2,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q13",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q13",
      "code_result": "16.3 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "16.3 cm",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -4181,7 +4181,7 @@
    {
     "variation": "new recurring decimal",
     "command_word": null,
-    "question_text": "Using algebra, prove that 1.048̇ can be written as 1 11/225\n(The digit 8 recurs, so 1.048̇ = 1.04888888...)\n\n(Total for Question 14 is 3 marks)",
+    "question_text": "Using algebra, prove that 1.048̇ can be written as 1 11/225\n(The digit 8 recurs, so 1.048̇ = 1.04888...)\n\n(Total for Question 14 is 3 marks)",
     "figures": [],
     "answer": "Shown: 1.048̇ = 1 11/225",
     "mark_scheme": [
@@ -4220,20 +4220,20 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q14_U01_S1",
     "marks": 3,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q14",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q14",
      "code_result": "Shown: 1.048̇ = 1 11/225",
      "number_profile_match": true,
-     "blind_solve_answer": "1 11/225 (proved)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new recurring decimal",
     "command_word": null,
-    "question_text": "Using algebra, prove that 2.157̇ can be written as 2 71/450\n(The digit 7 recurs, so 2.157̇ = 2.15777777...)\n\n(Total for Question 14 is 3 marks)",
+    "question_text": "Using algebra, prove that 2.157̇ can be written as 2 71/450\n(The digit 7 recurs, so 2.157̇ = 2.15777...)\n\n(Total for Question 14 is 3 marks)",
     "figures": [],
     "answer": "Shown: 2.157̇ = 2 71/450",
     "mark_scheme": [
@@ -4272,20 +4272,20 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q14_U01_S2",
     "marks": 3,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q14",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q14",
      "code_result": "Shown: 2.157̇ = 2 71/450",
      "number_profile_match": true,
-     "blind_solve_answer": "2 71/450 (proved)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new recurring decimal",
     "command_word": null,
-    "question_text": "Using algebra, prove that 3.074̇ can be written as 3 67/900\n(The digit 4 recurs, so 3.074̇ = 3.07444444...)\n\n(Total for Question 14 is 3 marks)",
+    "question_text": "Using algebra, prove that 3.074̇ can be written as 3 67/900\n(The digit 4 recurs, so 3.074̇ = 3.07444...)\n\n(Total for Question 14 is 3 marks)",
     "figures": [],
     "answer": "Shown: 3.074̇ = 3 67/900",
     "mark_scheme": [
@@ -4324,14 +4324,14 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q14_U01_S3",
     "marks": 3,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q14",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q14",
      "code_result": "Shown: 3.074̇ = 3 67/900",
      "number_profile_match": true,
-     "blind_solve_answer": "3 67/900 (proved)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4535,7 +4535,7 @@
    {
     "variation": "new context and numbers",
     "command_word": null,
-    "question_text": "Albie is studying the population of rabbits in a wood.\nOne day, he catches 61 rabbits and finds that 47 of these rabbits are marked with a tag.\nAlbie estimates that there are 52 rabbits in a wood.\n\n(b) Explain why Albie's estimate cannot be correct.\n\n(1)",
+    "question_text": "Albie is studying the population of rabbits in a wood.\nOne day, he catches 61 rabbits and finds that 47 of these rabbits are marked with a tag. (There can be no more tagged rabbits in the sample than the sample itself holds.)\nAlbie estimates that there are 52 rabbits in a wood.\n\n(b) Explain why Albie's estimate cannot be correct.\n\n(1)",
     "figures": [],
     "answer": "The estimate (52) is less than the number caught (61), so the population must be at least 61",
     "mark_scheme": [
@@ -4558,20 +4558,20 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q15_U02_S1",
     "marks": 1,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q15b",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q15b",
      "code_result": "The estimate (52) is less than the number caught (61), so the population must be at least 61",
      "number_profile_match": true,
-     "blind_solve_answer": "Cannot be correct: caught 61 rabbits but estimate says only 52 exist.",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context and numbers",
     "command_word": null,
-    "question_text": "Callum is studying the population of fish in a pond.\nOne day, he catches 70 fish and finds that 62 of these fish are marked with a tag.\nCallum estimates that there are 51 fish in a pond.\n\n(b) Explain why Callum's estimate cannot be correct.\n\n(1)",
+    "question_text": "Callum is studying the population of fish in a pond.\nOne day, he catches 70 fish and finds that 62 of these fish are marked with a tag. (There can be no more tagged fish in the sample than the sample itself holds.)\nCallum estimates that there are 51 fish in a pond.\n\n(b) Explain why Callum's estimate cannot be correct.\n\n(1)",
     "figures": [],
     "answer": "The estimate (51) is less than the number caught (70), so the population must be at least 70",
     "mark_scheme": [
@@ -4594,20 +4594,20 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q15_U02_S2",
     "marks": 1,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q15b",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q15b",
      "code_result": "The estimate (51) is less than the number caught (70), so the population must be at least 70",
      "number_profile_match": true,
-     "blind_solve_answer": "Cannot be correct: caught 70 fish but estimate says only 51 exist.",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "different reason (fewer than the number tagged)",
     "command_word": null,
-    "question_text": "Eve is studying the population of deer in a nature reserve.\nHe tags 60 deer and releases them. Later he catches 48 deer and finds that 36 of these deer are marked with a tag.\nEve estimates that there are 55 deer in a nature reserve.\n\n(b) Explain why Eve's estimate cannot be correct.\n\n(1)",
+    "question_text": "Eve is studying the population of deer in a nature reserve.\nHe tags 60 deer and releases them back into a nature reserve. Later he catches 48 deer and finds that 36 of these deer are marked with a tag.\nEve estimates that there are 55 deer in a nature reserve.\n\n(b) Explain why Eve's estimate cannot be correct.\n\n(1)",
     "figures": [],
     "answer": "The estimate (55) is less than the 60 deer already tagged, so the population must be more than 60",
     "mark_scheme": [
@@ -4630,14 +4630,14 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q15_U02_S3",
     "marks": 1,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q15b",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q15b",
      "code_result": "The estimate (55) is less than the 60 deer already tagged, so the population must be more than 60",
      "number_profile_match": true,
-     "blind_solve_answer": "Cannot be correct: at least 60 deer exist (60 tagged) but estimate is 55.",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -5985,7 +5985,7 @@
    {
     "variation": "new context (filling container)",
     "command_word": null,
-    "question_text": "The graph gives the volume, in litres, of water in a container t seconds after the water starts to fill the container.\nThe gradient of the graph at t = 12.5 has been found in part (a).\n\n(b) Describe fully what the gradient in part (a) represents.\n\n(1)",
+    "question_text": "The graph gives the volume, in litres, of water in a container t seconds after the water starts to fill the container.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (5, 2.6), (10, 6.5), (15, 11.6), (20, 18.0), (25, 25.6).\nThe gradient of the graph at t = 12.5 was estimated, using the tangent through (6, 2.2) and (24, 20.7), to be 1.03\n\n(b) Describe fully what the gradient of 1.03 at t = 12.5 represents.\n\n(1)",
     "figures": [],
     "answer": "The rate of change of volume of water in the container, in litres per second, at t = 12.5 seconds",
     "mark_scheme": [
@@ -6009,20 +6009,20 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q21_U02_S1",
     "marks": 1,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q21b",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q21b",
      "code_result": "The rate of change of volume of water in the container, in litres per second, at t = 12.5 seconds",
      "number_profile_match": true,
-     "blind_solve_answer": "Rate at which water is filling the container at t=12.5 s (litres per second)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context (cyclist)",
     "command_word": null,
-    "question_text": "The graph gives the distance, in metres, of a cyclist from a set of traffic lights t seconds after the cyclist sets off.\nThe gradient of the graph at t = 7.5 has been found in part (a).\n\n(b) Describe fully what the gradient in part (a) represents.\n\n(1)",
+    "question_text": "The graph gives the distance, in metres, of a cyclist from a set of traffic lights t seconds after the cyclist sets off.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 0.0), (2, 2.4), (4, 7.6), (6, 15.6), (8, 26.4), (10, 40.0), (12, 56.4), (14, 75.6).\nThe gradient of the graph at t = 7.5 was estimated, using the tangent through (4, 3.3) and (13, 55.1), to be 5.76\n\n(b) Describe fully what the gradient of 5.76 at t = 7.5 represents.\n\n(1)",
     "figures": [],
     "answer": "The speed of the cyclist, in metres per second, at t = 7.5 seconds",
     "mark_scheme": [
@@ -6046,20 +6046,20 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q21_U02_S2",
     "marks": 1,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q21b",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q21b",
      "code_result": "The speed of the cyclist, in metres per second, at t = 7.5 seconds",
      "number_profile_match": true,
-     "blind_solve_answer": "Speed of the cyclist at t=7.5 s (m/s)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new context (bacteria)",
     "command_word": null,
-    "question_text": "The graph gives the number of bacteria, in thousands, in a culture t hours after the culture is started.\nThe gradient of the graph at t = 2.5 has been found in part (a).\n\n(b) Describe fully what the gradient in part (a) represents.\n\n(1)",
+    "question_text": "The graph gives the number of bacteria, in thousands, in a culture t hours after the culture is started.\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points (0, 2.0), (1, 4.0), (2, 7.8), (3, 13.2), (4, 20.4), (5, 29.2), (6, 39.8).\nThe gradient of the graph at t = 2.5 was estimated, using the tangent through (1, 2.1) and (4, 18.5), to be 5.47\n\n(b) Describe fully what the gradient of 5.47 at t = 2.5 represents.\n\n(1)",
     "figures": [],
     "answer": "The rate of growth of the bacteria, in thousands per hour, at t = 2.5 hours",
     "mark_scheme": [
@@ -6083,14 +6083,14 @@
     "shadow_id": "EDX_1MA1_2022_NOVEMBER_2H_Q21_U02_S3",
     "marks": 1,
     "verification": {
-     "code_file": "gen/edx_1ma1_2022_november_2h_b.py::q21b",
+     "code_file": "gen/edx_1ma1_2022_november_2h.py::q21b",
      "code_result": "The rate of growth of the bacteria, in thousands per hour, at t = 2.5 hours",
      "number_profile_match": true,
-     "blind_solve_answer": "Rate of growth of bacteria at t=2.5 h (thousands per hour)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]

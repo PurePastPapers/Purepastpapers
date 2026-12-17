@@ -143,10 +143,10 @@ def q12info(P):
     na0 = p + q; nb0 = r - s; tn = F(p) + F(r, m)
     assert d.denominator != 1 and t1 > 0 and t2 < per < tn and nb0 > 0 and na0 > nb0 and (p, q, m, r) != (3, 4, 2, 8) and tn != 7
     return dict(d=d, t1=t1, t2=t2, na0=na0, nb0=nb0, tn=tn, s=s)
-def q12stem(P, intro=True):
+def q12stem(P, intro=True, period=True):
     p, q, m, r, per = P['p'], P['q'], P['m'], P['r'], P['per']
     NA = f"|t − {p}| + {q}"; NB = f"{r} − |{m}t − {P['p']*m}|"
-    return (f"The number of subscribers to {P['ctx']} is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = {NA}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = {NB}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = {p}) and the graph of N_B (an upside-down V with its highest point at t = {p}) over a {per}-year period, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n")
+    return (f"The number of subscribers to {P['ctx']} is being monitored.\n\nThe number of subscribers, N_A, in thousands, to company A is modelled by the equation\n\nN_A = {NA}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nThe number of subscribers, N_B, in thousands, to company B is modelled by the equation\n\nN_B = {NB}    t ≥ 0\n\nwhere t is the time in years since monitoring began.\n\nA sketch shows the graph of N_A (a V shape with its lowest point at t = {p}) and the graph of N_B (an upside-down V with its highest point at t = {p}) {f'over a {per}-year period' if period else 'for t ≥ 0'}, with N on the vertical axis and t on the horizontal axis. Use the equations of the models to answer the question.\n\n")
 def q12a():
     out = []
     for i, P in enumerate(Q12P):
@@ -162,9 +162,9 @@ def q12b():
     out = []
     for i, P in enumerate(Q12P):
         p = P['p']; q12info(P)
-        out.append(sh(("new numbers", "new context", "new context and numbers")[i], q12stem(P).replace("Use the equations of the models to answer the question.", "Use the equations of the models to answer the question.") + f"When t = T company A reduced its subscription prices and the number of subscribers increased.\n\n(b) Suggest a value for T, giving a reason for your answer.\n\n(2)",
+        out.append(sh(("new numbers", "new context", "new context and numbers")[i], q12stem(P).replace("Use the equations of the models to answer the question.", "Use the equations of the models to answer the question.") + f"At time t = T company A reduced its subscription prices. Before this time the number of subscribers to company A had been decreasing, and after it the number of subscribers increased.\n\n(b) Suggest a value for T, giving a reason for your answer.\n\n(2)",
           f"T = {p}; this is when company A had its lowest number of subscribers (after this N_A increases)",
-          ms(("B1", f"T = {p}", f"Accept any statement such as t > {p} or just after {p}; more than one value is B0 unless {p} is clearly intended"),
+          ms(("B1", f"T = {p}", f"T must be {p}; more than one value is B0"),
              ("B1", "Any acceptable reason, e.g. the point when company A had the lowest number of subscribers; it is the minimum or vertex; after this point N_A started to increase; the gradient becomes positive", "Not just 'the graph reflects at this point'")),
           [f"N_A = |t − {p}| + {P['q']} has its minimum where t − {p} = 0", f"So the number of subscribers starts to increase after t = {p}"],
           ["Choosing the value of t where the two graphs cross", "Choosing a value of T but giving no reason, or a reason that contradicts the value"], cw="Suggest"))
@@ -179,7 +179,7 @@ def q12c():
         # verify equations
         assert F(p + q - (r - m*p), 1 + m) == I['t1'] and F(r + m*p + p - q, 1 + m) == I['t2']
         ans = fset(I['t1'], I['t2'])
-        out.append(sh(("new numbers", "new context", "new context and numbers")[i], q12stem(P) + "(c) Find the range of values of t for which N_A > N_B, giving your answer in set notation.\n\n(5)", ans,
+        out.append(sh(("new numbers", "new context", "new context and numbers")[i], q12stem(P, period=False) + "(c) Find the range of values of t for which N_A > N_B, giving your answer in set notation.\n\n(5)", ans,
            ms(("B1", f"Forms a valid equation with the modulus signs removed, e.g. {left1} or {right1}", "Any equation or inequality sign"),
               ("M1", "Attempts to solve one valid equation to find t"),
               ("A1", f"One of t = {fs(I['t1'])} or t = {fs(I['t2'])} (equation or inequality sign allowed), seen or used in (c)"),

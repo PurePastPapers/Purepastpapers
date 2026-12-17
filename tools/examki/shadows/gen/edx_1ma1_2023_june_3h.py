@@ -46,13 +46,13 @@ U["Q01_U02"] = dict(type="algebra (multiplying powers)", method="Add the indices
 U["Q01_U03"] = dict(type="algebra (expanding a single bracket)", method="Multiply each term inside by the outside term.", profile={"coefficients": "positive integers", "answer": "two-term expression"}, gen=q01c, orig="4p³ + 12p²")
 
 # ---------------------------------------------------------------- Q02 percentage of people x cups x grams
-Q02P = (("Priya", 900, "tea", "a wedding", 2, F(29, 10), 64, 58), ("Mo", 600, "hot chocolate powder", "a school fair", 3, F(193, 10), 72, 65), ("Chen", 840, "coffee", "a conference", 2, F(97, 10), 55, 50))
+Q02P = (("Priya", 900, "tea", "a wedding", 2, F(29, 10), 64, 58), ("Mo", 600, "hot chocolate", "a school fair", 3, F(193, 10), 72, 65), ("Chen", 840, "coffee", "a conference", 2, F(97, 10), 55, 50))
 def q02vals(n, cups, g, p):
     people = F(n)*p/100; assert people.denominator == 1
     tot = people*cups*g; return people, tot
 def q02ctx(c):
     nm, n, item, ev, cups, g, pa, pb = c
-    return (f"{nm} wants to know how much {item} will be needed for {n} people at {ev}.\nEach person who drinks {item} will drink {cups} cups.\n{dec(g)} g of {item} is needed for each cup.\n{nm} assumes {pa}% of the people will drink {item}.")
+    return (f"{nm} wants to know how much {item} will be needed for {n} people at {ev}.\nEach person who drinks {item} will drink {cups} cups.\n{dec(g)} g of {item}{' powder' if item == 'hot chocolate' else ''} is needed for each cup.\n{nm} assumes {pa}% of the people will drink {item}.")
 def q02a():
     out = []
     for c in Q02P:
@@ -107,8 +107,8 @@ def q04():
         elif who == "machines": stem = f"It takes {t1} hours for {n1} identical machines to fill a large batch of bottles.\n\nHow many hours would it take {n2} of these machines to fill another batch of the same size?"
         else: stem = f"It takes {t1} hours for {n1} identical pumps to empty a reservoir.\n\nHow many hours would it take {n2} of these pumps to empty another reservoir of the same size?"
         out.append(sh("new context and numbers", f"{stem}\n\n(Total for Question 4 is 2 marks)", dec(t2),
-          ms(("P1", f"for a first step, eg {n1} × {t1} (= {n1*t1}) or {t1} ÷ {n2} (= {dec(F(t1, n2))}) or {n1} ÷ {n2} (= {dec(F(n1, n2))}) or {n2} ÷ {n1} (= {dec(F(n2, n1))})", "Could be done algebraically"), ("A1", "oe", f"{dec(F(n2*t1, n1))} as an answer scores no marks")),
-          [f"Total work = {n1} × {t1} = {n1*t1} pump-hours", f"Time for {n2} = {n1*t1} ÷ {n2} = {dec(t2)} hours"], [f"Using direct proportion, giving {dec(F(n2*t1, n1))} hours, which is less time with fewer {who} (examiner report)", "Not checking the answer is sensible (more time with fewer workers)"]))
+          ms(("P1", f"for a first step, eg {n1} × {t1} (= {n1*t1}) or {t1} ÷ {n2} (= {sfig(t1/n2)}) or {n1} ÷ {n2} (= {sfig(n1/n2)}) or {n2} ÷ {n1} (= {sfig(n2/n1)})", "Could be done algebraically"), ("A1", "oe", f"{sfig(n2*t1/n1)}... as an answer scores no marks")),
+          [f"Total work = {n1} × {t1} = {n1*t1} pump-hours", f"Time for {n2} = {n1*t1} ÷ {n2} = {dec(t2)} hours"], [f"Using direct proportion, giving {sfig(n2*t1/n1)}... hours, which is less time with fewer {who} (examiner report)", "Not checking the answer is sensible (more time with fewer workers)"]))
     return out
 U["Q04_U01"] = dict(type="proportion (inverse, real-life)", method="Total work is constant: multiply then divide by the new number.", profile={"givens": "integers", "answer": "x.5"}, gen=q04, orig="17.5")
 
@@ -185,10 +185,10 @@ U["Q07_U02"] = dict(type="graphs (estimate a root)", method="Read where the curv
 # ---------------------------------------------------------------- Q08 density, mass
 def q08():
     out = []
-    for obj, mat, d, v in (("A solid cuboid", "metal", 8, 65), ("A solid block", "aluminium", 11, 46), ("A solid cuboid", "brass", 7, 85)):
-        m = d*v; assert m != 648
-        out.append(sh("new density and volume", f"{obj} is made of {mat}.\nThe {mat} has a density of {d} g/cm³\nThe volume of the {'cuboid' if 'cuboid' in obj else 'block'} is {v} cm³\n\nWork out the mass of the {'cuboid' if 'cuboid' in obj else 'block'}.\n\n(Total for Question 8 is 2 marks)", f"{m} g",
-          ms(("M1", f"for substitution into the density formula, eg {d} × {v} or {d} = m/{v}"), ("A1", "cao")), ["Mass = density × volume", f"{d} × {v} = {m}"], [f"Dividing {v} by {d}, or {d} by {v} (examiner report)", "Giving the answer in the wrong units"], cw="Work out"))
+    for obj, mat, d, v in (("A solid cuboid", "metal", F(8), 65), ("A solid block", "aluminium", F("2.7"), 40), ("A solid cuboid", "brass", F("8.5"), 60)):
+        m = d*v; assert m != 648 and m.denominator == 1; ds, ms_ = dec(d), str(int(m))
+        out.append(sh("new density and volume", f"{obj} is made of {mat}.\nThe {mat} has a density of {ds} g/cm³\nThe volume of the {'cuboid' if 'cuboid' in obj else 'block'} is {v} cm³\n\nWork out the mass of the {'cuboid' if 'cuboid' in obj else 'block'}.\n\n(Total for Question 8 is 2 marks)", f"{ms_} g",
+          ms(("M1", f"for substitution into the density formula, eg {ds} × {v} or {ds} = m/{v}"), ("A1", "cao")), ["Mass = density × volume", f"{ds} × {v} = {ms_}"], [f"Dividing {v} by {ds}, or {ds} by {v} (examiner report)", "Giving the answer in the wrong units"], cw="Work out"))
     return out
 U["Q08_U01"] = dict(type="ratio and proportion (density, mass)", method="Mass = density × volume.", profile={"answer": "integer"}, gen=q08, orig="648 g")
 
@@ -237,22 +237,22 @@ def q11a():
           ["Read each of the five values from the table", f"Draw a box from the lower quartile ({A[1]}) to the upper quartile ({A[3]}) with a line at the median ({A[2]})", f"Join whiskers to the {mn.split()[0]} ({A[0]}) and the greatest ({A[4]}) values"], ["Misreading the scale of the axis, so only one value is plotted correctly (examiner report)", "Drawing the median line at the middle of the box instead of at the median value", "Drawing the whiskers to the quartiles"], cw="Draw",
           figures=[{"type": "box_plot", "label": n1, "axis": {"label": lab, "min": lo, "max": hi}, "min": A[0], "lq": A[1], "median": A[2], "uq": A[3], "max": A[4], "status": "to be drawn by the student"}]))
     return out
-ADJ = {"time": ("longer", "shorter"), "length": ("longer", "shorter"), "height": ("taller", "shorter")}
+ADJ = {"time": ("generally take longer", "generally take less time"), "length": ("are generally longer", "are generally shorter"), "height": ("are generally taller", "are generally shorter")}
 def q11b():
     out = []
     for c in Q11P:
         d, d2, n1, n2, lab, u, w, lo, hi, A, B, mn, mx = c
         medA, medB = A[2], B[2]; iqA, iqB = A[3] - A[1], B[3] - B[1]; rA, rB = A[4] - A[0], B[4] - B[0]
         assert medA != medB and rA != rB
-        hi_w, lo_w = ADJ[w]
-        cmpm = f"the median {w} of the {n1} ({medA} {u}) is {'greater' if medA > medB else 'lower'} than the median {w} of the {n2} ({medB} {u}), so the {n1} are generally {hi_w if medA > medB else lo_w}"
-        cmps = f"the interquartile range of the {n1} ({iqA} {u}) is {'the same as' if iqA == iqB else ('greater than' if iqA > iqB else 'smaller than')} the interquartile range of the {n2} ({iqB} {u})"
-        cmpr = f"the range of the {n2} ({rB} {u}) is {'greater' if rB > rA else 'smaller'} than the range of the {n1} ({rA} {u})"
-        txt = f"{q11tab(c)}\n\n[A box plot has been drawn for the {n1} from the information in the table.]\n\nThe box plot below shows the distribution of {d2}.\n\n[The {n2} box plot is drawn on the same axis, {lab}, from {lo} to {hi}. It has left whisker end {B[0]}, left side of the box {B[1]}, median line {B[2]}, right side of the box {B[3]} and right whisker end {B[4]} {u}.]\n\n"
+        hi_w, lo_w = ADJ[w]; s1 = f"the plants in {n1}" if w == "height" else f"the {n1.lower()}"; s2 = f"the plants in {n2}" if w == "height" else f"the {n2.lower()}"
+        cmpm = f"the median {w} of {s1} ({medA} {u}) is {'greater' if medA > medB else 'lower'} than the median {w} of {s2} ({medB} {u}), so {s1} {hi_w if medA > medB else lo_w}"
+        cmps = f"the interquartile range of {s1} ({iqA:g} {u}) is {'the same as' if iqA == iqB else ('greater than' if iqA > iqB else 'smaller than')} the interquartile range of {s2} ({iqB:g} {u})"
+        cmpr = f"the range of {s2} ({rB:g} {u}) is {'greater' if rB > rA else 'smaller'} than the range of {s1} ({rA:g} {u})"
+        txt = f"{q11tab(c)}\n\n[A box plot has been drawn for {s1} from the information in the table.]\n\nThe box plot below shows the distribution of {d2}.\n\n[The {n2} box plot is drawn on the same axis, {lab}, from {lo} to {hi}. It has left whisker end {B[0]}, left side of the box {B[1]}, median line {B[2]}, right side of the box {B[3]} and right whisker end {B[4]} {u}.]\n\n"
         out.append(sh("new data", f"{txt}(b) Compare the distribution of {d} with the distribution of {d2}.\n\n(2)", f"{cmpm[0].upper() + cmpm[1:]}; {cmps}; {cmpr}",
-          ms(("C1", "(ft) for a correct comparison of medians, in context", f"eg the median {w} for the {n1} is {'greater' if medA > medB else 'lower'} than the median {w} for the {n2}, or the {n1} are generally {hi_w if medA > medB else lo_w}"),
-             ("C1", "(ft) for a correct comparison of a measure of spread, in context", f"eg the interquartile range of the {n1} ({iqA}) compared with the {n2} ({iqB}), or the range of the {n1} ({rA}) compared with the {n2} ({rB})", "Comparisons for this mark can relate to the range or the IQR", "Simply quoting values for the median and range or IQR is insufficient: they must be compared. For 2 marks, at least one comparison must be in context. Figures need not be seen but if given they must be correct")),
-          [f"Medians: {medA} and {medB}", f"IQRs: {iqA} and {iqB}", f"Ranges: {rA} and {rB}", "Compare each measure in words and in context"], ["Comparing only the greatest values or the least values (examiner report)", "Quoting values without comparing them (examiner report)", "Not referring to the context, so limiting the answer to one mark (examiner report)", "Using wrong figures in the comparison"], cw="Compare",
+          ms(("C1", "(ft) for a correct comparison of medians, in context", f"eg the median {w} for {s1} is {'greater' if medA > medB else 'lower'} than the median {w} for {s2}, or {s1} {hi_w if medA > medB else lo_w}"),
+             ("C1", "(ft) for a correct comparison of a measure of spread, in context", f"eg the interquartile range of {s1} ({iqA:g}) compared with the {n2} ({iqB:g}), or the range of {s1} ({rA:g}) compared with the {n2} ({rB:g})", "Comparisons for this mark can relate to the range or the IQR", "Simply quoting values for the median and range or IQR is insufficient: they must be compared. For 2 marks, at least one comparison must be in context. Figures need not be seen but if given they must be correct")),
+          [f"Medians: {medA} and {medB}", f"IQRs: {iqA:g} and {iqB:g}", f"Ranges: {rA:g} and {rB:g}", "Compare each measure in words and in context"], ["Comparing only the greatest values or the least values (examiner report)", "Quoting values without comparing them (examiner report)", "Not referring to the context, so limiting the answer to one mark (examiner report)", "Using wrong figures in the comparison"], cw="Compare",
           figures=[{"type": "box_plot", "label": n1, "min": A[0], "lq": A[1], "median": A[2], "uq": A[3], "max": A[4]}, {"type": "box_plot", "label": n2, "min": B[0], "lq": B[1], "median": B[2], "uq": B[3], "max": B[4]}]))
     return out
 U["Q11_U01"] = dict(type="statistics (drawing a box plot)", method="Plot min, LQ, median, UQ, max; draw box and whiskers.", profile={"givens": "five integers, median off-centre"}, gen=q11a, orig="box plot 169, 174, 177, 180, 186")
@@ -261,7 +261,7 @@ U["Q11_U02"] = dict(type="statistics (comparing box plots)", method="Compare a m
 # ---------------------------------------------------------------- Q12 expand three brackets
 def q12():
     out = []
-    for r in ((2, -4, 6), (-1, 3, -5), (4, -2, -7)):
+    for r in ((2, -4, 6), (3, -4, 2), (4, -2, -7)):
         x = sp.Symbol("x"); e = sp.expand((x - r[0])*(x - r[1])*(x - r[2])); c = [int(e.coeff(x, k)) for k in (3, 2, 1, 0)]
         assert c[1:] != [-3, -13, 15] and all(v != 0 for v in c) and c[0] == 1 and any(v < 0 for v in c[1:]) and any(v > 0 for v in c[1:])
         def br(v): return f"(x {'−' if v > 0 else '+'} {abs(v)})"
@@ -282,11 +282,12 @@ def q13():
     out.append(sh("oblong numbers: sum is twice a square", "An expression for the nth term of the sequence of oblong numbers is n(n + 1)\n\nProve that the sum of any two consecutive oblong numbers is twice a square number.\n\n(Total for Question 13 is 3 marks)", "n(n + 1) + (n + 1)(n + 2) = (n + 1)(2n + 2) = 2(n + 1)², which is twice a square number",
       ms(("M1", "for giving a general term for a consecutive oblong number, eg (n + 1)(n + 2) or (n − 1)n"), ("M1", "for n(n + 1) + (n + 1)(n + 2) or (n − 1)n + n(n + 1) oe"), ("C1", "for completing the proof to show twice a square number, eg 2(n + 1)² or 2n²")),
       ["The next oblong number is (n + 1)(n + 2)", "Add: n(n + 1) + (n + 1)(n + 2) = (n + 1)(2n + 2)", "= 2(n + 1)², twice a square number"], ["Substituting values for n, which is not a proof (examiner report)", "Writing the next term as n + 1(n + 2) with missing brackets (examiner report)", "Expanding to 2n² + 4n + 2 but not factorising it"], cw="Prove"))
-    # S2: 8 x triangular + 1
-    e = sp.expand(8*n*(n + 1)/2 + 1); assert sp.simplify(e - (2*n + 1)**2) == 0
-    out.append(sh("triangular numbers: 8T + 1 is a square", "An expression for the nth term of the sequence of triangular numbers is n(n + 1)/2\n\nProve that 8 times any triangular number, plus 1, is a square number.\n\n(Total for Question 13 is 3 marks)", "8 × n(n + 1)/2 + 1 = 4n(n + 1) + 1 = 4n² + 4n + 1 = (2n + 1)², which is a square number",
-      ms(("M1", "for multiplying a general triangular number by 8, eg 8 × n(n + 1)/2 or 4n(n + 1)"), ("M1", "for adding 1 and expanding, eg 4n² + 4n + 1"), ("C1", "for completing the proof to show a square number, eg (2n + 1)²")),
-      ["8 × n(n + 1)/2 = 4n(n + 1)", "Add 1: 4n² + 4n + 1", "Factorise: (2n + 1)²"], ["Substituting values for n, which is not a proof (examiner report)", "Writing the nth triangular number as n(n + 1) without the ÷ 2", "Expanding to 4n² + 4n + 1 but not factorising it (examiner report)"], cw="Prove"))
+    # S2: difference of squares of consecutive triangular numbers
+    T = lambda m: m*(m + 1)/2
+    e = sp.expand(T(n + 1)**2 - T(n)**2); assert sp.simplify(e - (n + 1)**3) == 0
+    out.append(sh("triangular numbers: difference of squares is a cube", "An expression for the nth term of the sequence of triangular numbers is n(n + 1)/2\n\nProve that the difference between the squares of any two consecutive triangular numbers is a cube number.\n\n(Total for Question 13 is 3 marks)", "[(n + 1)(n + 2)/2]² − [n(n + 1)/2]² = (n + 1)²[(n + 2)² − n²]/4 = (n + 1)²(4n + 4)/4 = (n + 1)³, which is a cube number",
+      ms(("M1", "for giving a general term for a consecutive triangular number, eg (n + 1)(n + 2)/2 or (n − 1)n/2"), ("M1", "for [(n + 1)(n + 2)/2]² − [n(n + 1)/2]² oe, or a method to factorise as a difference of two squares"), ("C1", "for completing the proof to show a cube number, eg (n + 1)³")),
+      ["The next triangular number is (n + 1)(n + 2)/2", "Difference of squares: [(n + 1)(n + 2)/2]² − [n(n + 1)/2]² = (n + 1)²[(n + 2)² − n²]/4", "(n + 2)² − n² = 4n + 4, so the result is (n + 1)²(4n + 4)/4 = (n + 1)³"], ["Substituting values for n, which is not a proof (examiner report)", "Writing the next term as n + 1(n + 2)/2 with missing brackets (examiner report)", "Squaring only the numerator, or expanding (n + 2)² − n² incorrectly"], cw="Prove"))
     # S3: even numbers, sum of squares
     e = sp.expand((2*n)**2 + (2*n + 2)**2); assert sp.simplify(e - (8*n*(n + 1) + 4)) == 0
     out.append(sh("even numbers: sum of squares", "An expression for the nth even number is 2n\n\nProve that the sum of the squares of any two consecutive even numbers is 4 more than a multiple of 8.\n\n(Total for Question 13 is 3 marks)", "(2n)² + (2n + 2)² = 4n² + 4n² + 8n + 4 = 8n² + 8n + 4 = 8n(n + 1) + 4, which is 4 more than a multiple of 8",
@@ -359,9 +360,11 @@ def q17a():
         d0 = f(t0); gr = g(t0); tx = t0 - d0/gr; lo, hi = 0.92*gr, 1.08*gr
         assert f(4) < 100 and 3.4 < gr and gr != 18 and tx > 0
         fmt = (lambda v: f"{v:.1f}") if gr < 10 else (lambda v: f"{v:.0f}")
-        out.append(sh("new curve and time", f"Here is a graph of the {what}.\n\n{q17tab(c)}\n\n(a) Find an estimate of the gradient of the graph at time {t0:g} {tu}.\nYou must show how you get your answer.\n\n(3)", f"About {fmt(gr)} {rate}",
-          ms(("M1", f"for a tangent drawn at {xlab.split(' (')[0].lower()} = {t0:g}", "The tangent must be seen to award any marks"), ("M1", f"(dep M1) for a complete method to find the gradient from the tangent, eg ({d0:.1f} − 0) ÷ ({t0:g} − {tx:.1f}) (= {d0/(t0 - tx):.1f})"), ("A1", f"for an answer in the range {fmt(lo)} to {fmt(hi)}, or ft an acceptable tangent", "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working")),
-          [f"Draw a tangent to the curve at {t0:g} {tu}", f"Choose two points on the tangent, eg ({tx:.1f}, 0) and ({t0:g}, {d0:.1f})", f"Gradient = change up ÷ change across = {fmt(gr)}"], ["Not drawing a tangent at the given time (examiner report)", "Rounding values too early, thinking \"estimate\" means round (examiner report)", "Not using the scales on the axes correctly (examiner report)", "Using change across ÷ change up (examiner report)", "Using a chord between two points on the curve with no tangent"], cw="Find",
+        ta, tb = t0 - 0.5, t0 + 0.5; ya, yb = round(f(ta), 1), round(f(tb), 1); ch = (yb - ya)/(tb - ta)
+        assert lo <= ch <= hi and ya < yb
+        out.append(sh("new curve and time", f"Here is a graph of the {what}.\n\n{q17tab(c)}\n\n(a) Find an estimate of the gradient of the graph at time {t0:g} {tu}.\nYou must show how you get your answer, for example by using values from the table.\n\n(3)", f"About {fmt(gr)} {rate}",
+          ms(("M1", f"for a method to estimate the tangent at {xlab.split(' (')[0].lower()} = {t0:g}, eg a tangent through two stated points such as ({tx:.1f}, 0) and ({t0:g}, {d0:.1f}), or two table values either side of {t0:g}, eg ({ta:g}, {ya:.1f}) and ({tb:g}, {yb:.1f})", "A tangent drawn on a copy of the graph is also acceptable; a drawing is not required if the points used are stated"), ("M1", f"(dep M1) for a complete method to find the gradient, eg ({d0:.1f} − 0) ÷ ({t0:g} − {tx:.1f}) (= {d0/(t0 - tx):.1f}) or ({yb:.1f} − {ya:.1f}) ÷ ({tb:g} − {ta:g}) (= {fmt(ch)})"), ("A1", f"for an answer in the range {fmt(lo)} to {fmt(hi)}, or ft an acceptable method", "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working")),
+          [f"Estimate the tangent at {t0:g} {tu}, eg using the table values either side: ({ta:g}, {ya:.1f}) and ({tb:g}, {yb:.1f})", f"Gradient = change up ÷ change across = ({yb:.1f} − {ya:.1f}) ÷ ({tb:g} − {ta:g}) = {fmt(ch)}, so about {fmt(gr)}", "Check the answer is sensible: the graph gets steeper"], ["Not drawing a tangent at the given time (examiner report)", "Rounding values too early, thinking \"estimate\" means round (examiner report)", "Not using the scales on the axes correctly (examiner report)", "Using change across ÷ change up (examiner report)", "Using two table values far apart on either side, so the chord is not close to the tangent"], cw="Find",
           figures=[{"type": "curve graph", "x_label": xlab, "y_label": ylab, "points": [[t/2, round(f(t/2), 1)] for t in range(9)], "tangent_at": t0}]))
     return out
 def q17b():
@@ -379,7 +382,7 @@ def q18():
     out = []
     for R, L, l in ((4, 15, 6), (6, 20, 8), (7, 20, 12)):
         r2 = F(R*l, L); assert r2.denominator in (5, 1, 10) and not is_int(r2) and terminates(r2) and l < L
-        csa = math.pi*R*L - math.pi*float(r2)*l; tot = csa + math.pi*R*R + math.pi*float(r2)**2; a3 = sfig(tot); assert not a3.endswith("0") and a3 not in ("98.8",)
+        csa = math.pi*R*L - math.pi*float(r2)*l; tot = csa + math.pi*R*R + math.pi*float(r2)**2; a3 = sfig(tot).rstrip('.'); assert not a3.endswith("0") and a3 not in ("98.8",)
         lo, hi = float(a3) - 0.1, float(a3) + 0.1
         if tot >= 100: lo, hi = float(a3) - 1, float(a3) + 1
         sf = "{:.0f}" if tot >= 100 else "{:.1f}"
@@ -413,11 +416,12 @@ def q20():
     for d, ef in ((2, 45), (4, 16), (6, 12)):
         val = F(99*d + ef, 990); num = 99*d + ef
         assert val != F(61, 495) and val.denominator not in (990,) and ef % 11 != 0 and ef // 10 != ef % 10
-        s = f"0.{d}{ef}{ef}{ef}…"; s2 = f"{d}.{ef}{ef}…"
-        out.append(sh("new decimal", f"Prove algebraically that 0.{d}{ef} (with the {ef} recurring, ie {s}) can be written as {val.numerator}/{val.denominator}\n\n(Total for Question 20 is 3 marks)", f"x = {s}; 1000x − 10x = {d}{ef}.{ef}… − {d}.{ef}… = {num - d}; 990x = {num - d}; x = {num - d}/990 = {val.numerator}/{val.denominator}",
-          ms(("M1", f"for (10x =) {d}.{ef}{ef}… or (100x =) {d}{ef}.{ef}{ef}… or (1000x =) {d}{ef}{ef}.{ef}{ef}…", "Any recurring notation acceptable throughout. Proofs with terminating decimals (at least 5 figures) score M1M1C0"),
-             ("M1", f"(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) {d}{ef}.{ef}… − {d}.{ef}… (= {num - d}) or {num - d}/990, or (100x − x =) {d}{ef}.{ef}… − 0.{d}{ef}… (= {F(num - d, 10)})"), ("C1", f"for completing the algebra to {val.numerator}/{val.denominator}")),
-          [f"Let x = 0.{d}{ef}{ef}…", f"10x = {s2} and 1000x = {d}{ef}.{ef}…", f"1000x − 10x = {num - d}, so 990x = {num - d}", f"x = {num - d}/990 = {val.numerator}/{val.denominator}"], ["Not showing that the decimals recur, eg writing terminating decimals (examiner report)", "Subtracting multiples of x whose recurring parts do not line up", "Not simplifying the fraction to the form asked for"], cw="Prove"))
+        N = 100*d + ef; diff = N - d; assert diff == num and 990*val == diff
+        s = f"0.{d}{ef}{ef}…"; s10 = f"{d}.{ef}{ef}…"; s1000 = f"{N}.{ef}{ef}…"
+        out.append(sh("new decimal", f"Prove algebraically that 0.{d}{ef} (with the {ef} recurring, ie {s}) can be written as {val.numerator}/{val.denominator}\n\n(Total for Question 20 is 3 marks)", f"x = {s}; 1000x − 10x = {s1000} − {s10} = {diff}; 990x = {diff}; x = {diff}/990 = {val.numerator}/{val.denominator}",
+          ms(("M1", f"for (10x =) {s10} or (1000x =) {s1000}", "Any recurring notation acceptable throughout. Proofs with terminating decimals (at least 5 figures) score M1M1C0"),
+             ("M1", f"(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) {s1000} − {s10} (= {diff}) or {diff}/990"), ("C1", f"for completing the algebra to {val.numerator}/{val.denominator}")),
+          [f"Let x = {s}", f"10x = {s10} and 1000x = {s1000}", f"1000x − 10x = {diff}, so 990x = {diff}", f"x = {diff}/990 = {val.numerator}/{val.denominator}"], ["Not showing that the decimals recur, eg writing terminating decimals (examiner report)", "Subtracting multiples of x whose recurring parts do not line up", "Not simplifying the fraction to the form asked for"], cw="Prove"))
     return out
 U["Q20_U01"] = dict(type="number (recurring decimal to fraction, proof)", method="Multiply by 10 and 1000, subtract to remove the recurring part.", profile={"answer": "fraction that simplifies from n/990"}, gen=q20, orig="61/495")
 
@@ -430,17 +434,18 @@ def q21():
         quad = sp.expand(((x + p)*(c - d*x) - A*(c - d*x) - B*(x + p))*-1); qa, qb, qc = (int(quad.coeff(x, k)) for k in (2, 1, 0))
         assert qa > 0 and sp.gcd_list([qa, qb, qc]) == 1 and all(s not in (-p, F(c, d)) for s in sol)
         roots = sorted(F(int(s.p), int(s.q)) for s in sol); assert roots != [-2, F(-3, 2)] and sum(is_int(r) for r in roots) == 1 and all(r < 1 for r in roots)
-        fac = sp.factor(quad); first = sp.expand((x + p)*(c - d*x))
+        A_ = '' if A == 1 else A; B_ = '' if B == 1 else B; fac = sp.factor(quad); first = sp.expand((x + p)*(c - d*x))
         rt = lambda r: ("−" if r < 0 else "") + (str(abs(r.numerator)) if r.denominator == 1 else f"{abs(r.numerator)}/{r.denominator}")
         out.append(sh("new fractions", f"Solve  {A}/(x + {p}) + {B}/({c} − {d}x) = 1\n\n(Total for Question 21 is 4 marks)".replace("1/(", "1/(") , f"x = {rt(roots[0])} and x = {rt(roots[1])}",
-          ms(("M1", f"for writing a correct equation without fractions, eg ({c} − {d}x) × {A} + {B}(x + {p}) = ({c} − {d}x)(x + {p}) oe"), ("M1", f"for simplifying to a correct equation in the form ax² + bx + c (= 0), eg {poly('x', {2: qa, 1: qb, 0: qc})} (= 0)"),
+          ms(("M1", f"for writing a correct equation without fractions, eg ({c} − {d}x){' × ' + str(A) if A != 1 else ''} + {B_}(x + {p}) = ({c} − {d}x)(x + {p}) oe"), ("M1", f"for simplifying to a correct equation in the form ax² + bx + c (= 0), eg {poly('x', {2: qa, 1: qb, 0: qc})} (= 0)"),
              ("M1", f"for a method to solve a correct quadratic equation, eg {str(fac).replace('**2', '²').replace('*', '')} (= 0) or correct substitution into the formula or for correctly completing the square"), ("A1", f"for {rt(roots[0])} and {rt(roots[1])} oe")),
-          [f"Multiply every term by (x + {p})({c} − {d}x)", f"{A}({c} − {d}x) + {B}(x + {p}) = (x + {p})({c} − {d}x)", f"{poly('x', {2: qa, 1: qb, 0: qc})} = 0", f"x = {rt(roots[0])} or x = {rt(roots[1])}"],
+          [f"Multiply every term by (x + {p})({c} − {d}x)", f"{A_}({c} − {d}x) + {B_}(x + {p}) = (x + {p})({c} − {d}x)", f"{poly('x', {2: qa, 1: qb, 0: qc})} = 0", f"x = {rt(roots[0])} or x = {rt(roots[1])}"],
           ["Combining the fractions on the left first instead of multiplying through, and making errors (examiner report)", "Sign errors when collecting terms to one side (examiner report)", "Substituting three negative values for a, b and c in the quadratic formula (examiner report: multiply through by −1 first)", "Incorrect factorisation of the quadratic (examiner report)"], cw="Solve"))
     return out
 U["Q21_U01"] = dict(type="algebra (equation with algebraic fractions)", method="Multiply through by both denominators, form a quadratic, solve.", profile={"solutions": "two distinct rationals, one integer and one non-integer fraction"}, gen=q21, orig="−2 and −3/2")
 
 # ---------------------------------------------------------------- Q22 parallel vectors
+def co(n): return '' if n == 1 else n
 Q22P = (((3, 1), (5, 2), (13, 5)), ((6, 1), (2, 1), (14, 5)), ((4, 5), (8, 3), (11, 5)))
 def q22():
     out = []; a, b, k = sp.symbols("a b k")
@@ -449,17 +454,20 @@ def q22():
         m = sp.simplify(sol[b]/sol[a]); assert m.is_Integer and m != 3 and m > 1
         sa, sb = sol[a], sol[b]
         def kk(e):
-            c = sp.simplify(e/k); return "k" if c == 1 else (f"{c.p}k/{c.q}" if c.q != 1 else f"{c.p}k") if c.is_Rational else str(e)
+            c = sp.simplify(e/k); return "k" if c == 1 else (f"{'' if c.p == 1 else c.p}k/{c.q}" if c.q != 1 else f"{c.p}k") if c.is_Rational else str(e)
         mm = int(m)
         out.append(sh("new vectors", f"Given that the vector a({v1[0]}, {v1[1]}) + b({v2[0]}, {v2[1]}) is parallel to the vector ({t[0]}, {t[1]})\nfind an expression for b in terms of a.\n\n[All of the vectors in brackets are column vectors: the top number is written first.]\n\n(Total for Question 22 is 3 marks)", f"b = {mm}a",
-          ms(("P1", f"for a({v1[0]}, {v1[1]}) + b({v2[0]}, {v2[1]}) = k({t[0]}, {t[1]}) oe, or for setting up a linear equation in a or b, eg {v1[0]}a + {v2[0]}b = {t[0]}k or {v1[1]}a + {v2[1]}b = {t[1]}k, k ≠ 0, 1, or for {v1[0]}a + {v2[0]}b = {t[0]} and {v1[1]}a + {v2[1]}b = {t[1]}", "Accept any non zero value substituted for k"),
-             ("P1", f"for a process to solve the simultaneous equations to get b = {kk(sb)} and a = {kk(sa)}, or both {v1[0]}a + {v2[0]}b = {t[0]}k and {v1[1]}a + {v2[1]}b = {t[1]}k with a process to eliminate k"), ("A1", f"for b = {mm}a oe")),
-          [f"{v1[0]}a + {v2[0]}b = {t[0]}k and {v1[1]}a + {v2[1]}b = {t[1]}k", f"Solve for a and b in terms of k: a = {kk(sa)}, b = {kk(sb)}", f"So b = {mm}a"], ["Forming simultaneous equations but using only one of them (examiner report)", "Finding the values of a and b in terms of k but not giving b in terms of a (examiner report)", "Not introducing the scalar multiple k for the parallel vector"], cw="Find"))
+          ms(("P1", f"for a({v1[0]}, {v1[1]}) + b({v2[0]}, {v2[1]}) = k({t[0]}, {t[1]}) oe, or for setting up a linear equation in a or b, eg {co(v1[0])}a + {co(v2[0])}b = {t[0]}k or {co(v1[1])}a + {co(v2[1])}b = {t[1]}k, k ≠ 0, 1, or for {co(v1[0])}a + {co(v2[0])}b = {t[0]} and {co(v1[1])}a + {co(v2[1])}b = {t[1]}", "Accept any non zero value substituted for k"),
+             ("P1", f"for a process to solve the simultaneous equations to get b = {kk(sb)} and a = {kk(sa)}, or both {co(v1[0])}a + {co(v2[0])}b = {t[0]}k and {co(v1[1])}a + {co(v2[1])}b = {t[1]}k with a process to eliminate k"), ("A1", f"for b = {mm}a oe")),
+          [f"{co(v1[0])}a + {co(v2[0])}b = {t[0]}k and {co(v1[1])}a + {co(v2[1])}b = {t[1]}k", f"Solve for a and b in terms of k: a = {kk(sa)}, b = {kk(sb)}", f"So b = {mm}a"], ["Forming simultaneous equations but using only one of them (examiner report)", "Finding the values of a and b in terms of k but not giving b in terms of a (examiner report)", "Not introducing the scalar multiple k for the parallel vector"], cw="Find"))
     return out
 U["Q22_U01"] = dict(type="vectors (parallel column vectors)", method="Set the combination equal to k times the vector, solve simultaneously for a and b, then relate b to a.", profile={"givens": "positive integers", "answer": "b = integer × a"}, gen=q22, orig="b = 3a")
 
 # ---------------------------------------------------------------- Q23 tangent to a circle at P: is the claimed intercept right?
 Q23P = (("Sam", 10, (-8, 6)), ("Priya", 13, (-5, 12)), ("Jo", 15, (-9, 12)))
+def ng(s):
+    s = str(s); return f"({s})" if s.startswith('-') else s
+def fsm(x): return fs(x).replace("-", "−")
 def q23():
     out = []
     for nm, r, (px, py) in Q23P:
@@ -468,12 +476,12 @@ def q23():
         gq = F(py, 1)/(px - X)
         assert gq == gt
         eqc = F(py) - gt*px     # y = gt x + eqc
-        out.append(sh("new circle and point; claim is correct (flipped)", f"A circle has equation x² + y² = {r*r}\nThe point P with coordinates ({px}, {py}) lies on the circle.\n\n{nm} says that the tangent to the circle at P crosses the x-axis at the point ({dec(X)}, 0)\n\nIs {nm} correct?\nYou must show how you get your answer.\n\n(Total for Question 23 is 4 marks)".replace("-", "−").replace("x−axis", "x-axis"), f"Yes: the tangent has gradient {fs(gt)} and equation y = {fs(gt)}x + {fs(eqc)}, which crosses the x-axis at x = {dec(X)}".replace("-", "−").replace("+ −", "− ").replace("x−axis", "x-axis"),
-          ms(("P1", f"for a first step, eg to find the gradient of the line (radius) joining (0, 0) to ({px}, {py}), eg ({py} − 0)/({px} − 0) (= {fs(gr)})  OR  finds the length² for one side of the triangle, eg ({px} − {dec(X)})² + {py}² (= {dec((px - X)**2 + py**2)}) or {px}² + {py}² (= {r*r}) or {dec(X*X)}", "Alternative processes may be seen and should be duly credited"),
-             ("P1", f"for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"{fs(gr)}\" (= {fs(gt)})  OR  finds the length² for two sides of the triangle"),
-             ("P1", f"for a third step, eg to find the gradient of the line joining ({dec(X)}, 0) to ({px}, {py}), ({py} − 0)/({px} − {dec(X)}) (= {fs(gq)}), or finds the equation of the tangent, eg y = {fs(gt)}x + {fs(eqc)}  OR  for a process to use Pythagoras' rule, eg {r*r} + {dec((px - X)**2 + py**2)} (= {dec(r*r + (px - X)**2 + py**2)})"),
-             ("C1", f"for Yes from correct figures and a complete process, eg the gradients of the tangent and of the line joining ({dec(X)}, 0) to ({px}, {py}) are both {fs(gt)}, or the tangent crosses the x-axis at x = {dec(X)}, or {r*r} + {dec((px - X)**2 + py**2)} = {dec(X*X)}", "Award 0 marks for Yes without complete and correct supportive working")),
-          [f"Gradient of OP = {py}/{px if px > 0 else f'({px})'} = {fs(gr)}", f"Tangent is perpendicular to OP: gradient = {fs(gt)}", f"Tangent: y − {py} = {fs(gt)}(x − {px}), which gives y = 0 when x = {dec(X)}", f"This is the point claimed, so {nm} is correct"],
+        out.append(sh("new circle and point; claim is correct (flipped)", f"A circle has equation x² + y² = {r*r}\nThe point P with coordinates ({px}, {py}) lies on the circle.\n\n{nm} says that the tangent to the circle at P crosses the x-axis at the point ({dec(X)}, 0)\n\nIs {nm} correct?\nYou must show how you get your answer.\n\n(Total for Question 23 is 4 marks)".replace("-", "−").replace("x−axis", "x-axis"), f"Yes: the tangent has gradient {fsm(gt)} and equation y = {fsm(gt)}x + {fsm(eqc)}, which crosses the x-axis at x = {dec(X)}".replace("-", "−").replace("+ −", "− ").replace("x−axis", "x-axis"),
+          ms(("P1", f"for a first step, eg to find the gradient of the line (radius) joining (0, 0) to ({px}, {py}), eg ({py} − 0)/({px} − 0) (= {fsm(gr)})  OR  finds the length² for one side of the triangle, eg ({px} − {ng(dec(X))})² + {py}² (= {dec((px - X)**2 + py**2)}) or {ng(px)}² + {py}² (= {r*r}) or {dec(X*X)}", "Alternative processes may be seen and should be duly credited"),
+             ("P1", f"for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"{fsm(gr)}\" (= {fsm(gt)})  OR  finds the length² for two sides of the triangle"),
+             ("P1", f"for a third step, eg to find the gradient of the line joining ({dec(X)}, 0) to ({px}, {py}), ({py} − 0)/({px} − {ng(dec(X))}) (= {fsm(gq)}), or finds the equation of the tangent, eg y = {fsm(gt)}x + {fsm(eqc)}  OR  for a process to use Pythagoras' rule, eg {r*r} + {dec((px - X)**2 + py**2)} (= {dec(r*r + (px - X)**2 + py**2)})"),
+             ("C1", f"for Yes from correct figures and a complete process, eg the gradients of the tangent and of the line joining ({dec(X)}, 0) to ({px}, {py}) are both {fsm(gt)}, or the tangent crosses the x-axis at x = {dec(X)}, or {r*r} + {dec((px - X)**2 + py**2)} = {dec(X*X)}", "Award 0 marks for Yes without complete and correct supportive working")),
+          [f"Gradient of OP = {py}/{px if px > 0 else f'({px})'} = {fsm(gr)}", f"Tangent is perpendicular to OP: gradient = {fsm(gt)}", f"Tangent: y − {py} = {fsm(gt)}(x {'+' if px < 0 else '−'} {abs(px)}), which gives y = 0 when x = {dec(X)}", f"This is the point claimed, so {nm} is correct"],
           ["Using the gradient of the radius as the gradient of the tangent", "Using the negative reciprocal wrongly (not turning the fraction upside down and changing the sign)", "Finding the equation of the tangent but not reaching a conclusion about the point (examiner report)", "Using Pythagoras' rule but not showing the triangle is right-angled or not (examiner report)", "Saying Yes without supporting figures"], cw="Is correct", 
           figures=[{"type": "circle with tangent", "centre": [0, 0], "radius": r, "P": [px, py], "claimed_x_intercept": float(X)}]))
     return out

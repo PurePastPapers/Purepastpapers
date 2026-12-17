@@ -5876,7 +5876,7 @@
    {
     "variation": "new solids and areas",
     "command_word": null,
-    "question_text": "[Diagram: a hemisphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid hemisphere and a solid cone.\n\nTotal surface area of hemisphere = 3πr²      Curved area of cone = πrl\n\nAll measurements are in cm.\nThe total surface area of the hemisphere is equal to the total surface area of the cone.\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
+    "question_text": "[Diagram: a hemisphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid hemisphere and a solid cone.\n\nTotal surface area of hemisphere = 3πr²      Curved surface area of cone = πrl (the circular base has area πr²)\n\nAll measurements are in cm.\nThe total surface area of the hemisphere (curved surface and flat face) is equal to the total surface area of the cone (curved surface and base).\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
     "figures": [],
     "answer": "1 : √3",
     "mark_scheme": [
@@ -5920,9 +5920,9 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q24b",
      "code_result": "1 : √3",
      "number_profile_match": true,
-     "blind_solve_answer": "1 : √8",
-     "blind_solve_match": false,
-     "blind_mark_score": "2/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -5930,7 +5930,7 @@
    {
     "variation": "new solids and areas",
     "command_word": null,
-    "question_text": "[Diagram: a sphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid sphere and a solid cone.\n\nSurface area of sphere = 4πr²      Curved area of cone = πrl\n\nAll measurements are in cm.\nThe surface area of the sphere is equal to the curved surface area of the cone.\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
+    "question_text": "[Diagram: a sphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid sphere and a solid cone.\n\nSurface area of sphere = 4πr²      Curved surface area of cone = πrl (the circular base has area πr²)\n\nAll measurements are in cm.\nThe surface area of the sphere is equal to the curved surface area of the cone (the base is not included).\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
     "figures": [],
     "answer": "1 : √15",
     "mark_scheme": [
@@ -5974,9 +5974,9 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q24b",
      "code_result": "1 : √15",
      "number_profile_match": true,
-     "blind_solve_answer": "1 : √15",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }
@@ -5984,7 +5984,7 @@
    {
     "variation": "new solids and areas",
     "command_word": null,
-    "question_text": "[Diagram: a sphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid sphere and a solid cone.\n\nSurface area of sphere = 4πr²      Curved area of cone = πrl\n\nAll measurements are in cm.\nThe total surface area of the cone is 3/2 times the surface area of the sphere.\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
+    "question_text": "[Diagram: a sphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid sphere and a solid cone.\n\nSurface area of sphere = 4πr²      Curved surface area of cone = πrl (the circular base has area πr²)\n\nAll measurements are in cm.\nThe total surface area of the cone (curved surface and base) is 3/2 times the surface area of the sphere.\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
     "figures": [],
     "answer": "1 : √24",
     "mark_scheme": [
@@ -6030,9 +6030,9 @@
      "code_file": "gen/edx_1ma1_2022_november_1h.py::q24b",
      "code_result": "1 : √24",
      "number_profile_match": true,
-     "blind_solve_answer": "1 : √24",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": "CHANGED after blind check: needs a new blind solve"
     }

@@ -26,6 +26,9 @@ def q14():
 U["Q14_U01"] = dict(type="algebra (nth term of a quadratic sequence)", method="Constant second difference gives a; subtract an² to find the rest.", profile={"givens": "integers", "answer": "an² + c with a > 1, no bn term"}, gen=q14, orig="2n² + 3")
 
 # Q15 similar triangles
+def dl(x):
+    x = F(x); t = x * 10000
+    return dec(x) if t.denominator == 1 else f"{math.floor(t) / 10000:.4f}..."
 def q15():
     out = []
     for (A, B, C, D, E), ad, ae, k in ((tuple("ABCDE"), 40, F("36"), F("1.5")), (tuple("PQRST"), 24, F("15.5"), F(2)), (tuple("XYZUV"), 32, F("30.4"), F("1.25"))):
@@ -35,9 +38,9 @@ def q15():
         fig = {"type": "triangle_with_cevian", "vertices": [A, B, C], "D_on": f"{A}{B}", "E_on": f"{A}{C}", "AD": ad, "DB": float(db), "AE": float(ae), "EC": float(ec)}
         r1 = F(ac) / ad; r2 = F(ab) / ae
         out.append(sh("new lengths" + (" and letters" if A != "A" else ""), f"[Diagram: triangle {A}{B}{C}. Point {D} lies on {A}{B} and point {E} lies on {A}{C}, and {D}{E} is drawn. {A}{D} = {ad} cm, {D}{B} = {dec(db)} cm, {A}{E} = {dec(ae)} cm, {E}{C} = {dec(ec)} cm. Triangle {A}{B}{C} and triangle {A}{E}{D} share the angle at {A}.]\n\nThe diagram shows triangle {A}{B}{C} and triangle {A}{E}{D}.\n\nShow that triangle {A}{B}{C} and triangle {A}{E}{D} are similar.\n\n(Total for Question 15 is 2 marks)",
-          f"Shown: {ac_} ÷ {A}{D} = {dec(r1)} and {ab_} ÷ {A}{E} = {dec(r2)}, so the sides are in the same ratio",
-          ms(("M1", f"for method to find comparable ratios, eg ({dec(ae)} + {dec(ec)}) ÷ {ad} (= {dec(r1)}) and ({ad} + {dec(db)}) ÷ {dec(ae)} (= {dec(r2)})", f"or {ad} ÷ ({dec(ae)} + {dec(ec)}) (= {dec(F(ad)/ac)}) and {dec(ae)} ÷ ({ad} + {dec(db)}) (= {dec(F(ae)/ab)})", "Fractions may be used", "Accept 3 sf or more"), ("C1", "for correct conclusion supported by the correct evaluation of 2 ratios to show they are equal", "Reference to the common angle is not required")),
-          [f"{A}{B} = {ad} + {dec(db)} = {dec(ab)}, {A}{C} = {dec(ae)} + {dec(ec)} = {dec(ac)}", f"{A}{C} : {A}{D} = {dec(r1)}", f"{A}{B} : {A}{E} = {dec(r2)}", "Equal ratios, and the angle at the vertex is common, so similar"],
+          f"Shown: {ac_} ÷ {A}{D} = {dl(r1)} and {ab_} ÷ {A}{E} = {dl(r2)}, so the sides are in the same ratio",
+          ms(("M1", f"for method to find comparable ratios, eg ({dec(ae)} + {dec(ec)}) ÷ {ad} (= {dl(r1)}) and ({ad} + {dec(db)}) ÷ {dec(ae)} (= {dl(r2)})", f"or {ad} ÷ ({dec(ae)} + {dec(ec)}) (= {dl(F(ad)/ac)}) and {dec(ae)} ÷ ({ad} + {dec(db)}) (= {dl(F(ae)/ab)})", "Fractions may be used", "Accept 3 sf or more"), ("C1", "for correct conclusion supported by the correct evaluation of 2 ratios to show they are equal", "Reference to the common angle is not required")),
+          [f"{A}{B} = {ad} + {dec(db)} = {dec(ab)}, {A}{C} = {dec(ae)} + {dec(ec)} = {dec(ac)}", f"{A}{C} : {A}{D} = {dl(r1)}", f"{A}{B} : {A}{E} = {dl(r2)}", "Equal ratios, and the angle at the vertex is common, so similar"],
           ["Pairing AB with AD and AC with AE, finding different scale factors and stopping", "Not writing a conclusion", "Using only the shorter lengths AD, DB"], figures=[fig]))
     return out
 U["Q15_U01"] = dict(type="geometry (similar triangles, show that)", method="Add lengths to get full sides; compare two matching ratios; conclude.", profile={"givens": "1 d.p. decimals", "answer": "shown, equal ratios"}, gen=q15, orig="Shown (80/32 = 2.5, 54/21.6 = 2.5)")
@@ -89,9 +92,15 @@ def q17c():
     res = []
     for a, b, c, D, r, s in out[:3]:
         sq = sp.sqrt(D); g = sp.gcd(sp.gcd(b, 2), 2)
-        tr = lambda v: f"{math.trunc(v*1000)/1000:.3f}"
+        def rg(v, sv):
+            dp = len(sv.split('.')[1]) + 1; f = 10 ** dp; sf = float(sv)
+            if sf < v: lo, hi = sf, math.ceil(v * f) / f
+            else: lo, hi = math.floor(v * f) / f, sf
+            assert lo < hi and lo <= v <= hi
+            return f"{lo:.{dp}f}", f"{hi:.{dp}f}"
+        rg0 = rg(r[0], s[0]); rg1 = rg(r[1], s[1])
         res.append(sh("new quadratic", f"Solve {poly(a, b, c)} = 0\nGive your solutions correct to 3 significant figures.\n\n(Total for Question 17(b) is 3 marks)", f"x = {s[0]} and x = {N(s[1])}",
-          ms(("M1", f"for substitution into quadratic formula, eg (−{b} ± √({b}² − 4 × {a} × {N(c)}))/(2 × {a}) oe", "Condone one sign error"), ("M1", f"for simplification to (−{b} ± √{D})/{2*a} oe", "or for one correct solution in decimal form"), ("A1", f"for {tr(r[0])} to {s[0]} and {N(tr(r[1]))} to {N(s[1])}", "If an answer is shown in the range in working and then incorrectly rounded award full marks")),
+          ms(("M1", f"for substitution into quadratic formula, eg (−{b} ± √({b}² − 4 × {a} × {N(c)}))/(2 × {a}) oe", "Condone one sign error"), ("M1", f"for simplification to (−{b} ± √{D})/{2*a} oe", "or for one correct solution in decimal form"), ("A1", f"for {rg0[0]} to {rg0[1]} and {N(rg1[1])} to {N(rg1[0])}", "If an answer is shown in the range in working and then incorrectly rounded award full marks")),
           [f"Discriminant = {b}² − 4 × {a} × {N(c)} = {D}", f"x = (−{b} ± √{D})/{2*a}", f"x = {r[0]:.4f} or {N(f'{r[1]:.4f}')}"], ["Sign error with b or c in the formula", "Dividing by a instead of 2a", "Rounding to 2 d.p. or 3 d.p."]))
     return res
 def q17d():

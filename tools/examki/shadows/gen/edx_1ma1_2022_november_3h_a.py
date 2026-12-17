@@ -98,6 +98,7 @@ U["Q05_U01"] = dict(type="similar shapes (missing length, enlargement)", method=
 U["Q05_U02"] = dict(type="similar shapes (missing length, reduction)", method="Divide by the scale factor.", profile={"answer": "terminating decimal (1 d.p.)"}, gen=q05b, orig="5.5")
 
 # Q06 tree diagram
+def art(w): return ('an ' if w[0] in 'aeiou' else 'a ') + w
 Q06P = (("Patel", "history quiz", "science quiz", F(7, 10), F(45, 100)), ("Okafor", "film quiz", "geography quiz", F(1, 2), F(25, 100)), ("Lewis", "food quiz", "art quiz", F(1, 10), F(65, 100)))
 def q06desc(fam, a, b, p, q):
     return f"[Probability tree diagram with two stages. First stage ({a}): a branch to 'win' labelled {dec(p)} and a branch to 'do not win' with its probability blank. Second stage ({b}): from 'win' there is a branch to 'win' labelled {dec(q)} and a branch to 'do not win' with its probability blank; from 'do not win' there is a branch to 'win' labelled {dec(q)} and a branch to 'do not win' with its probability blank]"
@@ -105,14 +106,14 @@ def q06a():
     out = []
     for fam, a, b, p, q in Q06P:
         assert (p, q) != (F(3, 10), F(35, 100))
-        out.append(sh("new probabilities and quizzes", f"One weekend the {fam} family is going to do a {a} and a {b}.\n\nThe probability that the family will win the {a} is {dec(p)}\nThe probability that the family will win the {b} is {dec(q)}\n\n{q06desc(fam, a, b, p, q)}\n\n(a) Complete the probability tree diagram.\n\n(2)", f"{dec(1 - p)} on the first 'do not win' branch; {dec(1 - q)} and {dec(1 - q)} on the second-stage 'do not win' branches",
+        out.append(sh("new probabilities and quizzes", f"One weekend the {fam} family is going to do {art(a)} and {art(b)}.\n\nThe probability that the family will win the {a} is {dec(p)}\nThe probability that the family will win the {b} is {dec(q)}\n\n{q06desc(fam, a, b, p, q)}\n\n(a) Complete the probability tree diagram.\n\n(2)", f"{dec(1 - p)} on the first 'do not win' branch; {dec(1 - q)} and {dec(1 - q)} on the second-stage 'do not win' branches",
           ms(("B1", f"for {dec(1 - p)} on the first 'do not win' branch", "Accept equivalent fractions or percentages for probabilities"), ("B1", f"for {dec(1 - q)}, {dec(1 - q)} on the second 'do not win' branches")), [f"1 − {dec(p)} = {dec(1 - p)}", f"1 − {dec(q)} = {dec(1 - q)} on both second branches"], ["Giving the two second-stage branches different probabilities", "Writing probabilities that do not add to 1"], cw="Complete"))
     return out
 def q06b():
     out = []
     for fam, a, b, p, q in Q06P:
         v = p*q
-        out.append(sh("new probabilities and quizzes", f"One weekend the {fam} family is going to do a {a} and a {b}.\n\nThe probability that the family will win the {a} is {dec(p)}\nThe probability that the family will win the {b} is {dec(q)}\n\n(b) Work out the probability that the {fam} family will win both the {a} and the {b}.\n\n(2)", dec(v),
+        out.append(sh("new probabilities and quizzes", f"One weekend the {fam} family is going to do {art(a)} and {art(b)}.\n\nThe probability that the family will win the {a} is {dec(p)}\nThe probability that the family will win the {b} is {dec(q)}\n\n(b) Work out the probability that the {fam} family will win both the {a} and the {b}.\n\n(2)", dec(v),
           ms(("M1", f"for {dec(p)} × {dec(q)}"), ("A1", "oe")), [f"P(win both) = {dec(p)} × {dec(q)} = {dec(v)}"], ["Adding the probabilities", "Using 1 − p"]))
         assert v != F(105, 1000) and len(dec(v)) == 5
     return out
@@ -217,7 +218,7 @@ def q12():
     for dg, ex in (("4.6", 1), ("0.83", 2), ("7.3", 1)):
         lo = Decimal(dg); hi = lo + Decimal(1).scaleb(-ex); assert lo != Decimal("1.2")
         out.append(sh("new truncated value", f"Martin used his calculator to work out the value of a number P.\nHe wrote down the first two digits of the answer on his calculator.\nHe wrote down {dg}\n\nComplete the error interval for P.\n\n............ ≤ P < ............\n\n(Total for Question 12 is 2 marks)", f"{lo} ≤ P < {hi}",
-          ms(("B1", f"for {lo} in the correct position"), ("B1", f"for {hi} in the correct position", f"Accept {hi - Decimal(1).scaleb(-ex-6)}… must be 9 recurring")), [f"Truncated to {ex} d.p., so the true value is at least {lo}", f"and less than {lo} + {Decimal(1).scaleb(-ex)} = {hi}"], ["Using half the place value (rounding bounds)", "Using ≤ with the upper bound", "Writing the bounds in the wrong order"], cw="Complete"))
+          ms(("B1", f"for {lo} in the correct position"), ("B1", f"for {hi} in the correct position", f"Accept {hi - Decimal(1).scaleb(-ex-1)}99… (9 recurring)")), [f"Truncated to {ex} d.p., so the true value is at least {lo}", f"and less than {lo} + {Decimal(1).scaleb(-ex)} = {hi}"], ["Using half the place value (rounding bounds)", "Using ≤ with the upper bound", "Writing the bounds in the wrong order"], cw="Complete"))
     return out
 U["Q12_U01"] = dict(type="number (error interval, truncation)", method="Lower bound is the written value; upper bound adds one unit of the last digit.", profile={"answer": "interval with ≤ and <"}, gen=q12, orig="1.2 ≤ P < 1.3")
 
@@ -234,9 +235,10 @@ def q13():
         pts = ", ".join(f"({x}, {c})" for x, c in zip(xs, cf))
         pos = "halfway along each class interval (the midpoints)" if kind == "mid" else "the start of each class interval (the lower ends)"
         axis = "The horizontal axis is numbered 0 to " + str(w*5) + " but has no label." if miss == "horizontal" else "The vertical axis is numbered 0 to " + str(((n + 19)//20)*20) + " but has no label."
+        start = ' starting at (0, 0)' if kind == 'mid' else ''
         miss_txt = "label missing on the horizontal axis" if miss == "horizontal" else "label missing on the vertical (cumulative frequency) axis"
         err2 = f"points plotted at the midpoints of the class intervals (at {', '.join(str(x) for x in xs)}) instead of at the upper ends ({', '.join(str(w*(i+1)) for i in range(5))})" if kind == "mid" else f"points plotted at the lower ends of the class intervals (at {', '.join(str(x) for x in xs)}) instead of at the upper ends ({', '.join(str(w*(i+1)) for i in range(5))})"
-        out.append(sh("new data; " + miss_txt, f"Chen has this information about {what}.\n\n{lab} | Cumulative frequency\n{rows}\n\nChen draws a cumulative frequency graph for the information in the table.\nHe plots the points {pts} and joins them with a smooth curve starting at (0, 0). Each point is plotted at {pos}.\n{axis}\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
+        out.append(sh("new data; " + miss_txt, f"Chen has this information about {what}.\n\n{lab} | Cumulative frequency\n{rows}\n\nChen draws a cumulative frequency graph for the information in the table.\nHe plots the points {pts} and joins them with a smooth curve{start}. Each point is plotted at {pos}.\n{axis}\n\nWrite down two different things that are wrong with this graph.\n\n1 ....................\n2 ....................\n\n(Total for Question 13 is 2 marks)",
           f"{miss_txt.capitalize()}; {err2}",
           ms(("C1", f"Makes reference to the fact that the {'horizontal' if miss == 'horizontal' else 'vertical'} axis has no label"), ("C1", f"Makes reference to the fact that the points have not been plotted at the top end of the class intervals, eg plotted at {'midpoints' if kind == 'mid' else 'the lower ends'}")),
           ["Check each axis for a label", "Cumulative frequency points go at the upper class boundaries"], ["Saying the curve should be straight lines", "Saying the graph should start at the first point", "Only identifying one error"],

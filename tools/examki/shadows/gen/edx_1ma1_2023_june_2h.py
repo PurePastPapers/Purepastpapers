@@ -21,6 +21,13 @@ def quad(a, b, c, v="x"):
     if c: t += sg(c)
     return t
 def trunc(v, dp): return math.floor(v*10**dp)/10**dp
+def rng(v, dp):
+    """Rule A accuracy range for v given to dp d.p.: (lo, hi) as numbers, lo < hi, v inside"""
+    r = round(v, dp); t = round(trunc(v, dp + 1), dp + 1) if r > v else round(math.ceil(v*10**(dp + 1) - 1e-9)/10**(dp + 1), dp + 1); lo, hi = sorted((t, r))
+    if lo == hi: hi = round(lo + 10**-(dp + 1), dp + 1)
+    assert lo < hi and lo - 1e-9 <= v <= hi + 1e-9, (v, lo, hi)
+    return lo, hi
+def tr(v, dp=4): return f"{trunc(v, dp):.{dp}f}..."
 
 # Q01(a) calculator evaluation (a - sqrt(b)) / (c + d^2)
 def q01a():
@@ -60,16 +67,16 @@ U["Q02_U01"] = dict(type="number (product of prime factors)", method="Factor tre
 # Q03 explain a ratio error (S1 correct claim; S2, S3 wrong)
 def q03():
     out = []
-    for item, ca, cb, n, ra, rb, claim, correct in (("counters", "red", "blue", 56, 3, 4, "red", True), ("beads", "black", "white", 45, 2, 3, "black", False), ("cubes", "green", "yellow", 60, 1, 5, "green", False)):
+    for item, ca, cb, n, ra, rb, claim, correct in (("counters", "red", "blue", 72, 5, 3, "red", True), ("beads", "black", "white", 45, 2, 3, "black", False), ("cubes", "green", "yellow", 60, 1, 5, "green", False)):
         t = ra + rb; assert n % t == 0; right = n//t*ra
         if correct:
             said = right; why = f"{ra} is {ra}/{t} of the total and {ra}/{t} of {n} is {right}"
-            say = f"\"There are {said} {ca} {item} in the bag because {ra}/{t} of {n} is {said}\""; asc = f"Yes: {n} ÷ {t} = {n//t}, {n//t} × {ra} = {right} so {right} {ca} {item}"
+            say = f"\"There are {said} {ca} {item} in the bag.\""; asc = f"Yes: {n} ÷ {t} = {n//t}, {n//t} × {ra} = {right} so {right} {ca} {item}"
         else:
             if ra == 1: said = n//rb; why = f"{n} ÷ {rb}"; say = f"\"There are {said} {ca} {item} in the bag because 1 is a {'fifth'} of {rb} and {n} ÷ {rb} = {said}\""
             else: said = n*ra//rb; say = f"\"There are {said} {ca} {item} in the bag because {ra} is {ra}/{rb} of {rb} and {ra}/{rb} of {n} is {said}\""
             asc = f"No: the {ca} {item} are {ra}/{t} of the total, so there are {right} {ca} {item}, not {said}"
-        assert (said == right) == correct and right != 16 and said != 24 or correct
+        assert (said == right) == correct and right not in (16, 24) and said not in (16, 24)
         out.append(sh("new ratio and claim" + ("; Yes verdict" if correct else "; No verdict"), f"There are {n} {item} in a bag.\nThere are only {ca} {item} and {cb} {item} in the bag.\n\nnumber of {ca} {item} : number of {cb} {item} = {ra} : {rb}\n\nHelen has to work out how many {ca} {item} are in the bag.\nShe says,\n\n{say}\n\nIs Helen correct?\nYou must give a reason for your answer.\n\n{tot(3, 1)}", asc,
           ms(("C1", f"for {'Yes' if correct else 'No'} and a valid reason, eg compares with {ra}/{t}" + ("" if correct else f" or {right} ({ca} {item})"), f"Accept: {asc}", "Not acceptable: Yes/No with no reason or an invalid reason")),
           [f"Add the parts of the ratio: {ra} + {rb} = {t}", f"{ca} is {ra}/{t} of {n} = {right}", f"Compare with Helen's {said}"], ["Treating the ratio as a fraction of the total with the wrong denominator", "Explaining without checking by calculation", "Giving a Yes/No answer without a reason"]))
@@ -103,13 +110,13 @@ U["Q04_U03"] = dict(type="inequalities (solve linear with a fraction)", method="
 # Q05 triangle and rectangle: area difference
 def q05():
     out = []
-    for c, k, w, q, r, D, x in ((8, 3, 4, 2, 2, 15, F(7, 4)), (8, 4, 5, 4, 3, 6, F(9, 4)), (6, 7, 3, 3, 1, 12, F(3, 4))):
+    for c, k, w, q, r, D, x in ((8, 3, 4, 2, 2, 15, F(7, 4)), (8, 4, 4, 3, 3, 21, F(9, 4)), (6, 7, 3, 3, 1, 12, F(3, 4))):
         at = F(c*k, 2)*x; ar = w*(q*x - r); assert at - ar == D and x.denominator == 4 and x != F(5, 4) and q*x - r > 0 and at > ar
         ex = lambda cf: f"{cf}x"
         out.append(sh("new lengths and area difference", f"[Diagram: a right-angled triangle whose two shorter sides, meeting at the right angle, are {k}x cm and {c} cm, and a rectangle with sides {w} cm and ({q}x − {r}) cm]\n\nThe area of the triangle is {D} cm² greater than the area of the rectangle.\n\nWork out the value of x.\n\n{tot(5, 4)}", f"x = {dec(x)}",
           ms(("P1", f"for finding an expression for the area of one shape, eg 1/2 × {c} × {k}x (= {c*k//2}x) or {w}({q}x − {r}) (= {w*q}x − {w*r}) oe", "Condone missing brackets for the area of the rectangle"), ("P1", f"for finding an expression for the area of both shapes, eg 1/2 × {c} × {k}x and {w}({q}x − {r}) oe, or [area of triangle] − {D}, or [area of rectangle] + {D}"),
              ("P1", f"for writing a correct equation, eg 1/2 × {c} × {k}x = {w}({q}x − {r}) + {D} oe (dep on 1st P1)"), ("A1", f"for {dec(x)} oe")),
-          [f"Triangle area = 1/2 × {c} × {k}x = {c*k//2}x", f"Rectangle area = {w}({q}x − {r}) = {w*q}x − {w*r}", f"{c*k//2}x = {w*q}x − {w*r} + {D}", f"x = {dec(x)}"], ["Not halving for the triangle", "Adding the 10 cm² difference to the wrong shape", "Not putting brackets round the side with x − a number"],
+          [f"Triangle area = 1/2 × {c} × {k}x = {c*k//2}x", f"Rectangle area = {w}({q}x − {r}) = {w*q}x − {w*r}", f"{c*k//2}x = {w*q}x − {w*r} + {D}", f"x = {dec(x)}"], ["Not halving for the triangle", "Adding the difference in area to the wrong shape", "Not putting brackets round the side with x − a number"],
           figures=[{"type": "composite", "shapes": [{"type": "right_triangle", "legs": [f"{k}x", c]}, {"type": "rectangle", "sides": [w, f"{q}x − {r}"]}], "units": "cm"}]))
     return out
 U["Q05_U01"] = dict(type="algebra (form and solve an equation from areas)", method="Area of triangle and rectangle, equation with a +10 difference, solve.", profile={"givens": "integers with brackets", "answer": "2 d.p. decimal (quarters)"}, gen=q05, orig="1.25")
@@ -227,10 +234,10 @@ def q12():
     out = []
     for lab, a, b in (("PQRS", 6, 11), ("WXYZ", 9, 14), ("KLMN", 7, 12)):
         d = math.sqrt(a*a + b*b); v = math.pi*d; assert d != int(d) and abs(round(v, 1) - 40.2) > 0.2 and f"{v:#.3g}" != "40.2"
-        r3 = float(f"{v:#.3g}"); lo, hi = sorted((r3, round(v, 2) + (0.01 if round(v, 2) < r3 else 0))); assert lo <= v <= hi or abs(v - r3) < 0.05
+        r3 = float(f"{v:#.3g}"); dp12 = len(f"{v:#.3g}".split(".")[1]); lo, hi = rng(v, dp12)
         A, B, C, D = lab
         out.append(sh("new rectangle", f"[Diagram: a rectangle {lab} drawn inside a circle with centre O; all four corners {A}, {B}, {C}, {D} lie on the circle; {A}{B} = {a} cm and {B}{C} = {b} cm]\n\nThe points {A}, {B}, {C} and {D} lie on a circle, centre O.\n{lab} is a rectangle.\n{A}{B} = {a} cm   {B}{C} = {b} cm\n\nWork out the circumference of the circle.\nGive your answer correct to 3 significant figures.\n\n{tot(12, 4)}", f"{r3} cm",
-          ms(("P1", f"for start of process to find the diameter or the radius of the circle, eg {a}² + {b}² (= d²) oe or ({a}² + {b}²)/2² oe"), ("P1", f"for complete process to find the diameter, eg √({a}² + {b}²) (= {d:.2f}...), or the radius ({d/2:.2f}...)", f"Accept √{a*a + b*b}"), ("P1", f"for process to find the circumference, eg π × {d:.2f}... or 2 × π × {d/2:.2f}..."), ("A1", f"for an answer in the range {min(lo, r3)} to {max(hi, r3)}", "If an answer is given in the range in working and then rounded incorrectly award full marks")),
+          ms(("P1", f"for start of process to find the diameter or the radius of the circle, eg {a}² + {b}² (= d²) oe or ({a}² + {b}²)/2² oe"), ("P1", f"for complete process to find the diameter, eg √({a}² + {b}²) (= {d:.2f}...), or the radius ({d/2:.2f}...)", f"Accept √{a*a + b*b}"), ("P1", f"for process to find the circumference, eg π × {d:.2f}... or 2 × π × {d/2:.2f}..."), ("A1", f"for an answer in the range {lo} to {hi}", "If an answer is given in the range in working and then rounded incorrectly award full marks")),
           [f"The diagonal {A}{C} is a diameter: {a}² + {b}² = {a*a + b*b}", f"d = √{a*a + b*b} = {d:.4f}", f"C = π × {d:.4f} = {v:.3f}", f"{r3} cm"], ["Using the diagonal as the radius", "Calculating the area instead of the circumference", "Using a + b or the perimeter of the rectangle as the diameter"], figures=[{"type": "circle_with_inscribed_rectangle", "rectangle": lab, "sides": [a, b], "units": "cm"}]))
     return out
 U["Q12_U01"] = dict(type="circles and Pythagoras (circumference of the circumcircle)", method="Diagonal of the rectangle is the diameter; C = πd.", profile={"givens": "integers", "answer": "3 s.f. decimal"}, gen=q12, orig="40.2")
@@ -241,7 +248,7 @@ def q13():
     for lab, B, c, b in (("ABC", 65, 12, 17), ("PQR", 58, 14, 19), ("XYZ", 75, 9, 16)):
         A_, B_, C_ = lab
         C = math.degrees(math.asin(c*math.sin(math.radians(B))/b)); ang = 180 - B - C; assert c < b and ang != 58.5 and abs(round(ang, 1) - ang) > 0.002 and B + C < 180
-        r1 = round(ang, 1); lo, hi = sorted((trunc(ang, 1), r1))
+        r1 = round(ang, 1); lo, hi = rng(ang, 1)
         out.append(sh("new triangle", f"[Diagram: triangle {lab} with angle {A_}{B_}{C_} = {B}°, {A_}{B_} = {c} cm and {A_}{C_} = {b} cm]\n\n{lab} is a triangle.\n\nCalculate the size of angle {B_}{A_}{C_}.\nGive your answer correct to 1 decimal place.\n\n{tot(13, 4)}", f"{r1}°",
           ms(("P1", f"for start of process to find angle {B_}{C_}{A_}, eg {b}/sin {B} = {c}/sin {B_}{C_}{A_} or sin {B_}{C_}{A_}/{c} = sin {B}/{b}", f"Angle {B_}{C_}{A_} must be correctly identified to gain marks"), ("P1", f"for rearrangement, eg sin {B_}{C_}{A_} = {c} sin {B}/{b} (= {c*math.sin(math.radians(B))/b:.3f}...) oe or {B_}{C_}{A_} = {C:.1f}..."), ("P1", f"for complete process to find angle {B_}{A_}{C_}, eg 180 − {B} − sin⁻¹({c} sin {B}/{b})"), ("A1", f"for an answer in the range {lo} to {hi}", "If an answer is given in the range in working and then rounded incorrectly award full marks")),
           [f"Sine rule: sin {C_}/{c} = sin {B}/{b}", f"Angle {B_}{C_}{A_} = {C:.2f}°", f"Angle {B_}{A_}{C_} = 180 − {B} − {C:.2f} = {ang:.2f}°", f"{r1}°"], [f"Linking {A_}{B_} with the wrong angle (the angle opposite {A_}{B_} is at {C_}, not at {A_})", "Using the cosine rule with a wrong substitution", "Finding angle at the wrong vertex, or rounding the middle angle too early"], figures=[{"type": "triangle", "vertices": list(lab), "angle": {B_: B}, "sides": {f"{A_}{B_}": c, f"{A_}{C_}": b}}]))
@@ -251,7 +258,7 @@ U["Q13_U01"] = dict(type="trigonometry (sine rule, find an angle)", method="Sine
 # Q14 algebraic fraction by factorising (shared linear factor)
 def q14():
     out = []
-    for s_, t, m, n in ((4, 3, 3, 2), (-5, -2, 2, -3), (2, 6, 3, -1)):
+    for s_, t, m, n in ((4, 3, 3, 2), (5, 2, 4, 3), (2, 7, 5, 3)):
         x = sp.Symbol("x"); fac = x - s_
         num = sp.expand(fac*(x + t)); den = sp.expand(fac*(m*x + n)); assert sp.cancel(num/den) == sp.cancel((x + t)/(m*x + n)) and m > 1
         nc, dc = sp.Poly(num, x).all_coeffs(), sp.Poly(den, x).all_coeffs()
@@ -323,13 +330,14 @@ def q17b():
         xs = [x0]
         for _ in range(3): xs.append(f(xs[-1]))
         x3 = xs[3]; assert 1 < x3 < 3 and abs(x3 - 1.669763088) > 0.1 and round(x3, 8) != x3 and abs(xs[3] - xs[2]) < abs(xs[2] - xs[1]) < abs(xs[1] - xs[0])
-        lo = trunc(x3, 4); hi = round(lo + 0.0001, 4)
-        out.append(sh("new equation and start value", f"(b) Starting with x₀ = {dec(x0, 1)}\nuse the iteration formula xₙ₊₁ = {form.replace('x', 'xₙ')} three times to find an estimate for a solution of {eq}\n\n(3)".replace("xₙ²", "xₙ²"), f"{x3:.9f}",
-          ms(("M1", f"for substitution to find x₁, eg {form.replace('x', dec(x0, 1))} (= {xs[1]:.2f}...)"), ("M1", f"for substitution to find x₂, eg the same formula with x₁ (= {xs[2]:.2f}...)"), ("A1", f"for an answer in the range {lo:.4f} to {hi:.4f} or {x3:#.3g}", "If a correct value is given and then rounded or rounded incorrectly award full marks")),
-          [f"x₁ = {xs[1]:.6f}", f"x₂ = {xs[2]:.6f}", f"x₃ = {xs[3]:.6f}"], ["Going beyond x₃", "Starting from x₁ instead of x₀, or stopping at x₂", "Rounding the intermediate values too early"], cw=None))
+        lo, hi = rng(x3, 3) if False else (trunc(x3, 4), round(trunc(x3, 4) + 0.0001, 4)); assert lo <= x3 <= hi
+        sub = lambda v: __import__("re").sub(r"(\d)x", r"\1 × x", form).replace("x", v if isinstance(v, str) else f"{v:.4f}")
+        out.append(sh("new equation and start value", f"(b) Starting with x₀ = {dec(x0, 1)}\nuse the iteration formula xₙ₊₁ = {form.replace('x', 'xₙ')} three times to find an estimate for a solution of {eq}\n\n(3)".replace("xₙ²", "xₙ²"), f"{tr(x3, 5)}",
+          ms(("M1", f"for substitution to find x₁, eg {sub(dec(x0, 1))} (= {tr(xs[1])})"), ("M1", f"for substitution to find x₂, eg {sub(trunc(xs[1], 4))} (= {tr(xs[2])})"), ("A1", f"for an answer in the range {lo:.4f} to {hi:.4f} or {round(x3, 3):.3f}", "If a correct value is given and then rounded or rounded incorrectly award full marks")),
+          [f"x₁ = {tr(xs[1], 5)}", f"x₂ = {tr(xs[2], 5)}", f"x₃ = {tr(xs[3], 5)}"], ["Going beyond x₃", "Starting from x₁ instead of x₀, or stopping at x₂", "Rounding the intermediate values too early"], cw=None))
     return out
 U["Q17_U01"] = dict(type="algebra (show a rearrangement)", method="Rearrange to isolate x⁴ (or x³) then take the root.", profile={"answer": "shown"}, gen=q17a, orig="x⁴ = x² + 5, x = ⁴√(x² + 5)")
-U["Q17_U02"] = dict(type="algebra (iteration, three iterations)", method="Substitute x₀ into the formula three times, keeping the full calculator value.", profile={"answer": "9-figure decimal"}, gen=q17b, orig="1.669763088")
+U["Q17_U02"] = dict(type="algebra (iteration, three iterations)", method="Substitute x₀ into the formula three times, keeping the full calculator value.", profile={"answer": "decimal shown to 5 d.p. with dots"}, gen=q17b, orig="1.669763088")
 
 # Q18 ratio equations: a:c and b:c, show (a + b):(b + c)
 def q18():
@@ -350,15 +358,15 @@ U["Q18_U01"] = dict(type="ratio (combining ratios, show that)", method="Reduce e
 def q19():
     out = []
     for lab, kind, v1, v2 in (("PQR", "sin", F("7.4"), F("11.8")), ("XYZ", "tan", F("6.8"), F("9.4")), ("DEF", "cos", F("8.9"), F("13.7"))):
-        h = F(1, 20); A_, B_, C_ = lab
-        if kind == "sin": num, den = v1 - h, v2 + h; ratio = num/den; ang = math.degrees(math.asin(ratio)); dsc = f"{A_}{B_} = {v1} cm and {A_}{C_} = {v2} cm, where {A_}{C_} is the longest side"; fn = f"sin x = {A_}{B_}/{A_}{C_}"; used = f"lower bound of {A_}{B_} ({dec(num)}) and upper bound of {A_}{C_} ({dec(den)})"; stat = f"{A_}{B_} = {v1} cm correct to the nearest mm.\n{A_}{C_} = {v2} cm correct to the nearest mm."; pos = f"x is the angle at {C_}; {A_}{B_} is opposite x and {A_}{C_} is the hypotenuse"
-        elif kind == "tan": num, den = v1 - h, v2 + h - 0; num, den = v1 - h, v2 + h; ratio = num/den; ang = math.degrees(math.atan(ratio)); fn = f"tan x = {A_}{B_}/{B_}{C_}"; used = f"lower bound of {A_}{B_} ({dec(num)}) and upper bound of {B_}{C_} ({dec(den)})"; stat = f"{A_}{B_} = {v1} cm correct to the nearest mm.\n{B_}{C_} = {v2} cm correct to the nearest mm."; pos = f"x is the angle at {C_}; {A_}{B_} is opposite x and {B_}{C_} is adjacent to x"
-        else: num, den = v1 + h, v2 - h; ratio = num/den; ang = math.degrees(math.acos(ratio)); fn = f"cos x = {B_}{C_}/{A_}{C_}"; used = f"upper bound of {B_}{C_} ({dec(num)}) and lower bound of {A_}{C_} ({dec(den)})"; stat = f"{B_}{C_} = {v1} cm correct to the nearest mm.\n{A_}{C_} = {v2} cm correct to the nearest mm."; pos = f"x is the angle at {C_}; {B_}{C_} is adjacent to x and {A_}{C_} is the hypotenuse"
+        h = F(1, 20); A_, B_, C_ = lab; d1, d2 = dec(v1), dec(v2)
+        if kind == "sin": num, den = v1 - h, v2 + h; ratio = num/den; ang = math.degrees(math.asin(ratio)); dsc = f"{A_}{B_} = {d1} cm and {A_}{C_} = {d2} cm, where {A_}{C_} is the longest side"; fn = f"sin x = {A_}{B_}/{A_}{C_}"; used = f"lower bound of {A_}{B_} ({dec(num)}) and upper bound of {A_}{C_} ({dec(den)})"; stat = f"{A_}{B_} = {d1} cm correct to the nearest mm.\n{A_}{C_} = {d2} cm correct to the nearest mm."; pos = f"x is the angle at {C_}; {A_}{B_} is opposite x and {A_}{C_} is the hypotenuse"
+        elif kind == "tan": num, den = v1 - h, v2 + h - 0; num, den = v1 - h, v2 + h; ratio = num/den; ang = math.degrees(math.atan(ratio)); fn = f"tan x = {A_}{B_}/{B_}{C_}"; used = f"lower bound of {A_}{B_} ({dec(num)}) and upper bound of {B_}{C_} ({dec(den)})"; stat = f"{A_}{B_} = {d1} cm correct to the nearest mm.\n{B_}{C_} = {d2} cm correct to the nearest mm."; pos = f"x is the angle at {C_}; {A_}{B_} is opposite x and {B_}{C_} is adjacent to x"
+        else: num, den = v1 + h, v2 - h; ratio = num/den; ang = math.degrees(math.acos(ratio)); fn = f"cos x = {B_}{C_}/{A_}{C_}"; used = f"upper bound of {B_}{C_} ({dec(num)}) and lower bound of {A_}{C_} ({dec(den)})"; stat = f"{B_}{C_} = {d1} cm correct to the nearest mm.\n{A_}{C_} = {d2} cm correct to the nearest mm."; pos = f"x is the angle at {C_}; {B_}{C_} is adjacent to x and {A_}{C_} is the hypotenuse"
         assert ratio < 1 and abs(ang - 46.989) > 1 and round(ang, 3) != ang
         lo = trunc(ang, 2); hi = max(round(ang, 1), round(lo + 0.01, 2))
-        side = {"sin": f"{A_}{B_} = {v1} cm and {A_}{C_} = {v2} cm", "tan": f"{A_}{B_} = {v1} cm and {B_}{C_} = {v2} cm", "cos": f"{B_}{C_} = {v1} cm and {A_}{C_} = {v2} cm"}[kind]
+        side = {"sin": f"{A_}{B_} = {d1} cm and {A_}{C_} = {d2} cm", "tan": f"{A_}{B_} = {d1} cm and {B_}{C_} = {d2} cm", "cos": f"{B_}{C_} = {d1} cm and {A_}{C_} = {d2} cm"}[kind]
         out.append(sh(f"new triangle and ratio ({kind})", f"[Diagram: {lab} is a right-angled triangle with the right angle at {B_}; angle {A_}{C_}{B_} is marked x. {pos}.]\n\n{lab} is a right-angled triangle.\n\n{stat}\n\nCalculate the lower bound for the size of the angle marked x.\nYou must show all your working.\n\n{tot(19, 3)}", f"{ang:.3f}...°",
-          ms(("B1", f"for stating at least one bound, eg {dec(v1 - h)} or {dec(v1 + h)} or {dec(v2 - h)} or {dec(v2 + h)}", "Accept values such as 9.349 or 12.6499..."), ("P1", f"for correct use of lower and upper bounds, eg {fn.replace('x = ', 'x = (', 1) if False else fn} using the {used}"), ("A1", f"for an answer in the range {lo:.2f} to {hi:.2f} from correct working", "Answer only awards no marks")),
+          ms(("B1", f"for stating at least one bound, eg {dec(v1 - h)} or {dec(v1 + h)} or {dec(v2 - h)} or {dec(v2 + h)}", "Accept a bound seen in working or on the diagram"), ("P1", f"for correct use of lower and upper bounds, eg {fn.replace('x = ', 'x = (', 1) if False else fn} using the {used}"), ("A1", f"for an answer in the range {lo:.2f} to {hi:.2f} from correct working", "Answer only awards no marks")),
           [f"{fn}", f"For the lower bound of x use the {used}", f"x = {ang:.3f}...°"], ["Using the stated lengths, not the bounds", "Using both lower bounds, or the wrong bound for the side", "Rounding a bound or an intermediate value too early"], figures=[{"type": "right_triangle", "vertices": list(lab), "right_angle": B_, "angle_marked": {C_: "x"}, "sides": side}]))
     return out
 U["Q19_U01"] = dict(type="bounds (lower bound of an angle)", method="Choose the bound of each length that minimises the angle, then inverse trig.", profile={"givens": "1 d.p. lengths", "answer": "decimal degrees, trailing digits"}, gen=q19, orig="46.989...")
@@ -373,7 +381,7 @@ def q20():
         assert sp.expand(MC - (sp.Rational(ca.numerator, ca.denominator)*a + sp.Rational(cb.numerator, cb.denominator)*b)) == 0
         ans = f"({fs(ca)})a + ({fs(cb)})b"
         out.append(sh("new letters and ratio", f"[Diagram: {lab} is a triangle with {A_}{C_} along the base and {B_} at the top. The vector from {A_} to {C_} is a, and the vector from {B_} to {C_} is b. M is a point on {A_}{B_}.]\n\n{lab} is a triangle.\n\nvector {A_}{C_} = a     vector {B_}{C_} = b\n\nM is the point on {A_}{B_} such that {A_}M : M{B_} = {m} : {n}\n\nExpress vector M{C_} in terms of a and b.\nGive your answer in its simplest form.\n\n{tot(20, 4)}", ans,
-          ms(("P1", f"for process to find vector {A_}{B_} (= a − b) or {B_}{A_} (= b − a)"), ("P1", f"for process to find vector {A_}M or M{B_}, eg {A_}M = {m}/{t} (a − b) or M{B_} = {n}/{t} (a − b)"), ("P1", f"for complete process to find M{C_} in terms of a and b, eg M{A_} + {A_}{C_}, or M{B_} + {B_}{C_}, eg ({n}/{t})(a − b) + b"), ("A1", f"for ({fs(ca)})a + ({fs(cb)})b oe, eg 1/{t} ({n}a + {m}b)", "Accept decimals instead of fractions")),
+          ms(("P1", f"for process to find vector {A_}{B_} (= a − b) or {B_}{A_} (= b − a)"), ("P1", f"for process to find vector {A_}M or M{B_}, eg {A_}M = {m}/{t} (a − b) or M{B_} = {n}/{t} (a − b)"), ("P1", f"for complete process to find M{C_} in terms of a and b, eg M{A_} + {A_}{C_}, or M{B_} + {B_}{C_}, eg ({n}/{t})(a − b) + b"), ("A1", f"for ({fs(ca)})a + ({fs(cb)})b oe, eg 1/{t} ({n}a + {'' if m == 1 else m}b)", "Accept decimals instead of fractions")),
           [f"{A_}{B_} = {A_}{C_} + C{B_} = a − b", f"M{B_} = {n}/{t} of {A_}{B_} = ({fs(F(n, t))})(a − b)", f"M{C_} = M{B_} + {B_}{C_} = ({fs(F(n, t))})(a − b) + b = {ans}"], ["Adding the wrong vectors to get the route", "Using the ratio parts as the fraction of the line (e.g. m/n instead of m/(m + n))", "Sign errors with vectors pointing the opposite way"], figures=[{"type": "triangle_vectors", "vertices": list(lab), "vectors": {f"{A_}{C_}": "a", f"{B_}{C_}": "b"}, "M_on": f"{A_}{B_}", "ratio": f"{m}:{n}"}], cw="Express"))
     return out
 U["Q20_U01"] = dict(type="vectors (express a vector using a ratio on a side)", method="Find the side vector, use the ratio, add vectors on a route.", profile={"answer": "fractional coefficients of a and b, both positive"}, gen=q20, orig="(3/5)a + (2/5)b")
@@ -430,13 +438,13 @@ def q24():
     for k, var, unit, ctx, sidetxt in ((2, "a", "", "tiles", "2a"), (3, "x", "", "paving slabs", "3x"), (5, None, "cm", "tiles", "5 cm")):
         L = k*sp.Symbol(var) if var else sp.Integer(k)
         area = sp.expand((L*(2 + r2))**2 + 4*L**2/2); assert sp.simplify(area - 4*k**2*(2 + r2)*(sp.Symbol(var)**2 if var else 1)) == 0
-        p = 4*k*k; vs = f"{var}²" if var else ""; Ls = sidetxt
+        p = 4*k*k; Lb = f"({sidetxt})"; hk = str(k*k//2) if k*k % 2 == 0 else (f"({k*k}/2)" if var else f"{k*k/2:g}"); vs = f"{var}²" if var else ""; Ls = sidetxt
         form = f"p(2 + √2){vs}" if not var else f"p(2 + √2){vs}"
         ans = f"{p}(2 + √2){vs}" + (f" {unit}²" if unit else "")
         assert p != 4
-        out.append(sh("new side length" + (" (numerical)" if not var else ""), f"[Diagram: 8 identical regular octagonal {ctx} are joined in a ring. Next octagons in the ring either share a whole side or meet at a single vertex, alternately, and the ring encloses a shaded star-shaped region with four points.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length {Ls}.\n\nFind an expression for the area of the shaded shape" + (" in terms of " + var if var else "") + f".\nGive your answer in the form {form}" + (f" {unit}²" if unit else "") + " where p is an integer.\nYou must show all your working.\n\n" + tot(24, 5), ans,
-          ms(("P1", "for process to find area required and identifying 135° or 45° or 90° angle(s), eg splitting the shape into a square and 4 triangles and an angle relevant to the triangle clearly identified", "90° must be in a triangle to gain credit. May be seen on diagram"), ("P1", f"for process to find the area of a relevant triangle, eg 1/2 × {Ls} × {Ls} (= {sp.Rational(k*k, 2)}{vs}{' ' + unit + '²' if unit else ''}), using 45° or 90°, or the area of a square made from 2 small triangles", "May be seen as the area of 2 squares (from 4 small triangles)"),
-             ("P1", f"for process to find the length of the square, eg {Ls} + {Ls} + √({Ls}² + {Ls}²) (= {2*k}{var or ''} + {k}{var or ''}√2)", f"Accept {float(k*(2 + math.sqrt(2))):.2f}{var or ''}"), ("P1", f"for process to find the total area, eg (\"{2*k}{var or ''} + {k}{var or ''}√2\")² + 4 × \"{sp.Rational(k*k, 2)}{vs}\"", "Accept decimals, eg (11.66 + 4 × 0.49)L²"), ("A1", f"(dep on P3) for {p}(2 + √2){vs}", "Answer only awards no marks. Accept p = " + str(p) + " if supported by correct working")),
-          [f"Shape = a square plus 4 right-angled isosceles triangles", f"Square side = {Ls} + {Ls} + {Ls}√2 = {k}(2 + √2){var or ''}", f"Triangles: 4 × 1/2 × {Ls} × {Ls} = {2*k*k}{vs}", f"Total = ({k}(2 + √2){var or ''})² + {2*k*k}{vs} = {p}(2 + √2){vs}"], ["Using the wrong angle (135° or 45°) so the triangle is wrong", "Forgetting the square's side includes the diagonal side of the triangles", "Leaving the answer as a decimal or not factorising to the required form"]))
+        out.append(sh("new side length" + (" (numerical)" if not var else ""), f"[Diagram: 8 identical regular octagonal {ctx}, each with two horizontal and two vertical sides, all sides of length {Ls}, are arranged in four pairs round a centre point. The top pair sit side by side in a row and share a whole vertical side; the bottom pair do the same. The left pair sit one above the other in a column and share a whole horizontal side; the right pair do the same. Each octagon of one pair touches the nearest octagon of the next pair at a single vertex. The inner sides of the 8 octagons enclose a shaded shape made of a square (its four corners are the four vertices where neighbouring pairs touch) with a triangular point added on each side of the square; the tip of each point is the inner end of the side shared by a pair.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length {Ls}.\n\nFind an expression for the area of the shaded shape" + (" in terms of " + var if var else "") + f".\nGive your answer in the form {form}" + (f" {unit}²" if unit else "") + " where p is an integer.\nYou must show all your working.\n\n" + tot(24, 5), ans,
+          ms(("P1", "for process to find area required and identifying 135° or 45° or 90° angle(s), eg splitting the shape into a square and 4 triangles and an angle relevant to the triangle clearly identified", "90° must be in a triangle to gain credit. May be seen on diagram"), ("P1", f"for process to find the area of a relevant triangle, eg 1/2 × {Ls} × {Ls} (= {hk}{vs}{' ' + unit + '²' if unit else ''}), using 45° or 90°, or the area of a square made from 2 small triangles", "May be seen as the area of 2 squares (from 4 small triangles)"),
+             ("P1", f"for process to find the length of the square, eg {Ls} + {Ls} + √({Lb}² + {Lb}²) (= {2*k}{var or ''} + {k}{var or ''}√2)", f"Accept {float(k*(2 + math.sqrt(2))):.2f}{var or ''}"), ("P1", f"for process to find the total area, eg (\"{2*k}{var or ''} + {k}{var or ''}√2\")² + 4 × \"{hk}{vs}\"", "Accept decimals, eg (11.66 + 4 × 0.49)L²"), ("A1", f"(dep on P3) for {p}(2 + √2){vs}", "Answer only awards no marks. Accept p = " + str(p) + " if supported by correct working")),
+          [f"Shape = a square plus 4 right-angled isosceles triangles", f"Square side = {Ls} + {Ls} + {k}{var or ''}√2{' cm' if unit else ''} = {k}(2 + √2){var or ''}", f"Triangles: 4 × 1/2 × {Ls} × {Ls} = {2*k*k}{vs}", f"Total = ({k}(2 + √2){var or ''})² + {2*k*k}{vs} = {p}(2 + √2){vs}"], ["Using the wrong angle (135° or 45°) so the triangle is wrong", "Forgetting the square's side includes the diagonal side of the triangles", "Leaving the answer as a decimal or not factorising to the required form"]))
     return out
 U["Q24_U01"] = dict(type="geometry (area of an enclosed shape from regular octagons, exact surd)", method="Split into a square and four right-angled isosceles triangles; use the octagon's side.", profile={"givens": "side as an algebraic or numerical multiple", "answer": "p(2 + √2) with integer p"}, gen=q24, orig="4(2 + √2)a²")

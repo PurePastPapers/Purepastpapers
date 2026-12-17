@@ -25,7 +25,9 @@ def q13():
         dx, dy = bx - ax, by - ay; sq = dx*dx + dy*dy; v = math.sqrt(sq)
         assert ax < 0 < ay and bx > 0 > by and not is_int(v) and round(v, 1) != v and round(v, 1) != 18.6
         r = round(v, 1); assert not f"{r:.1f}".endswith("0")
-        t = tr2(v); lo, hi = sorted((r, t))
+        d = 2; t = math.floor(v * 100) / 100 if r > v else math.ceil(v * 100) / 100
+        lo, hi = sorted((r, t)); assert lo < hi and lo <= v <= hi, (v, r, t)
+        lo, hi = (f"{x:.2f}".rstrip("0") if x != r else f"{x:.1f}" for x in (lo, hi))
         out.append(sh("new coordinates", f"{ctx}\n{a} is the point with coordinates {pt(ax, ay)}\n{b} is the point with coordinates {pt(bx, by)}\n\nWork out the length of {a}{b}.\nGive your answer correct to 1 decimal place.\n\n(Total for Question 13 is 2 marks)", f"{r:.1f} cm",
           ms(("M1", f"for use of Pythagoras, eg ({bx} {M} {n(ax)})² + ({by} {M} {n(ay)})² or {dx*dx} + {dy*dy} or {sq} or √{sq}".replace("- ", M)),
              ("A1", f"for answer in the range {lo:.2f} to {hi:.2f}".replace(".00", "").replace("0 to", " to") if False else f"for answer in the range {lo} to {hi}", "If a correct answer within the range is shown in working but incorrectly rounded award full marks")),
@@ -46,7 +48,7 @@ def q14():
         w = int(x); frac = x - w
         assert diff % 9 != 0 or True
         rec = f"{i}.{ab}{r}{DOT}"
-        out.append(sh("new recurring decimal", f"Using algebra, prove that {rec} can be written as {mn}\n(The digit {r} recurs, so {rec} = {i}.{ab}{str(r)*6}...)\n\n(Total for Question 14 is 3 marks)", f"Shown: {rec} = {mn}",
+        out.append(sh("new recurring decimal", f"Using algebra, prove that {rec} can be written as {mn}\n(The digit {r} recurs, so {rec} = {i}.{ab}{r}{r}{r}...)\n\n(Total for Question 14 is 3 marks)", f"Shown: {rec} = {mn}",
           ms(("M1", f"for (x =) {i}.{ab}{r}{r}… or (10x =) {i}{ab[0]}.{ab[1]}{r}{r}… or (100x =) {a100}.{r}{r}… or (1000x =) {a1000}.{r}{r}…", "Use of recurring notation acceptable throughout"),
              ("M1", f"(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x {M} 100x =) {a1000}.{r}{r}… {M} {a100}.{r}{r}… (= {diff}) or {diff}/900"),
              ("A1", f"for completing the algebra to {mn}", f"900x = {diff} so x = {x.numerator + w*0}/{x.denominator} " if False else f"900x = {diff}, x = {fs(x)} = {mn}")),
@@ -79,13 +81,13 @@ def q15b():
             ans = f"The estimate ({e_}) is less than the number caught ({s_}), so the population must be at least {s_}"
             ex = f"the sample size cannot be greater than the population or the population is greater than the sample size or there are more than {e_} {an2} or he catches {s_} {an2}"
             q = f"{who2} is studying the population of {an2} in {pl2}.\nOne day, he catches {s_} {an2} and finds that {t_} of these {an2} are marked with a tag.\n{who2} estimates there are {e_} {an2} in {pl2.split(' ', 1)[1] if False else 'it'}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
-            q = f"{who2} is studying the population of {an2} in {pl2}.\nOne day, he catches {s_} {an2} and finds that {t_} of these {an2} are marked with a tag.\n{who2} estimates that there are {e_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
+            q = f"{who2} is studying the population of {an2} in {pl2}.\nOne day, he catches {s_} {an2} and finds that {t_} of these {an2} are marked with a tag. (There can be no more tagged {an2} in the sample than the sample itself holds.)\n{who2} estimates that there are {e_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
         else:
             tagged_first = 60; s2_, t2_, e2_ = s_, t_, 55
             assert e2_ < tagged_first
             ans = f"The estimate ({e2_}) is less than the {tagged_first} {an2} already tagged, so the population must be more than {tagged_first}"
             ex = f"the population must be at least {tagged_first} because {tagged_first} are already tagged or the population is greater than {tagged_first} or the estimate is smaller than the number tagged"
-            q = f"{who2} is studying the population of {an2} in {pl2}.\nHe tags {tagged_first} {an2} and releases them. Later he catches {s2_} {an2} and finds that {t2_} of these {an2} are marked with a tag.\n{who2} estimates that there are {e2_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
+            q = f"{who2} is studying the population of {an2} in {pl2}.\nHe tags {tagged_first} {an2} and releases them back into {pl2}. Later he catches {s2_} {an2} and finds that {t2_} of these {an2} are marked with a tag.\n{who2} estimates that there are {e2_} {an2} in {pl2}.\n\n(b) Explain why {who2}'s estimate cannot be correct.\n\n(1)"
         out.append(sh("new context and numbers" if k < 2 else "different reason (fewer than the number tagged)", q, ans,
           ms(("C1", "for a suitable explanation. Acceptable: " + ex, "Not acceptable: the sample size is too small, some of the tags could fall off, he has underestimated")),
           ["Compare the estimate with the numbers known to be in the population"], ["Saying the sample is too small", "Saying tags could fall off", "Just saying the estimate is an underestimate"]))
@@ -247,7 +249,9 @@ def q21b():
     out = []
     for k in range(3):
         p, T, tmax, yu, xu, _, _, stem, rep = Q21[k]
-        out.append(sh(f"new context ({['filling container', 'cyclist', 'bacteria'][k]})", f"{stem}\nThe gradient of the graph at t = {float(T):g} has been found in part (a).\n\n(b) Describe fully what the gradient in part (a) represents.\n\n(1)", rep[0].upper() + rep[1:],
+        V, g, x1, y1, x2, y2, grad, pts = q21_data(k); gr2 = f"{float(grad):.2f}"
+        tbl = ", ".join(f"({t}, {dec(v, 1)})" for t, v in pts)
+        out.append(sh(f"new context ({['filling container', 'cyclist', 'bacteria'][k]})", f"{stem}\nThe graph is a smooth curve with gradient that increases as t increases, passing through the points {tbl}.\nThe gradient of the graph at t = {float(T):g} was estimated, using the tangent through ({x1}, {dec(y1, 1)}) and ({x2}, {dec(y2, 1)}), to be {gr2}\n\n(b) Describe fully what the gradient of {gr2} at t = {float(T):g} represents.\n\n(1)", rep[0].upper() + rep[1:],
           ms(("C1", f"for a suitable explanation, eg {rep}", "If units are given they must be correct")),
           ["The gradient is the change in the quantity on the y-axis per unit of the quantity on the x-axis", "Name the quantity, its units and the point in time"],
           ["Only saying that it is the gradient or the steepness", "Not giving units or the time", "Saying it is the total amount at that time"]))

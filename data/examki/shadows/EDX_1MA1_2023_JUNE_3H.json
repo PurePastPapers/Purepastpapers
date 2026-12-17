@@ -476,7 +476,7 @@
    {
     "variation": "new context and values",
     "command_word": null,
-    "question_text": "Mo wants to know how much hot chocolate powder will be needed for 600 people at a school fair.\nEach person who drinks hot chocolate powder will drink 3 cups.\n19.3 g of hot chocolate powder is needed for each cup.\nMo assumes 72% of the people will drink hot chocolate powder.\n\n(a) Using this assumption, work out the amount of hot chocolate powder Mo needs.\nGive your answer correct to the nearest gram.\n\n(4)",
+    "question_text": "Mo wants to know how much hot chocolate will be needed for 600 people at a school fair.\nEach person who drinks hot chocolate will drink 3 cups.\n19.3 g of hot chocolate powder is needed for each cup.\nMo assumes 72% of the people will drink hot chocolate.\n\n(a) Using this assumption, work out the amount of hot chocolate Mo needs.\nGive your answer correct to the nearest gram.\n\n(4)",
     "figures": [],
     "answer": "25013 g",
     "mark_scheme": [
@@ -492,7 +492,7 @@
      },
      {
       "mark": "P1",
-      "criterion": "for a full process to find the amount of hot chocolate powder required, eg \"1296\" × 19.3 (= 25012.8) or for an answer of 25012",
+      "criterion": "for a full process to find the amount of hot chocolate required, eg \"1296\" × 19.3 (= 25012.8) or for an answer of 25012",
       "accept": []
      },
      {
@@ -520,11 +520,11 @@
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q02a",
      "code_result": "25013 g",
      "number_profile_match": true,
-     "blind_solve_answer": "25013 g",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -646,22 +646,22 @@
    {
     "variation": "assumption too high (flipped)",
     "command_word": null,
-    "question_text": "Mo wants to know how much hot chocolate powder will be needed for 600 people at a school fair.\nEach person who drinks hot chocolate powder will drink 3 cups.\n19.3 g of hot chocolate powder is needed for each cup.\nMo assumes 72% of the people will drink hot chocolate powder.\n\n[In part (a), using this assumption, the amount of hot chocolate powder needed is 25013 g, correct to the nearest gram.]\n\nMo's assumption is wrong.\nOnly 65% of the people will drink hot chocolate powder.\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
+    "question_text": "Mo wants to know how much hot chocolate will be needed for 600 people at a school fair.\nEach person who drinks hot chocolate will drink 3 cups.\n19.3 g of hot chocolate powder is needed for each cup.\nMo assumes 72% of the people will drink hot chocolate.\n\n[In part (a), using this assumption, the amount of hot chocolate needed is 25013 g, correct to the nearest gram.]\n\nMo's assumption is wrong.\nOnly 65% of the people will drink hot chocolate.\n\n(b) How does this affect your answer to part (a)?\n\n(1)",
     "figures": [],
-    "answer": "Less hot chocolate powder is needed (about 22581 g, which is 2432 g less than 25013 g)",
+    "answer": "Less hot chocolate is needed (about 22581 g, which is 2432 g less than 25013 g)",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "for a correct statement",
       "accept": [
-       "Acceptable: the amount will be less; less hot chocolate powder is needed; it is an overestimate; Mo's answer in part (a) is too big; figures, if given, must be correct but can allow ft",
+       "Acceptable: the amount will be less; less hot chocolate is needed; it is an overestimate; Mo's answer in part (a) is too big; figures, if given, must be correct but can allow ft",
        "Not acceptable: the amount will increase; the amount will change"
       ]
      }
     ],
     "method_steps": [
      "65% is less than 72%",
-     "Fewer people drinking means less hot chocolate powder"
+     "Fewer people drinking means less hot chocolate"
     ],
     "common_errors": [
      "Saying the amount will change without saying whether it is more or less (examiner report)",
@@ -672,13 +672,13 @@
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q02b",
-     "code_result": "Less hot chocolate powder is needed (about 22581 g, which is 2432 g less than 25013 g)",
+     "code_result": "Less hot chocolate is needed (about 22581 g, which is 2432 g less than 25013 g)",
      "number_profile_match": true,
-     "blind_solve_answer": "It decreases (22581 g)",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -1055,7 +1055,7 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a first step, eg 7 × 9 (= 63) or 9 ÷ 6 (= 1.5) or 7 ÷ 6 (= 1.1666666667) or 6 ÷ 7 (= 0.8571428571)",
+      "criterion": "for a first step, eg 7 × 9 (= 63) or 9 ÷ 6 (= 1.50) or 7 ÷ 6 (= 1.17) or 6 ÷ 7 (= 0.857)",
       "accept": [
        "Could be done algebraically"
       ]
@@ -1064,7 +1064,7 @@
       "mark": "A1",
       "criterion": "oe",
       "accept": [
-       "7.7142857143 as an answer scores no marks"
+       "7.71... as an answer scores no marks"
       ]
      }
     ],
@@ -1073,7 +1073,7 @@
      "Time for 6 = 63 ÷ 6 = 10.5 hours"
     ],
     "common_errors": [
-     "Using direct proportion, giving 7.7142857143 hours, which is less time with fewer machines (examiner report)",
+     "Using direct proportion, giving 7.71... hours, which is less time with fewer machines (examiner report)",
      "Not checking the answer is sensible (more time with fewer workers)"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q04_U01_S1",
@@ -1098,7 +1098,7 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a first step, eg 6 × 13 (= 78) or 13 ÷ 4 (= 3.25) or 6 ÷ 4 (= 1.5) or 4 ÷ 6 (= 0.6666666667)",
+      "criterion": "for a first step, eg 6 × 13 (= 78) or 13 ÷ 4 (= 3.25) or 6 ÷ 4 (= 1.50) or 4 ÷ 6 (= 0.667)",
       "accept": [
        "Could be done algebraically"
       ]
@@ -1107,7 +1107,7 @@
       "mark": "A1",
       "criterion": "oe",
       "accept": [
-       "8.6666666667 as an answer scores no marks"
+       "8.67... as an answer scores no marks"
       ]
      }
     ],
@@ -1116,7 +1116,7 @@
      "Time for 4 = 78 ÷ 4 = 19.5 hours"
     ],
     "common_errors": [
-     "Using direct proportion, giving 8.6666666667 hours, which is less time with fewer workers (examiner report)",
+     "Using direct proportion, giving 8.67... hours, which is less time with fewer workers (examiner report)",
      "Not checking the answer is sensible (more time with fewer workers)"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q04_U01_S2",
@@ -1141,7 +1141,7 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a first step, eg 5 × 11 (= 55) or 11 ÷ 2 (= 5.5) or 5 ÷ 2 (= 2.5) or 2 ÷ 5 (= 0.4)",
+      "criterion": "for a first step, eg 5 × 11 (= 55) or 11 ÷ 2 (= 5.50) or 5 ÷ 2 (= 2.50) or 2 ÷ 5 (= 0.400)",
       "accept": [
        "Could be done algebraically"
       ]
@@ -1150,7 +1150,7 @@
       "mark": "A1",
       "criterion": "oe",
       "accept": [
-       "4.4 as an answer scores no marks"
+       "4.40... as an answer scores no marks"
       ]
      }
     ],
@@ -1159,7 +1159,7 @@
      "Time for 2 = 55 ÷ 2 = 27.5 hours"
     ],
     "common_errors": [
-     "Using direct proportion, giving 4.4 hours, which is less time with fewer pumps (examiner report)",
+     "Using direct proportion, giving 4.40... hours, which is less time with fewer pumps (examiner report)",
      "Not checking the answer is sensible (more time with fewer workers)"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q04_U01_S3",
@@ -2023,13 +2023,13 @@
    {
     "variation": "new density and volume",
     "command_word": "Work out",
-    "question_text": "A solid block is made of aluminium.\nThe aluminium has a density of 11 g/cm³\nThe volume of the block is 46 cm³\n\nWork out the mass of the block.\n\n(Total for Question 8 is 2 marks)",
+    "question_text": "A solid block is made of aluminium.\nThe aluminium has a density of 2.7 g/cm³\nThe volume of the block is 40 cm³\n\nWork out the mass of the block.\n\n(Total for Question 8 is 2 marks)",
     "figures": [],
-    "answer": "506 g",
+    "answer": "108 g",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for substitution into the density formula, eg 11 × 46 or 11 = m/46",
+      "criterion": "for substitution into the density formula, eg 2.7 × 40 or 2.7 = m/40",
       "accept": []
      },
      {
@@ -2040,35 +2040,35 @@
     ],
     "method_steps": [
      "Mass = density × volume",
-     "11 × 46 = 506"
+     "2.7 × 40 = 108"
     ],
     "common_errors": [
-     "Dividing 46 by 11, or 11 by 46 (examiner report)",
+     "Dividing 40 by 2.7, or 2.7 by 40 (examiner report)",
      "Giving the answer in the wrong units"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q08_U01_S2",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q08",
-     "code_result": "506 g",
+     "code_result": "108 g",
      "number_profile_match": true,
-     "blind_solve_answer": "506 g",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new density and volume",
     "command_word": "Work out",
-    "question_text": "A solid cuboid is made of brass.\nThe brass has a density of 7 g/cm³\nThe volume of the cuboid is 85 cm³\n\nWork out the mass of the cuboid.\n\n(Total for Question 8 is 2 marks)",
+    "question_text": "A solid cuboid is made of brass.\nThe brass has a density of 8.5 g/cm³\nThe volume of the cuboid is 60 cm³\n\nWork out the mass of the cuboid.\n\n(Total for Question 8 is 2 marks)",
     "figures": [],
-    "answer": "595 g",
+    "answer": "510 g",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for substitution into the density formula, eg 7 × 85 or 7 = m/85",
+      "criterion": "for substitution into the density formula, eg 8.5 × 60 or 8.5 = m/60",
       "accept": []
      },
      {
@@ -2079,23 +2079,23 @@
     ],
     "method_steps": [
      "Mass = density × volume",
-     "7 × 85 = 595"
+     "8.5 × 60 = 510"
     ],
     "common_errors": [
-     "Dividing 85 by 7, or 7 by 85 (examiner report)",
+     "Dividing 60 by 8.5, or 8.5 by 60 (examiner report)",
      "Giving the answer in the wrong units"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q08_U01_S3",
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q08",
-     "code_result": "595 g",
+     "code_result": "510 g",
      "number_profile_match": true,
-     "blind_solve_answer": "595 g",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2706,7 +2706,7 @@
    {
     "variation": "new data",
     "command_word": "Compare",
-    "question_text": "The table shows some information about the times taken by a group of adults to complete a puzzle.\n\nleast time | 18 minutes\ngreatest time | 41 minutes\nmedian | 27 minutes\nlower quartile | 24 minutes\nupper quartile | 33 minutes\n\n[A box plot has been drawn for the Adults from the information in the table.]\n\nThe box plot below shows the distribution of the times taken by a group of children to complete the same puzzle.\n\n[The Children box plot is drawn on the same axis, Time (minutes), from 10 to 60. It has left whisker end 22.5, left side of the box 28, median line 33, right side of the box 38 and right whisker end 49.5 minutes.]\n\n(b) Compare the distribution of the times taken by a group of adults to complete a puzzle with the distribution of the times taken by a group of children to complete the same puzzle.\n\n(2)",
+    "question_text": "The table shows some information about the times taken by a group of adults to complete a puzzle.\n\nleast time | 18 minutes\ngreatest time | 41 minutes\nmedian | 27 minutes\nlower quartile | 24 minutes\nupper quartile | 33 minutes\n\n[A box plot has been drawn for the adults from the information in the table.]\n\nThe box plot below shows the distribution of the times taken by a group of children to complete the same puzzle.\n\n[The Children box plot is drawn on the same axis, Time (minutes), from 10 to 60. It has left whisker end 22.5, left side of the box 28, median line 33, right side of the box 38 and right whisker end 49.5 minutes.]\n\n(b) Compare the distribution of the times taken by a group of adults to complete a puzzle with the distribution of the times taken by a group of children to complete the same puzzle.\n\n(2)",
     "figures": [
      {
       "type": "box_plot",
@@ -2727,20 +2727,20 @@
       "max": 49.5
      }
     ],
-    "answer": "The median time of the Adults (27 minutes) is lower than the median time of the Children (33 minutes), so the Adults are generally shorter; the interquartile range of the Adults (9 minutes) is smaller than the interquartile range of the Children (10 minutes); the range of the Children (27.0 minutes) is greater than the range of the Adults (23 minutes)",
+    "answer": "The median time of the adults (27 minutes) is lower than the median time of the children (33 minutes), so the adults generally take less time; the interquartile range of the adults (9 minutes) is smaller than the interquartile range of the children (10 minutes); the range of the children (27 minutes) is greater than the range of the adults (23 minutes)",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "(ft) for a correct comparison of medians, in context",
       "accept": [
-       "eg the median time for the Adults is lower than the median time for the Children, or the Adults are generally shorter"
+       "eg the median time for the adults is lower than the median time for the children, or the adults generally take less time"
       ]
      },
      {
       "mark": "C1",
       "criterion": "(ft) for a correct comparison of a measure of spread, in context",
       "accept": [
-       "eg the interquartile range of the Adults (9) compared with the Children (10), or the range of the Adults (23) compared with the Children (27.0)",
+       "eg the interquartile range of the adults (9) compared with the Children (10), or the range of the adults (23) compared with the Children (27)",
        "Comparisons for this mark can relate to the range or the IQR",
        "Simply quoting values for the median and range or IQR is insufficient: they must be compared. For 2 marks, at least one comparison must be in context. Figures need not be seen but if given they must be correct"
       ]
@@ -2749,7 +2749,7 @@
     "method_steps": [
      "Medians: 27 and 33",
      "IQRs: 9 and 10",
-     "Ranges: 23 and 27.0",
+     "Ranges: 23 and 27",
      "Compare each measure in words and in context"
     ],
     "common_errors": [
@@ -2762,19 +2762,19 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q11b",
-     "code_result": "The median time of the Adults (27 minutes) is lower than the median time of the Children (33 minutes), so the Adults are generally shorter; the interquartile range of the Adults (9 minutes) is smaller than the interquartile range of the Children (10 minutes); the range of the Children (27.0 minutes) is greater than the range of the Adults (23 minutes)",
+     "code_result": "The median time of the adults (27 minutes) is lower than the median time of the children (33 minutes), so the adults generally take less time; the interquartile range of the adults (9 minutes) is smaller than the interquartile range of the children (10 minutes); the range of the children (27 minutes) is greater than the range of the adults (23 minutes)",
      "number_profile_match": true,
-     "blind_solve_answer": "On average children took longer (median 33 > 27). Children's times slightly more spread (IQR 10 > 9; range 27 > 23).",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new data",
     "command_word": "Compare",
-    "question_text": "The table shows some information about the lengths of a group of trout.\n\nshortest length | 30 cm\ngreatest length | 50 cm\nmedian | 38 cm\nlower quartile | 35 cm\nupper quartile | 42 cm\n\n[A box plot has been drawn for the Trout from the information in the table.]\n\nThe box plot below shows the distribution of the lengths of a group of salmon.\n\n[The Salmon box plot is drawn on the same axis, Length (cm), from 25 to 65. It has left whisker end 33.5, left side of the box 41, median line 45, right side of the box 48 and right whisker end 58.5 cm.]\n\n(b) Compare the distribution of the lengths of a group of trout with the distribution of the lengths of a group of salmon.\n\n(2)",
+    "question_text": "The table shows some information about the lengths of a group of trout.\n\nshortest length | 30 cm\ngreatest length | 50 cm\nmedian | 38 cm\nlower quartile | 35 cm\nupper quartile | 42 cm\n\n[A box plot has been drawn for the trout from the information in the table.]\n\nThe box plot below shows the distribution of the lengths of a group of salmon.\n\n[The Salmon box plot is drawn on the same axis, Length (cm), from 25 to 65. It has left whisker end 33.5, left side of the box 41, median line 45, right side of the box 48 and right whisker end 58.5 cm.]\n\n(b) Compare the distribution of the lengths of a group of trout with the distribution of the lengths of a group of salmon.\n\n(2)",
     "figures": [
      {
       "type": "box_plot",
@@ -2795,20 +2795,20 @@
       "max": 58.5
      }
     ],
-    "answer": "The median length of the Trout (38 cm) is lower than the median length of the Salmon (45 cm), so the Trout are generally shorter; the interquartile range of the Trout (7 cm) is the same as the interquartile range of the Salmon (7 cm); the range of the Salmon (25.0 cm) is greater than the range of the Trout (20 cm)",
+    "answer": "The median length of the trout (38 cm) is lower than the median length of the salmon (45 cm), so the trout are generally shorter; the interquartile range of the trout (7 cm) is the same as the interquartile range of the salmon (7 cm); the range of the salmon (25 cm) is greater than the range of the trout (20 cm)",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "(ft) for a correct comparison of medians, in context",
       "accept": [
-       "eg the median length for the Trout is lower than the median length for the Salmon, or the Trout are generally shorter"
+       "eg the median length for the trout is lower than the median length for the salmon, or the trout are generally shorter"
       ]
      },
      {
       "mark": "C1",
       "criterion": "(ft) for a correct comparison of a measure of spread, in context",
       "accept": [
-       "eg the interquartile range of the Trout (7) compared with the Salmon (7), or the range of the Trout (20) compared with the Salmon (25.0)",
+       "eg the interquartile range of the trout (7) compared with the Salmon (7), or the range of the trout (20) compared with the Salmon (25)",
        "Comparisons for this mark can relate to the range or the IQR",
        "Simply quoting values for the median and range or IQR is insufficient: they must be compared. For 2 marks, at least one comparison must be in context. Figures need not be seen but if given they must be correct"
       ]
@@ -2817,7 +2817,7 @@
     "method_steps": [
      "Medians: 38 and 45",
      "IQRs: 7 and 7",
-     "Ranges: 20 and 25.0",
+     "Ranges: 20 and 25",
      "Compare each measure in words and in context"
     ],
     "common_errors": [
@@ -2830,19 +2830,19 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q11b",
-     "code_result": "The median length of the Trout (38 cm) is lower than the median length of the Salmon (45 cm), so the Trout are generally shorter; the interquartile range of the Trout (7 cm) is the same as the interquartile range of the Salmon (7 cm); the range of the Salmon (25.0 cm) is greater than the range of the Trout (20 cm)",
+     "code_result": "The median length of the trout (38 cm) is lower than the median length of the salmon (45 cm), so the trout are generally shorter; the interquartile range of the trout (7 cm) is the same as the interquartile range of the salmon (7 cm); the range of the salmon (25 cm) is greater than the range of the trout (20 cm)",
      "number_profile_match": true,
-     "blind_solve_answer": "Salmon longer on average (median 45 > 38). Spread of middle half same (IQR 7 both); salmon range larger (25 > 20).",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new data",
     "command_word": "Compare",
-    "question_text": "The table shows some information about the heights of the tomato plants in one greenhouse.\n\nleast height | 62 cm\ngreatest height | 90 cm\nmedian | 76 cm\nlower quartile | 70 cm\nupper quartile | 81 cm\n\n[A box plot has been drawn for the Greenhouse A from the information in the table.]\n\nThe box plot below shows the distribution of the heights of the tomato plants in a second greenhouse.\n\n[The Greenhouse B box plot is drawn on the same axis, Height (cm), from 50 to 95. It has left whisker end 55.5, left side of the box 65, median line 69, right side of the box 74 and right whisker end 84.5 cm.]\n\n(b) Compare the distribution of the heights of the tomato plants in one greenhouse with the distribution of the heights of the tomato plants in a second greenhouse.\n\n(2)",
+    "question_text": "The table shows some information about the heights of the tomato plants in one greenhouse.\n\nleast height | 62 cm\ngreatest height | 90 cm\nmedian | 76 cm\nlower quartile | 70 cm\nupper quartile | 81 cm\n\n[A box plot has been drawn for the plants in Greenhouse A from the information in the table.]\n\nThe box plot below shows the distribution of the heights of the tomato plants in a second greenhouse.\n\n[The Greenhouse B box plot is drawn on the same axis, Height (cm), from 50 to 95. It has left whisker end 55.5, left side of the box 65, median line 69, right side of the box 74 and right whisker end 84.5 cm.]\n\n(b) Compare the distribution of the heights of the tomato plants in one greenhouse with the distribution of the heights of the tomato plants in a second greenhouse.\n\n(2)",
     "figures": [
      {
       "type": "box_plot",
@@ -2863,20 +2863,20 @@
       "max": 84.5
      }
     ],
-    "answer": "The median height of the Greenhouse A (76 cm) is greater than the median height of the Greenhouse B (69 cm), so the Greenhouse A are generally taller; the interquartile range of the Greenhouse A (11 cm) is greater than the interquartile range of the Greenhouse B (9 cm); the range of the Greenhouse B (29.0 cm) is greater than the range of the Greenhouse A (28 cm)",
+    "answer": "The median height of the plants in Greenhouse A (76 cm) is greater than the median height of the plants in Greenhouse B (69 cm), so the plants in Greenhouse A are generally taller; the interquartile range of the plants in Greenhouse A (11 cm) is greater than the interquartile range of the plants in Greenhouse B (9 cm); the range of the plants in Greenhouse B (29 cm) is greater than the range of the plants in Greenhouse A (28 cm)",
     "mark_scheme": [
      {
       "mark": "C1",
       "criterion": "(ft) for a correct comparison of medians, in context",
       "accept": [
-       "eg the median height for the Greenhouse A is greater than the median height for the Greenhouse B, or the Greenhouse A are generally taller"
+       "eg the median height for the plants in Greenhouse A is greater than the median height for the plants in Greenhouse B, or the plants in Greenhouse A are generally taller"
       ]
      },
      {
       "mark": "C1",
       "criterion": "(ft) for a correct comparison of a measure of spread, in context",
       "accept": [
-       "eg the interquartile range of the Greenhouse A (11) compared with the Greenhouse B (9), or the range of the Greenhouse A (28) compared with the Greenhouse B (29.0)",
+       "eg the interquartile range of the plants in Greenhouse A (11) compared with the Greenhouse B (9), or the range of the plants in Greenhouse A (28) compared with the Greenhouse B (29)",
        "Comparisons for this mark can relate to the range or the IQR",
        "Simply quoting values for the median and range or IQR is insufficient: they must be compared. For 2 marks, at least one comparison must be in context. Figures need not be seen but if given they must be correct"
       ]
@@ -2885,7 +2885,7 @@
     "method_steps": [
      "Medians: 76 and 69",
      "IQRs: 11 and 9",
-     "Ranges: 28 and 29.0",
+     "Ranges: 28 and 29",
      "Compare each measure in words and in context"
     ],
     "common_errors": [
@@ -2898,13 +2898,13 @@
     "marks": 2,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q11b",
-     "code_result": "The median height of the Greenhouse A (76 cm) is greater than the median height of the Greenhouse B (69 cm), so the Greenhouse A are generally taller; the interquartile range of the Greenhouse A (11 cm) is greater than the interquartile range of the Greenhouse B (9 cm); the range of the Greenhouse B (29.0 cm) is greater than the range of the Greenhouse A (28 cm)",
+     "code_result": "The median height of the plants in Greenhouse A (76 cm) is greater than the median height of the plants in Greenhouse B (69 cm), so the plants in Greenhouse A are generally taller; the interquartile range of the plants in Greenhouse A (11 cm) is greater than the interquartile range of the plants in Greenhouse B (9 cm); the range of the plants in Greenhouse B (29 cm) is greater than the range of the plants in Greenhouse A (28 cm)",
      "number_profile_match": true,
-     "blind_solve_answer": "Greenhouse A plants taller on average (median 76 > 69). B less spread in IQR (9 < 11).",
-     "blind_solve_match": true,
-     "blind_mark_score": "2/2",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -2983,13 +2983,13 @@
    {
     "variation": "new brackets",
     "command_word": "Show that",
-    "question_text": "Show that (x + 1) (x − 3) (x + 5) can be written in the form ax³ + bx² + cx + d\nwhere a, b, c and d are integers.\n\n(Total for Question 12 is 3 marks)",
+    "question_text": "Show that (x − 3) (x + 4) (x − 2) can be written in the form ax³ + bx² + cx + d\nwhere a, b, c and d are integers.\n\n(Total for Question 12 is 3 marks)",
     "figures": [],
-    "answer": "x³ + 3x² − 13x − 15",
+    "answer": "x³ − x² − 14x + 24",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a method to find the product of two linear expressions (3 out of 4 terms correct or 4 correct terms ignoring signs), eg x² − 2x − 3",
+      "criterion": "for a method to find the product of two linear expressions (3 out of 4 terms correct or 4 correct terms ignoring signs), eg x² + x − 12",
       "accept": [
        "First product must be quadratic with at least 3 terms but need not be simplified or may be simplified incorrectly"
       ]
@@ -3001,14 +3001,14 @@
      },
      {
       "mark": "A1",
-      "criterion": "for x³ + 3x² − 13x − 15 shown",
+      "criterion": "for x³ − x² − 14x + 24 shown",
       "accept": []
      }
     ],
     "method_steps": [
-     "(x + 1)(x − 3) = x² − 2x − 3",
-     "Multiply by (x + 5) and collect like terms",
-     "x³ + 3x² − 13x − 15"
+     "(x − 3)(x + 4) = x² + x − 12",
+     "Multiply by (x − 2) and collect like terms",
+     "x³ − x² − 14x + 24"
     ],
     "common_errors": [
      "Sign errors when collecting terms (examiner report)",
@@ -3019,13 +3019,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q12",
-     "code_result": "x³ + 3x² − 13x − 15",
+     "code_result": "x³ − x² − 14x + 24",
      "number_profile_match": true,
-     "blind_solve_answer": "x^3+3x^2-13x-15",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -3148,49 +3148,49 @@
     }
    },
    {
-    "variation": "triangular numbers: 8T + 1 is a square",
+    "variation": "triangular numbers: difference of squares is a cube",
     "command_word": "Prove",
-    "question_text": "An expression for the nth term of the sequence of triangular numbers is n(n + 1)/2\n\nProve that 8 times any triangular number, plus 1, is a square number.\n\n(Total for Question 13 is 3 marks)",
+    "question_text": "An expression for the nth term of the sequence of triangular numbers is n(n + 1)/2\n\nProve that the difference between the squares of any two consecutive triangular numbers is a cube number.\n\n(Total for Question 13 is 3 marks)",
     "figures": [],
-    "answer": "8 × n(n + 1)/2 + 1 = 4n(n + 1) + 1 = 4n² + 4n + 1 = (2n + 1)², which is a square number",
+    "answer": "[(n + 1)(n + 2)/2]² − [n(n + 1)/2]² = (n + 1)²[(n + 2)² − n²]/4 = (n + 1)²(4n + 4)/4 = (n + 1)³, which is a cube number",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for multiplying a general triangular number by 8, eg 8 × n(n + 1)/2 or 4n(n + 1)",
+      "criterion": "for giving a general term for a consecutive triangular number, eg (n + 1)(n + 2)/2 or (n − 1)n/2",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "for adding 1 and expanding, eg 4n² + 4n + 1",
+      "criterion": "for [(n + 1)(n + 2)/2]² − [n(n + 1)/2]² oe, or a method to factorise as a difference of two squares",
       "accept": []
      },
      {
       "mark": "C1",
-      "criterion": "for completing the proof to show a square number, eg (2n + 1)²",
+      "criterion": "for completing the proof to show a cube number, eg (n + 1)³",
       "accept": []
      }
     ],
     "method_steps": [
-     "8 × n(n + 1)/2 = 4n(n + 1)",
-     "Add 1: 4n² + 4n + 1",
-     "Factorise: (2n + 1)²"
+     "The next triangular number is (n + 1)(n + 2)/2",
+     "Difference of squares: [(n + 1)(n + 2)/2]² − [n(n + 1)/2]² = (n + 1)²[(n + 2)² − n²]/4",
+     "(n + 2)² − n² = 4n + 4, so the result is (n + 1)²(4n + 4)/4 = (n + 1)³"
     ],
     "common_errors": [
      "Substituting values for n, which is not a proof (examiner report)",
-     "Writing the nth triangular number as n(n + 1) without the ÷ 2",
-     "Expanding to 4n² + 4n + 1 but not factorising it (examiner report)"
+     "Writing the next term as n + 1(n + 2)/2 with missing brackets (examiner report)",
+     "Squaring only the numerator, or expanding (n + 2)² − n² incorrectly"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q13_U01_S2",
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q13",
-     "code_result": "8 × n(n + 1)/2 + 1 = 4n(n + 1) + 1 = 4n² + 4n + 1 = (2n + 1)², which is a square number",
+     "code_result": "[(n + 1)(n + 2)/2]² − [n(n + 1)/2]² = (n + 1)²[(n + 2)² − n²]/4 = (n + 1)²(4n + 4)/4 = (n + 1)³, which is a cube number",
      "number_profile_match": true,
-     "blind_solve_answer": "= (2n+1)^2, a square",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -4049,7 +4049,7 @@
    {
     "variation": "new curve and time",
     "command_word": "Find",
-    "question_text": "Here is a graph of the volume of water, V litres, in a tank.\n\n[The graph of volume of water, V litres, in a tank, against time, is a smooth curve that gets steeper. It is drawn on a grid with time on the horizontal axis from 0 to 4 and volume on the vertical axis from 0 to 100. Points on the curve:\n\nTime (minutes) | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4\nVolume (litres) | 0.0 | 0.2 | 1.4 | 4.7 | 11.2 | 21.9 | 37.8 | 60.0 | 89.6]\n\n(a) Find an estimate of the gradient of the graph at time 3.5 minutes.\nYou must show how you get your answer.\n\n(3)",
+    "question_text": "Here is a graph of the volume of water, V litres, in a tank.\n\n[The graph of volume of water, V litres, in a tank, against time, is a smooth curve that gets steeper. It is drawn on a grid with time on the horizontal axis from 0 to 4 and volume on the vertical axis from 0 to 100. Points on the curve:\n\nTime (minutes) | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4\nVolume (litres) | 0.0 | 0.2 | 1.4 | 4.7 | 11.2 | 21.9 | 37.8 | 60.0 | 89.6]\n\n(a) Find an estimate of the gradient of the graph at time 3.5 minutes.\nYou must show how you get your answer, for example by using values from the table.\n\n(3)",
     "figures": [
      {
       "type": "curve graph",
@@ -4100,35 +4100,35 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a tangent drawn at time = 3.5",
+      "criterion": "for a method to estimate the tangent at time = 3.5, eg a tangent through two stated points such as (2.3, 0) and (3.5, 60.0), or two table values either side of 3.5, eg (3, 37.8) and (4, 89.6)",
       "accept": [
-       "The tangent must be seen to award any marks"
+       "A tangent drawn on a copy of the graph is also acceptable; a drawing is not required if the points used are stated"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(dep M1) for a complete method to find the gradient from the tangent, eg (60.0 − 0) ÷ (3.5 − 2.3) (= 51.5)",
+      "criterion": "(dep M1) for a complete method to find the gradient, eg (60.0 − 0) ÷ (3.5 − 2.3) (= 51.5) or (89.6 − 37.8) ÷ (4 − 3) (= 52)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 47 to 56, or ft an acceptable tangent",
+      "criterion": "for an answer in the range 47 to 56, or ft an acceptable method",
       "accept": [
        "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working"
       ]
      }
     ],
     "method_steps": [
-     "Draw a tangent to the curve at 3.5 minutes",
-     "Choose two points on the tangent, eg (2.3, 0) and (3.5, 60.0)",
-     "Gradient = change up ÷ change across = 51"
+     "Estimate the tangent at 3.5 minutes, eg using the table values either side: (3, 37.8) and (4, 89.6)",
+     "Gradient = change up ÷ change across = (89.6 − 37.8) ÷ (4 − 3) = 52, so about 51",
+     "Check the answer is sensible: the graph gets steeper"
     ],
     "common_errors": [
      "Not drawing a tangent at the given time (examiner report)",
      "Rounding values too early, thinking \"estimate\" means round (examiner report)",
      "Not using the scales on the axes correctly (examiner report)",
      "Using change across ÷ change up (examiner report)",
-     "Using a chord between two points on the curve with no tangent"
+     "Using two table values far apart on either side, so the chord is not close to the tangent"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q17_U01_S1",
     "marks": 3,
@@ -4136,17 +4136,17 @@
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q17a",
      "code_result": "About 51 litres per minute",
      "number_profile_match": true,
-     "blind_solve_answer": "About 52 litres per minute (accept ~45-60)",
-     "blind_solve_match": false,
-     "blind_mark_score": "0/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Tangent drawing cannot be done from text; used chord"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new curve and time",
     "command_word": "Find",
-    "question_text": "Here is a graph of the mass, M grams, of a plant.\n\n[The graph of mass, M grams, of a plant, against time, is a smooth curve that gets steeper. It is drawn on a grid with time on the horizontal axis from 0 to 4 and mass on the vertical axis from 0 to 100. Points on the curve:\n\nTime (weeks) | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4\nMass (grams) | 2.5 | 3.4 | 4.5 | 6.0 | 8.1 | 10.9 | 14.6 | 19.6 | 26.2]\n\n(a) Find an estimate of the gradient of the graph at time 2 weeks.\nYou must show how you get your answer.\n\n(3)",
+    "question_text": "Here is a graph of the mass, M grams, of a plant.\n\n[The graph of mass, M grams, of a plant, against time, is a smooth curve that gets steeper. It is drawn on a grid with time on the horizontal axis from 0 to 4 and mass on the vertical axis from 0 to 100. Points on the curve:\n\nTime (weeks) | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4\nMass (grams) | 2.5 | 3.4 | 4.5 | 6.0 | 8.1 | 10.9 | 14.6 | 19.6 | 26.2]\n\n(a) Find an estimate of the gradient of the graph at time 2 weeks.\nYou must show how you get your answer, for example by using values from the table.\n\n(3)",
     "figures": [
      {
       "type": "curve graph",
@@ -4197,35 +4197,35 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a tangent drawn at time = 2",
+      "criterion": "for a method to estimate the tangent at time = 2, eg a tangent through two stated points such as (0.3, 0) and (2, 8.1), or two table values either side of 2, eg (1.5, 6.0) and (2.5, 10.9)",
       "accept": [
-       "The tangent must be seen to award any marks"
+       "A tangent drawn on a copy of the graph is also acceptable; a drawing is not required if the points used are stated"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(dep M1) for a complete method to find the gradient from the tangent, eg (8.1 − 0) ÷ (2 − 0.3) (= 4.8)",
+      "criterion": "(dep M1) for a complete method to find the gradient, eg (8.1 − 0) ÷ (2 − 0.3) (= 4.8) or (10.9 − 6.0) ÷ (2.5 − 1.5) (= 4.9)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 4.4 to 5.1, or ft an acceptable tangent",
+      "criterion": "for an answer in the range 4.4 to 5.1, or ft an acceptable method",
       "accept": [
        "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working"
       ]
      }
     ],
     "method_steps": [
-     "Draw a tangent to the curve at 2 weeks",
-     "Choose two points on the tangent, eg (0.3, 0) and (2, 8.1)",
-     "Gradient = change up ÷ change across = 4.8"
+     "Estimate the tangent at 2 weeks, eg using the table values either side: (1.5, 6.0) and (2.5, 10.9)",
+     "Gradient = change up ÷ change across = (10.9 − 6.0) ÷ (2.5 − 1.5) = 4.9, so about 4.8",
+     "Check the answer is sensible: the graph gets steeper"
     ],
     "common_errors": [
      "Not drawing a tangent at the given time (examiner report)",
      "Rounding values too early, thinking \"estimate\" means round (examiner report)",
      "Not using the scales on the axes correctly (examiner report)",
      "Using change across ÷ change up (examiner report)",
-     "Using a chord between two points on the curve with no tangent"
+     "Using two table values far apart on either side, so the chord is not close to the tangent"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q17_U01_S2",
     "marks": 3,
@@ -4233,17 +4233,17 @@
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q17a",
      "code_result": "About 4.8 grams per week",
      "number_profile_match": true,
-     "blind_solve_answer": "About 4.9 grams per week",
-     "blind_solve_match": false,
-     "blind_mark_score": "0/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Tangent drawing cannot be done from text; used chord"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new curve and time",
     "command_word": "Find",
-    "question_text": "Here is a graph of the number of bacteria, N thousand, in a dish.\n\n[The graph of number of bacteria, N thousand, in a dish, against time, is a smooth curve that gets steeper. It is drawn on a grid with time on the horizontal axis from 0 to 4 and number of bacteria on the vertical axis from 0 to 100. Points on the curve:\n\nTime (hours) | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4\nNumber of bacteria (thousands) | 0.0 | 0.0 | 0.3 | 1.8 | 5.6 | 13.7 | 28.3 | 52.5 | 89.6]\n\n(a) Find an estimate of the gradient of the graph at time 3 hours.\nYou must show how you get your answer.\n\n(3)",
+    "question_text": "Here is a graph of the number of bacteria, N thousand, in a dish.\n\n[The graph of number of bacteria, N thousand, in a dish, against time, is a smooth curve that gets steeper. It is drawn on a grid with time on the horizontal axis from 0 to 4 and number of bacteria on the vertical axis from 0 to 100. Points on the curve:\n\nTime (hours) | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4\nNumber of bacteria (thousands) | 0.0 | 0.0 | 0.3 | 1.8 | 5.6 | 13.7 | 28.3 | 52.5 | 89.6]\n\n(a) Find an estimate of the gradient of the graph at time 3 hours.\nYou must show how you get your answer, for example by using values from the table.\n\n(3)",
     "figures": [
      {
       "type": "curve graph",
@@ -4294,35 +4294,35 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for a tangent drawn at time = 3",
+      "criterion": "for a method to estimate the tangent at time = 3, eg a tangent through two stated points such as (2.2, 0) and (3, 28.3), or two table values either side of 3, eg (2.5, 13.7) and (3.5, 52.5)",
       "accept": [
-       "The tangent must be seen to award any marks"
+       "A tangent drawn on a copy of the graph is also acceptable; a drawing is not required if the points used are stated"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(dep M1) for a complete method to find the gradient from the tangent, eg (28.3 − 0) ÷ (3 − 2.2) (= 37.8)",
+      "criterion": "(dep M1) for a complete method to find the gradient, eg (28.3 − 0) ÷ (3 − 2.2) (= 37.8) or (52.5 − 13.7) ÷ (3.5 − 2.5) (= 39)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 35 to 41, or ft an acceptable tangent",
+      "criterion": "for an answer in the range 35 to 41, or ft an acceptable method",
       "accept": [
        "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working"
       ]
      }
     ],
     "method_steps": [
-     "Draw a tangent to the curve at 3 hours",
-     "Choose two points on the tangent, eg (2.2, 0) and (3, 28.3)",
-     "Gradient = change up ÷ change across = 38"
+     "Estimate the tangent at 3 hours, eg using the table values either side: (2.5, 13.7) and (3.5, 52.5)",
+     "Gradient = change up ÷ change across = (52.5 − 13.7) ÷ (3.5 − 2.5) = 39, so about 38",
+     "Check the answer is sensible: the graph gets steeper"
     ],
     "common_errors": [
      "Not drawing a tangent at the given time (examiner report)",
      "Rounding values too early, thinking \"estimate\" means round (examiner report)",
      "Not using the scales on the axes correctly (examiner report)",
      "Using change across ÷ change up (examiner report)",
-     "Using a chord between two points on the curve with no tangent"
+     "Using two table values far apart on either side, so the chord is not close to the tangent"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_3H_Q17_U01_S3",
     "marks": 3,
@@ -4330,11 +4330,11 @@
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q17a",
      "code_result": "About 38 thousand per hour",
      "number_profile_match": true,
-     "blind_solve_answer": "About 39 thousand per hour",
-     "blind_solve_match": false,
-     "blind_mark_score": "0/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Tangent drawing cannot be done from text; used chord"
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4517,7 +4517,7 @@
       "note": "Diagram NOT accurately drawn"
      }
     ],
-    "answer": "217. cm²",
+    "answer": "217 cm²",
     "mark_scheme": [
      {
       "mark": "P1",
@@ -4555,7 +4555,7 @@
      "Radius of the top = 6/15 × 4 = 1.6 cm",
      "Curved surface of frustum = π × 4 × 15 − π × 1.6 × 6 = 158.34...",
      "Add the two circles: π × 4² + π × 1.6² = 58.31...",
-     "Total = 216.644... = 217. cm²"
+     "Total = 216.644... = 217 cm²"
     ],
     "common_errors": [
      "Halving the base radius instead of using the ratio 6/15 (examiner report)",
@@ -4567,13 +4567,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q18",
-     "code_result": "217. cm²",
+     "code_result": "217 cm²",
      "number_profile_match": true,
-     "blind_solve_answer": "217 cm^2",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -4590,7 +4590,7 @@
       "note": "Diagram NOT accurately drawn"
      }
     ],
-    "answer": "448. cm²",
+    "answer": "448 cm²",
     "mark_scheme": [
      {
       "mark": "P1",
@@ -4628,7 +4628,7 @@
      "Radius of the top = 8/20 × 6 = 2.4 cm",
      "Curved surface of frustum = π × 6 × 20 − π × 2.4 × 8 = 316.67...",
      "Add the two circles: π × 6² + π × 2.4² = 131.19...",
-     "Total = 447.865... = 448. cm²"
+     "Total = 447.865... = 448 cm²"
     ],
     "common_errors": [
      "Halving the base radius instead of using the ratio 8/20 (examiner report)",
@@ -4640,13 +4640,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q18",
-     "code_result": "448. cm²",
+     "code_result": "448 cm²",
      "number_profile_match": true,
-     "blind_solve_answer": "448 cm^2",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -4663,7 +4663,7 @@
       "note": "Diagram NOT accurately drawn"
      }
     ],
-    "answer": "491. cm²",
+    "answer": "491 cm²",
     "mark_scheme": [
      {
       "mark": "P1",
@@ -4701,7 +4701,7 @@
      "Radius of the top = 12/20 × 7 = 4.2 cm",
      "Curved surface of frustum = π × 7 × 20 − π × 4.2 × 12 = 281.49...",
      "Add the two circles: π × 7² + π × 4.2² = 209.36...",
-     "Total = 490.842... = 491. cm²"
+     "Total = 490.842... = 491 cm²"
     ],
     "common_errors": [
      "Halving the base radius instead of using the ratio 12/20 (examiner report)",
@@ -4713,13 +4713,13 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q18",
-     "code_result": "491. cm²",
+     "code_result": "491 cm²",
      "number_profile_match": true,
-     "blind_solve_answer": "491 cm^2",
-     "blind_solve_match": true,
-     "blind_mark_score": "5/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4884,20 +4884,20 @@
    {
     "variation": "new decimal",
     "command_word": "Prove",
-    "question_text": "Prove algebraically that 0.245 (with the 45 recurring, ie 0.2454545…) can be written as 27/110\n\n(Total for Question 20 is 3 marks)",
+    "question_text": "Prove algebraically that 0.245 (with the 45 recurring, ie 0.24545…) can be written as 27/110\n\n(Total for Question 20 is 3 marks)",
     "figures": [],
-    "answer": "x = 0.2454545…; 1000x − 10x = 245.45… − 2.45… = 241; 990x = 241; x = 241/990 = 27/110",
+    "answer": "x = 0.24545…; 1000x − 10x = 245.4545… − 2.4545… = 243; 990x = 243; x = 243/990 = 27/110",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for (10x =) 2.4545… or (100x =) 245.4545… or (1000x =) 24545.4545…",
+      "criterion": "for (10x =) 2.4545… or (1000x =) 245.4545…",
       "accept": [
        "Any recurring notation acceptable throughout. Proofs with terminating decimals (at least 5 figures) score M1M1C0"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) 245.45… − 2.45… (= 241) or 241/990, or (100x − x =) 245.45… − 0.245… (= 241/10)",
+      "criterion": "(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) 245.4545… − 2.4545… (= 243) or 243/990",
       "accept": []
      },
      {
@@ -4908,9 +4908,9 @@
     ],
     "method_steps": [
      "Let x = 0.24545…",
-     "10x = 2.4545… and 1000x = 245.45…",
-     "1000x − 10x = 241, so 990x = 241",
-     "x = 241/990 = 27/110"
+     "10x = 2.4545… and 1000x = 245.4545…",
+     "1000x − 10x = 243, so 990x = 243",
+     "x = 243/990 = 27/110"
     ],
     "common_errors": [
      "Not showing that the decimals recur, eg writing terminating decimals (examiner report)",
@@ -4921,32 +4921,32 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q20",
-     "code_result": "x = 0.2454545…; 1000x − 10x = 245.45… − 2.45… = 241; 990x = 241; x = 241/990 = 27/110",
+     "code_result": "x = 0.24545…; 1000x − 10x = 245.4545… − 2.4545… = 243; 990x = 243; x = 243/990 = 27/110",
      "number_profile_match": true,
-     "blind_solve_answer": "=27/110",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new decimal",
     "command_word": "Prove",
-    "question_text": "Prove algebraically that 0.416 (with the 16 recurring, ie 0.4161616…) can be written as 206/495\n\n(Total for Question 20 is 3 marks)",
+    "question_text": "Prove algebraically that 0.416 (with the 16 recurring, ie 0.41616…) can be written as 206/495\n\n(Total for Question 20 is 3 marks)",
     "figures": [],
-    "answer": "x = 0.4161616…; 1000x − 10x = 416.16… − 4.16… = 408; 990x = 408; x = 408/990 = 206/495",
+    "answer": "x = 0.41616…; 1000x − 10x = 416.1616… − 4.1616… = 412; 990x = 412; x = 412/990 = 206/495",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for (10x =) 4.1616… or (100x =) 416.1616… or (1000x =) 41616.1616…",
+      "criterion": "for (10x =) 4.1616… or (1000x =) 416.1616…",
       "accept": [
        "Any recurring notation acceptable throughout. Proofs with terminating decimals (at least 5 figures) score M1M1C0"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) 416.16… − 4.16… (= 408) or 408/990, or (100x − x =) 416.16… − 0.416… (= 204/5)",
+      "criterion": "(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) 416.1616… − 4.1616… (= 412) or 412/990",
       "accept": []
      },
      {
@@ -4957,9 +4957,9 @@
     ],
     "method_steps": [
      "Let x = 0.41616…",
-     "10x = 4.1616… and 1000x = 416.16…",
-     "1000x − 10x = 408, so 990x = 408",
-     "x = 408/990 = 206/495"
+     "10x = 4.1616… and 1000x = 416.1616…",
+     "1000x − 10x = 412, so 990x = 412",
+     "x = 412/990 = 206/495"
     ],
     "common_errors": [
      "Not showing that the decimals recur, eg writing terminating decimals (examiner report)",
@@ -4970,32 +4970,32 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q20",
-     "code_result": "x = 0.4161616…; 1000x − 10x = 416.16… − 4.16… = 408; 990x = 408; x = 408/990 = 206/495",
+     "code_result": "x = 0.41616…; 1000x − 10x = 416.1616… − 4.1616… = 412; 990x = 412; x = 412/990 = 206/495",
      "number_profile_match": true,
-     "blind_solve_answer": "=206/495",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new decimal",
     "command_word": "Prove",
-    "question_text": "Prove algebraically that 0.612 (with the 12 recurring, ie 0.6121212…) can be written as 101/165\n\n(Total for Question 20 is 3 marks)",
+    "question_text": "Prove algebraically that 0.612 (with the 12 recurring, ie 0.61212…) can be written as 101/165\n\n(Total for Question 20 is 3 marks)",
     "figures": [],
-    "answer": "x = 0.6121212…; 1000x − 10x = 612.12… − 6.12… = 600; 990x = 600; x = 600/990 = 101/165",
+    "answer": "x = 0.61212…; 1000x − 10x = 612.1212… − 6.1212… = 606; 990x = 606; x = 606/990 = 101/165",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for (10x =) 6.1212… or (100x =) 612.1212… or (1000x =) 61212.1212…",
+      "criterion": "for (10x =) 6.1212… or (1000x =) 612.1212…",
       "accept": [
        "Any recurring notation acceptable throughout. Proofs with terminating decimals (at least 5 figures) score M1M1C0"
       ]
      },
      {
       "mark": "M1",
-      "criterion": "(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) 612.12… − 6.12… (= 600) or 600/990, or (100x − x =) 612.12… − 0.612… (= 60)",
+      "criterion": "(dep M1) for a method using two recurring decimals that leads to a terminating decimal difference, using correct multiples of x, eg (1000x − 10x =) 612.1212… − 6.1212… (= 606) or 606/990",
       "accept": []
      },
      {
@@ -5006,9 +5006,9 @@
     ],
     "method_steps": [
      "Let x = 0.61212…",
-     "10x = 6.1212… and 1000x = 612.12…",
-     "1000x − 10x = 600, so 990x = 600",
-     "x = 600/990 = 101/165"
+     "10x = 6.1212… and 1000x = 612.1212…",
+     "1000x − 10x = 606, so 990x = 606",
+     "x = 606/990 = 101/165"
     ],
     "common_errors": [
      "Not showing that the decimals recur, eg writing terminating decimals (examiner report)",
@@ -5019,13 +5019,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_3h.py::q20",
-     "code_result": "x = 0.6121212…; 1000x − 10x = 612.12… − 6.12… = 600; 990x = 600; x = 600/990 = 101/165",
+     "code_result": "x = 0.61212…; 1000x − 10x = 612.1212… − 6.1212… = 606; 990x = 606; x = 606/990 = 101/165",
      "number_profile_match": true,
-     "blind_solve_answer": "=101/165",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -5062,7 +5062,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for writing a correct equation without fractions, eg (1 − 3x) × 1 + 5(x + 5) = (1 − 3x)(x + 5) oe",
+      "criterion": "for writing a correct equation without fractions, eg (1 − 3x) + 5(x + 5) = (1 − 3x)(x + 5) oe",
       "accept": []
      },
      {
@@ -5083,7 +5083,7 @@
     ],
     "method_steps": [
      "Multiply every term by (x + 5)(1 − 3x)",
-     "1(1 − 3x) + 5(x + 5) = (x + 5)(1 − 3x)",
+     "(1 − 3x) + 5(x + 5) = (x + 5)(1 − 3x)",
      "3x² + 16x + 21 = 0",
      "x = −3 or x = −7/3"
     ],
@@ -5115,7 +5115,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for writing a correct equation without fractions, eg (2 − 2x) × 1 + 3(x + 5) = (2 − 2x)(x + 5) oe",
+      "criterion": "for writing a correct equation without fractions, eg (2 − 2x) + 3(x + 5) = (2 − 2x)(x + 5) oe",
       "accept": []
      },
      {
@@ -5136,7 +5136,7 @@
     ],
     "method_steps": [
      "Multiply every term by (x + 5)(2 − 2x)",
-     "1(2 − 2x) + 3(x + 5) = (x + 5)(2 − 2x)",
+     "(2 − 2x) + 3(x + 5) = (x + 5)(2 − 2x)",
      "2x² + 9x + 7 = 0",
      "x = −7/2 or x = −1"
     ],
@@ -5168,7 +5168,7 @@
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for writing a correct equation without fractions, eg (2 − 2x) × 3 + 1(x + 5) = (2 − 2x)(x + 5) oe",
+      "criterion": "for writing a correct equation without fractions, eg (2 − 2x) × 3 + (x + 5) = (2 − 2x)(x + 5) oe",
       "accept": []
      },
      {
@@ -5189,7 +5189,7 @@
     ],
     "method_steps": [
      "Multiply every term by (x + 5)(2 − 2x)",
-     "3(2 − 2x) + 1(x + 5) = (x + 5)(2 − 2x)",
+     "3(2 − 2x) + (x + 5) = (x + 5)(2 − 2x)",
      "2x² + 3x + 1 = 0",
      "x = −1 or x = −1/2"
     ],
@@ -5247,14 +5247,14 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a(3, 1) + b(5, 2) = k(13, 5) oe, or for setting up a linear equation in a or b, eg 3a + 5b = 13k or 1a + 2b = 5k, k ≠ 0, 1, or for 3a + 5b = 13 and 1a + 2b = 5",
+      "criterion": "for a(3, 1) + b(5, 2) = k(13, 5) oe, or for setting up a linear equation in a or b, eg 3a + 5b = 13k or a + 2b = 5k, k ≠ 0, 1, or for 3a + 5b = 13 and a + 2b = 5",
       "accept": [
        "Accept any non zero value substituted for k"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for a process to solve the simultaneous equations to get b = 2k and a = k, or both 3a + 5b = 13k and 1a + 2b = 5k with a process to eliminate k",
+      "criterion": "for a process to solve the simultaneous equations to get b = 2k and a = k, or both 3a + 5b = 13k and a + 2b = 5k with a process to eliminate k",
       "accept": []
      },
      {
@@ -5264,7 +5264,7 @@
      }
     ],
     "method_steps": [
-     "3a + 5b = 13k and 1a + 2b = 5k",
+     "3a + 5b = 13k and a + 2b = 5k",
      "Solve for a and b in terms of k: a = k, b = 2k",
      "So b = 2a"
     ],
@@ -5295,14 +5295,14 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a(6, 1) + b(2, 1) = k(14, 5) oe, or for setting up a linear equation in a or b, eg 6a + 2b = 14k or 1a + 1b = 5k, k ≠ 0, 1, or for 6a + 2b = 14 and 1a + 1b = 5",
+      "criterion": "for a(6, 1) + b(2, 1) = k(14, 5) oe, or for setting up a linear equation in a or b, eg 6a + 2b = 14k or a + b = 5k, k ≠ 0, 1, or for 6a + 2b = 14 and a + b = 5",
       "accept": [
        "Accept any non zero value substituted for k"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for a process to solve the simultaneous equations to get b = 4k and a = k, or both 6a + 2b = 14k and 1a + 1b = 5k with a process to eliminate k",
+      "criterion": "for a process to solve the simultaneous equations to get b = 4k and a = k, or both 6a + 2b = 14k and a + b = 5k with a process to eliminate k",
       "accept": []
      },
      {
@@ -5312,7 +5312,7 @@
      }
     ],
     "method_steps": [
-     "6a + 2b = 14k and 1a + 1b = 5k",
+     "6a + 2b = 14k and a + b = 5k",
      "Solve for a and b in terms of k: a = k, b = 4k",
      "So b = 4a"
     ],
@@ -5350,7 +5350,7 @@
      },
      {
       "mark": "P1",
-      "criterion": "for a process to solve the simultaneous equations to get b = 5k/4 and a = 1k/4, or both 4a + 8b = 11k and 5a + 3b = 5k with a process to eliminate k",
+      "criterion": "for a process to solve the simultaneous equations to get b = 5k/4 and a = k/4, or both 4a + 8b = 11k and 5a + 3b = 5k with a process to eliminate k",
       "accept": []
      },
      {
@@ -5361,7 +5361,7 @@
     ],
     "method_steps": [
      "4a + 8b = 11k and 5a + 3b = 5k",
-     "Solve for a and b in terms of k: a = 1k/4, b = 5k/4",
+     "Solve for a and b in terms of k: a = k/4, b = 5k/4",
      "So b = 5a"
     ],
     "common_errors": [
@@ -5431,19 +5431,19 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a first step, eg to find the gradient of the line (radius) joining (0, 0) to (−8, 6), eg (6 − 0)/(−8 − 0) (= −3/4)  OR  finds the length² for one side of the triangle, eg (−8 − −12.5)² + 6² (= 56.25) or −8² + 6² (= 100) or 156.25",
+      "criterion": "for a first step, eg to find the gradient of the line (radius) joining (0, 0) to (−8, 6), eg (6 − 0)/(−8 − 0) (= −3/4)  OR  finds the length² for one side of the triangle, eg (−8 − (−12.5))² + 6² (= 56.25) or (−8)² + 6² (= 100) or 156.25",
       "accept": [
        "Alternative processes may be seen and should be duly credited"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"-3/4\" (= 4/3)  OR  finds the length² for two sides of the triangle",
+      "criterion": "for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"−3/4\" (= 4/3)  OR  finds the length² for two sides of the triangle",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "for a third step, eg to find the gradient of the line joining (−12.5, 0) to (−8, 6), (6 − 0)/(−8 − −12.5) (= 4/3), or finds the equation of the tangent, eg y = 4/3x + 50/3  OR  for a process to use Pythagoras' rule, eg 100 + 56.25 (= 156.25)",
+      "criterion": "for a third step, eg to find the gradient of the line joining (−12.5, 0) to (−8, 6), (6 − 0)/(−8 − (−12.5)) (= 4/3), or finds the equation of the tangent, eg y = 4/3x + 50/3  OR  for a process to use Pythagoras' rule, eg 100 + 56.25 (= 156.25)",
       "accept": []
      },
      {
@@ -5457,7 +5457,7 @@
     "method_steps": [
      "Gradient of OP = 6/(−8) = −3/4",
      "Tangent is perpendicular to OP: gradient = 4/3",
-     "Tangent: y − 6 = 4/3(x − −8), which gives y = 0 when x = −12.5",
+     "Tangent: y − 6 = 4/3(x + 8), which gives y = 0 when x = −12.5",
      "This is the point claimed, so Sam is correct"
     ],
     "common_errors": [
@@ -5503,19 +5503,19 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a first step, eg to find the gradient of the line (radius) joining (0, 0) to (−5, 12), eg (12 − 0)/(−5 − 0) (= −12/5)  OR  finds the length² for one side of the triangle, eg (−5 − −33.8)² + 12² (= 973.44) or −5² + 12² (= 169) or 1142.44",
+      "criterion": "for a first step, eg to find the gradient of the line (radius) joining (0, 0) to (−5, 12), eg (12 − 0)/(−5 − 0) (= −12/5)  OR  finds the length² for one side of the triangle, eg (−5 − (−33.8))² + 12² (= 973.44) or (−5)² + 12² (= 169) or 1142.44",
       "accept": [
        "Alternative processes may be seen and should be duly credited"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"-12/5\" (= 5/12)  OR  finds the length² for two sides of the triangle",
+      "criterion": "for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"−12/5\" (= 5/12)  OR  finds the length² for two sides of the triangle",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "for a third step, eg to find the gradient of the line joining (−33.8, 0) to (−5, 12), (12 − 0)/(−5 − −33.8) (= 5/12), or finds the equation of the tangent, eg y = 5/12x + 169/12  OR  for a process to use Pythagoras' rule, eg 169 + 973.44 (= 1142.44)",
+      "criterion": "for a third step, eg to find the gradient of the line joining (−33.8, 0) to (−5, 12), (12 − 0)/(−5 − (−33.8)) (= 5/12), or finds the equation of the tangent, eg y = 5/12x + 169/12  OR  for a process to use Pythagoras' rule, eg 169 + 973.44 (= 1142.44)",
       "accept": []
      },
      {
@@ -5529,7 +5529,7 @@
     "method_steps": [
      "Gradient of OP = 12/(−5) = −12/5",
      "Tangent is perpendicular to OP: gradient = 5/12",
-     "Tangent: y − 12 = 5/12(x − −5), which gives y = 0 when x = −33.8",
+     "Tangent: y − 12 = 5/12(x + 5), which gives y = 0 when x = −33.8",
      "This is the point claimed, so Priya is correct"
     ],
     "common_errors": [
@@ -5575,19 +5575,19 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for a first step, eg to find the gradient of the line (radius) joining (0, 0) to (−9, 12), eg (12 − 0)/(−9 − 0) (= −4/3)  OR  finds the length² for one side of the triangle, eg (−9 − −25)² + 12² (= 400) or −9² + 12² (= 225) or 625",
+      "criterion": "for a first step, eg to find the gradient of the line (radius) joining (0, 0) to (−9, 12), eg (12 − 0)/(−9 − 0) (= −4/3)  OR  finds the length² for one side of the triangle, eg (−9 − (−25))² + 12² (= 400) or (−9)² + 12² (= 225) or 625",
       "accept": [
        "Alternative processes may be seen and should be duly credited"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"-4/3\" (= 3/4)  OR  finds the length² for two sides of the triangle",
+      "criterion": "for a second step, eg to find the gradient of the tangent, eg −1 ÷ \"−4/3\" (= 3/4)  OR  finds the length² for two sides of the triangle",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "for a third step, eg to find the gradient of the line joining (−25, 0) to (−9, 12), (12 − 0)/(−9 − −25) (= 3/4), or finds the equation of the tangent, eg y = 3/4x + 75/4  OR  for a process to use Pythagoras' rule, eg 225 + 400 (= 625)",
+      "criterion": "for a third step, eg to find the gradient of the line joining (−25, 0) to (−9, 12), (12 − 0)/(−9 − (−25)) (= 3/4), or finds the equation of the tangent, eg y = 3/4x + 75/4  OR  for a process to use Pythagoras' rule, eg 225 + 400 (= 625)",
       "accept": []
      },
      {
@@ -5601,7 +5601,7 @@
     "method_steps": [
      "Gradient of OP = 12/(−9) = −4/3",
      "Tangent is perpendicular to OP: gradient = 3/4",
-     "Tangent: y − 12 = 3/4(x − −9), which gives y = 0 when x = −25",
+     "Tangent: y − 12 = 3/4(x + 9), which gives y = 0 when x = −25",
      "This is the point claimed, so Jo is correct"
     ],
     "common_errors": [

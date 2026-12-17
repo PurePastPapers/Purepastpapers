@@ -90,9 +90,9 @@ def q15():
         est = F(d(t0 + 1) - d(t0 - 1), 2); assert est == g and g != 25 and 2 <= t0 <= 5
         tol = max(2, round(0.12*g)); lo, hi = g - tol, g + tol
         tbl = ", ".join(f"t = {t}: d = {v}" for t, v in pts)
-        out.append(sh("new curve and time", f"{intro}\n\nThe distance-time graph shows the {what} t seconds after the start. The curve is smooth and passes through these points:\n{tbl}\n\nWork out an estimate for the gradient of the graph at t = {t0}\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)", f"{g} m/s (accept {lo} to {hi})",
-          ms(("M1", f"for a tangent drawn at t = {t0}, or an equivalent method using the values given either side of t = {t0}", "A tangent or the values used must be seen to award any marks"),
-              ("M1", f"for a complete method to find the gradient from the tangent, eg {d(t0+1)} − {d(t0-1)} over {t0+1} − {t0-1}, ie ({d(t0+1) - d(t0-1)}) ÷ {2}", "This mark can be awarded if the tangent is drawn at t ≠ {0}".format(t0)),
+        out.append(sh("new curve and time", f"{intro}\n\nThe distance-time graph shows the {what} t seconds after the start. The graph is a smooth curve; it is given here only as this table of points on the curve:\n{tbl}\n\nWork out an estimate for the gradient of the graph at t = {t0}\nUse the table: find the gradient of the chord joining the points either side of t = {t0} (this approximates the tangent at t = {t0}).\nYou must show how you get your answer.\n\n(Total for Question 15 is 3 marks)", f"{g} m/s (accept {lo} to {hi})",
+          ms(("M1", f"for using the table values either side of t = {t0}, ie d = {d(t0-1)} at t = {t0-1} and d = {d(t0+1)} at t = {t0+1}, to form a chord (or for a tangent at t = {t0} drawn on a sketch of the curve)", "The values used must be seen to award any marks"),
+              ("M1", f"for a complete method to find the gradient from the tangent, eg {d(t0+1)} − {d(t0-1)} over {t0+1} − {t0-1}, ie ({d(t0+1) - d(t0-1)}) ÷ {2}", "Accept a chord using other table values close to t = {0} if the method is complete".format(t0)),
               ("A1", f"for answer in the range {lo} to {hi} or ft acceptable tangent", "Award 0 marks for a correct answer (in the range) with no (or incorrect) supportive working")),
           [f"Draw a tangent at t = {t0} (or use the values at t = {t0-1} and t = {t0+1})", f"Gradient = change in d ÷ change in t = ({d(t0+1)} − {d(t0-1)}) ÷ {2}", f"= {g}"],
           ["Dividing d by t at t = " + str(t0) + " (the gradient of a line from the origin)", "Drawing a chord instead of a tangent", "Reading values from the graph incorrectly", "Leaving the answer as a fraction with non-integer parts"],
@@ -130,11 +130,14 @@ U["Q16_U02"] = dict(type="algebra (interpret multiplier)", method="New k compare
 
 # ---------------------------------------------------------------- Q17 quadratics
 Q17P = ((2, 3, 3, -5), (2, -3, 4, 1), (3, 2, 2, -5))   # (px+q)(rx+s)
+def pq(a, b, c):
+    return f"{a}x² {'+' if b > 0 else '−'} {abs(b) if abs(b) != 1 else ''}x {'+' if c > 0 else '−'} {abs(c)}"
+
 def q17a():
     out = []
     for p, q, r, s in Q17P:
         a, b, c = p*r, p*s + q*r, q*s; x = sp.symbols("x"); assert sp.expand((p*x + q)*(r*x + s)) == a*x**2 + b*x + c and b != -5 and (a, b, c) != (6, -5, -4)
-        out.append(sh("new quadratic", f"(a) Factorise {poly(a, b, c)}\n\n(2)", f"({lin(p, q)})({lin(r, s)})",
+        out.append(sh("new quadratic", f"(a) Factorise {pq(a, b, c)}\n\n(2)", f"({lin(p, q)})({lin(r, s)})",
           ms(("M1", f"for ({p}x ± {abs(q)})({r}x ± {abs(s)}) oe, or for brackets which when expanded give 2 out of 3 terms correct"), ("A1", "cao")),
           [f"Find two numbers with product {a*c} and sum {b}", f"Split the middle term and factorise: ({lin(p, q)})({lin(r, s)})", "Check by expanding"],
           [f"Sign errors, eg ({lin(p, -q)})({lin(r, -s)})", "Only getting two of the three terms right on expanding", "Not checking the factors by expanding"]))
@@ -145,7 +148,7 @@ def q17b():
         a, b, c = p*r, p*s + q*r, q*s; r1, r2 = sorted([F(-q, p), F(-s, r)]); assert r1 < 0 < r2 or r1 < r2
         assert a > 0 and r1 < r2
         ans = f"{fs(r1)} < x < {fs(r2)}"
-        out.append(sh("new quadratic", f"(b) Hence, or otherwise, solve {poly(a, b, c)} < 0\n\n(2)", ans,
+        out.append(sh("new quadratic", f"(b) Hence, or otherwise, solve {pq(a, b, c)} < 0\n\n(2)", ans,
           ms(("M1", f"for two critical values with at least one correct, {fs(r1)} or {fs(r2)}, or ft their critical values from (a)"), ("A1", f"for {ans} oe, eg x < {fs(r2)}, x > {fs(r1)}")),
           [f"Critical values from the factors: x = {fs(r1)} and x = {fs(r2)}", "The graph of a positive quadratic is below the x-axis between the roots", ans],
           ["Giving x < r1 and x > r2 (outside the roots) instead of between them", "Wrong sign on a critical value from the factors", "Writing the critical values only"]))
@@ -184,10 +187,10 @@ def q19a():
     for k in Q19A:
         x0 = math.degrees(math.asin(k)); x1 = round(x0); x2 = 180 - x1; lo = x1 - 2; hi = x1 + 2
         assert x1 != 18 and abs(x0 - x1) > 0.05 and 180 - x0 > 0
-        out.append(sh("new value", f"Here is a table of values for the graph of y = sin x° for 0 ≤ x ≤ 180 (x : y)\n{sintab()}\n\nThe graph is the curve through these points for −180 ≤ x ≤ 180, passing through (−180, 0), (−90, −1), (0, 0), (90, 1) and (180, 0), and for negative x, y(−x) = −y(x).\n\n(a) Use the graph to find estimates for the solutions of\n\nsin x° = {k}   for −180 ≤ x ≤ 180\n\n(2)", f"{x1} and {x2}",
-          ms(("M1", f"for a correct method, eg line drawn at y = {k} to the sine curve or point(s) marked on the sine curve, or interpolating between table values either side of {k}", "or for one correct value"),
+        out.append(sh("new value", f"Here is a table of values for the graph of y = sin x° for 0 ≤ x ≤ 180 (x : y)\n{sintab()}\n\nThe graph is the curve through these points for −180 ≤ x ≤ 180, passing through (−180, 0), (−90, −1), (0, 0), (90, 1) and (180, 0), and for negative x, y(−x) = −y(x).\n\n(a) Use the table of values and the shape of the graph described above to find estimates for the solutions of\n\nsin x° = {k}   for −180 ≤ x ≤ 180\n\n(2)", f"{x1} and {x2}",
+          ms(("M1", f"for a correct method, eg interpolating between the table values either side of {k}, or using the symmetry of the curve about x = 90, or a line at y = {k} on a sketch of the curve", "or for one correct value"),
               ("A1", f"for answers in the range {lo} to {hi} and {180 - hi} to {180 - lo} and no incorrect values")),
-          [f"Draw the line y = {k} across the curve (or use the table to find where y = {k})", f"First solution about {x1}", f"By symmetry about x = 90, the second solution is 180 − {x1} = {x2}"],
+          [f"Use the table to find where y = {k}, between the two table values either side of {k}", f"First solution about {x1}", f"By symmetry about x = 90, the second solution is 180 − {x1} = {x2}"],
           ["Giving only the first solution (not realising there are two)", "Reading the scale of the x-axis incorrectly", "Giving a negative solution as well"],
           figures=[{"type": "line_graph", "x_label": "x", "y_label": "y = sin x°", "points": [[x, round(math.sin(math.radians(x)), 3)] for x in range(-180, 181, 10)], "caption": "Graph of y = sin x° for −180 ≤ x ≤ 180"}]))
     return out
@@ -248,11 +251,11 @@ def q21b():
         xr, yr = q21vals(R, p, q); assert xr > 0 and yr > 0 and (xr, yr) != (7.2, 10.8) and xr != int(xr)
         tol = F(2, 10)
         ans = f"x = {xr}, y = {yr} and x = −{xr}, y = −{yr}"
-        out.append(sh("new circle and line", f"The graph of x² + y² = {R*R} is a circle with centre (0, 0) and radius {R}.\n\n(b) Use your graph to find estimates for the solutions of the simultaneous equations\n\nx² + y² = {R*R}\n{p}y = {q}x\n\n(If you cannot draw, work out the two points where the line meets the circle, to 1 decimal place.)\n\n(3)", ans,
-          ms(("M1", f"for drawing the line {p}y = {q}x"),
-              ("A1", f"for both x values correct or both y values correct or one pair of x and y values correct ft from (a) dep on B1", f"For both A marks accept answers in the ranges x = {dec(xr - 0.2, 1)} to {dec(xr + 0.2, 1)}, y = {dec(yr - 0.2, 1)} to {dec(yr + 0.2, 1)} and x = −{dec(xr + 0.2, 1)} to −{dec(xr - 0.2, 1)}, y = −{dec(yr + 0.2, 1)} to −{dec(yr - 0.2, 1)}"),
-              ("A1", "for both correct pairs of values correctly matched ft from (a) dep on B1", "Accept values given as coordinates")),
-          [f"Draw the line {p}y = {q}x through (0, 0) and ({p}, {q})", "Read off where it crosses the circle in the first and third quadrants", ans],
+        out.append(sh("new circle and line", f"The graph of x² + y² = {R*R} is a circle with centre (0, 0) and radius {R}.\n\n(b) Find estimates for the solutions of the simultaneous equations\n\nx² + y² = {R*R}\n{p}y = {q}x\n\nGive your values of x and y correct to 1 decimal place. You may draw the line on a sketch of the circle, or work out the two points where the line meets the circle.\n\n(3)", ans,
+          ms(("M1", f"for drawing the line {p}y = {q}x (through (0, 0) and ({p}, {q})) on a sketch of the circle, or for substituting y = {q}x/{p} into x² + y² = {R*R}"),
+              ("A1", f"for both x values correct or both y values correct or one pair of x and y values correct", f"For both A marks accept answers in the ranges x = {dec(xr - 0.2, 1)} to {dec(xr + 0.2, 1)}, y = {dec(yr - 0.2, 1)} to {dec(yr + 0.2, 1)} and x = −{dec(xr + 0.2, 1)} to −{dec(xr - 0.2, 1)}, y = −{dec(yr + 0.2, 1)} to −{dec(yr - 0.2, 1)}"),
+              ("A1", "for both correct pairs of values correctly matched", "Accept values given as coordinates")),
+          [f"The line {p}y = {q}x passes through (0, 0) and ({p}, {q}); substitute y = {q}x/{p} into the circle equation (or sketch it)", "It meets the circle in the first and third quadrants, at equal and opposite points", ans],
           ["Giving only the positive pair", "Pairing the x and y values incorrectly", "Drawing the line with the wrong gradient", "Reading coordinates inaccurately from the scale"]))
     return out
 U["Q21_U01"] = dict(type="graphs (draw a circle)", method="Centre origin, radius sqrt of constant.", profile={"givens": "integer radius"}, gen=q21a, orig="Circle, centre (0,0), radius 13")

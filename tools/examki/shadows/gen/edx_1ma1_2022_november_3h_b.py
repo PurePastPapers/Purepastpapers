@@ -21,6 +21,9 @@ def lin(a, b):
     """ax + b as text."""
     return pstr(a*x + b)
 
+def cf(k):
+    return '' if k == 1 else str(k)
+
 # ---------- Q14 (a) simplify (c x^p y^q)^n ----------
 def q14a():
     out = []
@@ -41,8 +44,8 @@ def q14b():
         assert cs[1] > 0 and cs[2] < 0 and cs[3] < 0 and cs != [1, 3, -10, -24] and all(v != 0 for v in cs)
         f = lambda k: f"(x {'+' if k > 0 else '−'} {abs(k)})"
         first = sp.expand((x + a)*(x + b)); sec = pstr(first)
-        out.append(sh("new brackets", f"(b) Expand and simplify {f(a)}{f(b)}{f(c)}\n\n(3)", pstr(e),
-          ms(("M1", f"for method to find the product of any two linear expressions (3 out of 4 terms correct or 4 correct terms ignoring signs), eg x² {'+' if a > 0 else '−'} {abs(a)}x {'+' if b > 0 else '−'} {abs(b)}x {'+' if a*b > 0 else '−'} {abs(a*b)}"),
+        out.append(sh("new brackets", f"Expand and simplify {f(a)}{f(b)}{f(c)}\n\n(3)", pstr(e),
+          ms(("M1", f"for method to find the product of any two linear expressions (3 out of 4 terms correct or 4 correct terms ignoring signs), eg x² {'+' if a > 0 else '−'} {cf(abs(a))}x {'+' if b > 0 else '−'} {cf(abs(b))}x {'+' if a*b > 0 else '−'} {abs(a*b)}"),
              ("M1", "for a complete method to find all terms, at least half of which are correct (ft their first product)"), ("A1", "cao")),
           [f"{f(a)}{f(b)} = {sec}", f"({sec}){f(c)}", f"= {pstr(e)}"], ["Sign errors with the negative constant", "Only multiplying one term of the quadratic by the third bracket", "Not collecting like terms"], cw="Expand and simplify"))
     return out
@@ -77,10 +80,10 @@ def q16():
         # cyclic quadrilateral a b d e, a-b-c straight, e-d-c straight, angle dbc = th, angle eab : angle bcd = m : n
         out.append(sh("new angle and ratio", f"[Diagram: {a}{b}{d}{e} is a cyclic quadrilateral, with its four vertices on a circle in the order {a}, {b}, {d}, {e}. {a}{b}{c} is a straight line with {b} between {a} and {c}. {e}{d}{c} is a straight line with {d} between {e} and {c}. Angle {d}{b}{c} is marked as {th}°.]\n\n{a}{b}{d}{e} is a cyclic quadrilateral.\n{a}{b}{c} and {e}{d}{c} are straight lines.\nAngle {d}{b}{c} = {th}°\n\nGiven that\n\n  size of angle {e}{a}{b} : size of angle {b}{c}{d} = {m} : {n}\n\nwork out the size of angle {b}{c}{d}.\nYou must show all your working.\n\n(Total for Question 16 is 4 marks)", f"{ang_n}°",
           ms(("M1", f"for angle {a}{b}{d} = {180 - th} and angle {a}{e}{d} = {th}, or for using the properties of a cyclic quadrilateral, eg {e}{a}{b} + {b}{d}{e} = 180", "Angles may be shown on the diagram"),
-             ("M1", f"for using the ratio of {m} : {n}, eg showing angles {e}{a}{b} = {m}x and {b}{c}{d} = {n}x", "May be expressed using algebra"),
-             ("M1 (dep)", f"for linking an angle from the cyclic quadrilateral with angle(s) in the triangle {b}{c}{d}, eg {n}x + {th} = 180 − {m}x, or {b}{d}{e} = {b}{c}{d} + {d}{b}{c}"),
+             ("M1", f"for using the ratio of {m} : {n}, eg showing angles {e}{a}{b} = {cf(m)}x and {b}{c}{d} = {cf(n)}x", "May be expressed using algebra"),
+             ("M1 (dep)", f"for linking an angle from the cyclic quadrilateral with angle(s) in the triangle {b}{c}{d}, eg {cf(n)}x + {th} = 180 − {cf(m)}x, or {b}{d}{e} = {b}{c}{d} + {d}{b}{c}"),
              ("A1", f"for {b}{c}{d} = {ang_n} from correct working")),
-          [f"Let {e}{a}{b} = {m}x and {b}{c}{d} = {n}x", f"Opposite angles of a cyclic quadrilateral add to 180°: angle {b}{d}{e} = 180 − {m}x", f"Exterior angle of triangle {b}{c}{d}: angle {b}{d}{e} = {n}x + {th}", f"180 − {m}x = {n}x + {th}, so {m + n}x = {180 - th}, x = {t}", f"Angle {b}{c}{d} = {n} × {t} = {ang_n}°"],
+          [f"Let {e}{a}{b} = {cf(m)}x and {b}{c}{d} = {cf(n)}x", f"Opposite angles of a cyclic quadrilateral add to 180°: angle {b}{d}{e} = 180 − {cf(m)}x", f"Exterior angle of triangle {b}{c}{d}: angle {b}{d}{e} = {cf(n)}x + {th}", f"180 − {cf(m)}x = {cf(n)}x + {th}, so {m + n}x = {180 - th}, x = {t}", f"Angle {b}{c}{d} = {n} × {t} = {ang_n}°"],
           [f"Using angle {e}{a}{b} = angle {b}{c}{d}", "Using the exterior angle of the triangle wrongly (subtracting)", "Not using the ratio to form an equation", "Thinking opposite angles of a cyclic quadrilateral are equal"],
           figures=[{"type": "circle_quadrilateral", "vertices": [a, b, d, e], "extra_point": c, "lines": [f"{a}{b}{c}", f"{e}{d}{c}"], "angles": {f"{d}{b}{c}": f"{th}°"}, "note": "Diagram NOT accurately drawn"}]))
     return out
@@ -153,7 +156,7 @@ def q21():
         k = -a*h*h; b = 2*a*h; assert b != 56 and (h, k) != (7, -196) and h > 0 and k < 0
         eq = f"y = {a}x² − {b}x"; tp = f"({h}, −{-k})"
         out.append(sh("new quadratic", f"The equation of a curve is {eq}\nThe curve has one turning point.\n\nBy completing the square, show that the coordinates of the turning point are {tp}\nYou must show all your working.\n\n(Total for Question 21 is 3 marks)", f"y = {a}(x − {h})² − {a*h*h}, so the turning point is {tp}",
-          ms(("P1", f"for a process as far as {a}(x² − {2*h}x) or ({a if a == 1 else ''}x − {a*h})² + c", "c may be 0, or for (x − " + f"{h})² − {h*h}"), ("P1", f"for a full process to complete the square, eg {a}((x − {h})² − {h*h}) or ({a}x − ...)"), ("A1", f"for a conclusion from correct use of completing the square, eg minimum when x = {h}, giving y = −{a*h*h}, so {tp}")),
+          ms(("P1", f"for a process as far as {a}(x² − {2*h}x) or {a}(x − {h})² + c", f"c may be 0, or for (x − {h})² − {h*h}"), ("P1", f"for a full process to complete the square, eg {a}((x − {h})² − {h*h})"), ("A1", f"for a conclusion from correct use of completing the square, eg minimum when x = {h}, giving y = −{a*h*h}, so {tp}")),
           [f"{eq[4:]} = {a}(x² − {2*h}x)", f"= {a}((x − {h})² − {h*h})", f"= {a}(x − {h})² − {a*h*h}", f"Minimum value −{a*h*h} when x = {h}: turning point {tp}"],
           ["Not taking the factor out of the x² and x terms", "Forgetting to multiply the constant by the coefficient of x²", f"Writing the turning point as (−{h}, −{a*h*h}) (sign of the bracket)", "Not stating a conclusion"], cw="Show that"))
     return out
@@ -180,18 +183,18 @@ U["Q22_U01"] = dict(type="algebra (combining algebraic fractions)", method="Comm
 # ---------- Q23 (a) sketch y = f(x + s) ----------
 def q23a():
     out = []
-    for (r1, r2, r3), s, nm in (((-1, 1, 3), 3, "f"), (((-2, 1, 2)), 1, "f"), ((-1, 1, 4), 2, "f")):
+    for (r1, r2, r3), s, nm in (((-1, 1, 3), 3, "f"), (((-2, 1, 2)), 1, "f"), ((-1, 1, 3), 2, "f")):
         c0 = (0 - r1)*(0 - r2)*(0 - r3); nr = tuple(r - s for r in (r1, r2, r3)); assert 0 < c0 <= 6 and all(-6 <= v <= 6 for v in nr) and nr != (-3, -1, 0)
-        assert -6 <= -s <= 6
+        assert -6 <= -s <= 6 and abs((s - r1)*(s - r2)*(s - r3)) <= 5
         fv = (s - r1)*(s - r2)*(s - r3)
         pt = (-s, c0); rs = ", ".join(f"({v}, 0)".replace("(-", "(−") for v in nr)
         r_txt = ", ".join(f"({v}, 0)".replace("(-", "(−") for v in (r1, r2, r3))
-        out.append(sh("new cubic and translation", f"The graph of y = f(x) is shown on the grid below.\n\n[Grid with x from −6 to 6 and y from −6 to 6. The graph of y = f(x) is a smooth cubic curve with positive x³ coefficient. It crosses the x axis at {r_txt} and crosses the y axis at (0, {c0}). It goes down to the bottom left and up to the top right.]\n\n(a) On the grid above, sketch the graph of y = f(x + {s})\n\n(1)", f"The graph of y = f(x) translated {s} units to the left: crossing the x axis at {rs} and the y axis at (0, {fv}), passing through ({pt[0]}, {pt[1]})".replace("(-", "(−"),
-          ms(("B1", f"for an appropriate sketch of the same shape crossing the x axis at {rs} and passing through ({pt[0]}, {pt[1]}), with end points in the correct square", "Allow some tolerance on the points and in drawing the curve if the intention is clear")),
-          [f"f(x + {s}) is a translation of {s} units to the left, vector ({-s}, 0)", f"Subtract {s} from every x coordinate: {r_txt} → {rs}", f"The point (0, {c0}) moves to ({pt[0]}, {pt[1]})"],
+        out.append(sh("new cubic and translation", f"The graph of y = f(x) is shown on the grid below.\n\n[Grid with x from −6 to 6 and y from −6 to 6. The graph of y = f(x) is a smooth cubic curve with positive x³ coefficient. It crosses the x axis at {r_txt} and crosses the y axis at (0, {c0}). It goes down to the bottom left and up to the top right.]\n\n(a) The graph of y = f(x + {s}) is a translation of the graph of y = f(x).\nWrite down the coordinates of the points where the graph of y = f(x + {s}) crosses the x axis and the coordinates of the point where it crosses the y axis.\n\n(1)", f"The graph of y = f(x) translated {s} units to the left: crossing the x axis at {rs} and the y axis at (0, {fv})".replace("(-", "(−"),
+          ms(("B1", f"for all three x axis crossings {rs} and the y axis crossing (0, {fv}) correct", "Accept the points given as x = values with y = 0")),
+          [f"f(x + {s}) is a translation of {s} units to the left, vector ({-s}, 0)", f"Subtract {s} from every x coordinate: {r_txt} → {rs}", f"The y axis crossing of y = f(x + {s}) is f({s}) = {fv}, so (0, {fv})"],
           [f"Translating {s} units to the right (sketching f(x − {s}))", f"Translating {s} units up (sketching f(x) + {s})", "Moving the curve the wrong distance"], figures=[{"type": "cubic_graph", "roots": [r1, r2, r3], "y_intercept": c0, "x_range": [-6, 6], "y_range": [-6, 6]}], cw="Sketch"))
     return out
-U["Q23_U01"] = dict(type="graphs (transformation f(x + a), sketch)", method="Translate the graph a units to the left.", profile={"shift": "positive integer, to the left", "answer": "sketch"}, gen=q23a, orig="Sketch with roots at (−3, 0), (−1, 0), (0, 0)")
+U["Q23_U01"] = dict(type="graphs (transformation f(x + a), key points)", method="Translate the graph a units to the left.", profile={"shift": "positive integer, to the left", "answer": "coordinates of the crossing points"}, gen=q23a, orig="Sketch with roots at (−3, 0), (−1, 0), (0, 0)")
 
 # ---------- Q23 (b) reflection equation ----------
 def q23b():
@@ -199,12 +202,12 @@ def q23b():
     # (function letter, A description, B description, answer, mirror): original answer is y = -g(x), so S2 (x axis) uses a different function letter
     cases = (
         ("g", "a U-shaped curve with its minimum at (2, −1), crossing the x axis at (1, 0) and (3, 0) and the y axis at (0, 3)", "a U-shaped curve with its minimum at (−2, −1), crossing the x axis at (−3, 0) and (−1, 0) and the y axis at (0, 3)", "y = g(−x)", "y axis"),
-        ("h", "a curve that touches the x axis at (2, 0), crosses the x axis at (0, 0), and passes through (1, 1) and (3, 3)", "a curve that touches the x axis at (2, 0), crosses the x axis at (0, 0), and passes through (1, −1) and (3, −3)", "y = −h(x)", "x axis"),
+        ("h", "a curve that touches the x axis at (2, 0), crosses the x axis at (0, 0), and passes through (1, 1) and (3, 3)", "a curve that touches the x axis at (−2, 0), crosses the x axis at (0, 0), and passes through (−1, 1) and (−3, 3)", "y = h(−x)", "y axis"),
         ("k", "an increasing curve that passes through (0, 1), (1, 2) and (2, 4), and gets very close to the negative x axis on the left", "a decreasing curve that passes through (0, 1), (−1, 2) and (−2, 4), and gets very close to the positive x axis on the right", "y = k(−x)", "y axis"))
     for fn, Ad, Bd, ans, mir in cases:
         alt = "g(−x)" if mir == "y axis" else "−g(x)"
         alt = alt.replace("g", fn)
-        out.append(sh("new curve and mirror line", f"[Diagram: two graphs, A and B, drawn on the same pair of axes.]\n\nGraph A is {Ad}.\nGraph B is {Bd}.\n\nOn this grid, graph A has been reflected to give graph B.\nThe equation of graph A is y = {fn}(x)\n\n(b) Write down an equation of graph B.\n\n(1)", ans,
+        out.append(sh("new curve and mirror line", f"[Diagram: two graphs, A and B, drawn on the same pair of axes.]\n\nGraph A is {Ad}.\nGraph B is {Bd}.\n\nGraph A has been reflected to give graph B.\nThe equation of graph A is y = {fn}(x)\n\nWrite down an equation of graph B.\n\n(1)", ans,
           ms(("B1", f"for {ans} oe", f"Accept the equivalent form {alt.replace('−x', '−x') if mir == 'y axis' else '−y = ' + fn + '(x)'}")),
           ["Compare the points on A and B: " + ("every x coordinate has changed sign, the y coordinate is the same" if mir == "y axis" else "every y coordinate has changed sign, the x coordinate is the same"), f"A reflection in the {mir} gives " + (f"y = {fn}(−x)" if mir == "y axis" else f"y = −{fn}(x)")],
           [("Writing y = −" + fn + "(x) (reflection in the x axis)") if mir == "y axis" else ("Writing y = " + fn + "(−x) (reflection in the y axis)"), "Writing y = " + fn + "(x) + c or y = " + fn + "(x − c)"], figures=[{"type": "two_curves", "A": Ad, "B": Bd}], cw="Write down"))
@@ -262,7 +265,7 @@ def q26():
     out = []
     for lab, area in (("PQRSTUV", 45), ("KLMNOPQ", 24), ("HJKLMNO", 52)):
         th = 900/7; a = sqrt(2*area/sin(radians(th))); gb = 2*a*sin(radians(th/2))
-        assert s3(gb) != "15.8" and abs(gb - 2*a*cos(radians(180 - th)/2)*1) < 1e-9
+        assert abs(sqrt(2*round(a, 2)**2 - 2*round(a, 2)**2*cos(radians(th))) - gb) < 0.01 and s3(gb) != "15.8" and abs(gb - 2*a*cos(radians(180 - th)/2)*1) < 1e-9
         v = lab; apex, nb1, nb2 = v[0], v[1], v[-1]
         out.append(sh("new area and vertex labels", f"[Diagram: a regular heptagon {v}, with its vertices labelled in order round the shape. The diagonal {nb2}{nb1} is drawn, joining the two vertices next to {apex}, to make the triangle {apex}{nb1}{nb2}.]\n\n{v} is a regular heptagon.\n\nThe area of triangle {apex}{nb1}{nb2} is {area} cm²\n\nCalculate the length of {nb2}{nb1}.\nGive your answer correct to 3 significant figures.\nYou must show all your working.\n\n(Total for Question 26 is 5 marks)", f"{s3(gb)} cm",
           ms(("P1", f"starts the process by finding an angle, eg exterior angle = 360 ÷ 7 (= 51.42...) or interior angle = 900/7 (= 128.57...) or 180 − (360 ÷ 7)", "Accept values to 3 figures rounded or truncated"),

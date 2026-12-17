@@ -1,0 +1,2014 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.3",
+   "EDX_MATH_MECH_FORCES_8.4",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (equilibrium with friction)",
+  "method_summary": "R = mg; limiting friction F = μR equals the applied force.",
+  "original_answer": "4.9; 1.4",
+  "number_profile": {
+   "givens": "1 d.p. mass, fractional coefficient",
+   "answer": "2 d.p. R and X"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new mass, coefficient and context",
+    "command_word": "Find",
+    "question_text": "[Figure 1: a block P of mass 0.7 kg at rest on a rough horizontal table, shown as a point on a horizontal line.]\n\nA block P of mass 0.7 kg is at rest on a rough horizontal table.\n\n(a) Find the magnitude of the normal reaction of the surface on P.\n\n(1)\n\nThe coefficient of friction between P and the surface is 3/7\n\nA horizontal force of magnitude X newtons is applied to P.\n\nGiven that P is now in limiting equilibrium,\n\n(b) find the value of X.\n\n(2)",
+    "figures": [],
+    "answer": "(a) R = 6.86 N; (b) X = 2.94",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) R = 0.7g = 6.86 (N)",
+      "accept": [
+       "Must be positive; B0 for a fraction"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Use F = μR with their R: X = 3/7 × 6.86",
+      "accept": [
+       "Must use a numerical R; a correct restart is allowed"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "X = 2.94",
+      "accept": [
+       "Decimal answer required; A0 for a fraction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = 0.7 × 9.8 = 6.86",
+     "Limiting equilibrium: F = μR and X = F",
+     "X = 3/7 × 6.86 = 2.94"
+    ],
+    "common_errors": [
+     "Leaving g out of the weight, giving R = 0.7",
+     "Using μ = R/F or X = R/μ",
+     "Using g = 9.81 (penalised once)"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q01_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q01",
+     "code_result": "(a) R = 6.86 N; (b) X = 2.94",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new mass, coefficient and context",
+    "command_word": "Find",
+    "question_text": "[Figure 1: a crate P of mass 1.2 kg at rest on a rough horizontal floor, shown as a point on a horizontal line.]\n\nA crate P of mass 1.2 kg is at rest on a rough horizontal floor.\n\n(a) Find the magnitude of the normal reaction of the surface on P.\n\n(1)\n\nThe coefficient of friction between P and the surface is 5/12\n\nA horizontal force of magnitude X newtons is applied to P.\n\nGiven that P is now in limiting equilibrium,\n\n(b) find the value of X.\n\n(2)",
+    "figures": [],
+    "answer": "(a) R = 11.76 N; (b) X = 4.9",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) R = 1.2g = 11.76 (N)",
+      "accept": [
+       "Must be positive; B0 for a fraction"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Use F = μR with their R: X = 5/12 × 11.76",
+      "accept": [
+       "Must use a numerical R; a correct restart is allowed"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "X = 4.9",
+      "accept": [
+       "Decimal answer required; A0 for a fraction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = 1.2 × 9.8 = 11.76",
+     "Limiting equilibrium: F = μR and X = F",
+     "X = 5/12 × 11.76 = 4.9"
+    ],
+    "common_errors": [
+     "Leaving g out of the weight, giving R = 1.2",
+     "Using μ = R/F or X = R/μ",
+     "Using g = 9.81 (penalised once)"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q01_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q01",
+     "code_result": "(a) R = 11.76 N; (b) X = 4.9",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new mass, coefficient and context",
+    "command_word": "Find",
+    "question_text": "[Figure 1: a particle P of mass 0.4 kg at rest on a rough horizontal plane, shown as a point on a horizontal line.]\n\nA particle P of mass 0.4 kg is at rest on a rough horizontal plane.\n\n(a) Find the magnitude of the normal reaction of the surface on P.\n\n(1)\n\nThe coefficient of friction between P and the surface is 3/8\n\nA horizontal force of magnitude X newtons is applied to P.\n\nGiven that P is now in limiting equilibrium,\n\n(b) find the value of X.\n\n(2)",
+    "figures": [],
+    "answer": "(a) R = 3.92 N; (b) X = 1.47",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) R = 0.4g = 3.92 (N)",
+      "accept": [
+       "Must be positive; B0 for a fraction"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Use F = μR with their R: X = 3/8 × 3.92",
+      "accept": [
+       "Must use a numerical R; a correct restart is allowed"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "X = 1.47",
+      "accept": [
+       "Decimal answer required; A0 for a fraction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "R = 0.4 × 9.8 = 3.92",
+     "Limiting equilibrium: F = μR and X = F",
+     "X = 3/8 × 3.92 = 1.47"
+    ],
+    "common_errors": [
+     "Leaving g out of the weight, giving R = 0.4",
+     "Using μ = R/F or X = R/μ",
+     "Using g = 9.81 (penalised once)"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q01_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q01",
+     "code_result": "(a) R = 3.92 N; (b) X = 1.47",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (speed-time graph: gradient)",
+  "method_summary": "Acceleration = change in speed / time, with units.",
+  "original_answer": "2.5 m s⁻²",
+  "number_profile": {
+   "givens": "integers",
+   "answer": "terminating decimal with units"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new speed, time and context",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a speed-time graph for the first part of the motion. The line starts at the origin and rises in a straight line to a speed of 8 m s⁻¹ at t = 5.]\n\nA sprinter is modelled as starting from rest at time t = 0 and accelerating at a constant rate, reaching a speed of 8 m s⁻¹ at t = 5 (time in seconds).\n\nUsing the model, find the acceleration of the sprinter during the first 5 s, stating the units of your answer.\n\n(2)",
+    "figures": [],
+    "answer": "1.6 m s⁻²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Any complete method to find a, eg a = 8/5 or 8 = a × 5",
+      "accept": [
+       "Ignore units at this stage"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "1.6 (or equivalent) with units m s⁻², m/s², m/s/s",
+      "accept": [
+       "Units are needed"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient of the graph = change in speed ÷ time",
+     "a = 8 ÷ 5 = 1.6 m s⁻²"
+    ],
+    "common_errors": [
+     "Missing or wrong units (m s⁻¹)",
+     "Dividing 5 by 8"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q02_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q02a",
+     "code_result": "1.6 m s⁻²",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new speed, time and context",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a speed-time graph for the first part of the motion. The line starts at the origin and rises in a straight line to a speed of 9 m s⁻¹ at t = 5.]\n\nA cyclist is modelled as starting from rest at time t = 0 and accelerating at a constant rate, reaching a speed of 9 m s⁻¹ at t = 5 (time in seconds).\n\nUsing the model, find the acceleration of the cyclist during the first 5 s, stating the units of your answer.\n\n(2)",
+    "figures": [],
+    "answer": "1.8 m s⁻²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Any complete method to find a, eg a = 9/5 or 9 = a × 5",
+      "accept": [
+       "Ignore units at this stage"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "1.8 (or equivalent) with units m s⁻², m/s², m/s/s",
+      "accept": [
+       "Units are needed"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient of the graph = change in speed ÷ time",
+     "a = 9 ÷ 5 = 1.8 m s⁻²"
+    ],
+    "common_errors": [
+     "Missing or wrong units (m s⁻¹)",
+     "Dividing 5 by 9"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q02_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q02a",
+     "code_result": "1.8 m s⁻²",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new speed, time and context",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a speed-time graph for the first part of the motion. The line starts at the origin and rises in a straight line to a speed of 12 m s⁻¹ at t = 8.]\n\nA skier is modelled as starting from rest at time t = 0 and accelerating at a constant rate, reaching a speed of 12 m s⁻¹ at t = 8 (time in seconds).\n\nUsing the model, find the acceleration of the skier during the first 8 s, stating the units of your answer.\n\n(2)",
+    "figures": [],
+    "answer": "1.5 m s⁻²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Any complete method to find a, eg a = 12/8 or 12 = a × 8",
+      "accept": [
+       "Ignore units at this stage"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "1.5 (or equivalent) with units m s⁻², m/s², m/s/s",
+      "accept": [
+       "Units are needed"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient of the graph = change in speed ÷ time",
+     "a = 12 ÷ 8 = 1.5 m s⁻²"
+    ],
+    "common_errors": [
+     "Missing or wrong units (m s⁻¹)",
+     "Dividing 8 by 12"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q02_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q02a",
+     "code_result": "1.5 m s⁻²",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (speed-time graph: areas)",
+  "method_summary": "Area to t2 by triangle + rectangle; remaining area as a trapezium gives U.",
+  "original_answer": "160; 3 1/3",
+  "number_profile": {
+   "givens": "integers",
+   "answer": "integer distance; non-terminating fraction U (3 s.f.)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new race data and context",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a speed-time graph. The line rises straight from the origin to speed 8 m s⁻¹ at t = 5, stays level at 8 m s⁻¹ until t = 17, then falls straight to speed U m s⁻¹ at t = 26.]\n\nThe graph models the motion of a sprinter in a 175 m race that takes 26 s.\n\nThe sprinter\n\n• starts from rest at time t = 0 and accelerates at a constant rate, reaching a speed of 8 m s⁻¹ at t = 5\n• then moves at a constant speed of 8 m s⁻¹ from t = 5 to t = 17\n• then decelerates at a constant rate from t = 17 to t = 26, crossing the finishing line with speed U m s⁻¹\n\nUsing the model,\n\n(b) find the distance covered by the sprinter during the first 17 s of the race,\n\n(3)\n\n(c) find the value of U.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 116 m; (c) U = 46/9 (awrt 5.11)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Find the total area from t = 0 to t = 17, with correct structure",
+      "accept": [
+       "eg triangle + rectangle, trapezium, or (17 × 8) − triangle"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct unsimplified expression, eg ½ × 5 × 8 + 12 × 8",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "116 (m)",
+      "accept": [
+       "Ignore units; correct answer only scores 3/3"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Area from t = 17 to t = 26 = 175 − their 116 = 59, with correct structure",
+      "accept": [
+       "M0 if (V − U) is used in place of (V + U) in a trapezium"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct equation in U only, eg ½ × 9 × (8 + U) = 59",
+      "accept": [
+       "ft their 116"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "U = 46/9, accept 5.11 or better",
+      "accept": [
+       "Ignore units"
+      ]
+     }
+    ],
+    "method_steps": [
+     "First 5 s: ½ × 5 × 8 = 20",
+     "From t = 5 to t = 17: 12 × 8 = 96",
+     "Distance in first 17 s = 116 m",
+     "Remaining distance = 175 − 116 = 59",
+     "½ × 9 × (8 + U) = 59, so 8 + U = 118/9",
+     "U = 46/9 = 5.11 (3 s.f.)"
+    ],
+    "common_errors": [
+     "Using 8 instead of (8 + U) for the last section, or (8 − U)",
+     "Using one suvat equation for the whole motion",
+     "Forgetting the triangle for the acceleration phase"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q02_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q02b",
+     "code_result": "(b) 116 m; (c) U = 46/9 (awrt 5.11)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new race data and context",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a speed-time graph. The line rises straight from the origin to speed 9 m s⁻¹ at t = 6, stays level at 9 m s⁻¹ until t = 19, then falls straight to speed U m s⁻¹ at t = 25.]\n\nThe graph models the motion of a skier in a 190 m race that takes 25 s.\n\nThe skier\n\n• starts from rest at time t = 0 and accelerates at a constant rate, reaching a speed of 9 m s⁻¹ at t = 6\n• then moves at a constant speed of 9 m s⁻¹ from t = 6 to t = 19\n• then decelerates at a constant rate from t = 19 to t = 25, crossing the finishing line with speed U m s⁻¹\n\nUsing the model,\n\n(b) find the distance covered by the skier during the first 19 s of the race,\n\n(3)\n\n(c) find the value of U.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 144 m; (c) U = 19/3 (awrt 6.33)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Find the total area from t = 0 to t = 19, with correct structure",
+      "accept": [
+       "eg triangle + rectangle, trapezium, or (19 × 9) − triangle"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct unsimplified expression, eg ½ × 6 × 9 + 13 × 9",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "144 (m)",
+      "accept": [
+       "Ignore units; correct answer only scores 3/3"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Area from t = 19 to t = 25 = 190 − their 144 = 46, with correct structure",
+      "accept": [
+       "M0 if (V − U) is used in place of (V + U) in a trapezium"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct equation in U only, eg ½ × 6 × (9 + U) = 46",
+      "accept": [
+       "ft their 144"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "U = 19/3, accept 6.33 or better",
+      "accept": [
+       "Ignore units"
+      ]
+     }
+    ],
+    "method_steps": [
+     "First 6 s: ½ × 6 × 9 = 27",
+     "From t = 6 to t = 19: 13 × 9 = 117",
+     "Distance in first 19 s = 144 m",
+     "Remaining distance = 190 − 144 = 46",
+     "½ × 6 × (9 + U) = 46, so 9 + U = 46/3",
+     "U = 19/3 = 6.33 (3 s.f.)"
+    ],
+    "common_errors": [
+     "Using 9 instead of (9 + U) for the last section, or (9 − U)",
+     "Using one suvat equation for the whole motion",
+     "Forgetting the triangle for the acceleration phase"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q02_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q02b",
+     "code_result": "(b) 144 m; (c) U = 19/3 (awrt 6.33)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new race data and context",
+    "command_word": "Find",
+    "question_text": "[Figure 2: a speed-time graph. The line rises straight from the origin to speed 12 m s⁻¹ at t = 4, stays level at 12 m s⁻¹ until t = 15, then falls straight to speed U m s⁻¹ at t = 21.]\n\nThe graph models the motion of a cyclist in a 200 m race that takes 21 s.\n\nThe cyclist\n\n• starts from rest at time t = 0 and accelerates at a constant rate, reaching a speed of 12 m s⁻¹ at t = 4\n• then moves at a constant speed of 12 m s⁻¹ from t = 4 to t = 15\n• then decelerates at a constant rate from t = 15 to t = 21, crossing the finishing line with speed U m s⁻¹\n\nUsing the model,\n\n(b) find the distance covered by the cyclist during the first 15 s of the race,\n\n(3)\n\n(c) find the value of U.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 156 m; (c) U = 8/3 (awrt 2.67)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Find the total area from t = 0 to t = 15, with correct structure",
+      "accept": [
+       "eg triangle + rectangle, trapezium, or (15 × 12) − triangle"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct unsimplified expression, eg ½ × 4 × 12 + 11 × 12",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "156 (m)",
+      "accept": [
+       "Ignore units; correct answer only scores 3/3"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Area from t = 15 to t = 21 = 200 − their 156 = 44, with correct structure",
+      "accept": [
+       "M0 if (V − U) is used in place of (V + U) in a trapezium"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct equation in U only, eg ½ × 6 × (12 + U) = 44",
+      "accept": [
+       "ft their 156"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "U = 8/3, accept 2.67 or better",
+      "accept": [
+       "Ignore units"
+      ]
+     }
+    ],
+    "method_steps": [
+     "First 4 s: ½ × 4 × 12 = 24",
+     "From t = 4 to t = 15: 11 × 12 = 132",
+     "Distance in first 15 s = 156 m",
+     "Remaining distance = 200 − 156 = 44",
+     "½ × 6 × (12 + U) = 44, so 12 + U = 44/3",
+     "U = 8/3 = 2.67 (3 s.f.)"
+    ],
+    "common_errors": [
+     "Using 12 instead of (12 + U) for the last section, or (12 − U)",
+     "Using one suvat equation for the whole motion",
+     "Forgetting the triangle for the acceleration phase"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q02_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q02b",
+     "code_result": "(b) 156 m; (c) U = 8/3 (awrt 2.67)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (inclined plane with friction)",
+  "method_summary": "R = mg cos α; N2L down the plane with F = μR; substitute exact trig ratios.",
+  "original_answer": "12mg/13; (1/13)g(5 − 12μ)",
+  "number_profile": {
+   "givens": "Pythagorean triple tan α",
+   "answer": "fraction times mg; expression in μ"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new plane angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 3: a particle P of mass m on a rough plane inclined at angle α to the horizontal.]\n\nA particle P of mass m is held at rest at a point on a rough inclined plane, as shown in Figure 3.\n\nIt is given that\n\n• the plane is inclined to the horizontal at an angle α, where tan α = 8/15\n• the coefficient of friction between P and the plane is μ, where μ < 8/15\n\nThe particle P is released from rest and slides down the plane.\nAir resistance is modelled as being negligible.\n\nUsing the model,\n\n(a) find, in terms of m and g, the magnitude of the normal reaction of the plane on P,\n\n(2)\n\n(b) show that, as P slides down the plane, the acceleration of P down the plane is\n\n(1/17)g(8 − 15μ)\n\n(4)",
+    "figures": [],
+    "answer": "(a) R = 15mg/17; (b) a = g(8 − 15μ)/17",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolve perpendicular to the plane: R = mg cos α",
+      "accept": [
+       "Correct number of terms, condone sin/cos confusion"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = 15mg/17",
+      "accept": [
+       "Accept decimal equivalent to 3 s.f. or better; must be positive"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Equation of motion down the plane",
+      "accept": [
+       "Correct number of terms, condone sin/cos confusion and sign errors; M0 if g is used for a"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "mg sin α − F = ma, or equivalent",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Use F = μR with their R",
+      "accept": [
+       "M0 if F = μ alone"
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a = g(8 − 15μ)/17",
+      "accept": [
+       "Given answer; needs one further line with sin α = 8/17 and cos α = 15/17 substituted"
+      ]
+     }
+    ],
+    "method_steps": [
+     "tan α = 8/15 gives sin α = 8/17, cos α = 15/17",
+     "R = mg cos α = 15mg/17",
+     "ma = mg sin α − F = mg × 8/17 − μ × 15mg/17",
+     "a = g(8 − 15μ)/17"
+    ],
+    "common_errors": [
+     "Using mg sin α for R",
+     "Using F = μmg instead of μR",
+     "Sign error in the equation of motion"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q03_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q03a",
+     "code_result": "(a) R = 15mg/17; (b) a = g(8 − 15μ)/17",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plane angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 3: a particle P of mass m on a rough plane inclined at angle α to the horizontal.]\n\nA particle P of mass m is held at rest at a point on a rough inclined plane, as shown in Figure 3.\n\nIt is given that\n\n• the plane is inclined to the horizontal at an angle α, where tan α = 3/4\n• the coefficient of friction between P and the plane is μ, where μ < 3/4\n\nThe particle P is released from rest and slides down the plane.\nAir resistance is modelled as being negligible.\n\nUsing the model,\n\n(a) find, in terms of m and g, the magnitude of the normal reaction of the plane on P,\n\n(2)\n\n(b) show that, as P slides down the plane, the acceleration of P down the plane is\n\n(1/5)g(3 − 4μ)\n\n(4)",
+    "figures": [],
+    "answer": "(a) R = 4mg/5; (b) a = g(3 − 4μ)/5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolve perpendicular to the plane: R = mg cos α",
+      "accept": [
+       "Correct number of terms, condone sin/cos confusion"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = 4mg/5",
+      "accept": [
+       "Accept decimal equivalent to 3 s.f. or better; must be positive"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Equation of motion down the plane",
+      "accept": [
+       "Correct number of terms, condone sin/cos confusion and sign errors; M0 if g is used for a"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "mg sin α − F = ma, or equivalent",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Use F = μR with their R",
+      "accept": [
+       "M0 if F = μ alone"
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a = g(3 − 4μ)/5",
+      "accept": [
+       "Given answer; needs one further line with sin α = 3/5 and cos α = 4/5 substituted"
+      ]
+     }
+    ],
+    "method_steps": [
+     "tan α = 3/4 gives sin α = 3/5, cos α = 4/5",
+     "R = mg cos α = 4mg/5",
+     "ma = mg sin α − F = mg × 3/5 − μ × 4mg/5",
+     "a = g(3 − 4μ)/5"
+    ],
+    "common_errors": [
+     "Using mg sin α for R",
+     "Using F = μmg instead of μR",
+     "Sign error in the equation of motion"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q03_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q03a",
+     "code_result": "(a) R = 4mg/5; (b) a = g(3 − 4μ)/5",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new plane angle",
+    "command_word": "Show that",
+    "question_text": "[Figure 3: a particle P of mass m on a rough plane inclined at angle α to the horizontal.]\n\nA particle P of mass m is held at rest at a point on a rough inclined plane, as shown in Figure 3.\n\nIt is given that\n\n• the plane is inclined to the horizontal at an angle α, where tan α = 20/21\n• the coefficient of friction between P and the plane is μ, where μ < 20/21\n\nThe particle P is released from rest and slides down the plane.\nAir resistance is modelled as being negligible.\n\nUsing the model,\n\n(a) find, in terms of m and g, the magnitude of the normal reaction of the plane on P,\n\n(2)\n\n(b) show that, as P slides down the plane, the acceleration of P down the plane is\n\n(1/29)g(20 − 21μ)\n\n(4)",
+    "figures": [],
+    "answer": "(a) R = 21mg/29; (b) a = g(20 − 21μ)/29",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Resolve perpendicular to the plane: R = mg cos α",
+      "accept": [
+       "Correct number of terms, condone sin/cos confusion"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = 21mg/29",
+      "accept": [
+       "Accept decimal equivalent to 3 s.f. or better; must be positive"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Equation of motion down the plane",
+      "accept": [
+       "Correct number of terms, condone sin/cos confusion and sign errors; M0 if g is used for a"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "mg sin α − F = ma, or equivalent",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Use F = μR with their R",
+      "accept": [
+       "M0 if F = μ alone"
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "a = g(20 − 21μ)/29",
+      "accept": [
+       "Given answer; needs one further line with sin α = 20/29 and cos α = 21/29 substituted"
+      ]
+     }
+    ],
+    "method_steps": [
+     "tan α = 20/21 gives sin α = 20/29, cos α = 21/29",
+     "R = mg cos α = 21mg/29",
+     "ma = mg sin α − F = mg × 20/29 − μ × 21mg/29",
+     "a = g(20 − 21μ)/29"
+    ],
+    "common_errors": [
+     "Using mg sin α for R",
+     "Using F = μmg instead of μR",
+     "Sign error in the equation of motion"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q03_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q03a",
+     "code_result": "(a) R = 21mg/29; (b) a = g(20 − 21μ)/29",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (friction threshold interpretation)",
+  "method_summary": "Compare μ with tan α to decide whether P moves, slows or accelerates.",
+  "original_answer": "P stays at rest",
+  "number_profile": {
+   "givens": "tan α and μ as fractions",
+   "answer": "qualitative statement"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "projected down the plane with μ = tan α (flipped outcome)",
+    "command_word": "State",
+    "question_text": "A particle P of mass m is on a rough plane inclined to the horizontal at an angle α, where tan α = 8/15\n\nThe coefficient of friction between P and the plane is μ, where μ = 8/15\n\nThe particle P is projected down the plane with speed 3 m s⁻¹. Air resistance is modelled as being negligible.\n\nUsing the model, state what happens to P as it moves down the plane.\n\n(1)",
+    "figures": [],
+    "answer": "P moves down the plane at constant speed (3 m s⁻¹)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "P continues to move with constant speed 3 m s⁻¹ (zero acceleration, so no change in speed)",
+      "accept": [
+       "Accept 'constant velocity'; B0 for 'it stays at rest' or 'it accelerates'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Component of weight down the plane = mg sin α = (8/17)mg",
+     "Maximum friction = μR = (8/15) × (15/17)mg = (8/17)mg",
+     "Forces balance down the plane, so a = 0"
+    ],
+    "common_errors": [
+     "Saying it stays at rest",
+     "Saying it slows down because friction acts"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q03_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q03b",
+     "code_result": "P moves down the plane at constant speed (3 m s⁻¹)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "projected down the plane with μ > tan α",
+    "command_word": "State",
+    "question_text": "A particle P of mass m is on a rough plane inclined to the horizontal at an angle α, where tan α = 3/4\n\nThe coefficient of friction between P and the plane is μ, where μ = 4/5\n\nThe particle P is projected down the plane with speed 2 m s⁻¹. Air resistance is modelled as being negligible.\n\nUsing the model, state what happens to P.\n\n(1)",
+    "figures": [],
+    "answer": "P slows down (decelerates) and comes to rest, then stays at rest",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "P decelerates and stops (and then remains at rest)",
+      "accept": [
+       "Ignore reasons but not contradictions"
+      ]
+     }
+    ],
+    "method_steps": [
+     "mg sin α = (3/5)mg",
+     "Maximum friction = μR = (4/5) × (4/5)mg = (16/25)mg, which is greater than (15/25)mg",
+     "Friction exceeds the weight component, so P decelerates until it stops"
+    ],
+    "common_errors": [
+     "Saying it moves at constant speed",
+     "Saying it accelerates down the plane"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q03_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q03b",
+     "code_result": "P slows down (decelerates) and comes to rest, then stays at rest",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "released from rest with μ < tan α",
+    "command_word": "State",
+    "question_text": "A particle P of mass m is held at rest on a rough plane inclined to the horizontal at an angle α, where tan α = 7/24\n\nThe coefficient of friction between P and the plane is μ, where μ = 1/4\n\nThe particle P is released from rest. Air resistance is modelled as being negligible.\n\nUsing the model, state what happens to P.\n\n(1)",
+    "figures": [],
+    "answer": "P slides down the plane with a constant acceleration (it accelerates down the slope)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "P moves (slides) down the plane, accelerating",
+      "accept": [
+       "B0 for 'stays at rest'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "mg sin α = (7/25)mg",
+     "Maximum friction = μR = (1/4) × (24/25)mg = (6/25)mg, which is less than (7/25)mg",
+     "Weight component exceeds maximum friction, so P accelerates down the plane"
+    ],
+    "common_errors": [
+     "Saying it stays at rest because there is friction",
+     "Comparing μ with sin α instead of tan α"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q03_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q03b",
+     "code_result": "P slides down the plane with a constant acceleration (it accelerates down the slope)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 11,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.4",
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (variable acceleration with vectors)",
+  "method_summary": "Bearing gives equal components; differentiate for v and a; ratio of components in direction (−i − nj).",
+  "original_answer": "c = 3; 3√17/4; T = 9",
+  "number_profile": {
+   "givens": "fractional powers, perfect square times",
+   "answer": "integer c, surd speed, integer T"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new exponents, time and constant",
+    "command_word": "Find",
+    "question_text": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\n[In this question, i is a unit vector due east and j is a unit vector due north. Position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, t ≥ 1, the position vector of a particle P is r metres, where\n\nr = c t^(1/2) i − (7/27)t² j\n\nand c is a constant.\n\nWhen t = 9, the bearing of P from O is 135°\n\n(a) Show that c = 7\n\n(3)\n\n(b) Find the speed of P when t = 9\n\n(4)\n\nWhen t = T, P is accelerating in the direction of (−i − 64j).\n\n(c) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "(a) c = 7 (shown); (b) 7√17/6 (≈ 4.81) m s⁻¹; (c) T = 36",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) 21i − 21j seen or implied, when t = 9",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the bearing to form a right-angled triangle with a 45° angle (or tan 135° or an isosceles triangle), and equates the components with justification",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "c = 7, correct answer correctly obtained",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Differentiates r with respect to t: both powers of t decrease by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (7/2)t^(−1/2)i − (14/27)tj, or two correct components",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 9 into their v and uses Pythagoras: √((7/6)² + (−14/3)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "7√17/6 or awrt 4.81",
+      "accept": [
+       "Accept 3.1-style rounding to 3 s.f. or better"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Differentiates their v to obtain a: both powers of t decrease by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = −(7/4)t^(−3/2)i − (14/27)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses a ratio of components: (14/27) / (7/4t^(−3/2)) = 64, forming an equation in T only",
+      "accept": [
+       "Condone sign error or the reciprocal"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "T = 36",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t = 9: r = 21i − 21j; bearing 135° means the components have equal size, so 7√9 = 21 gives c = 7",
+     "v = dr/dt = (7/2)t^(−1/2)i − (14/27)tj",
+     "At t = 9: v = 7/6i − 14/3j, speed = 7√17/6 = 4.81 m s⁻¹",
+     "a = dv/dt = −(7/4)t^(−3/2)i − (14/27)j",
+     "a is parallel to (−i − 64j): 14/27 = 64 × 7/4t^(−3/2)",
+     "T = 36"
+    ],
+    "common_errors": [
+     "Using the wrong bearing (a 45° angle measured from the wrong axis)",
+     "Differentiating r only once for the acceleration",
+     "Not using Pythagoras for the speed",
+     "Reciprocal ratio in (c), giving a different T"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q04_U01_S1",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q04",
+     "code_result": "(a) c = 7 (shown); (b) 7√17/6 (≈ 4.81) m s⁻¹; (c) T = 36",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new exponents, time and constant",
+    "command_word": "Find",
+    "question_text": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\n[In this question, i is a unit vector due east and j is a unit vector due north. Position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, t ≥ 1, the position vector of a particle P is r metres, where\n\nr = c t^(1/2) i − (5/9)t^(3/2) j\n\nand c is a constant.\n\nWhen t = 9, the bearing of P from O is 135°\n\n(a) Show that c = 5\n\n(3)\n\n(b) Find the speed of P when t = 9\n\n(4)\n\nWhen t = T, P is accelerating in the direction of (−i − 12j).\n\n(c) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "(a) c = 5 (shown); (b) 5√10/6 (≈ 2.64) m s⁻¹; (c) T = 36",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) 15i − 15j seen or implied, when t = 9",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the bearing to form a right-angled triangle with a 45° angle (or tan 135° or an isosceles triangle), and equates the components with justification",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "c = 5, correct answer correctly obtained",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Differentiates r with respect to t: both powers of t decrease by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (5/2)t^(−1/2)i − (5/6)t^(1/2)j, or two correct components",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 9 into their v and uses Pythagoras: √((5/6)² + (−5/2)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "5√10/6 or awrt 2.64",
+      "accept": [
+       "Accept 3.1-style rounding to 3 s.f. or better"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Differentiates their v to obtain a: both powers of t decrease by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = −(5/4)t^(−3/2)i − (5/12)t^(−1/2)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses a ratio of components: (5/12t^(−1/2)) / (5/4t^(−3/2)) = 12, forming an equation in T only",
+      "accept": [
+       "Condone sign error or the reciprocal"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "T = 36",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t = 9: r = 15i − 15j; bearing 135° means the components have equal size, so 5√9 = 15 gives c = 5",
+     "v = dr/dt = (5/2)t^(−1/2)i − (5/6)t^(1/2)j",
+     "At t = 9: v = 5/6i − 5/2j, speed = 5√10/6 = 2.64 m s⁻¹",
+     "a = dv/dt = −(5/4)t^(−3/2)i − (5/12)t^(−1/2)j",
+     "a is parallel to (−i − 12j): 5/12t^(−1/2) = 12 × 5/4t^(−3/2)",
+     "T = 36"
+    ],
+    "common_errors": [
+     "Using the wrong bearing (a 45° angle measured from the wrong axis)",
+     "Differentiating r only once for the acceleration",
+     "Not using Pythagoras for the speed",
+     "Reciprocal ratio in (c), giving a different T"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q04_U01_S2",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q04",
+     "code_result": "(a) c = 5 (shown); (b) 5√10/6 (≈ 2.64) m s⁻¹; (c) T = 36",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new exponents, time and constant",
+    "command_word": "Find",
+    "question_text": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\n[In this question, i is a unit vector due east and j is a unit vector due north. Position vectors are given relative to a fixed origin O.]\n\nAt time t seconds, t ≥ 1, the position vector of a particle P is r metres, where\n\nr = c t^(1/2) i − (9/4)t^(3/2) j\n\nand c is a constant.\n\nWhen t = 4, the bearing of P from O is 135°\n\n(a) Show that c = 9\n\n(3)\n\n(b) Find the speed of P when t = 4\n\n(4)\n\nWhen t = T, P is accelerating in the direction of (−i − 12j).\n\n(c) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "(a) c = 9 (shown); (b) 9√10/4 (≈ 7.12) m s⁻¹; (c) T = 16",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) 18i − 18j seen or implied, when t = 4",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses the bearing to form a right-angled triangle with a 45° angle (or tan 135° or an isosceles triangle), and equates the components with justification",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "c = 9, correct answer correctly obtained",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Differentiates r with respect to t: both powers of t decrease by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (9/2)t^(−1/2)i − (27/8)t^(1/2)j, or two correct components",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Substitutes t = 4 into their v and uses Pythagoras: √((9/4)² + (−27/4)²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "9√10/4 or awrt 7.12",
+      "accept": [
+       "Accept 3.1-style rounding to 3 s.f. or better"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Differentiates their v to obtain a: both powers of t decrease by 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = −(9/4)t^(−3/2)i − (27/16)t^(−1/2)j",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses a ratio of components: (27/16t^(−1/2)) / (9/4t^(−3/2)) = 12, forming an equation in T only",
+      "accept": [
+       "Condone sign error or the reciprocal"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "T = 16",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t = 4: r = 18i − 18j; bearing 135° means the components have equal size, so 9√4 = 18 gives c = 9",
+     "v = dr/dt = (9/2)t^(−1/2)i − (27/8)t^(1/2)j",
+     "At t = 4: v = 9/4i − 27/4j, speed = 9√10/4 = 7.12 m s⁻¹",
+     "a = dv/dt = −(9/4)t^(−3/2)i − (27/16)t^(−1/2)j",
+     "a is parallel to (−i − 12j): 27/16t^(−1/2) = 12 × 9/4t^(−3/2)",
+     "T = 16"
+    ],
+    "common_errors": [
+     "Using the wrong bearing (a 45° angle measured from the wrong axis)",
+     "Differentiating r only once for the acceleration",
+     "Not using Pythagoras for the speed",
+     "Reciprocal ratio in (c), giving a different T"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q04_U01_S3",
+    "marks": 11,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q04",
+     "code_result": "(a) c = 9 (shown); (b) 9√10/4 (≈ 7.12) m s⁻¹; (c) T = 16",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 10,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (projectile: trajectory equation, range, height)",
+  "method_summary": "Resolve; eliminate t; y = 0 for OA; x = OA/2 for H.",
+  "original_answer": "OA = 120; H = 22.5",
+  "number_profile": {
+   "givens": "integer speed, tan as ratio of integers",
+   "answer": "1 d.p. lengths"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new speed, angle and context",
+    "command_word": "Show that",
+    "question_text": "[Figure: the path of a stone projected from a point O on horizontal ground, rising and then landing at a point A on the same horizontal ground, with the angle α marked between the initial velocity and OA.]\n\nAt time t = 0, a small stone is projected with velocity 14 m s⁻¹ from a point O on horizontal ground.\n\nThe stone is projected at an angle α to the horizontal, where tan α = 4/3\n\nIn a model\n\n• the stone is modelled as a particle P moving freely under gravity\n• the stone hits the ground at the point A\n\nFor the motion of P from O to A\n\n• at time t seconds, the horizontal distance of P from O is x metres\n• at time t seconds, the vertical distance of P above the ground is y metres\n\n(a) Using the model, show that\n\ny = (4/3)x − (5/72)x²\n\n(6)\n\n(b) Use the answer to (a), or otherwise, to find the length OA.\n\n(2)\n\nUsing the model, the greatest height of the stone above the ground is found to be H metres.\n\n(c) Use the answer to (a), or otherwise, to find the value of H.\n\n(2)",
+    "figures": [],
+    "answer": "(a) y = (4/3)x − (5/72)x² shown; (b) OA = 19.2 m; (c) H = 6.4 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion: x = 14 cos α × t, with 14 resolved",
+      "accept": [
+       "Condone sin/cos confusion and sign errors"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 8.4t (cos α = 3/5 used)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical motion: y = 14 sin α × t − ½gt², with 14 resolved",
+      "accept": [
+       "Condone sin/cos confusion and sign errors"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = 11.2t − 4.9t²",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Eliminate t: y = 11.2 × x/8.4 − 4.9(x/8.4)²",
+      "accept": [
+       "Dependent on the previous two M marks"
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "y = (4/3)x − (5/72)x²",
+      "accept": [
+       "Need to see g = 9.8 (or 4.9 for ½g) and the values of sin α and cos α used; no marks if the given equation is just quoted"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Put y = 0: 0 = (4/3)x − (5/72)x² and solve for x (or use a complete suvat method)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "OA = 19.2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Use x = ½ × OA = 9.6 in the equation of the path (or complete the square, or dy/dx = 0)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "H = 6.4",
+      "accept": [
+       "Accept the exact decimal value only"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x = 8.4t, y = 11.2t − 4.9t²",
+     "Eliminate t = x/8.4: y = (4/3)x − 4.9x²/70.56 = (4/3)x − (5/72)x²",
+     "y = 0: x = 4/3 ÷ 5/72 = 19.2",
+     "Greatest height at x = 9.6: H = 6.4"
+    ],
+    "common_errors": [
+     "Not resolving the speed into components",
+     "Quoting the equation of the path without deriving it (no marks)",
+     "Using g = 10 or leaving g out",
+     "Finding OA but giving the half-range, or substituting the full range for H"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q05_U01_S1",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q05a",
+     "code_result": "(a) y = (4/3)x − (5/72)x² shown; (b) OA = 19.2 m; (c) H = 6.4 m",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new speed, angle and context",
+    "command_word": "Show that",
+    "question_text": "[Figure: the path of a pebble projected from a point O on horizontal ground, rising and then landing at a point A on the same horizontal ground, with the angle α marked between the initial velocity and OA.]\n\nAt time t = 0, a small pebble is projected with velocity 21 m s⁻¹ from a point O on horizontal ground.\n\nThe pebble is projected at an angle α to the horizontal, where tan α = 3/4\n\nIn a model\n\n• the pebble is modelled as a particle P moving freely under gravity\n• the pebble hits the ground at the point A\n\nFor the motion of P from O to A\n\n• at time t seconds, the horizontal distance of P from O is x metres\n• at time t seconds, the vertical distance of P above the ground is y metres\n\n(a) Using the model, show that\n\ny = (3/4)x − (5/288)x²\n\n(6)\n\n(b) Use the answer to (a), or otherwise, to find the length OA.\n\n(2)\n\nUsing the model, the greatest height of the pebble above the ground is found to be H metres.\n\n(c) Use the answer to (a), or otherwise, to find the value of H.\n\n(2)",
+    "figures": [],
+    "answer": "(a) y = (3/4)x − (5/288)x² shown; (b) OA = 43.2 m; (c) H = 8.1 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion: x = 21 cos α × t, with 21 resolved",
+      "accept": [
+       "Condone sin/cos confusion and sign errors"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 16.8t (cos α = 4/5 used)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical motion: y = 21 sin α × t − ½gt², with 21 resolved",
+      "accept": [
+       "Condone sin/cos confusion and sign errors"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = 12.6t − 4.9t²",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Eliminate t: y = 12.6 × x/16.8 − 4.9(x/16.8)²",
+      "accept": [
+       "Dependent on the previous two M marks"
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "y = (3/4)x − (5/288)x²",
+      "accept": [
+       "Need to see g = 9.8 (or 4.9 for ½g) and the values of sin α and cos α used; no marks if the given equation is just quoted"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Put y = 0: 0 = (3/4)x − (5/288)x² and solve for x (or use a complete suvat method)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "OA = 43.2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Use x = ½ × OA = 21.6 in the equation of the path (or complete the square, or dy/dx = 0)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "H = 8.1",
+      "accept": [
+       "Accept the exact decimal value only"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x = 16.8t, y = 12.6t − 4.9t²",
+     "Eliminate t = x/16.8: y = (3/4)x − 4.9x²/282.24 = (3/4)x − (5/288)x²",
+     "y = 0: x = 3/4 ÷ 5/288 = 43.2",
+     "Greatest height at x = 21.6: H = 8.1"
+    ],
+    "common_errors": [
+     "Not resolving the speed into components",
+     "Quoting the equation of the path without deriving it (no marks)",
+     "Using g = 10 or leaving g out",
+     "Finding OA but giving the half-range, or substituting the full range for H"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q05_U01_S2",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q05a",
+     "code_result": "(a) y = (3/4)x − (5/288)x² shown; (b) OA = 43.2 m; (c) H = 8.1 m",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new speed, angle and context",
+    "command_word": "Show that",
+    "question_text": "[Figure: the path of a ball projected from a point O on horizontal ground, rising and then landing at a point A on the same horizontal ground, with the angle α marked between the initial velocity and OA.]\n\nAt time t = 0, a small ball is projected with velocity 28 m s⁻¹ from a point O on horizontal ground.\n\nThe ball is projected at an angle α to the horizontal, where tan α = 4/3\n\nIn a model\n\n• the ball is modelled as a particle P moving freely under gravity\n• the ball hits the ground at the point A\n\nFor the motion of P from O to A\n\n• at time t seconds, the horizontal distance of P from O is x metres\n• at time t seconds, the vertical distance of P above the ground is y metres\n\n(a) Using the model, show that\n\ny = (4/3)x − (5/288)x²\n\n(6)\n\n(b) Use the answer to (a), or otherwise, to find the length OA.\n\n(2)\n\nUsing the model, the greatest height of the ball above the ground is found to be H metres.\n\n(c) Use the answer to (a), or otherwise, to find the value of H.\n\n(2)",
+    "figures": [],
+    "answer": "(a) y = (4/3)x − (5/288)x² shown; (b) OA = 76.8 m; (c) H = 25.6 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Horizontal motion: x = 28 cos α × t, with 28 resolved",
+      "accept": [
+       "Condone sin/cos confusion and sign errors"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 16.8t (cos α = 3/5 used)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical motion: y = 28 sin α × t − ½gt², with 28 resolved",
+      "accept": [
+       "Condone sin/cos confusion and sign errors"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "y = 22.4t − 4.9t²",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Eliminate t: y = 22.4 × x/16.8 − 4.9(x/16.8)²",
+      "accept": [
+       "Dependent on the previous two M marks"
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "y = (4/3)x − (5/288)x²",
+      "accept": [
+       "Need to see g = 9.8 (or 4.9 for ½g) and the values of sin α and cos α used; no marks if the given equation is just quoted"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Put y = 0: 0 = (4/3)x − (5/288)x² and solve for x (or use a complete suvat method)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "OA = 76.8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Use x = ½ × OA = 38.4 in the equation of the path (or complete the square, or dy/dx = 0)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "H = 25.6",
+      "accept": [
+       "Accept the exact decimal value only"
+      ]
+     }
+    ],
+    "method_steps": [
+     "x = 16.8t, y = 22.4t − 4.9t²",
+     "Eliminate t = x/16.8: y = (4/3)x − 4.9x²/282.24 = (4/3)x − (5/288)x²",
+     "y = 0: x = 4/3 ÷ 5/288 = 76.8",
+     "Greatest height at x = 38.4: H = 25.6"
+    ],
+    "common_errors": [
+     "Not resolving the speed into components",
+     "Quoting the equation of the path without deriving it (no marks)",
+     "Using g = 10 or leaving g out",
+     "Finding OA but giving the half-range, or substituting the full range for H"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q05_U01_S3",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q05a",
+     "code_result": "(a) y = (4/3)x − (5/288)x² shown; (b) OA = 76.8 m; (c) H = 25.6 m",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (model refinement: compare heights)",
+  "method_summary": "Judge the effect of a refinement on greatest height.",
+  "original_answer": "H greater (air resistance slows the particle)",
+  "number_profile": {
+   "answer": "K greater, with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "gravity varies with height",
+    "command_word": "State",
+    "question_text": "At time t = 0, a stone is projected with velocity 28 m s⁻¹ from a point O on horizontal ground, at an angle α to the horizontal where tan α = 3/4\n\nIn an initial model the stone is modelled as a particle moving freely under gravity.\n\nUsing the initial model, the greatest height of the stone above the ground is found to be H metres.\n\nThe model is refined so that the acceleration due to gravity decreases as the stone rises above the ground.\n\nUsing this refined model, the greatest height of the stone above the ground is found to be K metres.\n\n(d) State which is greater, H or K, justifying your answer.\n\n(1)",
+    "figures": [],
+    "answer": "K is greater: the downward acceleration is smaller higher up, so it rises further (the vertical speed decreases more slowly).",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "K is greater with a valid justification",
+      "accept": [
+       "B0 for a justification about the initial speed or direction only unless the refinement changes it",
+       "Ignore extras"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Decide how the refinement changes the vertical motion",
+     "Compare the greatest heights"
+    ],
+    "common_errors": [
+     "Assuming H is always greater because 'a refined model is more realistic'",
+     "Justifying with the horizontal motion"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q05_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q05b",
+     "code_result": "K is greater: the downward acceleration is smaller higher up, so it rises further (the vertical speed decreases more slowly).",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "raised release point",
+    "command_word": "State",
+    "question_text": "At time t = 0, a ball is projected with velocity 28 m s⁻¹ from a point O on horizontal ground, at an angle α to the horizontal where tan α = 3/4\n\nIn an initial model the ball is modelled as a particle moving freely under gravity.\n\nUsing the initial model, the greatest height of the ball above the ground is found to be H metres.\n\nThe model is refined so that the ball is projected, with the same speed and the same angle, from a point 1.8 m vertically above the ground at O.\n\nUsing this refined model, the greatest height of the ball above the ground is found to be K metres.\n\n(d) State which is greater, H or K, justifying your answer.\n\n(1)",
+    "figures": [],
+    "answer": "K is greater: it starts 1.8 m higher, so its greatest height above the ground is increased by 1.8 m.",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "K is greater with a valid justification",
+      "accept": [
+       "B0 for a justification about the initial speed or direction only unless the refinement changes it",
+       "Ignore extras"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Decide how the refinement changes the vertical motion",
+     "Compare the greatest heights"
+    ],
+    "common_errors": [
+     "Assuming H is always greater because 'a refined model is more realistic'",
+     "Justifying with the horizontal motion"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q05_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q05b",
+     "code_result": "K is greater: it starts 1.8 m higher, so its greatest height above the ground is increased by 1.8 m.",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "larger launch speed",
+    "command_word": "State",
+    "question_text": "At time t = 0, a pebble is projected with velocity 28 m s⁻¹ from a point O on horizontal ground, at an angle α to the horizontal where tan α = 3/4\n\nIn an initial model the pebble is modelled as a particle moving freely under gravity.\n\nUsing the initial model, the greatest height of the pebble above the ground is found to be H metres.\n\nThe model is refined so that the speed of projection of the pebble is 31 m s⁻¹ (the angle is unchanged).\n\nUsing this refined model, the greatest height of the pebble above the ground is found to be K metres.\n\n(d) State which is greater, H or K, justifying your answer.\n\n(1)",
+    "figures": [],
+    "answer": "K is greater: the vertical component of the initial velocity is larger, so it rises further before it stops moving upwards.",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "K is greater with a valid justification",
+      "accept": [
+       "B0 for a justification about the initial speed or direction only unless the refinement changes it",
+       "Ignore extras"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Decide how the refinement changes the vertical motion",
+     "Compare the greatest heights"
+    ],
+    "common_errors": [
+     "Assuming H is always greater because 'a refined model is more realistic'",
+     "Justifying with the horizontal motion"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q05_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q05b",
+     "code_result": "K is greater: the vertical component of the initial velocity is larger, so it rises further before it stops moving upwards.",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark recall of one limitation of a refined model; any answer from a fixed list, so a shadow would test a different fact",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_32_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 9,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1",
+   "EDX_MATH_MECH_FORCES_8.4",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (statics: rod against smooth peg, limiting friction)",
+  "method_summary": "Moments about A for S; resolve both ways; F = μR.",
+  "original_answer": "S = 2/5 Mg; mu = 8/19",
+  "number_profile": {
+   "givens": "tan as ratio of integers, AC to 1 d.p. times a",
+   "answer": "fraction S; fraction mu < 1"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new angle, contact point and context",
+    "command_word": "Show that",
+    "question_text": "[Figure: a uniform rod AB leaning at angle θ to the horizontal ground, with end A on the ground and the rod touching a small fixed horizontal peg P at the point C, where C lies between A and B.]\n\nA uniform rod AB has mass M and length 2a.\n\n• the rod has its end A on rough horizontal ground\n• the rod rests in equilibrium against a small smooth fixed horizontal peg P\n• the point C on the rod, where AC = 1.2a, is the point of contact between the rod and the peg\n• the rod is at an angle θ to the ground, where tan θ = 3/4\n\nThe rod lies in a vertical plane perpendicular to the peg.\n\nThe magnitude of the normal reaction of the peg on the rod at C is S.\n\n(a) Show that S = (2/3)Mg\n\n(3)\n\nThe coefficient of friction between the rod and the ground is μ.\n\nGiven that the rod is in limiting equilibrium,\n\n(b) find the value of μ.\n\n(6)",
+    "figures": [],
+    "answer": "(a) S = (2/3)Mg shown; (b) μ = 6/7 = 0.857 (2 s.f. or better)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Take moments about A, with correct number of terms",
+      "accept": [
+       "Condone sin/cos confusion and sign errors; allow a different letter for the angle"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "S × 1.2a = Mg × a cos θ, with cos θ = 4/5 (cos θ may or may not be replaced)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = (2/3)Mg",
+      "accept": [
+       "Need to see cos θ = 4/5 used; A0 if S is missing"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Resolve horizontally: correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "F = S sin θ (= (2/5)Mg)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolve vertically: correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = Mg − S cos θ (= (7/15)Mg)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "F = μR and two of their equations used to solve for μ",
+      "accept": [
+       "Dependent on the previous two M marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ = 2/5/7/15 = 6/7 = 0.857...",
+      "accept": [
+       "Accept 0.857 or better, as Mg cancels"
+      ]
+     }
+    ],
+    "method_steps": [
+     "M(A): S × 1.2a = Mg × a × (4/5), so S = (2/3)Mg",
+     "→: F = S sin θ = (2/3)Mg × 3/5 = (2/5)Mg",
+     "↑: R = Mg − S cos θ = Mg − (2/3)Mg × 4/5 = (7/15)Mg",
+     "μ = F/R = 6/7"
+    ],
+    "common_errors": [
+     "Omitting the vertical component of S from the vertical equation",
+     "Taking the weight to act at C, or taking moments with the wrong distance",
+     "Using F = S cos θ for the horizontal equation",
+     "Assuming R = Mg"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q06_U01_S1",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q06",
+     "code_result": "(a) S = (2/3)Mg shown; (b) μ = 6/7 = 0.857 (2 s.f. or better)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new angle, contact point and context",
+    "command_word": "Show that",
+    "question_text": "[Figure: a uniform pole AB leaning at angle θ to the horizontal ground, with end A on the ground and the pole touching a small fixed horizontal peg P at the point C, where C lies between A and B.]\n\nA uniform pole AB has mass M and length 2a.\n\n• the pole has its end A on rough horizontal ground\n• the pole rests in equilibrium against a small smooth fixed horizontal peg P\n• the point C on the pole, where AC = 1.4a, is the point of contact between the pole and the peg\n• the pole is at an angle θ to the ground, where tan θ = 5/12\n\nThe pole lies in a vertical plane perpendicular to the peg.\n\nThe magnitude of the normal reaction of the peg on the pole at C is S.\n\n(a) Show that S = (60/91)Mg\n\n(3)\n\nThe coefficient of friction between the pole and the ground is μ.\n\nGiven that the pole is in limiting equilibrium,\n\n(b) find the value of μ.\n\n(6)",
+    "figures": [],
+    "answer": "(a) S = (60/91)Mg shown; (b) μ = 300/463 = 0.648 (2 s.f. or better)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Take moments about A, with correct number of terms",
+      "accept": [
+       "Condone sin/cos confusion and sign errors; allow a different letter for the angle"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "S × 1.4a = Mg × a cos θ, with cos θ = 12/13 (cos θ may or may not be replaced)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = (60/91)Mg",
+      "accept": [
+       "Need to see cos θ = 12/13 used; A0 if S is missing"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Resolve horizontally: correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "F = S sin θ (= (300/1183)Mg)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolve vertically: correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = Mg − S cos θ (= (463/1183)Mg)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "F = μR and two of their equations used to solve for μ",
+      "accept": [
+       "Dependent on the previous two M marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ = 300/1183/463/1183 = 300/463 = 0.648...",
+      "accept": [
+       "Accept 0.648 or better, as Mg cancels"
+      ]
+     }
+    ],
+    "method_steps": [
+     "M(A): S × 1.4a = Mg × a × (12/13), so S = (60/91)Mg",
+     "→: F = S sin θ = (60/91)Mg × 5/13 = (300/1183)Mg",
+     "↑: R = Mg − S cos θ = Mg − (60/91)Mg × 12/13 = (463/1183)Mg",
+     "μ = F/R = 300/463"
+    ],
+    "common_errors": [
+     "Omitting the vertical component of S from the vertical equation",
+     "Taking the weight to act at C, or taking moments with the wrong distance",
+     "Using F = S cos θ for the horizontal equation",
+     "Assuming R = Mg"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q06_U01_S2",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q06",
+     "code_result": "(a) S = (60/91)Mg shown; (b) μ = 300/463 = 0.648 (2 s.f. or better)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new angle, contact point and context",
+    "command_word": "Show that",
+    "question_text": "[Figure: a uniform plank AB leaning at angle θ to the horizontal ground, with end A on the ground and the plank touching a small fixed horizontal peg P at the point C, where C lies between A and B.]\n\nA uniform plank AB has mass M and length 2a.\n\n• the plank has its end A on rough horizontal ground\n• the plank rests in equilibrium against a small smooth fixed horizontal peg P\n• the point C on the plank, where AC = 1.8a, is the point of contact between the plank and the peg\n• the plank is at an angle θ to the ground, where tan θ = 8/15\n\nThe plank lies in a vertical plane perpendicular to the peg.\n\nThe magnitude of the normal reaction of the peg on the plank at C is S.\n\n(a) Show that S = (25/51)Mg\n\n(3)\n\nThe coefficient of friction between the plank and the ground is μ.\n\nGiven that the plank is in limiting equilibrium,\n\n(b) find the value of μ.\n\n(6)",
+    "figures": [],
+    "answer": "(a) S = (25/51)Mg shown; (b) μ = 50/123 = 0.407 (2 s.f. or better)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Take moments about A, with correct number of terms",
+      "accept": [
+       "Condone sin/cos confusion and sign errors; allow a different letter for the angle"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "S × 1.8a = Mg × a cos θ, with cos θ = 15/17 (cos θ may or may not be replaced)",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "S = (25/51)Mg",
+      "accept": [
+       "Need to see cos θ = 15/17 used; A0 if S is missing"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Resolve horizontally: correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "F = S sin θ (= (200/867)Mg)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolve vertically: correct number of terms, dimensionally correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R = Mg − S cos θ (= (164/289)Mg)",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "F = μR and two of their equations used to solve for μ",
+      "accept": [
+       "Dependent on the previous two M marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ = 200/867/164/289 = 50/123 = 0.407...",
+      "accept": [
+       "Accept 0.407 or better, as Mg cancels"
+      ]
+     }
+    ],
+    "method_steps": [
+     "M(A): S × 1.8a = Mg × a × (15/17), so S = (25/51)Mg",
+     "→: F = S sin θ = (25/51)Mg × 8/17 = (200/867)Mg",
+     "↑: R = Mg − S cos θ = Mg − (25/51)Mg × 15/17 = (164/289)Mg",
+     "μ = F/R = 50/123"
+    ],
+    "common_errors": [
+     "Omitting the vertical component of S from the vertical equation",
+     "Taking the weight to act at C, or taking moments with the wrong distance",
+     "Using F = S cos θ for the horizontal equation",
+     "Assuming R = Mg"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_32_Q06_U01_S3",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_32.py::q06",
+     "code_result": "(a) S = (25/51)Mg shown; (b) μ = 50/123 = 0.407 (2 s.f. or better)",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

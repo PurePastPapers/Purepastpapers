@@ -99,6 +99,9 @@ def q04b():
 U["Q04_U01"] = dict(type="averages (mean of the rest)", method="Total = mean x n, subtract, divide by n - 1.", profile={"givens": "1 d.p.", "answer": "1 d.p. decimal"}, gen=q04a, orig="3.5 cm")
 U["Q04_U02"] = dict(type="averages (effect of changing a value)", method="Compare totals.", profile={"answer": "direction of change"}, gen=q04b, orig="Reduces the mean")
 
+def cf(k):
+    return '' if k == 1 else str(k)
+
 # Q06 isosceles triangle with a ratio
 Q06P = (((4, 1), "ABD", "ABC"), ((5, 2), "PQS", "PQR"), ((7, 4), "KLN", "KLM"))
 def q06():
@@ -108,7 +111,7 @@ def q06():
         y = F(180, parts) * q; x = F(180, parts) * p; w = 180 - y; assert 2*x + y == 180 and w != 144 and is_int(w) and is_int(x) and is_int(y)
         A, B, D = tri; C = line[2]; unit = F(180, parts)
         out.append(sh("new ratio" + ("" if tri == "ABD" else " and labels"), f"[Diagram: isosceles triangle {tri}. The straight line {line} passes through {A}, {B} and {C} in that order, so {B} lies between {A} and {C}.\nAngle {B}{A}{D} = x°, angle {A}{B}{D} = y°, angle {D}{B}{C} = w°.]\n\n{B}{A} = {B}{D}\nx : y = {p} : {q}\n\nWork out the value of w.\n\n(Total for Question 6 is 4 marks)", f"w = {w}",
-          ms(("P1", f"for using the ratio, eg x = {fs(F(p, q))}y or {p}y... ".replace("... ", "") if False else f"for using the ratio, eg x = {p}k and y = {q}k, or {p} + {p} + {q} (= {2*p + q}) (parts)", f"The first two marks may be awarded in either order", f"Award P2 for x = {x} or y = {y}"), ("P1", f"for using angle facts to give an equation, eg x + x + y = 180 or {p}k + {p}k + {q}k = 180 or y + w = 180", f"or for 180 ÷ {parts} (= {unit})"), ("P1", f"for a complete process, eg 180 − ({q} × {unit}) or 180 − {y}"), ("A1", "cao")),
+          ms(("P1", f"for using the ratio, eg x = {fs(F(p, q))}y or {p}y... ".replace("... ", "") if False else f"for using the ratio, eg x = {cf(p)}k and y = {cf(q)}k, or {p} + {p} + {q} (= {2*p + q}) (parts)", f"The first two marks may be awarded in either order", f"Award P2 for x = {x} or y = {y}"), ("P1", f"for using angle facts to give an equation, eg x + x + y = 180 or {cf(p)}k + {cf(p)}k + {cf(q)}k = 180 or y + w = 180", f"or for 180 ÷ {parts} (= {unit})"), ("P1", f"for a complete process, eg 180 − ({q} × {unit}) or 180 − {y}"), ("A1", "cao")),
           [f"Base angles of the isosceles triangle are equal: both are x", f"{p} + {p} + {q} = {parts} parts, so 1 part = 180 ÷ {parts} = {unit}", f"y = {q} × {unit} = {y}", f"w = 180 − {y} = {w}"], [f"Treating x and y as the angles in the ratio and assuming x + y = 180 (x = {F(180*p, p + q)})", "Giving y or x as the answer", "Forgetting the second equal base angle"]))
     return out
 U["Q06_U01"] = dict(type="angles (isosceles triangle with a ratio)", method="Angle sum with the ratio, then angles on a line.", profile={"answer": "integer degrees"}, gen=q06, orig="144")

@@ -1,14 +1,18 @@
 """ExamKI shadows for EDX_1MA1_2023_NOVEMBER_3H, units Q01_U01 to Q13_U04 (calculator). 3 shadows per unit."""
 from common import *
-import random
+import random, math
 from decimal import Decimal
 U = {}; SKIP = {}
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 def sup(n): return str(n).translate(SUP)
 def mn(n): return str(n).replace("-", "−")
 def grp(n): return f"{n:,}".replace(",", " ")
+def art(w): return 'an' if w[0] in 'aeiou' else 'a'
 def s3(v): return f"{float(v):#.3g}".rstrip(".")
 
+def dl(x):
+    x = F(x); t = x * 10000
+    return dec(x) if t.denominator == 1 else f"{math.floor(t) / 10000:.4f}..."
 # ---------- Q01 standard form
 def q01a():
     out = []
@@ -20,9 +24,9 @@ def q01a():
 U["Q01_U01"] = dict(type="number (standard form, large number)", method="Place the decimal point after the first non-zero digit; count places.", profile={"answer": "a × 10^n, n > 0, 3 s.f."}, gen=q01a, orig="4.68 × 10⁵")
 def q01b():
     out = []
-    for m, e in (("3.206", 3), ("8.115", 5), ("6.274", 4)):
+    for m, e in (("3.206", 3), ("8.11", 4), ("6.274", 3)):
         d = Decimal(m).scaleb(-e); ans = format(d, "f"); assert ans != "0.0005037" and ans.startswith("0.00")
-        out.append(sh("new number", f"(b) Write {m} × 10{sup(-e)} as an ordinary number.\n\n(1)", ans, ms(("B1", f"cao {ans}")), [f"Move the decimal point {e} places to the left", ans], ["Moving the decimal point the wrong way", f"Using the wrong number of zeros, eg {format(Decimal(m).scaleb(-e - 1), 'f')}"], cw="Write"))
+        out.append(sh("new number", f"(b) Write {m} × 10{sup(-e)} as an ordinary number.\n\n(1)", ans, ms(("B1", f"cao {ans}")), [f"Move the decimal point {e} places to the left", ans], ["Moving the decimal point the wrong way", f"Moving the decimal point one place too few, eg {format(Decimal(m).scaleb(-e + 1), 'f')}"], cw="Write"))
     return out
 U["Q01_U02"] = dict(type="number (standard form to ordinary number, negative power)", method="Move the decimal point to the left.", profile={"answer": "decimal with leading zeros"}, gen=q01b, orig="0.0005037")
 
@@ -57,7 +61,8 @@ def q03data(i):
         for j, f in enumerate(fr):
             cum += f
             if cum >= F(N + 1, 2): cls = j; break
-        if cls == medcls: return dict(ctx=ctx, v=v, unit=unit, b=b, N=N, fr=fr, mids=mids, tot=tot, mean=mean, cls=cls, who=who, noun=noun)
+        lo_c = sum(fr[:cls]); hi_c = lo_c + fr[cls]
+        if cls == medcls and lo_c <= N // 2 - 2 and hi_c >= N // 2 + 2: return dict(ctx=ctx, v=v, unit=unit, b=b, N=N, fr=fr, mids=mids, tot=tot, mean=mean, cls=cls, who=who, noun=noun)
     raise AssertionError("no data")
 def q03tab(d):
     b, v = d["b"], d["v"]
@@ -99,7 +104,7 @@ def q04a():
             if t != j: assert ti == js
         assert len(ms_) == 2
         cd = lambda s: "solid" if s else "open"
-        out.append(sh("new inequality and mistakes", f"{nm} is asked to show the inequality {ineq(tlo, tli, thi, thi_i)} on a number line.\n\n[Number line marked with whole numbers from −5 to 5. Here is the answer: a {cd(jls)} circle at {mn(jlo)}, a {cd(jhs)} circle at {mn(jhi)}, and a straight line joining the two circles.]\n\n(a) Write down two mistakes in this answer.\n\n(2)", "1. " + ms_[0] + "; 2. " + ms_[1],
+        out.append(sh("new inequality and mistakes", f"{nm} is asked to show the inequality {ineq(tlo, tli, thi, thi_i)} on a number line.\n\n[Number line marked with whole numbers from −5 to 5. Here is the answer: {art(cd(jls))} {cd(jls)} circle at {mn(jlo)}, {art(cd(jhs))} {cd(jhs)} circle at {mn(jhi)}, and a straight line joining the two circles.]\n\n(a) Write down two mistakes in this answer.\n\n(2)", "1. " + ms_[0] + "; 2. " + ms_[1],
           ms(("C2", "for two different correct explanations", "Acceptable: " + "; ".join(ms_), "Not acceptable: both circles should be solid; one circle should be filled in (without saying which); no mistakes"), ("(C1", "for one correct mistake described)")),
           [f"Compare the answer with {ineq(tlo, tli, thi, thi_i)}", "< means an open circle, ≤ means a solid circle", "Check each end is at the correct number"], ["Not saying which circle is wrong", "Describing the circle type but not the position (or the other way round)"],
           figures=[{"type": "number_line", "min": -5, "max": 5, "ends": [{"at": jlo, "circle": cd(jls)}, {"at": jhi, "circle": cd(jhs)}]}], cw="Write down"))
@@ -147,7 +152,7 @@ def q07():
         t = F(d, s); mins = t * 60; assert mins.denominator == 1 and t.denominator != 1 and terminates(t)
         tot = int(mins) + pm * 60 + ph; H, M = divmod(tot, 60); assert ph + int(mins) % 60 < 60 and (H, M) != (7, 56)
         out.append(sh("new distance, speed and times", f"{who} travelled by {m1} and by {m2}.\nHe travelled {d} miles by {m1} at an average speed of {s} miles per hour.\n{who} then travelled for {pm} hours and {ph} minutes by {m2}.\n\nWork out, in hours and minutes, {who}'s total travelling time.\n\n(Total for Question 7 is 3 marks)".replace("Sofia's", "Sofia's").replace("He travelled", "She travelled" if who in ("Sofia",) else "He travelled"), f"{H} hours {M} minutes",
-          ms(("P1", f"for process to begin to work with speed, eg {d} ÷ {s} (= {dec(t)})", "May work in minutes or hours and minutes"), ("P1", f"for process to work in minutes, eg {dec(t)} × 60 (= {int(mins)} mins) and {pm} × 60 + {ph} (= {pm*60 + ph} mins), or for {tot} (mins)", f"or for process to work in hours, eg {dec(t)} and {pm} + {ph}/60 or for {dec(F(tot, 60))}..."), ("A1", "cao")),
+          ms(("P1", f"for process to begin to work with speed, eg {d} ÷ {s} (= {dec(t)})", "May work in minutes or hours and minutes"), ("P1", f"for process to work in minutes, eg {dec(t)} × 60 (= {int(mins)} mins) and {pm} × 60 + {ph} (= {pm*60 + ph} mins), or for {tot} (mins)", f"or for process to work in hours, eg {dec(t)} and {pm} + {ph}/60 or for {dl(F(tot, 60))}"), ("A1", "cao")),
           [f"Time by {m1} = {d} ÷ {s} = {dec(t)} hours = {int(mins)} minutes", f"Time by {m2} = {pm*60 + ph} minutes", f"Total = {tot} minutes = {H} hours {M} minutes"], [f"Treating {dec(t)} hours as {int(t)} hours {dec(t - int(t))} minutes", "Adding hours and minutes in the wrong units", "Using speed ÷ distance"], cw="Work out"))
     return out
 U["Q07_U01"] = dict(type="ratio and proportion (speed, distance, time with mixed units)", method="Time = distance ÷ speed; convert to minutes; add.", profile={"answer": "hours and minutes; no carry in minutes"}, gen=q07, orig="7 hours 56 minutes")

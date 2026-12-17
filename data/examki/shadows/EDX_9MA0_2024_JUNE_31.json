@@ -1,0 +1,2911 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (binomial, then binomial of binomial)",
+  "method_summary": "X ~ B(n, p); P(X = k), P(X < m); D ~ B(days, P(X = k)); P(D ≥ j) = 1 − P(D ≤ j − 1).",
+  "original_answer": "(a)(i) 0.155; (a)(ii) 0.775; (b) 0.212",
+  "number_profile": {
+   "answer": "3 s.f. probabilities"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new die and numbers",
+    "command_word": "Find",
+    "question_text": "Priya rolls a fair six-sided die 12 times.\n\nThe random variable X represents the number of times the die lands on a five.\n\n(a) Using a suitable distribution for X, find\n\n(i) P(X = 4)\n(ii) P(X < 3)\n\n(3)\n\nPriya repeats this experiment each day for 45 days and records the number of days when X = 4\n\n(b) Find the probability that there were at least 6 days when X = 4\n\n(3)",
+    "figures": [],
+    "answer": "(a)(i) 0.0888; (ii) 0.677; (b) 0.207",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects the correct model: X ~ B(12, 1/6)",
+      "accept": [
+       "n and p both needed; n and p alone scores M0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X = 4) = awrt 0.0888",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X < 3) = P(X ≤ 2) = awrt 0.677",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "D ~ B(45, \"0.0888\") where D is the number of days when X = 4",
+      "accept": [
+       "ft their P(X = 4)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "P(D ≥ 6) = 1 − P(D ≤ 5)",
+      "accept": [
+       "Allow 1 − P(D < 6)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "1 − 0.793 = awrt 0.207",
+      "accept": [
+       "Answer only 3/3"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(12, 1/6)",
+     "P(X = 4) = 0.08883",
+     "P(X < 3) = P(X ≤ 2) = 0.67743",
+     "D ~ B(45, 0.0888)",
+     "P(D ≥ 6) = 1 − P(D ≤ 5) = 1 − 0.79333 = 0.20667"
+    ],
+    "common_errors": [
+     "Using P(X ≤ 3) for P(X < 3)",
+     "Using P(D > 6) or P(D ≥ 5) for 'at least 6'",
+     "Using the wrong value of n for the second binomial",
+     "Not using a binomial for the number of days"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01ab",
+     "code_result": "(a)(i) 0.0888; (ii) 0.677; (b) 0.207",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new die and numbers",
+    "command_word": "Find",
+    "question_text": "Callum spins a fair spinner with five equal sectors numbered 1 to 5 10 times.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\n(a) Using a suitable distribution for X, find\n\n(i) P(X = 2)\n(ii) P(X < 3)\n\n(3)\n\nCallum repeats this experiment each day for 60 days and records the number of days when X = 2\n\n(b) Find the probability that there were at least 20 days when X = 2\n\n(3)",
+    "figures": [],
+    "answer": "(a)(i) 0.302; (ii) 0.678; (b) 0.343",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects the correct model: X ~ B(10, 1/5)",
+      "accept": [
+       "n and p both needed; n and p alone scores M0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X = 2) = awrt 0.302",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X < 3) = P(X ≤ 2) = awrt 0.678",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "D ~ B(60, \"0.302\") where D is the number of days when X = 2",
+      "accept": [
+       "ft their P(X = 2)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "P(D ≥ 20) = 1 − P(D ≤ 19)",
+      "accept": [
+       "Allow 1 − P(D < 20)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "1 − 0.657 = awrt 0.343",
+      "accept": [
+       "Answer only 3/3"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(10, 1/5)",
+     "P(X = 2) = 0.30199",
+     "P(X < 3) = P(X ≤ 2) = 0.67780",
+     "D ~ B(60, 0.302)",
+     "P(D ≥ 20) = 1 − P(D ≤ 19) = 1 − 0.65668 = 0.34332"
+    ],
+    "common_errors": [
+     "Using P(X ≤ 3) for P(X < 3)",
+     "Using P(D > 20) or P(D ≥ 19) for 'at least 20'",
+     "Using the wrong value of n for the second binomial",
+     "Not using a binomial for the number of days"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01ab",
+     "code_result": "(a)(i) 0.302; (ii) 0.678; (b) 0.343",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new die and numbers",
+    "command_word": "Find",
+    "question_text": "Mei rolls a fair eight-sided die 16 times.\n\nThe random variable X represents the number of times the die lands on an 8.\n\n(a) Using a suitable distribution for X, find\n\n(i) P(X = 4)\n(ii) P(X < 4)\n\n(3)\n\nMei repeats this experiment each day for 55 days and records the number of days when X = 4\n\n(b) Find the probability that there were at least 7 days when X = 4\n\n(3)",
+    "figures": [],
+    "answer": "(a)(i) 0.0895; (ii) 0.870; (b) 0.219",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects the correct model: X ~ B(16, 1/8)",
+      "accept": [
+       "n and p both needed; n and p alone scores M0"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X = 4) = awrt 0.0895",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X < 4) = P(X ≤ 3) = awrt 0.870",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "D ~ B(55, \"0.0895\") where D is the number of days when X = 4",
+      "accept": [
+       "ft their P(X = 4)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "P(D ≥ 7) = 1 − P(D ≤ 6)",
+      "accept": [
+       "Allow 1 − P(D < 7)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "1 − 0.781 = awrt 0.219",
+      "accept": [
+       "Answer only 3/3"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(16, 1/8)",
+     "P(X = 4) = 0.08950",
+     "P(X < 4) = P(X ≤ 3) = 0.86984",
+     "D ~ B(55, 0.0895)",
+     "P(D ≥ 7) = 1 − P(D ≤ 6) = 1 − 0.78097 = 0.21903"
+    ],
+    "common_errors": [
+     "Using P(X ≤ 4) for P(X < 4)",
+     "Using P(D > 7) or P(D ≥ 6) for 'at least 7'",
+     "Using the wrong value of n for the second binomial",
+     "Not using a binomial for the number of days"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01ab",
+     "code_result": "(a)(i) 0.0895; (ii) 0.870; (b) 0.219",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "expectation (binomial)",
+  "method_summary": "Total trials × p.",
+  "original_answer": "100",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new die and numbers",
+    "command_word": "Find",
+    "question_text": "Priya rolls a fair six-sided die 12 times.\n\nThe random variable X represents the number of times the die lands on a five.\n\nPriya repeats this experiment each day for 45 days.\n\n(c) Find an estimate for the total number of fives that Priya will get during these 45 days.\n\n(1)",
+    "figures": [],
+    "answer": "90",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "[n = 540, p = 1/6] estimate = 90",
+      "accept": [
+       "Must be seen in this part"
+      ]
+     }
+    ],
+    "method_steps": [
+     "45 × 12 = 540 trials",
+     "540 × 1/6 = 90"
+    ],
+    "common_errors": [
+     "Multiplying the days by the probability of the event only",
+     "Using P(X = k) rather than p"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01c",
+     "code_result": "90",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new die and numbers",
+    "command_word": "Find",
+    "question_text": "Callum spins a fair spinner with five equal sectors numbered 1 to 5 10 times.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\nCallum repeats this experiment each day for 60 days.\n\n(c) Find an estimate for the total number of 4s that Callum will get during these 60 days.\n\n(1)",
+    "figures": [],
+    "answer": "120",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "[n = 600, p = 1/5] estimate = 120",
+      "accept": [
+       "Must be seen in this part"
+      ]
+     }
+    ],
+    "method_steps": [
+     "60 × 10 = 600 trials",
+     "600 × 1/5 = 120"
+    ],
+    "common_errors": [
+     "Multiplying the days by the probability of the event only",
+     "Using P(X = k) rather than p"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01c",
+     "code_result": "120",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new die and numbers",
+    "command_word": "Find",
+    "question_text": "Mei rolls a fair eight-sided die 16 times.\n\nThe random variable X represents the number of times the die lands on an 8.\n\nMei repeats this experiment each day for 55 days.\n\n(c) Find an estimate for the total number of eights that Mei will get during these 55 days.\n\n(1)",
+    "figures": [],
+    "answer": "110",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "[n = 880, p = 1/8] estimate = 110",
+      "accept": [
+       "Must be seen in this part"
+      ]
+     }
+    ],
+    "method_steps": [
+     "55 × 16 = 880 trials",
+     "880 × 1/8 = 110"
+    ],
+    "common_errors": [
+     "Multiplying the days by the probability of the event only",
+     "Using P(X = k) rather than p"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01c",
+     "code_result": "110",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q01_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal approximation to binomial)",
+  "method_summary": "N(np, npq) with continuity correction.",
+  "original_answer": "0.689",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new die and numbers",
+    "command_word": "Use",
+    "question_text": "Priya rolls a fair six-sided die 12 times.\n\nThe random variable X represents the number of times the die lands on a five.\n\nPriya repeats this experiment each day for 45 days.\n\n(d) Use a normal approximation to estimate the probability that Priya gets a total of more than 85 fives during these 45 days.\n\n(4)",
+    "figures": [],
+    "answer": "0.698",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "S = total number of fives; S ≈ T ~ N(\"90\", ...) with mean 540 × 1/6 = 90",
+      "accept": [
+       "ft their answer to (c) for the mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correctly labelled standard deviation √(540 × 1/6 × 5/6) = 8.6603 or variance 75.0000",
+      "accept": [
+       "Allow variance or sd, correctly labelled"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Continuity correction: P(S > 85) ≈ P(T > 85.5)",
+      "accept": [
+       "P(Z > −0.520)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.698",
+      "accept": [
+       "Answer only 4/4"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Trials 540, p = 1/6: S ~ B(540, 1/6)",
+     "S ≈ T ~ N(90, 75.0000)",
+     "P(S > 85) = P(S ≥ 86) ≈ P(T > 85.5)",
+     "z = (85.5 − 90)/8.6603 = −0.5196",
+     "P(Z > −0.5196) = 0.69833"
+    ],
+    "common_errors": [
+     "Not using a continuity correction (gives 0.718)",
+     "Using the standard deviation as the variance (or the other way round)",
+     "Using the binomial exactly, or using n = 12 rather than the total number of trials",
+     "Using 84.5 for the continuity correction"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01d",
+     "code_result": "0.698",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new die and numbers",
+    "command_word": "Use",
+    "question_text": "Callum spins a fair spinner with five equal sectors numbered 1 to 5 10 times.\n\nThe random variable X represents the number of times the spinner lands on 4.\n\nCallum repeats this experiment each day for 60 days.\n\n(d) Use a normal approximation to estimate the probability that Callum gets a total of more than 113 4s during these 60 days.\n\n(4)",
+    "figures": [],
+    "answer": "0.746",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "S = total number of 4s; S ≈ T ~ N(\"120\", ...) with mean 600 × 1/5 = 120",
+      "accept": [
+       "ft their answer to (c) for the mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correctly labelled standard deviation √(600 × 1/5 × 4/5) = 9.7980 or variance 96.0000",
+      "accept": [
+       "Allow variance or sd, correctly labelled"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Continuity correction: P(S > 113) ≈ P(T > 113.5)",
+      "accept": [
+       "P(Z > −0.663)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.746",
+      "accept": [
+       "Answer only 4/4"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Trials 600, p = 1/5: S ~ B(600, 1/5)",
+     "S ≈ T ~ N(120, 96.0000)",
+     "P(S > 113) = P(S ≥ 114) ≈ P(T > 113.5)",
+     "z = (113.5 − 120)/9.7980 = −0.6634",
+     "P(Z > −0.6634) = 0.74646"
+    ],
+    "common_errors": [
+     "Not using a continuity correction (gives 0.763)",
+     "Using the standard deviation as the variance (or the other way round)",
+     "Using the binomial exactly, or using n = 10 rather than the total number of trials",
+     "Using 112.5 for the continuity correction"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01d",
+     "code_result": "0.746",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new die and numbers",
+    "command_word": "Use",
+    "question_text": "Mei rolls a fair eight-sided die 16 times.\n\nThe random variable X represents the number of times the die lands on an 8.\n\nMei repeats this experiment each day for 55 days.\n\n(d) Use a normal approximation to estimate the probability that Mei gets a total of more than 104 eights during these 55 days.\n\n(4)",
+    "figures": [],
+    "answer": "0.712",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "S = total number of eights; S ≈ T ~ N(\"110\", ...) with mean 880 × 1/8 = 110",
+      "accept": [
+       "ft their answer to (c) for the mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correctly labelled standard deviation √(880 × 1/8 × 7/8) = 9.8107 or variance 96.2500",
+      "accept": [
+       "Allow variance or sd, correctly labelled"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Continuity correction: P(S > 104) ≈ P(T > 104.5)",
+      "accept": [
+       "P(Z > −0.561)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.712",
+      "accept": [
+       "Answer only 4/4"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Trials 880, p = 1/8: S ~ B(880, 1/8)",
+     "S ≈ T ~ N(110, 96.2500)",
+     "P(S > 104) = P(S ≥ 105) ≈ P(T > 104.5)",
+     "z = (104.5 − 110)/9.8107 = −0.5606",
+     "P(Z > −0.5606) = 0.71247"
+    ],
+    "common_errors": [
+     "Not using a continuity correction (gives 0.730)",
+     "Using the standard deviation as the variance (or the other way round)",
+     "Using the binomial exactly, or using n = 16 rather than the total number of trials",
+     "Using 103.5 for the continuity correction"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q01_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q01d",
+     "code_result": "0.712",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "regression (interpret gradient)",
+  "method_summary": "Gradient in context with units per unit time.",
+  "original_answer": "Height decreases by about 1.28 m each second",
+  "number_profile": {
+   "answer": "contextual sentence"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Interpret",
+    "question_text": "Imran is studying the flight of a drone after take-off.\n\nImran measures the drone's height above the ground, h metres, at time t seconds, for 11 values of t.\n\nImran finds the equation of the regression line for the data to be h = 40.6 − 1.15t\n\n(a) Interpret the gradient of this line.\n\n(1)",
+    "figures": [],
+    "answer": "The height of the drone above the ground decreases by about 1.15 metres for each second",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The height of the drone above the ground decreases by about 1.15 metres for each second",
+      "accept": [
+       "Value may be given as 1.1 or 1.15; must be in context with the underlined words (decreases, per second) and units",
+       "Condone \"decreases by −1.15\""
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient = −1.152",
+     "Negative, so height decreases",
+     "Units: metres per second"
+    ],
+    "common_errors": [
+     "Giving the gradient as a number only (not in context)",
+     "Missing units or the 'per unit time' idea",
+     "Saying the correlation is negative"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02a",
+     "code_result": "The height of the drone above the ground decreases by about 1.15 metres for each second",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Interpret",
+    "question_text": "Leila is studying the weekly sales of a new product after its launch.\n\nLeila measures the weekly sales, s thousand units, in week w, for 12 values of w.\n\nLeila finds the equation of the regression line for the data to be s = 65.3 − 2.20w\n\n(a) Interpret the gradient of this line.\n\n(1)",
+    "figures": [],
+    "answer": "The weekly sales decrease by about 2.20 thousand units for each week",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The weekly sales decrease by about 2.20 thousand units for each week",
+      "accept": [
+       "Value may be given as 2.2 or 2.20; must be in context with the underlined words (decreases, per week) and units",
+       "Condone \"decreases by −2.20\""
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient = −2.201",
+     "Negative, so sales decreases",
+     "Units: thousand units per week"
+    ],
+    "common_errors": [
+     "Giving the gradient as a number only (not in context)",
+     "Missing units or the 'per unit time' idea",
+     "Saying the correlation is negative"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02a",
+     "code_result": "The weekly sales decrease by about 2.20 thousand units for each week",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Interpret",
+    "question_text": "Omar is studying the concentration of a medicine in a patient's blood after a tablet is taken.\n\nOmar measures the concentration, c mg/L, at time t hours after the tablet is taken, for 8 values of t.\n\nOmar finds the equation of the regression line for the data to be c = 9.6 − 0.775t\n\n(a) Interpret the gradient of this line.\n\n(1)",
+    "figures": [],
+    "answer": "The concentration of the medicine decreases by about 0.775 mg/L for each hour",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "The concentration of the medicine decreases by about 0.775 mg/L for each hour",
+      "accept": [
+       "Value may be given as 0.8 or 0.78; must be in context with the underlined words (decreases, per hour) and units",
+       "Condone \"decreases by −0.775\""
+      ]
+     }
+    ],
+    "method_steps": [
+     "Gradient = −0.775",
+     "Negative, so concentration decreases",
+     "Units: mg/L per hour"
+    ],
+    "common_errors": [
+     "Giving the gradient as a number only (not in context)",
+     "Missing units or the 'per unit time' idea",
+     "Saying the correlation is negative"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02a",
+     "code_result": "The concentration of the medicine decreases by about 0.775 mg/L for each hour",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (pmcc, one-tailed)",
+  "method_summary": "H0: rho = 0, H1: rho < 0; one-tailed 5% critical value; conclusion in context.",
+  "original_answer": "cv 0.5494; not significant",
+  "number_profile": {
+   "answer": "critical value and conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context; not significant",
+    "command_word": "Test",
+    "question_text": "Imran is studying the flight of a drone after take-off.\n\nImran measures the drone's height above the ground, h metres, at time t seconds, for 11 values of t.\n\nImran finds the equation of the regression line for the data to be h = 40.6 − 1.15t\n\nThe product moment correlation coefficient between h and t is −0.442\n\n(b) Test whether or not there is evidence of a negative correlation between the height and the time.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the critical value used\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.5214 (n = 11); −0.442 > −0.5214, so do not reject H₀: there is insufficient evidence of a negative correlation between height and time",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0  H₁: ρ < 0",
+      "accept": [
+       "Accept p for ρ; not r; must be attached to H₀ and H₁"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "One-tailed 5% critical value for n = 11: 0.5214 (awrt 0.521)",
+      "accept": [
+       "A two-tail value 0.632-type scores M0 here; condone ±"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion in context mentioning correlation and height and time: −0.442 > −0.5214, so do not reject H₀: there is insufficient evidence of a negative correlation between height and time",
+      "accept": [
+       "A1 not awarded with contradictory comments, eg comparing r with 0.05"
+      ]
+     }
+    ],
+    "method_steps": [
+     "H₀: ρ = 0, H₁: ρ < 0 (one-tailed)",
+     "n = 11, 5% one-tailed critical value = 0.5214, so reject H₀ if r < −0.5214",
+     "r = −0.442: −0.442 > −0.5214, so do not reject H₀: there is insufficient evidence of a negative correlation between height and time"
+    ],
+    "common_errors": [
+     "Writing H₀ as ρ = −0.442 or using r in the hypotheses",
+     "Using the two-tailed critical value 0.6021",
+     "Concluding without mentioning the context",
+     "Comparing r with the significance level 0.05"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02b",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.5214 (n = 11); −0.442 > −0.5214, so do not reject H₀: there is insufficient evidence of a negative correlation between height and time",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; significant (flipped)",
+    "command_word": "Test",
+    "question_text": "Leila is studying the weekly sales of a new product after its launch.\n\nLeila measures the weekly sales, s thousand units, in week w, for 12 values of w.\n\nLeila finds the equation of the regression line for the data to be s = 65.3 − 2.20w\n\nThe product moment correlation coefficient between s and w is −0.694\n\n(b) Test whether or not there is evidence of a negative correlation between the sales and the week.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the critical value used\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4973 (n = 12); −0.694 < −0.4973, so reject H₀: there is evidence of a negative correlation between sales and week",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0  H₁: ρ < 0",
+      "accept": [
+       "Accept p for ρ; not r; must be attached to H₀ and H₁"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "One-tailed 5% critical value for n = 12: 0.4973 (awrt 0.497)",
+      "accept": [
+       "A two-tail value 0.632-type scores M0 here; condone ±"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion in context mentioning correlation and sales and week: −0.694 < −0.4973, so reject H₀: there is evidence of a negative correlation between sales and week",
+      "accept": [
+       "A1 not awarded with contradictory comments, eg comparing r with 0.05"
+      ]
+     }
+    ],
+    "method_steps": [
+     "H₀: ρ = 0, H₁: ρ < 0 (one-tailed)",
+     "n = 12, 5% one-tailed critical value = 0.4973, so reject H₀ if r < −0.4973",
+     "r = −0.694: −0.694 < −0.4973, so reject H₀: there is evidence of a negative correlation between sales and week"
+    ],
+    "common_errors": [
+     "Writing H₀ as ρ = −0.694 or using r in the hypotheses",
+     "Using the two-tailed critical value 0.5760",
+     "Concluding without mentioning the context",
+     "Comparing r with the significance level 0.05"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02b",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4973 (n = 12); −0.694 < −0.4973, so reject H₀: there is evidence of a negative correlation between sales and week",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; significant (flipped)",
+    "command_word": "Test",
+    "question_text": "Omar is studying the concentration of a medicine in a patient's blood after a tablet is taken.\n\nOmar measures the concentration, c mg/L, at time t hours after the tablet is taken, for 8 values of t.\n\nOmar finds the equation of the regression line for the data to be c = 9.6 − 0.775t\n\nThe product moment correlation coefficient between c and t is −0.799\n\n(b) Test whether or not there is evidence of a negative correlation between the concentration and the time.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the critical value used\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.6215 (n = 8); −0.799 < −0.6215, so reject H₀: there is evidence of a negative correlation between concentration and time",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0  H₁: ρ < 0",
+      "accept": [
+       "Accept p for ρ; not r; must be attached to H₀ and H₁"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "One-tailed 5% critical value for n = 8: 0.6215 (awrt 0.622)",
+      "accept": [
+       "A two-tail value 0.632-type scores M0 here; condone ±"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion in context mentioning correlation and concentration and time: −0.799 < −0.6215, so reject H₀: there is evidence of a negative correlation between concentration and time",
+      "accept": [
+       "A1 not awarded with contradictory comments, eg comparing r with 0.05"
+      ]
+     }
+    ],
+    "method_steps": [
+     "H₀: ρ = 0, H₁: ρ < 0 (one-tailed)",
+     "n = 8, 5% one-tailed critical value = 0.6215, so reject H₀ if r < −0.6215",
+     "r = −0.799: −0.799 < −0.6215, so reject H₀: there is evidence of a negative correlation between concentration and time"
+    ],
+    "common_errors": [
+     "Writing H₀ as ρ = −0.799 or using r in the hypotheses",
+     "Using the two-tailed critical value 0.7067",
+     "Concluding without mentioning the context",
+     "Comparing r with the significance level 0.05"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02b",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.6215 (n = 8); −0.799 < −0.6215, so reject H₀: there is evidence of a negative correlation between concentration and time",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "regression (suitability of model from scatter)",
+  "method_summary": "Points follow a curve, not a line.",
+  "original_answer": "No, points follow a curve",
+  "number_profile": {
+   "answer": "No with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and data",
+    "command_word": "State",
+    "question_text": "Imran is studying the flight of a drone after take-off.\n\nImran measures the drone's height above the ground, h metres, at time t seconds, for 11 values of t.\n\nImran finds the equation of the regression line for the data to be h = 40.6 − 1.15t\n\nImran draws a scatter diagram of the data.\n\n[Scatter diagram of h against t, showing these points (t, h): (1, 26.6), (2, 33.8), (3, 37.9), (4, 40.6), (5, 42.0), (6, 42.7), (7, 39.9), (8, 35.8), (9, 31.5), (10, 24.1), (11, 15.2)]\n\n(c) With reference to the scatter diagram, state, giving a reason, whether or not the regression line h = 40.6 − 1.15t is an appropriate model for these data.\n\n(1)",
+    "figures": [],
+    "answer": "No: the points follow a curve (they rise to a maximum near t = 6 and then fall), but the regression line is a straight line with a negative gradient throughout",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "No, with a reason such as: the points seem to follow a curve (quadratic) rather than a line",
+      "accept": [
+       "Accept: gradient positive initially (up to t = 6) then negative, but the line's gradient is negative",
+       "B0 for 'points do not lie close to a line' with no mention of a curve; B0 for just 'non-linear'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Values rise from 26.6 to 42.7 then fall to 15.2",
+     "A line with negative gradient cannot follow this pattern"
+    ],
+    "common_errors": [
+     "Saying 'yes' because the correlation is negative",
+     "Comparing one or two points only",
+     "Using 'correlation' instead of 'gradient'"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02c",
+     "code_result": "No: the points follow a curve (they rise to a maximum near t = 6 and then fall), but the regression line is a straight line with a negative gradient throughout",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context and data",
+    "command_word": "State",
+    "question_text": "Leila is studying the weekly sales of a new product after its launch.\n\nLeila measures the weekly sales, s thousand units, in week w, for 12 values of w.\n\nLeila finds the equation of the regression line for the data to be s = 65.3 − 2.20w\n\nLeila draws a scatter diagram of the data.\n\n[Scatter diagram of s against w, showing these points (w, s): (1, 49.4), (2, 55.5), (3, 58.2), (4, 59.9), (5, 60.7), (6, 61.5), (7, 58.2), (8, 54.0), (9, 50.7), (10, 43.7), (11, 35.7), (12, 23.9)]\n\n(c) With reference to the scatter diagram, state, giving a reason, whether or not the regression line s = 65.3 − 2.20w is an appropriate model for these data.\n\n(1)",
+    "figures": [],
+    "answer": "No: the points follow a curve (they rise to a maximum near w = 6 and then fall), but the regression line is a straight line with a negative gradient throughout",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "No, with a reason such as: the points seem to follow a curve (quadratic) rather than a line",
+      "accept": [
+       "Accept: gradient positive initially (up to w = 6) then negative, but the line's gradient is negative",
+       "B0 for 'points do not lie close to a line' with no mention of a curve; B0 for just 'non-linear'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Values rise from 49.4 to 61.5 then fall to 23.9",
+     "A line with negative gradient cannot follow this pattern"
+    ],
+    "common_errors": [
+     "Saying 'yes' because the correlation is negative",
+     "Comparing one or two points only",
+     "Using 'correlation' instead of 'gradient'"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02c",
+     "code_result": "No: the points follow a curve (they rise to a maximum near w = 6 and then fall), but the regression line is a straight line with a negative gradient throughout",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and data",
+    "command_word": "State",
+    "question_text": "Omar is studying the concentration of a medicine in a patient's blood after a tablet is taken.\n\nOmar measures the concentration, c mg/L, at time t hours after the tablet is taken, for 8 values of t.\n\nOmar finds the equation of the regression line for the data to be c = 9.6 − 0.775t\n\nOmar draws a scatter diagram of the data.\n\n[Scatter diagram of c against t, showing these points (t, c): (1, 6.8), (2, 7.9), (3, 8.2), (4, 7.9), (5, 7.2), (6, 6.0), (7, 3.9), (8, 1.4)]\n\n(c) With reference to the scatter diagram, state, giving a reason, whether or not the regression line c = 9.6 − 0.775t is an appropriate model for these data.\n\n(1)",
+    "figures": [],
+    "answer": "No: the points follow a curve (they rise to a maximum near t = 3 and then fall), but the regression line is a straight line with a negative gradient throughout",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "No, with a reason such as: the points seem to follow a curve (quadratic) rather than a line",
+      "accept": [
+       "Accept: gradient positive initially (up to t = 3) then negative, but the line's gradient is negative",
+       "B0 for 'points do not lie close to a line' with no mention of a curve; B0 for just 'non-linear'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Values rise from 6.8 to 8.2 then fall to 1.4",
+     "A line with negative gradient cannot follow this pattern"
+    ],
+    "common_errors": [
+     "Saying 'yes' because the correlation is negative",
+     "Comparing one or two points only",
+     "Using 'correlation' instead of 'gradient'"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02c",
+     "code_result": "No: the points follow a curve (they rise to a maximum near t = 3 and then fall), but the regression line is a straight line with a negative gradient throughout",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q02_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "regression (transformed variable)",
+  "method_summary": "k is the t-value at the turning point of the scatter.",
+  "original_answer": "k in [3, 4.5]",
+  "number_profile": {
+   "answer": "value of k in range"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and data",
+    "command_word": "Choose",
+    "question_text": "Imran is studying the flight of a drone after take-off.\n\nImran measures the drone's height above the ground, h metres, at time t seconds, for 11 values of t.\n\nImran finds the equation of the regression line for the data to be h = 40.6 − 1.15t\n\nImran draws a scatter diagram of the data.\n\n[Scatter diagram of h against t, showing these points (t, h): (1, 26.6), (2, 33.8), (3, 37.9), (4, 40.6), (5, 42.0), (6, 42.7), (7, 39.9), (8, 35.8), (9, 31.5), (10, 24.1), (11, 15.2)]\n\nSara suggests an improved model using the variable u = (t − k)², where k is a constant.\n\nShe obtains the equation h = 42.4 − 0.84u\n\n(d) Choose a suitable value for k to write Sara's improved model for h in terms of t only.\n\n(1)",
+    "figures": [],
+    "answer": "h = 42.4 − 0.84(t − k)² with k between 4.6 and 6.1, for example k = 5, close to the t-value where the scatter diagram peaks",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A suitable value of k in the range [4.6, 6.1], eg k = 5",
+      "accept": [
+       "Do not need k = …; accept a value embedded in the model h = 42.4 − 0.84(t − k)²; isw errors in expanding the bracket"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The maximum of the scatter diagram is near t = 6",
+     "u = (t − k)² is smallest at the turning point, so k is the t-value of the maximum",
+     "h = 42.4 − 0.84(t − k)²"
+    ],
+    "common_errors": [
+     "Choosing k from the wrong end of the data (for example k = 0 or k = 11)",
+     "Choosing k as the maximum value of the variable rather than its time",
+     "Using (t + k)²"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U04_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02d",
+     "code_result": "h = 42.4 − 0.84(t − k)² with k between 4.6 and 6.1, for example k = 5, close to the t-value where the scatter diagram peaks",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context and data",
+    "command_word": "Choose",
+    "question_text": "Leila is studying the weekly sales of a new product after its launch.\n\nLeila measures the weekly sales, s thousand units, in week w, for 12 values of w.\n\nLeila finds the equation of the regression line for the data to be s = 65.3 − 2.20w\n\nLeila draws a scatter diagram of the data.\n\n[Scatter diagram of s against w, showing these points (w, s): (1, 49.4), (2, 55.5), (3, 58.2), (4, 59.9), (5, 60.7), (6, 61.5), (7, 58.2), (8, 54.0), (9, 50.7), (10, 43.7), (11, 35.7), (12, 23.9)]\n\nMarc suggests an improved model using the variable u = (w − k)², where k is a constant.\n\nShe obtains the equation s = 61.5 − 0.74u\n\n(d) Choose a suitable value for k to write Marc's improved model for s in terms of w only.\n\n(1)",
+    "figures": [],
+    "answer": "s = 61.5 − 0.74(w − k)² with k between 4.3 and 5.8, for example k = 5, close to the w-value where the scatter diagram peaks",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A suitable value of k in the range [4.3, 5.8], eg k = 5",
+      "accept": [
+       "Do not need k = …; accept a value embedded in the model s = 61.5 − 0.74(w − k)²; isw errors in expanding the bracket"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The maximum of the scatter diagram is near w = 6",
+     "u = (t − k)² is smallest at the turning point, so k is the t-value of the maximum",
+     "s = 61.5 − 0.74(w − k)²"
+    ],
+    "common_errors": [
+     "Choosing k from the wrong end of the data (for example k = 0 or k = 12)",
+     "Choosing k as the maximum value of the variable rather than its time",
+     "Using (t + k)²"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U04_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02d",
+     "code_result": "s = 61.5 − 0.74(w − k)² with k between 4.3 and 5.8, for example k = 5, close to the w-value where the scatter diagram peaks",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context and data",
+    "command_word": "Choose",
+    "question_text": "Omar is studying the concentration of a medicine in a patient's blood after a tablet is taken.\n\nOmar measures the concentration, c mg/L, at time t hours after the tablet is taken, for 8 values of t.\n\nOmar finds the equation of the regression line for the data to be c = 9.6 − 0.775t\n\nOmar draws a scatter diagram of the data.\n\n[Scatter diagram of c against t, showing these points (t, c): (1, 6.8), (2, 7.9), (3, 8.2), (4, 7.9), (5, 7.2), (6, 6.0), (7, 3.9), (8, 1.4)]\n\nHana suggests an improved model using the variable u = (t − k)², where k is a constant.\n\nShe obtains the equation c = 8.2 − 0.29u\n\n(d) Choose a suitable value for k to write Hana's improved model for c in terms of t only.\n\n(1)",
+    "figures": [],
+    "answer": "c = 8.2 − 0.29(t − k)² with k between 2.4 and 3.9, for example k = 3, close to the t-value where the scatter diagram peaks",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A suitable value of k in the range [2.4, 3.9], eg k = 3",
+      "accept": [
+       "Do not need k = …; accept a value embedded in the model c = 8.2 − 0.29(t − k)²; isw errors in expanding the bracket"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The maximum of the scatter diagram is near t = 3",
+     "u = (t − k)² is smallest at the turning point, so k is the t-value of the maximum",
+     "c = 8.2 − 0.29(t − k)²"
+    ],
+    "common_errors": [
+     "Choosing k from the wrong end of the data (for example k = 0 or k = 8)",
+     "Choosing k as the maximum value of the variable rather than its time",
+     "Using (t + k)²"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q02_U04_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q02d",
+     "code_result": "c = 8.2 − 0.29(t − k)² with k between 2.4 and 3.9, for example k = 3, close to the t-value where the scatter diagram peaks",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall (which variable has mean 5.3, sd 12.4). Changing it tests a different fact, so it is a new question, not a shadow (lesson 26).",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (mean and sd from sums)",
+  "method_summary": "Σx/n; √(Σx²/n − mean²).",
+  "original_answer": "15.2; 3.34",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new totals",
+    "command_word": "Calculate",
+    "question_text": "Dev is studying the large data set for Perth in 2015\n\nDev intended to use all the data available to find summary statistics for the Daily Mean Air Temperature, x °C.\n\nThe correct values for the Daily Mean Air Temperature are summarised as\n\nn = 184     Σx = 2735.4     Σx² = 42,632.8\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
+    "figures": [],
+    "answer": "mean = 14.9; standard deviation = 3.27",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "mean = 2735.4/184 = awrt 14.9",
+      "accept": [
+       "Do not accept fractions or mixed numbers"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(42,632.8/184 − \"14.87\"²) = 3.270",
+      "accept": [
+       "ft their mean; may be implied by an answer of 3.3 or better"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 3.27",
+      "accept": [
+       "Allow s = 3.279 (awrt 3.28) if the correct formula or expression is seen"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 2735.4/184 = 14.8663",
+     "Variance = 42,632.8/184 − 14.8663² = 10.6930",
+     "Standard deviation = 3.2700"
+    ],
+    "common_errors": [
+     "Forgetting to square root",
+     "Not subtracting the square of the mean",
+     "Using the sample standard deviation s (3.28) without showing the formula"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q03_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q03b",
+     "code_result": "mean = 14.9; standard deviation = 3.27",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new totals",
+    "command_word": "Calculate",
+    "question_text": "Nia is studying the large data set for Perth in 2015\n\nNia intended to use all the data available to find summary statistics for the Daily Mean Air Temperature, x °C.\n\nThe correct values for the Daily Mean Air Temperature are summarised as\n\nn = 184     Σx = 2846.0     Σx² = 46,184.9\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
+    "figures": [],
+    "answer": "mean = 15.5; standard deviation = 3.43",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "mean = 2846.0/184 = awrt 15.5",
+      "accept": [
+       "Do not accept fractions or mixed numbers"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(46,184.9/184 − \"15.47\"²) = 3.430",
+      "accept": [
+       "ft their mean; may be implied by an answer of 3.4 or better"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 3.43",
+      "accept": [
+       "Allow s = 3.439 (awrt 3.44) if the correct formula or expression is seen"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 2846.0/184 = 15.4674",
+     "Variance = 46,184.9/184 − 15.4674² = 11.7647",
+     "Standard deviation = 3.4300"
+    ],
+    "common_errors": [
+     "Forgetting to square root",
+     "Not subtracting the square of the mean",
+     "Using the sample standard deviation s (3.44) without showing the formula"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q03_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q03b",
+     "code_result": "mean = 15.5; standard deviation = 3.43",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new totals",
+    "command_word": "Calculate",
+    "question_text": "Rhys is studying the large data set for Perth in 2015\n\nRhys intended to use all the data available to find summary statistics for the Daily Mean Air Temperature, x °C.\n\nThe correct values for the Daily Mean Air Temperature are summarised as\n\nn = 184     Σx = 2780.0     Σx² = 43,862.9\n\n(b) Calculate the mean and standard deviation for these data.\n\n(3)",
+    "figures": [],
+    "answer": "mean = 15.1; standard deviation = 3.18",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "mean = 2780.0/184 = awrt 15.1",
+      "accept": [
+       "Do not accept fractions or mixed numbers"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(43,862.9/184 − \"15.11\"²) = 3.180",
+      "accept": [
+       "ft their mean; may be implied by an answer of 3.2 or better"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 3.18",
+      "accept": [
+       "Allow s = 3.189 (awrt 3.19) if the correct formula or expression is seen"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 2780.0/184 = 15.1087",
+     "Variance = 43,862.9/184 − 15.1087² = 10.1126",
+     "Standard deviation = 3.1800"
+    ],
+    "common_errors": [
+     "Forgetting to square root",
+     "Not subtracting the square of the mean",
+     "Using the sample standard deviation s (3.19) without showing the formula"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q03_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q03b",
+     "code_result": "mean = 15.1; standard deviation = 3.18",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3",
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (large data set: identify month)",
+  "method_summary": "Compare month mean with overall mean; use southern hemisphere seasons.",
+  "original_answer": "October",
+  "number_profile": {
+   "answer": "month with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new month data; colder month (flipped)",
+    "command_word": "Suggest",
+    "question_text": "Dev is studying the large data set for Perth in 2015\n\nThe Daily Mean Air Temperature, x °C, for all 184 days has mean 14.9.\n\nOne of the months from the large data set for Perth in 2015 has\n• mean x̄ = 12.7\n• standard deviation σₓ = 2.31\n\nfor Daily Mean Air Temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
+    "figures": [],
+    "answer": "July (June, July or August are all acceptable): the mean 12.7 is lower than the overall mean 14.9, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "A reason mentioning that the mean is lower than 14.9 (a colder month), or suggesting a winter month",
+      "accept": [
+       "Ignore irrelevant statements; incorrect statements that contradict score M0"
+      ]
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "Dep on M1: infers a single winter month, one of June, July or August (southern hemisphere)",
+      "accept": [
+       "Must name a month, not just a range of months; Perth being in the southern hemisphere alone, without a month, scores M0A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Compare 12.7 with the overall mean 14.9",
+     "Lower, so a colder month",
+     "Perth is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
+    ],
+    "common_errors": [
+     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting Perth is in the southern hemisphere)",
+     "Saying 'a cold month' with no month named",
+     "Naming September or October, which are warmer"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q03_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
+     "code_result": "July (June, July or August are all acceptable): the mean 12.7 is lower than the overall mean 14.9, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new month data; colder month (flipped)",
+    "command_word": "Suggest",
+    "question_text": "Nia is studying the large data set for Perth in 2015\n\nThe Daily Mean Air Temperature, x °C, for all 184 days has mean 15.5.\n\nOne of the months from the large data set for Perth in 2015 has\n• mean x̄ = 13.4\n• standard deviation σₓ = 3.28\n\nfor Daily Mean Air Temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
+    "figures": [],
+    "answer": "June (June, July or August are all acceptable): the mean 13.4 is lower than the overall mean 15.5, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "A reason mentioning that the mean is lower than 15.5 (a colder month), or suggesting a winter month",
+      "accept": [
+       "Ignore irrelevant statements; incorrect statements that contradict score M0"
+      ]
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "Dep on M1: infers a single winter month, one of June, July or August (southern hemisphere)",
+      "accept": [
+       "Must name a month, not just a range of months; Perth being in the southern hemisphere alone, without a month, scores M0A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Compare 13.4 with the overall mean 15.5",
+     "Lower, so a colder month",
+     "Perth is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
+    ],
+    "common_errors": [
+     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting Perth is in the southern hemisphere)",
+     "Saying 'a cold month' with no month named",
+     "Naming September or October, which are warmer"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q03_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
+     "code_result": "June (June, July or August are all acceptable): the mean 13.4 is lower than the overall mean 15.5, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new month data; colder month (flipped)",
+    "command_word": "Suggest",
+    "question_text": "Rhys is studying the large data set for Perth in 2015\n\nThe Daily Mean Air Temperature, x °C, for all 184 days has mean 15.1.\n\nOne of the months from the large data set for Perth in 2015 has\n• mean x̄ = 12.9\n• standard deviation σₓ = 3.05\n\nfor Daily Mean Air Temperature.\n\n(c) Suggest, giving a reason, a month these data may have come from.\n\n(2)",
+    "figures": [],
+    "answer": "August (June, July or August are all acceptable): the mean 12.9 is lower than the overall mean 15.1, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "A reason mentioning that the mean is lower than 15.1 (a colder month), or suggesting a winter month",
+      "accept": [
+       "Ignore irrelevant statements; incorrect statements that contradict score M0"
+      ]
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "Dep on M1: infers a single winter month, one of June, July or August (southern hemisphere)",
+      "accept": [
+       "Must name a month, not just a range of months; Perth being in the southern hemisphere alone, without a month, scores M0A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Compare 12.9 with the overall mean 15.1",
+     "Lower, so a colder month",
+     "Perth is in the southern hemisphere, so June to August are its winter months (the data set covers May to October)"
+    ],
+    "common_errors": [
+     "Choosing a month in the northern-hemisphere summer because it is colder (forgetting Perth is in the southern hemisphere)",
+     "Saying 'a cold month' with no month named",
+     "Naming September or October, which are warmer"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q03_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q03c",
+     "code_result": "August (June, July or August are all acceptable): the mean 12.9 is lower than the overall mean 15.1, so it is a cooler month, and in Perth (southern hemisphere) the coldest months of the large data set are June to August",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1",
+   "EDX_MATH_STATS_HYP_5.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (two-tailed binomial critical region)",
+  "method_summary": "Two tails of at most 0.025 under B(n, p); sum for the actual significance level; compare the observation with the critical region.",
+  "original_answer": "H₀: p = 0.1, H₁: p ≠ 0.1; X = 0 or X ≥ 9; 0.0303; insufficient evidence",
+  "number_profile": {
+   "answer": "critical region, 4 d.p. probabilities, conclusion in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The proportion of men in a country who are colour-blind is 8%.\n\nDev believes that the proportion of colour-blind men under the age of 25 in this country is different from 8%.\n\nHe takes a random sample of 46 men under the age of 25 from this country to investigate his belief.\n\n(a) Find the critical region for a suitable test to assess the belief.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the probability of rejection in each tail\n\n(4)\n\n(b) Write down the actual significance level of your test in part (a)\n\n(1)\n\nIn the sample, 6 men were colour-blind.\n\n(c) With reference to your answer in part (a) comment on the belief.\n\n(1)",
+    "figures": [],
+    "answer": "(a) H₀: p = 0.08, H₁: p ≠ 0.08; X ~ B(46, 0.08); P(X = 0) = 0.0216, P(X ≥ 9) = 0.0098; critical region X = 0 or X ≥ 9; (b) 0.0313; (c) 6 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of colour-blind men under the age of 25 is different from 0.08",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: p = 0.08, H₁: p ≠ 0.08",
+      "accept": [
+       "Both in terms of p, labelled H₀ and H₁ (allow a percentage)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses X ~ B(46, 0.08): at least one tail probability to 2 s.f. or better, eg P(X = 0) = 0.0216",
+      "accept": [
+       "Allow any letter for X"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "One correct probability with its statement: P(X = 0) = awrt 0.0216 or P(X ≥ 9) = 1 − P(X ≤ 8) = awrt 0.0098",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both probabilities and the critical region X = 0 or X ≥ 9 (o.e.)",
+      "accept": [
+       "Not inside probability statements"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(b) 0.0313 (awrt 0.031) or the correct sum of their two tail probabilities",
+      "accept": [
+       "Each probability must be less than 0.5"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) 6 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of colour-blind men under the age of 25 is different from 0.08",
+      "accept": [
+       "Needs a context comment; B0 for contradictory statements"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Two-tailed, so aim for at most 0.025 in each tail",
+     "P(X = 0) = 0.02159 ≤ 0.025 and P(X ≤ 1) = 0.10795 > 0.025",
+     "P(X ≥ 9) = 1 − P(X ≤ 8) = 0.00976 ≤ 0.025 but P(X ≥ 8) = 0.02817 > 0.025",
+     "Critical region: X = 0 or X ≥ 9",
+     "Actual significance level = 0.02159 + 0.00976 = 0.03135",
+     "6 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of colour-blind men under the age of 25 is different from 0.08"
+    ],
+    "common_errors": [
+     "Truncating P(X = 0) instead of rounding (calculator tables truncate)",
+     "Finding P(X ≥ 8) or P(X ≥ 10) by mis-using the cumulative table",
+     "Leaving X = 0 out of the critical region",
+     "Giving the significance level as 0.05 or double one tail",
+     "Comparing 6/46 with the tail probabilities",
+     "Saying not significant means the belief is correct",
+     "One-tailed hypotheses"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q04_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q04",
+     "code_result": "(a) H₀: p = 0.08, H₁: p ≠ 0.08; X ~ B(46, 0.08); P(X = 0) = 0.0216, P(X ≥ 9) = 0.0098; critical region X = 0 or X ≥ 9; (b) 0.0313; (c) 6 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of colour-blind men under the age of 25 is different from 0.08",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A gardener knows that 12% of tulip bulbs from her usual supplier produce red flowers.\n\nMira believes that the proportion of bulbs from a new supplier that produce red flowers is different from 12%.\n\nShe takes a random sample of 30 bulbs from the new supplier to investigate her belief.\n\n(a) Find the critical region for a suitable test to assess the belief.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the probability of rejection in each tail\n\n(4)\n\n(b) Write down the actual significance level of your test in part (a)\n\n(1)\n\nIn the sample, 7 bulbs produced red flowers.\n\n(c) With reference to your answer in part (a) comment on the belief.\n\n(1)",
+    "figures": [],
+    "answer": "(a) H₀: p = 0.12, H₁: p ≠ 0.12; X ~ B(30, 0.12); P(X = 0) = 0.0216, P(X ≥ 8) = 0.0221; critical region X = 0 or X ≥ 8; (b) 0.0437; (c) 7 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of bulbs from the new supplier that produce red flowers is different from 0.12",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: p = 0.12, H₁: p ≠ 0.12",
+      "accept": [
+       "Both in terms of p, labelled H₀ and H₁ (allow a percentage)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses X ~ B(30, 0.12): at least one tail probability to 2 s.f. or better, eg P(X = 0) = 0.0216",
+      "accept": [
+       "Allow any letter for X"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "One correct probability with its statement: P(X = 0) = awrt 0.0216 or P(X ≥ 8) = 1 − P(X ≤ 7) = awrt 0.0221",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both probabilities and the critical region X = 0 or X ≥ 8 (o.e.)",
+      "accept": [
+       "Not inside probability statements"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(b) 0.0437 (awrt 0.044) or the correct sum of their two tail probabilities",
+      "accept": [
+       "Each probability must be less than 0.5"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) 7 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of bulbs from the new supplier that produce red flowers is different from 0.12",
+      "accept": [
+       "Needs a context comment; B0 for contradictory statements"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Two-tailed, so aim for at most 0.025 in each tail",
+     "P(X = 0) = 0.02160 ≤ 0.025 and P(X ≤ 1) = 0.10997 > 0.025",
+     "P(X ≥ 8) = 1 − P(X ≤ 7) = 0.02205 ≤ 0.025 but P(X ≥ 7) = 0.06061 > 0.025",
+     "Critical region: X = 0 or X ≥ 8",
+     "Actual significance level = 0.02160 + 0.02205 = 0.04365",
+     "7 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of bulbs from the new supplier that produce red flowers is different from 0.12"
+    ],
+    "common_errors": [
+     "Truncating P(X = 0) instead of rounding (calculator tables truncate)",
+     "Finding P(X ≥ 7) or P(X ≥ 9) by mis-using the cumulative table",
+     "Leaving X = 0 out of the critical region",
+     "Giving the significance level as 0.05 or double one tail",
+     "Comparing 7/30 with the tail probabilities",
+     "Saying not significant means the belief is correct",
+     "One-tailed hypotheses"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q04_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q04",
+     "code_result": "(a) H₀: p = 0.12, H₁: p ≠ 0.12; X ~ B(30, 0.12); P(X = 0) = 0.0216, P(X ≥ 8) = 0.0221; critical region X = 0 or X ≥ 8; (b) 0.0437; (c) 7 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of bulbs from the new supplier that produce red flowers is different from 0.12",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A courier company states that 6% of its parcels are delivered late.\n\nKarl believes that the proportion of parcels delivered late in December is different from 6%.\n\nHe takes a random sample of 62 parcels delivered in December to investigate his belief.\n\n(a) Find the critical region for a suitable test to assess the belief.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the probability of rejection in each tail\n\n(4)\n\n(b) Write down the actual significance level of your test in part (a)\n\n(1)\n\nIn the sample, 8 parcels were delivered late.\n\n(c) With reference to your answer in part (a) comment on the belief.\n\n(1)",
+    "figures": [],
+    "answer": "(a) H₀: p = 0.06, H₁: p ≠ 0.06; X ~ B(62, 0.06); P(X = 0) = 0.0216, P(X ≥ 9) = 0.0114; critical region X = 0 or X ≥ 9; (b) 0.0329; (c) 8 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of parcels delivered late in December is different from 0.06",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: p = 0.06, H₁: p ≠ 0.06",
+      "accept": [
+       "Both in terms of p, labelled H₀ and H₁ (allow a percentage)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses X ~ B(62, 0.06): at least one tail probability to 2 s.f. or better, eg P(X = 0) = 0.0216",
+      "accept": [
+       "Allow any letter for X"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "One correct probability with its statement: P(X = 0) = awrt 0.0216 or P(X ≥ 9) = 1 − P(X ≤ 8) = awrt 0.0114",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both probabilities and the critical region X = 0 or X ≥ 9 (o.e.)",
+      "accept": [
+       "Not inside probability statements"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(b) 0.0329 (awrt 0.033) or the correct sum of their two tail probabilities",
+      "accept": [
+       "Each probability must be less than 0.5"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) 8 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of parcels delivered late in December is different from 0.06",
+      "accept": [
+       "Needs a context comment; B0 for contradictory statements"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Two-tailed, so aim for at most 0.025 in each tail",
+     "P(X = 0) = 0.02157 ≤ 0.025 and P(X ≤ 1) = 0.10695 > 0.025",
+     "P(X ≥ 9) = 1 − P(X ≤ 8) = 0.01137 ≤ 0.025 but P(X ≥ 8) = 0.03147 > 0.025",
+     "Critical region: X = 0 or X ≥ 9",
+     "Actual significance level = 0.02157 + 0.01137 = 0.03294",
+     "8 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of parcels delivered late in December is different from 0.06"
+    ],
+    "common_errors": [
+     "Truncating P(X = 0) instead of rounding (calculator tables truncate)",
+     "Finding P(X ≥ 8) or P(X ≥ 10) by mis-using the cumulative table",
+     "Leaving X = 0 out of the critical region",
+     "Giving the significance level as 0.05 or double one tail",
+     "Comparing 8/62 with the tail probabilities",
+     "Saying not significant means the belief is correct",
+     "One-tailed hypotheses"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q04_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q04",
+     "code_result": "(a) H₀: p = 0.06, H₁: p ≠ 0.06; X ~ B(62, 0.06); P(X = 0) = 0.0216, P(X ≥ 9) = 0.0114; critical region X = 0 or X ≥ 9; (b) 0.0329; (c) 8 is not in the critical region, so there is insufficient evidence to support the belief that the proportion of parcels delivered late in December is different from 0.06",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal tail)",
+  "method_summary": "Standardise and find the upper tail.",
+  "original_answer": "0.0912",
+  "number_profile": {
+   "answer": "3 s.f. probability"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "The records for a school athletics club show that the distance, J metres, achieved by students in the javelin is normally distributed with mean 24.5 metres and standard deviation 3.9 metres.\n\n(a) Find the proportion of these students achieving a distance of more than 30 metres.\n\n(1)",
+    "figures": [],
+    "answer": "0.0792",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0792",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(J > 30) = 0.07923",
+     "z = (30 − 24.5)/3.9 = 1.4103"
+    ],
+    "common_errors": [
+     "Giving the lower tail",
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05a",
+     "code_result": "0.0792",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "The records for a school athletics club show that the distance, L metres, achieved by students in the long jump is normally distributed with mean 5.2 metres and standard deviation 0.55 metres.\n\n(a) Find the proportion of these students achieving a distance of more than 6 metres.\n\n(1)",
+    "figures": [],
+    "answer": "0.0729",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0729",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(L > 6) = 0.07290",
+     "z = (6 − 5.2)/0.55 = 1.4545"
+    ],
+    "common_errors": [
+     "Giving the lower tail",
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05a",
+     "code_result": "0.0729",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "The records for a school athletics club show that the distance, S metres, achieved by students in the shot put is normally distributed with mean 10.1 metres and standard deviation 1.3 metres.\n\n(a) Find the proportion of these students achieving a distance of more than 12 metres.\n\n(1)",
+    "figures": [],
+    "answer": "0.0719",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0719",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(S > 12) = 0.07193",
+     "z = (12 − 10.1)/1.3 = 1.4615"
+    ],
+    "common_errors": [
+     "Giving the lower tail",
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05a",
+     "code_result": "0.0719",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (independent normal variables)",
+  "method_summary": "State independence; P(T < threshold in seconds) × P(H > c).",
+  "original_answer": "independent; 0.0113",
+  "number_profile": {
+   "answer": "statement; 3 s.f. probability"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "State; Find",
+    "question_text": "The records for a school athletics club show that the distance, J metres, achieved by students in the javelin is normally distributed with mean 24.5 metres and standard deviation 3.9 metres.\n\nThe records also show that the time, T seconds, to run 800 metres is normally distributed with mean 170 seconds and standard deviation 14 seconds.\n\nThe school's Head would like to use these distributions to estimate the proportion of students from the school athletics club who can throw the javelin more than 30 metres and can run 800 metres in less than 2.5 minutes.\n\n(b) State a necessary assumption about J and T for the Head to calculate an estimate of this proportion.\n\n(1)\n\n(c) Find the Head's estimate of this proportion.\n\n(3)",
+    "figures": [],
+    "answer": "(b) J and T are independent; (c) 0.00607",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) J and T are independent",
+      "accept": [
+       "Or the events {J > 30} and {T < 150} are independent. B0 for 'not affected by each other' or 'not mutually exclusive'"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses the model for T to find P(T < 150) = awrt 0.0766",
+      "accept": [
+       "Converts 2.5 minutes to 150 seconds; no continuity correction"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Multiplies their two probabilities: 0.0792 × 0.0766",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.00607",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Independence is needed to multiply the probabilities",
+     "2.5 minutes = 150 seconds",
+     "P(T < 150) = 0.07656",
+     "P(J > 30) = 0.07923",
+     "Product = 0.00607"
+    ],
+    "common_errors": [
+     "Using 2.5 instead of 150 seconds",
+     "Using a continuity correction (149.5)",
+     "Writing 'the events are not mutually exclusive'"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U02_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05bc",
+     "code_result": "(b) J and T are independent; (c) 0.00607",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "State; Find",
+    "question_text": "The records for a school athletics club show that the distance, L metres, achieved by students in the long jump is normally distributed with mean 5.2 metres and standard deviation 0.55 metres.\n\nThe records also show that the time, T seconds, to run 3000 metres is normally distributed with mean 780 seconds and standard deviation 55 seconds.\n\nThe school's Head would like to use these distributions to estimate the proportion of students from the school athletics club who can jump in the long jump more than 6 metres and can run 3000 metres in less than 12 minutes.\n\n(b) State a necessary assumption about L and T for the Head to calculate an estimate of this proportion.\n\n(1)\n\n(c) Find the Head's estimate of this proportion.\n\n(3)",
+    "figures": [],
+    "answer": "(b) L and T are independent; (c) 0.0100",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) L and T are independent",
+      "accept": [
+       "Or the events {L > 6} and {T < 720} are independent. B0 for 'not affected by each other' or 'not mutually exclusive'"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses the model for T to find P(T < 720) = awrt 0.138",
+      "accept": [
+       "Converts 12 minutes to 720 seconds; no continuity correction"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Multiplies their two probabilities: 0.0729 × 0.138",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.0100",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Independence is needed to multiply the probabilities",
+     "12 minutes = 720 seconds",
+     "P(T < 720) = 0.13766",
+     "P(L > 6) = 0.07290",
+     "Product = 0.01003"
+    ],
+    "common_errors": [
+     "Using 12 instead of 720 seconds",
+     "Using a continuity correction (719.5)",
+     "Writing 'the events are not mutually exclusive'"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U02_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05bc",
+     "code_result": "(b) L and T are independent; (c) 0.0100",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "State; Find",
+    "question_text": "The records for a school athletics club show that the distance, S metres, achieved by students in the shot put is normally distributed with mean 10.1 metres and standard deviation 1.3 metres.\n\nThe records also show that the time, T seconds, to run 1000 metres is normally distributed with mean 230 seconds and standard deviation 18 seconds.\n\nThe school's Head would like to use these distributions to estimate the proportion of students from the school athletics club who can put the shot more than 12 metres and can run 1000 metres in less than 3.5 minutes.\n\n(b) State a necessary assumption about S and T for the Head to calculate an estimate of this proportion.\n\n(1)\n\n(c) Find the Head's estimate of this proportion.\n\n(3)",
+    "figures": [],
+    "answer": "(b) S and T are independent; (c) 0.00959",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) S and T are independent",
+      "accept": [
+       "Or the events {S > 12} and {T < 210} are independent. B0 for 'not affected by each other' or 'not mutually exclusive'"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Uses the model for T to find P(T < 210) = awrt 0.133",
+      "accept": [
+       "Converts 3.5 minutes to 210 seconds; no continuity correction"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Multiplies their two probabilities: 0.0719 × 0.133",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.00959",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Independence is needed to multiply the probabilities",
+     "3.5 minutes = 210 seconds",
+     "P(T < 210) = 0.13326",
+     "P(S > 12) = 0.07193",
+     "Product = 0.00959"
+    ],
+    "common_errors": [
+     "Using 3.5 instead of 210 seconds",
+     "Using a continuity correction (209.5)",
+     "Writing 'the events are not mutually exclusive'"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U02_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05bc",
+     "code_result": "(b) S and T are independent; (c) 0.00959",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "normal distribution (find μ and σ from two tails)",
+  "method_summary": "Inverse normal for each tail; solve the simultaneous equations.",
+  "original_answer": "σ = 7.03, μ = 20.0",
+  "number_profile": {
+   "answer": "σ 3 s.f., μ 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and probabilities",
+    "command_word": "Calculate",
+    "question_text": "The random variable D ~ N(μ, σ²) represents the distance, in metres, that a student can throw a cricket ball.\n\nGiven that P(D < 36.8) = 0.3 and P(D > 51.3) = 0.1\n\n(d) calculate the value of μ and the value of σ\n\n(5)",
+    "figures": [],
+    "answer": "σ = 8.03, μ = 41.0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Standardises 36.8 and sets equal to z with 0.5 < |z| < 1: (36.8 − μ)/σ = −0.5244",
+      "accept": [
+       "Allow any z consistent with the probability (use of 4 d.p.)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises 51.3: (51.3 − μ)/σ = 1.2816",
+      "accept": [
+       "Correct sign of each z value"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves their two linear equations to reach an equation in one variable",
+      "accept": [
+       "Dependent on one of the first two M1 marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "σ = awrt 8.03",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ in [41, 41.02] (shown as 41.0)",
+      "accept": [
+       "Must see z values to 4 d.p. used or the correct answer"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(Z < z) = 0.3 gives z = −0.5244",
+     "P(Z > z) = 0.1 gives z = 1.2816",
+     "51.3 − 36.8 = σ(1.2816 − (−0.5244)) so σ = 8.0290",
+     "μ = 36.8 − (−0.5244)σ = 41.0104"
+    ],
+    "common_errors": [
+     "Missing the minus sign on the lower z value",
+     "Assigning the z values the wrong way round",
+     "Using z values to only 2 d.p.",
+     "Giving the upper tail probability as the cumulative probability"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05d",
+     "code_result": "σ = 8.03, μ = 41.0",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and probabilities",
+    "command_word": "Calculate",
+    "question_text": "The random variable D ~ N(μ, σ²) represents the distance, in metres, that a student can put the shot.\n\nGiven that P(D < 7.6) = 0.2 and P(D > 11.5) = 0.05\n\n(d) calculate the value of μ and the value of σ\n\n(5)",
+    "figures": [],
+    "answer": "σ = 1.57, μ = 8.92",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Standardises 7.6 and sets equal to z with 0.5 < |z| < 1: (7.6 − μ)/σ = −0.8416",
+      "accept": [
+       "Allow any z consistent with the probability (use of 4 d.p.)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises 11.5: (11.5 − μ)/σ = 1.6449",
+      "accept": [
+       "Correct sign of each z value"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves their two linear equations to reach an equation in one variable",
+      "accept": [
+       "Dependent on one of the first two M1 marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "σ = awrt 1.57",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ in [8.92, 8.921] (shown as 8.92)",
+      "accept": [
+       "Must see z values to 4 d.p. used or the correct answer"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(Z < z) = 0.2 gives z = −0.8416",
+     "P(Z > z) = 0.05 gives z = 1.6449",
+     "11.5 − 7.6 = σ(1.6449 − (−0.8416)) so σ = 1.5685",
+     "μ = 7.6 − (−0.8416)σ = 8.9201"
+    ],
+    "common_errors": [
+     "Missing the minus sign on the lower z value",
+     "Assigning the z values the wrong way round",
+     "Using z values to only 2 d.p.",
+     "Giving the upper tail probability as the cumulative probability"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05d",
+     "code_result": "σ = 1.57, μ = 8.92",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and probabilities",
+    "command_word": "Calculate",
+    "question_text": "The random variable D ~ N(μ, σ²) represents the distance, in metres, that a student can throw the javelin.\n\nGiven that P(D < 31.4) = 0.35 and P(D > 39.2) = 0.15\n\n(d) calculate the value of μ and the value of σ\n\n(5)",
+    "figures": [],
+    "answer": "σ = 5.49, μ = 33.5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Standardises 31.4 and sets equal to z with 0.5 < |z| < 1: (31.4 − μ)/σ = −0.3853",
+      "accept": [
+       "Allow any z consistent with the probability (use of 4 d.p.)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises 39.2: (39.2 − μ)/σ = 1.0364",
+      "accept": [
+       "Correct sign of each z value"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves their two linear equations to reach an equation in one variable",
+      "accept": [
+       "Dependent on one of the first two M1 marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "σ = awrt 5.49",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "μ in [33.5, 33.52] (shown as 33.5)",
+      "accept": [
+       "Must see z values to 4 d.p. used or the correct answer"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(Z < z) = 0.35 gives z = −0.3853",
+     "P(Z > z) = 0.15 gives z = 1.0364",
+     "39.2 − 31.4 = σ(1.0364 − (−0.3853)) so σ = 5.4862",
+     "μ = 31.4 − (−0.3853)σ = 33.5139"
+    ],
+    "common_errors": [
+     "Missing the minus sign on the lower z value",
+     "Assigning the z values the wrong way round",
+     "Using z values to only 2 d.p.",
+     "Giving the upper tail probability as the cumulative probability"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q05_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q05d",
+     "code_result": "σ = 5.49, μ = 33.5",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (mutually exclusive events)",
+  "method_summary": "Mutually exclusive events are circles that do not overlap.",
+  "original_answer": "A, C or A, D or B, D",
+  "number_profile": {
+   "answer": "pairs of events"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new diagram and event letters",
+    "command_word": "State",
+    "question_text": "The Venn diagram, where p, q and r are probabilities, shows the events C, A, B and D and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles C and A overlap, and circles A and B overlap, but C and B do not overlap. Circle D is a small circle wholly inside B; it does not overlap A or C.\nIn C only: q; in both C and A only: 0.03; in A only: p; in both A and B only: 0.21; in B but not in A and not in D: 0.17; in D: 0.12; outside all the circles: r]\n\n(a) State any pair of mutually exclusive events from A, B, C and D\n\n(1)",
+    "figures": [],
+    "answer": "A and D; B and C; C and D",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Any correct pair: A, D, B, C, C, D",
+      "accept": [
+       "If more than one pair is given all must be correct; condone A ∩ B = ∅"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mutually exclusive circles do not overlap",
+     "Check each pair of circles"
+    ],
+    "common_errors": [
+     "Naming circles that overlap",
+     "Writing P(A) and P(B) or P(A ∩ B) = 0 without the events"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06a",
+     "code_result": "A and D; B and C; C and D",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram and event letters",
+    "command_word": "State",
+    "question_text": "The Venn diagram, where p, q and r are probabilities, shows the events A, C, D and B and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles A and C overlap, and circles C and D overlap, but A and D do not overlap. Circle B is a small circle wholly inside D; it does not overlap C or A.\nIn A only: q; in both A and C only: 0.05; in C only: p; in both C and D only: 0.16; in D but not in C and not in B: 0.13; in B: 0.11; outside all the circles: r]\n\n(a) State any pair of mutually exclusive events from A, B, C and D\n\n(1)",
+    "figures": [],
+    "answer": "A and B; A and D; B and C",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Any correct pair: A, B, A, D, B, C",
+      "accept": [
+       "If more than one pair is given all must be correct; condone A ∩ B = ∅"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mutually exclusive circles do not overlap",
+     "Check each pair of circles"
+    ],
+    "common_errors": [
+     "Naming circles that overlap",
+     "Writing P(A) and P(B) or P(A ∩ B) = 0 without the events"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06a",
+     "code_result": "A and B; A and D; B and C",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram and event letters",
+    "command_word": "State",
+    "question_text": "The Venn diagram, where p, q and r are probabilities, shows the events D, A, C and B and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles D and A overlap, and circles A and C overlap, but D and C do not overlap. Circle B is a small circle wholly inside C; it does not overlap A or D.\nIn D only: q; in both D and A only: 0.02; in A only: p; in both A and C only: 0.16; in C but not in A and not in B: 0.25; in B: 0.09; outside all the circles: r]\n\n(a) State any pair of mutually exclusive events from A, B, C and D\n\n(1)",
+    "figures": [],
+    "answer": "A and B; B and D; C and D",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Any correct pair: A, B, B, D, C, D",
+      "accept": [
+       "If more than one pair is given all must be correct; condone A ∩ B = ∅"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mutually exclusive circles do not overlap",
+     "Check each pair of circles"
+    ],
+    "common_errors": [
+     "Naming circles that overlap",
+     "Writing P(A) and P(B) or P(A ∩ B) = 0 without the events"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06a",
+     "code_result": "A and B; B and D; C and D",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q06_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 9,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (Venn diagram, independence, conditional)",
+  "method_summary": "P(M)P(R) = P(M ∩ R); conditional probabilities from the diagram; totals sum to 1.",
+  "original_answer": "p = 0.13; 0.4; q = 0.15, r = 0.07; 0.33",
+  "number_profile": {
+   "givens": "2 d.p.",
+   "answer": "decimals"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new diagram and values",
+    "command_word": "Find",
+    "question_text": "The Venn diagram, where p, q and r are probabilities, shows the events C, A, B and D and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles C and A overlap, and circles A and B overlap, but C and B do not overlap. Circle D is a small circle wholly inside B; it does not overlap A or C.\nIn C only: q; in both C and A only: 0.03; in A only: p; in both A and B only: 0.21; in B but not in A and not in D: 0.17; in D: 0.12; outside all the circles: r]\n\nThe events A and B are independent.\n\n(b) Find the value of p\n\n(2)\n\n(c) Find the greatest possible value of P(C | A′)\n\n(3)\n\nGiven that P(A | C′) = 0.5\n\n(d) find the value of q and the value of r\n\n(3)\n\n(e) Find P((C ∪ A)′ ∩ B)\n\n(1)",
+    "figures": [],
+    "answer": "(b) p = 0.18; (c) 0.5; (d) q = 0.19, r = 0.1; (e) 0.29",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) P(B) = 0.5, P(A) = p + 0.24 and P(A ∩ B) = 0.21, or 0.21 = (p + 0.24) × 0.5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) p = 0.18",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(C | A′) = q/(q + r + 0.29) or q/0.58",
+      "accept": [
+       "ft their p"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) q + r = 1 − 0.53 − p = 0.29",
+      "accept": [
+       "ft their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Since r ≥ 0 the greatest q is 0.29, so P(C | A′) = 0.5",
+      "accept": [
+       "0.4-type answer alone is not enough without working"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) P(A | C′) = (0.21 + 0.18)/(1 − (q + 0.03)) = 0.5, or (0.21 + 0.18)/(0.5 + 0.18 + r) = 0.5",
+      "accept": [
+       "May be in stages; can ft their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) r = 0.1 or q = 0.19",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(d) r = 0.1 and q = 0.19",
+      "accept": [
+       "Or values with q + r = 0.29 where both are probabilities"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) 0.29",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(B) = 0.17 + 0.21 + 0.12 = 0.5",
+     "P(A) = 0.21/0.5 = 0.42, so p = 0.42 − 0.24 = 0.18",
+     "q + r = 0.29; greatest P(C | A′) = 0.29/0.58 = 0.5",
+     "P(A | C′): 0.39/(1 − q − 0.03) = 0.5 gives q = 0.19",
+     "r = 0.29 − 0.19 = 0.1",
+     "P((C ∪ A)′ ∩ B) = 0.17 + 0.12 = 0.29"
+    ],
+    "common_errors": [
+     "Leaving 0.12 out of P(B)",
+     "Using P(C | A′) = P(C)/P(A′) or taking r > 0",
+     "Taking P(C ∩ A′) = P(C) × P(A′)",
+     "Invisible brackets in the conditional probability",
+     "Using P(C) = q + 0.03 instead of P(C′) = 1 − (q + 0.03)"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U02_S1",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06b",
+     "code_result": "(b) p = 0.18; (c) 0.5; (d) q = 0.19, r = 0.1; (e) 0.29",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram and values",
+    "command_word": "Find",
+    "question_text": "The Venn diagram, where p, q and r are probabilities, shows the events A, C, D and B and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles A and C overlap, and circles C and D overlap, but A and D do not overlap. Circle B is a small circle wholly inside D; it does not overlap C or A.\nIn A only: q; in both A and C only: 0.05; in C only: p; in both C and D only: 0.16; in D but not in C and not in B: 0.13; in B: 0.11; outside all the circles: r]\n\nThe events C and D are independent.\n\n(b) Find the value of p\n\n(2)\n\n(c) Find the greatest possible value of P(A | C′)\n\n(3)\n\nGiven that P(C | A′) = 0.5\n\n(d) find the value of q and the value of r\n\n(3)\n\n(e) Find P((A ∪ C)′ ∩ D)\n\n(1)",
+    "figures": [],
+    "answer": "(b) p = 0.19; (c) 0.6; (d) q = 0.25, r = 0.11; (e) 0.24",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) P(D) = 0.4, P(C) = p + 0.21 and P(C ∩ D) = 0.16, or 0.16 = (p + 0.21) × 0.4",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) p = 0.19",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(A | C′) = q/(q + r + 0.24) or q/0.6",
+      "accept": [
+       "ft their p"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) q + r = 1 − 0.45 − p = 0.36",
+      "accept": [
+       "ft their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Since r ≥ 0 the greatest q is 0.36, so P(A | C′) = 0.6",
+      "accept": [
+       "0.4-type answer alone is not enough without working"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) P(C | A′) = (0.16 + 0.19)/(1 − (q + 0.05)) = 0.5, or (0.16 + 0.19)/(0.4 + 0.19 + r) = 0.5",
+      "accept": [
+       "May be in stages; can ft their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) r = 0.11 or q = 0.25",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(d) r = 0.11 and q = 0.25",
+      "accept": [
+       "Or values with q + r = 0.36 where both are probabilities"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) 0.24",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(D) = 0.13 + 0.16 + 0.11 = 0.4",
+     "P(C) = 0.16/0.4 = 0.4, so p = 0.4 − 0.21 = 0.19",
+     "q + r = 0.36; greatest P(A | C′) = 0.36/0.6 = 0.6",
+     "P(C | A′): 0.35/(1 − q − 0.05) = 0.5 gives q = 0.25",
+     "r = 0.36 − 0.25 = 0.11",
+     "P((A ∪ C)′ ∩ D) = 0.13 + 0.11 = 0.24"
+    ],
+    "common_errors": [
+     "Leaving 0.11 out of P(D)",
+     "Using P(A | C′) = P(A)/P(C′) or taking r > 0",
+     "Taking P(A ∩ C′) = P(A) × P(C′)",
+     "Invisible brackets in the conditional probability",
+     "Using P(A) = q + 0.05 instead of P(A′) = 1 − (q + 0.05)"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U02_S2",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06b",
+     "code_result": "(b) p = 0.19; (c) 0.6; (d) q = 0.25, r = 0.11; (e) 0.24",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram and values",
+    "command_word": "Find",
+    "question_text": "The Venn diagram, where p, q and r are probabilities, shows the events D, A, C and B and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles D and A overlap, and circles A and C overlap, but D and C do not overlap. Circle B is a small circle wholly inside C; it does not overlap A or D.\nIn D only: q; in both D and A only: 0.02; in A only: p; in both A and C only: 0.16; in C but not in A and not in B: 0.25; in B: 0.09; outside all the circles: r]\n\nThe events A and C are independent.\n\n(b) Find the value of p\n\n(2)\n\n(c) Find the greatest possible value of P(D | A′)\n\n(3)\n\nGiven that P(A | D′) = 0.4\n\n(d) find the value of q and the value of r\n\n(3)\n\n(e) Find P((D ∪ A)′ ∩ C)\n\n(1)",
+    "figures": [],
+    "answer": "(b) p = 0.14; (c) 0.5; (d) q = 0.23, r = 0.11; (e) 0.34",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) P(C) = 0.5, P(A) = p + 0.18 and P(A ∩ C) = 0.16, or 0.16 = (p + 0.18) × 0.5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) p = 0.14",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) P(D | A′) = q/(q + r + 0.34) or q/0.68",
+      "accept": [
+       "ft their p"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) q + r = 1 − 0.52 − p = 0.34",
+      "accept": [
+       "ft their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Since r ≥ 0 the greatest q is 0.34, so P(D | A′) = 0.5",
+      "accept": [
+       "0.4-type answer alone is not enough without working"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) P(A | D′) = (0.16 + 0.14)/(1 − (q + 0.02)) = 0.4, or (0.16 + 0.14)/(0.5 + 0.14 + r) = 0.4",
+      "accept": [
+       "May be in stages; can ft their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) r = 0.11 or q = 0.23",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(d) r = 0.11 and q = 0.23",
+      "accept": [
+       "Or values with q + r = 0.34 where both are probabilities"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) 0.34",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(C) = 0.25 + 0.16 + 0.09 = 0.5",
+     "P(A) = 0.16/0.5 = 0.32, so p = 0.32 − 0.18 = 0.14",
+     "q + r = 0.34; greatest P(D | A′) = 0.34/0.68 = 0.5",
+     "P(A | D′): 0.3/(1 − q − 0.02) = 0.4 gives q = 0.23",
+     "r = 0.34 − 0.23 = 0.11",
+     "P((D ∪ A)′ ∩ C) = 0.25 + 0.09 = 0.34"
+    ],
+    "common_errors": [
+     "Leaving 0.09 out of P(C)",
+     "Using P(D | A′) = P(D)/P(A′) or taking r > 0",
+     "Taking P(D ∩ A′) = P(D) × P(A′)",
+     "Invisible brackets in the conditional probability",
+     "Using P(D) = q + 0.02 instead of P(D′) = 1 − (q + 0.02)"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U02_S3",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06b",
+     "code_result": "(b) p = 0.14; (c) 0.5; (d) q = 0.23, r = 0.11; (e) 0.34",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2024_JUNE_31_Q06_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (set notation)",
+  "method_summary": "Describe a region with intersections and complements.",
+  "original_answer": "B ∩ (A ∪ C)′",
+  "number_profile": {
+   "answer": "set expression"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "different region",
+    "command_word": "Use",
+    "question_text": "The Venn diagram, where p, r and t are probabilities, shows the events C, A, B and D and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles C and A overlap, and circles A and B overlap, but C and B do not overlap. Circle D is a small circle wholly inside B; it does not overlap A or C.\nIn C only: t; in both C and A only: 0.03; in A only: p; in both A and B only: 0.21; in B but not in A and not in D: 0.17; in D: 0.12; outside all the circles: r]\n\n(f) Use set notation to write an expression for the event with probability t\n\n(1)",
+    "figures": [],
+    "answer": "C ∩ A′",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Any correct expression, eg C ∩ A′",
+      "accept": [
+       "Also C ∩ A′, C ∩ (A ∪ B)′"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Identify the region from the circles it lies in and outside",
+     "Write it as an intersection with complements"
+    ],
+    "common_errors": [
+     "Writing P(…) or a probability instead of an event",
+     "Using ∪ where ∩ is needed",
+     "Omitting a complement, so another region is included"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06f",
+     "code_result": "C ∩ A′",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "different region",
+    "command_word": "Use",
+    "question_text": "The Venn diagram, where p, q and t are probabilities, shows the events A, C, D and B and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles A and C overlap, and circles C and D overlap, but A and D do not overlap. Circle B is a small circle wholly inside D; it does not overlap C or A.\nIn A only: q; in both A and C only: 0.05; in C only: p; in both C and D only: 0.16; in D but not in C and not in B: 0.13; in B: 0.11; outside all the circles: t]\n\n(f) Use set notation to write an expression for the event with probability t\n\n(1)",
+    "figures": [],
+    "answer": "(A ∪ C ∪ D)′",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Any correct expression, eg (A ∪ C ∪ D)′",
+      "accept": [
+       "Also (A ∪ C ∪ D)′, A′ ∩ C′ ∩ D′"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Identify the region from the circles it lies in and outside",
+     "Write it as an intersection with complements"
+    ],
+    "common_errors": [
+     "Writing P(…) or a probability instead of an event",
+     "Using ∪ where ∩ is needed",
+     "Omitting a complement, so another region is included"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06f",
+     "code_result": "(A ∪ C ∪ D)′",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "different region",
+    "command_word": "Use",
+    "question_text": "The Venn diagram, where p, q, r and t are probabilities, shows the events D, A, C and B and associated probabilities.\n\n[Venn diagram inside a rectangle. Circles D and A overlap, and circles A and C overlap, but D and C do not overlap. Circle B is a small circle wholly inside C; it does not overlap A or D.\nIn D only: q; in both D and A only: 0.02; in A only: p; in both A and C only: 0.16; in C but not in A and not in B: t; in B: 0.09; outside all the circles: r]\n\n(f) Use set notation to write an expression for the event with probability t\n\n(1)",
+    "figures": [],
+    "answer": "C ∩ A′ ∩ B′",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Any correct expression, eg C ∩ A′ ∩ B′",
+      "accept": [
+       "Also C ∩ (A ∪ B)′, (C ∩ B′) ∩ A′"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Identify the region from the circles it lies in and outside",
+     "Write it as an intersection with complements"
+    ],
+    "common_errors": [
+     "Writing P(…) or a probability instead of an event",
+     "Using ∪ where ∩ is needed",
+     "Omitting a complement, so another region is included"
+    ],
+    "shadow_id": "EDX_9MA0_2024_JUNE_31_Q06_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2024_june_31.py::q06f",
+     "code_result": "C ∩ A′ ∩ B′",
+     "number_profile_match": true,
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

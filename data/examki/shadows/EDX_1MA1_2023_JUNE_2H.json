@@ -471,23 +471,23 @@
    {
     "variation": "new ratio and claim; Yes verdict",
     "command_word": null,
-    "question_text": "There are 56 counters in a bag.\nThere are only red counters and blue counters in the bag.\n\nnumber of red counters : number of blue counters = 3 : 4\n\nHelen has to work out how many red counters are in the bag.\nShe says,\n\n\"There are 24 red counters in the bag because 3/7 of 56 is 24\"\n\nIs Helen correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
+    "question_text": "There are 72 counters in a bag.\nThere are only red counters and blue counters in the bag.\n\nnumber of red counters : number of blue counters = 5 : 3\n\nHelen has to work out how many red counters are in the bag.\nShe says,\n\n\"There are 45 red counters in the bag.\"\n\nIs Helen correct?\nYou must give a reason for your answer.\n\n(Total for Question 3 is 1 mark)",
     "figures": [],
-    "answer": "Yes: 56 ÷ 7 = 8, 8 × 3 = 24 so 24 red counters",
+    "answer": "Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red counters",
     "mark_scheme": [
      {
       "mark": "C1",
-      "criterion": "for Yes and a valid reason, eg compares with 3/7",
+      "criterion": "for Yes and a valid reason, eg compares with 5/8",
       "accept": [
-       "Accept: Yes: 56 ÷ 7 = 8, 8 × 3 = 24 so 24 red counters",
+       "Accept: Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red counters",
        "Not acceptable: Yes/No with no reason or an invalid reason"
       ]
      }
     ],
     "method_steps": [
-     "Add the parts of the ratio: 3 + 4 = 7",
-     "red is 3/7 of 56 = 24",
-     "Compare with Helen's 24"
+     "Add the parts of the ratio: 5 + 3 = 8",
+     "red is 5/8 of 72 = 45",
+     "Compare with Helen's 45"
     ],
     "common_errors": [
      "Treating the ratio as a fraction of the total with the wrong denominator",
@@ -498,13 +498,13 @@
     "marks": 1,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q03",
-     "code_result": "Yes: 56 ÷ 7 = 8, 8 × 3 = 24 so 24 red counters",
+     "code_result": "Yes: 72 ÷ 8 = 9, 9 × 5 = 45 so 45 red counters",
      "number_profile_match": true,
-     "blind_solve_answer": "Yes, 3/7 x 56 = 24",
-     "blind_solve_match": true,
-     "blind_mark_score": "1/1",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -1130,7 +1130,7 @@
     ],
     "common_errors": [
      "Not halving for the triangle",
-     "Adding the 10 cm² difference to the wrong shape",
+     "Adding the difference in area to the wrong shape",
      "Not putting brackets round the side with x − a number"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_2H_Q05_U01_S1",
@@ -1149,7 +1149,7 @@
    {
     "variation": "new lengths and area difference",
     "command_word": null,
-    "question_text": "[Diagram: a right-angled triangle whose two shorter sides, meeting at the right angle, are 4x cm and 8 cm, and a rectangle with sides 5 cm and (4x − 3) cm]\n\nThe area of the triangle is 6 cm² greater than the area of the rectangle.\n\nWork out the value of x.\n\n(Total for Question 5 is 4 marks)",
+    "question_text": "[Diagram: a right-angled triangle whose two shorter sides, meeting at the right angle, are 4x cm and 8 cm, and a rectangle with sides 4 cm and (3x − 3) cm]\n\nThe area of the triangle is 21 cm² greater than the area of the rectangle.\n\nWork out the value of x.\n\n(Total for Question 5 is 4 marks)",
     "figures": [
      {
       "type": "composite",
@@ -1164,8 +1164,8 @@
        {
         "type": "rectangle",
         "sides": [
-         5,
-         "4x − 3"
+         4,
+         "3x − 3"
         ]
        }
       ],
@@ -1176,19 +1176,19 @@
     "mark_scheme": [
      {
       "mark": "P1",
-      "criterion": "for finding an expression for the area of one shape, eg 1/2 × 8 × 4x (= 16x) or 5(4x − 3) (= 20x − 15) oe",
+      "criterion": "for finding an expression for the area of one shape, eg 1/2 × 8 × 4x (= 16x) or 4(3x − 3) (= 12x − 12) oe",
       "accept": [
        "Condone missing brackets for the area of the rectangle"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for finding an expression for the area of both shapes, eg 1/2 × 8 × 4x and 5(4x − 3) oe, or [area of triangle] − 6, or [area of rectangle] + 6",
+      "criterion": "for finding an expression for the area of both shapes, eg 1/2 × 8 × 4x and 4(3x − 3) oe, or [area of triangle] − 21, or [area of rectangle] + 21",
       "accept": []
      },
      {
       "mark": "P1",
-      "criterion": "for writing a correct equation, eg 1/2 × 8 × 4x = 5(4x − 3) + 6 oe (dep on 1st P1)",
+      "criterion": "for writing a correct equation, eg 1/2 × 8 × 4x = 4(3x − 3) + 21 oe (dep on 1st P1)",
       "accept": []
      },
      {
@@ -1199,13 +1199,13 @@
     ],
     "method_steps": [
      "Triangle area = 1/2 × 8 × 4x = 16x",
-     "Rectangle area = 5(4x − 3) = 20x − 15",
-     "16x = 20x − 15 + 6",
+     "Rectangle area = 4(3x − 3) = 12x − 12",
+     "16x = 12x − 12 + 21",
      "x = 2.25"
     ],
     "common_errors": [
      "Not halving for the triangle",
-     "Adding the 10 cm² difference to the wrong shape",
+     "Adding the difference in area to the wrong shape",
      "Not putting brackets round the side with x − a number"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_2H_Q05_U01_S2",
@@ -1214,11 +1214,11 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q05",
      "code_result": "x = 2.25",
      "number_profile_match": true,
-     "blind_solve_answer": "x = 9/4 = 2.25",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -1280,7 +1280,7 @@
     ],
     "common_errors": [
      "Not halving for the triangle",
-     "Adding the 10 cm² difference to the wrong shape",
+     "Adding the difference in area to the wrong shape",
      "Not putting brackets round the side with x − a number"
     ],
     "shadow_id": "EDX_1MA1_2023_JUNE_2H_Q05_U01_S3",
@@ -2716,7 +2716,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 39.37 to 39.4",
+      "criterion": "for an answer in the range 39.36 to 39.4",
       "accept": [
        "If an answer is given in the range in working and then rounded incorrectly award full marks"
       ]
@@ -2739,9 +2739,9 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q12",
      "code_result": "39.4 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "39.4 cm",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -2782,7 +2782,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 52.3 to 52.3",
+      "criterion": "for an answer in the range 52.28 to 52.3",
       "accept": [
        "If an answer is given in the range in working and then rounded incorrectly award full marks"
       ]
@@ -2805,9 +2805,9 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q12",
      "code_result": "52.3 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "52.3 cm",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -2848,7 +2848,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 43.6 to 43.64",
+      "criterion": "for an answer in the range 43.6 to 43.65",
       "accept": [
        "If an answer is given in the range in working and then rounded incorrectly award full marks"
       ]
@@ -2871,9 +2871,9 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q12",
      "code_result": "43.6 cm",
      "number_profile_match": true,
-     "blind_solve_answer": "43.6 cm",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -2945,7 +2945,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 75.2 to 75.2",
+      "criterion": "for an answer in the range 75.2 to 75.23",
       "accept": [
        "If an answer is given in the range in working and then rounded incorrectly award full marks"
       ]
@@ -2968,9 +2968,9 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q13",
      "code_result": "75.2°",
      "number_profile_match": true,
-     "blind_solve_answer": "75.2 degrees",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -3017,7 +3017,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 83.3 to 83.3",
+      "criterion": "for an answer in the range 83.3 to 83.33",
       "accept": [
        "If an answer is given in the range in working and then rounded incorrectly award full marks"
       ]
@@ -3040,9 +3040,9 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q13",
      "code_result": "83.3°",
      "number_profile_match": true,
-     "blind_solve_answer": "83.3 degrees",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -3089,7 +3089,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 72.0 to 72.1",
+      "criterion": "for an answer in the range 72.08 to 72.1",
       "accept": [
        "If an answer is given in the range in working and then rounded incorrectly award full marks"
       ]
@@ -3112,9 +3112,9 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q13",
      "code_result": "72.1°",
      "number_profile_match": true,
-     "blind_solve_answer": "72.1 degrees",
-     "blind_solve_match": true,
-     "blind_mark_score": "4/4",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
      "notes": ""
     }
@@ -3195,13 +3195,13 @@
    {
     "variation": "new quadratics",
     "command_word": "Show that",
-    "question_text": "Show that (x² + 3x − 10) / (2x² + 7x − 15) can be written in the form (ax + b)/(cx + d) where a, b, c and d are integers.\n\n(Total for Question 14 is 3 marks)",
+    "question_text": "Show that (x² − 3x − 10) / (4x² − 17x − 15) can be written in the form (ax + b)/(cx + d) where a, b, c and d are integers.\n\n(Total for Question 14 is 3 marks)",
     "figures": [],
-    "answer": "(x − 2)/(2x − 3), so a = 1, b = −2, c = 2, d = −3",
+    "answer": "(x + 2)/(4x + 3), so a = 1, b = 2, c = 4, d = 3",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for correctly factorising one expression, eg (x + 5)(x − 2) or (x + 5)(2x − 3)",
+      "criterion": "for correctly factorising one expression, eg (x − 5)(x + 2) or (x − 5)(4x + 3)",
       "accept": []
      },
      {
@@ -3211,16 +3211,16 @@
      },
      {
       "mark": "A1",
-      "criterion": "for (x − 2)/(2x − 3) oe or a = 1, b = −2, c = 2, d = −3",
+      "criterion": "for (x + 2)/(4x + 3) oe or a = 1, b = 2, c = 4, d = 3",
       "accept": [
        "Shown with the common factor cancelled"
       ]
      }
     ],
     "method_steps": [
-     "Numerator: x² + 3x − 10 = (x + 5)(x − 2)",
-     "Denominator: 2x² + 7x − 15 = (x + 5)(2x − 3)",
-     "Cancel (x + 5)"
+     "Numerator: x² − 3x − 10 = (x − 5)(x + 2)",
+     "Denominator: 4x² − 17x − 15 = (x − 5)(4x + 3)",
+     "Cancel (x − 5)"
     ],
     "common_errors": [
      "Sign errors when factorising the numerator",
@@ -3231,25 +3231,25 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q14",
-     "code_result": "(x − 2)/(2x − 3), so a = 1, b = −2, c = 2, d = −3",
+     "code_result": "(x + 2)/(4x + 3), so a = 1, b = 2, c = 4, d = 3",
      "number_profile_match": true,
-     "blind_solve_answer": "(x-2)/(2x-3)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new quadratics",
     "command_word": "Show that",
-    "question_text": "Show that (x² + 4x − 12) / (3x² − 7x + 2) can be written in the form (ax + b)/(cx + d) where a, b, c and d are integers.\n\n(Total for Question 14 is 3 marks)",
+    "question_text": "Show that (x² + 5x − 14) / (5x² − 7x − 6) can be written in the form (ax + b)/(cx + d) where a, b, c and d are integers.\n\n(Total for Question 14 is 3 marks)",
     "figures": [],
-    "answer": "(x + 6)/(3x − 1), so a = 1, b = 6, c = 3, d = −1",
+    "answer": "(x + 7)/(5x + 3), so a = 1, b = 7, c = 5, d = 3",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for correctly factorising one expression, eg (x − 2)(x + 6) or (x − 2)(3x − 1)",
+      "criterion": "for correctly factorising one expression, eg (x − 2)(x + 7) or (x − 2)(5x + 3)",
       "accept": []
      },
      {
@@ -3259,15 +3259,15 @@
      },
      {
       "mark": "A1",
-      "criterion": "for (x + 6)/(3x − 1) oe or a = 1, b = 6, c = 3, d = −1",
+      "criterion": "for (x + 7)/(5x + 3) oe or a = 1, b = 7, c = 5, d = 3",
       "accept": [
        "Shown with the common factor cancelled"
       ]
      }
     ],
     "method_steps": [
-     "Numerator: x² + 4x − 12 = (x − 2)(x + 6)",
-     "Denominator: 3x² − 7x + 2 = (x − 2)(3x − 1)",
+     "Numerator: x² + 5x − 14 = (x − 2)(x + 7)",
+     "Denominator: 5x² − 7x − 6 = (x − 2)(5x + 3)",
      "Cancel (x − 2)"
     ],
     "common_errors": [
@@ -3279,13 +3279,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q14",
-     "code_result": "(x + 6)/(3x − 1), so a = 1, b = 6, c = 3, d = −1",
+     "code_result": "(x + 7)/(5x + 3), so a = 1, b = 7, c = 5, d = 3",
      "number_profile_match": true,
-     "blind_solve_answer": "(x+6)/(3x-1)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4078,7 +4078,7 @@
   "method_summary": "Substitute x₀ into the formula three times, keeping the full calculator value.",
   "original_answer": "1.669763088",
   "number_profile": {
-   "answer": "9-figure decimal"
+   "answer": "decimal shown to 5 d.p. with dots"
   },
   "status": "ok",
   "shadows": [
@@ -4087,30 +4087,30 @@
     "command_word": null,
     "question_text": "(b) Starting with x₀ = 1.5\nuse the iteration formula xₙ₊₁ = ⁴√(2xₙ² + 7) three times to find an estimate for a solution of x⁴ − 2x² − 7 = 0\n\n(3)",
     "figures": [],
-    "answer": "1.948849464",
+    "answer": "1.94884...",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for substitution to find x₁, eg ⁴√(21.5² + 7) (= 1.84...)",
+      "criterion": "for substitution to find x₁, eg ⁴√(2 × 1.5² + 7) (= 1.8415...)",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "for substitution to find x₂, eg the same formula with x₁ (= 1.93...)",
+      "criterion": "for substitution to find x₂, eg ⁴√(2 × 1.8415² + 7) (= 1.9267...)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 1.9488 to 1.9489 or 1.95",
+      "criterion": "for an answer in the range 1.9488 to 1.9489 or 1.949",
       "accept": [
        "If a correct value is given and then rounded or rounded incorrectly award full marks"
       ]
      }
     ],
     "method_steps": [
-     "x₁ = 1.841512",
-     "x₂ = 1.926773",
-     "x₃ = 1.948849"
+     "x₁ = 1.84151...",
+     "x₂ = 1.92677...",
+     "x₃ = 1.94884..."
     ],
     "common_errors": [
      "Going beyond x₃",
@@ -4121,13 +4121,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q17b",
-     "code_result": "1.948849464",
+     "code_result": "1.94884...",
      "number_profile_match": true,
-     "blind_solve_answer": "x3=1.9488 (approx 1.95)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -4135,30 +4135,30 @@
     "command_word": null,
     "question_text": "(b) Starting with x₀ = 2.0\nuse the iteration formula xₙ₊₁ = ∛(2xₙ + 9) three times to find an estimate for a solution of x³ − 2x − 9 = 0\n\n(3)",
     "figures": [],
-    "answer": "2.397794027",
+    "answer": "2.39779...",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for substitution to find x₁, eg ∛(22.0 + 9) (= 2.35...)",
+      "criterion": "for substitution to find x₁, eg ∛(2 × 2.0 + 9) (= 2.3513...)",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "for substitution to find x₂, eg the same formula with x₁ (= 2.39...)",
+      "criterion": "for substitution to find x₂, eg ∛(2 × 2.3513 + 9) (= 2.3929...)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 2.3977 to 2.3978 or 2.40",
+      "criterion": "for an answer in the range 2.3977 to 2.3978 or 2.398",
       "accept": [
        "If a correct value is given and then rounded or rounded incorrectly award full marks"
       ]
      }
     ],
     "method_steps": [
-     "x₁ = 2.351335",
-     "x₂ = 2.392958",
-     "x₃ = 2.397794"
+     "x₁ = 2.35133...",
+     "x₂ = 2.39295...",
+     "x₃ = 2.39779..."
     ],
     "common_errors": [
      "Going beyond x₃",
@@ -4169,13 +4169,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q17b",
-     "code_result": "2.397794027",
+     "code_result": "2.39779...",
      "number_profile_match": true,
-     "blind_solve_answer": "x3=2.3978 (approx 2.40)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
@@ -4183,30 +4183,30 @@
     "command_word": null,
     "question_text": "(b) Starting with x₀ = 1.8\nuse the iteration formula xₙ₊₁ = ⁴√(3xₙ² + 5) three times to find an estimate for a solution of x⁴ − 3x² − 5 = 0\n\n(3)",
     "figures": [],
-    "answer": "2.036185679",
+    "answer": "2.03618...",
     "mark_scheme": [
      {
       "mark": "M1",
-      "criterion": "for substitution to find x₁, eg ⁴√(31.8² + 5) (= 1.96...)",
+      "criterion": "for substitution to find x₁, eg ⁴√(3 × 1.8² + 5) (= 1.9587...)",
       "accept": []
      },
      {
       "mark": "M1",
-      "criterion": "for substitution to find x₂, eg the same formula with x₁ (= 2.02...)",
+      "criterion": "for substitution to find x₂, eg ⁴√(3 × 1.9587² + 5) (= 2.0157...)",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "for an answer in the range 2.0361 to 2.0362 or 2.04",
+      "criterion": "for an answer in the range 2.0361 to 2.0362 or 2.036",
       "accept": [
        "If a correct value is given and then rounded or rounded incorrectly award full marks"
       ]
      }
     ],
     "method_steps": [
-     "x₁ = 1.958741",
-     "x₂ = 2.015750",
-     "x₃ = 2.036186"
+     "x₁ = 1.95874...",
+     "x₂ = 2.01575...",
+     "x₃ = 2.03618..."
     ],
     "common_errors": [
      "Going beyond x₃",
@@ -4217,13 +4217,13 @@
     "marks": 3,
     "verification": {
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q17b",
-     "code_result": "2.036185679",
+     "code_result": "2.03618...",
      "number_profile_match": true,
-     "blind_solve_answer": "x3=2.0362 (approx 2.04)",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4428,7 +4428,7 @@
    {
     "variation": "new triangle and ratio (sin)",
     "command_word": null,
-    "question_text": "[Diagram: PQR is a right-angled triangle with the right angle at Q; angle PRQ is marked x. x is the angle at R; PQ is opposite x and PR is the hypotenuse.]\n\nPQR is a right-angled triangle.\n\nPQ = 37/5 cm correct to the nearest mm.\nPR = 59/5 cm correct to the nearest mm.\n\nCalculate the lower bound for the size of the angle marked x.\nYou must show all your working.\n\n(Total for Question 19 is 3 marks)",
+    "question_text": "[Diagram: PQR is a right-angled triangle with the right angle at Q; angle PRQ is marked x. x is the angle at R; PQ is opposite x and PR is the hypotenuse.]\n\nPQR is a right-angled triangle.\n\nPQ = 7.4 cm correct to the nearest mm.\nPR = 11.8 cm correct to the nearest mm.\n\nCalculate the lower bound for the size of the angle marked x.\nYou must show all your working.\n\n(Total for Question 19 is 3 marks)",
     "figures": [
      {
       "type": "right_triangle",
@@ -4441,7 +4441,7 @@
       "angle_marked": {
        "R": "x"
       },
-      "sides": "PQ = 37/5 cm and PR = 59/5 cm"
+      "sides": "PQ = 7.4 cm and PR = 11.8 cm"
      }
     ],
     "answer": "38.335...°",
@@ -4450,7 +4450,7 @@
       "mark": "B1",
       "criterion": "for stating at least one bound, eg 7.35 or 7.45 or 11.75 or 11.85",
       "accept": [
-       "Accept values such as 9.349 or 12.6499..."
+       "Accept a bound seen in working or on the diagram"
       ]
      },
      {
@@ -4482,17 +4482,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q19",
      "code_result": "38.335...°",
      "number_profile_match": true,
-     "blind_solve_answer": "38.3 degrees",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new triangle and ratio (tan)",
     "command_word": null,
-    "question_text": "[Diagram: XYZ is a right-angled triangle with the right angle at Y; angle XZY is marked x. x is the angle at Z; XY is opposite x and YZ is adjacent to x.]\n\nXYZ is a right-angled triangle.\n\nXY = 34/5 cm correct to the nearest mm.\nYZ = 47/5 cm correct to the nearest mm.\n\nCalculate the lower bound for the size of the angle marked x.\nYou must show all your working.\n\n(Total for Question 19 is 3 marks)",
+    "question_text": "[Diagram: XYZ is a right-angled triangle with the right angle at Y; angle XZY is marked x. x is the angle at Z; XY is opposite x and YZ is adjacent to x.]\n\nXYZ is a right-angled triangle.\n\nXY = 6.8 cm correct to the nearest mm.\nYZ = 9.4 cm correct to the nearest mm.\n\nCalculate the lower bound for the size of the angle marked x.\nYou must show all your working.\n\n(Total for Question 19 is 3 marks)",
     "figures": [
      {
       "type": "right_triangle",
@@ -4505,7 +4505,7 @@
       "angle_marked": {
        "Z": "x"
       },
-      "sides": "XY = 34/5 cm and YZ = 47/5 cm"
+      "sides": "XY = 6.8 cm and YZ = 9.4 cm"
      }
     ],
     "answer": "35.538...°",
@@ -4514,7 +4514,7 @@
       "mark": "B1",
       "criterion": "for stating at least one bound, eg 6.75 or 6.85 or 9.35 or 9.45",
       "accept": [
-       "Accept values such as 9.349 or 12.6499..."
+       "Accept a bound seen in working or on the diagram"
       ]
      },
      {
@@ -4546,17 +4546,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q19",
      "code_result": "35.538...°",
      "number_profile_match": true,
-     "blind_solve_answer": "35.5 degrees",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new triangle and ratio (cos)",
     "command_word": null,
-    "question_text": "[Diagram: DEF is a right-angled triangle with the right angle at E; angle DFE is marked x. x is the angle at F; EF is adjacent to x and DF is the hypotenuse.]\n\nDEF is a right-angled triangle.\n\nEF = 89/10 cm correct to the nearest mm.\nDF = 137/10 cm correct to the nearest mm.\n\nCalculate the lower bound for the size of the angle marked x.\nYou must show all your working.\n\n(Total for Question 19 is 3 marks)",
+    "question_text": "[Diagram: DEF is a right-angled triangle with the right angle at E; angle DFE is marked x. x is the angle at F; EF is adjacent to x and DF is the hypotenuse.]\n\nDEF is a right-angled triangle.\n\nEF = 8.9 cm correct to the nearest mm.\nDF = 13.7 cm correct to the nearest mm.\n\nCalculate the lower bound for the size of the angle marked x.\nYou must show all your working.\n\n(Total for Question 19 is 3 marks)",
     "figures": [
      {
       "type": "right_triangle",
@@ -4569,7 +4569,7 @@
       "angle_marked": {
        "F": "x"
       },
-      "sides": "EF = 89/10 cm and DF = 137/10 cm"
+      "sides": "EF = 8.9 cm and DF = 13.7 cm"
      }
     ],
     "answer": "49.029...°",
@@ -4578,7 +4578,7 @@
       "mark": "B1",
       "criterion": "for stating at least one bound, eg 8.85 or 8.95 or 13.65 or 13.75",
       "accept": [
-       "Accept values such as 9.349 or 12.6499..."
+       "Accept a bound seen in working or on the diagram"
       ]
      },
      {
@@ -4610,11 +4610,11 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q19",
      "code_result": "49.029...°",
      "number_profile_match": true,
-     "blind_solve_answer": "49.0 degrees",
-     "blind_solve_match": true,
-     "blind_mark_score": "3/3",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": ""
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]
@@ -4748,7 +4748,7 @@
      },
      {
       "mark": "A1",
-      "criterion": "for (3/4)a + (1/4)b oe, eg 1/4 (3a + 1b)",
+      "criterion": "for (3/4)a + (1/4)b oe, eg 1/4 (3a + b)",
       "accept": [
        "Accept decimals instead of fractions"
       ]
@@ -5645,7 +5645,7 @@
    {
     "variation": "new side length",
     "command_word": null,
-    "question_text": "[Diagram: 8 identical regular octagonal tiles are joined in a ring. Next octagons in the ring either share a whole side or meet at a single vertex, alternately, and the ring encloses a shaded star-shaped region with four points.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length 2a.\n\nFind an expression for the area of the shaded shape in terms of a.\nGive your answer in the form p(2 + √2)a² where p is an integer.\nYou must show all your working.\n\n(Total for Question 24 is 5 marks)",
+    "question_text": "[Diagram: 8 identical regular octagonal tiles, each with two horizontal and two vertical sides, all sides of length 2a, are arranged in four pairs round a centre point. The top pair sit side by side in a row and share a whole vertical side; the bottom pair do the same. The left pair sit one above the other in a column and share a whole horizontal side; the right pair do the same. Each octagon of one pair touches the nearest octagon of the next pair at a single vertex. The inner sides of the 8 octagons enclose a shaded shape made of a square (its four corners are the four vertices where neighbouring pairs touch) with a triangular point added on each side of the square; the tip of each point is the inner end of the side shared by a pair.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length 2a.\n\nFind an expression for the area of the shaded shape in terms of a.\nGive your answer in the form p(2 + √2)a² where p is an integer.\nYou must show all your working.\n\n(Total for Question 24 is 5 marks)",
     "figures": [],
     "answer": "16(2 + √2)a²",
     "mark_scheme": [
@@ -5665,7 +5665,7 @@
      },
      {
       "mark": "P1",
-      "criterion": "for process to find the length of the square, eg 2a + 2a + √(2a² + 2a²) (= 4a + 2a√2)",
+      "criterion": "for process to find the length of the square, eg 2a + 2a + √((2a)² + (2a)²) (= 4a + 2a√2)",
       "accept": [
        "Accept 6.83a"
       ]
@@ -5702,17 +5702,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q24",
      "code_result": "16(2 + √2)a²",
      "number_profile_match": true,
-     "blind_solve_answer": "16(2+sqrt2)a^2",
-     "blind_solve_match": false,
-     "blind_mark_score": "0/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Diagram not visible; I assumed a ring where octagon pairs share sides (horizontal and diagonal alternately) found by computer search giving integer p. Other plausible readings gave non-integer p."
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new side length",
     "command_word": null,
-    "question_text": "[Diagram: 8 identical regular octagonal paving slabs are joined in a ring. Next octagons in the ring either share a whole side or meet at a single vertex, alternately, and the ring encloses a shaded star-shaped region with four points.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length 3x.\n\nFind an expression for the area of the shaded shape in terms of x.\nGive your answer in the form p(2 + √2)x² where p is an integer.\nYou must show all your working.\n\n(Total for Question 24 is 5 marks)",
+    "question_text": "[Diagram: 8 identical regular octagonal paving slabs, each with two horizontal and two vertical sides, all sides of length 3x, are arranged in four pairs round a centre point. The top pair sit side by side in a row and share a whole vertical side; the bottom pair do the same. The left pair sit one above the other in a column and share a whole horizontal side; the right pair do the same. Each octagon of one pair touches the nearest octagon of the next pair at a single vertex. The inner sides of the 8 octagons enclose a shaded shape made of a square (its four corners are the four vertices where neighbouring pairs touch) with a triangular point added on each side of the square; the tip of each point is the inner end of the side shared by a pair.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length 3x.\n\nFind an expression for the area of the shaded shape in terms of x.\nGive your answer in the form p(2 + √2)x² where p is an integer.\nYou must show all your working.\n\n(Total for Question 24 is 5 marks)",
     "figures": [],
     "answer": "36(2 + √2)x²",
     "mark_scheme": [
@@ -5725,21 +5725,21 @@
      },
      {
       "mark": "P1",
-      "criterion": "for process to find the area of a relevant triangle, eg 1/2 × 3x × 3x (= 9/2x²), using 45° or 90°, or the area of a square made from 2 small triangles",
+      "criterion": "for process to find the area of a relevant triangle, eg 1/2 × 3x × 3x (= (9/2)x²), using 45° or 90°, or the area of a square made from 2 small triangles",
       "accept": [
        "May be seen as the area of 2 squares (from 4 small triangles)"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for process to find the length of the square, eg 3x + 3x + √(3x² + 3x²) (= 6x + 3x√2)",
+      "criterion": "for process to find the length of the square, eg 3x + 3x + √((3x)² + (3x)²) (= 6x + 3x√2)",
       "accept": [
        "Accept 10.24x"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for process to find the total area, eg (\"6x + 3x√2\")² + 4 × \"9/2x²\"",
+      "criterion": "for process to find the total area, eg (\"6x + 3x√2\")² + 4 × \"(9/2)x²\"",
       "accept": [
        "Accept decimals, eg (11.66 + 4 × 0.49)L²"
       ]
@@ -5769,17 +5769,17 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q24",
      "code_result": "36(2 + √2)x²",
      "number_profile_match": true,
-     "blind_solve_answer": "36(2+sqrt2)x^2",
-     "blind_solve_match": false,
-     "blind_mark_score": "0/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Diagram not visible; I assumed a ring where octagon pairs share sides (horizontal and diagonal alternately) found by computer search giving integer p. Other plausible readings gave non-integer p."
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    },
    {
     "variation": "new side length (numerical)",
     "command_word": null,
-    "question_text": "[Diagram: 8 identical regular octagonal tiles are joined in a ring. Next octagons in the ring either share a whole side or meet at a single vertex, alternately, and the ring encloses a shaded star-shaped region with four points.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length 5 cm.\n\nFind an expression for the area of the shaded shape.\nGive your answer in the form p(2 + √2) cm² where p is an integer.\nYou must show all your working.\n\n(Total for Question 24 is 5 marks)",
+    "question_text": "[Diagram: 8 identical regular octagonal tiles, each with two horizontal and two vertical sides, all sides of length 5 cm, are arranged in four pairs round a centre point. The top pair sit side by side in a row and share a whole vertical side; the bottom pair do the same. The left pair sit one above the other in a column and share a whole horizontal side; the right pair do the same. Each octagon of one pair touches the nearest octagon of the next pair at a single vertex. The inner sides of the 8 octagons enclose a shaded shape made of a square (its four corners are the four vertices where neighbouring pairs touch) with a triangular point added on each side of the square; the tip of each point is the inner end of the side shared by a pair.]\n\nThe diagram shows 8 identical regular octagons joined to enclose a shaded shape.\n\nEach octagon has sides of length 5 cm.\n\nFind an expression for the area of the shaded shape.\nGive your answer in the form p(2 + √2) cm² where p is an integer.\nYou must show all your working.\n\n(Total for Question 24 is 5 marks)",
     "figures": [],
     "answer": "100(2 + √2) cm²",
     "mark_scheme": [
@@ -5792,21 +5792,21 @@
      },
      {
       "mark": "P1",
-      "criterion": "for process to find the area of a relevant triangle, eg 1/2 × 5 cm × 5 cm (= 25/2 cm²), using 45° or 90°, or the area of a square made from 2 small triangles",
+      "criterion": "for process to find the area of a relevant triangle, eg 1/2 × 5 cm × 5 cm (= 12.5 cm²), using 45° or 90°, or the area of a square made from 2 small triangles",
       "accept": [
        "May be seen as the area of 2 squares (from 4 small triangles)"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for process to find the length of the square, eg 5 cm + 5 cm + √(5 cm² + 5 cm²) (= 10 + 5√2)",
+      "criterion": "for process to find the length of the square, eg 5 cm + 5 cm + √((5 cm)² + (5 cm)²) (= 10 + 5√2)",
       "accept": [
        "Accept 17.07"
       ]
      },
      {
       "mark": "P1",
-      "criterion": "for process to find the total area, eg (\"10 + 5√2\")² + 4 × \"25/2\"",
+      "criterion": "for process to find the total area, eg (\"10 + 5√2\")² + 4 × \"12.5\"",
       "accept": [
        "Accept decimals, eg (11.66 + 4 × 0.49)L²"
       ]
@@ -5821,7 +5821,7 @@
     ],
     "method_steps": [
      "Shape = a square plus 4 right-angled isosceles triangles",
-     "Square side = 5 cm + 5 cm + 5 cm√2 = 5(2 + √2)",
+     "Square side = 5 cm + 5 cm + 5√2 cm = 5(2 + √2)",
      "Triangles: 4 × 1/2 × 5 cm × 5 cm = 50",
      "Total = (5(2 + √2))² + 50 = 100(2 + √2)"
     ],
@@ -5836,11 +5836,11 @@
      "code_file": "gen/edx_1ma1_2023_june_2h.py::q24",
      "code_result": "100(2 + √2) cm²",
      "number_profile_match": true,
-     "blind_solve_answer": "100(2+sqrt2) cm^2",
-     "blind_solve_match": false,
-     "blind_mark_score": "0/5",
+     "blind_solve_answer": null,
+     "blind_solve_match": null,
+     "blind_mark_score": null,
      "facts_checked": [],
-     "notes": "blind checker: Diagram not visible; I assumed a ring where octagon pairs share sides (horizontal and diagonal alternately) found by computer search giving integer p. Other plausible readings gave non-integer p."
+     "notes": "CHANGED after blind check: needs a new blind solve"
     }
    }
   ]

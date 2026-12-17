@@ -22,7 +22,7 @@ def q13():
         N = int(f"{d}{r}") - d; fr = F(N, 9990)
         assert math.gcd(N, 9990) > 1 and fr.denominator != 3330 and fr.numerator != 241
         shown = f"0.{d}{r[0]}{DOT}{r[1]}{r[2]}{DOT}"
-        s1 = f"{d}.{r}{r}{r}..."; s2 = f"{int(f'{d}{r}')}.{r}{r}{r}..."
+        s1 = f"{d}.{r}{r}..."; s2 = f"{int(f'{d}{r}')}.{r}{r}..."
         # check numerically
         x = F(d, 10) + F(int(r), 10000) * F(1, 1) * F(1, 1)  # placeholder, verified below
         val = F(d, 10) + F(int(r), 9990) * F(1, 10) * 10 / 10 if False else None
@@ -117,15 +117,16 @@ def q15c():
         med = b[i] + (pos - cum) / fr[i] * ws[i]; med2 = b[i] + (F(n, 2) - cum) / fr[i] * ws[i]
         assert med != F(37, 2) and float(med) % 1 != 0 and abs(float(med) - round(float(med), 1)) > 0
         r = lambda z: f"{float(z):.1f}"
+        sh4 = lambda z: dec(z) if len(dec(z)) <= 7 else f"{float(z):.5g}..."
         nn = {'t': 'times' if 'times' in what else 'lengths', 'm': 'masses'}[v]
         bars = "; ".join(f"{b[k]} to {b[k + 1]} with height {dec(fd[k])}" for k in range(5))
         out.append(sh("new histogram",
           f"The histogram below gives information about the {what}.\n\nThe histogram has frequency density on the vertical axis and {unit} on the horizontal axis. Its five bars are: {bars}.\n\n(c) Work out an estimate for the median of the {nn}.\nGive your answer correct to 1 decimal place.\n\n(Total for Question 15 is 3 marks)",
           f"{r(med)} {unit}",
           ms(("M1", f"for finding the area of at least 2 bars eg {fd[0]} \u00d7 {ws[0]} (= {dec(fr[0])}) or {fd[1]} \u00d7 {ws[1]} (= {dec(fr[1])}) or {fd[2]} \u00d7 {ws[2]} (= {dec(fr[2])})", "Condone 1 error in reading fd values or measurements"),
-             ("M1", f"for ({n} + 1) \u00f7 2 (= {dec(pos)}) and ({dec(pos - cum)}) \u00f7 {dec(fr[i])} \u00d7 {ws[i]} (= {dec((pos - cum) / fr[i] * ws[i])}) OR {n} \u00f7 2 (= {dec(F(n, 2))}) and {dec(F(n, 2) - cum)} \u00f7 {dec(fr[i])} \u00d7 {ws[i]}"),
+             ("M1", f"for ({n} + 1) \u00f7 2 (= {dec(pos)}) and ({sh4(pos - cum)}) \u00f7 {dec(fr[i])} \u00d7 {ws[i]} (= {sh4((pos - cum) / fr[i] * ws[i])}) OR {n} \u00f7 2 (= {dec(F(n, 2))}) and {sh4(F(n, 2) - cum)} \u00f7 {dec(fr[i])} \u00d7 {ws[i]}"),
              ("A1", f"for {r(med)} (or {r(med2)} from {n} \u00f7 2)")),
-          [f"Frequencies: {', '.join(dec(f) for f in fr)} (total {n})", f"Median at ({n} + 1) \u00f7 2 = {dec(pos)}th value, in {b[i]} to {b[i + 1]}", f"{b[i]} + {dec(pos - cum)}/{dec(fr[i])} \u00d7 {ws[i]} = {r(med)}"],
+          [f"Frequencies: {', '.join(dec(f) for f in fr)} (total {n})", f"Median at ({n} + 1) \u00f7 2 = {dec(pos)}th value, in {b[i]} to {b[i + 1]}", f"{b[i]} + {sh4(pos - cum)}/{dec(fr[i])} \u00d7 {ws[i]} = {r(med)}"],
           ["Using the heights as the frequencies", "Using the middle of the median class", "Taking the middle of the class widths, not the values"],
           figures=[{"type": "histogram", "bounds": b, "heights": [float(h) for h in fd]}], cw="Work out"))
     return out
@@ -141,15 +142,18 @@ def q16():
         ab_f = float(ab); bc_f = float(bc)
         assert 0 < 180 - A - B and A > 90
         bd = ab_f * math.sin(math.radians(A)) / math.sin(math.radians(B)); area = 0.5 * bd * bc_f * math.sin(math.radians(B))
+        hh = ab_f * math.sin(math.radians(A)); assert abs(0.5 * bc_f * hh - area) < 1e-9
         lo = math.floor(area * 10) / 10; r = f"{area:.1f}"; assert not r.endswith("0") and r != "56.0"
         out.append(sh("new lengths and angles",
           f"ABCD is a trapezium.\n\n[Diagram: AD is parallel to BC. AB = {dec(ab)} cm and BC = {dec(bc)} cm. Angle DAB = {A}\u00b0. The diagonal BD is drawn and angle ADB = {B}\u00b0. Not drawn accurately]\n\nCalculate the area of triangle BCD.\nGive your answer correct to 1 decimal place.\n\n(Total for Question 16 is 4 marks)", f"{r} cm\u00b2",
           ms(("P1", f"for BD/sin({A}) = {dec(ab)}/sin({B})"), ("P1", f"for complete process to find BD, eg (BD =) {dec(ab)}/sin({B}) \u00d7 sin({A}) (= {bd:.1f}...)", "Values may be rounded or truncated"),
              ("P1", f"for area = \u00bd \u00d7 [BD] \u00d7 {dec(bc)} \u00d7 sin({B})", "[BD] must be clearly identified. Angle DBC = angle ADB (alternate angles)"),
              ("A1", f"for answer in the range {lo:.1f} to {lo + 0.1:.1f}", "If an answer is given in the range in working and then rounded incorrectly award full marks"),
+             ("(P1", f"alternative: for the height of the trapezium, eg {dec(ab)} \u00d7 sin({A}) (= {hh:.2f}...), AB \u00d7 sin(DAB)", "Accept sin({0}) used as the sine of the acute angle".format(180 - A)),
+             ("(P1", f"alternative: for a complete method for the area of triangle BCD, eg \u00bd \u00d7 {dec(bc)} \u00d7 \"{hh:.2f}...\" (BC is the base and the height is the perpendicular distance between AD and BC)"),
              ("SCB2", f"for BD = {bd:.1f}... if no marks are awarded")),
           [f"BD = {dec(ab)} \u00d7 sin {A}\u00b0 \u00f7 sin {B}\u00b0 = {bd:.3f}", f"Angle DBC = {B}\u00b0 (alternate angles, AD parallel to BC)", f"Area = \u00bd \u00d7 {bd:.3f} \u00d7 {dec(bc)} \u00d7 sin {B}\u00b0 = {area:.2f}", f"{r} cm\u00b2"],
-          ["Using the angle at A in the area formula", "Not spotting that angle DBC equals angle ADB", "Using AB as if it were the height", "Rounding BD too early"],
+          ["Using the angle at A in the area formula, or using AB as if it were the height", "Not spotting that angle DBC equals angle ADB", "Rounding BD too early"],
           figures=[{"type": "trapezium", "parallel": ["AD", "BC"], "AB": ab_f, "BC": bc_f, "angle_DAB": A, "angle_ADB": B, "note": "Not drawn accurately"}]))
     return out
 U["Q16_U01"] = dict(type="trigonometry (sine rule then area)", method="Sine rule for BD, alternate angle, area = 1/2 ab sin C.", profile={"answer": "1 d.p."}, gen=q16, orig="56.0")
@@ -178,8 +182,8 @@ def q17c():
         g = lambda x: q / (x * x + p); x0f = float(x0); x1 = g(x0f); x2 = g(x1)
         lo = math.floor(x2 * 1e4) / 1e4; assert abs(x2 * 1e4 - round(x2 * 1e4)) > 0.02 and f"{x2:.4f}" != "1.4496" and x2 ** 2 < p
         out.append(sh("new cubic and start value", f"(c) Starting with x\u2080 = {dec(x0)}\nuse the iteration formula x\u2099\u208a\u2081 = {q}/(x\u2099\u00b2 + {p}) twice to find an estimate for the solution of x\u00b3 + {p}x {MINUS} {q} = 0\nGive your answer correct to 4 decimal places.\n\n(3)", f"{x2:.4f}",
-          ms(("M1", f"for x\u2081 = {q}/({dec(x0)}\u00b2 + {p}) (= {x1:.6f}...)"), ("M1", f"for x\u2082 = {q}/(\"{x1:.4f}...\"\u00b2 + {p}) (= {x2:.9f})"), ("A1", f"for answer in the range {lo:.4f} to {lo + 0.0001:.4f}", "If a correct value is given and then rounded or rounded incorrectly award full marks")),
-          [f"x\u2081 = {q}/({dec(x0)}\u00b2 + {p}) = {x1:.6f}", f"x\u2082 = {q}/({x1:.6f}\u00b2 + {p}) = {x2:.6f}", f"{x2:.4f}"], ["Rounding x\u2081 to 1 or 2 decimal places before using it", "Doing one iteration only", "Doing three iterations"]))
+          ms(("M1", f"for x\u2081 = {q}/({dec(x0)}\u00b2 + {p}) (= {x1:.5f}...)"), ("M1", f"for x\u2082 = {q}/(\"{x1:.4f}...\"\u00b2 + {p}) (= {x2:.5f}...)"), ("A1", f"for answer in the range {lo:.4f} to {lo + 0.0001:.4f}", "If a correct value is given and then rounded or rounded incorrectly award full marks")),
+          [f"x\u2081 = {q}/({dec(x0)}\u00b2 + {p}) = {x1:.5f}...", f"x\u2082 = {q}/({x1:.5f}...\u00b2 + {p}) = {x2:.5f}...", f"{x2:.4f}"], ["Rounding x\u2081 to 1 or 2 decimal places before using it", "Doing one iteration only", "Doing three iterations"]))
     return out
 U["Q17_U01"] = dict(type="numerical methods (change of sign)", method="Evaluate f(1), f(2); sign change.", profile={"answer": "show that"}, gen=q17a, orig="Shown")
 U["Q17_U02"] = dict(type="algebra (rearrange to iteration form)", method="Factorise x out, divide.", profile={"answer": "show that"}, gen=q17b, orig="Shown")

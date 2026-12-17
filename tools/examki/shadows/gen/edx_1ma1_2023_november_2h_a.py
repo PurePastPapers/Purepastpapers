@@ -135,7 +135,7 @@ def q07():
         assert 0.6 < fr < 0.9 and R != 65 and abs(t - round(t)) > 0.1
         lo = math.floor(t*10)/10
         out.append(sh("new dimensions and rate", f"A {thing} is in the shape of a cylinder. It is empty.\nThe cylinder has radius {r} cm and height {h} cm.\n\nWater flows into the {thing} at a rate of {dec(rt)} litres per minute.\n\nCalculate the number of minutes it will take to completely fill the {thing}.\nGive your answer correct to the nearest minute.\n\n.......... minutes\n\n(Total for Question 7 is 4 marks)", f"{R} minutes",
-          ms(("P1", f"for a full process to find the volume of the container, eg π × {r}² × {h} (= {V:.1f}…)", f"Accept {r*r*h}π"), ("P1", f"for a process to convert between cm³ and litres, eg \"{V:.1f}\" ÷ 1000 (= {L:.2f}…) or [volume] ÷ 1000 or {dec(rt)} × 1000 (= {rt*1000})", f"Accept {F(r*r*h, 1000)}π"), ("P1", f"for a process to find the time taken, eg [volume] ÷ {dec(rt)} or [volume] ÷ \"{rt*1000}\"", "[volume] can be any value they believe to be the volume that might have been incorrectly converted (or not at all)"), ("A1", f"answer in the range {lo} to {R}", "If an answer is given in the range in working and then rounded incorrectly award full marks")),
+          ms(("P1", f"for a full process to find the volume of the container, eg π × {r}² × {h} (= {V:.1f}…)", f"Accept {r*r*h}π"), ("P1", f"for a process to convert between cm³ and litres, eg \"{V:.1f}\" ÷ 1000 (= {L:.2f}…) or [volume] ÷ 1000 or {dec(rt)} × 1000 (= {rt*1000})", f"Accept ({fs(F(r*r*h, 1000))})π"), ("P1", f"for a process to find the time taken, eg [volume] ÷ {dec(rt)} or [volume] ÷ \"{rt*1000}\"", "[volume] can be any value they believe to be the volume that might have been incorrectly converted (or not at all)"), ("A1", f"answer in the range {lo} to {R}", "If an answer is given in the range in working and then rounded incorrectly award full marks")),
           [f"Volume = π × {r}² × {h} = {V:.1f} cm³", f"{V:.1f} cm³ = {L:.3f} litres", f"Time = {L:.3f} ÷ {dec(rt)} = {t:.2f}", f"{R} minutes"], ["Not converting between cm³ and litres", "Using the diameter as the radius or forgetting to square", "Rounding down instead of to the nearest minute"], cw="Calculate", figures=[{"type": "cylinder", "radius_cm": r, "height_cm": h}]))
     return out
 U["Q07_U01"] = dict(type="mensuration (volume of cylinder, rate of flow)", method="Volume in cm³, convert to litres, divide by rate.", profile={"givens": "integers, rate 2 d.p.", "answer": "integer minutes, rounded up"}, gen=q07, orig="65")
@@ -153,6 +153,12 @@ def q08():
 U["Q08_U01"] = dict(type="number (error interval, 2 s.f.)", method="Subtract and add half the place value; ≤ lower, < upper.", profile={"givens": "decimal to 2 s.f.", "answer": "interval with ≤ and <"}, gen=q08, orig="1.85 ≤ x < 1.95")
 
 # Q09 expand three brackets
+def cf(k):
+    return '' if k == 1 else str(k)
+
+def sq(v):
+    return f"{v}²" if v >= 0 else f"({v})²".replace('-', '−')
+
 def q09():
     out = []
     x = sp.symbols("x")
@@ -161,10 +167,10 @@ def q09():
         q1 = [1, a - b, -a*b]; assert cs[1] > 0 and cs[3] < 0 and all(cs) and cs != [1, 8, 1, -42]
         full = " + ".join(f"{k}" for k in ())  # unused
         ans = poly(cs)
-        t1 = f"x² + {c}x − {b}x − {b*c}"
+        t1 = f"x² + {cf(c)}x − {cf(b)}x − {b*c}"
         out.append(sh("new constants", f"Expand and simplify (x + {a})(x − {b})(x + {c})\n\n(Total for Question 9 is 3 marks)", ans,
-          ms(("M1", f"for a method to find the product of two linear expressions (3 out of 4 terms correct or 4 correct terms ignoring signs), eg x² − {b}x + {a}x − {a*b} or x² + {c}x − {b}x − {b*c} or x² + {a}x + {c}x + {a*c}", f"Note that eg {poly(q1)} is regarded as 3 correct terms"),
-              ("M1", f"for a complete method to obtain all terms, half of which are correct (ft their first product), eg x³ + {a - b}x² − {a*b}x + {c}x² + {c*(a - b)}x − {a*b*c}", "First product must be quadratic with at least 3 terms but need not be simplified or may be simplified incorrectly"), ("A1", "cao")),
+          ms(("M1", f"for a method to find the product of two linear expressions (3 out of 4 terms correct or 4 correct terms ignoring signs), eg x² − {cf(b)}x + {cf(a)}x − {a*b} or x² + {cf(c)}x − {cf(b)}x − {b*c} or x² + {cf(a)}x + {cf(c)}x + {a*c}", f"Note that eg {poly(q1)} is regarded as 3 correct terms"),
+              ("M1", f"for a complete method to obtain all terms, half of which are correct (ft their first product), eg x³ + {cf(a - b)}x² − {cf(a*b)}x + {cf(c)}x² + {cf(c*(a - b))}x − {a*b*c}", "First product must be quadratic with at least 3 terms but need not be simplified or may be simplified incorrectly"), ("A1", "cao")),
           [f"(x + {a})(x − {b}) = {poly(q1)}", f"Multiply by (x + {c}): {poly(q1)} times (x + {c})", ans], ["Sign error with the negative bracket", "Missing terms when multiplying a quadratic by a bracket"], cw="Expand and simplify"))
     return out
 U["Q09_U01"] = dict(type="algebra (expand three brackets)", method="Expand two brackets, then multiply by the third, collect.", profile={"givens": "integers", "answer": "cubic, negative constant"}, gen=q09, orig="x³ + 8x² + x − 42")
@@ -231,6 +237,6 @@ def q12():
         out.append(sh("new coordinates", f"A is the point with coordinates {f(A)}\nB is the point with coordinates {f(B)}\nC is the point with coordinates {f(C)}\n\nM is the midpoint of AB.\nN is the midpoint of BC.\n\nWork out the distance between M and N.\nGive your answer correct to 1 decimal place.\n\n..........\n\n(Total for Question 12 is 3 marks)", dec(r1, 1),
           ms(("P1", f"for a suitable start to the process, eg M = (({A[0]} + {B[0]})/2, ({A[1]} + {B[1]})/2) (= {f((int(M[0]), int(M[1])))}) or N = (({B[0]} + {C[0]})/2, ({B[1]} + {C[1]})/2) (= {f((int(N[0]), int(N[1])))})", "Condone missing brackets on coordinates. Ignore units throughout"),
               ("P1", f"(dep on P1) for a correct first step using Pythagoras, eg (\"{str(N[0]).replace('-', '−')}\" − \"{str(M[0]).replace('-', '−')}\")² + (\"{str(N[1]).replace('-', '−')}\" − \"{str(M[1]).replace('-', '−')}\")² (= {d2})"), ("A1", f"for answer in the range {dec(r1, 1)} to {dec(hi, 2)}", "If an answer is given in the range in working and then rounded incorrectly award full marks")),
-          [f"M = {f((int(M[0]), int(M[1])))}, N = {f((int(N[0]), int(N[1])))}", f"MN² = {dx}² + {dy}² = {d2}", f"MN = √{d2} = {v:.3f}, so {dec(r1, 1)}"], ["Stopping after finding the midpoints", "Averaging the wrong coordinates (using A and C)", "Finding the gradient or midpoint of MN instead of its length"], cw="Work out", figures=[{"type": "points", "A": list(A), "B": list(B), "C": list(C)}]))
+          [f"M = {f((int(M[0]), int(M[1])))}, N = {f((int(N[0]), int(N[1])))}", f"MN² = {sq(dx)} + {sq(dy)} = {d2}", f"MN = √{d2} = {v:.3f}, so {dec(r1, 1)}"], ["Stopping after finding the midpoints", "Averaging the wrong coordinates (using A and C)", "Finding the gradient or midpoint of MN instead of its length"], cw="Work out", figures=[{"type": "points", "A": list(A), "B": list(B), "C": list(C)}]))
     return out
 U["Q12_U01"] = dict(type="geometry (midpoints and distance)", method="Find both midpoints, Pythagoras, round.", profile={"givens": "integer coordinates with a negative", "answer": "1 d.p., rounding needed"}, gen=q12, orig="6.4")
