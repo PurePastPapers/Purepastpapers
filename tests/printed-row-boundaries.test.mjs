@@ -991,3 +991,35 @@ test('GCSE Maths keeps the whole elevation diagram and excludes the previous ans
   assert.ok(covers(s('2022_NOVEMBER_2H_Q02'), 6, .45, .57));
   assert.ok(s('2019_JUNE_2F_Q04')[0].bbox[1] > .314);
 });
+
+test('Further Maths keeps justification and follow-through notes in the correct part', () => {
+  for (const [id, num, page, y] of [
+    ['8FM0_2020_AUTUMN_01_Q02', 1, 9, .215],
+    ['8FM0_2025_JUNE_23_Q01', 2, 6, .6613],
+    ['9FM0_2019_JUNE_P4B_Q01', 2, 5, .6694],
+    ['9FM0_2020_AUTUMN_P3B_Q07', 2, 11, .8369],
+    ['9FM0_2021_AUTUMN_P4B_Q06', 1, 10, .7532],
+  ]) {
+    const rows = i => part('fmaths', 'EDX_' + id + '_U0' + i).part_scheme_regions.filter(r => r.page === page);
+    const atLine = (r, index) => Math.abs(r.bbox[index] - y) < .0003;
+    assert.ok(rows(num).some(r => atLine(r, 3)), id);
+    assert.ok(rows(num + 1).some(r => atLine(r, 1)), id);
+  }
+});
+
+test('The printed network covers both three-mark parts, with separate method notes', () => {
+  const qs = paper('fmaths', 'EDX_8FM0_2018_JUNE_27').filter(q => q.question_number === '3');
+  const [a,b,c] = qs.map(q => q.provenance.part_scheme_regions);
+  assert.deepEqual(qs.slice(0, 2).map(q => q.marks), [3, 3]);
+  assert.ok(covers(a, 9, .08, .4));
+  assert.deepEqual(a[0], b[0]);
+  assert.ok(a[1].page === 10 && b[1].bbox[1] > a[1].bbox[1]);
+  assert.ok(!covers(c, 9, .13, .29));
+});
+
+test('Later rows do not include a partial matrix or the first answer inside a header', () => {
+  const m = part('fmaths', 'EDX_9FM0_2019_JUNE_P4D_Q01_U02').part_scheme_regions;
+  assert.ok(m[0].bbox[3] < .1);
+  const eq = part('edxigfpm', 'EDX_4PM1_2025_JUNE_02_Q10_U01');
+  assert.ok(covers(eq.scheme_regions, 27, .16, .398));
+});

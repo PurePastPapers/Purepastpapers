@@ -202,7 +202,7 @@
   },
   "EDX_8MA0_2021_NOVEMBER_22_Q03_U02": {
     "source_sha256": "0ebc83d55e302524ab2705e97e06bb4aa2ce45c0401eb364808c88b755e5a63f",
-    "review": "The effect of representing each ball as a particle can be assessed without calculating the height.",
+    "review": "The effect of representing each ball as a particle can be assessed without calculating the height. End the answer on p7 at the printed rule before (d).",
     "context_regions": [
       {
         "page": 8,
@@ -227,7 +227,38 @@
           0.851
         ]
       }
-    ]
+    ],
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.088158,
+          0.958006,
+          0.115702
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.571292,
+          0.958006,
+          0.6314139
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.333811,
+          0.958006,
+          0.359324
+        ]
+      }
+    ],
+    "scheme_source_sha256": "11ea86ec86185f95b365f399d3d3e0b81945963528e56e71494658ae8aa7a109",
+    "marks": 1
   },
   "EDX_8MA0_2023_JUNE_01_Q03_U02": {
     "source_sha256": "da5bc48cd174e51df47132e18e2147b48129edec9921b737fdd71f5cf778c627",
@@ -735,7 +766,7 @@
   },
   "EDX_9MA0_2019_JUNE_31_Q02_U03": {
     "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
-    "review": "Part (c) uses the summary statistics printed immediately before it.",
+    "review": "Part (c) uses the summary statistics printed immediately before it. End the answer on p7 at the printed rule before (d).",
     "context_regions": [
       {
         "page": 6,
@@ -746,11 +777,42 @@
           0.5945
         ]
       }
-    ]
+    ],
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.088883
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.260181,
+          0.958006,
+          0.315294
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.604018,
+          0.958006,
+          0.6362837
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 1
   },
   "EDX_9MA0_2019_JUNE_31_Q02_U04": {
     "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
-    "review": "Part (d) is based on the printed distribution, which already supplies the standard deviation.",
+    "review": "Part (d) is based on the printed distribution, which already supplies the standard deviation. Include the complete (d) row on p7 from the printed rule.",
     "context_regions": [
       {
         "page": 6,
@@ -764,7 +826,38 @@
     ],
     "remove_dependencies": [
       "EDX_9MA0_2019_JUNE_31_Q02_U03"
-    ]
+    ],
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.088883
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.315294,
+          0.958006,
+          0.400848
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.6362837,
+          0.958006,
+          0.829985
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 3
   },
   "EDX_9MA0_2019_JUNE_31_Q02_U05": {
     "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
@@ -1134,7 +1227,7 @@
   },
   "EDX_8MA0_2024_JUNE_22_Q04_U02": {
     "source_sha256": "163a0e2731ff1b4c7b4de709ce483457af4e8fc2e9195ea2d877705158a06eba",
-    "review": "The detached-trailer scenario supplies the earlier result. Restore the numerator and both scored parts.",
+    "review": "The detached-trailer scenario supplies the earlier result. Restore the numerator and both scored parts. End the answer on p10 at the printed rule before (e).",
     "context_regions": [
       {
         "page": 8,
@@ -1165,11 +1258,60 @@
           0.80886
         ]
       }
-    ]
+    ],
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.071256,
+          0.958006,
+          0.139362
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.431587,
+          0.958006,
+          0.527392
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.527392,
+          0.958006,
+          0.7514966
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.041994,
+          0.380704,
+          0.958006,
+          0.440424
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.041994,
+          0.440424,
+          0.958006,
+          0.625644
+        ]
+      }
+    ],
+    "scheme_source_sha256": "9274cf4156ab4bcb495f8bb239bf6d0d780ececa2d4d6aec0a26665e90ad5b0b",
+    "marks": 4
   },
   "EDX_8MA0_2024_JUNE_22_Q04_U03": {
     "source_sha256": "163a0e2731ff1b4c7b4de709ce483457af4e8fc2e9195ea2d877705158a06eba",
-    "review": "Answer from the detached-trailer model and the final prompt without the first three tasks.",
+    "review": "Answer from the detached-trailer model and the final prompt without the first three tasks. Include the complete (e) row on p10 from the printed rule.",
     "context_regions": [
       {
         "page": 8,
@@ -1198,7 +1340,56 @@
           0.833036
         ]
       }
-    ]
+    ],
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.071256,
+          0.958006,
+          0.139362
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.7514966,
+          0.958006,
+          0.914994
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.041994,
+          0.625644,
+          0.958006,
+          0.943643
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.616902
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.902795
+        ]
+      }
+    ],
+    "scheme_source_sha256": "9274cf4156ab4bcb495f8bb239bf6d0d780ececa2d4d6aec0a26665e90ad5b0b",
+    "marks": 2
   },
   "EDX_9MA0_2018_JUNE_03_Q05_U03": {
     "source_sha256": "c6764b4d8a9f0d04e6011df429eeefc2962fc75872dba523462aecf432549046",
@@ -2138,7 +2329,7 @@
   },
   "EDX_8MA0_2023_JUNE_21_Q05_U02": {
     "source_sha256": "dd9ef11076077b2130b1d28bfd5626dda013c3039863135886e5163ab6d309dc",
-    "review": "Pearson mark scheme page 11 contains only the publisher footer. Keep all preceding rubric regions unchanged.",
+    "review": "Pearson mark scheme page 11 contains only the publisher footer. Keep all preceding rubric regions unchanged. Include the complete (b) row on p10 from the printed rule.",
     "scheme_source_sha256": "c3f759845496e4e624bd3f7cf86299998e5968ee70d86e5a35db6740be63adb4",
     "scheme_regions": [
       {
@@ -2154,12 +2345,13 @@
         "page": 10,
         "bbox": [
           0.041994,
-          0.815364,
+          0.7677689,
           0.958006,
           0.894242
         ]
       }
-    ]
+    ],
+    "marks": 3
   },
   "EDX_8MA0_2023_JUNE_22_Q04_U03": {
     "source_sha256": "92aec1ab841456e203c2309fe74c220ef26bb16afd54a5f513cca22253454c21",
@@ -4138,5 +4330,961 @@
     ],
     "marks": 4,
     "review": "Pearson prints the calculator restriction for both parts beneath (b)."
+  },
+  "EDX_8MA0_2019_JUNE_21_Q01_U01": {
+    "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
+    "scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.041994,
+          0.080378,
+          0.958006,
+          0.210818
+        ]
+      },
+      {
+        "page": 4,
+        "bbox": [
+          0.041994,
+          0.359086,
+          0.958006,
+          0.5112125
+        ]
+      }
+    ],
+    "scheme_source_sha256": "48f5ea55eb3dc3b03a0c11816493aaa38cafad1c062c97803892848f7f46cd2c",
+    "marks": 3,
+    "review": "End the answer on p4 at the printed rule before (b)."
+  },
+  "EDX_8MA0_2019_JUNE_21_Q01_U02": {
+    "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
+    "scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.041994,
+          0.080378,
+          0.958006,
+          0.112567
+        ]
+      },
+      {
+        "page": 4,
+        "bbox": [
+          0.041994,
+          0.210818,
+          0.958006,
+          0.257283
+        ]
+      },
+      {
+        "page": 4,
+        "bbox": [
+          0.041994,
+          0.5112125,
+          0.958006,
+          0.64403
+        ]
+      }
+    ],
+    "scheme_source_sha256": "48f5ea55eb3dc3b03a0c11816493aaa38cafad1c062c97803892848f7f46cd2c",
+    "marks": 1,
+    "review": "Include the complete (b) row on p4 from the printed rule."
+  },
+  "EDX_8MA0_2019_JUNE_21_Q04_U01": {
+    "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.158889
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.474394,
+          0.958006,
+          0.5085994
+        ]
+      }
+    ],
+    "scheme_source_sha256": "48f5ea55eb3dc3b03a0c11816493aaa38cafad1c062c97803892848f7f46cd2c",
+    "marks": 1,
+    "review": "End the answer on p7 at the printed rule before (b)."
+  },
+  "EDX_8MA0_2019_JUNE_21_Q04_U02": {
+    "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.096175
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.158889,
+          0.958006,
+          0.242318
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.5085994,
+          0.958006,
+          0.59103
+        ]
+      }
+    ],
+    "scheme_source_sha256": "48f5ea55eb3dc3b03a0c11816493aaa38cafad1c062c97803892848f7f46cd2c",
+    "marks": 2,
+    "review": "Include the complete (b) row on p7 from the printed rule. End the answer on p7 at the printed rule before (c)."
+  },
+  "EDX_8MA0_2019_JUNE_21_Q04_U03": {
+    "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.096175
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.242318,
+          0.958006,
+          0.312158
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.59103,
+          0.958006,
+          0.674532
+        ]
+      }
+    ],
+    "scheme_source_sha256": "48f5ea55eb3dc3b03a0c11816493aaa38cafad1c062c97803892848f7f46cd2c",
+    "marks": 2,
+    "review": "Include the complete (c) row on p7 from the printed rule."
+  },
+  "EDX_8MA0_2021_NOVEMBER_22_Q03_U03": {
+    "source_sha256": "0ebc83d55e302524ab2705e97e06bb4aa2ce45c0401eb364808c88b755e5a63f",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.088158,
+          0.958006,
+          0.115702
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.6314139,
+          0.958006,
+          0.77586
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.359324,
+          0.958006,
+          0.403708
+        ]
+      }
+    ],
+    "scheme_source_sha256": "11ea86ec86185f95b365f399d3d3e0b81945963528e56e71494658ae8aa7a109",
+    "marks": 1,
+    "review": "Include the complete (d) row on p7 from the printed rule."
+  },
+  "EDX_8MA0_2022_JUNE_22_Q01_U01": {
+    "source_sha256": "d9acd41f74497fc099e093642b253cf7a2644671b51a8513efc7decd7d3650aa",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.071639,
+          0.958006,
+          0.29857
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.29857,
+          0.958006,
+          0.8484179
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.245905,
+          0.958006,
+          0.374088
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.374088,
+          0.958006,
+          0.437894
+        ]
+      }
+    ],
+    "scheme_source_sha256": "e2b1cff811bfe8375921b5d27ae0301d9ad2c33c3f0a81191e7165f9cdf409ac",
+    "marks": 5,
+    "review": "End the answer on p7 at the printed rule before (c)."
+  },
+  "EDX_8MA0_2022_JUNE_22_Q01_U02": {
+    "source_sha256": "d9acd41f74497fc099e093642b253cf7a2644671b51a8513efc7decd7d3650aa",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.071639,
+          0.958006,
+          0.099359
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.8484179,
+          0.958006,
+          0.942574
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.0988217
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.437894,
+          0.958006,
+          0.482245
+        ]
+      }
+    ],
+    "scheme_source_sha256": "e2b1cff811bfe8375921b5d27ae0301d9ad2c33c3f0a81191e7165f9cdf409ac",
+    "marks": 1,
+    "review": "Include the complete (c) row on p7 from the printed rule. End the answer on p8 at the printed rule before (d)."
+  },
+  "EDX_8MA0_2022_JUNE_22_Q01_U03": {
+    "source_sha256": "d9acd41f74497fc099e093642b253cf7a2644671b51a8513efc7decd7d3650aa",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.071639,
+          0.958006,
+          0.099359
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.0988217,
+          0.958006,
+          0.245905
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.482245,
+          0.958006,
+          0.513944
+        ]
+      }
+    ],
+    "scheme_source_sha256": "e2b1cff811bfe8375921b5d27ae0301d9ad2c33c3f0a81191e7165f9cdf409ac",
+    "marks": 1,
+    "review": "Include the complete (d) row on p8 from the printed rule."
+  },
+  "EDX_8MA0_2023_JUNE_21_Q02_U03": {
+    "source_sha256": "dd9ef11076077b2130b1d28bfd5626dda013c3039863135886e5163ab6d309dc",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.04731,
+          0.958006,
+          0.06622
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.187514,
+          0.958006,
+          0.260775
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.474857,
+          0.958006,
+          0.5074116
+        ]
+      }
+    ],
+    "scheme_source_sha256": "c3f759845496e4e624bd3f7cf86299998e5968ee70d86e5a35db6740be63adb4",
+    "marks": 1,
+    "review": "End the answer on p7 at the printed rule before (d)."
+  },
+  "EDX_8MA0_2023_JUNE_21_Q02_U04": {
+    "source_sha256": "dd9ef11076077b2130b1d28bfd5626dda013c3039863135886e5163ab6d309dc",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.04731,
+          0.958006,
+          0.06622
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.260775,
+          0.958006,
+          0.386251
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.041994,
+          0.5074116,
+          0.958006,
+          0.611032
+        ]
+      }
+    ],
+    "scheme_source_sha256": "c3f759845496e4e624bd3f7cf86299998e5968ee70d86e5a35db6740be63adb4",
+    "marks": 1,
+    "review": "Include the complete (d) row on p7 from the printed rule."
+  },
+  "EDX_8MA0_2023_JUNE_21_Q05_U01": {
+    "source_sha256": "dd9ef11076077b2130b1d28bfd5626dda013c3039863135886e5163ab6d309dc",
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.068691,
+          0.958006,
+          0.336365
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.634635,
+          0.958006,
+          0.7677689
+        ]
+      }
+    ],
+    "scheme_source_sha256": "c3f759845496e4e624bd3f7cf86299998e5968ee70d86e5a35db6740be63adb4",
+    "marks": 5,
+    "review": "End the answer on p10 at the printed rule before (b)."
+  },
+  "EDX_9MA0_2019_JUNE_31_Q01_U01": {
+    "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
+    "scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.073394,
+          0.958006,
+          0.187559
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.187559,
+          0.958006,
+          0.28864
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.28864,
+          0.958006,
+          0.377901
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.593004,
+          0.958006,
+          0.67553
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.67553,
+          0.958006,
+          0.740952
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.740952,
+          0.958006,
+          0.793187
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 6,
+    "review": "End the answer on p6 at the printed rule before (d)."
+  },
+  "EDX_9MA0_2019_JUNE_31_Q01_U02": {
+    "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
+    "scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.073394,
+          0.958006,
+          0.105582
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.377901,
+          0.958006,
+          0.593004
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.793187,
+          0.958006,
+          0.879395
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 2,
+    "review": "Include the complete (d) row on p6 from the printed rule."
+  },
+  "EDX_9MA0_2019_JUNE_31_Q04_U02": {
+    "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
+    "scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.088883
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.15067,
+          0.958006,
+          0.214096
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.214096,
+          0.958006,
+          0.277523
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.277523,
+          0.958006,
+          0.348397
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.652605,
+          0.958006,
+          0.693346
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.693346,
+          0.958006,
+          0.74651
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.74651,
+          0.958006,
+          0.795325
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 5,
+    "review": "End the answer on p9 at the printed rule before (d)–(e)."
+  },
+  "EDX_9MA0_2019_JUNE_31_Q04_U03": {
+    "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
+    "scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.088883
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.348397,
+          0.958006,
+          0.406692
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.406692,
+          0.958006,
+          0.626793
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.041994,
+          0.795325,
+          0.958006,
+          0.898062
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 3,
+    "review": "Include the complete (d)–(e) row on p9 from the printed rule."
+  },
+  "EDX_9MA0_2019_JUNE_31_Q05_U01": {
+    "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.243505
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.59542,
+          0.958006,
+          0.6521997
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 5,
+    "review": "End the answer on p10 at the printed rule before (b)."
+  },
+  "EDX_9MA0_2019_JUNE_31_Q05_U02": {
+    "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.079761
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.243505,
+          0.958006,
+          0.349869
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.6521997,
+          0.958006,
+          0.813186
+        ]
+      }
+    ],
+    "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
+    "marks": 3,
+    "review": "Include the complete (b) row on p10 from the printed rule."
+  },
+  "EDX_9MA0_2019_JUNE_32_Q04_U01": {
+    "source_sha256": "c802bf701889f98b22b9bcf5c343579a4dd1f71093a668e99381cbb171bef738",
+    "scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.041994,
+          0.071114,
+          0.958006,
+          0.1687809
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.096175,
+          0.958006,
+          0.334809
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2400176244ab15340f616119c3852d442fcc33586cda5061262c7df3ce8a9c0d",
+    "marks": 1,
+    "review": "End the answer on p11 at the printed rule before (b)."
+  },
+  "EDX_9MA0_2019_JUNE_32_Q04_U02": {
+    "source_sha256": "c802bf701889f98b22b9bcf5c343579a4dd1f71093a668e99381cbb171bef738",
+    "scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.041994,
+          0.071114,
+          0.958006,
+          0.101164
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.041994,
+          0.1687809,
+          0.958006,
+          0.88903
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.617044
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.334809,
+          0.958006,
+          0.946665
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.470555
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2400176244ab15340f616119c3852d442fcc33586cda5061262c7df3ce8a9c0d",
+    "marks": 9,
+    "review": "Include the complete (b) row on p11 from the printed rule."
+  },
+  "EDX_9MA0_2021_NOVEMBER_32_Q04_U01": {
+    "source_sha256": "87b140b6176875d12b65333b123ba5e027c30f2d5580c3f585a21116630ab702",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.072902,
+          0.958006,
+          0.308153
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.308409,
+          0.958006,
+          0.4905454
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.653036,
+          0.958006,
+          0.798845
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.798845,
+          0.958006,
+          0.934963
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.069227
+        ]
+      }
+    ],
+    "scheme_source_sha256": "bc18f610a160b6fd01e8a9054f22c54701559508ba225032359ee1d9617d278d",
+    "marks": 9,
+    "review": "End the answer on p13 at the printed rule before (c)."
+  },
+  "EDX_9MA0_2021_NOVEMBER_32_Q04_U02": {
+    "source_sha256": "87b140b6176875d12b65333b123ba5e027c30f2d5580c3f585a21116630ab702",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.072902,
+          0.958006,
+          0.132098
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.4905454,
+          0.958006,
+          0.653036
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.069227,
+          0.958006,
+          0.098033
+        ]
+      }
+    ],
+    "scheme_source_sha256": "bc18f610a160b6fd01e8a9054f22c54701559508ba225032359ee1d9617d278d",
+    "marks": 1,
+    "review": "Include the complete (c) row on p13 from the printed rule."
+  },
+  "EDX_9MA0_2024_JUNE_01_Q15_U01": {
+    "source_sha256": "1a6174d2e49bd0d854fb92f88467b557247f2fb03146c04659c2793611c79c1d",
+    "scheme_regions": [
+      {
+        "page": 35,
+        "bbox": [
+          0.041994,
+          0.050913,
+          0.958006,
+          0.2064
+        ]
+      },
+      {
+        "page": 35,
+        "bbox": [
+          0.041994,
+          0.2064,
+          0.958006,
+          0.957843
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0c28beb01c73e3234ebb0b72fc498dc8bf7ba52a73d36aba8f6089da5dfbb1a2",
+    "marks": 2,
+    "review": "The solution ends on p35. The following page opens with the next part."
+  },
+  "EDX_9MA0_2025_JUNE_02_Q12_U02": {
+    "source_sha256": "93930e659304a9b24051ec6a699f71b3df63c2fb4520f3899f555b3a80b89387",
+    "scheme_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041994,
+          0.043113,
+          0.958006,
+          0.065251
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.041994,
+          0.133428,
+          0.958006,
+          0.1996627
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.041994,
+          0.527798,
+          0.958006,
+          0.71973
+        ]
+      }
+    ],
+    "scheme_source_sha256": "50a880ece4ada1fd73010f55c94bdc34977161ae6306435bcb7ad5c9f38c5362",
+    "marks": 2,
+    "review": "End the answer on p30 at the printed rule before (c)."
+  },
+  "EDX_9MA0_2025_JUNE_02_Q12_U03": {
+    "source_sha256": "93930e659304a9b24051ec6a699f71b3df63c2fb4520f3899f555b3a80b89387",
+    "scheme_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041994,
+          0.043113,
+          0.958006,
+          0.065251
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.041994,
+          0.1996627,
+          0.958006,
+          0.379723
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.041994,
+          0.71973,
+          0.958006,
+          0.963714
+        ]
+      },
+      {
+        "page": 31,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.829319
+        ]
+      }
+    ],
+    "scheme_source_sha256": "50a880ece4ada1fd73010f55c94bdc34977161ae6306435bcb7ad5c9f38c5362",
+    "marks": 4,
+    "review": "Include the complete (c) row on p30 from the printed rule."
   }
 }
