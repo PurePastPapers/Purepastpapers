@@ -45,6 +45,20 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             raise ValueError(f'{uid}: source changed')
         if q['marks'] != spec['marks']:
             raise ValueError(f'{uid}: tariff changed')
+        if spec.get('figure_link'):
+            # Keep the publisher's own linked page. A rendered crop of a PDF
+            # hyperlink loses its target, especially when it is a text label.
+            item = spec['figure_link']
+            page = item['page']
+            if not 1 <= page <= len(qp) or not any(
+                (link.get('uri') or '').startswith('https://') for link in qp[page - 1].get_links()
+            ):
+                raise ValueError(f'{uid}: missing publisher link')
+            pdf = pv['question_source_url'].split('#')[0]
+            link = {'kind': 'question_pdf', 'label': item['label'], 'url': f'{pdf}#page={page}'}
+            links = q['context'].setdefault('official_resources', [])
+            if link not in links:
+                links.append(link)
         if spec.get('booklet'):
             # In Drama each play has a separate extract within the same PDF.
             tag = spec['booklet']

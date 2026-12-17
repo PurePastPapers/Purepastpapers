@@ -561,3 +561,22 @@ test('GCSE Media provides the printed advertisement or cover without a scored pr
   assert.ok(sample.at(-2).provenance.scheme_regions.at(-1).bbox[3] <
     sample.at(-1).provenance.scheme_regions[0].bbox[1]);
 });
+
+test('A-level Media includes Figure 1 where available and opens the official link page for other editions', () => {
+  for (const [sitting, numbers] of [['2020_NOVEMBER_01',['1','2']], ['2021_NOVEMBER_01',['2']], ['2021_NOVEMBER_02',['1']]]) {
+    const units = paper('aqaalmedia', 'AQA_7572_' + sitting);
+    for (const number of numbers) {
+      const q = units.find(item => item.question_number === number);
+      assert.ok(q.context.figures?.[0].official_url.endsWith('#page=2'), q.question_id);
+      assert.equal(q.provenance.context_regions[0].page, 2);
+      assert.ok(!q.depends_on_question_ids?.length);
+    }
+  }
+  for (const sitting of ['2024_JUNE_01','2025_JUNE_01','SAMPLE_01']) {
+    const q = paper('aqaalmedia', 'AQA_7572_' + sitting).find(item => item.question_number === '2');
+    const link = q.context.official_resources.find(r => r.label.includes('Figure 1'));
+    assert.ok(link?.url.endsWith('#page=2'), q.question_id);
+    assert.ok(q.context.full_question_pdf_url.endsWith('#page=4'));
+    assert.equal(q.include_in_custom_pool, true);
+  }
+});
