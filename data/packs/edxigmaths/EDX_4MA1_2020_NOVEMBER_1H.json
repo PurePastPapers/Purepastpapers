@@ -2468,7 +2468,8 @@
       "scheme_question_number": "16(a)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_1H/Q16_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_1H/Q16_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_1H/Q16_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_1H/Q16_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2495,7 +2496,7 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.429368,
+              0.425816,
               0.958003,
               0.602969
             ]
@@ -2518,11 +2519,35 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Information printed before this part"
+        ],
         "part_scheme_check": "joint_tariff_whole_question",
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "6d6579935f71a1223c2f789c32062921bb2747da3f855275bfa53dded0991327"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "6d6579935f71a1223c2f789c32062921bb2747da3f855275bfa53dded0991327",
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.425816
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.425816
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },

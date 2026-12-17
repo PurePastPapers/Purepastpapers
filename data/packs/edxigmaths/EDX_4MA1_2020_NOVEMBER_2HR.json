@@ -2250,7 +2250,8 @@
       "scheme_question_number": "16(a)(i)(a)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2277,7 +2278,7 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.445852,
+              0.442136,
               0.958003,
               0.605487
             ]
@@ -2320,7 +2321,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.442136
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.442136
+            ]
+          }
+        ],
+        "part_display_review": "Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "aa4670fb7d2e6a196becde9a60fb0f459fb9550bdf5e6630f3fff37fb92b6b30"
       },
       "part_label": "(a)(i) + (a)(ii)"
     },
@@ -2367,7 +2396,8 @@
       "scheme_question_number": "16(b)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2HR/Q16_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2426,7 +2456,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.442136
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.442136
+            ]
+          }
+        ],
+        "part_display_review": "Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "aa4670fb7d2e6a196becde9a60fb0f459fb9550bdf5e6630f3fff37fb92b6b30"
       },
       "part_label": "(b)"
     },

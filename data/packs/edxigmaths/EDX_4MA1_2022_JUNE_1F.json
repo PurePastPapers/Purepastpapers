@@ -2416,7 +2416,8 @@
       "scheme_question_number": "6(a)(i)(a)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2443,7 +2444,7 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.784919,
+              0.781157,
               0.958003,
               0.941229
             ]
@@ -2487,7 +2488,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.591,
+              0.958,
+              0.781157
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.591,
+              0.958,
+              0.781157
+            ]
+          }
+        ],
+        "part_display_review": "Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "232da790d41e93538b4b04dd21fd1ffbd3b01c4ec7d7489c0fc5873b6687a319"
       },
       "part_label": "(a)(i) + (a)(ii)"
     },
@@ -2538,7 +2567,8 @@
       "scheme_question_number": "6(b)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JUNE_1F/Q06_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2599,7 +2629,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.04,
+              0.092,
+              0.96,
+              0.426
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.04,
+              0.092,
+              0.96,
+              0.426
+            ]
+          }
+        ],
+        "part_display_review": "Give the new angle diagram and all three conditions on page 7.",
+        "part_display_review_source": "232da790d41e93538b4b04dd21fd1ffbd3b01c4ec7d7489c0fc5873b6687a319"
       },
       "part_label": "(b)"
     },

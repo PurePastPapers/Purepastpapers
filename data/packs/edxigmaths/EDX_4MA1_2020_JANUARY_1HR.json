@@ -735,7 +735,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "4",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q04_full.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q04_full.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q04_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -762,7 +763,7 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.154779,
+              0.151335,
               0.958003,
               0.4227
             ]
@@ -784,10 +785,34 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Information printed before this part"
+        ],
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2",
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.151335
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.151335
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },
@@ -3062,7 +3087,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "18",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q18_full.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q18_full.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q18_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3089,9 +3115,9 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.364893,
+              0.361276,
               0.958003,
-              0.753989
+              0.749
             ]
           }
         ],
@@ -3111,7 +3137,35 @@
         "prerequisite_statements": [],
         "context_basis": "grouped_dependency",
         "qualification_code": "4MA1",
-        "part_display": "refined"
+        "part_display": "refined",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.361276
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.361276
+            ]
+          }
+        ],
+        "part_display_review": "Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response. End at the allocation above the new condition.",
+        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2"
       },
       "part_label": "(a)(i) + (a)(ii)"
     },
@@ -3157,7 +3211,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "18",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q18_full.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q18_full.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q18_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3204,7 +3259,53 @@
         "prerequisite_statements": [],
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
-        "part_display": "refined"
+        "part_display": "refined",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.361276
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.04,
+              0.749,
+              0.96,
+              0.78
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.361276
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.04,
+              0.749,
+              0.96,
+              0.78
+            ]
+          }
+        ],
+        "part_display_review": "Show the original graph and the condition that the equation has precisely two solutions.",
+        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2"
       },
       "part_label": "(b)"
     },
@@ -3640,7 +3741,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "22",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q22_full.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q22_full.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_JANUARY_1HR/Q22_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3689,10 +3791,34 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Information printed before this part"
+        ],
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. The initial cosine graph supplies the axes and scale used for both parts of this task.",
+        "part_display_review_source": "17b4e2dafad540b38daa165818dc57d4163349d2e0e9ed7708ec9f10ccfe0aa2",
+        "context_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.04,
+              0.054,
+              0.96,
+              0.545
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 23,
+            "bbox": [
+              0.04,
+              0.054,
+              0.96,
+              0.545
+            ]
+          }
+        ]
       },
       "part_label": "(b)(i)–(ii)"
     },

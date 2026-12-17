@@ -1894,7 +1894,8 @@
       "scheme_question_number": "6(a)(b)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1921,7 +1922,7 @@
             "page": 7,
             "bbox": [
               0.041997,
-              0.128685,
+              0.126113,
               0.958003,
               0.287149
             ]
@@ -1964,7 +1965,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "part_display_review": "Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "0f6a559b275b324c2892be96e788a1b549874b146bf57c07226325b5429e732b"
       },
       "part_label": "(a) + (b)"
     },
@@ -2011,7 +2040,8 @@
       "scheme_question_number": "6(c)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q06_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2070,7 +2100,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Information printed before this part"
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.126113
+            ]
+          }
+        ],
+        "part_display_review": "Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "0f6a559b275b324c2892be96e788a1b549874b146bf57c07226325b5429e732b"
       },
       "part_label": "(c)"
     },
@@ -2166,8 +2224,16 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "Ada says, “96 is a number in the sequence”",
         "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.126113
+            ]
+          },
           {
             "page": 7,
             "bbox": [
@@ -2179,7 +2245,7 @@
           }
         ],
         "context_reasons": [
-          "text printed just before this part"
+          "Information printed before this part"
         ],
         "part_scheme_regions": [
           {
@@ -2192,7 +2258,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.126113
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.041997,
+              0.416266,
+              0.958003,
+              0.457844
+            ]
+          }
+        ],
+        "part_display_review": "Give the original sequence together with the assertion about membership.",
+        "part_display_review_source": "0f6a559b275b324c2892be96e788a1b549874b146bf57c07226325b5429e732b"
       },
       "part_label": "(d)"
     },
@@ -2783,7 +2872,8 @@
       "scheme_question_number": "9(a)(ii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q09_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2020_NOVEMBER_2F/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2810,7 +2900,7 @@
             "page": 10,
             "bbox": [
               0.041997,
-              0.447713,
+              0.440653,
               0.958003,
               0.615443
             ]
@@ -2833,11 +2923,35 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Information printed before this part"
+        ],
         "part_scheme_check": "joint_tariff_whole_question",
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "0f6a559b275b324c2892be96e788a1b549874b146bf57c07226325b5429e732b"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "0f6a559b275b324c2892be96e788a1b549874b146bf57c07226325b5429e732b",
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.440653
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.440653
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },

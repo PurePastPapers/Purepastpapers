@@ -123,7 +123,8 @@
       "scheme_question_number": "1(a)(iii)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_full.webp",
-        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_scheme.webp"
+        "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_scheme.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1FR/Q01_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -150,7 +151,7 @@
             "page": 3,
             "bbox": [
               0.041997,
-              0.231147,
+              0.225519,
               0.958003,
               0.461231
             ]
@@ -173,11 +174,35 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Information printed before this part"
+        ],
         "part_scheme_check": "joint_tariff_whole_question",
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "ae8708e95b7e627ac22d4f962faea596a4f0f5bb24b20f54a2a4f713a3cf2d3c"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "ae8708e95b7e627ac22d4f962faea596a4f0f5bb24b20f54a2a4f713a3cf2d3c",
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.16,
+              0.958,
+              0.225519
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 3,
+            "bbox": [
+              0.042,
+              0.16,
+              0.958,
+              0.225519
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(iii)"
     },

@@ -278,3 +278,20 @@ test('Further Maths labels include every item sharing the print allocation', () 
     }
   }
 });
+
+const internationalPart = (paper, ref) => load('packs/edxigmaths/EDX_4MA1_' + paper + '.json')
+  .questions.find(q => q.question_id.endsWith('_' + ref));
+
+test('Scored subparts retain their printed Venn diagram, list, data table or common geometry', () => {
+  for (const [paper,ref,page,top,end] of [
+    ['2018_JUNE_1F','Q17_U01',18,.079,.32],
+    ['2018_JUNE_1H','Q13_U02',16,.079,.37],
+    ['2022_JANUARY_1FR','Q01_U01',3,.17,.22],
+    ['2023_JUNE_1HR','Q14_U01',14,.079,.35],
+    ['2024_NOVEMBER_2H','Q16_U03',17,.079,.34],
+  ]) {
+    const part = internationalPart(paper,ref);
+    assert.ok(part.context.stem_image_url, part.question_id);
+    assert.ok(part.provenance.context_regions.some(r => r.page === page && r.bbox[1] < top && r.bbox[3] > end), part.question_id);
+  }
+});

@@ -3591,7 +3591,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "20",
       "context": {
-        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1HR/Q20_full.webp"
+        "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1HR/Q20_full.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2022_JANUARY_1HR/Q20_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3618,7 +3619,7 @@
             "page": 24,
             "bbox": [
               0.041997,
-              0.123924,
+              0.123145,
               0.958003,
               0.328118
             ]
@@ -3640,10 +3641,34 @@
         "context_basis": "independent",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_reasons": [],
+        "context_reasons": [
+          "Information printed before this part"
+        ],
         "question_region_box": "CropBox",
-        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one.",
-        "part_display_review_source": "f64759e4e93cb6c5bf199516ac4fee733d5b27dc9d626b30007aa38c5bdb9364"
+        "part_display_review": "Move the first scored Roman numeral out of the unscored introduction and into the task it shares with the next one. Retain the complete printed introduction above the first scored line. Keep the setup separate from the scored response.",
+        "part_display_review_source": "f64759e4e93cb6c5bf199516ac4fee733d5b27dc9d626b30007aa38c5bdb9364",
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.123145
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.123145
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },
