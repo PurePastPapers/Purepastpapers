@@ -165,6 +165,11 @@ def component(root, code, row, paper, leaves):
             if label!=parent:
                 record.update(part_label=label,parent_question_id=f'{pid}_Q{parent}')
             records.append(record)
+        if code == '8582':
+            # In PE, an unscored parent can introduce a diagram or data
+            # shared by several subparts. It is not the previous answer.
+            from tools.boards.common import table_rows
+            table_rows.apply('8582', pid, records, crops, qdoc, mdoc)
     total = sum(q['marks'] for q in records)
     paper.update(resources_only=False,question_ids=[q['question_id'] for q in records])
     if total != row['marks']:

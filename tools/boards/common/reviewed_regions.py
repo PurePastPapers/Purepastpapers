@@ -178,7 +178,7 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
                 for link in context.get('official_resources', []):
                     if link.get('kind') == 'question_pdf' and link.get('url') == old:
                         link['url'] = new
-            if role == 's' and pid.startswith('EDX_1') and '#page=' in pv.get('scheme_source_url', ''):
+            if role == 's' and pid.startswith(('EDX_1', 'AQA_8582_')) and '#page=' in pv.get('scheme_source_url', ''):
                 pdf = pv['scheme_source_url'].split('#')[0]
                 pv['scheme_source_url'] = pdf + '#page=' + str(areas[0]['page'])
             name = url[len(prefix):]

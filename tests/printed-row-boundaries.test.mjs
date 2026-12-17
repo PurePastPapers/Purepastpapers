@@ -1319,3 +1319,19 @@ test('AQA equations, direction and calculated answer formats stay below their ow
   const scale = part('aqasynergy', 'AQA_8465_2025_JUNE_3F_Q10_1');
   assert.ok(covers(scale.source_regions, 44, .486, .505));
 });
+
+test('PE shared introductions follow the printed parent and worked graphs remain visible', () => {
+  const get = ref => part('aqagcsepe', 'AQA_8582_' + ref);
+  const ms = ref => get(ref).scheme_regions;
+  assert.equal(ms('2022_JUNE_01_Q06_2').at(-1).page, 5);
+  assert.ok(covers(ms('2022_JUNE_01_Q07_2'), 6, .15, .44));
+  assert.ok(ms('2022_JUNE_01_Q12_2').at(-1).bbox[3] < .48);
+  assert.ok(covers(ms('2022_JUNE_01_Q13_3'), 14, .52, .86));
+  assert.match(get('2022_JUNE_01_Q13_3').scheme_source_url, /#page=14$/);
+  const race = ms('2023_JUNE_01_Q10_1');
+  assert.ok(covers(race, 8, .13, .43) && covers(race, 9, .35, .885));
+  assert.ok(covers(ms('2022_JUNE_02_Q13_1'), 16, .58, .936));
+  assert.ok(covers(ms('2025_JUNE_01_Q24_1'), 22, .13, .75));
+  assert.ok(covers(ms('2025_JUNE_02_Q06'), 5, .37, .59));
+  assert.ok(covers(get('2024_JUNE_02_Q09_2').source_regions, 7, .431, .74));
+});
