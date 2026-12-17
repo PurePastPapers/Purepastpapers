@@ -31,6 +31,7 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
     by_id = {q['question_id']: q for q in questions}
     prefix = 'assets/' + paper['bank'] + '/' + pid + '/'
     published = None
+    restored_intros = set()
     if paper.get('missing_audio'):
         for q in questions:
             if source_hashes(q) != (paper['qp'], paper['ms']):
@@ -45,6 +46,31 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             raise ValueError(f'{uid}: source changed')
         if q['marks'] != spec['marks']:
             raise ValueError(f'{uid}: tariff changed')
+        if 'intro' in spec:
+            # Some OCR introductions contain a drawing between two printed
+            # lines. Keep the original shared image and its position in the
+            # question, including when it is the second of several intros.
+            intro = spec['intro']
+            name, areas = intro['name'], intro['areas']
+            url = prefix + name
+            if not any(item['image_url'] == url for item in q['context']['intros']):
+                raise ValueError(f'{uid}: shared introduction changed')
+            if name not in restored_intros:
+                for other in questions:
+                    if any(item['image_url'] == url for item in other['context'].get('intros', [])):
+                        other_key = other['question_id'][len(pid)+1:]
+                        if paper['units'].get(other_key, {}).get('intro') != intro:
+                            raise ValueError(f'{uid}: unreviewed user of {name}')
+                for region in areas:
+                    x, y, right, bottom = region['bbox']
+                    if not (1 <= region['page'] <= len(qp) and 0 <= x < right <= 1 and 0 <= y < bottom <= 1):
+                        raise ValueError(f'{uid}: invalid printed introduction')
+                assets[name] = render(qp, areas)
+                restored_intros.add(name)
+            evidence = pv.setdefault('context_evidence', [])
+            evidence[:] = [item for item in evidence if item['image_url'] != url]
+            evidence.append({'image_url': url, 'document': 'question_paper',
+                             'sha256': paper['qp'], 'regions': deepcopy(areas)})
         if spec.get('figure_link'):
             # Keep the publisher's own linked page. A rendered crop of a PDF
             # hyperlink loses its target, especially when it is a text label.
@@ -188,15 +214,17 @@ def replay(review, sources, render, write=False, *, amend=None, indent=2):
                   resolve_insert=lambda item: sources / (item['sha256'] + '.pdf'))
             if amend:
                 amend(pack['papers'][0], pack['questions'], updated, qp, ms, render)
-        changed = pack != old
+        images_changed = False
         for name, raw in updated.items():
             entry = {'sha256': sha256(raw).hexdigest(), 'base64': b64encode(raw).decode()}
-            changed |= entry != table['assets'].get(name)
+            images_changed |= entry != table['assets'].get(name)
             table['assets'][name] = entry
+        changed = images_changed or pack != old
         if changed:
             if not write:
                 raise ValueError(f'{pid}: stale reviewed crops')
-            write_json(images, table, compact=True)
+            if images_changed:
+                write_json(images, table, compact=True)
             if pack != old:
                 if indent == 2:
                     write_json(path, pack)

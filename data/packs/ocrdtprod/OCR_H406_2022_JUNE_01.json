@@ -227,7 +227,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H406_2022_JUNE_01_Q01_a_i"
+      ]
     },
     {
       "question_id": "OCR_H406_2022_JUNE_01_Q01_a_iii",
@@ -914,7 +917,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "legacy_ocr_table"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H406_2022_JUNE_01_Q02_a"
+      ]
     },
     {
       "question_id": "OCR_H406_2022_JUNE_01_Q02_c_i",
@@ -971,9 +977,9 @@
             "page": 7,
             "bbox": [
               0.0403174,
-              0.4645625,
+              0.0700804,
               0.9596826,
-              0.5350562
+              0.8074689
             ]
           }
         ],
@@ -1061,9 +1067,9 @@
             "page": 8,
             "bbox": [
               0.0403174,
-              0.3878173,
+              0.0700804,
               0.9596826,
-              0.504633
+              0.9237549
             ]
           }
         ],
@@ -1144,7 +1150,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.1257212
+              0.9046312
             ]
           }
         ],
@@ -1227,9 +1233,9 @@
             "page": 10,
             "bbox": [
               0.0403174,
-              0.3925701,
+              0.0700804,
               0.9596826,
-              0.4167442
+              0.5423511
             ]
           }
         ],
@@ -1299,6 +1305,14 @@
             "label": "Question 2",
             "image_url": "assets/ocrdtprod/OCR_H406_2022_JUNE_01/CTX_Q02.webp"
           }
+        ],
+        "figures": [
+          {
+            "label": "Fig. 2.7",
+            "source": "question_paper",
+            "image_url": "assets/ocrdtprod/OCR_H406_2022_JUNE_01/Booklet_12.webp",
+            "official_url": "https://www.ocr.org.uk/Images/676751-question-paper-principles-of-product-design.pdf#page=12"
+          }
         ]
       },
       "provenance": {
@@ -1312,7 +1326,7 @@
               0.0403174,
               0.5168048,
               0.9596826,
-              0.6027543
+              0.7649455
             ]
           }
         ],
@@ -1333,7 +1347,18 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0403174,
+              0.0700804,
+              0.9596826,
+              0.5107556
+            ]
+          }
+        ]
       }
     },
     {
@@ -1464,6 +1489,14 @@
             "label": "Question 2",
             "image_url": "assets/ocrdtprod/OCR_H406_2022_JUNE_01/CTX_Q02.webp"
           }
+        ],
+        "figures": [
+          {
+            "label": "Fig. 2.7",
+            "source": "question_paper",
+            "image_url": "assets/ocrdtprod/OCR_H406_2022_JUNE_01/Booklet_12.webp",
+            "official_url": "https://www.ocr.org.uk/Images/676751-question-paper-principles-of-product-design.pdf#page=12"
+          }
         ]
       },
       "provenance": {
@@ -1477,7 +1510,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.1411674
+              0.3566974
             ]
           }
         ],
@@ -1507,7 +1540,18 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0403174,
+              0.0700804,
+              0.9596826,
+              0.5107556
+            ]
+          }
+        ]
       }
     },
     {

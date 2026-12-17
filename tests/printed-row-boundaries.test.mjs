@@ -899,3 +899,42 @@ test('OCR practical graphs have working space and keep the data needed for each 
     ['2025_JUNE_03_Q04_c_i', 17, .08, .69],
   ]) assert.ok(covers(part('ocrphysb', 'OCR_H557_' + key).source_regions, page, top, bottom), key);
 });
+
+test('PE diagrams are present between the instruction and its caption, including shared introductions', () => {
+  const rider = part('ocrpe', 'OCR_H555_2021_NOVEMBER_01_Q08_c_i');
+  assert.ok(covers(rider.source_regions, 12, .22, .436));
+  const jump = paper('ocrpe', 'OCR_H555_2024_JUNE_01').filter(q => q.question_id.includes('_Q07_c_'));
+  assert.equal(jump.length, 2);
+  for (const q of jump) {
+    const fig = q.provenance.context_evidence.find(x => x.image_url.endsWith('/CTX_Q07_c.webp'));
+    assert.ok(covers(fig.regions, 9, .11, .24));
+    assert.equal(fig.sha256, q.provenance.question_source_sha256);
+  }
+});
+
+test('Both geology problems on the same map show the map, while the next task is independent', () => {
+  const rows = paper('ocrgeology', 'OCR_H414_2023_JUNE_01');
+  const image = n => rows.find(row => +row.question_number === n).context.figures?.[0].image_url;
+  assert.ok(image(15));
+  assert.equal(image(16), image(15));
+  assert.equal(image(17), undefined);
+});
+
+test('OCR graph, design, formula and statistics questions start with their required information', () => {
+  const byId = (bank, pid, key) => paper(bank, pid).find(q => q.question_id === pid + '_' + key);
+  const drill = 'OCR_H404_2021_NOVEMBER_01';
+  const check = byId('ocrdteng', drill, 'Q02_a_ii');
+  assert.deepEqual(check.depends_on_question_ids, [drill + '_Q02_a_i']);
+  assert.ok(covers(check.provenance.source_regions, 9, .425, .46));
+  const current = byId('ocrphysb', 'OCR_H557_2018_JUNE_02', 'Q06_b');
+  assert.ok(covers(current.provenance.context_regions, 15, .106, .119));
+  assert.ok(!current.depends_on_question_ids?.length);
+  for (const [slug, key, page, top, bottom] of [
+    ['ocrdttex', 'H405_2021_NOVEMBER_01_Q02_b_ii', 8, .45, .83],
+    ['ocrdttex', 'H405_2023_JUNE_02_Q05_a', 13, .08, .88],
+    ['ocrdtprod', 'H406_2024_JUNE_01_Q02_c_i', 8, .08, .53],
+    ['ocrdtprod', 'H406_2024_JUNE_01_Q02_c_i', 9, .20, .77],
+    ['ocrmatha', 'H240_2024_JUNE_02_Q03_c', 5, .33, .75],
+    ['ocrmatha', 'H240_2021_NOVEMBER_02_Q10_b', 8, .33, .50],
+  ]) assert.ok(covers(part(slug, 'OCR_' + key).source_regions, page, top, bottom), key);
+});

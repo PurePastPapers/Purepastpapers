@@ -370,7 +370,7 @@
               0.0403174,
               0.3386572,
               0.9596826,
-              0.4246045
+              0.7445153
             ]
           }
         ],
@@ -486,7 +486,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H404_2023_JUNE_01_Q01_d_i"
+      ]
     },
     {
       "question_id": "OCR_H404_2023_JUNE_01_Q01_d_iii",
@@ -895,7 +898,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.4259018
+              0.8900212
             ]
           }
         ],
@@ -1060,7 +1063,7 @@
               0.0403174,
               0.6058698,
               0.9596826,
-              0.6454537
+              0.7795555
             ]
           }
         ],
@@ -1150,7 +1153,7 @@
               0.0403174,
               0.7880621,
               0.9596826,
-              0.8431216
+              0.9237549
             ]
           }
         ],
@@ -1321,7 +1324,7 @@
               0.0403174,
               0.4486129,
               0.9596826,
-              0.6581129
+              0.9110454
             ]
           }
         ],
@@ -1739,7 +1742,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.1102798
+              0.5473399
             ]
           }
         ],
@@ -1833,7 +1836,7 @@
               0.0403174,
               0.555916,
               0.9596826,
-              0.6109778
+              0.8800437
             ]
           }
         ],
@@ -1999,6 +2002,14 @@
             "label": "Part 4(c)",
             "image_url": "assets/ocrdteng/OCR_H404_2023_JUNE_01/CTX_Q04_c.webp"
           }
+        ],
+        "figures": [
+          {
+            "label": "Microcontroller flowchart",
+            "source": "question_paper",
+            "image_url": "assets/ocrdteng/OCR_H404_2023_JUNE_01/Booklet_18.webp",
+            "official_url": "https://www.ocr.org.uk/Images/703783-question-paper-principles-of-design-engineering.pdf#page=18"
+          }
         ]
       },
       "provenance": {
@@ -2033,7 +2044,18 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0403174,
+              0.0700804,
+              0.9596826,
+              0.8837259
+            ]
+          }
+        ]
       }
     },
     {
@@ -2084,6 +2106,14 @@
             "label": "Part 4(c)",
             "image_url": "assets/ocrdteng/OCR_H404_2023_JUNE_01/CTX_Q04_c.webp"
           }
+        ],
+        "figures": [
+          {
+            "label": "Microcontroller flowchart",
+            "source": "question_paper",
+            "image_url": "assets/ocrdteng/OCR_H404_2023_JUNE_01/Booklet_18.webp",
+            "official_url": "https://www.ocr.org.uk/Images/703783-question-paper-principles-of-design-engineering.pdf#page=18"
+          }
         ]
       },
       "provenance": {
@@ -2097,7 +2127,7 @@
               0.0403174,
               0.3640947,
               0.9596826,
-              0.4346004
+              0.5263158
             ]
           }
         ],
@@ -2118,7 +2148,18 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0403174,
+              0.0700804,
+              0.9596826,
+              0.8837259
+            ]
+          }
+        ]
       }
     },
     {
@@ -2182,7 +2223,7 @@
               0.0403174,
               0.5339768,
               0.9596826,
-              0.5890386
+              0.7427336
             ]
           }
         ],
@@ -2204,7 +2245,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H404_2023_JUNE_01_Q04_c_iii"
+      ]
     }
   ]
 }
