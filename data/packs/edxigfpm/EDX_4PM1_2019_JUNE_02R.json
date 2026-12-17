@@ -1781,7 +1781,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89"
       },
       "part_label": "(c)",
       "lead_in_overlap": {
@@ -1789,7 +1792,10 @@
         "stems": [
           "assets/edxigfpm/EDX_4PM1_2019_JUNE_02R/Q06_U03_context.webp"
         ]
-      }
+      },
+      "depends_on_question_ids": [
+        "EDX_4PM1_2019_JUNE_02R_Q06_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2019_JUNE_02R_Q07_U01",
@@ -3278,7 +3284,7 @@
               0.042001,
               0.154254,
               0.957999,
-              0.254469
+              0.252967
             ]
           }
         ],
@@ -3377,7 +3383,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89"
       },
       "part_label": "(c)"
     },
@@ -3496,16 +3505,24 @@
           {
             "page": 30,
             "bbox": [
-              0.042001,
-              0.065628,
-              0.957999,
-              0.153578
+              0.042,
+              0.054,
+              0.958,
+              0.152
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.252967,
+              0.958,
+              0.283383
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3536,7 +3553,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.152
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.252967,
+              0.958,
+              0.283383
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89"
       },
       "part_label": "(d)"
     },
@@ -3904,9 +3944,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2019_JUNE_02R_Q11_U02"
+      ]
     }
   ],
   "build_signature": "b53c161dd9d943fdb957f4879adb8cce00d78a78a8fd894a423ee326d55db672"

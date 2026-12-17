@@ -1418,9 +1418,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "9a628129d7572f315a90902b543433a8fc2e2e87af339e2b52f69b1eedb0cd53"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_NOVEMBER_01R_Q05_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_NOVEMBER_01R_Q05_U03",
@@ -3054,7 +3060,7 @@
               0.041997,
               0.461338,
               0.958003,
-              0.561867
+              0.554896
             ]
           }
         ],
@@ -3096,7 +3102,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "9a628129d7572f315a90902b543433a8fc2e2e87af339e2b52f69b1eedb0cd53"
       },
       "part_label": "(a)"
     },
@@ -3179,7 +3188,7 @@
             "page": 34,
             "bbox": [
               0.041997,
-              0.532172,
+              0.554896,
               0.958003,
               0.615768
             ]
@@ -3222,7 +3231,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "9a628129d7572f315a90902b543433a8fc2e2e87af339e2b52f69b1eedb0cd53"
       },
       "part_label": "(b)"
     },

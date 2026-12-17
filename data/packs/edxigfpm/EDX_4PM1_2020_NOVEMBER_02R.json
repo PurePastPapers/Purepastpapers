@@ -695,9 +695,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_NOVEMBER_02R_Q02_U03"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_NOVEMBER_02R_Q03_U01",
@@ -1080,7 +1086,7 @@
               0.041997,
               0.070433,
               0.958003,
-              0.244653
+              0.237389
             ]
           }
         ],
@@ -1121,7 +1127,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
       "part_label": "(a)"
     },
@@ -1195,7 +1204,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.214958,
+              0.237389,
               0.958003,
               0.294756
             ]
@@ -1257,7 +1266,7 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them. Start the scored task immediately below its printed setup.",
         "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
         "question_region_box": "CropBox"
       },
@@ -3073,7 +3082,7 @@
               0.041997,
               0.142934,
               0.958003,
-              0.187187
+              0.183976
             ]
           }
         ],
@@ -3136,7 +3145,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
       "part_label": "(b)"
     },
@@ -3228,7 +3240,7 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.758541,
+              0.755935,
               0.958003,
               0.802793
             ]
@@ -3248,31 +3260,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "C 2 a O x Figure 4 The region R, shown shaded in Figure 4, is bounded by the curve C with equation y = x , 1 1 by the curve C with equation y = and by the line with equation x = a 8 2 x < The curves C and C intersect at the point B, with x coordinate p, where p a 1 2",
         "context_regions": [
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.097821,
-              0.958003,
-              0.138511
-            ]
-          },
-          {
-            "page": 28,
-            "bbox": [
-              0.041997,
-              0.535485,
-              0.958003,
-              0.757927
+              0.042,
+              0.183976,
+              0.958,
+              0.755935
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3312,7 +3312,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.183976,
+              0.958,
+              0.755935
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
       "part_label": "(c)"
     },
@@ -3424,31 +3438,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "27π 360° The region R is rotated through about the x‑axis to generate a solid with volume 64",
         "context_regions": [
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.097821,
-              0.958003,
-              0.138511
+              0.042,
+              0.183976,
+              0.958,
+              0.755935
             ]
           },
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.809524,
-              0.958003,
-              0.854152
+              0.042,
+              0.799,
+              0.958,
+              0.853
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3488,9 +3499,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.183976,
+              0.958,
+              0.755935
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.799,
+              0.958,
+              0.853
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_NOVEMBER_02R_Q10_U03"
+      ]
     }
   ],
   "build_signature": "84b59f360b067d15d959988d8c65ef7b1e3696a7ffa1c81b4a3873182ddafb10"

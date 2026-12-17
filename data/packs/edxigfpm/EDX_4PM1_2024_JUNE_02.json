@@ -1295,7 +1295,7 @@
               0.041997,
               0.069812,
               0.958003,
-              0.156883
+              0.153561
             ]
           }
         ],
@@ -1336,7 +1336,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12"
       },
       "part_label": "(a)"
     },
@@ -1382,7 +1385,8 @@
       "scheme_question_number": "7(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02/Q07_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02/Q07_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02/Q07_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02/Q07_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1409,7 +1413,7 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.230706,
+              0.224036,
               0.958003,
               0.320069
             ]
@@ -1429,9 +1433,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q07_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.153561,
+              0.958,
+              0.224036
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 18,
@@ -1461,9 +1476,26 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.153561,
+              0.958,
+              0.224036
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_JUNE_02_Q07_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_JUNE_02_Q07_U03",
@@ -1555,21 +1587,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The coefficient of the term in 5 is fourteen times the coefficient of the term in 2 x x",
         "context_regions": [
           {
             "page": 14,
             "bbox": [
-              0.041997,
-              0.317859,
-              0.958003,
-              0.346576
+              0.042,
+              0.153561,
+              0.958,
+              0.224036
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.313,
+              0.958,
+              0.345
             ]
           }
         ],
-        "context_includes_stem_image": "Q07_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1600,9 +1639,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.153561,
+              0.958,
+              0.224036
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.313,
+              0.958,
+              0.345
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_JUNE_02_Q07_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_JUNE_02_Q08_U01",
@@ -2025,9 +2090,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_JUNE_02_Q08_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_JUNE_02_Q09_U01",
@@ -3214,7 +3285,7 @@
               0.041997,
               0.13854,
               0.958003,
-              0.187168
+              0.179525
             ]
           }
         ],
@@ -3264,7 +3335,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12"
       },
       "part_label": "(a)(ii)"
     },
@@ -3349,7 +3423,7 @@
             "page": 30,
             "bbox": [
               0.041997,
-              0.13854,
+              0.179525,
               0.958003,
               0.232278
             ]
@@ -3370,9 +3444,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.179525
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 27,
@@ -3402,7 +3487,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.179525
+            ]
+          }
+        ],
+        "part_display_review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12"
       },
       "part_label": "(b)"
     },

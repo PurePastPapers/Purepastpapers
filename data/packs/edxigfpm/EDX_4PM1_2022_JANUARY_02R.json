@@ -2543,7 +2543,7 @@
               0.041997,
               0.120202,
               0.958003,
-              0.164454
+              0.161721
             ]
           }
         ],
@@ -2584,7 +2584,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c"
       },
       "part_label": "(a)"
     },
@@ -2658,7 +2661,7 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.553519,
+              0.550445,
               0.958003,
               0.689235
             ]
@@ -2680,21 +2683,19 @@
         "context_basis": "grouped_dependency",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "Figure 1 shows a right pyramid with a rectangular base ABCD and vertex E The rectangular base of the pyramid is horizontal with AB = 24 cm and BC = 18 cm. The diagonals of the base intersect at the point O The vertex E of the pyramid is vertically above O such that AE = BE = CE = DE = 17 cm The heig",
         "context_regions": [
           {
             "page": 22,
             "bbox": [
-              0.041997,
-              0.385582,
-              0.958003,
-              0.550554
+              0.042,
+              0.161721,
+              0.958,
+              0.550445
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2726,8 +2727,20 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c"
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.161721,
+              0.958,
+              0.550445
+            ]
+          }
+        ]
       },
       "part_label": "(b) + (c)"
     },
@@ -2821,22 +2834,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The point P is the midpoint of EB and the point Q is the midpoint of EC",
         "context_regions": [
           {
             "page": 22,
             "bbox": [
-              0.041997,
-              0.618898,
-              0.958003,
-              0.714468
+              0.042,
+              0.161721,
+              0.958,
+              0.550445
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.594,
+              0.958,
+              0.654
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2867,7 +2886,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.161721,
+              0.958,
+              0.550445
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.594,
+              0.958,
+              0.654
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c"
       },
       "part_label": "(d)"
     },

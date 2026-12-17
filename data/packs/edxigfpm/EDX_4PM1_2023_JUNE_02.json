@@ -1272,7 +1272,7 @@
               0.041997,
               0.205142,
               0.958003,
-              0.271408
+              0.267804
             ]
           }
         ],
@@ -1310,7 +1310,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f"
       },
       "part_label": "(c)"
     },
@@ -1356,7 +1359,8 @@
       "scheme_question_number": "7(d)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_U03_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1392,9 +1396,9 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.322887,
+              0.318249,
               0.958003,
-              0.383765
+              0.377596
             ]
           }
         ],
@@ -1432,9 +1436,41 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.042,
+              0.267804,
+              0.958,
+              0.318249
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.042,
+              0.267804,
+              0.958,
+              0.318249
+            ]
+          }
+        ],
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JUNE_02_Q07_U01",
+        "EDX_4PM1_2023_JUNE_02_Q07_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2023_JUNE_02_Q07_U04",
@@ -1480,7 +1516,7 @@
       "scheme_question_number": "7(e)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_U04_context.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_U03_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02/Q07_scheme.webp"
       },
       "provenance": {
@@ -1517,7 +1553,7 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.320512,
+              0.377596,
               0.958003,
               0.453824
             ]
@@ -1542,15 +1578,15 @@
           {
             "page": 20,
             "bbox": [
-              0.041997,
-              0.205142,
-              0.958003,
-              0.319362
+              0.042,
+              0.267804,
+              0.958,
+              0.318249
             ]
           }
         ],
         "context_reasons": [
-          "builds on the previous answer"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1581,11 +1617,26 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.042,
+              0.267804,
+              0.958,
+              0.318249
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2023_JUNE_02_Q07_U03",
+        "part_display_review": "Integration follows the expansion in (d), not the earlier change of form alone. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f"
       },
       "part_label": "(e)",
       "depends_on_question_ids": [
-        "EDX_4PM1_2023_JUNE_02_Q07_U02"
+        "EDX_4PM1_2023_JUNE_02_Q07_U03"
       ]
     },
     {

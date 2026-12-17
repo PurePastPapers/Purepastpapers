@@ -444,9 +444,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2021_JUNE_01_Q02_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2021_JUNE_01_Q03_U01",
@@ -531,7 +537,7 @@
               0.041997,
               0.160078,
               0.958003,
-              0.20433
+              0.201039
             ]
           }
         ],
@@ -591,7 +597,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
       "part_label": "(a)"
     },
@@ -638,7 +647,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2021_JUNE_01/Q03_full.webp",
         "stem_image_url": "assets/edxigfpm/EDX_4PM1_2021_JUNE_01/Q03_U02_context.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2021_JUNE_01/Q03_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2021_JUNE_01/Q03_scheme.webp",
+        "lead_in_image_url": "assets/edxigfpm/EDX_4PM1_2021_JUNE_01/Q03_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -674,7 +684,7 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.233669,
+              0.228487,
               0.958003,
               0.33488
             ]
@@ -721,9 +731,20 @@
             ]
           }
         ],
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Retain the printed method instruction between parts. Start the scored task immediately below its printed setup.",
         "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "lead_in_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.04,
+              0.201039,
+              0.96,
+              0.228487
+            ]
+          }
+        ]
       },
       "part_label": "(b)(i)–(ii)"
     },
@@ -1365,9 +1386,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2021_JUNE_01_Q05_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2021_JUNE_01_Q05_U03",
@@ -1490,9 +1517,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2021_JUNE_01_Q05_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2021_JUNE_01_Q06_U01",
@@ -2016,7 +2049,7 @@
               0.041997,
               0.118651,
               0.958003,
-              0.162903
+              0.15727
             ]
           }
         ],
@@ -2079,7 +2112,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
       "part_label": "(a)"
     },
@@ -2162,7 +2198,7 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.116275,
+              0.15727,
               0.958003,
               0.219726
             ]
@@ -2215,8 +2251,9 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+        "question_region_box": "CropBox"
       },
       "part_label": "(b)"
     },
@@ -3407,7 +3444,7 @@
               0.041997,
               0.066339,
               0.958003,
-              0.113595
+              0.104599
             ]
           }
         ],
@@ -3439,7 +3476,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
       "part_label": "(a)"
     },
@@ -3517,7 +3557,7 @@
             "page": 32,
             "bbox": [
               0.041997,
-              0.621907,
+              0.617211,
               0.958003,
               0.66616
             ]
@@ -3539,31 +3579,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "O x Figure 2 Figure 2 shows a sketch of part of the curves with equations y = sin x + 2 and y = cos 2x + 2 The points A, B and C, shown in Figure 2, are three points that are common to both curves.",
         "context_regions": [
           {
             "page": 32,
             "bbox": [
-              0.041997,
-              0.066339,
-              0.958003,
-              0.110032
-            ]
-          },
-          {
-            "page": 32,
-            "bbox": [
-              0.041997,
-              0.468307,
-              0.958003,
-              0.618372
+              0.042,
+              0.053,
+              0.958,
+              0.617211
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3585,7 +3613,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 32,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.617211
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
       "part_label": "(b)"
     },
@@ -3682,31 +3724,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "R and R , shown shaded in Figure 2, are two regions enclosed by the two curves. 1 2",
         "context_regions": [
           {
             "page": 32,
             "bbox": [
-              0.041997,
-              0.066339,
-              0.958003,
-              0.110032
+              0.042,
+              0.053,
+              0.958,
+              0.617211
             ]
           },
           {
             "page": 32,
             "bbox": [
-              0.041997,
-              0.664632,
-              0.958003,
-              0.694873
+              0.042,
+              0.66,
+              0.958,
+              0.691
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3728,9 +3767,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 32,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.617211
+            ]
+          },
+          {
+            "page": 32,
+            "bbox": [
+              0.042,
+              0.66,
+              0.958,
+              0.691
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2021_JUNE_01_Q11_U02"
+      ]
     }
   ],
   "build_signature": "f8788f4a62d2d23436bfffd11bf63fe0245ed77c8ace315e43ecf669a3e76643"

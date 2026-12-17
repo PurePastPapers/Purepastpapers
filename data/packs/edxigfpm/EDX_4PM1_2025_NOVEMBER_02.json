@@ -3369,9 +3369,15 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives."
+        "full_scheme_review": "Use the complete printed Q9 table through its own final row, including worked figures and alternatives.",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "26aa78e77ce4dad46740d377c814a101b7e319ea35a47defdbb75e47c42f62b4"
       },
-      "part_label": "(c)(ii)"
+      "part_label": "(c)(ii)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2025_NOVEMBER_02_Q09_U03"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2025_NOVEMBER_02_Q10_U01",

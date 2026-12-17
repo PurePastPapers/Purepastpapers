@@ -1781,7 +1781,7 @@
               0.041997,
               0.209177,
               0.958003,
-              0.306037
+              0.305638
             ]
           }
         ],
@@ -1832,7 +1832,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "ba28d57c675096ee506fd761a20238d88b708aee24f21a7b5a8fe104bf785293"
       },
       "part_label": "(b)"
     },
@@ -1951,16 +1954,15 @@
           {
             "page": 22,
             "bbox": [
-              0.041997,
-              0.209177,
-              0.958003,
-              0.302474
+              0.042,
+              0.203,
+              0.958,
+              0.347181
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2000,7 +2002,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.203,
+              0.958,
+              0.347181
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "ba28d57c675096ee506fd761a20238d88b708aee24f21a7b5a8fe104bf785293"
       },
       "part_label": "(c)"
     },

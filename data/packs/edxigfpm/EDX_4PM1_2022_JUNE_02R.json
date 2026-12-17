@@ -128,7 +128,7 @@
               0.041997,
               0.24087,
               0.958003,
-              0.285123
+              0.278932
             ]
           }
         ],
@@ -169,7 +169,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a"
       },
       "part_label": "(a)"
     },
@@ -243,9 +246,9 @@
             "page": 4,
             "bbox": [
               0.041997,
-              0.238494,
+              0.278932,
               0.958003,
-              0.330231
+              0.324184
             ]
           }
         ],
@@ -295,7 +298,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a"
       },
       "part_label": "(b)"
     },
@@ -371,7 +377,7 @@
             "page": 4,
             "bbox": [
               0.041997,
-              0.238494,
+              0.324184,
               0.958003,
               0.375341
             ]
@@ -424,7 +430,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a"
       },
       "part_label": "(c)"
     },
@@ -1064,9 +1073,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JUNE_02R_Q04_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2022_JUNE_02R_Q05_U01",
@@ -2421,11 +2436,14 @@
         "part_display": "refined",
         "context_reasons": [],
         "part_scheme_check": "joint_tariff_whole_question",
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
         "part_display_review_source": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
         "question_region_box": "CropBox"
       },
-      "part_label": "(c)(i)–(ii)"
+      "part_label": "(c)(i)–(ii)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JUNE_02R_Q09_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2022_JUNE_02R_Q10_U01",

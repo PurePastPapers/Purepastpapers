@@ -2641,7 +2641,7 @@
               0.041997,
               0.09183,
               0.958003,
-              0.165773
+              0.15727
             ]
           }
         ],
@@ -2692,9 +2692,10 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
+        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods. End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods. End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
+        "question_region_box": "CropBox"
       },
       "part_label": "(a)"
     },
@@ -2779,7 +2780,7 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.093284,
+              0.15727,
               0.958003,
               0.222729
             ]
@@ -2800,9 +2801,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q08_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.15727
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 20,
@@ -2833,9 +2845,21 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
+        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods. End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.15727
+            ]
+          }
+        ]
       },
       "part_label": "(b)"
     },
@@ -2984,7 +3008,7 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods.",
+        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods. End after the allocation, before the new equation, figure or instruction.",
         "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
         "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
       },
@@ -4081,7 +4105,7 @@
               0.041997,
               0.367501,
               0.958003,
-              0.442605
+              0.43546
             ]
           }
         ],
@@ -4105,8 +4129,9 @@
         "context_regions": [],
         "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [],
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The published label must cover all the printed Roman numerals within this allocation.",
-        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The published label must cover all the printed Roman numerals within this allocation. End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
+        "question_region_box": "CropBox"
       },
       "part_label": "(a)(i)–(iii)"
     },
@@ -4200,7 +4225,7 @@
               0.041997,
               0.500428,
               0.958003,
-              0.54468
+              0.537092
             ]
           }
         ],
@@ -4218,21 +4243,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "(a) Find, as a simplified expression in terms of and a b → → → (i) AC (ii) OD (iii) BD (5) → → The point E is such that OE = λOA Given that E, D and B are collinear",
         "context_regions": [
           {
             "page": 30,
             "bbox": [
-              0.041997,
-              0.367501,
-              0.958003,
-              0.496893
+              0.042,
+              0.052,
+              0.958,
+              0.362
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.43546,
+              0.958,
+              0.495
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -4263,7 +4295,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.362
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.43546,
+              0.958,
+              0.495
+            ]
+          }
+        ],
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
       },
       "part_label": "(b)"
     },
@@ -4375,21 +4430,37 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "(b) find the value of λ (4) area ∆ OAC Given that = μ area ∆ OEB",
         "context_regions": [
           {
             "page": 30,
             "bbox": [
-              0.041997,
-              0.500428,
-              0.958003,
-              0.581638
+              0.042,
+              0.052,
+              0.958,
+              0.362
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.43546,
+              0.958,
+              0.495
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.537092,
+              0.958,
+              0.58
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -4429,9 +4500,44 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.052,
+              0.958,
+              0.362
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.43546,
+              0.958,
+              0.495
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.537092,
+              0.958,
+              0.58
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_NOVEMBER_01_Q11_U02"
+      ]
     }
   ],
   "build_signature": "c50a99d895a0eabcfc55d712f44b08d132c19d5229725fffc56e827199354b4d"

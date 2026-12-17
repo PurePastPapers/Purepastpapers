@@ -419,3 +419,36 @@ test('An asymptote and intercept sketch needs both independent results and the a
     if (number === '09') assert.ok(c.provenance.source_regions.some(r => r.page === 25 && r.bbox[3] >= .7));
   }
 });
+
+test('Later Further Pure tasks get the middle-page figure or function without losing method conditions', () => {
+  for (const [paper,ref,page,top,end] of [
+    ['2020_NOVEMBER_02R','Q10_U03',28,.19,.74],
+    ['2021_JUNE_01','Q11_U02',32,.11,.60],
+    ['2022_JANUARY_02R','Q09_U02',22,.17,.54],
+    ['2023_JUNE_01R','Q09_U02',26,.198,.239],
+    ['2024_NOVEMBER_02','Q09_U03',24,.27,.83],
+    ['2025_JUNE_01R','Q10_U02',26,.2,.62],
+  ]) {
+    const q = internationalFurther(paper,ref);
+    assert.ok(q.context.stem_image_url, q.question_id);
+    assert.ok(q.provenance.context_regions.some(r => r.page === page && r.bbox[1] < top && r.bbox[3] > end),q.question_id);
+  }
+});
+
+test('Further Pure links computed results and keeps supplied identities available without forcing the proof', () => {
+  for (const [paper,number,task,prior] of [
+    ['2019_JUNE_02R','06',3,2],
+    ['2020_JANUARY_01','09',2,1],
+    ['2020_NOVEMBER_01R','05',2,1],
+    ['2022_JANUARY_01','09',4,1],
+    ['2023_JUNE_02','07',4,3],
+  ]) {
+    const q = internationalFurther(paper,'Q' + number + '_U0' + task);
+    const before = internationalFurther(paper,'Q' + number + '_U0' + prior);
+    assert.ok(q.depends_on_question_ids.includes(before.question_id), q.question_id);
+  }
+  const q = internationalFurther('2020_NOVEMBER_01','Q08_U02');
+  assert.equal(q.depends_on_question_ids?.length ?? 0,0);
+  assert.ok(q.provenance.source_regions[0].bbox[1] > .148);
+  assert.ok(q.provenance.context_regions.some(r => r.page === 18 && r.bbox[3] > .145));
+});

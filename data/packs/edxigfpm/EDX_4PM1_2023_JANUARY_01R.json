@@ -432,7 +432,7 @@
               0.041997,
               0.165292,
               0.958003,
-              0.209545
+              0.203264
             ]
           }
         ],
@@ -474,7 +474,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "d91bb7d0a08f6db75b5807107f6c0d7b21b034fb55fcf58c80678632ef3bae43"
       },
       "part_label": "(a)"
     },
@@ -557,9 +560,9 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.162917,
+              0.203264,
               0.958003,
-              0.254658
+              0.248516
             ]
           }
         ],
@@ -609,9 +612,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. Start the scored task immediately below its printed setup. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "d91bb7d0a08f6db75b5807107f6c0d7b21b034fb55fcf58c80678632ef3bae43"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JANUARY_01R_Q04_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2023_JANUARY_01R_Q04_U03",
@@ -694,7 +703,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.162917,
+              0.248516,
               0.958003,
               0.373979
             ]
@@ -747,9 +756,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Start the scored task immediately below its printed setup. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "d91bb7d0a08f6db75b5807107f6c0d7b21b034fb55fcf58c80678632ef3bae43"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JANUARY_01R_Q04_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2023_JANUARY_01R_Q05_U01",

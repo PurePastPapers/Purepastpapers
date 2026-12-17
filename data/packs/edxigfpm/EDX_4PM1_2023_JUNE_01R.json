@@ -429,9 +429,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JUNE_01R_Q02_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2023_JUNE_01R_Q03_U01",
@@ -1426,10 +1432,14 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+        "question_region_box": "CropBox"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JUNE_01R_Q05_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2023_JUNE_01R_Q05_U03",
@@ -2430,7 +2440,7 @@
               0.041997,
               0.149316,
               0.958003,
-              0.193563
+              0.183234
             ]
           }
         ],
@@ -2452,16 +2462,15 @@
           {
             "page": 22,
             "bbox": [
-              0.041997,
-              0.146941,
-              0.958003,
-              0.189999
+              0.042,
+              0.053,
+              0.958,
+              0.145
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2483,7 +2492,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.145
+            ]
+          }
+        ],
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
       "part_label": "(a)"
     },
@@ -2568,7 +2591,7 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.146941,
+              0.183234,
               0.958003,
               0.238678
             ]
@@ -2621,7 +2644,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
       "part_label": "(b)"
     },
@@ -2727,31 +2753,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The sum to infinity of G is S",
         "context_regions": [
           {
             "page": 22,
             "bbox": [
-              0.041997,
-              0.146941,
-              0.958003,
-              0.189999
+              0.042,
+              0.053,
+              0.958,
+              0.145
             ]
           },
           {
             "page": 22,
             "bbox": [
-              0.041997,
-              0.239538,
-              0.958003,
-              0.261294
+              0.042,
+              0.236,
+              0.958,
+              0.258
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2791,7 +2814,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.145
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.236,
+              0.958,
+              0.258
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
       "part_label": "(c)"
     },
@@ -2979,7 +3025,8 @@
       "scheme_question_number": "9(c)(d)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3084,7 +3131,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.042,
+              0.184,
+              0.958,
+              0.24
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 26,
+            "bbox": [
+              0.042,
+              0.184,
+              0.958,
+              0.24
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
       "part_label": "(c) + (d)"
     },
@@ -3132,7 +3207,8 @@
       "scheme_question_number": "9(e)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q09_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3227,9 +3303,40 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.042,
+              0.184,
+              0.958,
+              0.24
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 26,
+            "bbox": [
+              0.042,
+              0.184,
+              0.958,
+              0.24
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
-      "part_label": "(e)"
+      "part_label": "(e)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JUNE_01R_Q09_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2023_JUNE_01R_Q10_U01",

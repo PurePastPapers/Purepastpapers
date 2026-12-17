@@ -2883,9 +2883,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "ce7943ff218ae2dbc42980475f83626f7f943a6bac6f7bfbd20c9949f159e5a6"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2019_JUNE_02_Q10_U03"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2019_JUNE_02_Q10_U05",

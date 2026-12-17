@@ -2970,7 +2970,7 @@
               0.041997,
               0.143874,
               0.958003,
-              0.272184
+              0.267804
             ]
           }
         ],
@@ -3033,7 +3033,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
       "part_label": "(b)"
     },
@@ -3118,7 +3121,7 @@
             "page": 24,
             "bbox": [
               0.041997,
-              0.844364,
+              0.841246,
               0.958003,
               0.888617
             ]
@@ -3139,40 +3142,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "(cid:31)2 cos 2 (cid:30)1 (cid:29) Figure 3 shows part of the curve C with equation y and part of the 1 (cid:31)(cid:30)cos(cid:29) y curve C with equation 2 Point B is the intersection of C and C as shown in Figure 3 1 2 3(cid:31) (cid:30) (cid:27) , 0 θ-axis Point A is the intersection of C with t",
         "context_regions": [
           {
             "page": 24,
             "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.139451
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.041997,
-              0.143874,
-              0.958003,
-              0.268621
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.041997,
-              0.592279,
-              0.958003,
-              0.841373
+              0.042,
+              0.053,
+              0.958,
+              0.841246
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3212,7 +3194,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.841246
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e"
       },
       "part_label": "(c)"
     },

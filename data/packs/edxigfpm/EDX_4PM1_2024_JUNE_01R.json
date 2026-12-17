@@ -460,9 +460,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_JUNE_01R_Q02_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_JUNE_01R_Q03_U01",
@@ -1300,9 +1306,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_JUNE_01R_Q04_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_JUNE_01R_Q05_U01",
@@ -1831,9 +1843,9 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.177201,
+              0.174,
               0.958003,
-              0.221454
+              0.215134
             ]
           }
         ],
@@ -1852,9 +1864,20 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q06_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.174
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 17,
@@ -1875,7 +1898,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.174
+            ]
+          }
+        ],
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d"
       },
       "part_label": "(a)"
     },
@@ -1923,7 +1960,7 @@
       "scheme_question_number": "6(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q06_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q06_U02_context.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q06_U01_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q06_scheme.webp"
       },
       "provenance": {
@@ -1951,7 +1988,7 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.136407,
+              0.215134,
               0.958003,
               0.266562
             ]
@@ -1972,9 +2009,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q06_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.174
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 17,
@@ -2004,7 +2052,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.174
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d"
       },
       "part_label": "(b)"
     },
@@ -2387,9 +2449,9 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.354138,
+              0.417,
               0.958003,
-              0.469236
+              0.460682
             ]
           }
         ],
@@ -2407,9 +2469,20 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q08_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.417
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 21,
@@ -2431,9 +2504,21 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives.",
-        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d"
+        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.417
+            ]
+          }
+        ]
       },
       "part_label": "(a)"
     },
@@ -2539,21 +2624,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "(cid:31) (cid:31) (cid:31) 3 5 2 (cid:30) (cid:30) (cid:30) BC AD CD a a b → (a) Find AB as a simplified expression in terms of a and b (1) (cid:31) (cid:31) (cid:30) The diagonals BD and AC intersect at point X where BX k BD",
         "context_regions": [
           {
             "page": 18,
             "bbox": [
-              0.041997,
-              0.371536,
-              0.958003,
-              0.49504
+              0.042,
+              0.053,
+              0.958,
+              0.417
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.460682,
+              0.958,
+              0.495
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2585,7 +2677,30 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives."
+        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.417
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.460682,
+              0.958,
+              0.495
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d"
       },
       "part_label": "(b)"
     },
@@ -2631,7 +2746,7 @@
       "scheme_question_number": "8(c)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q08_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q08_U03_context.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q08_U02_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_01R/Q08_scheme.webp"
       },
       "provenance": {
@@ -2688,9 +2803,29 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q08_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.417
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.460682,
+              0.958,
+              0.495
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 21,
@@ -2730,11 +2865,35 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives.",
-        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods.",
-        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d"
+        "full_scheme_review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.417
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.042,
+              0.460682,
+              0.958,
+              0.495
+            ]
+          }
+        ]
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_JUNE_01R_Q08_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_JUNE_01R_Q09_U01",

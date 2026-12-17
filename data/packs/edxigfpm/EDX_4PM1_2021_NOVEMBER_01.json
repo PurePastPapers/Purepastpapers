@@ -1023,7 +1023,7 @@
               0.038345,
               0.364361,
               0.961655,
-              0.443635
+              0.438108
             ]
           }
         ],
@@ -1065,7 +1065,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd"
       },
       "part_label": "(a)"
     },
@@ -1157,7 +1160,7 @@
             "page": 18,
             "bbox": [
               0.038345,
-              0.364361,
+              0.438108,
               0.961655,
               0.485899
             ]
@@ -1209,7 +1212,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd"
       },
       "part_label": "(b)"
     },
@@ -1775,7 +1781,7 @@
               0.038345,
               0.097303,
               0.961655,
-              0.153185
+              0.144645
             ]
           }
         ],
@@ -1826,7 +1832,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd"
       },
       "part_label": "(a)"
     },
@@ -1911,7 +1920,7 @@
             "page": 22,
             "bbox": [
               0.038345,
-              0.097303,
+              0.144645,
               0.961655,
               0.195449
             ]
@@ -1932,9 +1941,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q09_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.144645
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 20,
@@ -1964,7 +1984,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.144645
+            ]
+          }
+        ],
+        "part_display_review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd"
       },
       "part_label": "(b)"
     },

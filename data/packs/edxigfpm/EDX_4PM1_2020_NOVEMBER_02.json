@@ -2731,9 +2731,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "caf9bb75b9c7723b4dab7683688ff8470412d81c78755d34191236aada73221d"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_NOVEMBER_02_Q09_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_NOVEMBER_02_Q09_U03",
@@ -3260,7 +3266,7 @@
               0.041997,
               0.141167,
               0.958003,
-              0.225615
+              0.220326
             ]
           }
         ],
@@ -3322,7 +3328,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "caf9bb75b9c7723b4dab7683688ff8470412d81c78755d34191236aada73221d"
       },
       "part_label": "(b)"
     },
@@ -3416,7 +3425,7 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.160674,
+              0.220326,
               0.958003,
               0.332677
             ]
@@ -3441,25 +3450,15 @@
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.136743
-            ]
-          },
-          {
-            "page": 28,
-            "bbox": [
-              0.041997,
-              0.141167,
-              0.958003,
-              0.160674
+              0.042,
+              0.054,
+              0.958,
+              0.220326
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3490,7 +3489,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.054,
+              0.958,
+              0.220326
+            ]
+          }
+        ],
+        "part_display_review": "Retain both complete supplied identities, including the right-hand side of (b). Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "caf9bb75b9c7723b4dab7683688ff8470412d81c78755d34191236aada73221d"
       },
       "part_label": "(c)"
     },

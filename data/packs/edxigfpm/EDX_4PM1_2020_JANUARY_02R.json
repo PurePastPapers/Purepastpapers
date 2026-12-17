@@ -2061,7 +2061,7 @@
               0.041997,
               0.171413,
               0.958003,
-              0.215665
+              0.208457
             ]
           }
         ],
@@ -2123,7 +2123,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
       "part_label": "(b)"
     },
@@ -2544,7 +2547,7 @@
               0.041997,
               0.069342,
               0.958003,
-              0.113595
+              0.110534
             ]
           }
         ],
@@ -2585,7 +2588,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
       "part_label": "(a)"
     },
@@ -2670,7 +2676,7 @@
             "page": 24,
             "bbox": [
               0.041997,
-              0.188519,
+              0.184718,
               0.958003,
               0.232772
             ]
@@ -2691,21 +2697,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "Given that g(A) can be written in the form (p cos A − sin A) (q − r sin A) where p, q and r are integers,",
         "context_regions": [
           {
             "page": 24,
             "bbox": [
-              0.041997,
-              0.143407,
-              0.958003,
-              0.184984
+              0.042,
+              0.110534,
+              0.958,
+              0.184718
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -2736,7 +2740,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.110534,
+              0.958,
+              0.184718
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
       "part_label": "(b)"
     },
@@ -2784,7 +2802,8 @@
       "scheme_question_number": "8(c)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q08_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q08_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q08_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q08_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2841,9 +2860,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q08_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.110534,
+              0.958,
+              0.184718
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 17,
@@ -2873,9 +2903,26 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.110534,
+              0.958,
+              0.184718
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_JANUARY_02R_Q08_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_02R_Q09_U01",
@@ -2958,7 +3005,7 @@
               0.041997,
               0.114814,
               0.958003,
-              0.159067
+              0.151335
             ]
           }
         ],
@@ -2999,7 +3046,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
       "part_label": "(a)"
     },
@@ -3082,9 +3132,9 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.112438,
+              0.151335,
               0.958003,
-              0.237445
+              0.234421
             ]
           }
         ],
@@ -3134,7 +3184,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
       "part_label": "(b)"
     },
@@ -3237,21 +3290,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "3 43 2 The first three terms of the expansion of f(x) are − x + cx 8 16",
         "context_regions": [
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.283314,
-              0.958003,
-              0.327237
+              0.042,
+              0.234421,
+              0.958,
+              0.327893
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3282,7 +3333,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.234421,
+              0.958,
+              0.327893
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
       "part_label": "(c)"
     },
@@ -3328,7 +3393,7 @@
       "scheme_question_number": "9(d)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q09_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q09_U04_context.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q09_U03_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q09_scheme.webp"
       },
       "provenance": {
@@ -3385,9 +3450,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q09_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.234421,
+              0.958,
+              0.327893
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 19,
@@ -3417,9 +3493,26 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.234421,
+              0.958,
+              0.327893
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_JANUARY_02R_Q09_U03"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_02R_Q10_U01",
@@ -3830,7 +3923,8 @@
       "scheme_question_number": "11",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_full.webp",
-        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_U02_context.webp\" alt=\"Shared source stem for question 11\" />"
+        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_U02_context.webp\" alt=\"Shared source stem for question 11\" />",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3878,8 +3972,34 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "scheme_only",
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.107
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 36,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.107
+            ]
+          }
+        ]
       },
       "part_label": "(b)(i)–(ii)"
     },
@@ -3926,7 +4046,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_U03_context.webp\" alt=\"Shared source stem for question 11\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3993,9 +4114,41 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.107
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 36,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.107
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_JANUARY_02R_Q11_U01",
+        "EDX_4PM1_2020_JANUARY_02R_Q11_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_02R_Q11_U04",
@@ -4044,7 +4197,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_U04_context.webp\" alt=\"Shared source stem for question 11\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q11_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -4113,7 +4267,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 36,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.107
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 36,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.107
+            ]
+          }
+        ],
+        "part_display_review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
       "part_label": "(d)"
     }

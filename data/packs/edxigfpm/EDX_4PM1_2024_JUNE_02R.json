@@ -335,7 +335,8 @@
       "scheme_question_number": "2(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02R/Q02_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02R/Q02_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02R/Q02_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_JUNE_02R/Q02_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -382,9 +383,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.042,
+              0.055,
+              0.958,
+              0.15
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
@@ -406,7 +418,21 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "full_scheme_review": "Use the complete printed Q2 table through its own final row, including worked figures and alternatives."
+        "full_scheme_review": "Use the complete printed Q2 table through its own final row, including worked figures and alternatives.",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.042,
+              0.055,
+              0.958,
+              0.15
+            ]
+          }
+        ],
+        "part_display_review": "Show the original expression whose interval of validity is requested.",
+        "part_display_review_source": "5a454148ed57f00c8b6769985d6347d06edf9b830c5f3b8ed35ce5b03ae2b0a3"
       },
       "part_label": "(b)"
     },
@@ -484,7 +510,7 @@
               0.041997,
               0.166288,
               0.958003,
-              0.210541
+              0.20178
             ]
           }
         ],
@@ -526,7 +552,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "End after the allocation, before the new equation, figure or instruction.",
+        "part_display_review_source": "5a454148ed57f00c8b6769985d6347d06edf9b830c5f3b8ed35ce5b03ae2b0a3"
       },
       "part_label": "(a)"
     },
@@ -602,7 +631,7 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.163913,
+              0.20178,
               0.958003,
               0.255649
             ]
@@ -655,9 +684,15 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Start the scored task immediately below its printed setup. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+        "part_display_review_source": "5a454148ed57f00c8b6769985d6347d06edf9b830c5f3b8ed35ce5b03ae2b0a3"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_JUNE_02R_Q03_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_JUNE_02R_Q04_U01",

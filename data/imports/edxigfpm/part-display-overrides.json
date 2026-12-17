@@ -2221,7 +2221,7 @@
     ],
     "scheme_source_sha256": "be3787042bf537e64706112bad946c54c5ecdced83dc32aa305a804556196f0a",
     "marks": 5,
-    "review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods.",
+    "review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. Match the printed answer and marking guidance for this tariff, including any alternative methods. End after the allocation, before the new equation, figure or instruction.",
     "scheme_regions": [
       {
         "page": 20,
@@ -2250,7 +2250,19 @@
           0.535
         ]
       }
-    ]
+    ],
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.041997,
+          0.09183,
+          0.958003,
+          0.15727
+        ]
+      }
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2020_NOVEMBER_01_Q08_U02": {
     "source_sha256": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
@@ -2285,7 +2297,33 @@
     ],
     "scheme_source_sha256": "be3787042bf537e64706112bad946c54c5ecdced83dc32aa305a804556196f0a",
     "marks": 2,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup.",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.041997,
+          0.15727,
+          0.958003,
+          0.222729
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.15727
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2020_NOVEMBER_01_Q08_U03": {
     "source_sha256": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
@@ -2953,7 +2991,19 @@
     ],
     "scheme_source_sha256": "403f21294bd0d7f0e4a33c318d2306e1897d61e6f5f9198b85c8583fe0b56f5a",
     "marks": 4,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Start the scored task immediately below its printed setup.",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.041997,
+          0.15727,
+          0.958003,
+          0.219726
+        ]
+      }
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2021_JUNE_01_Q07_U03": {
     "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
@@ -3477,7 +3527,33 @@
     ],
     "scheme_source_sha256": "26fedaaea298dd33772360b43cb1e80e224d1ed7ed1114e6fb71d0264e565432",
     "marks": 5,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041997,
+          0.550445,
+          0.958003,
+          0.689235
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.161721,
+          0.958,
+          0.550445
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JUNE_01_Q01_U01": {
     "source_sha256": "3c24676bc9493eaad30ba9da952902237d76fee53db6957b581476bd561a88a2",
@@ -4944,7 +5020,11 @@
     ],
     "scheme_source_sha256": "291fc4aa984a02d5b015440ba6887f8a4e340ee7f059e7f7546a2ae9ff2a6072",
     "marks": 3,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+    "add_dependencies": [
+      "EDX_4PM1_2023_JANUARY_01_Q04_U01"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2023_JANUARY_01_Q05_U01": {
     "source_sha256": "d87c7a569385d069221c12d375135cd713682745ca873795e6369ac514409bbf",
@@ -5014,7 +5094,11 @@
     ],
     "scheme_source_sha256": "291fc4aa984a02d5b015440ba6887f8a4e340ee7f059e7f7546a2ae9ff2a6072",
     "marks": 2,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+    "add_dependencies": [
+      "EDX_4PM1_2023_JANUARY_01_Q05_U01"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2023_JANUARY_01_Q06_U01": {
     "source_sha256": "d87c7a569385d069221c12d375135cd713682745ca873795e6369ac514409bbf",
@@ -5893,7 +5977,11 @@
     ],
     "scheme_source_sha256": "3106fa421926d452f518a693bbe0ea75eabe0eedd1cb2804041a1babb0daa24e",
     "marks": 4,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+    "add_dependencies": [
+      "EDX_4PM1_2023_JUNE_01R_Q05_U01"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2023_JUNE_02_Q03_U01": {
     "source_sha256": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f",
@@ -6156,7 +6244,33 @@
     ],
     "scheme_source_sha256": "2fa44dd3a3551429d9840000132e7a26a80c0b9adf942e9905adee58f13b55e8",
     "marks": 1,
-    "review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives."
+    "review": "Use the complete printed Q8 table through its own final row, including worked figures and alternatives. End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.041997,
+          0.417,
+          0.958003,
+          0.460682
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.417
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2024_JUNE_01R_Q08_U03": {
     "source_sha256": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
@@ -6200,7 +6314,35 @@
     ],
     "scheme_source_sha256": "2fa44dd3a3551429d9840000132e7a26a80c0b9adf942e9905adee58f13b55e8",
     "marks": 4,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit.",
+    "context_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.417
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.042,
+          0.460682,
+          0.958,
+          0.495
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2024_JUNE_01R_Q08_U02",
+    "add_dependencies": [
+      "EDX_4PM1_2024_JUNE_01R_Q08_U02"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2024_JUNE_01R_Q09_U01": {
     "source_sha256": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
@@ -6970,7 +7112,11 @@
     ],
     "scheme_source_sha256": "2df5d3d65d8669ff9eadb1ac56fc991cd5b0d2eb9549f30922375ab83eed89f3",
     "marks": 3,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_01R_Q04_U01"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02_Q03_U01": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -7228,7 +7374,19 @@
     ],
     "scheme_source_sha256": "bfd9823992501c8ed2fd76fdd2252c20152753de6f3cb65b9ef2dc7a0498dc6c",
     "marks": 3,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. End after the allocation, before the new equation, figure or instruction.",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041997,
+          0.13416,
+          0.958003,
+          0.184718
+        ]
+      }
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02_Q09_U02": {
     "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
@@ -7272,7 +7430,22 @@
     ],
     "scheme_source_sha256": "bfd9823992501c8ed2fd76fdd2252c20152753de6f3cb65b9ef2dc7a0498dc6c",
     "marks": 5,
-    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods."
+    "review": "Match the printed answer and marking guidance for this tariff, including any alternative methods. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.052,
+          0.958,
+          0.238
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2025_JUNE_02R_Q02_U01": {
     "source_sha256": "021bb0c3caaef1a5d9d0d979fb38ecb9f873be55d94bab9f0093832c2b0b695f",
@@ -8108,7 +8281,22 @@
       "(b)(ii)"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award."
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks.",
+    "context_regions": [
+      {
+        "page": 36,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.107
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2020_NOVEMBER_01_Q07_U02": {
     "source_sha256": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
@@ -8155,7 +8343,19 @@
       "(a)(iii)"
     ],
     "marks": 5,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The published label must cover all the printed Roman numerals within this allocation."
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The published label must cover all the printed Roman numerals within this allocation. End after the allocation, before the new equation, figure or instruction.",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041997,
+          0.367501,
+          0.958003,
+          0.43546
+        ]
+      }
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2020_NOVEMBER_01R_Q01_U02": {
     "source_sha256": "9a628129d7572f315a90902b543433a8fc2e2e87af339e2b52f69b1eedb0cd53",
@@ -8256,7 +8456,7 @@
         "page": 8,
         "bbox": [
           0.041997,
-          0.214958,
+          0.237389,
           0.958003,
           0.294756
         ]
@@ -8272,7 +8472,7 @@
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Start the scored task immediately below its printed setup.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2020_NOVEMBER_02R_Q04_U04": {
@@ -8331,7 +8531,7 @@
         "page": 6,
         "bbox": [
           0.041997,
-          0.233669,
+          0.228487,
           0.958003,
           0.33488
         ]
@@ -8352,8 +8552,19 @@
       "Printed information before this part"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-    "question_region_box": "CropBox"
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Retain the printed method instruction between parts. Start the scored task immediately below its printed setup.",
+    "question_region_box": "CropBox",
+    "lead_in_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.04,
+          0.201039,
+          0.96,
+          0.228487
+        ]
+      }
+    ]
   },
   "EDX_4PM1_2021_JUNE_01_Q03_U03": {
     "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
@@ -8424,8 +8635,11 @@
       "Printed information before this part"
     ],
     "marks": 2,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-    "question_region_box": "CropBox"
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+    "question_region_box": "CropBox",
+    "add_dependencies": [
+      "EDX_4PM1_2021_JUNE_02_Q02_U01"
+    ]
   },
   "EDX_4PM1_2021_JUNE_02_Q04_U04": {
     "source_sha256": "bb209ba9a09eff1534cbb88ae8fd2480f7fea902ab557f38953a1ed0360b1fa8",
@@ -8586,7 +8800,7 @@
         "page": 22,
         "bbox": [
           0.038345,
-          0.230973,
+          0.253825,
           0.961655,
           0.310436
         ]
@@ -8602,7 +8816,7 @@
       }
     ],
     "marks": 2,
-    "review": "Include the original facing grid or axes with the instruction to draw on them.",
+    "review": "Include the original facing grid or axes with the instruction to draw on them. Start the scored task immediately below its printed setup.",
     "question_region_box": "CropBox"
   },
   "EDX_4PM1_2021_NOVEMBER_02_Q08_U03": {
@@ -8933,7 +9147,69 @@
       "EDX_4PM1_2022_JANUARY_02_Q08_U01"
     ],
     "marks": 5,
-    "review": "The estimate needs the curve drawn on the grid in the earlier part."
+    "review": "The estimate needs the curve drawn on the grid in the earlier part. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041972718,
+          0.387982,
+          0.958027282,
+          0.454005935
+        ]
+      },
+      {
+        "page": 25,
+        "bbox": [
+          0.041972718,
+          0.045252226,
+          0.958027282,
+          0.709940653
+        ]
+      },
+      {
+        "page": 25,
+        "bbox": [
+          0.041972718,
+          0.890207715,
+          0.958027282,
+          0.932492582
+        ]
+      },
+      {
+        "page": 27,
+        "bbox": [
+          0.041972718,
+          0.045252226,
+          0.958027282,
+          0.726261128
+        ]
+      },
+      {
+        "page": 27,
+        "bbox": [
+          0.041972718,
+          0.90727003,
+          0.958027282,
+          0.941394659
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.042,
+          0.312,
+          0.958,
+          0.387982
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox"
   },
   "EDX_4PM1_2022_JANUARY_02_Q10_U03": {
     "source_sha256": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f",
@@ -9244,8 +9520,11 @@
     "context_regions": [],
     "context_reasons": [],
     "marks": 4,
-    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-    "question_region_box": "CropBox"
+    "review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. The printed method uses the preceding calculated result. Keep the separate allocations in order.",
+    "question_region_box": "CropBox",
+    "add_dependencies": [
+      "EDX_4PM1_2022_JUNE_02R_Q09_U01"
+    ]
   },
   "EDX_4PM1_2022_JUNE_02R_Q10_U01": {
     "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
@@ -10400,15 +10679,38 @@
         "page": 26,
         "bbox": [
           0.041972718,
-          0.517062315,
+          0.514095,
           0.958027282,
           0.577893175
         ]
       }
     ],
     "marks": 7,
-    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
-    "question_region_box": "CropBox"
+    "review": "The facing axes belong to the sketch. End this later calculation at its own tariff. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup.",
+    "question_region_box": "CropBox",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.054,
+          0.958,
+          0.15
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.353,
+          0.958,
+          0.514095
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ]
   },
   "EDX_4PM1_2025_JUNE_02R_Q10_U01": {
     "source_sha256": "021bb0c3caaef1a5d9d0d979fb38ecb9f873be55d94bab9f0093832c2b0b695f",
@@ -11528,5 +11830,2163 @@
     "question_region_box": "CropBox",
     "marks": 6,
     "review": "Give the original geometry or function alongside the local conditions for this part."
+  },
+  "EDX_4PM1_2019_JUNE_01R_Q03_U01": {
+    "source_sha256": "35c4b83403ef175ffb20f3106f0d17e09989b8bba41f9020809f7cfc1d931352",
+    "source_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.042001,
+          0.068076,
+          0.957999,
+          0.103116
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2019_JUNE_01R_Q03_U02": {
+    "source_sha256": "35c4b83403ef175ffb20f3106f0d17e09989b8bba41f9020809f7cfc1d931352",
+    "source_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.042001,
+          0.103116,
+          0.957999,
+          0.196295
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 6,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q07_U02": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.041997,
+          0.171413,
+          0.958003,
+          0.208457
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q08_U01": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.069342,
+          0.958003,
+          0.110534
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q08_U02": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.184718,
+          0.958003,
+          0.232772
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.042,
+          0.110534,
+          0.958,
+          0.184718
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q08_U03": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "context_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.042,
+          0.110534,
+          0.958,
+          0.184718
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2020_JANUARY_02R_Q08_U02",
+    "add_dependencies": [
+      "EDX_4PM1_2020_JANUARY_02R_Q08_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 6,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q09_U01": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "source_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.041997,
+          0.114814,
+          0.958003,
+          0.151335
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q09_U02": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "source_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.041997,
+          0.151335,
+          0.958003,
+          0.234421
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q09_U03": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.234421,
+          0.958,
+          0.327893
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q09_U04": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.234421,
+          0.958,
+          0.327893
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2020_JANUARY_02R_Q09_U03",
+    "add_dependencies": [
+      "EDX_4PM1_2020_JANUARY_02R_Q09_U03"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q11_U03": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "context_regions": [
+      {
+        "page": 36,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.107
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2020_JANUARY_02R_Q11_U02",
+    "add_dependencies": [
+      "EDX_4PM1_2020_JANUARY_02R_Q11_U01",
+      "EDX_4PM1_2020_JANUARY_02R_Q11_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2020_JANUARY_02R_Q11_U04": {
+    "source_sha256": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0",
+    "context_regions": [
+      {
+        "page": 36,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.107
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2020_JANUARY_02R_Q11_U02",
+    "question_region_box": "CropBox",
+    "marks": 7,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2020_NOVEMBER_01_Q11_U02": {
+    "source_sha256": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041997,
+          0.500428,
+          0.958003,
+          0.537092
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.052,
+          0.958,
+          0.362
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.43546,
+          0.958,
+          0.495
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2020_NOVEMBER_01_Q11_U03": {
+    "source_sha256": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.052,
+          0.958,
+          0.362
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.43546,
+          0.958,
+          0.495
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.537092,
+          0.958,
+          0.58
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2020_NOVEMBER_01_Q11_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2020_NOVEMBER_01R_Q05_U02": {
+    "source_sha256": "9a628129d7572f315a90902b543433a8fc2e2e87af339e2b52f69b1eedb0cd53",
+    "add_dependencies": [
+      "EDX_4PM1_2020_NOVEMBER_01R_Q05_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2020_NOVEMBER_01R_Q11_U01": {
+    "source_sha256": "9a628129d7572f315a90902b543433a8fc2e2e87af339e2b52f69b1eedb0cd53",
+    "source_regions": [
+      {
+        "page": 34,
+        "bbox": [
+          0.041997,
+          0.461338,
+          0.958003,
+          0.554896
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2020_NOVEMBER_01R_Q11_U02": {
+    "source_sha256": "9a628129d7572f315a90902b543433a8fc2e2e87af339e2b52f69b1eedb0cd53",
+    "source_regions": [
+      {
+        "page": 34,
+        "bbox": [
+          0.041997,
+          0.554896,
+          0.958003,
+          0.615768
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 9,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02_Q09_U02": {
+    "source_sha256": "caf9bb75b9c7723b4dab7683688ff8470412d81c78755d34191236aada73221d",
+    "add_dependencies": [
+      "EDX_4PM1_2020_NOVEMBER_02_Q09_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02_Q10_U02": {
+    "source_sha256": "caf9bb75b9c7723b4dab7683688ff8470412d81c78755d34191236aada73221d",
+    "source_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.041997,
+          0.141167,
+          0.958003,
+          0.220326
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02_Q10_U03": {
+    "source_sha256": "caf9bb75b9c7723b4dab7683688ff8470412d81c78755d34191236aada73221d",
+    "source_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.041997,
+          0.220326,
+          0.958003,
+          0.332677
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.054,
+          0.958,
+          0.220326
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Retain both complete supplied identities, including the right-hand side of (b). Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02R_Q02_U04": {
+    "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
+    "add_dependencies": [
+      "EDX_4PM1_2020_NOVEMBER_02R_Q02_U03"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02R_Q04_U01": {
+    "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041997,
+          0.070433,
+          0.958003,
+          0.237389
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02R_Q10_U02": {
+    "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
+    "source_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.041997,
+          0.142934,
+          0.958003,
+          0.183976
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02R_Q10_U03": {
+    "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
+    "source_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.041997,
+          0.755935,
+          0.958003,
+          0.802793
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.183976,
+          0.958,
+          0.755935
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2020_NOVEMBER_02R_Q10_U04": {
+    "source_sha256": "73778fe7bebdcd30c3f08fa24970b92db4e34d8a5a296aeff109cc226ace0ab6",
+    "context_regions": [
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.183976,
+          0.958,
+          0.755935
+        ]
+      },
+      {
+        "page": 28,
+        "bbox": [
+          0.042,
+          0.799,
+          0.958,
+          0.853
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2020_NOVEMBER_02R_Q10_U03"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 7,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q02_U02": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "add_dependencies": [
+      "EDX_4PM1_2021_JUNE_01_Q02_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q03_U01": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "source_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.041997,
+          0.160078,
+          0.958003,
+          0.201039
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q05_U02": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "add_dependencies": [
+      "EDX_4PM1_2021_JUNE_01_Q05_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 6,
+    "review": "Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q05_U03": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "add_dependencies": [
+      "EDX_4PM1_2021_JUNE_01_Q05_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q07_U01": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.041997,
+          0.118651,
+          0.958003,
+          0.15727
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q11_U01": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "source_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.041997,
+          0.066339,
+          0.958003,
+          0.104599
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q11_U02": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "source_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.041997,
+          0.617211,
+          0.958003,
+          0.66616
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.617211
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2021_JUNE_01_Q11_U03": {
+    "source_sha256": "eec4af5b0be79194050e137485d83635a3e74a4d48f18e34338a6256841a003d",
+    "context_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.617211
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.042,
+          0.66,
+          0.958,
+          0.691
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2021_JUNE_01_Q11_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 8,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2021_NOVEMBER_01_Q08_U01": {
+    "source_sha256": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.038345,
+          0.364361,
+          0.961655,
+          0.438108
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2021_NOVEMBER_01_Q08_U02": {
+    "source_sha256": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.038345,
+          0.438108,
+          0.961655,
+          0.485899
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2021_NOVEMBER_01_Q09_U01": {
+    "source_sha256": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.038345,
+          0.097303,
+          0.961655,
+          0.144645
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2021_NOVEMBER_01_Q09_U02": {
+    "source_sha256": "c1569d12285e942fddf544b768c27ab17f463e8c0b01b1706cbf17ecec21ffcd",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.038345,
+          0.144645,
+          0.961655,
+          0.195449
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.144645
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2021_NOVEMBER_02_Q08_U01": {
+    "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.038345,
+          0.092105,
+          0.961655,
+          0.253825
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2021_NOVEMBER_02_Q10_U01": {
+    "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.038345,
+          0.093234,
+          0.961655,
+          0.157858
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2021_NOVEMBER_02_Q10_U02": {
+    "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.038345,
+          0.157858,
+          0.961655,
+          0.233658
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.157858
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction. Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2021_NOVEMBER_02_Q10_U03": {
+    "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.038345,
+          0.282337,
+          0.961655,
+          0.344176
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.086,
+          0.958,
+          0.158
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.233658,
+          0.958,
+          0.282337
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2021_NOVEMBER_02_Q10_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2021_NOVEMBER_02_Q10_U04": {
+    "source_sha256": "15d8ac31edcf8e37c4db7117ac5ad952df1ada92bd44736cf5030ce0aa0b32c8",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.086,
+          0.958,
+          0.158
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.233658,
+          0.958,
+          0.282337
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2021_NOVEMBER_02_Q10_U03",
+    "add_dependencies": [
+      "EDX_4PM1_2021_NOVEMBER_02_Q10_U03"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2022_JANUARY_01_Q02_U02": {
+    "source_sha256": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970",
+    "add_dependencies": [
+      "EDX_4PM1_2022_JANUARY_01_Q02_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2022_JANUARY_01_Q09_U01": {
+    "source_sha256": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.066214,
+          0.958003,
+          0.152077
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2022_JANUARY_01_Q09_U02": {
+    "source_sha256": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.152077,
+          0.958003,
+          0.23368
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2022_JANUARY_01_Q09_U03": {
+    "source_sha256": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.23368,
+          0.958003,
+          0.323471
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2022_JANUARY_01_Q09_U04": {
+    "source_sha256": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970",
+    "add_dependencies": [
+      "EDX_4PM1_2022_JANUARY_01_Q09_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2022_JANUARY_01R_Q06_U01": {
+    "source_sha256": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.136634,
+          0.958003,
+          0.1773
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2022_JANUARY_01R_Q06_U02": {
+    "source_sha256": "881473533364630d4c09c8ad5797477bcb67340602862ea723dbb5d63e4f7fc8",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.1773,
+          0.958003,
+          0.231962
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2022_JUNE_02R_Q01_U01": {
+    "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
+    "source_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.041997,
+          0.24087,
+          0.958003,
+          0.278932
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2022_JUNE_02R_Q01_U02": {
+    "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
+    "source_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.041997,
+          0.278932,
+          0.958003,
+          0.324184
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2022_JUNE_02R_Q01_U03": {
+    "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
+    "source_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.041997,
+          0.324184,
+          0.958003,
+          0.375341
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2022_JUNE_02R_Q04_U02": {
+    "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
+    "add_dependencies": [
+      "EDX_4PM1_2022_JUNE_02R_Q04_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2023_JANUARY_01R_Q04_U01": {
+    "source_sha256": "d91bb7d0a08f6db75b5807107f6c0d7b21b034fb55fcf58c80678632ef3bae43",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041997,
+          0.165292,
+          0.958003,
+          0.203264
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 6,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2023_JANUARY_01R_Q04_U02": {
+    "source_sha256": "d91bb7d0a08f6db75b5807107f6c0d7b21b034fb55fcf58c80678632ef3bae43",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041997,
+          0.203264,
+          0.958003,
+          0.248516
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2023_JANUARY_01R_Q04_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction. Start the scored task immediately below its printed setup. The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2023_JANUARY_01R_Q04_U03": {
+    "source_sha256": "d91bb7d0a08f6db75b5807107f6c0d7b21b034fb55fcf58c80678632ef3bae43",
+    "source_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041997,
+          0.248516,
+          0.958003,
+          0.373979
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2023_JANUARY_01R_Q04_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Start the scored task immediately below its printed setup. The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2023_JUNE_01R_Q02_U02": {
+    "source_sha256": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+    "add_dependencies": [
+      "EDX_4PM1_2023_JUNE_01R_Q02_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2023_JUNE_01R_Q08_U01": {
+    "source_sha256": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041997,
+          0.149316,
+          0.958003,
+          0.183234
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.145
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2023_JUNE_01R_Q08_U02": {
+    "source_sha256": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041997,
+          0.183234,
+          0.958003,
+          0.238678
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2023_JUNE_01R_Q08_U03": {
+    "source_sha256": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.145
+        ]
+      },
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.236,
+          0.958,
+          0.258
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 6,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2023_JUNE_01R_Q09_U02": {
+    "source_sha256": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.184,
+          0.958,
+          0.24
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2023_JUNE_01R_Q09_U03": {
+    "source_sha256": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.184,
+          0.958,
+          0.24
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2023_JUNE_01R_Q09_U02",
+    "add_dependencies": [
+      "EDX_4PM1_2023_JUNE_01R_Q09_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2023_JUNE_02_Q07_U02": {
+    "source_sha256": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.041997,
+          0.205142,
+          0.958003,
+          0.267804
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2023_JUNE_02_Q07_U03": {
+    "source_sha256": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.041997,
+          0.318249,
+          0.958003,
+          0.377596
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.042,
+          0.267804,
+          0.958,
+          0.318249
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2023_JUNE_02_Q07_U01",
+      "EDX_4PM1_2023_JUNE_02_Q07_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2023_JUNE_02_Q07_U04": {
+    "source_sha256": "b5d000ed765cf6f36171049428211a774141777a119306c3b138df810798731f",
+    "source_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.041997,
+          0.377596,
+          0.958003,
+          0.453824
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.042,
+          0.267804,
+          0.958,
+          0.318249
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2023_JUNE_02_Q07_U03"
+    ],
+    "remove_dependencies": [
+      "EDX_4PM1_2023_JUNE_02_Q07_U02"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2023_JUNE_02_Q07_U03",
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2023_JUNE_02_Q07_U03",
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Integration follows the expansion in (d), not the earlier change of form alone. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2024_JUNE_01R_Q02_U02": {
+    "source_sha256": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
+    "add_dependencies": [
+      "EDX_4PM1_2024_JUNE_01R_Q02_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2024_JUNE_01R_Q04_U03": {
+    "source_sha256": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
+    "add_dependencies": [
+      "EDX_4PM1_2024_JUNE_01R_Q04_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2024_JUNE_01R_Q06_U01": {
+    "source_sha256": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.174,
+          0.958003,
+          0.215134
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.174
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction. Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2024_JUNE_01R_Q06_U02": {
+    "source_sha256": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.215134,
+          0.958003,
+          0.266562
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.174
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "share_context_with": "EDX_4PM1_2024_JUNE_01R_Q06_U01",
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2024_JUNE_01R_Q08_U02": {
+    "source_sha256": "608fa1635ea5cffef2f47e3369d28b1f65450908bafedfcb589195bbabf5ca8d",
+    "context_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.417
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.042,
+          0.460682,
+          0.958,
+          0.495
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2024_JUNE_02_Q07_U01": {
+    "source_sha256": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.069812,
+          0.958003,
+          0.153561
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2024_JUNE_02_Q07_U02": {
+    "source_sha256": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.224036,
+          0.958003,
+          0.320069
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.153561,
+          0.958,
+          0.224036
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2024_JUNE_02_Q07_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2024_JUNE_02_Q07_U03": {
+    "source_sha256": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12",
+    "context_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.153561,
+          0.958,
+          0.224036
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.313,
+          0.958,
+          0.345
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2024_JUNE_02_Q07_U02"
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2024_JUNE_02_Q08_U03": {
+    "source_sha256": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12",
+    "add_dependencies": [
+      "EDX_4PM1_2024_JUNE_02_Q08_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2024_JUNE_02_Q11_U02": {
+    "source_sha256": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041997,
+          0.13854,
+          0.958003,
+          0.179525
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2024_JUNE_02_Q11_U03": {
+    "source_sha256": "e438d32a442bd3a55152f57721d0e4478388f9f987507ae323830e006f99dc12",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041997,
+          0.179525,
+          0.958003,
+          0.232278
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.179525
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Include the supplied identity as context. The proof is not a prerequisite. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2024_JUNE_02R_Q02_U02": {
+    "source_sha256": "5a454148ed57f00c8b6769985d6347d06edf9b830c5f3b8ed35ce5b03ae2b0a3",
+    "context_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.042,
+          0.055,
+          0.958,
+          0.15
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "Show the original expression whose interval of validity is requested."
+  },
+  "EDX_4PM1_2024_JUNE_02R_Q03_U01": {
+    "source_sha256": "5a454148ed57f00c8b6769985d6347d06edf9b830c5f3b8ed35ce5b03ae2b0a3",
+    "source_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.041997,
+          0.166288,
+          0.958003,
+          0.20178
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2024_JUNE_02R_Q03_U02": {
+    "source_sha256": "5a454148ed57f00c8b6769985d6347d06edf9b830c5f3b8ed35ce5b03ae2b0a3",
+    "source_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.041997,
+          0.20178,
+          0.958003,
+          0.255649
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2024_JUNE_02R_Q03_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "Start the scored task immediately below its printed setup. The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2025_JUNE_02_Q10_U04": {
+    "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
+    "source_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.041997,
+          0.399982,
+          0.958003,
+          0.456231
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2025_JUNE_02_Q11_U02": {
+    "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041997,
+          0.120128,
+          0.958003,
+          0.279674
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 7,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2025_JUNE_02_Q11_U03": {
+    "source_sha256": "994f6f5311090a228ddb16a00582fc9e18541debd6cb2e79cf611f9cc8173ac7",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.041997,
+          0.279674,
+          0.958003,
+          0.383189
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2019_JUNE_02R_Q06_U03": {
+    "source_sha256": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89",
+    "add_dependencies": [
+      "EDX_4PM1_2019_JUNE_02R_Q06_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2019_JUNE_02R_Q10_U03": {
+    "source_sha256": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89",
+    "source_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042001,
+          0.154254,
+          0.957999,
+          0.252967
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2019_JUNE_02R_Q10_U04": {
+    "source_sha256": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.054,
+          0.958,
+          0.152
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.042,
+          0.252967,
+          0.958,
+          0.283383
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2019_JUNE_02R_Q11_U03": {
+    "source_sha256": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89",
+    "add_dependencies": [
+      "EDX_4PM1_2019_JUNE_02R_Q11_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2022_JANUARY_02_Q06_U02": {
+    "source_sha256": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f",
+    "source_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.041997,
+          0.193232,
+          0.958003,
+          0.234421
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 6,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2022_JANUARY_02_Q06_U03": {
+    "source_sha256": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f",
+    "source_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.041997,
+          0.293027,
+          0.958003,
+          0.339558
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.093
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.042,
+          0.234421,
+          0.958,
+          0.293027
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2022_JANUARY_02_Q08_U02": {
+    "source_sha256": "4d4c48f48c215691fa43ecfaece8db11809a3a352de1a257b7845e620bcb046f",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.315791,
+          0.958003,
+          0.358309
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2022_JANUARY_02R_Q09_U01": {
+    "source_sha256": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041997,
+          0.120202,
+          0.958003,
+          0.161721
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 1,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2022_JANUARY_02R_Q09_U03": {
+    "source_sha256": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c",
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.161721,
+          0.958,
+          0.550445
+        ]
+      },
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.594,
+          0.958,
+          0.654
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2023_JUNE_01_Q09_U02": {
+    "source_sha256": "ba28d57c675096ee506fd761a20238d88b708aee24f21a7b5a8fe104bf785293",
+    "source_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.041997,
+          0.209177,
+          0.958003,
+          0.305638
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2023_JUNE_01_Q09_U03": {
+    "source_sha256": "ba28d57c675096ee506fd761a20238d88b708aee24f21a7b5a8fe104bf785293",
+    "context_regions": [
+      {
+        "page": 22,
+        "bbox": [
+          0.042,
+          0.203,
+          0.958,
+          0.347181
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2024_NOVEMBER_02_Q09_U02": {
+    "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.143874,
+          0.958003,
+          0.267804
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2024_NOVEMBER_02_Q09_U03": {
+    "source_sha256": "5e41163cc04fc649a802893b3456807d7951961f1d1c2af2d7841a64ab94154e",
+    "source_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.041997,
+          0.841246,
+          0.958003,
+          0.888617
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.042,
+          0.053,
+          0.958,
+          0.841246
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 8,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2025_JUNE_01R_Q06_U03": {
+    "source_sha256": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
+    "source_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.041997,
+          0.346439,
+          0.958003,
+          0.413972
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.042,
+          0.054,
+          0.958,
+          0.154
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.042,
+          0.29,
+          0.958,
+          0.346439
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Start the scored task immediately below its printed setup."
+  },
+  "EDX_4PM1_2025_JUNE_01R_Q10_U02": {
+    "source_sha256": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.184,
+          0.958,
+          0.629
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2025_JUNE_01R_Q10_U03": {
+    "source_sha256": "57f22c989fbff3b8149f01dcad75119be1026eccb4ac286440c3ba75c4ea5973",
+    "context_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.184,
+          0.958,
+          0.629
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.042,
+          0.668,
+          0.958,
+          0.702
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_01R_Q10_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks. Retain the earlier calculated result needed here, with its own mark limit."
+  },
+  "EDX_4PM1_2024_NOVEMBER_01_Q06_U02": {
+    "source_sha256": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e",
+    "source_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041997,
+          0.246644,
+          0.958003,
+          0.327151
+        ]
+      }
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "End after the allocation, before the new equation, figure or instruction."
+  },
+  "EDX_4PM1_2024_NOVEMBER_01_Q06_U03": {
+    "source_sha256": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e",
+    "context_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.042,
+          0.054,
+          0.958,
+          0.376
+        ]
+      }
+    ],
+    "context_reasons": [
+      "Printed setup for this part"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "Provide the complete printed givens, figure and conditions before this part, without unrelated tasks."
+  },
+  "EDX_4PM1_2019_JUNE_02_Q10_U04": {
+    "source_sha256": "ce7943ff218ae2dbc42980475f83626f7f943a6bac6f7bfbd20c9949f159e5a6",
+    "add_dependencies": [
+      "EDX_4PM1_2019_JUNE_02_Q10_U03"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 2,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2020_JANUARY_01_Q09_U02": {
+    "source_sha256": "cf663ba5c0177bb07782aab3749cab0a1fd05d489614b08530de4e5f5200782e",
+    "add_dependencies": [
+      "EDX_4PM1_2020_JANUARY_01_Q09_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2020_JANUARY_01_Q10_U03": {
+    "source_sha256": "cf663ba5c0177bb07782aab3749cab0a1fd05d489614b08530de4e5f5200782e",
+    "add_dependencies": [
+      "EDX_4PM1_2020_JANUARY_01_Q10_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2022_JUNE_01R_Q08_U03": {
+    "source_sha256": "fd2b9fca6b04320251083ba64af003abbc9deebb9c86897c654531ed1943712e",
+    "add_dependencies": [
+      "EDX_4PM1_2022_JUNE_01R_Q08_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 5,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2023_JANUARY_02R_Q08_U03": {
+    "source_sha256": "ede12411c58f71e6557f5c41cecbaa396f83a0260c6ab0314be6e568a1ce2fcd",
+    "add_dependencies": [
+      "EDX_4PM1_2023_JANUARY_02R_Q08_U02"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 6,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2023_NOVEMBER_02_Q03_U02": {
+    "source_sha256": "9b75e9652d2d6b46f00739ac2e85f484cab8f989abd56fd2135c9a8dee78659a",
+    "add_dependencies": [
+      "EDX_4PM1_2023_NOVEMBER_02_Q03_U01"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 3,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
+  },
+  "EDX_4PM1_2025_NOVEMBER_02_Q09_U04": {
+    "source_sha256": "26aa78e77ce4dad46740d377c814a101b7e319ea35a47defdbb75e47c42f62b4",
+    "add_dependencies": [
+      "EDX_4PM1_2025_NOVEMBER_02_Q09_U03"
+    ],
+    "question_region_box": "CropBox",
+    "marks": 4,
+    "review": "The printed method uses the preceding calculated result. Keep the separate allocations in order."
   }
 }
