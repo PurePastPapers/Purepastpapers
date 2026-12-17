@@ -40,6 +40,7 @@ from tools.boards.aqa import environmental_tasks  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.aqa import further_maths_prompts  # noqa: E402
 from tools.boards.aqa.further_maths_review import apply_review  # noqa: E402
+from tools.boards.common import table_rows  # noqa: E402
 from tools.boards.common.packs import write_pack  # noqa: E402
 from tools.ocralevel import maths_between_parts as between  # noqa: E402
 from tools.ocralevel.maths_links import deps_for  # noqa: E402
@@ -331,6 +332,7 @@ def repair(slug, path, files, dry, report):
     apply_review(paper["paper_id"], qs)
     qs.extend(archive)
     environmental_tasks.apply(paper, qs, assets, qdoc, sdoc)
+    table_rows.apply('aqa-alevel', pid, qs, assets, files[qsha], files[ssha])
     referenced = set()
     for q in qs:
         c = q.get('context', {})

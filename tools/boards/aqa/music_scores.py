@@ -11,6 +11,7 @@ from pathlib import Path
 
 import fitz
 
+from tools.boards.common import reviewed_regions, table_rows
 from tools.boards.common.packs import ROOT, write_json
 
 TRACKS = 'https://cdn.sanity.io/files/p28bar15/green/904998d1db05f0c16371ce92e38656b38b6a3c1a.zip'
@@ -96,6 +97,17 @@ def replay(sources, write=False, available_only=False):
                 if f'Question {n}' not in ' '.join(scores[page - 1].get_text().split()):
                     raise ValueError(f'{pid} score page {page} does not identify Q{n}')
         apply(paper, pack['questions'])
+        # Note-reading solutions may be entirely graphical. A text-only
+        # rebuild would keep the six-mark rubric and omit the actual notes.
+        updated = {}
+        table_rows.apply('aqa-alevel', pid, pack['questions'], updated, files[0], files[1])
+        if updated:
+            images = ROOT / 'data/aqaalmusic-assets' / (pid + '.json')
+            atlas = json.loads(images.read_bytes())
+            if reviewed_regions.update_assets(atlas, updated):
+                if not write:
+                    raise ValueError(f'{pid}: stale notation in the mark scheme')
+                write_json(images, atlas, compact=True)
         if write:
             write_json(path, pack)
         elif pack != json.loads(path.read_text()):

@@ -200,6 +200,16 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             assets[name] = render(source, normalised)
 
 
+def update_assets(table, updated):
+    """Replace only re-rendered images in the lossless catalogue."""
+    images_changed = False
+    for name, raw in updated.items():
+        entry = {'sha256': sha256(raw).hexdigest(), 'base64': b64encode(raw).decode()}
+        images_changed |= entry != table['assets'].get(name)
+        table['assets'][name] = entry
+    return images_changed
+
+
 def replay(review, sources, render, write=False, *, amend=None, indent=2):
     for pid, spec in review.items():
         slug = spec['bank']
@@ -218,11 +228,7 @@ def replay(review, sources, render, write=False, *, amend=None, indent=2):
                   resolve_insert=lambda item: sources / (item['sha256'] + '.pdf'))
             if amend:
                 amend(pack['papers'][0], pack['questions'], updated, qp, ms, render)
-        images_changed = False
-        for name, raw in updated.items():
-            entry = {'sha256': sha256(raw).hexdigest(), 'base64': b64encode(raw).decode()}
-            images_changed |= entry != table['assets'].get(name)
-            table['assets'][name] = entry
+        images_changed = update_assets(table, updated)
         changed = images_changed or pack != old
         if changed:
             if not write:

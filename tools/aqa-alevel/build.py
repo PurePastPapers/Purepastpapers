@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE))
 import alayout  # noqa: E402
 from tools.boards.aqa import environmental_tasks, media_figures, product_design  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
+from tools.boards.common import table_rows  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 
 QUALS = json.loads((ROOT / 'tools/boards/aqa/written_catalogue_quals.json').read_text())
@@ -158,6 +159,7 @@ def build_paper(code, paper, docs, sources, subject):
             reason = q['context'].get('required_stimulus_unavailable')
             if reason:
                 held.append({'label': q['scheme_question_number'], 'marks': q['marks'], 'reason': reason})
+    table_rows.apply('aqa-alevel', pid, questions, crops, qpath, mpath)
     entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)
     return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(pack_paper['question_ids']),
                                'marks': available, 'held': held, 'choice_groups': [len(g) for g in pack_groups]}

@@ -24,8 +24,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'physics'))
+sys.path.insert(0, str(HERE.parent / 'parts'))
 sys.path.insert(0, str(HERE))
 from render import SourceRenderer  # noqa: E402
+from source_reviews import include_scheme_illustrations, scheme_signature  # noqa: E402
 from schemes import scheme_regions  # noqa: E402
 from resolve import resolve, paper_index  # noqa: E402
 from reviews import route_of, leaf_id, papers as importable_papers  # noqa: E402
@@ -85,6 +87,7 @@ def build_paper(paper, research, spec):
         raise ValueError('Reviews must cover exactly the publishable units')
     leaves = {p['id']: p for s in spec['sections'] for t in s['topics'] for p in t['points']}
     schemes = scheme_regions(ms, [u['label'] for u in cand['units']])
+    include_scheme_illustrations(pid, cand['source_sha256'], ms_sha, cand['units'], schemes)
     qr, sr = SourceRenderer(qp), SourceRenderer(ms)
     rr = {d['file_name']: SourceRenderer(sources / d['file_name']) for d in resource_docs}
     root = REPO / 'assets/gcsegeog' / pid
@@ -237,7 +240,7 @@ def build_job(job):
     if not review.exists() or not cand.exists():
         return {'paper_id': pid, 'status': 'awaiting_review_or_source'}
     target = REPO / 'data/packs/gcsegeog' / f'{pid}.json'
-    signature = hashlib.sha256(SIGNATURE + cand.read_bytes() + review.read_bytes() +
+    signature = hashlib.sha256(SIGNATURE + scheme_signature(pid) + cand.read_bytes() + review.read_bytes() +
                                (REPO / 'data/specs' / f'{SUBJECT}.json').read_bytes() +
                                (REPO / 'data/imports/gcsegeog/inventory/8035-inventory.json').read_bytes() +
                                b''.join((HERE / f).read_bytes() for f in ('build.py', 'figures.py', 'resolve.py', 'schemes.py', 'reviews.py'))).hexdigest()

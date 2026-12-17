@@ -1426,3 +1426,21 @@ test('Printed workspaces stay with their task and the first row of a matrix stay
   assert.ok(covers(further('2021_NOVEMBER_01_Q11_U01').context_regions, 16, .09, .2));
   assert.ok(covers(further('2021_NOVEMBER_01_Q12_U01').context_regions, 18, .09, .15));
 });
+
+test('AQA completed tables, model diagrams and notated answers accompany their marking instructions', () => {
+  for (const [bank, key, page, top, bottom] of [
+    ['aqagcsedt', '8552_2022_JUNE_W_Q22_P31', 25, .475, .923],
+    ['aqagcsefmath', '8365_2021_NOVEMBER_01_Q19_P25', 22, .775, .899],
+    ['aqaalenvsci', '7447_2022_JUNE_01_Q05_1', 11, .24, .58],
+    ['aqaalmusic', '7272_2020_NOVEMBER_W_Q02', 5, .10, .436],
+    ['aqaalmusic', '7272_2022_JUNE_W_Q02', 4, .65, .889],
+    ['aqaalmusic', '7272_2024_JUNE_W_Q02', 4, .661, .926],
+    ['geography', '7036_SAMPLE_02_Q03_P01', 17, .29, .66],
+    ['geography', '7036_SAMPLE_02_Q04_P01', 20, .30, .685],
+    ['psychology', '7181_SAMPLE_02_Q03_P00', 5, .31, .63],
+    ['psychology', '7182_2022_JUNE_01_Q16_P00', 18, .20, .407],
+    ['gcsegeog', '8035_2025_JUNE_01_Q04_P05', 38, .112, .338],
+    ['gcsegeog', '8035_SAMPLE_03_Q01_P01', 4, .30, .61],
+    ['aqachem', '7405_2023_JUNE_02_Q04_2', 18, .54, .749],
+  ]) assert.ok(covers(part(bank, 'AQA_' + key).scheme_regions, page, top, bottom), key);
+});

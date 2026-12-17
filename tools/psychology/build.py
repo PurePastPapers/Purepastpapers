@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE.parent / 'parts'))
 sys.path.insert(0, str(HERE))
 from render import SourceRenderer  # noqa: E402
 from source_reviews import apply_scenarios, load_source_review, reviewed_dependencies  # noqa: E402
+from source_reviews import include_scheme_illustrations, scheme_signature  # noqa: E402
 from schemes import scheme_regions  # noqa: E402
 from reviews import ROUTE_TOPICS, leaf_id, route_of  # noqa: E402
 
@@ -99,6 +100,7 @@ def build_paper(paper, research, spec):
     leaves = {p['id']: p for s in spec['sections'] for t in s['topics'] for p in t['points']}
     as_shared = set(spec['as_section_map'].values())
     schemes = scheme_regions(ms, order)
+    include_scheme_illustrations(pid, cand['source_sha256'], ms_sha, cand['units'], schemes)
     qr, sr = SourceRenderer(qp), SourceRenderer(ms)
     root = REPO / 'assets/psychology' / pid
     rel = lambda p: p.relative_to(REPO).as_posix()
@@ -242,7 +244,7 @@ def build_job(job):
     if not review.exists() or not cand.exists():
         return {'paper_id': pid, 'status': 'awaiting_review_or_source'}
     target = REPO / 'data/packs/psychology' / f'{pid}.json'
-    signature = hashlib.sha256(SIGNATURE + cand.read_bytes() + review.read_bytes() + Path(__file__).read_bytes() + (HERE / 'schemes.py').read_bytes() +
+    signature = hashlib.sha256(SIGNATURE + scheme_signature(pid) + cand.read_bytes() + review.read_bytes() + Path(__file__).read_bytes() + (HERE / 'schemes.py').read_bytes() +
                                SCENARIO_REVIEW.read_bytes() + (REPO / 'data/specs' / f'{SUBJECT}.json').read_bytes()).hexdigest()
     try:
         if target.exists() and json.loads(target.read_text()).get('build_signature') == signature and (REPO / 'assets/psychology' / pid).exists():
