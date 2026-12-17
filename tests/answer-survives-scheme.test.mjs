@@ -117,8 +117,7 @@ test('a typed answer survives opening the mark scheme and going back', {
     if (await back.count()) await back.click();
     assert.equal(await answer.inputValue(), 'second go', 'practice: unsaved answer kept after reload');
     await card.getByRole('button', { name: 'Show mark scheme' }).click();
-    await card.locator('[data-nudge="1"]').click();
-    await card.locator('[data-nudge="1"]').click();
+    await card.locator('[data-markpick] [data-pick="2"]').click();
     await card.getByText('Saved 2/3').waitFor();
     await page.reload();
     await card.waitFor();
