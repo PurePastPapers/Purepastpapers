@@ -461,6 +461,7 @@ class Plot:
         minor_x = minor_x or major_x / 5
         minor_y = minor_y or major_y / 5
         ax = self.ax
+        self._graph_paper = True
         for x in _steps(x0, x1, minor_x):
             ax.plot([x, x], [y0, y1], color=GRID_MINOR, lw=0.35, zorder=0)
         for y in _steps(y0, y1, minor_y):
@@ -497,17 +498,19 @@ class Plot:
                 ax.plot([x, x], [x_axis_y, x_axis_y - self.px_y(3)], color=INK, lw=LW_THIN)
                 # the digits sit under the tick and the minus sign hangs to the left, as on printed grids
                 shift = -self.px_x(3) if x < 0 else 0
-                self._grid_number(x + shift, x_axis_y - self.px_y(5), fmt(x), 'center', 'top')
+                self._grid_number(x + shift, x_axis_y - self.px_y(5), fmt(x), 'center', 'top', kind=('x', x, x_axis_y, x_step * x_every))
             for y in _steps(self.ymin, self.ymax, y_step):
                 if abs(y - x_axis_y) < 1e-9 or (round(y / y_step) % y_every):
                     continue
                 ax.plot([y_axis_x, y_axis_x - self.px_x(3)], [y, y], color=INK, lw=LW_THIN)
-                self._grid_number(y_axis_x - self.px_x(5), y, fmt(y), 'right', 'center')
+                self._grid_number(y_axis_x - self.px_x(5), y, fmt(y), 'right', 'center', kind=('y', y_axis_x, y, y_step * y_every))
         if origin and x_axis_y == 0 and y_axis_x == 0:
-            self._grid_number(-self.px_x(4), -self.px_y(4), 'O', 'right', 'top', italic=True)
+            self._grid_number(-self.px_x(4), -self.px_y(4), 'O', 'right', 'top', italic=True, kind=('o', 0, 0, 0))
 
-    def _grid_number(self, x, y, s, ha, va, italic=False):
-        """A number printed on a grid: a white patch the size of its glyphs keeps grid lines out of it."""
+    def _grid_number(self, x, y, s, ha, va, italic=False, kind=None):
+        """A number printed on a grid: a white patch the size of its glyphs keeps grid lines out of it.
+        kind = ('x', tick x, axis y, step), ('y', axis x, tick y, step) or ('o', 0, 0, 0) lets save() move the number
+        beside its tick when a curve runs through it (see _clear_numbers)."""
         em = FS_SMALL * 96 / 72  # CSS px
         widths = {'−': 0.62, '-': 0.62, '.': 0.27, ',': 0.27, ' ': 0.27}
         w = sum(widths.get(c, 0.5) for c in s) * em
@@ -519,10 +522,103 @@ class Plot:
             base = y - self.px_y(ink / 2)
         left = {'center': x - self.px_x(w / 2), 'right': x - self.px_x(w), 'left': x}[ha]
         pad = 1.5
-        self.ax.add_patch(Rectangle((left - self.px_x(pad), base - self.px_y(pad)), self.px_x(w + 2 * pad), self.px_y(ink + 2 * pad),
-                                    facecolor='white', edgecolor='none', zorder=0.5, clip_on=False))  # over grid lines only
-        self.ax.text(x, base, f'${s}$' if italic else s, ha=ha, va='baseline', fontsize=FS_SMALL + (0.5 if italic else 0),
-                     clip_on=False, zorder=5)
+        rect = Rectangle((left - self.px_x(pad), base - self.px_y(pad)), self.px_x(w + 2 * pad), self.px_y(ink + 2 * pad),
+                         facecolor='white', edgecolor='none', zorder=0.5, clip_on=False)  # over grid lines only
+        self.ax.add_patch(rect)
+        if italic:
+            w *= 1.35  # an italic capital is wider than a digit
+        text = self.ax.text(x, base, f'${s}$' if italic else s, ha=ha, va='baseline', fontsize=FS_SMALL + (0.5 if italic else 0),
+                            clip_on=False, zorder=5)
+        if not hasattr(self, '_numbers'):
+            self._numbers = []
+        self._numbers.append({'rect': rect, 'text': text, 'left': left, 'base': base, 'w': w, 'ink': ink, 'pad': pad, 'kind': kind})
+
+    def _clear_numbers(self):
+        """Move axis numbers that a curve runs through.
+
+        A sketch's curve often crosses the axis at a labelled tick (a root at x = 2, cos x at 90°), and
+        a number printed centred under the tick is then struck through. As on printed papers, such a
+        number goes beside its tick, on the side the curve leaves clear: x numbers to the left or
+        right, y numbers above or below, O into another corner. On graph paper a number labels its
+        grid line, so it moves only where the lines are far apart (at least three number-widths), as
+        on a trig graph in 90° steps. A number stays where it is if every other place is blocked too."""
+        nums = getattr(self, '_numbers', [])
+        if not any(n['kind'] for n in nums):
+            return
+        T = self.ax.transData
+        k = self.fig.dpi / 96  # display px per CSS px
+        samples = []
+        for ln in self.ax.lines:
+            if ln.get_zorder() < 3 or ln.get_linestyle() in ('None', 'none', '', ' '):
+                continue
+            xy = np.column_stack([np.asarray(ln.get_xdata(), float), np.asarray(ln.get_ydata(), float)])
+            if len(xy) < 2:
+                continue
+            d = T.transform(xy)
+            for a, b in zip(d[:-1], d[1:]):
+                if np.isfinite(a).all() and np.isfinite(b).all():
+                    n = int(np.hypot(*(b - a)) / k) + 1
+                    samples.append(a + (b - a) * np.linspace(0, 1, n + 1)[:, None])
+        if not samples:
+            return
+        ink_pts = np.vstack(samples)
+        renderer = self.fig.canvas.get_renderer()
+        mine = {id(n['text']) for n in nums}
+        others = [t.get_window_extent(renderer) for t in self.ax.texts if id(t) not in mine and t.get_visible() and t.get_text()]
+        others = [(b.x0, b.y0, b.x1, b.y1) for b in others]
+
+        def box(n, L, B):
+            return (L, B, L + n['w'] * k, B + n['ink'] * k)
+
+        def placed(n):
+            L, B = T.transform((n['left'], n['base']))
+            return box(n, L, B)
+
+        boxes = {id(n['text']): placed(n) for n in nums}
+
+        def blocked(n, bx):
+            m = 1.6 * k
+            x0, y0, x1, y1 = bx[0] - m, bx[1] - m, bx[2] + m, bx[3] + m
+            if np.any((ink_pts[:, 0] > x0) & (ink_pts[:, 0] < x1) & (ink_pts[:, 1] > y0) & (ink_pts[:, 1] < y1)):
+                return True
+            for o in others + [b for key, b in boxes.items() if key != id(n['text'])]:
+                if o[0] < x1 and o[2] > x0 and o[1] < y1 and o[3] > y0:
+                    return True
+            return False
+
+        paper = getattr(self, '_graph_paper', False)
+        for n in nums:
+            if not n['kind']:
+                continue
+            current = boxes[id(n['text'])]
+            if not blocked(n, current):
+                continue
+            kind, a, b, step = n['kind']
+            W, H = n['w'] * k, n['ink'] * k
+            if paper and kind != 'o':
+                gap = abs((T.transform((step, 0)) - T.transform((0, 0)))[0]) if kind == 'x' \
+                    else abs((T.transform((0, step)) - T.transform((0, 0)))[1])
+                if gap < 3 * (W if kind == 'x' else H):
+                    continue
+            tx, ty = T.transform((a, b))
+            if kind == 'x':      # beside the tick, on the same line
+                B = current[1]
+                options = [(tx + 3 * k, B), (tx - 3 * k - W, B)]
+            elif kind == 'y':    # above or below the tick, against the axis; else across the axis
+                R = tx - 5 * k
+                options = [(R - W, ty + 2 * k), (R - W, ty - 2 * k - H), (tx + 5 * k, ty - H / 2)]
+            else:                # O: the other corners of the origin
+                options = [(tx + 4 * k, ty + 4 * k), (tx + 4 * k, ty - 4 * k - H), (tx - 4 * k - W, ty + 4 * k)]
+            for L, B in options:
+                bx = box(n, L, B)
+                if not blocked(n, bx):
+                    dl, db = T.inverted().transform((L, B))
+                    n['text'].set_position((dl, db))
+                    n['text'].set_ha('left')
+                    n['rect'].set_xy((dl - self.px_x(n['pad']), db - self.px_y(n['pad'])))
+                    n['left'], n['base'] = dl, db
+                    boxes[id(n['text'])] = bx
+                    break
 
     def box_axes(self, x_label='', y_label='', x_ticks=None, y_ticks=None, fmt=None, y_label_vertical=True):
         """Statistics axes along the left and bottom edges, with titles."""
@@ -617,6 +713,7 @@ class Plot:
         self.ax.plot(pts[:, 0], pts[:, 1], color=INK, lw=lw, zorder=3, solid_joinstyle='miter')
 
     def save(self, path=None):
+        self._clear_numbers()
         return save(self.fig, path)
 
 

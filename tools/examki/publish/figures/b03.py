@@ -105,11 +105,11 @@ def trapezium(sh, k):
     m, n = (int(v) for v in re.search(r'AB : the length of CD = (\d+) : (\d+)|CD = (\d+) : (\d+)', t).groups()[:2]) \
         if re.search(r'AB : the length of CD = (\d+) : (\d+)', t) else (2, 3)
     m, n = (int(v) for v in re.search(r'the length of CD = (\d+) : (\d+)', t).groups())
-    h = bc * math.sin(math.radians(30))
-    L = 2 * area / ((1 + m / n) * h)
-    ab = L * m / n
+    # one fixed layout, not to scale: to scale, AB could be measured off the drawing
+    bcd, L, ab = 2.6, 5.0, 3.1
+    h = bcd * math.sin(math.radians(30))
     D, C = (0, 0), (L, 0)
-    B = (L - bc * math.cos(math.radians(30)), h)
+    B = (L - bcd * math.cos(math.radians(30)), h)
     A = (B[0] - ab, h)
     xs = [A[0], B[0], C[0], D[0]]
     sc = 330 / (max(xs) - min(xs))
@@ -256,7 +256,7 @@ def tangent_cyclic(sh, k):
     t = sh['question_text']
     abd = float(re.search(r'Angle ABD = (\d+)°', t).group(1))
     pt = lambda a: np.array([math.cos(math.radians(a)), math.sin(math.radians(a))])
-    A, B, C, D = pt(205), pt(270), pt(25), pt(140)
+    A, B, C, D = pt(192), pt(270), pt(25), pt(118)
     g = fl.Geo(-1.75, 1.75, -1.25, 1.2, scale=105)
     g.circle((0, 0), 1)
     g.poly([A, B, C, D])
@@ -268,7 +268,7 @@ def tangent_cyclic(sh, k):
         g.label(P_, s_, away=(0, 0), px=12)
     g.text((S[0] - g.d(8), S[1]), 'S', ha='right')
     g.text((T[0] + g.d(8), T[1]), 'T', ha='left')
-    g.angle(tuple(B), tuple(A), tuple(D), f'{abd:g}°', r_px=40, label_px=64)
+    g.angle(tuple(B), tuple(A), tuple(D), f'{abd:g}°', r_px=52, label_px=68)
     alt = (f'A circle with four points A, B, C and D on it forming quadrilateral ABCD, with the diagonal BD drawn. A straight line SBT '
            f'touches the circle at B, with S on the left (the side of A) and T on the right. Angle ABD is marked {abd:g}°.')
     return [F(g.save(), alt=alt, na=True)]
@@ -378,10 +378,13 @@ def tri_in_tri(sh, k):
     db = float(re.search(r'DB = ([\d.]+) cm', t).group(1))
     ab = ad + db
     eb = math.sqrt(db ** 2 - de ** 2)
-    cb = eb * ab / db
-    ac = de * ab / db
+    # fixed proportions, not to scale: to scale, CB could be measured off the drawing
+    frac = db / ab
+    cb = 4.0
+    ac = 3.0
+    frac = min(max(frac, 0.3), 0.55)
     Cc, Bb, Aa = np.array([0, 0.0]), np.array([cb, 0.0]), np.array([0, ac])
-    Dd = Bb + (Aa - Bb) * db / ab
+    Dd = Bb + (Aa - Bb) * frac
     Ee = np.array([Dd[0], 0.0])
     g = fl.Geo(-1, cb + 1.2, -1, ac + 1, scale=300 / cb)
     g.poly([Cc, Bb, Aa])

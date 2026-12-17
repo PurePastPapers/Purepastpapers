@@ -102,12 +102,8 @@ def quad_two_triangles(sh, k):
     ac = 2 * area / (ab * math.sin(math.radians(bac)))
     cad = 180 - acd - adc
     ad = ac * math.sin(math.radians(acd)) / math.sin(math.radians(adc))
-    P = {'A': np.array([0.0, 0.0]), 'C': np.array([ac, 0.0]),
-         'B': ab * np.array([math.cos(math.radians(-bac)), math.sin(math.radians(-bac))]),
-         'D': ad * np.array([math.cos(math.radians(cad)), math.sin(math.radians(cad))])}
-    # turn the quadrilateral so that it sits wider than tall, B and D left and right of AC's line
-    best = min(range(-90, 91, 5), key=lambda r: abs(_aspect(_rot(P, r)) - 1.25) + (0 if _rot(P, r)['A'][0] < _rot(P, r)['C'][0] else 9))
-    P = _rot(P, best)
+    # one fixed, not-to-scale layout for all versions (a to-scale drawing would let the answer be measured)
+    P = {'A': np.array([1.2, 2.57]), 'B': np.array([0.0, 0.0]), 'C': np.array([1.8, 0.29]), 'D': np.array([3.3, 2.27])}
     g = _fit_geo(P, width_px=330)
     A, B, C, D = P['A'], P['B'], P['C'], P['D']
     g.poly([A, B, C, D])
@@ -116,7 +112,7 @@ def quad_two_triangles(sh, k):
     for name, p in P.items():
         g.label(p, name, away=cen, px=12)
     g.side(A, B, f'{_fmt(ab)} cm', away=C)
-    g.angle(A, B, C, f'{_fmt(bac)}°', r_px=26)
+    g.angle(A, B, C, f'{_fmt(bac)}°', r_px=30, label_px=50)
     g.angle(C, A, D, f'{_fmt(acd)}°', r_px=22)
     g.angle(D, A, C, f'{_fmt(adc)}°', r_px=20)
     alt = (f'Quadrilateral ABCD with diagonal AC. Triangle ABC is on one side of AC and triangle ACD on the other. '
@@ -250,7 +246,8 @@ def pentagon_angles(sh, k):
     md = mult[re.search(r'Angle d is (\w+) times', t).group(1)]
     me = mult[re.search(r'Angle e is (\w+) times', t).group(1)]
     a = (540 - b) / (2 + md + me)
-    angs = [a, b, a, md * a, me * a]  # interior angles at vertices a, b, c, d, e
+    # one fixed, not-to-scale pentagon for all versions (the given angles can be very different from the drawing)
+    angs = [100, 115, 100, 110, 115]
     pts, l = _pentagon_with_angles(angs)
     # check orientation: anticlockwise polygon expected
     P = {n: p for n, p in zip('abcde', pts)}
@@ -428,10 +425,8 @@ def circle_tangent(sh, k):
     t = sh['question_text']
     th = _f(re.search(r'Angle BCD = ([\d.]+)°', t).group(1))
     mult = _f(re.search(r'Angle OAB = (\d+) × angle OAC', t).group(1))
-    y = th / (mult + 1)
-    acb = 90 + y - th
-    abc = 90 - y
-    arc_bc, arc_ab, arc_ac = 2 * th, 2 * acb, 2 * abc
+    # one fixed, not-to-scale layout for all versions (to scale, BCD can be a thin sliver and the answer measurable)
+    arc_bc, arc_ab, arc_ac = 150, 100, 110
     ang = lambda d: np.array([math.cos(math.radians(d)), math.sin(math.radians(d))])
     O = np.array([0.0, 0.0])
     # start with C at the bottom, B anticlockwise from C, then A
@@ -448,11 +443,11 @@ def circle_tangent(sh, k):
     for P_, Q_ in ((O, A), (O, B), (A, B), (A, C), (B, C)):
         g.seg(P_, Q_)
     g.dot(O, size=3)
-    g.label(O, 'O', direction='ne', px=10)
+    g.label(O, 'O', direction='se', px=10)
     for n_, p in (('A', A), ('B', B), ('C', C)):
         g.label(p, n_, away=O, px=11)
     g.text(D + tang * g.d(2) + np.array([0, g.d(12)]) * 0 + np.array([g.d(10), 0]), 'D', ha='left')
-    g.angle(C, B, D, f'{_fmt(th)}°', r_px=20, label_px=2 * 130 * math.sin(math.radians(th / 2)) + 14)
+    g.angle(C, B, D, f'{_fmt(th)}°', r_px=24, label_px=42)
     alt = (f'Circle with centre O. A, B and C are points on the circle. The tangent at C is drawn and D is a point on it. '
            f'Lines OA, OB, AB, AC and BC are drawn. Angle BCD is marked {_fmt(th)}°.')
     return [F(g.save(), alt=alt, na=True)]
@@ -581,9 +576,9 @@ def two_polygons(sh, k):
     g.poly(poly2)
     g.seg(A, D)
     g.seg(C, D)
-    g.label(A, 'A', direction='nw', px=15)
-    g.label(C, 'C', direction='ne', px=15)
-    g.label(B, 'B', direction='s', px=8)
+    g.label(A, 'A', direction='n', px=13)
+    g.label(C, 'C', direction='n', px=13)
+    g.label(B, 'B', direction='e', px=12)
     g.label(D, 'D', direction='n', px=8)
     alt = (f'Two congruent regular {n}-sided polygons side by side, sharing the edge that goes down from B. '
            f'Above B is a gap shaped like a quadrilateral ABCD: A is the vertex of the left polygon next to B, '
@@ -697,16 +692,17 @@ def pyramid(sh, k):
     t = sh['question_text']
     vf = _f(re.search(r'VF = (\d+(?:\.\d+)?) cm', t).group(1))
     ang_ = _f(re.search(r'Angle VCM = (\d+)°', t).group(1))
-    fc = vf / math.tan(math.radians(ang_))
-    mc = 1.5 * fc
-    s = mc * 2 / math.sqrt(3)
-    pr = Proj3(az=-14, el=26)
+    # one fixed, not-to-scale pyramid for all versions (to scale, the shape would reveal the answer)
+    s = 8.0
+    mc = s * math.sqrt(3) / 2
+    vfd = 6.5
+    pr = Proj3(az=-36, el=20)
     Aw = np.array([-s / 2, 0, 0.0])
     Bw = np.array([s / 2, 0, 0.0])
     Cw = np.array([0, 0, mc])
     Mw = np.array([0, 0, 0.0])
     Fw = Mw + (Cw - Mw) / 3
-    Vw = Fw + np.array([0, vf, 0])
+    Vw = Fw + np.array([0, vfd, 0])
     W = {'A': Aw, 'B': Bw, 'C': Cw, 'V': Vw, 'M': Mw, 'F': Fw}
     Pp = {n_: pr(p) for n_, p in W.items()}
     # faces and visibility

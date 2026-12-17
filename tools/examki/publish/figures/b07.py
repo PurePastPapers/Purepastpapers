@@ -126,7 +126,10 @@ def q04(sh, k):
                        f'"{yes}" and "{no}". All blank probabilities are to be completed.')]
 
 
-# U02 (b): the question text gives all the information; no figure needed (not registered).
+# U02 (b): the question text gives all the information; the tree placeholder is dropped on purpose.
+@fig(N + 'Q04_U02')
+def q04b(sh, k):
+    return []
 
 
 # ───────────────────────── Nov 2024 3H Q08: right-angled triangle ─────────────────────────
@@ -434,6 +437,9 @@ def j1q08(sh, k):
     ST_, RQ_, PR_ = {1: (12, 16, 20), 2: (15, 25, 30), 3: (14, 35, 25)}[k]
     sc = min(300 / H, 300 / W) if k != 3 else min(260 / H, 340 / W)
     g = fl.Geo(-1.3 * 14 / sc * 1.0 - 0.6, W + 0.8, -0.9, H + 0.9, scale=sc)
+    # S, T are drawn at a fixed height (not to scale) so the picture does not reveal the length asked for
+    hh = 0.35 * H
+    ww = W * (H - hh) / H
     Pp, Rp, Qp, Sp, Tp = np.array([0, H]), np.array([0.0, 0]), np.array([W, 0.0]), np.array([0.0, hh]), np.array([ww, hh])
     g.poly([Pp, Rp, Qp])
     g.seg(Sp, Tp)
@@ -448,7 +454,7 @@ def j1q08(sh, k):
     g.label(Tp, T, direction=u(20), px=11)
     g.side(Sp, Tp, f'{ST_} cm', away=Pp, px=10)
     g.side(Rp, Qp, f'{RQ_} cm', away=Pp, px=10)
-    g.text((-g.d(26), H * {1: 0.62, 2: 0.68, 3: 0.3}[k]), f'{PR_} cm', ha='right')
+    g.text((-g.d(26), H * 0.68), f'{PR_} cm', ha='right')
     return [F(g.save(), alt=f'Right-angled triangle {P}{R}{Q} with the right angle at {R}; {R} is at the bottom left, {P} directly above it and {Q} to the right. '
                             f'{S} is on {P}{R} and {T} is on {P}{Q}, with {S}{T} parallel to {R}{Q} (marked with arrows). '
                             f'{S}{T} = {ST_} cm, {R}{Q} = {RQ_} cm and {P}{R} = {PR_} cm.', na=True)]
@@ -530,10 +536,12 @@ def j2q03(sh, k):
     g.seg((b / 2, h), (b / 2, d / 2 + h / 3 + 0.0), dashed=True, lw=fl.LW_THIN)
     g.seg((b / 2, h / 3 - d / 2), (b / 2, 0), dashed=True, lw=fl.LW_THIN)
     g.right_angle((b / 2, 0), Bp, A, px=8)
-    g.seg((cc[0] - d / 2, cc[1]), (cc[0] + d / 2, cc[1]), lw=fl.LW_THIN)
-    g.text((cc[0], cc[1] + g.d(12)), f'{d} m')
+    g.ax.plot([cc[0] - d / 2, cc[0] + d / 2], [cc[1], cc[1]], color=fl.INK, lw=fl.LW_THIN, zorder=6)
+    g.ax.text(cc[0], cc[1] + g.d(11), fl.tex(f'{d} m'), ha='center', va='center', fontsize=fl.FS, zorder=7)
     g.side(Bp, C, f'{b} m', away=A, px=10)
-    g.text((b / 2 - g.d(17), h * 0.72), f'{h} m', ha='right', rotation=90)
+    ymid = (h + h / 3 + d / 2) / 2
+    g.ax.text(b / 2, ymid, fl.tex(f'{h} m'), ha='center', va='center', rotation=90, fontsize=fl.FS, zorder=7,
+              bbox=dict(facecolor='#d4d4d4', edgecolor='none', pad=1.5))
     return [F(g.save(), alt=f'Plan of a garden: an isosceles triangle with base {b} m and perpendicular height {h} m (shown by a dashed line with a right angle at the base). '
                             f'The triangle is shaded grey. Inside it is an unshaded circle of diameter {d} m.', na=True)]
 
@@ -568,7 +576,8 @@ def j2q04(sh, k):
 
 @fig(J2 + 'Q07_U01')
 def j2q07(sh, k):
-    AB, BC = {1: (9, 5), 2: (3, 8), 3: (11, 6)}[k]
+    ABt, BCt = {1: (9, 5), 2: (3, 8), 3: (11, 6)}[k]
+    AB, BC = (8.0, 5.0) if ABt > BCt else (4.5, 7.0)   # fixed, not-to-scale layout; the labels carry the real lengths
     sc = min(300 / AB, 250 / BC, 40)
     g = fl.Geo(-0.7, AB + 0.8, -0.9, BC + 0.9, scale=sc)
     A, Bp, C = np.array([0.0, BC]), np.array([float(AB), BC]), np.array([float(AB), 0.0])
@@ -578,9 +587,10 @@ def j2q07(sh, k):
     g.label(A, 'A', away=cen)
     g.label(Bp, 'B', away=cen)
     g.label(C, 'C', away=cen)
-    g.side(A, Bp, f'{AB} cm', away=C)
-    g.side(Bp, C, f'{BC} cm', away=A)
-    g.angle(C, A, Bp, 'x°', r_px=34, label_px=72 if k == 2 else 50)
+    g.side(A, Bp, f'{ABt} cm', away=C)
+    g.side(Bp, C, f'{BCt} cm', away=A)
+    g.angle(C, A, Bp, 'x°', r_px=34, label_px=50)
+    AB, BC = ABt, BCt
     return [F(g.save(), alt=f'Right-angled triangle ABC with the right angle at B. A is at the top left, B at the top right and C directly below B. '
                             f'AB = {AB} cm and BC = {BC} cm. The angle at C, angle BCA, is marked x°.', na=True)]
 
@@ -633,7 +643,7 @@ def _jar(g, x, H, w_ratio=0.62):
 @fig(J2 + 'Q16_U01')
 def j2q16(sh, k):
     vs, vl, hl = {1: (40, 1000, 15), 2: (54, 864, 14), 3: (30, 1200, 18)}[k]
-    hs = hl / (vl / vs) ** (1 / 3)
+    hs = hl * 0.36   # fixed ratio (not to scale), so the drawing does not reveal h
     xl, xs = 0.0, 0.0
     big = 9.0
     scale_ = big / hl

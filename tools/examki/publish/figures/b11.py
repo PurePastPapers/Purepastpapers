@@ -357,7 +357,8 @@ def rational(sh, k):
     p.dot((xq, yq), size=3.4)
     p.text((xq - p.px_x(8), yq + p.px_y(2)), 'Q', ha='right', va='bottom')
     # labels: l near its upper end, C on the right-hand branch
-    p.text((lx1 - p.px_x(4), m * lx1 + c), 'l', ha='right', va='top')
+    lxl = lx1 - p.px_x(18)
+    p.text((lxl + p.px_x(9), m * lxl + c - p.px_y(12)), 'l', ha='left', va='center')   # below the line, clear of its end
     xc = a2 + 0.55 * (x1 - a2)
     p.text((xc + p.px_x(2), f(xc) + p.px_y(8)), 'C', ha='left', va='bottom')
     return [F(p.save(), caption='Figure 3',
@@ -434,7 +435,7 @@ def region_R(sh, k):
     p.text((lo, -p.px_y(5)), d['lo_s'], va='top', raw=d['lo_raw'])
     p.text((hi, -p.px_y(5)), d['hi_s'], va='top', raw=d['hi_raw'])
     p.text((a + p.px_x(4), -p.px_y(5)), str(a), va='top', ha='left')
-    xc = a * 0.24
+    xc = xl * 1.35               # keep the C label beside the curve, inside the frame
     p.text((xc + p.px_x(7), f(xc)), 'C', ha='left', va='bottom')
     return [F(p.save(), caption='Figure 5',
               alt=f'Figure 5: sketch of the curve C for 0 < x < {a}, on x and y axes with origin O. The curve comes down from high up '

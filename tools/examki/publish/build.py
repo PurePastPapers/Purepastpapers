@@ -1,6 +1,6 @@
 """Publish the ExamKI shadow questions as AI practice papers.
 
-    python3 tools/examki/publish/build.py [--check] [--allow-missing] [PAPER_ID ...]
+    python3 tools/examki/publish/build.py [--check] [--lenient] [--allow-missing] [--jobs=N] [PAPER_ID ...]
 
 For every paper in data/examki/shadows/ this writes
   data/packs/examki-ai/<PAPER>_AI.json   three AI papers (versions A, B, C from shadows S1, S2, S3)
@@ -11,7 +11,8 @@ and registers each pack in data/packs/index.json.
 Questions are typeset from the shadow's plain-text maths (typeset.py, layout.py) with diagrams
 drawn by figures/*.py. A unit whose text needs a diagram that has not been drawn is left out
 (unless --allow-missing), as are units the generator skipped; the paper's duration_note says so.
---check builds everything in memory and reports problems without writing.
+--check builds everything in memory and reports problems without writing. Papers build in
+parallel worker processes (--jobs=N, default one fewer than the CPU count).
 """
 
 from __future__ import annotations
@@ -48,6 +49,7 @@ NO_FIGURE: set[str] = {
     'EDX_1MA1_2025_JUNE_2H_Q15_U02',      # the grid belongs to part (a)
     'EDX_9MA0_2018_JUNE_01_Q14_U02',      # the candidate sketches the curve: a drawing would give it away
     'EDX_9MA0_2018_JUNE_02_Q03_U02',      # as above, sketch y = |x| + k
+    'EDX_9MA0_2019_JUNE_01_Q05_U01',      # as above, sketch the quadratic
     'EDX_9MA0_2025_JUNE_32_Q03_U01', 'EDX_9MA0_2025_JUNE_32_Q03_U02', 'EDX_9MA0_2025_JUNE_32_Q03_U03',
     'EDX_9MA0_2025_JUNE_32_Q04_U01', 'EDX_9MA0_2025_JUNE_32_Q04_U02',  # vectors in i and j: nothing to draw
 }
@@ -98,10 +100,19 @@ SKIP_SHADOWS: dict[str, str] = {
 }
 
 
+# A coefficient of 1 written out, as generated numbers sometimes are: "1b² − 10b", "(1i + 2j)", "AC = 1a".
+# A paper writes "b² − 10b", "(i + 2j)", "AC = a". Only a lone 1 before a single variable letter, not an
+# exponent ("x^−1y"), a unit ("1 m", "1s") or a word ("1st").
+UNIT_COEFF = re.compile(r'(?<![^\s(+=−\-])(?<!\^−)(?<!\^-)1(?=[abijkpqxyz](?![A-Za-z]))')
+
+
 def fixed(sh):
-    """The shadow with any SHADOW_FIXES applied, and spec tables printed as tables."""
+    """The shadow with any SHADOW_FIXES applied, written-out coefficients of 1 dropped from the
+    question, and spec tables printed as tables."""
     if not sh:
         return sh
+    if UNIT_COEFF.search(sh.get('question_text', '')):
+        sh = {**sh, 'question_text': UNIT_COEFF.sub('', sh['question_text'])}
     fixes = SHADOW_FIXES.get(sh.get('shadow_id'))
     if not fixes:
         return spec_tables(sh)
@@ -183,7 +194,7 @@ def preview_text(text, limit=110):
 def _row_text(rows):
     lines = []
     for r in rows:
-        if r.kind in ('text', 'disp', 'instr', 'answer', 'bullet') and r.src:
+        if r.kind in ('text', 'disp', 'instr', 'bullet') and r.src:  # not answer lines ("____ km/h")
             line = re.sub(r'^\([a-h]\)\s*(\([ivx]+\)\s*)?|^\([ivx]+\)\s*', '', r.src.strip())
             line = re.sub(r'_{3,}|\.{6,}', '', line).strip()
             if line:
@@ -198,7 +209,9 @@ def _join(lines):
         line = re.sub(r'\s{3,}', ', ', line.strip())
         if not line:
             continue
-        if out and not re.search(r'[.?!:,;]$', out) and line[0].isupper():
+        # a new sentence, unless the line before runs on into it ("... using" / "Tomas' model")
+        if out and not re.search(r'[.?!:,;]$', out) and line[0].isupper() and not re.search(
+                r'\b(using|of|to|and|or|the|a|an|by|with|for|from|in|that|is|are|where|when|if|as|at|on|than)$', out):
             out += '.'
         out = f'{out} {line}' if out else line
     return out
@@ -215,6 +228,55 @@ def part_preview(own, stem, limit=140):
     if len(text) > limit:
         text = text[:limit - 1].rsplit(' ', 1)[0] + '…'
     return text
+
+
+def label_paths(rows):
+    """Each row's part path: ('(a)',), ('(a)', '(ii)'), or None for an unlabelled row."""
+    paths, top = [], None
+    for r in rows:
+        if not r.labels:
+            paths.append(None)
+            continue
+        if re.fullmatch(r'\([a-h]\)', r.labels[0]):
+            top = r.labels[0]
+            paths.append(tuple(r.labels))
+        else:
+            paths.append(((top,) if top else ()) + tuple(r.labels))
+    return paths
+
+
+def printed_rows(own, owned):
+    """A part's own rows as the paper prints them after the parts before it.
+
+    Later units often repeat an earlier part's line for context, sometimes with its answer:
+    "(a) Find an estimate ... (Answer: 27 cm)" before "(b) Is your answer to part (a) ...". On the
+    paper that part is already printed, so the repeat (and its answer lines) goes; data lines such
+    as tables stay, and "(a)(ii)" after "(a)(i)" is printed "(ii)". owned holds the paths that
+    earlier parts printed and is extended with this part's."""
+    paths = label_paths(own)
+    if not any(p and p not in owned for p in paths):
+        owned.update(p for p in paths if p)
+        return own
+    tops = {p[0] for p in owned if p}
+    out, dropped = [], None
+    for r, p in zip(own, paths):
+        if p is not None and p in owned:
+            dropped = p
+            continue
+        if p is None and dropped:
+            if r.kind in ('answer', 'marks'):
+                continue
+            if r.kind == 'table':  # the table that part completed: say what it is
+                note = Row('text', r.level, ())
+                note.html = f'Here is the completed table from part {"".join(dropped)}.'
+                out.append(note)
+        dropped = None
+        if p is not None and len(r.labels) > 1 and r.labels[0] in tops:
+            r = copy.copy(r)
+            r.labels = r.labels[1:]
+        out.append(r)
+    owned.update(p for p in paths if p)
+    return out
 
 
 def row_signature(row):
@@ -314,9 +376,10 @@ def build_paper(paper_id, units, index, registry, allow_missing=False):
             ctx0 = items[0][4]
             stem_html = rows_html(items[0][3][:stem_len], ctx0, _fig_html) if stem_len else ''
             unit_ids_here = [item[1]['shadow_id'] for item in items]
+            owned = set()
             for item in items:
                 unit, sh, original, rows, ctx = item
-                own = rows[stem_len:]
+                own = printed_rows(rows[stem_len:], owned)
                 body = rows_html(own, ctx, _fig_html)
                 number = '' if stem_len else f'<span class="xq-num">{qnum}.</span>'
                 question_html = f'<div class="xq xq--numbered">{number}{body}</div>'
@@ -426,27 +489,48 @@ def _natural(label):
     return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', label)]
 
 
+_REGISTRY = None
+
+
+def _build_one(job):
+    """Build one paper in a worker process (figures are drawn there, so papers build in parallel)."""
+    global _REGISTRY
+    paper_id, strict, allow_missing = job
+    if _REGISTRY is None:
+        _REGISTRY = load_all(strict=strict)
+    index = load_json(os.path.join(ROOT, 'data/packs/index.json'))
+    entry, pack, assets, report = build_paper(paper_id, load_json(os.path.join(SHADOWS, f'{paper_id}.json')),
+                                              index, _REGISTRY, allow_missing)
+    return paper_id, entry['subject_id'], pack, assets.catalogue(), len(assets.items), report
+
+
 def main(argv):
     check = '--check' in argv
     allow_missing = '--allow-missing' in argv
+    jobs = next((int(a.split('=', 1)[1]) for a in argv if a.startswith('--jobs=')), max(1, (os.cpu_count() or 2) - 1))
     only = [a for a in argv if not a.startswith('--')]
-    registry = load_all(strict=not (check or '--lenient' in argv))
+    strict = not (check or '--lenient' in argv)
+    load_all(strict=strict)  # fail early, in this process, on a broken figure module
     index_path = os.path.join(ROOT, 'data/packs/index.json')
     index = load_json(index_path)
+    paper_ids = [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(SHADOWS, '*.json')))]
+    work = [(pid, strict, allow_missing) for pid in paper_ids if not only or pid in only]
+    if jobs > 1 and len(work) > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(jobs) as pool:
+            results = list(pool.map(_build_one, work))
+    else:
+        results = [_build_one(job) for job in work]
     reports = []
     built_entries = []
-    for path in sorted(glob.glob(os.path.join(SHADOWS, '*.json'))):
-        paper_id = os.path.basename(path)[:-5]
-        if only and paper_id not in only:
-            continue
-        entry, pack, assets, report = build_paper(paper_id, load_json(path), index, registry, allow_missing)
+    for paper_id, subject_id, pack, catalogue, n_assets, report in results:
         reports.append(report)
         if not check:
             write_json(os.path.join(ROOT, 'data/packs', PACK_DIR, f'{paper_id}_AI.json'), pack)
-            write_json(os.path.join(ROOT, f'data/{ASSET_SLUG}-assets', f'{paper_id}.json'), assets.catalogue(), compact=True)
-        built_entries.append({'file': f'{PACK_DIR}/{paper_id}_AI.json', 'subject_id': entry['subject_id']})
+            write_json(os.path.join(ROOT, f'data/{ASSET_SLUG}-assets', f'{paper_id}.json'), catalogue, compact=True)
+        built_entries.append({'file': f'{PACK_DIR}/{paper_id}_AI.json', 'subject_id': subject_id})
         q = len(pack['questions'])
-        print(f'{paper_id}: {q} questions in 3 versions, {len(assets.items)} diagrams'
+        print(f'{paper_id}: {q} questions in 3 versions, {n_assets} diagrams'
               + (f', left out {len(report["skipped"])}' if report['skipped'] else '')
               + (f', {len(report["missing_figures"])} shadows waiting for diagrams' if report['missing_figures'] else ''))
     if not check:

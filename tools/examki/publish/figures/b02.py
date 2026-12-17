@@ -307,7 +307,7 @@ def cone_circle(sh, k):
     f = 3.0 / h          # drawing units per cm so that height is 3
     r, h = r * f, h * f
     ratio = 0.32
-    u = s / l
+    u = max(s / l, 0.38)    # not to scale: keep the circle clear of the base
     cy, cr = u * h, r * (1 - u)
     g = fl.Geo(-r - 1.5, r + 1.6, -r * ratio - 0.75, h + 0.5, scale=64)
     # grey part above the circle
@@ -319,7 +319,12 @@ def cone_circle(sh, k):
     g.ellipse((0, cy), 2 * cr, 2 * cr * ratio, t1=0, t2=180, dashed=True, lw=fl.LW_THIN)
     g.seg((-r, 0), (r, 0), dashed=True, lw=fl.LW_THIN)
     g.text((0, -0.14), f'{d:g} cm', va='top', size=fl.FS - 1)
-    g.side((-r, 0), (0, h), f'{l:g} cm', away=(r, h / 2), px=8)
+    nl = np.array([-h, r]) / math.hypot(h, r) * 0.5
+    A1, B1 = np.array([-r, 0]) + nl, np.array([0, h]) + nl
+    g.arrow(A1, B1, both=True, lw=fl.LW_THIN, head=8)
+    M1 = (A1 + B1) / 2
+    g.ax.text(M1[0], M1[1], fl.tex(f'{l:g} cm'), ha='center', va='center', fontsize=fl.FS, zorder=8,
+              bbox=dict(boxstyle='square,pad=0.2', fc='white', ec='none'))
     g.side((r, 0), (cr, cy), f'{s:g} cm', away=(-r, h / 2), px=8)
     return [F(g.save(), alt=f'A solid cone with base diameter {d:g} cm (marked across the base) and slant height {l:g} cm (marked on the '
                             f'left side). A circle round the cone is {s:g} cm along the slant from the base (marked on the right side); '
@@ -381,9 +386,9 @@ def lines_graph(sh, k):
         xs = np.linspace(x0, x1, 400)
         p.curve(xs, [f(x) for x in xs], lw=fl.LW)
     pos = {
-        1: ((4.9, 3.5, 'right'), (1.8, -1.9, 'left')),
+        1: ((-6.8, 7.6, 'right'), (1.8, -1.9, 'left')),
         2: ((4.9, 6.6, 'right'), (-9.6, 6.4, 'left')),
-        3: ((-9.7, 7.7, 'left'), (-2.9, 8.2, 'right')),
+        3: ((-9.7, 7.2, 'left'), (-3.3, 8.6, 'right')),
     }[k]
     lab2 = e2
     if k == 2:
@@ -421,9 +426,9 @@ def house_prism(sh, k):
     D = 1.35 * ww
     proj = fl.Oblique(30, 0.5)
     g = fl.Geo(-1.4, ww + 0.866 * 0.5 * D + 1.0, -1.0, HH + 0.5 * 0.5 * D + 0.5, scale=38)
-    fl.draw_prism(g, section, D, proj)
+    fl.draw_prism(g, section, D, proj, hidden=False)
     g.seg((0, hh), (ww, hh), dashed=True, lw=fl.LW_THIN)
-    g.angle((0, hh), (ww / 2, HH), (ww, hh), f'{ang:g}°', r_px=26, label_px=40)
+    g.angle((0, hh), (ww / 2, HH), (ww, hh), f'{ang:g}°', r_px=26, label_px=42)
     cen = np.array([ww / 2 + 0.2, HH / 2])
     g.side((0, 0), (ww, 0), f'{w:g} cm', away=(ww / 2, HH / 2), px=9)
     g.side((0, 0), (0, hh), f'{h:g} cm', away=(ww / 2, hh / 2), px=9)
@@ -467,13 +472,8 @@ def region_s(sh, k):
 def circle_tangent(sh, k):
     t = sh['question_text']
     dee, bdf = _nums(t, r'Angle DEF = (\d+)° and angle BDF = (\d+)°')
-    arc_bf = 2 * bdf
-    arc_db = 2 * dee - 2 * bdf
-    half = (360 - 2 * dee) / 2
-    angB = 90.0
-    angD = angB - arc_db
-    angE = angD - half
-    angF = angE - half
+    # one fixed, not-to-scale layout for every version (the angles are given, not to be measured)
+    angB, angD, angE, angF = 90.0, 25.0, -75.0, -160.0
     pos = lambda a: np.array([math.cos(math.radians(a)), math.sin(math.radians(a))])
     B, D, E, Fp = pos(angB), pos(angD), pos(angE), pos(angF)
     Aa, Cc = np.array([1.55, 1.0]), np.array([-1.55, 1.0])
@@ -658,10 +658,10 @@ def cube_sphere(sh, k):
     fl.draw_cuboid(g, 2.4, 2.4, 2.4, proj)
     g.side((0, 0), (2.4, 0), 'x cm', away=(1.2, 1.2), px=9)
     c = (6.0, 1.3)
-    fl.draw_sphere(g, 1.35, centre=c)
+    fl.draw_sphere(g, 1.35, centre=c, equator=False)
     g.dot(c, size=2.5)
     g.seg(c, (c[0] + 1.35, c[1]), lw=fl.LW_THIN)
-    g.text((c[0] + 0.68, c[1] - 0.1), f'{r:g} cm', va='top', size=fl.FS - 1.5)
+    g.text((c[0] + 0.62, c[1] + g.d(3)), f'{r:g} cm', va='bottom', size=fl.FS - 1.5)
     return [F(g.save(), alt=f'A cube with edges of length x cm, and a sphere with radius {r:g} cm marked from its centre to its surface.',
               na=True)]
 

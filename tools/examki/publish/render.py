@@ -92,7 +92,7 @@ def figure_html(f, src_attrs: str) -> str:
     else:
         body = f'<img {src_attrs} alt="{esc(f.alt)}">'
         width_class = f' xq-w{display_width(f)}'
-    na = '<div class="xq-figna">Diagram <b>NOT</b> accurately drawn</div>' if f.na else ''
+    na = '<div class="xq-figna"><span>Diagram <b>NOT</b> accurately drawn</span></div>' if f.na else ''
     cap = f'<figcaption class="xq-figcap">{esc(f.caption)}</figcaption>' if f.caption else ''
     return f'<figure class="xq-fig{width_class}">{body}{na}{cap}</figure>'
 

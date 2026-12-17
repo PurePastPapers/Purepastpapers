@@ -46,7 +46,7 @@ def plank(sh, k):
     # rope from B to C
     g.seg((L, th / 2), (0, H))
     # block P
-    xp = {1: 0.5, 2: 0.37, 3: 0.55}[k] * L
+    xp = 0.5 * L                # neutral position: U02 asks for x, so the drawing must not show the answer
     bw = 0.32
     g.poly([(xp - bw / 2, th / 2), (xp + bw / 2, th / 2), (xp + bw / 2, th / 2 + bw), (xp - bw / 2, th / 2 + bw)], fill='#bdbdbd')
     # labels
@@ -123,10 +123,20 @@ def cos_plot(sh, k):
     for n, lab in labels.items():
         x = n * pi / 2
         p.line((x, 0), (x, -p.px_y(4)), clip=False)
-        p.ax.text(x, -p.px_y(8), lab, ha='center', va='top', fontsize=fl.FS_SMALL + 1.5, clip_on=False, zorder=6, bbox=dict(boxstyle='square,pad=0.12', fc='white', ec='none'))
+        # Odd multiples of π/2 are where the curve crosses the axis: set the label beside the crossing,
+        # on the side where the curve is above the axis, so the curve does not run through it.
+        if n % 2:
+            side = 1 if math.sin(x) < 0 else -1          # cos falls through the axis where sin > 0
+            p.ax.text(x + side * p.px_x(3), -p.px_y(6), lab, ha='left' if side > 0 else 'right', va='top',
+                      fontsize=fl.FS_SMALL + 1.5, clip_on=False, zorder=6)
+        else:
+            p.ax.text(x, -p.px_y(8), lab, ha='center', va='top', fontsize=fl.FS_SMALL + 1.5, clip_on=False, zorder=6,
+                      bbox=dict(boxstyle='square,pad=0.12', fc='white', ec='none'))
     for y in (-1, 1):
         p.ax.plot([0, -p.px_x(4)], [y, y], color=fl.INK, lw=fl.LW_THIN)
-        p.ax.text(-p.px_x(7), y, '1' if y > 0 else '−1', ha='right', va='center', fontsize=fl.FS_SMALL)
+        # The curve peaks at (0, 1), so the 1 sits just above that level, clear of the curve.
+        p.ax.text(-p.px_x(7), y + (p.px_y(1) if y > 0 else 0), '1' if y > 0 else '−1', ha='right',
+                  va='bottom' if y > 0 else 'center', fontsize=fl.FS_SMALL)
     p.ax.text(-p.px_x(5), -p.px_y(5), '$O$', ha='right', va='top', fontsize=fl.FS_SMALL + 0.5)
     p.fn(math.cos, -2 * pi, 2 * pi)
     return [F(p.save(), caption='Figure 1',
@@ -198,7 +208,9 @@ def rational_region(sh, k):
     f = lambda x: (pp - kk * x) / ((2 * x - q) * (x + s))
     y0 = f(x0)
     xmin, xmax = -s - 3.2, root + 2.2
-    p = fl.Plot(xmin, xmax, -1.3 * y0, max(3.6 * y0, f(xmin) * 1.3), width_px=440, height_px=270)
+    mid = np.linspace(-s + 0.02, asy - 0.02, 4000)
+    mid_top = max(f(x) for x in mid)          # least negative point of the middle branch
+    p = fl.Plot(xmin, xmax, min(-1.3 * y0, 1.3 * mid_top), max(3.6 * y0, f(xmin) * 1.3), width_px=440, height_px=300)
     p.sketch_axes(x_label='x', y_label='y', origin=False)
     xr = np.linspace(x0, root, 100)
     p.shade([(x0, 0)] + [(x, f(x)) for x in xr] + [(root, 0)])
@@ -212,7 +224,7 @@ def rational_region(sh, k):
     p.text((x0, -p.px_y(8)), f'{x0:g}', va='top')
     p.text((-s, p.ymax + p.px_y(3)), f'x = −{s}', va='bottom', size=fl.FS_SMALL + 1)
     p.text((asy, p.ymax + p.px_y(3)), f'x = {asy:g}', va='bottom', size=fl.FS_SMALL + 1)
-    p.text(((x0 + root) / 2, f((x0 + root) / 2) + p.px_y(16)), 'R')
+    p.text(((x0 + root) / 2 + p.px_x(9), f((x0 + root) / 2) + p.px_y(16)), 'R')
     return [F(p.save(), caption='Figure 4',
               alt=f'Sketch of the curve C with vertical asymptotes x = −{s} and x = {asy:g} drawn as dashed lines. For x greater than {asy:g} the curve is above the x-axis, '
                   f'falls and crosses the x-axis at x = {root:g}. The region R bounded by the curve, the x-axis and the vertical line x = {x0:g} is shaded.')]

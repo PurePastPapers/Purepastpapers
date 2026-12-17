@@ -174,19 +174,22 @@ def p32_q05(sh, k):
     u = float(re.search(r'speed ([\d.]+) m s⁻¹', text).group(1))
     tan_t = _frac(re.search(r'tan θ = (\d+/\d+)', text).group(1))
     na = float(re.search(r'NA = ([\d.]+) m', text).group(1))
-    th = math.atan(tan_t)
+    th = max(math.atan(tan_t), math.radians(32))   # drawn angle (not to scale): keep a shallow launch from crowding its labels
+    tan_t = math.tan(th)
     ux, uy = u * math.cos(th), u * math.sin(th)
-    T = na / ux
-    H = -(uy * T - 4.9 * T * T)
-    top = H + uy * uy / 19.6
+    # not to scale: H is asked for in the question, so the cliff is drawn with a fixed, neutral height; the path keeps the stated
+    # launch angle and still lands at A.
+    H = 0.34 * na
+    kq = (H + na * tan_t) / na ** 2                 # y = H + x tan(th) - kq x^2
+    top = H + tan_t ** 2 / (4 * kq)
     s = 360 / na                                   # px per metre: NA is 360 px wide
     g = fl.Geo(-0.16 * na, na * 1.1, -60 / s, top + 22 / s, scale=s)
     cw = 0.14 * na
     g.poly([(-cw, 0), (0, 0), (0, H), (-cw, H)], closed=True, fill=fl.SHADE, lw=0.01, color='white')
     g.path([(-cw, H), (0, H), (0, 0)])
     g.seg((-cw, 0), (na * 1.08, 0))
-    ts = np.linspace(0, T, 300)
-    g.path(list(zip(ux * ts, H + uy * ts - 4.9 * ts * ts)))
+    xs_ = np.linspace(0, na, 300)
+    g.path(list(zip(xs_, H + xs_ * tan_t - kq * xs_ ** 2)))
     O = np.array([0, H])
     d = np.array([math.cos(th), math.sin(th)])
     small = th < math.radians(30)

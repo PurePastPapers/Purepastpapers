@@ -130,13 +130,13 @@ def two_rects(sh, k):
     qr = _num(re.search(r'QR = ([\d.]+)', t).group(1))
     per = _num(re.search(r'perimeter of ABCD is ([\d.]+)', t).group(1))
     area = _num(re.search(r'area of PQRS is ([\d.]+)', t).group(1))
-    bc = area / qr
-    ab = per / 2 - bc
+    # One fixed, clearly not-to-scale layout for every version (a to-scale drawing would let the answer be measured).
+    ab, bc, qr_d = 3.7, 3.0, 4.3
     gap = 4.0
-    g = fl.Geo(-1.2, ab + gap + qr + 1.2, -1.6, bc + 1.6, scale=_fit_scale(ab + gap + qr + 2.4, bc + 3.2, 430, 200))
+    g = fl.Geo(-1.2, ab + gap + qr_d + 1.2, -1.6, bc + 1.6, scale=_fit_scale(ab + gap + qr_d + 2.4, bc + 3.2, 430, 200))
     A, B, C, D = _pt(0, 0), _pt(ab, 0), _pt(ab, bc), _pt(0, bc)
     x0 = ab + gap
-    P, Q, R, S = _pt(x0, bc), _pt(x0, 0), _pt(x0 + qr, 0), _pt(x0 + qr, bc)
+    P, Q, R, S = _pt(x0, bc), _pt(x0, 0), _pt(x0 + qr_d, 0), _pt(x0 + qr_d, bc)
     g.poly([A, B, C, D])
     g.poly([P, Q, R, S])
     c1 = (A + C) / 2
@@ -424,7 +424,11 @@ def prism(sh, k):
     g.label(B, 'B', direction=(0.6, -1), px=10)
     g.label(C, 'C', direction=(1, -0.2), px=10)
     g.label(D, 'D', direction=(-1, 0.5), px=10)
-    g.label(E, 'E', direction=(1, -0.7), px=10)
+    # Keep E clear of the vertical edge FC (it is very close to E when the angle is large).
+    if abs(E[0] - Fv[0]) * sc < 30:
+        g.label(E, 'E', direction=(-1, 0.1), px=9)
+    else:
+        g.label(E, 'E', direction=(1, -0.7), px=10)
     g.label(M, 'M', direction=(-1, 0), px=10)
     g.side(A, B, f'{fl._fmt(s)} cm', away=E, px=11)
     g.angle(A, E, B, f'{fl._fmt(ang)}°', r_px=30, label_px=46)
@@ -437,7 +441,7 @@ def prism(sh, k):
 @fig(U + '2H_Q20_U02')
 def vec_quad(sh, k):
     a = _pt(1, 0)
-    b = {1: _pt(0.35, 1.5), 2: _pt(0.35, 1.5), 3: _pt(0.4, 0.9)}[k]
+    b = {1: _pt(0.35, 1.5), 2: _pt(0.35, 1.5), 3: _pt(0.9, 1.0)}[k]
     C = _pt(0, 0)
     D, E = a, a + b
     F_ = {1: b - 2 * a, 2: b - 3 * a, 3: 3 * b - 2 * a}[k]
@@ -452,7 +456,7 @@ def vec_quad(sh, k):
     pts = [C, D, E, F_]
     xs = [q[0] for q in pts]
     ys = [q[1] for q in pts]
-    sc = min(300 / (max(xs) - min(xs)), 200 / (max(ys) - min(ys)), 80)
+    sc = min(300 / (max(xs) - min(xs)), (300 if k == 3 else 200) / (max(ys) - min(ys)), 80 if k != 3 else 110)
     pad = 26 / sc
     g = fl.Geo(min(xs) - pad * 1.2, max(xs) + pad * 1.2, min(ys) - pad * 1.2, max(ys) + pad * 1.2, scale=sc)
     g.poly(pts)
@@ -464,7 +468,7 @@ def vec_quad(sh, k):
     g.label(E, 'E', away=cen, px=11)
     g.label(F_, 'F', away=cen, px=11)
     g.label(M, 'M', direction=(1, 0), px=9)
-    g.label(X, 'X', direction=(0, -1), px=9)
+    g.label(X, 'X', direction=(0, -1) if k != 3 else (-1, 0.15), px=9)
     g.dot(M, 3)
     g.dot(X, 3)
     # vector labels a and b with arrow heads on CD and DE
@@ -567,6 +571,9 @@ def hexagon(sh, k):
     cd_sum = (720 - 2 * b) / 2
     d = cd_sum / (m + 1)
     c = m * d
+    # Draw it deliberately NOT to scale (angles at C/F and D/E shifted by 25 degrees, still a valid symmetric hexagon),
+    # so that the angle the candidate must find cannot be measured off the diagram.
+    c, d = c - 25, d + 25
     s, p_len, q_len = 1.0, 1.7, 1.5
     h0 = 0.0
     A, Bp = _pt(-s, 0), _pt(s, 0)
@@ -603,13 +610,14 @@ def cylinder(sh, k):
     d = _num(L['diameter'].split()[0])
     h = _num(L['height'].split()[0])
     r = d / 2
-    ratio = 0.4
+    ratio = 0.5
     sc = min(62 / r, 230 / h)
     g = fl.Geo(-r - 0.9 * 60 / sc, r + 1.1 * 60 / sc, -r * ratio - 0.15, h + r * ratio + 0.15, scale=sc)
     fl.draw_cylinder(g, r, h, (0, 0), ratio=ratio)
     top = (0, h)
     g.seg((-r, h), (r, h), dashed=True, lw=fl.LW_THIN)
-    g.text((0, h + g.d(3)), f'{d:.1f} m', va='bottom')
+    g.ax.text(0, h + g.d(1), fl.tex(f'{d:.1f} m'), ha='center', va='center', fontsize=fl.FS, zorder=8,
+              bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none'))
     g.side((r, 0), (r, h), f'{h:.1f} m', away=(0, h / 2), px=10)
     return [F(g.save(), na=True, alt=f'A closed cylinder (a tank) with diameter {d:.1f} m, shown by a dashed line across the top, and height {h:.1f} m.')]
 
@@ -654,8 +662,7 @@ def rect_tris(sh, k):
     t = sh['question_text']
     af = _num(re.search(r'AF = BC = ([\d.]+) cm', t).group(1))
     m = re.search(r'AB : AE = (\d+) : (\d+)', t)
-    # pick AE from the answer so that the diagram is to scale
-    ae = _num(sh['answer']) if isinstance(sh.get('answer'), (str, int, float)) else _num(sh['answer'])
+    ae = af * 1.7  # fixed proportions: a to-scale drawing would let AE be measured
     ab = ae * int(m.group(1)) / int(m.group(2))
     ang = 30
     A, E = _pt(0, 0), _pt(ae, 0)
@@ -1018,8 +1025,8 @@ def par_tri(sh, k):
     g.label(C, 'C', direction=(1, -0.6), px=10)
     g.label(E, 'E', direction=(-1, 0.2), px=10)
     g.label(B, 'B', direction=(1, 0.2), px=10)
-    g.angle(D, C, A, f'{fl._fmt(adc)}°', r_px=34, label_px=52)
-    g.angle(B, E, C, f'{fl._fmt(ebc)}°', r_px=26, label_px=44)
+    g.angle(D, C, A, f'{fl._fmt(adc)}°', r_px=30, label_px=42)
+    g.angle(B, E, C, f'{fl._fmt(ebc)}°', r_px=22, label_px=36)
     g.parallel(E, B, 1, at=0.35)
     g.parallel(D, C, 1, at=0.8)
     return [F(g.save(), na=True, alt=f'Triangle ADC with E on AD and B on AC, so AED and ABC are straight lines. EB is parallel to DC (marked with arrows). '

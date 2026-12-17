@@ -78,8 +78,7 @@ def cuboid_angles(sh, k_):
     l = 1.0
     d = math.tan(math.radians(a_gef))
     h = math.tan(math.radians(a_bhg))
-    d = min(max(d, 0.75), 1.25)
-    h = min(max(h, 0.45), 0.85)
+    d, h = 1.05, 0.62   # fixed, not-to-scale proportions (to scale, vertices and labels collide for some versions)
     proj = fl.Oblique(angle=38, k=0.62)
     P3 = {'E': (0, 0, 0), 'F': (l, 0, 0), 'G': (l, 0, d), 'H': (0, 0, d),
           'D': (0, h, 0), 'C': (l, h, 0), 'B': (l, h, d), 'A': (0, h, d)}
@@ -87,8 +86,10 @@ def cuboid_angles(sh, k_):
     pts = list(P.values())
     x0, x1, y0, y1 = _bbox(pts, 0.25)
     g = fl.Geo(x0, x1, y0, y1, scale=300 / (x1 - x0))
-    for a, b in ('EF', 'FG', 'GH', 'HE', 'DC', 'CB', 'BA', 'AD', 'ED', 'FC', 'GB', 'HA'):
+    for a, b in ('EF', 'FG', 'DC', 'CB', 'BA', 'AD', 'ED', 'FC', 'GB'):
         g.seg(P[a], P[b])
+    for a, b in ('GH', 'HE', 'HA'):   # hidden edges at the back left of the bottom face
+        g.seg(P[a], P[b], dashed=True, lw=fl.LW_THIN)
     g.seg(P['E'], P['G'], lw=fl.LW_THIN)
     g.seg(P['H'], P['B'], lw=fl.LW_THIN)
     cen = np.mean(pts, axis=0)
@@ -118,15 +119,11 @@ def quad_abcd(sh, k_):
     t = sh['question_text']
     ad, dc, cb = _find(r'AD = ([\d.]+) cm, DC = ([\d.]+) cm, CB = ([\d.]+) cm', t)
     aa, ac = _find(r'Angle DAB = (\d+)°, angle DCB = (\d+)°', t)
-    # triangle DCB gives DB; triangle DAB (angle A, AD, DB) gives AB
-    db = math.sqrt(dc ** 2 + cb ** 2 - 2 * dc * cb * math.cos(math.radians(ac)))
-    abd = math.degrees(math.asin(ad * math.sin(math.radians(aa)) / db))
-    adb = 180 - aa - abd
-    ab = db * math.sin(math.radians(adb)) / math.sin(math.radians(aa))
+    # one fixed, not-to-scale quadrilateral for all versions (a to-scale drawing would let angle ABC be measured)
     A = np.array([0.0, 0.0])
-    B = np.array([ab, 0.0])
-    D = ad * np.array([math.cos(math.radians(aa)), math.sin(math.radians(aa))])
-    C = _circ_int(D, dc, B, cb, pick_left=True)  # on the far side of DB from A
+    B = np.array([4.6, 0.0])
+    C = np.array([4.3, 5.2])
+    D = np.array([-0.9, 2.2])
     pts = [A, B, C, D]
     x0, x1, y0, y1 = _bbox(pts, 1.6)
     g = fl.Geo(x0, x1, y0, y1, scale=330 / (x1 - x0))
@@ -328,7 +325,9 @@ def cyclic(sh, k_):
     g.seg(O, pt['D'])
     g.seg(O, pt['B'])
     g.dot(O, size=3)
-    g.label(O, 'O', direction='s', px=10) if False else g.text(O + np.array([g.d(10), -g.d(9)]), 'O')
+    _bis = -(pt['D'] + pt['B'])
+    _bis = _bis / (np.linalg.norm(_bis) or 1)
+    g.text(O + _bis * g.d(13) + np.array([g.d(-1), g.d(-1)]), 'O')
     for key in 'ABCD':
         g.label(pt[key], key, away=O, px=11)
     g.angle(pt['A'], pt['B'], pt['D'], f'{a_dab:g}°', r_px=22, label_px=40)

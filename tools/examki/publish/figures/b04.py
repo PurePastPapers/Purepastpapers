@@ -148,7 +148,11 @@ def q20(sh, k):
     mid = -mid / np.hypot(*mid)
     g.text(O + mid * g.d(11), 'O')
     g.angle(O, B, D, f'{bod}°', r_px=18, label_px=34)
-    g.angle(E, A, B, f'{aeb}°', r_px=30, label_px=max(60, 15 / math.tan(math.radians(aeb / 2))))
+    if aeb < 20:      # too narrow for the label inside: arc at E, label just above the wedge
+        g.angle(E, A, B, '', r_px=30, label_px=60)
+        g.text(E + np.array([-g.d(52), g.d(22)]), f'{aeb}°')
+    else:
+        g.angle(E, A, B, f'{aeb}°', r_px=30, label_px=max(60, 15 / math.tan(math.radians(aeb / 2))))
     return [F(g.save(), na=True, alt=f'Circle with centre O and points A, B, C and D on its circumference. Straight lines ADE and BCE meet at E outside '
                                        f'the circle. Lines OB, OD, AB and CD are drawn. Angle BOD is {bod}° and angle AEB is {aeb}°.')]
 
@@ -159,10 +163,9 @@ def q20(sh, k):
 def q01(sh, k):
     hyp, side = {1: (6.5, 6), 2: (12.5, 12), 3: (14.5, 10)}[k]
     x = math.sqrt(hyp ** 2 - side ** 2)
-    s = 230 / max(side, x)
-    # keep the picture a sensible shape whatever the numbers
-    w, h = side, x
-    g = fl.Geo(-0.6, w + 0.6, -0.8, h + 0.8, scale=min(230 / w, 190 / h) if True else s)
+    # fixed proportions, not to scale: drawn to scale, x could be measured
+    w, h = 5.0, 3.7
+    g = fl.Geo(-0.6, w + 0.6, -0.8, h + 0.8, scale=min(230 / w, 190 / h))
     A, B, C = (0, 0), (w, 0), (0, h)
     g.poly([A, B, C])
     g.right_angle(A, B, C)
@@ -557,7 +560,8 @@ def _pentagon(A_int, C_int, D_int, B_int):
 def w10(sh, k):
     a, c, d, b = {1: (105, 130, 115, 38), 2: (115, 100, 125, 50), 3: (140, 120, 100, 60)}[k]
     # choose B angle (solution of the question) only to build a believable shape; it is not labelled
-    pts, ints, lens = _pentagon(a, c, d, b)
+    # B and E are not given and one is to be found: shift the drawn B (and E) off the true values so neither can be measured
+    pts, ints, lens = _pentagon(a, c, d, b + 15)
     assert min(lens) > 0.15, (k, lens)
     P = pts
     cen = np.mean([P[x] for x in 'ABCDE'], axis=0)

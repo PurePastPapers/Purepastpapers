@@ -160,7 +160,7 @@ def area_below(sh, k):
     m = re.search(r'y = \(x − (\d+)\)\(x − (\d+)\)/\((\d+)√x\)', _txt(sh))
     p1, p2, q = (float(v) for v in m.groups())
     f = lambda x: (x - p1) * (x - p2) / (q * math.sqrt(x))
-    x0 = max(0.4, p1 * 0.35)
+    x0 = max(1.6 if p2 > 8 else 0.4, p1 * 0.35)   # start clear of the y label when the curve is wide
     x1 = p2 * 1.35
     xs = np.linspace(x0, x1, 400)
     ys = np.array([f(x) for x in xs])
@@ -219,7 +219,7 @@ def _tan_figure(sh, with_normal):
     Y = lambda t: b / np.cos(t) ** 2 + d
     ts = np.linspace(-math.pi / 4, math.pi / 3, 300)
     xs, ys = X(ts), Y(ts)
-    xlo = min(-0.12 * xs.max(), -0.9)
+    xlo = min(-0.12 * xs.max(), -0.9, xs.min() - 0.25 * (xs.max() - xs.min()) * 0.15)
     xhi = xs.max() * 1.25
     yhi = ys.max() * 1.15
     pl = fl.Plot(xlo, xhi, -0.12 * yhi, yhi, width_px=400, height_px=290)
@@ -231,9 +231,21 @@ def _tan_figure(sh, with_normal):
         P = (a + c, 2 * b + d)
         slope = -a / (2 * b)
         xa, xb = P[0] - (xhi - xlo) * 0.42, P[0] + (xhi - xlo) * 0.16
+        if -pl.px_x(34) < xa < pl.px_x(34):      # keep the end of l and its label clear of the y-axis
+            xa = pl.px_x(34)
         pl.line((xa, P[1] + slope * (xa - P[0])), (xb, P[1] + slope * (xb - P[0])))
         pl.dot(P)
-        pl.label(P, 'P', dx_px=5, dy_px=4)
+        # put P in the widest empty wedge between the four rays (line and curve tangent, both directions) leaving P on screen
+        sx_, sy_ = pl.px_x(1), pl.px_y(1)            # data units per css px
+        dt = 1e-3
+        tpi = math.pi / 4
+        cvec = np.array([(X(tpi + dt) - X(tpi - dt)) / sx_, (Y(tpi + dt) - Y(tpi - dt)) / sy_])
+        lvec = np.array([1 / sx_, slope / sy_])
+        rays = sorted(math.atan2(v[1], v[0]) % (2 * math.pi) for v in (cvec, -cvec, lvec, -lvec))
+        gaps = [((rays[(i + 1) % 4] - rays[i]) % (2 * math.pi), rays[i]) for i in range(4)]
+        gw, g0 = max(gaps)
+        ang_ = g0 + gw / 2
+        pl.text((P[0] + math.cos(ang_) * 13 * sx_, P[1] + math.sin(ang_) * 13 * sy_), 'P')
         pl.label((xa, P[1] + slope * (xa - P[0])), 'l', dx_px=-4, dy_px=0, ha='right', va='center')
         alt += ' The straight line l, sloping downwards to the right, meets the curve at the marked point P on the right of the curve; l is the normal to C at P.'
     return [F(pl.save(), alt=alt, caption='Figure 6')]
@@ -318,7 +330,7 @@ def block_plane(sh, k):
     g.angle(O, Bt, Tp, 'α', r_px=30, label_px=44)
     return [F(g.save(), alt=('A wedge-shaped inclined plane rising to the right at angle α to the horizontal at its bottom-left corner. '
                              'A small block B rests on the sloping surface. A horizontal force of X newtons, drawn as an arrow pointing to the right, '
-                             'acts on B towards the plane.'), na=True)]
+                             'acts on B towards the plane.'), caption='Figure 1')]
 
 
 # ───────────────────────── 2022 P32 Q4: rod held by a string ─────────────────────────

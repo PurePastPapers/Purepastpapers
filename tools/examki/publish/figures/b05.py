@@ -119,7 +119,8 @@ def sector(sh, k):
 
 @fig(U + '1H_Q19_U01')
 def similar_tri(sh, k):
-    m, n = (int(v) for v in re.search(r'BC : CD = (\d+) : (\d+)', sh['question_text']).groups())
+    # one neutral not-to-scale layout for all versions (a to-scale drawing would let the ratio be measured)
+    m, n = 1, 3
     d = 1.0
     a = math.sqrt(m / (m + n))
     s = 270
@@ -230,13 +231,15 @@ def two_tris(sh, k):
     m2 = re.search(r'side opposite angle b is 1 \+ x and the side adjacent to angle b is (\d+)', t)
     hyp, c = int(m1.group(1)), int(m1.group(2))
     adj2 = int(m2.group(1))
-    x = _n(sh['answer'])
-    opp1 = c - 2 * x
-    adj1 = math.sqrt(hyp ** 2 - opp1 ** 2)
-    opp2 = 1 + x
-    sc = 230.0 / hyp
-    ox = adj1 + 4.0 * hyp / 10
-    g = fl.Geo(-0.8, ox + adj2 + 0.8, -1.4 * hyp / 10, max(opp1, opp2) + 0.8, scale=sc)
+    # one fixed, not-to-scale layout (x is not used, so the figure does not reveal it)
+    hyp_u = 10.0
+    opp1 = 5.5
+    adj1 = math.sqrt(hyp_u ** 2 - opp1 ** 2)
+    opp2 = 3.4
+    adj2u = 6.0
+    sc = 230.0 / hyp_u
+    ox = adj1 + 7.0
+    g = fl.Geo(-0.8, ox + adj2u + 0.8, -1.4, max(opp1, opp2) + 0.8, scale=sc)
     # triangle 1: right angle at lower right; angle a at left vertex
     R1 = np.array([adj1, 0.0])
     L1 = np.array([0.0, 0.0])
@@ -248,7 +251,7 @@ def two_tris(sh, k):
     g.side(R1, T1, f'{c} − 2x', away=L1)
     # triangle 2: right angle lower left, angle b at right vertex
     L2 = np.array([ox, 0.0])
-    R2 = np.array([ox + adj2, 0.0])
+    R2 = np.array([ox + adj2u, 0.0])
     T2 = np.array([ox, opp2])
     g.poly([L2, R2, T2])
     g.right_angle(L2, R2, T2)
@@ -294,18 +297,12 @@ def _cf_plot(sh, curve):
 
 @fig(U + '2H_Q11_U02')
 def cf_blank(sh, k):
-    xs, cum, rows = _cf_data(sh)
-    t = sh['question_text']
-    head = re.search(r'^(.+?) \| Frequency', t, re.M).group(1)
-    var = re.search(r'\((\w) ', head).group(1)
-    trs = ''.join(f'<tr><td>0 &lt; {var} ≤ {b}</td><td>{c}</td></tr>' for (a, b, f), c in zip(rows, cum[1:]))
-    tab = F(html=f'<table class="xq-table"><tr><th>{re.sub(r'\((\w) ', r'(<i>\1</i> ', head)}</th><th>Cumulative frequency</th></tr>{trs}</table>',
-            alt='Completed cumulative frequency table: ' + ', '.join(f'0 < {var} ≤ {b}: {c}' for (a, b, f), c in zip(rows, cum[1:])))
+    # the completed cumulative frequency values are already given in the question text
     p, xlab, xmaj, ymaj, xmax, ymax = _cf_plot(sh, False)
     grid = F(p.save(), alt=f'Blank grid for a cumulative frequency graph. Horizontal axis {xlab} from 0 to {xmax} in steps of {xmaj}; '
                            f'vertical axis cumulative frequency from 0 to {ymax} in steps of {ymaj}.',
              after='draw a cumulative frequency graph')
-    return [tab, grid]
+    return [grid]
 
 
 @fig(U + '2H_Q11_U03', U + '2H_Q11_U04')
@@ -383,6 +380,10 @@ def oacb(sh, k):
     C = np.array([5.2, 2.0])
     M = O + (A - O) * om / (om + ma)
     N = B + (C - B) * bn / (bn + nc)
+    if 'parallel to OB' in t:
+        # part (b) asks whether MN is parallel to OB: do not let the drawing answer it
+        M = O + (A - O) * 0.58
+        N = B + (C - B) * 0.45
     g = fl.Geo(-0.8, 6.0, -0.7, 2.8, scale=62)
     g.poly([O, A, C, B])
     g.seg(M, N)
@@ -412,6 +413,8 @@ def g_graph(sh, k):
     p.cross_axes()
     p.fn(f, -6, 6)
     cxl = vx if (vx - 1.0 > 0.3 or vx + 1.0 < -0.3) else vx - 0.7
+    if k == 2:
+        cxl = 4.0
     p.text((cxl, 4.8), 'y = g(x)')
     return [F(p.save(), alt=f'Coordinate grid, x and y from −6 to 6. The curve y = g(x) is a ∪-shaped curve with its lowest point '
                             f'at ({_fmt(vx)}, {_fmt(vy)}).')]
@@ -451,7 +454,7 @@ def tangents(sh, k):
 
 def _prism_fig(b, s, L, arrow):
     h = math.sqrt(s * s - (b / 2) ** 2)
-    proj = fl.Oblique(40, 0.42)
+    proj = fl.Oblique(22, 0.45)
     sc = 300 / (b + 0.45 * L + 3.5)
     g = fl.Geo(-1.6, b + 0.45 * L + 3.2, -1.2, h + 0.5 * L * 0.57 + 1.0, scale=sc)
     sec = [(0, 0), (b, 0), (b / 2, h)]
@@ -580,9 +583,9 @@ def cube_pyramid(sh, k):
     g.seg(BL, ap, dashed=True, lw=fl.LW_THIN)
     g.seg(ap, foot, dashed=True, lw=fl.LW_THIN)
     g.right_angle(foot, ap, FR, px=7) if False else None
-    hp = foot + (ap - foot) * 0.5
-    g.ax.text(hp[0] - g.d(4), hp[1], fl.tex('h cm'), ha='right', va='center', fontsize=fl.FS - 0.5, zorder=6,
-              bbox=dict(facecolor='white', edgecolor='none', pad=1.2))
+    hp = foot + (ap - foot) * (0.38 if w > 8 else 0.3)
+    g.ax.text(hp[0], hp[1], fl.tex('h cm'), ha='center', va='center', fontsize=fl.FS - 0.5, zorder=6,
+              bbox=dict(facecolor='white', edgecolor='none', pad=2.5))
     g.side(FL, FR, f'{w} cm', away=(ox + w / 2, ph / 2), px=8)
     g.side(FR, BR, f'{w} cm', away=FL, px=8)
     return [F(g.save(), alt=f'A cube with edges of {s} cm and a square-based pyramid with base {w} cm by {w} cm and perpendicular height h cm.', na=True)]

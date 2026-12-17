@@ -62,6 +62,8 @@ test('AI practice questions carry their label, mark scheme and figures', () => {
       for (const field of ['question_html', 'mark_scheme_html']) {
         assert.doesNotMatch(text(question.content[field]), /[\\^$]/, `${where} ${field} has raw maths markup`);
       }
+      // a later part may not repeat an earlier part's answer (the build drops such repeated lines)
+      assert.doesNotMatch(text(question.content.question_html), /\(Answer:/, `${where} question shows an answer`);
       const stem = question.context?.shared_stem_html || '';
       const htmlAll = question.content.question_html + stem;
       for (const [, path] of htmlAll.matchAll(/data-math-image="([^"]+)"/g)) {
