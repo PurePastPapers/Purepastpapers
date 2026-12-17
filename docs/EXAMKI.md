@@ -27,8 +27,9 @@ gets "Page not found". Deploying any of this activates nobody.
 | Daily goal (pure, tested) | `js/examki/quota.js`, `tests/examki-quota.test.mjs` |
 | AI marking help on a review | `js/ui/examki-ai.js` |
 | Memory charts ("How well you remember it", feedback only) | `js/examki/memory.js`, `js/ui/examki-memory.js`, `js/ui/charts.js` (`sawtoothChart`), `tests/examki-memory.test.mjs`, `tests/examki-memory-browser.test.mjs` |
+| Copy for Claude (text export of the pupil's own Examki data) | `js/examki/export.js`, `js/ui/views/examki.js` (`claudeExport`), `js/ui/views/examki-home.js` (`copyForClaude`), `tests/examki-export.test.mjs`, `tests/examki-memory-browser.test.mjs` |
 | Review endpoint | `supabase/functions/examki-review/index.ts`, `tests/examki-review-edge.test.mjs` |
-| Database | `supabase/migrations/20261210230023_examki.sql`, `20261212140000_examki_planner_queue.sql`, `supabase/tests/examki*.sql` |
+| Database | `supabase/migrations/20261210230023_examki.sql`, `20261212140000_examki_planner_queue.sql`, `20261214170000_examki_graded_rating.sql`, `supabase/tests/examki*.sql` |
 
 ## How a question becomes a card
 
@@ -79,18 +80,19 @@ since local midnight, across all subjects, so a question never uses up the goal 
 ts-fsrs 5.2.3 (FSRS-6 preset weights), fuzz off, target retention 60 to 90%, default 75%,
 stored on the server per pupil.
 
-- **Rating:** reaching the pass mark with the "without help" box ticked is Good. The pass mark is
-  full marks, or **75% on a question worth 9 marks or more** (`js/examki/pass.js`). Anything else,
-  including one mark short on a small question or a pass mark with help, is Again. The database
-  derives the same rating and the Edge Function refuses a mismatch.
+- **Rating:** four levels from the marks and two ticks. A **pass** is full marks, or 75% on a
+  question worth 9 marks or more (`js/examki/pass.js`). A pass with the "without help" box ticked is
+  Good, or Easy with the optional "that felt easy" tick. Half the marks or more, or a pass with
+  help, is Hard. Under half the marks is Again. The database derives the same rating and the Edge
+  Function refuses a mismatch.
 - **No minute steps; a miss comes back tomorrow.** There are no learning or relearning steps
-  (`LEARNING_STEPS`, `RELEARNING_STEPS` are empty), and any miss is due within a day
-  (`MISS_RETRY_DAYS`). FSRS alone would send a lapsed, well-known card out for 11 days; Examki
+  (`LEARNING_STEPS`, `RELEARNING_STEPS` are empty), and any Again or Hard is due within a
+  day (`MISS_RETRY_DAYS`). FSRS alone would send a lapsed, well-known card out for 11 days; Examki
   brings it back in 1. Examki used one-minute and five-minute steps from 12 December 2026 until
   this change, so the memory charts replay three eras of history (see ALGORITHM.md).
-- **Why it passes or not.** A review is Good only when this question reaches its pass mark,
+- **Why it passes or not.** A review is Good (or Easy) only when this question reaches its pass mark,
   every other part shown with it reaches its own, and the "worked out without help" box is ticked. When it
-  comes back as Again the result screen says which of these was missing (`js/examki/result.js`).
+  comes back as Again or Hard the result screen says which of these was missing (`js/examki/result.js`).
   Measured at 75%: after a miss, a pass gives about 11 days, then 74, then the cap; a pass after a
   lapse on a known card gives 38.
 - **Intervals grow fast, up to a cap.** Measured at 75%: a first Good gives 13 days, then 156,
@@ -167,34 +169,63 @@ the rule needs no new data. Old reviews stay as they were rated.
   count and Start reviews (or "Daily goal done" with "Do 5 more"), Daily goal, Test and exam dates
   and review settings, "Mock in 12 days" on a subject (its next date), and "How it works".
 - **Study screen** (focus layout): Exit, subject, reviews due, and dots for this session's
-  results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
-  report, award marks per part, tick "without help", save. The result shows Good or Again and
+  results. The answer editor sits below each question, with the same typing and Pencil controls
+  as Individual Questions. The writing area starts at a size suited to the marks available.
+  Open the official scheme and the examiner's
+  report, award marks per part, tick "without help", save. The result shows Again, Hard, Good or Easy and
   the next due time. Spec points appear only after marking.
 - **How well you remember it** (Home, one subject at a time): predicted recall today, deck size,
   questions whose memory lasts a week or more, reviews passed in the last 8 weeks (first try per
   question per day only), a memory-over-time chart (subject average or one question; a miss
   drops the line to 0% until the next full marks) and weekly results. Exact rules:
   [ALGORITHM.md](ALGORITHM.md) 6a.
-- **AI marking:** where the pupil is entitled and the part is covered, a suggested mark can fill
-  the picker. It never saves a review on its own.
+- **AI marking:** Examki checks availability while the pupil answers, and reuses a completed
+  lookup briefly across cards in the same study view. An eligible pupil can then request a
+  suggestion for a covered part. Using the suggestion only fills the mark picker. Saving the
+  review remains a separate action.
 - When nothing is due, the page shows the next due time. The study screen checks again then;
   Home does not refresh itself. The time can belong to a card that could not be opened. When the goal is
   met and reviews are still due, the study screen says "Done for today" with "Do 5 more".
+
+## Copy for Claude
+
+A "Copy for Claude" button sits on Home (every subject) and on each subject page (that subject
+only). It builds one block of plain text in the browser and puts it on the clipboard, so the pupil
+can paste it into a chat. Nothing is sent anywhere by the button, and no new database call is
+made: it uses the queue the page already loaded and the pupil's own saved attempts.
+
+Per question it lists the paper and question reference, deck status (due now, scheduled, paused
+by the topic filter, or cannot be opened), marks available, due time, phase, review and lapse
+counts, how long the memory lasts, predicted chance of full marks today (0% after a miss), spec
+points, the shortened question text, every Examki review in the last 120 days (time, rating,
+marks, help) and up to 12 earlier practice attempts. Questions are weakest first. It leaves out
+written answers, handwriting, mark scheme text, the account id and the email. The server keeps
+only the last 120 days and 2,000 reviews, so older reviews cannot be included.
 
 ## Release
 
 Merge to main; Cloudflare Workers Builds deploys the page. Redeploy the `examki-review` Edge
 Function whenever `js/examki/scheduler.js` changes, because the server imports it to compute due
-times (the 180-day cap and exam dates only take effect once it is redeployed). Apply
-`20261216120000_examki_big_question_pass.sql` and redeploy `examki-review` together: the database and
-the function must agree on the 75% rule or reviews of big questions are refused as a mismatch. Apply
-`20261214120000_examki_exam_dates.sql` before or with the page: without it the page hides the
-dates form (the queue has no `exam_dates`) and the Edge Function sees no dates. `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
+times (the 180-day cap, next-day retries, exam dates and the 75% rule only take effect once it is redeployed). Apply, if
+not already applied and in this order, `20261214120000_examki_exam_dates.sql`, `20261214170000_examki_graded_rating.sql`
+and `20261217120000_examki_grades_dates_big_pass.sql`, and redeploy `examki-review` straight after the last: the
+database and the function must agree on the rating rule or reviews are refused as a mismatch. The last one is the only
+version of the review functions that has the four levels, the exam dates and the 75% rule together (the four-level
+migration recreates them without the exam dates). Without the dates migration the page hides the dates form (the queue
+has no `exam_dates`) and the Edge Function sees no dates. `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
 goal uses to count today's questions on every device. Without it, the goal counts this device's
 reviews only.
 
+For the four-rating release, have the owner apply
+`20261214170000_examki_graded_rating.sql` and confirm it appears in the target project's
+migration history before redeploying `examki-review`. The migration accepts the older call
+shape. The new Edge Function always sends `p_easy`, even for an unchecked box, so deploying it
+first makes the prepare RPC return 404 and Save review return 503. After redeploying the
+function, merge the site change and verify a zero with both boxes unchecked and an unaided
+full-mark review using an eligible QA account. Reload the queue to confirm the saves persisted.
+
 Checks: `npm test`; the SQL tests against a disposable database
-(`PGHOST=... node tools/flashcards/sql-tests.mjs supabase/tests/examki.sql supabase/tests/examki_planner.sql supabase/tests/examki_exam_dates.sql`).
+(`PGHOST=... node tools/flashcards/sql-tests.mjs supabase/tests/examki.sql supabase/tests/examki_planner.sql supabase/tests/examki_graded.sql supabase/tests/examki_exam_dates.sql supabase/tests/examki_big_question_pass.sql`).
 
 ## Limits
 

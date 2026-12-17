@@ -94,7 +94,7 @@ test('OCR MEI publishes linked context, distinct examiner comments and the selec
   await builder.locator(`[data-point="${topic}"]`).check();
   await builder.locator('[data-topic-coverage="strict"]').check();
   await builder.locator('[data-minutes="15"]').click();
-  const preview = builder.locator('[data-test-preview]').filter({ hasText: /2 linked parts.*6 marks/s });
+  const preview = builder.locator('[data-test-row]').filter({ hasText: /2 linked parts.*6 marks/s }).locator('[data-test-preview]');
   await preview.locator('summary').click();
   await preview.locator(`[data-question-context="${a}"]`).waitFor();
   await builder.locator('[data-start-test]').click();

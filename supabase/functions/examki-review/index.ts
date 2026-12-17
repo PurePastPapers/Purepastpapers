@@ -15,6 +15,8 @@ type ReviewRequest = {
   revision: number;
   marks: number;
   unaided: boolean;
+  // "That felt easy". Only valid with an unaided pass; absent from older clients.
+  easy?: boolean;
 };
 
 class ReviewFailure extends Error {
@@ -57,7 +59,9 @@ async function readReview(request: Request): Promise<ReviewRequest> {
     || typeof review.requestId !== 'string' || !uuid.test(review.requestId)
     || !Number.isInteger(review.revision) || review.revision < 0 || review.revision > 2_147_483_646
     || !Number.isInteger(review.marks) || review.marks < 0 || review.marks > 1000
-    || typeof review.unaided !== 'boolean') {
+    || typeof review.unaided !== 'boolean'
+    || (review.easy !== undefined && typeof review.easy !== 'boolean')
+    || (review.easy === true && !review.unaided)) {
     throw new ReviewFailure(400, 'Check the mark and try again.');
   }
   return review;
@@ -126,6 +130,9 @@ export async function handleExamkiReview(
       p_expected_revision: action.revision,
       p_marks: action.marks,
       p_unaided: action.unaided,
+      // Always sent, so the database derives the four-level rating. Omitting it would select
+      // the older Good-or-Again rating that only pre-upgrade callers use.
+      p_easy: action.easy === true,
     };
     const prepared = await rpc('examki_prepare_review', attempt);
     if (prepared.status !== 'ready') return reply(prepared);
@@ -134,6 +141,7 @@ export async function handleExamkiReview(
       marksAwarded: action.marks,
       maxMarks: prepared.max_marks,
       unaided: action.unaided,
+      easy: action.easy === true,
       reviewedAt: prepared.reviewed_at,
       retention: prepared.retention,
       exams: Array.isArray(prepared.exams) ? prepared.exams : [],

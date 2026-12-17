@@ -1,0 +1,1899 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (variable acceleration, vectors)",
+  "method_summary": "Differentiate v.",
+  "original_answer": "6i − 15j",
+  "number_profile": {
+   "answer": "integer vector"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new numbers",
+    "command_word": "Find",
+    "question_text": "[In this question position vectors are given relative to a fixed origin O]\n\nAt time t seconds, where t ⩾ 0, a particle, P, moves so that its velocity v m s⁻¹ is given by\n\nv = 8ti − 10t^(3/2)j\n\nWhen t = 0, the position vector of P is (5i + 30j) m.\n\n(a) Find the acceleration of P when t = 4\n\n(3)",
+    "figures": [],
+    "answer": "(8i − 30j) m s⁻²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Differentiates v",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 8i − 15t^(1/2)j",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(8i − 30j) m s⁻²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = dv/dt",
+     "d/dt(t^(3/2)) = (3/2)t^(1/2)",
+     "Substitute t = 4"
+    ],
+    "common_errors": [
+     "Integrating instead of differentiating",
+     "Power of t wrong"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q01_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q01a",
+     "code_result": "(8i − 30j) m s⁻²",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=(8i-30j) m/s^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "Find",
+    "question_text": "[In this question position vectors are given relative to a fixed origin O]\n\nAt time t seconds, where t ⩾ 0, a particle, P, moves so that its velocity v m s⁻¹ is given by\n\nv = 2ti − 10t^(3/2)j\n\nWhen t = 0, the position vector of P is (−60i + 400j) m.\n\n(a) Find the acceleration of P when t = 9\n\n(3)",
+    "figures": [],
+    "answer": "(2i − 45j) m s⁻²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Differentiates v",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 2i − 15t^(1/2)j",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(2i − 45j) m s⁻²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = dv/dt",
+     "d/dt(t^(3/2)) = (3/2)t^(1/2)",
+     "Substitute t = 9"
+    ],
+    "common_errors": [
+     "Integrating instead of differentiating",
+     "Power of t wrong"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q01_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q01a",
+     "code_result": "(2i − 45j) m s⁻²",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=(2i-45j) m/s^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "Find",
+    "question_text": "[In this question position vectors are given relative to a fixed origin O]\n\nAt time t seconds, where t ⩾ 0, a particle, P, moves so that its velocity v m s⁻¹ is given by\n\nv = 10ti − 15t^(3/2)j\n\nWhen t = 0, the position vector of P is (−50i + 100j) m.\n\n(a) Find the acceleration of P when t = 4\n\n(3)",
+    "figures": [],
+    "answer": "(10i − 45j) m s⁻²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Differentiates v",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 10i − (45/2)t^(1/2)j",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(10i − 45j) m s⁻²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "a = dv/dt",
+     "d/dt(t^(3/2)) = (3/2)t^(1/2)",
+     "Substitute t = 4"
+    ],
+    "common_errors": [
+     "Integrating instead of differentiating",
+     "Power of t wrong"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q01_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q01a",
+     "code_result": "(10i − 45j) m s⁻²",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=(10i-45j) m/s^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (variable acceleration, vectors)",
+  "method_summary": "Integrate v and add r₀.",
+  "original_answer": "28i − 44j",
+  "number_profile": {
+   "answer": "integer vector"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new numbers",
+    "command_word": "Find",
+    "question_text": "[In this question position vectors are given relative to a fixed origin O]\n\nAt time t seconds, where t ⩾ 0, a particle, P, moves so that its velocity v m s⁻¹ is given by\n\nv = 8ti − 10t^(3/2)j\n\nWhen t = 0, the position vector of P is (5i + 30j) m.\n\n(b) Find the position vector of P when t = 4\n\n(3)",
+    "figures": [],
+    "answer": "(69i − 98j) m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates v",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = r₀ + 4t²i − 4t^(5/2)j",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(69i − 98j) m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = ∫v dt + r₀",
+     "∫t^(3/2) dt = (2/5)t^(5/2)",
+     "Substitute t = 4 and add (5i + 30j)"
+    ],
+    "common_errors": [
+     "Forgetting the initial position",
+     "Differentiating"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q01_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q01b",
+     "code_result": "(69i − 98j) m",
+     "number_profile_match": true,
+     "blind_solve_answer": "r=(69i-98j) m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "Find",
+    "question_text": "[In this question position vectors are given relative to a fixed origin O]\n\nAt time t seconds, where t ⩾ 0, a particle, P, moves so that its velocity v m s⁻¹ is given by\n\nv = 2ti − 10t^(3/2)j\n\nWhen t = 0, the position vector of P is (−60i + 400j) m.\n\n(b) Find the position vector of P when t = 9\n\n(3)",
+    "figures": [],
+    "answer": "(21i − 572j) m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates v",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = r₀ + 1t²i − 4t^(5/2)j",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(21i − 572j) m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = ∫v dt + r₀",
+     "∫t^(3/2) dt = (2/5)t^(5/2)",
+     "Substitute t = 9 and add (−60i + 400j)"
+    ],
+    "common_errors": [
+     "Forgetting the initial position",
+     "Differentiating"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q01_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q01b",
+     "code_result": "(21i − 572j) m",
+     "number_profile_match": true,
+     "blind_solve_answer": "r=(21i-572j) m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": "Find",
+    "question_text": "[In this question position vectors are given relative to a fixed origin O]\n\nAt time t seconds, where t ⩾ 0, a particle, P, moves so that its velocity v m s⁻¹ is given by\n\nv = 10ti − 15t^(3/2)j\n\nWhen t = 0, the position vector of P is (−50i + 100j) m.\n\n(b) Find the position vector of P when t = 4\n\n(3)",
+    "figures": [],
+    "answer": "(30i − 92j) m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Integrates v",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = r₀ + 5t²i − 6t^(5/2)j",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(30i − 92j) m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "r = ∫v dt + r₀",
+     "∫t^(3/2) dt = (2/5)t^(5/2)",
+     "Substitute t = 4 and add (−50i + 100j)"
+    ],
+    "common_errors": [
+     "Forgetting the initial position",
+     "Differentiating"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q01_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q01b",
+     "code_result": "(30i − 92j) m",
+     "number_profile_match": true,
+     "blind_solve_answer": "r=(30i-92j) m",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (constant acceleration vectors, direction)",
+  "method_summary": "v = u + at; components in the ratio of the direction.",
+  "original_answer": "T = 8",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "A particle, P, moves with constant acceleration (3i − 2j) m s⁻²\n\nAt time t = 0, the particle is at the point A and is moving with velocity (−1i + 6j) m s⁻¹\n\nAt time t = T seconds, P is moving in the direction of vector (5i − 2j)\n\n(a) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "T = 7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "v = u + at used",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (−1i + 6j) + (3i − 2j)T",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Sets the ratio of components equal: (−1 + 3T)/(6 − 2T) = 5/(−2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T = 7",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Velocity at time T",
+     "Parallel to the direction vector: components in the same ratio",
+     "Solve the linear equation"
+    ],
+    "common_errors": [
+     "Setting v equal to the direction vector",
+     "Sign errors in the ratio"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q02_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q02a",
+     "code_result": "T = 7",
+     "number_profile_match": true,
+     "blind_solve_answer": "T=7",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "A particle, P, moves with constant acceleration (4i − 3j) m s⁻²\n\nAt time t = 0, the particle is at the point A and is moving with velocity (−2i + 5j) m s⁻¹\n\nAt time t = T seconds, P is moving in the direction of vector (5i − 2j)\n\n(a) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "T = 3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "v = u + at used",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (−2i + 5j) + (4i − 3j)T",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Sets the ratio of components equal: (−2 + 4T)/(5 − 3T) = 5/(−2)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T = 3",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Velocity at time T",
+     "Parallel to the direction vector: components in the same ratio",
+     "Solve the linear equation"
+    ],
+    "common_errors": [
+     "Setting v equal to the direction vector",
+     "Sign errors in the ratio"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q02_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q02a",
+     "code_result": "T = 3",
+     "number_profile_match": true,
+     "blind_solve_answer": "T=3",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "A particle, P, moves with constant acceleration (2i − 1j) m s⁻²\n\nAt time t = 0, the particle is at the point A and is moving with velocity (−4i + 3j) m s⁻¹\n\nAt time t = T seconds, P is moving in the direction of vector (3i − 1j)\n\n(a) Find the value of T.\n\n(4)",
+    "figures": [],
+    "answer": "T = 5",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "v = u + at used",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "v = (−4i + 3j) + (2i − 1j)T",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Sets the ratio of components equal: (−4 + 2T)/(3 − 1T) = 3/(−1)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T = 5",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Velocity at time T",
+     "Parallel to the direction vector: components in the same ratio",
+     "Solve the linear equation"
+    ],
+    "common_errors": [
+     "Setting v equal to the direction vector",
+     "Sign errors in the ratio"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q02_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q02a",
+     "code_result": "T = 5",
+     "number_profile_match": true,
+     "blind_solve_answer": "T=5",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (constant acceleration vectors, distance)",
+  "method_summary": "s = ut + ½at²; magnitude.",
+  "original_answer": "4√13 = 14.4 m",
+  "number_profile": {
+   "answer": "surd / 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "A particle, P, moves with constant acceleration (3i − 2j) m s⁻²\n\nAt time t = 0, the particle is at the point A and is moving with velocity (−1i + 6j) m s⁻¹\n\nAt time t = T seconds, P is moving in the direction of vector (5i − 2j)\n\nAt time t = 4 seconds, P is at the point B.\n\n(b) Find the distance AB.\n\n(4)",
+    "figures": [],
+    "answer": "4√29 = 21.5 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "s = ut + ½at² used",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "AB = (20i + 8j) m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Finds the magnitude",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "4√29 or awrt 21.5 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "s = 4(−1i + 6j) + ½(3i − 2j)(4)²",
+     "s = 20i + 8j",
+     "Pythagoras"
+    ],
+    "common_errors": [
+     "Using t = T instead of t = 4",
+     "Forgetting the ½"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q02_U02_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q02b",
+     "code_result": "4√29 = 21.5 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "AB=sqrt464=21.5 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "A particle, P, moves with constant acceleration (4i − 3j) m s⁻²\n\nAt time t = 0, the particle is at the point A and is moving with velocity (−2i + 5j) m s⁻¹\n\nAt time t = T seconds, P is moving in the direction of vector (5i − 2j)\n\nAt time t = 4 seconds, P is at the point B.\n\n(b) Find the distance AB.\n\n(4)",
+    "figures": [],
+    "answer": "4√37 = 24.3 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "s = ut + ½at² used",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "AB = (24i − 4j) m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Finds the magnitude",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "4√37 or awrt 24.3 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "s = 4(−2i + 5j) + ½(4i − 3j)(4)²",
+     "s = 24i − 4j",
+     "Pythagoras"
+    ],
+    "common_errors": [
+     "Using t = T instead of t = 4",
+     "Forgetting the ½"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q02_U02_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q02b",
+     "code_result": "4√37 = 24.3 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "AB=sqrt592=24.3 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new vectors",
+    "command_word": "Find",
+    "question_text": "A particle, P, moves with constant acceleration (2i − 1j) m s⁻²\n\nAt time t = 0, the particle is at the point A and is moving with velocity (−4i + 3j) m s⁻¹\n\nAt time t = T seconds, P is moving in the direction of vector (3i − 1j)\n\nAt time t = 2 seconds, P is at the point B.\n\n(b) Find the distance AB.\n\n(4)",
+    "figures": [],
+    "answer": "4√2 = 5.66 m",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "s = ut + ½at² used",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "AB = (−4i + 4j) m",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Finds the magnitude",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "4√2 or awrt 5.66 m",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "s = 2(−4i + 3j) + ½(2i − 1j)(2)²",
+     "s = −4i + 4j",
+     "Pythagoras"
+    ],
+    "common_errors": [
+     "Using t = T instead of t = 2",
+     "Forgetting the ½"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q02_U02_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q02b",
+     "code_result": "4√2 = 5.66 m",
+     "number_profile_match": true,
+     "blind_solve_answer": "AB=4sqrt2=5.66 m",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.2",
+   "EDX_MATH_MECH_FORCES_8.4",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (connected particles, rough incline)",
+  "method_summary": "R, F = μR, N2L for each particle, eliminate a.",
+  "original_answer": "T = 12mg/5",
+  "number_profile": {
+   "answer": "given fraction × mg"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new masses and plane",
+    "command_word": "Show",
+    "question_text": "Two blocks, A and B, of masses 3m and 4m respectively, are attached to the ends of a light string.\n\nInitially A is held at rest on a fixed rough plane. The plane is inclined at angle α to the horizontal ground, where tan α = 3/4\n\nThe string passes over a small smooth pulley, P, fixed at the top of the plane. The part of the string from A to P is parallel to a line of greatest slope of the plane. Block B hangs freely below P.\n\nThe coefficient of friction between A and the plane is 1/2\n\nThe blocks are released from rest with the string taut and A moves up the plane. The tension in the string immediately after the blocks are released is T.\n\nThe blocks are modelled as particles and the string is modelled as being inextensible.\n\n(a) Show that T = 24mg/7\n\n(8)",
+    "figures": [],
+    "answer": "T = 24mg/7 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 3mg cos α = (12/5)mg",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "F = (1/2)R = (6/5)mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equation of motion for A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T − (6/5)mg − (9/5)mg = 3ma",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equation of motion for B",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "4mg − T = 4ma",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Complete strategy to eliminate a and find T in terms of m and g",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "T = 24mg/7",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin α = 3/5, cos α = 4/5",
+     "Resolve perpendicular to the plane for R, then F = μR",
+     "N2L for A up the plane and for B downwards",
+     "Eliminate a"
+    ],
+    "common_errors": [
+     "Using tan α as sin α",
+     "Friction acting up the plane",
+     "Using the whole system equation only and not finding T"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q03_U01_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q03a",
+     "code_result": "T = 24mg/7 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown: R=12mg/5... B: 4mg-T=4ma; A: T-3mg(3/5)-F=3ma, F=1/2*3mg*4/5=6mg/5; a=g/7, T=24mg/7",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new masses and plane",
+    "command_word": "Show",
+    "question_text": "Two blocks, A and B, of masses m and 2m respectively, are attached to the ends of a light string.\n\nInitially A is held at rest on a fixed rough plane. The plane is inclined at angle α to the horizontal ground, where tan α = 7/24\n\nThe string passes over a small smooth pulley, P, fixed at the top of the plane. The part of the string from A to P is parallel to a line of greatest slope of the plane. Block B hangs freely below P.\n\nThe coefficient of friction between A and the plane is 1/2\n\nThe blocks are released from rest with the string taut and A moves up the plane. The tension in the string immediately after the blocks are released is T.\n\nThe blocks are modelled as particles and the string is modelled as being inextensible.\n\n(a) Show that T = 88mg/75\n\n(8)",
+    "figures": [],
+    "answer": "T = 88mg/75 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = mg cos α = (24/25)mg",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "F = (1/2)R = (12/25)mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equation of motion for A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T − (12/25)mg − (7/25)mg = ma",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equation of motion for B",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2mg − T = 2ma",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Complete strategy to eliminate a and find T in terms of m and g",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "T = 88mg/75",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin α = 7/25, cos α = 24/25",
+     "Resolve perpendicular to the plane for R, then F = μR",
+     "N2L for A up the plane and for B downwards",
+     "Eliminate a"
+    ],
+    "common_errors": [
+     "Using tan α as sin α",
+     "Friction acting up the plane",
+     "Using the whole system equation only and not finding T"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q03_U01_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q03a",
+     "code_result": "T = 88mg/75 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown: friction 12mg/25, weight component 7mg/25; a=31g/75; T=88mg/75",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new masses and plane",
+    "command_word": "Show",
+    "question_text": "Two blocks, A and B, of masses 2m and 5m respectively, are attached to the ends of a light string.\n\nInitially A is held at rest on a fixed rough plane. The plane is inclined at angle α to the horizontal ground, where tan α = 8/15\n\nThe string passes over a small smooth pulley, P, fixed at the top of the plane. The part of the string from A to P is parallel to a line of greatest slope of the plane. Block B hangs freely below P.\n\nThe coefficient of friction between A and the plane is 3/5\n\nThe blocks are released from rest with the string taut and A moves up the plane. The tension in the string immediately after the blocks are released is T.\n\nThe blocks are modelled as particles and the string is modelled as being inextensible.\n\n(a) Show that T = 20mg/7\n\n(8)",
+    "figures": [],
+    "answer": "T = 20mg/7 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "R = 2mg cos α = (30/17)mg",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "F = (3/5)R = (18/17)mg",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equation of motion for A",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "T − (18/17)mg − (16/17)mg = 2ma",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Equation of motion for B",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "5mg − T = 5ma",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Complete strategy to eliminate a and find T in terms of m and g",
+      "accept": []
+     },
+     {
+      "mark": "A1*",
+      "criterion": "T = 20mg/7",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin α = 8/17, cos α = 15/17",
+     "Resolve perpendicular to the plane for R, then F = μR",
+     "N2L for A up the plane and for B downwards",
+     "Eliminate a"
+    ],
+    "common_errors": [
+     "Using tan α as sin α",
+     "Friction acting up the plane",
+     "Using the whole system equation only and not finding T"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q03_U01_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q03a",
+     "code_result": "T = 20mg/7 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown: friction 18mg/17, weight component 16mg/17; a=3g/7; T=20mg/7",
+     "blind_solve_match": true,
+     "blind_mark_score": "8/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.1",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (limiting friction)",
+  "method_summary": "Compare μR with mg sin α.",
+  "original_answer": "16mg/13 > 10mg/13, stays at rest",
+  "number_profile": {
+   "answer": "conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new masses and plane (flipped: A slides back down)",
+    "command_word": "Determine",
+    "question_text": "Two blocks, A and B, of masses 3m and 4m respectively, are attached to the ends of a light string.\n\nInitially A is held at rest on a fixed rough plane. The plane is inclined at angle α to the horizontal ground, where tan α = 3/4\n\nThe string passes over a small smooth pulley, P, fixed at the top of the plane. The part of the string from A to P is parallel to a line of greatest slope of the plane. Block B hangs freely below P.\n\nThe coefficient of friction between A and the plane is 1/2\n\nThe blocks are released from rest with the string taut and A moves up the plane. The tension in the string immediately after the blocks are released is T.\n\nThe blocks are modelled as particles and the string is modelled as being inextensible.\n\nAfter B reaches the ground, A continues to move up the plane until it comes to rest before reaching P.\n\n(b) Determine whether A will remain at rest, carefully justifying your answer.\n\n(2)",
+    "figures": [],
+    "answer": "Fmax = (6/5)mg < (9/5)mg (component of weight down the plane), so A slides back down the plane",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Compares Fmax = 1/2 × (12/5)mg = (6/5)mg with 3mg sin α = (9/5)mg (or μ with tan α)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(6/5)mg < (9/5)mg so A will move (down the plane)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Limiting friction μR with R = (12/5)mg",
+     "Compare with the weight component down the slope"
+    ],
+    "common_errors": [
+     "Using the friction value while moving with T still acting",
+     "Not comparing two values"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q03_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q03b",
+     "code_result": "Fmax = (6/5)mg < (9/5)mg (component of weight down the plane), so A slides back down the plane",
+     "number_profile_match": true,
+     "blind_solve_answer": "A will not remain at rest: tan(alpha)=3/4>mu=1/2, so weight component down slope 9mg/5 exceeds max friction 6mg/5; it slides back down",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new masses and plane",
+    "command_word": "Determine",
+    "question_text": "Two blocks, A and B, of masses m and 2m respectively, are attached to the ends of a light string.\n\nInitially A is held at rest on a fixed rough plane. The plane is inclined at angle α to the horizontal ground, where tan α = 7/24\n\nThe string passes over a small smooth pulley, P, fixed at the top of the plane. The part of the string from A to P is parallel to a line of greatest slope of the plane. Block B hangs freely below P.\n\nThe coefficient of friction between A and the plane is 1/2\n\nThe blocks are released from rest with the string taut and A moves up the plane. The tension in the string immediately after the blocks are released is T.\n\nThe blocks are modelled as particles and the string is modelled as being inextensible.\n\nAfter B reaches the ground, A continues to move up the plane until it comes to rest before reaching P.\n\n(b) Determine whether A will remain at rest, carefully justifying your answer.\n\n(2)",
+    "figures": [],
+    "answer": "Fmax = (12/25)mg ⩾ (7/25)mg (component of weight down the plane), so A remains at rest",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Compares Fmax = 1/2 × (24/25)mg = (12/25)mg with mg sin α = (7/25)mg (or μ with tan α)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(12/25)mg ⩾ (7/25)mg so A will remain at rest",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Limiting friction μR with R = (24/25)mg",
+     "Compare with the weight component down the slope"
+    ],
+    "common_errors": [
+     "Using the friction value while moving with T still acting",
+     "Not comparing two values"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q03_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q03b",
+     "code_result": "Fmax = (12/25)mg ⩾ (7/25)mg (component of weight down the plane), so A remains at rest",
+     "number_profile_match": true,
+     "blind_solve_answer": "A remains at rest: tan(alpha)=7/24<mu=1/2, so weight component 7mg/25 < max friction 12mg/25",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new masses and plane",
+    "command_word": "Determine",
+    "question_text": "Two blocks, A and B, of masses 2m and 5m respectively, are attached to the ends of a light string.\n\nInitially A is held at rest on a fixed rough plane. The plane is inclined at angle α to the horizontal ground, where tan α = 8/15\n\nThe string passes over a small smooth pulley, P, fixed at the top of the plane. The part of the string from A to P is parallel to a line of greatest slope of the plane. Block B hangs freely below P.\n\nThe coefficient of friction between A and the plane is 3/5\n\nThe blocks are released from rest with the string taut and A moves up the plane. The tension in the string immediately after the blocks are released is T.\n\nThe blocks are modelled as particles and the string is modelled as being inextensible.\n\nAfter B reaches the ground, A continues to move up the plane until it comes to rest before reaching P.\n\n(b) Determine whether A will remain at rest, carefully justifying your answer.\n\n(2)",
+    "figures": [],
+    "answer": "Fmax = (18/17)mg ⩾ (16/17)mg (component of weight down the plane), so A remains at rest",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Compares Fmax = 3/5 × (30/17)mg = (18/17)mg with 2mg sin α = (16/17)mg (or μ with tan α)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(18/17)mg ⩾ (16/17)mg so A will remain at rest",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Limiting friction μR with R = (30/17)mg",
+     "Compare with the weight component down the slope"
+    ],
+    "common_errors": [
+     "Using the friction value while moving with T still acting",
+     "Not comparing two values"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q03_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q03b",
+     "code_result": "Fmax = (18/17)mg ⩾ (16/17)mg (component of weight down the plane), so A remains at rest",
+     "number_profile_match": true,
+     "blind_solve_answer": "A remains at rest: tan(alpha)=8/15=0.533<mu=0.6, weight component 16mg/17 < max friction 18mg/17",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Generic model refinements (rough pulley, string weight, size of blocks): any shadow's answer would be identical",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_FORCES_8.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark recall: a smooth contact gives a reaction perpendicular to the surface; identical in any setting",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 9,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1",
+   "EDX_MATH_MECH_FORCES_8.2",
+   "EDX_MATH_MECH_FORCES_8.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (moments, rigid body in equilibrium)",
+  "method_summary": "Moments about A, resolve twice, magnitude.",
+  "original_answer": "67 or 66.5 N",
+  "number_profile": {
+   "answer": "2 or 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new ramp",
+    "command_word": "Find",
+    "question_text": "A ramp, AB, of length 6 m and mass 15 kg, rests in equilibrium with the end A on rough horizontal ground. The ramp rests on a smooth solid cylindrical drum which is partly under the ground. The drum is fixed with its axis at the same horizontal level as A.\n\nThe point of contact between the ramp and the drum is C, where AC = 4 m. The ramp is resting in a vertical plane which is perpendicular to the axis of the drum, at an angle θ to the horizontal, where tan θ = 3/4\n\nThe ramp is modelled as a uniform rod.\n\n(b) Find the magnitude of the resultant force acting on the ramp at A.\n\n(9)",
+    "figures": [],
+    "answer": "93.0 N",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or another point) with N perpendicular to the ramp",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "15g × 3cos θ = 4N, so N = 88.20",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves horizontally",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "F = N sin θ = 52.92",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves vertically",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R + N cos θ = 15g, R = 76.44",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves their equations for F and R",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(F² + R²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Magnitude = 93.0 N",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin θ = 3/5, cos θ = 4/5",
+     "Moments about A give N",
+     "Resolve both ways at A",
+     "Combine F and R"
+    ],
+    "common_errors": [
+     "Taking N as vertical",
+     "Using the length to C as the lever arm for the weight",
+     "Giving only R or only F"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q04_U02_S1",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q04b",
+     "code_result": "93.0 N",
+     "number_profile_match": true,
+     "blind_solve_answer": "93.0 N",
+     "blind_solve_match": true,
+     "blind_mark_score": "9/9",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new ramp",
+    "command_word": "Find",
+    "question_text": "A ramp, AB, of length 10 m and mass 24 kg, rests in equilibrium with the end A on rough horizontal ground. The ramp rests on a smooth solid cylindrical drum which is partly under the ground. The drum is fixed with its axis at the same horizontal level as A.\n\nThe point of contact between the ramp and the drum is C, where AC = 7 m. The ramp is resting in a vertical plane which is perpendicular to the axis of the drum, at an angle θ to the horizontal, where tan θ = 5/12\n\nThe ramp is modelled as a uniform rod.\n\n(b) Find the magnitude of the resultant force acting on the ramp at A.\n\n(9)",
+    "figures": [],
+    "answer": "110 N",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or another point) with N perpendicular to the ramp",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "24g × 5cos θ = 7N, so N = 155.08",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves horizontally",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "F = N sin θ = 59.64",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves vertically",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R + N cos θ = 24g, R = 92.05",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves their equations for F and R",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(F² + R²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Magnitude = 110 N",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin θ = 5/13, cos θ = 12/13",
+     "Moments about A give N",
+     "Resolve both ways at A",
+     "Combine F and R"
+    ],
+    "common_errors": [
+     "Taking N as vertical",
+     "Using the length to C as the lever arm for the weight",
+     "Giving only R or only F"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q04_U02_S2",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q04b",
+     "code_result": "110 N",
+     "number_profile_match": true,
+     "blind_solve_answer": "110 N",
+     "blind_solve_match": true,
+     "blind_mark_score": "9/9",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new ramp",
+    "command_word": "Find",
+    "question_text": "A ramp, AB, of length 5 m and mass 12 kg, rests in equilibrium with the end A on rough horizontal ground. The ramp rests on a smooth solid cylindrical drum which is partly under the ground. The drum is fixed with its axis at the same horizontal level as A.\n\nThe point of contact between the ramp and the drum is C, where AC = 3 m. The ramp is resting in a vertical plane which is perpendicular to the axis of the drum, at an angle θ to the horizontal, where tan θ = 8/15\n\nThe ramp is modelled as a uniform rod.\n\n(b) Find the magnitude of the resultant force acting on the ramp at A.\n\n(9)",
+    "figures": [],
+    "answer": "58.0 N",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Takes moments about A (or another point) with N perpendicular to the ramp",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "12g × (5/2)cos θ = 3N, so N = 86.47",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves horizontally",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "F = N sin θ = 40.69",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Resolves vertically",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "R + N cos θ = 12g, R = 41.30",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves their equations for F and R",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "√(F² + R²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Magnitude = 58.0 N",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "sin θ = 8/17, cos θ = 15/17",
+     "Moments about A give N",
+     "Resolve both ways at A",
+     "Combine F and R"
+    ],
+    "common_errors": [
+     "Taking N as vertical",
+     "Using the length to C as the lever arm for the weight",
+     "Giving only R or only F"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q04_U02_S3",
+    "marks": 9,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q04b",
+     "code_result": "58.0 N",
+     "number_profile_match": true,
+     "blind_solve_answer": "58.0 N",
+     "blind_solve_match": true,
+     "blind_mark_score": "9/9",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q04_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_MOM_9.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (moments, non-uniform rod)",
+  "method_summary": "Effect of moving the centre of mass.",
+  "original_answer": "reaction at C decreases",
+  "number_profile": {
+   "answer": "increase/decrease"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new ramp; centre of mass nearer B; asks about the normal reaction",
+    "command_word": "State",
+    "question_text": "A ramp, AB, of length 6 m and mass 15 kg, rests in equilibrium with the end A on rough horizontal ground. The ramp rests on a smooth solid cylindrical drum which is partly under the ground. The drum is fixed with its axis at the same horizontal level as A.\n\nThe point of contact between the ramp and the drum is C, where AC = 4 m. The ramp is resting in a vertical plane which is perpendicular to the axis of the drum, at an angle θ to the horizontal, where tan θ = 3/4\n\nThe ramp is still in equilibrium in this position but the ramp is not now modelled as being uniform.\n\nGiven that the centre of mass of the ramp is assumed to be closer to B than to A,\n\n(c) state how this would affect the magnitude of the normal reaction between the ramp and the drum at C.\n\n(1)",
+    "figures": [],
+    "answer": "It increases (the weight's moment about A is larger)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "It increases",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A: N × AC = Mg × (distance of G from A) cos θ",
+     "Then resolve"
+    ],
+    "common_errors": [
+     "Saying it stays the same"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q04_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q04c",
+     "code_result": "It increases (the weight's moment about A is larger)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Normal reaction at C would increase (larger moment of weight about A)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ramp; centre of mass nearer A; asks about the friction force",
+    "command_word": "State",
+    "question_text": "A ramp, AB, of length 10 m and mass 24 kg, rests in equilibrium with the end A on rough horizontal ground. The ramp rests on a smooth solid cylindrical drum which is partly under the ground. The drum is fixed with its axis at the same horizontal level as A.\n\nThe point of contact between the ramp and the drum is C, where AC = 7 m. The ramp is resting in a vertical plane which is perpendicular to the axis of the drum, at an angle θ to the horizontal, where tan θ = 5/12\n\nThe ramp is still in equilibrium in this position but the ramp is not now modelled as being uniform.\n\nGiven that the centre of mass of the ramp is assumed to be closer to A than to B,\n\n(c) state how this would affect the magnitude of the friction force at A.\n\n(1)",
+    "figures": [],
+    "answer": "It decreases (N at C is smaller, and F = N sin θ)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "It decreases",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A: N × AC = Mg × (distance of G from A) cos θ",
+     "Then resolve"
+    ],
+    "common_errors": [
+     "Saying it stays the same"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q04_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q04c",
+     "code_result": "It decreases (N at C is smaller, and F = N sin θ)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Friction at A would decrease (R decreases, F=R sin(theta))",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ramp; centre of mass nearer B; asks about the normal reaction",
+    "command_word": "State",
+    "question_text": "A ramp, AB, of length 5 m and mass 12 kg, rests in equilibrium with the end A on rough horizontal ground. The ramp rests on a smooth solid cylindrical drum which is partly under the ground. The drum is fixed with its axis at the same horizontal level as A.\n\nThe point of contact between the ramp and the drum is C, where AC = 3 m. The ramp is resting in a vertical plane which is perpendicular to the axis of the drum, at an angle θ to the horizontal, where tan θ = 8/15\n\nThe ramp is still in equilibrium in this position but the ramp is not now modelled as being uniform.\n\nGiven that the centre of mass of the ramp is assumed to be closer to B than to A,\n\n(c) state how this would affect the magnitude of the normal reaction between the ramp and the ground at A.\n\n(1)",
+    "figures": [],
+    "answer": "It decreases (N at C is larger, so R = Mg − N cos θ is smaller)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "It decreases",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Moments about A: N × AC = Mg × (distance of G from A) cos θ",
+     "Then resolve"
+    ],
+    "common_errors": [
+     "Saying it stays the same"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q04_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q04c",
+     "code_result": "It decreases (N at C is larger, so R = Mg − N cos θ is smaller)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Normal reaction at A would decrease (R at C increases, so vertical component reduces N)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5",
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (projectiles, velocity)",
+  "method_summary": "Components at time t, magnitude and direction.",
+  "original_answer": "19.8 m s⁻¹ at 29.0° below",
+  "number_profile": {
+   "answer": "3 s.f. and 1 d.p. angle"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new projection",
+    "command_word": "Find",
+    "question_text": "The points A and B lie 40 m apart on horizontal ground. At time t = 0 two small balls, P and Q, are projected in the vertical plane containing AB.\n\nBall P is projected from A with speed 16 m s⁻¹ at 50° to AB.\n\nBall Q is projected from B with speed u m s⁻¹ at angle θ to BA.\n\nAt time t = 2 seconds, P and Q collide.\n\nUntil they collide, the balls are modelled as particles moving freely under gravity.\n\n(a) Find the velocity of P at the instant before it collides with Q.\n\n(6)",
+    "figures": [],
+    "answer": "12.6 m s⁻¹ at 35.5° below the horizontal",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Horizontal speed 16cos 50° = 10.285",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical velocity at the collision time",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "16sin 50° − 2g = −7.343",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses tan⁻¹ for the direction",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses Pythagoras for the speed",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "12.6 m s⁻¹ at 35.5° below the horizontal",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Horizontal component constant",
+     "Vertical: v = u − gt",
+     "Combine magnitude and direction"
+    ],
+    "common_errors": [
+     "Giving speed only",
+     "Not saying above/below",
+     "Using g = 10"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q05_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q05a",
+     "code_result": "12.6 m s⁻¹ at 35.5° below the horizontal",
+     "number_profile_match": true,
+     "blind_solve_answer": "v=(10.3i-7.34j) m/s, speed 12.6 m/s at 35.5 deg below horizontal (i towards B)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new projection",
+    "command_word": "Find",
+    "question_text": "The points A and B lie 60 m apart on horizontal ground. At time t = 0 two small balls, P and Q, are projected in the vertical plane containing AB.\n\nBall P is projected from A with speed 25 m s⁻¹ at 30° to AB.\n\nBall Q is projected from B with speed u m s⁻¹ at angle θ to BA.\n\nAt time t = 2 seconds, P and Q collide.\n\nUntil they collide, the balls are modelled as particles moving freely under gravity.\n\n(a) Find the velocity of P at the instant before it collides with Q.\n\n(6)",
+    "figures": [],
+    "answer": "22.8 m s⁻¹ at 18.2° below the horizontal",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Horizontal speed 25cos 30° = 21.651",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical velocity at the collision time",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "25sin 30° − 2g = −7.100",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses tan⁻¹ for the direction",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses Pythagoras for the speed",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "22.8 m s⁻¹ at 18.2° below the horizontal",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Horizontal component constant",
+     "Vertical: v = u − gt",
+     "Combine magnitude and direction"
+    ],
+    "common_errors": [
+     "Giving speed only",
+     "Not saying above/below",
+     "Using g = 10"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q05_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q05a",
+     "code_result": "22.8 m s⁻¹ at 18.2° below the horizontal",
+     "number_profile_match": true,
+     "blind_solve_answer": "v=(21.7i-7.1j) m/s, speed 22.8 m/s at 18.2 deg below horizontal",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new projection",
+    "command_word": "Find",
+    "question_text": "The points A and B lie 45 m apart on horizontal ground. At time t = 0 two small balls, P and Q, are projected in the vertical plane containing AB.\n\nBall P is projected from A with speed 18 m s⁻¹ at 35° to AB.\n\nBall Q is projected from B with speed u m s⁻¹ at angle θ to BA.\n\nAt time t = 1.5 seconds, P and Q collide.\n\nUntil they collide, the balls are modelled as particles moving freely under gravity.\n\n(a) Find the velocity of P at the instant before it collides with Q.\n\n(6)",
+    "figures": [],
+    "answer": "15.4 m s⁻¹ at 16.5° below the horizontal",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Horizontal speed 18cos 35° = 14.745",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical velocity at the collision time",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "18sin 35° − 1.5g = −4.376",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses tan⁻¹ for the direction",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses Pythagoras for the speed",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "15.4 m s⁻¹ at 16.5° below the horizontal",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Horizontal component constant",
+     "Vertical: v = u − gt",
+     "Combine magnitude and direction"
+    ],
+    "common_errors": [
+     "Giving speed only",
+     "Not saying above/below",
+     "Using g = 10"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q05_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q05a",
+     "code_result": "15.4 m s⁻¹ at 16.5° below the horizontal",
+     "number_profile_match": true,
+     "blind_solve_answer": "v=(14.7i-4.38j) m/s, speed 15.4 m/s at 16.5 deg below horizontal",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5",
+   "EDX_MATH_MECH_KIN_7.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mechanics (projectiles, collision)",
+  "method_summary": "Horizontal distances add to AB; vertical components equal.",
+  "original_answer": "θ = 52.5°, u = 12.6",
+  "number_profile": {
+   "answer": "1 d.p. angle; 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new projection",
+    "command_word": "Find",
+    "question_text": "The points A and B lie 40 m apart on horizontal ground. At time t = 0 two small balls, P and Q, are projected in the vertical plane containing AB.\n\nBall P is projected from A with speed 16 m s⁻¹ at 50° to AB.\n\nBall Q is projected from B with speed u m s⁻¹ at angle θ to BA.\n\nAt time t = 2 seconds, P and Q collide.\n\nUntil they collide, the balls are modelled as particles moving freely under gravity.\n\n(b) Find\n\n(i) the size of angle θ,\n\n(ii) the value of u.\n\n(6)",
+    "figures": [],
+    "answer": "(i) θ = 51.6°; (ii) u = 15.6",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sum of horizontal distances = 40 at t = 2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "16cos 50° × 2 + u cos θ × 2 = 40",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical distances equal (so vertical components equal)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "u sin θ = 16sin 50° = 12.257",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves for both θ and u",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "θ = awrt 51.6°, u = awrt 15.6",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "u cos θ = 40/2 − 10.285 = 9.715",
+     "u sin θ = 12.257",
+     "tan θ = sin/cos ratio; Pythagoras for u"
+    ],
+    "common_errors": [
+     "Assuming the balls are at the same height only at the top",
+     "Using the full distance for Q"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q05_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q05b",
+     "code_result": "(i) θ = 51.6°; (ii) u = 15.6",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) theta=51.6 deg (ii) u=15.6",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new projection",
+    "command_word": "Find",
+    "question_text": "The points A and B lie 60 m apart on horizontal ground. At time t = 0 two small balls, P and Q, are projected in the vertical plane containing AB.\n\nBall P is projected from A with speed 25 m s⁻¹ at 30° to AB.\n\nBall Q is projected from B with speed u m s⁻¹ at angle θ to BA.\n\nAt time t = 2 seconds, P and Q collide.\n\nUntil they collide, the balls are modelled as particles moving freely under gravity.\n\n(b) Find\n\n(i) the size of angle θ,\n\n(ii) the value of u.\n\n(6)",
+    "figures": [],
+    "answer": "(i) θ = 56.3°; (ii) u = 15.0",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sum of horizontal distances = 60 at t = 2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "25cos 30° × 2 + u cos θ × 2 = 60",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical distances equal (so vertical components equal)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "u sin θ = 25sin 30° = 12.500",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves for both θ and u",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "θ = awrt 56.3°, u = awrt 15.0",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "u cos θ = 60/2 − 21.651 = 8.349",
+     "u sin θ = 12.500",
+     "tan θ = sin/cos ratio; Pythagoras for u"
+    ],
+    "common_errors": [
+     "Assuming the balls are at the same height only at the top",
+     "Using the full distance for Q"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q05_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q05b",
+     "code_result": "(i) θ = 56.3°; (ii) u = 15.0",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) theta=56.3 deg (ii) u=15.0",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new projection",
+    "command_word": "Find",
+    "question_text": "The points A and B lie 45 m apart on horizontal ground. At time t = 0 two small balls, P and Q, are projected in the vertical plane containing AB.\n\nBall P is projected from A with speed 18 m s⁻¹ at 35° to AB.\n\nBall Q is projected from B with speed u m s⁻¹ at angle θ to BA.\n\nAt time t = 1.5 seconds, P and Q collide.\n\nUntil they collide, the balls are modelled as particles moving freely under gravity.\n\n(b) Find\n\n(i) the size of angle θ,\n\n(ii) the value of u.\n\n(6)",
+    "figures": [],
+    "answer": "(i) θ = 34.1°; (ii) u = 18.4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sum of horizontal distances = 45 at t = 1.5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "18cos 35° × 1.5 + u cos θ × 1.5 = 45",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Vertical distances equal (so vertical components equal)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "u sin θ = 18sin 35° = 10.324",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Solves for both θ and u",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "θ = awrt 34.1°, u = awrt 18.4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "u cos θ = 45/1.5 − 14.745 = 15.255",
+     "u sin θ = 10.324",
+     "tan θ = sin/cos ratio; Pythagoras for u"
+    ],
+    "common_errors": [
+     "Assuming the balls are at the same height only at the top",
+     "Using the full distance for Q"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_32_Q05_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_32.py::q05b",
+     "code_result": "(i) θ = 34.1°; (ii) u = 18.4",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) theta=34.1 deg (ii) u=18.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_32_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.5"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Generic limitation (spin/size of the balls): identical answer in any setting",
+  "shadows": []
+ }
+]

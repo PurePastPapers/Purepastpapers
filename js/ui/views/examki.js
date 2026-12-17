@@ -14,23 +14,27 @@ import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
 import { EXAM_KINDS, examListProblem, localDateString, MAX_DATES_PER_SUBJECT, MAX_EXAM_HORIZON_DAYS, nextExam } from '../../examki/exam.js?v=exam-2';
+import { buildClaudeExport, plainText } from '../../examki/export.js?v=export-2';
 import { BIG_QUESTION_MARKS, passesMarks } from '../../examki/pass.js';
 import { whyAgain } from '../../examki/result.js?v=result-2';
+import { earnedFullMarks } from '../../examki/scheduler.js?v=grades-2';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
-import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-7-pass-1';
+import { bindExamkiAi, createExamkiAiCatalogue } from '../examki-ai.js?v=examki-reviews-2';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-8-pass-1';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { placeQuestion } from '../question-fit.js';
+import { tidyQuestionImages } from '../question-fit.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
-import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
+import { createSessionInk } from '../session-ink.js?v=paper-ink-1-answer-editor-1';
 import { loadStudent } from '../student.js';
 import { subjectColour, tintPage } from '../subject-colours.js';
 import { banner, emptyState, loadingBlock, openModal, pageHead, subjectName } from '../ui.js';
 import { zoomButton } from '../zoom.js';
+import { choiceOnlyAnswer, isChoiceOnly, writtenAnswer } from '../answer-editor.js?v=1';
+import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1-answer-editor-1';
 import { dueMessage, examkiHomeScreen, examkiSubjectScreen } from './examki-home.js';
 
 const FOCUS_KEY = 'ppp:examki-focus';
@@ -62,6 +66,7 @@ export async function mount(element, context) {
   if (!current()) return;
 
   const study = context.options?.mode === 'study';
+  const getAiCatalogue = createExamkiAiCatalogue(owner);
   const askedSubject = typeof context.query?.subject === 'string' && context.query.subject ? context.query.subject : null;
   let focusId = null;
   context.setTitle(study ? 'Examki study' : 'Examki');
@@ -147,14 +152,9 @@ export async function mount(element, context) {
 
   const fitGrids = () => {
     if (!viewActive || !element.isConnected || !study || stage !== 'answer') return;
-    for (const grid of $$('[data-qfit]', element)) {
-      void placeQuestion(grid, {
-        body: $('[data-fit]', grid),
-        card: $('.qview', grid),
-        side: $('.runner__side', grid),
-        available: () => Math.max(360, window.innerHeight - 190),
-        isCurrent: () => current() && study && stage === 'answer',
-      });
+    const strokes = inkStrokeCount();
+    for (const body of $$('[data-fit]', element)) {
+      void tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
     }
   };
   const scheduleFit = debounce(fitGrids, 80);
@@ -311,7 +311,72 @@ export async function mount(element, context) {
     return {
       queue, bundles, subjects, subjectSummaries, memory, items, due, quota,
       dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked, examDates, examSupported,
+      latestAll, includedCardIds,
     };
+  }
+
+  // Everything Examki holds about this pupil's questions, as text to paste into Claude.
+  function claudeExport(subjectId = null) {
+    const { queue, bundles, subjectSummaries, latestAll, includedCardIds, now, dailyQuestions } = model;
+    const subjects = subjectSummaries.filter((item) => !subjectId || item.id === subjectId);
+    const wanted = new Set(subjects.map((item) => item.id));
+    const rows = [];
+    for (const card of latestAll.values()) {
+      if (!wanted.has(card.subject_id)) continue;
+      const bundle = bundles.get(card.subject_id);
+      const selection = bundle && selectExamkiQuestion(card.question_id, bundle, { holds: evidenceHolds, maxMarks: card.max_marks });
+      const row = { questionId: card.question_id, subjectId: card.subject_id };
+      if (!selection) {
+        // Still a real card: say so, with whatever the bundle can tell us about the question.
+        const target = bundle?.questionsById.get(card.question_id);
+        rows.push({
+          ...row,
+          reference: target ? questionRef(target, bundle.papersById) : card.question_id,
+          status: 'unavailable',
+          text: plainText(target?.content?.question_html),
+          specs: target ? specIdsFor(target).map((id) => specIndex.get(id)).filter(Boolean).map(({ code, title }) => [code, title].filter(Boolean).join(' ')) : [],
+        });
+        continue;
+      }
+      const { target, parts } = selection;
+      rows.push({
+        ...row,
+        reference: questionRef(target, bundle.papersById),
+        status: !includedCardIds.has(card.question_id) ? 'paused' : Date.parse(card.due_at) <= now ? 'due' : 'scheduled',
+        text: plainText(target.content?.question_html),
+        specs: specIdsFor(target).map((id) => specIndex.get(id)).filter(Boolean).map(({ code, title }) => [code, title].filter(Boolean).join(' ')),
+        prerequisites: Math.max(0, parts.length - 1),
+      });
+    }
+    return buildClaudeExport({
+      now,
+      subjects,
+      cards: [...latestAll.values()],
+      reviews: Array.isArray(queue?.reviews) ? queue.reviews : [],
+      attempts: api.getProgress().question_attempts || [],
+      rows,
+      retention: queue?.retention,
+      dailyQuestions,
+      scope: subjectId ? subjects[0]?.name || null : null,
+    });
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.append(area);
+      area.select();
+      let done = false;
+      try { done = document.execCommand('copy'); } catch { done = false; }
+      area.remove();
+      return done;
+    }
   }
 
   function presentItem(nextItem) {
@@ -409,7 +474,7 @@ export async function mount(element, context) {
       body: html`<ol class="stack stack--sm">
         <li>Do and mark a question in Practice or Build a Test.</li>
         <li>If you drop marks, Examki adds that question to your reviews.</li>
-        <li>A missed question comes back tomorrow. When you earn full marks on every part (75% on a part worth 9 marks or more) and tick that you worked it out without help, it comes back later each time.</li>
+        <li>Each review is rated by your marks: under half is Again, half or more is Hard, a pass without help is Good, and a pass without help plus "that felt easy" is Easy. A pass is full marks, or 75% on a question worth 9 marks or more. Again and Hard bring a question back tomorrow. Good and Easy push it further out.</li>
         <li>On a question worth 9 marks or more, you see your last answer first, then improve it instead of starting again.</li>
         <li>Each day, work through your goal of questions. Change the goal under Daily goal.</li>
       </ol>`,
@@ -550,7 +615,7 @@ export async function mount(element, context) {
       : question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
     const compare = stage !== 'answer' && stage !== 'read';
 
-    return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : 'data-qfit'} aria-label="${label}">
+    return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : html`data-qlayout="below"`} aria-label="${label}">
       <article class="card ruled tilt-1 qview" data-zoom-src="${label}">
         <i class="tape tape--c" aria-hidden="true"></i>
         <header class="qview__head">
@@ -582,26 +647,30 @@ export async function mount(element, context) {
         </section>`
           : html`<section class="card ruled tilt-3 answer-card" data-zoom-src="Your answer">
           <i class="tape tape--c" aria-hidden="true"></i>
-          ${ink.controls(id)}
-          <label class="field">
-            <span class="card__title row row--between">${answerLabel} ${zoomButton('answer box')}</span>
-            <textarea class="textarea" rows="5" data-answer="${id}" spellcheck="false" placeholder="Type your working here, or answer on paper.">${answer}</textarea>
-          </label>
+          ${isChoiceOnly(part) ? choiceOnlyAnswer(part, answer, heading) : html`
+            ${ink.controls(id, { auto: true, marks: part.marks })}
+            ${writtenAnswer({ question: part, value: answer, label: answerLabel })}`}
         </section>`}
       </div>
     </section>`;
   }
 
   function questionCard() {
-    const again = result?.rating === 'Again';
+    const again = result ? !earnedFullMarks(result.rating) : false;
     const heading = stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer'
       : stage === 'read' ? 'Read your last answer' : question.edit ? 'Improve your answer' : 'Answer the question';
+    const resultNote = {
+      Again: 'Under half the marks. This question comes back tomorrow so you can lock it in.',
+      Hard: 'Part of the way there, but not a pass without help. It comes back tomorrow.',
+      Good: 'A pass without help. Scheduled further ahead.',
+      Easy: 'A pass without help, and it felt easy. Scheduled much further ahead.',
+    }[result?.rating] || 'Saved.';
     return html`<form data-review-form class="stack">
       ${stage === 'result'
         ? html`<section class="card ek-result ${again ? 'ek-result--again' : 'ek-result--good'}" role="status">
             <div>
               <h2 id="examki-step" tabindex="-1">${heading}</h2>
-              <p class="small muted">${again ? 'This question comes back tomorrow so you can lock it in.' : 'Full marks earned unaided. Scheduled further ahead.'}</p>
+              <p class="small muted">${resultNote}</p>
               ${again && submission?.why?.length ? html`<ul class="small ek-why" data-why>${submission.why.map(reason => html`<li>${reason}</li>`)}</ul>` : ''}
             </div>
             <div class="examki__next-due"><strong>Next review</strong>${dueMessage(result.due_at)}</div>
@@ -628,7 +697,11 @@ export async function mount(element, context) {
           <input type="checkbox" data-unaided ${submission?.unaided ? 'checked' : ''} />
           <span>I worked out my answer without help and can explain the steps that earn the marks.</span>
         </label>
-        <p class="small muted">To pass, every part needs full marks (75% on a part worth ${BIG_QUESTION_MARKS} marks or more) and this box ticked. Anything else brings the question back tomorrow.</p>
+        <label class="examki__check">
+          <input type="checkbox" data-easy ${submission?.easy ? 'checked' : ''} />
+          <span>That felt easy. Only counts if you pass without help.</span>
+        </label>
+        <p class="small muted">To pass, every part needs full marks (75% on a part worth ${BIG_QUESTION_MARKS} marks or more) and the first box ticked. Half the marks or more is Hard. Anything not a pass brings the question back tomorrow.</p>
         <div role="alert" data-mark-error></div>
       </section>` : html`<div role="alert" data-mark-error></div>`}
 
@@ -742,6 +815,8 @@ export async function mount(element, context) {
       if (question) {
         restoreDraft();
         question.edit = lastTypedAnswer(question.target);
+        // Check coverage while the pupil is working. No answer is sent here.
+        void getAiCatalogue().catch(() => {});
       }
       stage = study ? (question ? (question.edit ? 'read' : 'answer') : 'empty') : 'home';
       if (stage === 'read') startRead();
@@ -810,17 +885,19 @@ export async function mount(element, context) {
 
   async function saveReview(form, marks) {
     const targetIndex = question.parts.indexOf(question.target);
-    const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => passesMarks(marks[index], part.marks));
-    if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
-      submission = { marks, unaided, requestId: crypto.randomUUID(), attemptId: uid('att') };
-    }
     const ticked = $('[data-unaided]', form)?.checked === true;
+    const unaided = ticked && question.parts.every((part, index) => passesMarks(marks[index], part.marks));
+    // "Felt easy" is only valid with an unaided pass, so it is dropped otherwise.
+    const easy = unaided && $('[data-easy]', form)?.checked === true;
+    if (!submission || submission.unaided !== unaided || submission.easy !== easy || submission.marks.some((mark, index) => mark !== marks[index])) {
+      submission = { marks, unaided, easy, requestId: crypto.randomUUID(), attemptId: uid('att') };
+    }
     submission.why = whyAgain({
       marksAwarded: marks[targetIndex], maxMarks: question.target.marks, ticked,
       shortParts: question.parts.filter((part, index) => index !== targetIndex && !passesMarks(marks[index], part.marks))
         .map(part => part.part_label || 'before this one'),
     });
-    const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
+    const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, easy, requestId: submission.requestId }, owner);
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
@@ -869,6 +946,22 @@ export async function mount(element, context) {
       stopAi = null;
       stage = 'answer';
       draw(true);
+    }),
+    on(element, 'click', '[data-copy-claude]', async (_, button) => {
+      if (!model || !current()) return;
+      const status = $('[data-copy-status]', element);
+      const say = (message) => { if (status) status.textContent = message; };
+      let text;
+      try {
+        text = claudeExport(button.dataset.copyClaude || null);
+      } catch {
+        say('Could not build your data. Try again.');
+        return;
+      }
+      const questions = (text.match(/^### /gm) || []).length;
+      say(await copyToClipboard(text)
+        ? `Copied ${plural(questions, 'question')}. Paste it into Claude.`
+        : 'Your browser blocked copying. Allow clipboard access and try again.');
     }),
     on(element, 'click', '[data-more]', () => {
       try { localStorage.setItem(moreKey, JSON.stringify({ day: today(), more: moreToday() + QUOTA.more })); } catch {}
@@ -1016,7 +1109,7 @@ export async function mount(element, context) {
         draw(true);
         const markingForm = $('[data-review-form]', element);
         stopAi = bindExamkiAi(element, {
-          parts: question.parts, draft, ink, owner,
+          parts: question.parts, draft, ink, owner, getCatalogue: getAiCatalogue,
           active: () => current() && stage === 'mark' && markingForm.isConnected,
         });
         return;
@@ -1043,7 +1136,7 @@ export async function mount(element, context) {
         stopAi?.();
         stopAi = null;
         try { localStorage.removeItem(draft.key); } catch {}
-        session.push(saved.rating === 'Good');
+        session.push(earnedFullMarks(saved.rating));
         stage = 'result';
         draw(true);
       } catch {

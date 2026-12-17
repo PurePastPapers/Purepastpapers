@@ -2299,6 +2299,55 @@
     display: inline;
   }
 }
+/* On wide timed scroll papers, move the clock into the unused outer gutter. */
+@media (min-width: 1200px) {
+  .runner--scroll:has(.runner__bar .timer) {
+    padding-inline-end: 80px;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__top {
+    position: static;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__top::before {
+    display: none;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer {
+    position: fixed;
+    top: 10px;
+    right: max(10px, calc((100vw - 1360px) / 2));
+    z-index: 40;
+    width: 70px;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 4px 4px;
+    gap: 2px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer > svg:first-child {
+    display: none;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__value {
+    font-size: 14px;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__left {
+    font-size: 10px;
+    line-height: 1;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__extra {
+    padding: 0 2px;
+    font-size: 9px;
+    line-height: 14px;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer [data-pause] {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+  }
+}
 
 /* ── Bigger tick boxes, site-wide ──
    One drawn box for every checkbox except switches: 26px with a thick ink border,
@@ -2404,8 +2453,6 @@ input[type='checkbox']:not([role='switch']):disabled {
 .markfoot [hidden] { display: none; }
 .progress-checkpoints .checkpoint { min-width: 0; }
 .progress-checkpoints .checkpoint span { min-width: 0; overflow-wrap: anywhere; }
-
-[data-question-prompt] { scroll-margin-block-start: 5.5rem; }
 
 /* ── question and answer box: below short questions, beside long ones (js/ui/question-fit.js) ──
    The script measures each question against the screen, sets data-qlayout, and sets
@@ -3509,4 +3556,180 @@ body.is-sorting {
 /* Keep long saved test titles within the review heading. */
 .offline-test__head h1 {
   overflow-wrap: anywhere;
+}
+
+/* ── multiple-choice answers (js/ui/views/session.js choiceAnswer) ──
+   The choices are printed in the question: a short box takes the letter, and working space
+   (Pencil, or a few typed lines for multi-mark questions) sits under it. */
+.answer-card--choice .field,
+.runner .runner__grid[data-qlayout] .answer-card--choice .field,
+.runner--scroll .answer-card--choice .field {
+  flex: none;
+}
+.answer-card .textarea.answer-choice__box,
+.qgroup__part .textarea.answer-choice__box,
+.runner .runner__grid[data-qlayout] .answer-card .textarea.answer-choice__box,
+.runner--scroll .answer-card .textarea.answer-choice__box {
+  flex: none;
+  min-height: 6.5rem;
+}
+.answer-card .textarea.answer-choice__box--short,
+.qgroup__part .textarea.answer-choice__box--short,
+.runner .runner__grid[data-qlayout] .answer-card .textarea.answer-choice__box--short,
+.runner--scroll .answer-card .textarea.answer-choice__box--short {
+  min-height: 2.9rem;
+  max-width: 16rem;
+  resize: none;
+}
+
+/* A tilted card would put the ink a few pixels away from the pen (the editor maps the pointer
+   with an upright rectangle), so any card holding a live writing area stands straight. */
+.card:has(.ink-editor:not(.ink-editor--readonly)) {
+  transform: none;
+}
+
+/* ── tablets: question, then its answer, in one readable column ──
+   Matches the tablet check in fitQuestions (js/ui/views/session.js), which leaves these runners
+   to the CSS. Desktop and phone layouts are unchanged; the mark-scheme comparison keeps its
+   side-by-side view. */
+/* Every touch screen, not only tablets: session.js skips question-fit.js whenever any pointer is
+   coarse, so wider touch screens (touchscreen laptops) otherwise fall back to a 300px answer column. */
+@media (any-pointer: coarse) {
+  .runner .runner__grid:not(.runner__grid--compare),
+  .runner--scroll .runner__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    max-width: 920px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .runner .qgroup {
+    max-width: 920px;
+    margin-inline: auto;
+  }
+  .runner .runner__grid:not(.runner__grid--compare) .qview .qcontent img {
+    width: auto;
+    max-width: 100%;
+  }
+  .runner .runner__grid:not(.runner__grid--compare) .answer-card .textarea:not(.answer-choice__box),
+  .runner--scroll .answer-card .textarea:not(.answer-choice__box),
+  .runner .qgroup__part .textarea:not(.answer-choice__box) {
+    min-height: 340px;
+  }
+  .runner--scroll .runner__side .runner__flag {
+    align-self: flex-start;
+  }
+}
+
+/* ── Test builder hand edits (Dec 2026): reorder, pin, swap, remove, add, time limit, saved tests ── */
+.testtarget { margin: 0 0 10px; width: max-content; max-width: 100%; }
+.testtarget .seg__opt { display: inline-flex; align-items: center; gap: 6px; }
+.testname .input { font-weight: 650; }
+.glance .is-over b { color: var(--crit); }
+.testmix { display: grid; gap: 6px; }
+.testmix__bar { display: flex; height: 10px; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.testmix__seg { display: block; min-width: 4px; }
+.testmix__seg + .testmix__seg { border-left: 1.5px solid var(--ink); }
+.testmix__seg--easy { background: var(--good-wash); }
+.testmix__seg--medium { background: var(--warn-wash); }
+.testmix__seg--hard { background: var(--crit-wash); }
+.testmix__seg--extra_hard { background: var(--crit); }
+.testmix__legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.testmix__dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border: 1.5px solid var(--ink); border-radius: 50%; vertical-align: -1px; }
+.testmix__topics summary { cursor: pointer; font-weight: 650; }
+.testmix__topics ul { margin: 6px 0 0 18px; columns: 2; column-gap: 18px; }
+.testtools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.testtools__order { display: inline-flex; align-items: center; gap: 8px; }
+.testlist--edit > li.testrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'grip main main' '. meta tools'; gap: 2px 6px; align-items: center; padding: 8px 6px; }
+.testrow__summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; cursor: pointer; list-style: none; font-weight: 650; }
+.testrow__summary::-webkit-details-marker { display: none; }
+.testrow__meta { grid-area: meta; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding-left: 2px; white-space: nowrap; min-width: 0; }
+.testrow > details { grid-area: main; min-width: 0; }
+.testrow__grip { grid-area: grip; color: var(--ink-3); cursor: grab; padding-top: 4px; }
+.testrow__tools { grid-area: tools; display: flex; justify-content: flex-end; gap: 0; }
+.testrow.is-pinned { background: var(--warn-wash); border-radius: 6px; }
+.testrow.is-dragging { opacity: 0.45; }
+.testrow.is-drop { box-shadow: inset 0 3px 0 var(--ink); }
+.iconbtn { display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1.5px solid transparent; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
+.iconbtn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+.iconbtn:disabled { opacity: 0.3; cursor: default; }
+.iconbtn.is-on { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+.iconbtn--up svg { transform: rotate(180deg); }
+.testadd > summary { list-style: none; width: max-content; cursor: pointer; }
+.testadd > summary::-webkit-details-marker { display: none; }
+.testadd__panel { margin-top: 10px; padding: 12px; border: 1.5px dashed var(--line-strong); border-radius: 8px; background: var(--surface); }
+.testadd__search { flex: 1 1 220px; }
+.testadd__results { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.testadd__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title btn' 'ref ref' 'meta meta' 'snip snip'; gap: 4px 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.testadd__title { grid-area: title; }
+.testadd__btn { grid-area: btn; }
+.testadd__ref { grid-area: ref; }
+.testadd__meta { grid-area: meta; padding-left: 0; }
+.testadd__snip { grid-area: snip; color: var(--ink-2); }
+.testlimit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 8px; }
+.testsaved summary { cursor: pointer; }
+.testsaved__list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.testsaved__list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.testpreview__actions { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+@media (max-width: 600px) {
+  .testmix__topics ul { columns: 1; }
+}
+@media (any-pointer: coarse) {
+  .iconbtn { width: 34px; height: 34px; }
+  .testrow__grip { visibility: hidden; }
+  .testlist--edit > li.testrow { grid-template-areas: 'grip main main' '. meta meta' '. tools tools'; }
+}
+
+/* ── Answer boxes: never a sliver ──
+   Layout rules above size answer boxes to the space left beside or under a question, which could
+   leave 110 to 200px to write a 6-mark answer in. These are floors only: boxes still grow to fill
+   more room where a layout gives it. !important because the layout rules set min-height with high
+   specificity in several places (views.css, pages.css); a floor must win over all of them.
+   Not applied to multiple-choice boxes or the mark-scheme compare view. */
+.answer-card .textarea:not(.answer-choice__box),
+.qsplit__answer:not(.answer-choice__box),
+.runner__part .textarea:not(.answer-choice__box),
+textarea.textarea[data-answer]:not(.answer-choice__box) {
+  min-height: 200px !important;
+}
+@media (min-width: 901px) {
+  .answer-card .textarea:not(.answer-choice__box),
+  .qsplit__answer:not(.answer-choice__box),
+  textarea.textarea[data-answer]:not(.answer-choice__box) {
+    min-height: 340px !important;
+  }
+  .runner__part textarea.textarea:not(.answer-choice__box),
+  .qgroup__part textarea.textarea:not(.answer-choice__box) {
+    min-height: 220px !important;
+  }
+}
+/* Touch screens at any width keep the tablet layout's 340px (see the any-pointer: coarse block). */
+@media (any-pointer: coarse) {
+  .runner .runner__grid:not(.runner__grid--compare) .answer-card .textarea:not(.answer-choice__box),
+  .runner--scroll .answer-card .textarea:not(.answer-choice__box),
+  .runner .qgroup__part textarea.textarea:not(.answer-choice__box) {
+    min-height: 340px !important;
+  }
+}
+.runner__grid--compare .answer-card .textarea:not(.answer-choice__box) {
+  min-height: 90px !important;
+}
+
+/* Individual Questions, Examki and test sessions use the same answer field. */
+.field.answer-editor .textarea.answer-editor__text {
+  min-height: var(--answer-room, 200px) !important;
+  font: 16px/1.6 var(--font);
+}
+.answer-editor[data-answer-size='standard'] { --answer-room: 270px; }
+.answer-editor[data-answer-size='extended'] { --answer-room: 400px; }
+@media (min-width: 901px), (any-pointer: coarse) {
+  .answer-editor { --answer-room: 340px; }
+  .answer-editor[data-answer-size='standard'] { --answer-room: 390px; }
+  .answer-editor[data-answer-size='extended'] { --answer-room: 550px; }
+}
+.runner__grid--compare .field.answer-editor .textarea.answer-editor__text {
+  min-height: 90px !important;
+}
+.answer-choice input[data-answer] {
+  width: min(100%, 12rem);
 }

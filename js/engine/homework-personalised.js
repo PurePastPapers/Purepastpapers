@@ -10,7 +10,8 @@ export function personalisedCandidates({ bundle, specIndex, specPoints }) {
   if (specPoints.some(id => specIndex.subjectOf(id) !== subjectId)) throw new Error('Specification points must belong to the homework subject.');
   const selected = specIndex.expand(specPoints);
   const all = [...bundle.questionsById.values()];
-  const pool = testPool(all.filter(q => q.include_in_custom_pool !== false), bundle.papersById);
+  // Personalised homework draws on official questions only; AI-written practice is for self-study.
+  const pool = testPool(all.filter(q => q.include_in_custom_pool !== false && (q.source_type || 'real_past_paper') === 'real_past_paper'), bundle.papersById);
   const matching = pool.filter(q => [...specIndex.expand(q.primary_spec_points || [])].some(id => selected.has(id)));
   // All linked parts must be attemptable and in the teacher's selected scope.
   const matchedIds = new Set(matching.map(q => q.question_id));

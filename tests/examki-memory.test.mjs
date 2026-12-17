@@ -119,6 +119,67 @@ function history(questionId, subjectId, steps, retention = 75) {
   return { card: queued(questionId, subjectId, state, { revision: steps.length }), reviews };
 }
 
+/** Like history(), with the four-level rating: each step is [days ago, marks, easy?], full unaided unless partial. */
+function gradedHistory(questionId, subjectId, steps) {
+  let state = null;
+  const reviews = [];
+  for (const [ago, marks, easy = false] of steps) {
+    const reviewedAt = new Date(NOW - ago * DAY);
+    const unaided = marks === 3;
+    const { card, log } = rateExamkiCard({ state, marksAwarded: marks, maxMarks: 3, unaided, easy, reviewedAt });
+    state = card;
+    reviews.push({ question_id: questionId, marks, max_marks: 3, unaided, rating: log.rating, reviewed_at: reviewedAt.toISOString() });
+  }
+  return { card: queued(questionId, subjectId, state, { revision: steps.length }), reviews };
+}
+
+test('replay follows the rating the server stored, so Hard and Easy replay exactly', () => {
+  const { card, reviews } = gradedHistory('H', 'S', [[40, 0], [39, 2], [38, 3], [20, 3, true], [5, 2]]);
+  assert.deepEqual(reviews.map((review) => review.rating), ['Again', 'Hard', 'Good', 'Easy', 'Hard']);
+  const replay = replayHistory(card, reviews);
+  assert.equal(replay.complete, true, 'the replay ends exactly at the stored stability');
+  assert.deepEqual(replay.steps.map((step) => step.rating), ['Again', 'Hard', 'Good', 'Easy', 'Hard']);
+  assert.ok(Math.abs(replay.steps.at(-1).stability - card.stability) < 1e-9);
+});
+
+test('a review saved under the old Good-or-Again rule still replays as Again, never re-graded from its marks', () => {
+  // Before the four-level rating a 2 out of 3 was Again. Its stored rating is what scheduled the card.
+  let state = rateExamkiCard({ state: null, marksAwarded: 3, maxMarks: 3, unaided: true, reviewedAt: new Date(NOW - 30 * DAY) }).card;
+  const reviews = [{ question_id: 'L', marks: 3, max_marks: 3, unaided: true, rating: 'Good', reviewed_at: new Date(NOW - 30 * DAY).toISOString() }];
+  // The old server rated 2/3 as Again, which is what 0/3 gives the scheduler today.
+  state = rateExamkiCard({ state, marksAwarded: 0, maxMarks: 3, unaided: true, reviewedAt: new Date(NOW - 20 * DAY) }).card;
+  reviews.push({ question_id: 'L', marks: 2, max_marks: 3, unaided: true, rating: 'Again', reviewed_at: new Date(NOW - 20 * DAY).toISOString() });
+  const replay = replayHistory(queued('L', 'S', state), reviews);
+  assert.equal(replay.complete, true);
+  assert.deepEqual(replay.steps.map((step) => step.rating), ['Good', 'Again']);
+  // Re-grading from marks alone would call the 2 out of 3 Hard, which does not reproduce the stored
+  // stability, so the replay is refused rather than trusted.
+  const bare = replayHistory(queued('L', 'S', state), reviews.map(({ rating, ...rest }) => rest));
+  assert.equal(bare.complete, false);
+});
+
+test('after a Hard review the chart treats the question as not yet remembered, after Easy as remembered', () => {
+  const hard = gradedHistory('HQ', 'S', [[3, 0], [2, 2]]);
+  const easy = gradedHistory('EQ', 'S', [[3, 0], [2, 3], [1, 3, true]]);
+  const model = subjectMemory({ cards: [hard.card, easy.card], reviews: [...hard.reviews, ...easy.reviews], subjectId: 'S', now: NOW });
+  const hardOnly = subjectMemory({ cards: [hard.card], reviews: hard.reviews, subjectId: 'S', now: NOW });
+  const easyOnly = subjectMemory({ cards: [easy.card], reviews: easy.reviews, subjectId: 'S', now: NOW });
+  assert.equal(hardOnly.recallNow, 0, 'Hard is not full marks, so 0% until the next full-marks review');
+  assert.ok(easyOnly.recallNow > 0.5, 'Easy is full marks');
+  assert.ok(Math.abs(model.recallNow - easyOnly.recallNow / 2) < 1e-9, 'the average counts each question once');
+});
+
+test('weekly results count Good and Easy as full marks and Hard and Again as short of it', () => {
+  const at = new Date(NOW - 5 * DAY).toISOString();
+  const cards = ['E', 'G', 'H', 'A'].map((id) => ({ question_id: id, subject_id: 'S', revision: 1, stability: 3, last_review: at }));
+  const day = (offset) => new Date(NOW - offset * DAY + 3_600_000).toISOString();
+  const reviews = [['E', 'Easy', 1], ['G', 'Good', 2], ['H', 'Hard', 3], ['A', 'Again', 4]]
+    .map(([question_id, rating, offset]) => ({ question_id, rating, reviewed_at: day(offset) }));
+  const memory = subjectMemory({ cards, reviews, subjectId: 'S', now: NOW, weeks: 2 });
+  const total = memory.weekly.reduce((sum, week) => ({ good: sum.good + week.good, again: sum.again + week.again }), { good: 0, again: 0 });
+  assert.deepEqual(total, { good: 2, again: 2 });
+});
+
 test('replaying real reviews reproduces the stored stability, whatever retention was set at the time', () => {
   const { card, reviews } = history('Q', 'S', [[40, 3], [39, 0], [30, 3], [12, 3]], 90);
   const replay = replayHistory(card, reviews);

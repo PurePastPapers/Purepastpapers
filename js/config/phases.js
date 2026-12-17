@@ -15,9 +15,10 @@ export const PHASES = [
   },
   {
     id: 2,
-    status: 'coming_soon',
+    // 'partial': AI practice papers are live (Edexcel GCSE and A-level Maths); the AI question bank is not.
+    status: 'partial',
     title: 'AI questions and AI past papers',
-    summary: 'A pre-generated bank of AI exam questions for every specification point, plus full AI past papers modelled on real paper trends.',
+    summary: 'AI practice papers modelled on real papers, with full mark schemes: live for Edexcel GCSE and A-level Maths. A bank of AI questions for every specification point comes next.',
   },
   {
     id: 3,
@@ -29,7 +30,7 @@ export const PHASES = [
     id: 4,
     status: 'pilot',
     title: 'AI marking',
-    summary: 'Suggested marks for typed and handwritten answers on supported questions. The pilot is available to verified Reach Free School accounts, site administrators and approved Teacher Terminal staff.',
+    summary: 'Suggested marks for typed and handwritten answers on supported questions. The pilot is available to accounts at selected schools, site administrators and approved Teacher Terminal staff.',
   },
 ];
 
@@ -42,17 +43,20 @@ export const FEATURES = {
   officialPastPapers: { phase: 1, enabled: true },
   customPractice: { phase: 1, enabled: true },
   dataHub: { phase: 1, enabled: true },
+  // AI practice papers (ExamKI shadow questions, data/packs/examki-ai): three AI versions of each
+  // published Edexcel 1MA1 Higher and 9MA0 paper, question by question, with mark schemes.
   aiPastPapers: {
     phase: 2,
-    enabled: false,
-    title: 'AI past papers',
+    enabled: true,
+    title: 'AI practice papers',
     route: '/ai-papers',
-    lead: 'Full practice papers written by AI and modelled on how real papers are built.',
+    lead: 'Full practice papers written by AI, each modelled question by question on a real past paper.',
     points: [
-      'Every paper is generated in advance, reviewed and stored in the question bank. Nothing is generated while you wait.',
-      'Papers follow real paper structures, command words and mark schemes.',
+      'Every paper is generated in advance and stored in the question bank. Nothing is generated while you wait.',
+      'Each question mirrors one on the real paper: the same skill, marks and command word, with new numbers and contexts.',
+      'Answers are recomputed in code and solved independently before a question is published, and every question has a full mark scheme.',
       'Questions carry the same topic, crossover and difficulty tags, so the learned-topics filter works on them too.',
-      'Kept in their own section, so you always know whether a paper is official or AI-written.',
+      'Always labelled AI-written and kept apart from official papers. In Practice they appear only when you choose AI questions.',
     ],
   },
   aiQuestionPool: {
@@ -104,7 +108,7 @@ export function enabledSourceTypes() {
 
 /** Sections that belong to later phases. `page: false` = a capability with no page of its own once live. */
 const PHASED_NAV = [
-  { path: '/ai-papers', label: 'AI past papers', icon: 'sparkle', feature: 'aiPastPapers' },
+  { path: '/ai-papers', label: 'AI practice papers', icon: 'sparkle', feature: 'aiPastPapers' },
   { path: '/predicted', label: 'AI predicted papers', icon: 'target', feature: 'predictedPapers' },
   { path: '/ai-marking', label: 'AI marking pilot', icon: 'checkCircle', feature: 'aiMarking', page: false, pilot: true },
 ];

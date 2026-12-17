@@ -9,8 +9,11 @@ export const ANSWER_LIMIT = 6000;
 export const HUMANITIES_ANSWER_LIMIT = 12000;
 export const LONG_ESSAY_OUTPUT_TOKENS = 5000;
 
+// Humanities answers marked with high reasoning effort (any levels-marked answer, or
+// 8+ marks) need the larger output budget: 2000 tokens is used up by hidden reasoning
+// on 8-9 mark answers before the mark is written, so the request fails every time.
 export function isLongEssay(evidence: Evidence | OfficialQuestion) {
-  return 'humanitiesRubric' in evidence && evidence.humanitiesRubric === 'levels' && evidence.maxMarks >= 15;
+  return 'humanitiesRubric' in evidence && Boolean(evidence.humanitiesRubric) && scoreReasoningEffort(evidence) === 'high';
 }
 // Most feedback points of each kind (Good / Next time) shown for one humanities answer.
 export const FEEDBACK_ITEMS = 6;

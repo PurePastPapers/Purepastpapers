@@ -8,17 +8,40 @@ const fmfb16 = {
   label: 'Formulae booklet (FMFB16)',
 };
 
-export function practiceFormulaeLinks(papers) {
+// Pearson booklet P54458A covers both UK qualifications at AS and A level.
+const pearsonTables = {
+  url: 'https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf',
+  label: 'Mathematical formulae and statistical tables (PDF)',
+};
+
+function usesPearsonTables(paper) {
+  return (paper?.subject_id === 'EDX_ALEVEL_MATH_9MA0' && /^[89]MA0$/.test(paper.spec_code))
+    || (paper?.subject_id === 'EDX_ALEVEL_FMATH_9FM0' && /^[89]FM0$/.test(paper.spec_code));
+}
+
+// Combined papers put this in Section B. Standalone Mechanics papers put it on the cover.
+function edexcelMechanicsNote(papers) {
+  const mechanics = papers.some(paper => paper?.subject_id === 'EDX_ALEVEL_MATH_9MA0'
+    && ((paper.spec_code === '9MA0' && ['03', '32'].includes(paper.paper_code))
+      || (paper.spec_code === '8MA0' && ['02', '22'].includes(paper.paper_code))));
+  return mechanics ? html`<span class="small" data-mechanics-instruction>For Edexcel Maths mechanics questions that require a numerical value of <i>g</i>, use 9.8 m s⁻² and give your answer to 2 or 3 significant figures unless otherwise stated.</span>` : '';
+}
+
+export function practiceFormulaeLinks(papers, { marking = false } = {}) {
+  const includeTables = papers.some(usesPearsonTables);
+  if (marking && !includeTables) return '';
   const resources = papers.flatMap(paper =>
     (paper?.assessment_resources || []).filter(resource => resource.kind === 'formulae_sheet'));
+  if (includeTables) resources.unshift(pearsonTables);
   if (papers.some(isAqaFurtherMathsPaper3Option)) resources.unshift(fmfb16);
   const links = renderResourceLinks(resources, { className: 'btn btn--sm' });
-  return links.length ? html`<div class="row row--tight">${links}</div>` : '';
+  return links.length ? html`<div class="row row--tight">${links}${edexcelMechanicsNote(papers)}</div>` : '';
 }
 
 export function assessmentResourceLinks(paper, { review = false, className = 'btn' } = {}) {
   const resources = (paper?.assessment_resources || []).filter(resource => (resource.kind === 'transcript') === review);
   if (!review) {
+    if (usesPearsonTables(paper)) resources.unshift(pearsonTables);
     if (isAqaFurtherMathsPaper3Option(paper)) resources.unshift(fmfb16);
     resources.push(
       { url: paper?.insert_pdf_url, label: 'Official insert (PDF)' },
@@ -26,7 +49,10 @@ export function assessmentResourceLinks(paper, { review = false, className = 'bt
       { url: paper?.data_sheet_url, label: 'Official data sheet (PDF)' },
     );
   }
-  return renderResourceLinks(resources, { className, paper });
+  const links = renderResourceLinks(resources, { className, paper });
+  const instruction = !review && edexcelMechanicsNote([paper]);
+  if (instruction) links.push(instruction);
+  return links;
 }
 
 function renderResourceLinks(resources, { className, paper }) {
@@ -37,18 +63,32 @@ function renderResourceLinks(resources, { className, paper }) {
     return true;
   }).map(({ kind, label, url }) => {
     const formulae = url === fmfb16.url ? ' btn--fmfb16' : '';
-    const wrapInsert = kind === 'insert' && isSynergyPaper4(paper) ? ' btn--wrap-label' : '';
-    return html`<a class="${className}${formulae}${wrapInsert}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
+    const wrapLabel = url === pearsonTables.url || (kind === 'insert' && isSynergyPaper4(paper)) ? ' btn--wrap-label' : '';
+    return html`<a class="${className}${formulae}${wrapLabel}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
   });
 }
 
-export function synergyPracticeResourcePanel(papers) {
-  const unique = new Map(papers.filter(isSynergyPaper4).map(paper => [paper.paper_id, paper]));
-  if (!unique.size) return '';
+// These Geography inserts are shared by a whole paper rather than indexed on each part.
+const isEduqasGeography = paper => /^EDUQAS_GCSE_GEOG_C11[12]QS$/.test(paper?.subject_id);
+
+export function practiceReferencePanel(papers, { questions = [], includeSynergy = true } = {}) {
+  const unique = new Map(papers.filter(paper => (includeSynergy && isSynergyPaper4(paper)) || isEduqasGeography(paper))
+    .map(paper => [paper.paper_id, paper]));
+  const rows = [...unique.values()].flatMap(paper => {
+    if (isSynergyPaper4(paper)) return [{ paper, links: assessmentResourceLinks(paper, { className: 'btn btn--sm' }) }];
+    const parts = questions.filter(question => question.paper_id === paper.paper_id);
+    const inserts = (paper.assessment_resources || []).filter(resource => resource.kind === 'insert'
+      && !(parts.length && parts.every(part => (part.context?.official_resources || [])
+        .some(item => item.url?.split('#')[0] === resource.url?.split('#')[0]))));
+    const links = renderResourceLinks(inserts, { className: 'btn btn--sm', paper });
+    return links.length ? [{ paper, links }] : [];
+  });
+  if (!rows.length) return '';
   return html`<section class="stack stack--sm" aria-label="Paper reference sheets" data-synergy-practice-inserts>
-    ${[...unique.values()].map(paper => html`<div class="row row--tight">
-      ${unique.size > 1 ? html`<span class="small muted">${paper.tier}</span>` : ''}
-      ${assessmentResourceLinks(paper, { className: 'btn btn--sm' })}
+    ${rows.map(({ paper, links }) => html`<div class="row row--tight">
+      ${isEduqasGeography(paper) ? html`<span class="small muted">${paper.subject} · ${paper.title}</span>`
+        : rows.length > 1 ? html`<span class="small muted">${paper.tier}</span>` : ''}
+      ${links}
     </div>`)}
   </section>`;
 }

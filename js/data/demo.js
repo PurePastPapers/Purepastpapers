@@ -55,7 +55,8 @@ async function buildDemoProgress() {
   for (const [subjectId, plan] of Object.entries(PLAN)) {
     const bundle = bundles.get(subjectId);
     if (!bundle) continue;
-    const { matches } = filterQuestions(bundle.questions, {}, { specIndex, learned, latestAttempts: new Map() });
+    // Demo history is on official questions only (AI practice questions are opt-in).
+    const { matches } = filterQuestions(bundle.questions, { sourceTypes: ['real_past_paper'] }, { specIndex, learned, latestAttempts: new Map() });
     for (const question of matches) {
       if (random() < 0.22) continue; // leave some questions untouched
       const topicKey = (specIndex.topicOf(question.primary_spec_points[0])?.id || '').slice(bundle.subject.sp_prefix.length + 1);

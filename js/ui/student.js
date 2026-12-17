@@ -85,9 +85,13 @@ export const bundleLeaves = (bundle, tier = null) => bundle.scopeLeaves || tierL
 export const attemptInSubject = (attempt, bundle) =>
   attempt.subject_id ? attempt.subject_id === bundle.subject.subject_id : bundle.questionsById.has(attempt.question_id);
 
-/** Questions a student may currently practise from: in the custom pool and from a live source. */
-export function practicePool(bundle) {
-  const sources = enabledSourceTypes();
+/**
+ * Questions a student may currently practise from: in the custom pool and from a live source.
+ * AI-written questions join only when the caller opts in (Practice, where the student chooses the
+ * question source), so counts, availability and progress elsewhere stay about official questions.
+ */
+export function practicePool(bundle, { includeAi = false } = {}) {
+  const sources = enabledSourceTypes().filter((type) => includeAi || type === 'real_past_paper');
   const available = bundle.questions.filter((question) => question.include_in_custom_pool !== false && sources.includes(question.source_type));
   // An assessable parent and its assessable children represent overlapping content.
   // Prefer the independently answerable parts; parent-only legacy questions remain.
@@ -321,7 +325,8 @@ export function wireColourPicker(element, onChange = null) {
 }
 
 /** Row of subject pills used to switch subject on the papers, practice and hub pages. */
-export function subjectPills(bundles, activeId, hrefFor) {
+/** `addHref`: where "+ Subjects" goes (teachers choose the subjects they teach in Account). */
+export function subjectPills(bundles, activeId, hrefFor, addHref = links.subjects()) {
   const choices = bundles.map(bundle => bundle.subject);
   return html`<nav class="chips subject-pills" aria-label="Subject">
     ${bundles.map(
@@ -330,7 +335,7 @@ export function subjectPills(bundles, activeId, hrefFor) {
           ${groupDot(bundle.subject)}${subjectChoiceLabel(bundle.subject, choices)}
         </a>`,
     )}
-    <a class="chip" href="${links.subjects()}">${icon('plus', { size: 15 })} Subjects</a>
+    <a class="chip" href="${addHref}">${icon('plus', { size: 15 })} Subjects</a>
   </nav>`;
 }
 

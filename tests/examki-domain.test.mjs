@@ -4,7 +4,8 @@ import { linkGroups } from '../js/engine/linked-parts.js';
 import { createCard, rateCard } from '../js/flashcards/scheduler.js';
 import { orderExamkiQueue, resolveExamkiQuestion } from '../js/examki/queue.js';
 import {
-  DEFAULT_RETENTION, gradeFromMarks, LEARNING_STEPS, MAX_INTERVAL_DAYS, MISS_RETRY_DAYS, RELEARNING_STEPS, rateExamkiCard, SCHEDULER_VERSION,
+  DEFAULT_RETENTION, earnedFullMarks, gradeFromMarks, LEARNING_STEPS, MAX_INTERVAL_DAYS, MISS_RETRY_DAYS, missedRating,
+  RELEARNING_STEPS, rateExamkiCard, SCHEDULER_VERSION,
 } from '../js/examki/scheduler.js';
 
 const start = Date.parse('2026-12-10T09:00:00Z');
@@ -19,17 +20,43 @@ const review = (overrides = {}) => rateExamkiCard({
   ...overrides,
 });
 
-test('zero, partial and aided full marks become Again; only unaided full marks become Good', () => {
-  for (const marksAwarded of [0, 1, 3]) {
-    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), 1);
+// ts-fsrs ratings: Again 1, Hard 2, Good 3, Easy 4.
+test('under half the marks is Again, half or more is Hard, full unaided marks are Good, and Easy needs a tick on top', () => {
+  for (const marksAwarded of [0, 1]) {
+    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), 1, `${marksAwarded}/4 is Again`);
   }
-  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: false }), 1);
-  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4 }), 1);
+  for (const marksAwarded of [2, 3]) {
+    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: false }), 2, `${marksAwarded}/4 is Hard`);
+    // An unaided tick never lifts a partial mark to Good.
+    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), 2);
+  }
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: false }), 2, 'full marks with help is Hard');
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4 }), 2);
   assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: true }), 3);
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: true, easy: false }), 3);
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: true, easy: true }), 4);
+
+  // Odd tariffs round towards Hard: half of 3 is 1.5, so 2 passes and 1 does not.
+  assert.equal(gradeFromMarks({ marksAwarded: 1, maxMarks: 3, unaided: false }), 1);
+  assert.equal(gradeFromMarks({ marksAwarded: 2, maxMarks: 3, unaided: false }), 2);
+  assert.equal(gradeFromMarks({ marksAwarded: 0, maxMarks: 1, unaided: false }), 1);
+  assert.equal(gradeFromMarks({ marksAwarded: 1, maxMarks: 1, unaided: false }), 2);
+  assert.equal(gradeFromMarks({ marksAwarded: 1, maxMarks: 1, unaided: true }), 3);
+
+  // "That felt easy" is refused unless the answer was full marks without help.
+  assert.throws(() => gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: false, easy: true }), RangeError);
+  assert.throws(() => gradeFromMarks({ marksAwarded: 3, maxMarks: 4, unaided: true, easy: true }), RangeError);
   for (const marksAwarded of [null, -1, 1.5, 5, Infinity, '4']) {
     assert.throws(() => gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), RangeError);
   }
   assert.throws(() => gradeFromMarks({ marksAwarded: 0, maxMarks: 0, unaided: true }), RangeError);
+});
+
+test('pass ratings are Good and Easy only; Again and Hard both count as a miss', () => {
+  assert.deepEqual(['Again', 'Hard', 'Good', 'Easy'].map(earnedFullMarks), [false, false, true, true]);
+  assert.deepEqual(['Again', 'Hard', 'Good', 'Easy'].map(missedRating), [true, true, false, false]);
+  assert.equal(earnedFullMarks(null), false);
+  assert.equal(missedRating(null), false, 'an unknown rating is not treated as a miss');
 });
 
 test('a miss comes back tomorrow, however well the card was known, and full unaided marks push it out', () => {
@@ -39,7 +66,7 @@ test('a miss comes back tomorrow, however well the card was known, and full unai
   assert.equal(first.card.state, 'Review', 'no minute-long learning step');
   assert.ok(dueIn(first, day), 'a new miss is due in a day, not a minute');
 
-  const partial = review({ state: first.card, marksAwarded: 3, reviewedAt: first.card.due });
+  const partial = review({ state: first.card, marksAwarded: 1, reviewedAt: first.card.due });
   assert.equal(partial.log.rating, 'Again');
   assert.ok(Date.parse(partial.card.due) - Date.parse(partial.log.review) <= day);
   const good = review({ state: partial.card, reviewedAt: partial.card.due });
@@ -57,7 +84,7 @@ test('a miss comes back tomorrow, however well the card was known, and full unai
   assert.equal(lapse.card.lapses, wellKnown.card.lapses + 1);
   assert.ok(Date.parse(lapse.card.due) - Date.parse(lapse.log.review) <= day);
   assert.equal(lapse.card.scheduled_days, 1);
-  const aided = review({ state: lapse.card, unaided: false, reviewedAt: lapse.card.due });
+  const aided = review({ state: lapse.card, marksAwarded: 1, reviewedAt: lapse.card.due });
   assert.equal(aided.log.rating, 'Again');
   assert.ok(Date.parse(aided.card.due) - Date.parse(aided.log.review) <= day);
   const recovered = review({ state: aided.card, reviewedAt: aided.card.due });
@@ -68,15 +95,54 @@ test('a miss comes back tomorrow, however well the card was known, and full unai
 });
 
 test('a question worth 9 marks or more passes at 75%; a smaller one still needs full marks', () => {
-  const big = (marksAwarded, unaided = true) => review({ marksAwarded, maxMarks: 20, unaided });
+  const big = (marksAwarded, unaided = true, easy = false) => review({ marksAwarded, maxMarks: 20, unaided, easy });
   assert.equal(big(15).log.rating, 'Good');
   assert.equal(big(20).log.rating, 'Good');
-  assert.equal(big(14).log.rating, 'Again');
-  assert.equal(big(15, false).log.rating, 'Again', 'the pass mark still needs the unaided tick');
+  assert.equal(big(14).log.rating, 'Hard', '70% is half the marks or more but not a pass');
+  assert.equal(big(9).log.rating, 'Again', 'under half');
+  assert.equal(big(15, false).log.rating, 'Hard', 'the pass mark still needs the unaided tick');
+  assert.equal(big(15, true, true).log.rating, 'Easy', '"felt easy" counts on a pass of a big question');
+  assert.throws(() => big(14, true, true), RangeError);
   assert.equal(review({ marksAwarded: 7, maxMarks: 9, unaided: true }).log.rating, 'Good');
-  assert.equal(review({ marksAwarded: 6, maxMarks: 9, unaided: true }).log.rating, 'Again');
-  assert.equal(review({ marksAwarded: 7, maxMarks: 8, unaided: true }).log.rating, 'Again', 'under 9 marks it is full marks');
+  assert.equal(review({ marksAwarded: 6, maxMarks: 9, unaided: true }).log.rating, 'Hard');
+  assert.equal(review({ marksAwarded: 7, maxMarks: 8, unaided: true }).log.rating, 'Hard', 'under 9 marks it is full marks');
   assert.ok(big(15).card.scheduled_days > 1 && big(14).card.scheduled_days === 1, 'a pass schedules out, a miss is tomorrow');
+});
+
+test('Hard comes back tomorrow like Again but is not a lapse, and keeps more memory than Again', () => {
+  const miss = review({ marksAwarded: 0 });
+  const hardFirst = review({ state: miss.card, marksAwarded: 2, reviewedAt: miss.card.due });
+  assert.equal(hardFirst.log.rating, 'Hard');
+  assert.equal(hardFirst.card.state, 'Review');
+  assert.ok(Date.parse(hardFirst.card.due) - Date.parse(hardFirst.log.review) <= day, 'Hard is due within a day');
+
+  const good = review({ state: miss.card, reviewedAt: miss.card.due });
+  const settled = review({ state: good.card, reviewedAt: good.card.due });
+  const goodAgain = review({ state: settled.card, reviewedAt: settled.card.due });
+  const hardSettled = review({ state: settled.card, marksAwarded: 2, reviewedAt: settled.card.due });
+  const againSettled = review({ state: settled.card, marksAwarded: 0, reviewedAt: settled.card.due });
+  assert.equal(hardSettled.card.state, 'Review');
+  assert.equal(hardSettled.card.lapses, settled.card.lapses, 'Hard is not a lapse');
+  assert.equal(againSettled.card.lapses, settled.card.lapses + 1);
+  assert.ok(Date.parse(hardSettled.card.due) - Date.parse(hardSettled.log.review) <= day, 'a settled card that scores Hard is also due within a day');
+  assert.ok(hardSettled.card.stability < goodAgain.card.stability);
+  assert.ok(hardSettled.card.stability > againSettled.card.stability, 'Hard keeps more of the memory than Again');
+});
+
+test('Easy pushes a new question much further out than Good, stays within a day or two of the interval cap, and is refused without an unaided pass', () => {
+  const good = review();
+  const easy = review({ easy: true });
+  assert.equal(easy.log.rating, 'Easy');
+  assert.equal(easy.log.rating_value, 4);
+  assert.equal(easy.card.state, 'Review');
+  assert.ok(easy.card.scheduled_days > good.card.scheduled_days * 2, `Easy ${easy.card.scheduled_days} days vs Good ${good.card.scheduled_days}`);
+  let card = easy.card;
+  for (let index = 0; index < 4; index += 1) card = review({ state: card, easy: true, reviewedAt: card.due }).card;
+  // At the cap ts-fsrs still keeps Hard < Good < Easy a day apart, so Good can reach 181 and Easy 182.
+  assert.ok(card.scheduled_days >= MAX_INTERVAL_DAYS, 'repeated Easy reaches the cap');
+  assert.ok(card.scheduled_days <= MAX_INTERVAL_DAYS + 2, `the cap still holds for Easy, give or take the ordering day (${card.scheduled_days})`);
+  assert.throws(() => review({ easy: true, unaided: false }), RangeError);
+  assert.throws(() => review({ easy: true, marksAwarded: 3 }), RangeError);
 });
 
 test('the miss rule only shortens: a pass is never touched, and the memory state is the same as plain FSRS', () => {

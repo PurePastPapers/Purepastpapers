@@ -26,6 +26,9 @@ async function delaySchemeImage(page) {
   await page.route('**/data/packs/physics/' + paper + '.json', async route => {
     const response = await route.fetch();
     const pack = await response.json();
+    const written = new Set([paper + '_Q11_U01', paper + '_Q12_U01']);
+    pack.questions = pack.questions.filter(question => written.has(question.question_id));
+    for (const entry of pack.papers) entry.question_ids = entry.question_ids.filter(id => written.has(id));
     for (const question of pack.questions) {
       question.content.mark_scheme_image_url = '/__test_scheme_crop.svg';
     }
@@ -105,7 +108,7 @@ for (const { label, engine, touch, userAgent } of profiles) {
         assert.ok(beforeLoad >= 0 && beforeLoad < 900 * 0.6, 'the desktop leaves room below the heading to read the scheme');
       }
       finishImage();
-      await next.locator('.qcompare__scheme img').evaluate(img => img.decode());
+      await next.locator('.qcompare__scheme img[src="/__test_scheme_crop.svg"]').evaluate(img => img.decode());
       await frames(page);
       assert.equal(await canvas.evaluate(node => window.currentWritingCanvas === node), true, 'opening the scheme keeps the answer canvas');
       assert.ok(Math.abs((await heading.boundingBox()).y - beforeLoad) <= 4, 'loading the scheme crop keeps its heading in place');
@@ -140,7 +143,7 @@ for (const { label, engine, touch, userAgent } of profiles) {
         await page.waitForTimeout(300);
         assert.equal((await sessionCanvas.boundingBox()).width, beforeResize.width);
         assert.equal((await sessionCanvas.boundingBox()).height, beforeResize.height);
-        assert.equal(await session.getAttribute('data-qlayout'), null);
+        assert.equal(await session.getAttribute('data-qlayout'), 'below');
         const undo = session.getByRole('button', { name: 'Undo' });
         assert.equal(await undo.isEnabled(), false, 'resizing does not finish the stroke early');
         await pen('pointermove', 120, 80);

@@ -54,7 +54,7 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                 missing.append(paper)
                 continue
             scheme_renderer = None
-            if any('scheme_regions' in entry for entry in entries.values()):
+            if any('scheme_regions' in entry or 'full_scheme_regions' in entry for entry in entries.values()):
                 scheme, scheme_offset = resolve_source(sources, paper, first, 'scheme', 'ms')
                 if scheme is None:
                     missing.append(paper)
@@ -122,8 +122,24 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                         'source': 'paper',
                         'image_url': render(f'{short_id}_figure_{index}.webp', [figure['region']], renderer, offset),
                     } for index, figure in enumerate(entry['figures'], 1)]
+                if 'question_html' in entry:
+                    question['content']['question_html'] = entry['question_html']
+                    pv['prompt_context_review'] = entry['review']
                 if 'shared_stem_html' in entry:
                     context['shared_stem_html'] = entry['shared_stem_html']
+                if 'full_scheme_regions' in entry:
+                    if pv['scheme_source_sha256'] != entry['scheme_source_sha256']:
+                        raise ValueError(f'Scheme source changed for {qid}')
+                    full = (question['content']['mark_scheme_image_url'] if question['scheme_scope'] == 'full_question'
+                            else context.get('full_scheme_image_url'))
+                    if not full:
+                        raise ValueError(f'Missing full scheme for {qid}')
+                    regions = entry['full_scheme_regions']
+                    render(full.rsplit('/', 1)[-1], regions, scheme_renderer, scheme_offset)
+                    for unit in pack['questions']:
+                        if full == unit['content'].get('mark_scheme_image_url') or full == unit.get('context', {}).get('full_scheme_image_url'):
+                            unit['provenance']['scheme_regions'] = regions
+                            unit['provenance']['full_scheme_review'] = entry['review']
                 if 'scheme_regions' in entry:
                     if pv['scheme_source_sha256'] != entry['scheme_source_sha256']:
                         raise ValueError(f'Scheme source changed for {qid}')

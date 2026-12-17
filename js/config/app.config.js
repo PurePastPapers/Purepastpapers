@@ -72,7 +72,7 @@ export const GRADE_SCHEMES = {
 /** PRD 8.2 — where a question came from. `feature` links to a flag in phases.js. */
 export const SOURCE_TYPES = {
   real_past_paper: { label: 'Official past paper', short: 'Official', feature: 'officialPastPapers' },
-  ai_past_paper: { label: 'AI past paper', short: 'AI paper', feature: 'aiPastPapers' },
+  ai_past_paper: { label: 'AI practice paper', short: 'AI-written', feature: 'aiPastPapers' },
   ai_spec_question: { label: 'AI specification question', short: 'AI question', feature: 'aiQuestionPool' },
   predicted_paper: { label: 'AI predicted paper', short: 'Predicted', feature: 'predictedPapers' },
 };
@@ -80,7 +80,7 @@ export const SOURCE_TYPES = {
 /** PRD 8.3 — kinds of paper. */
 export const PAPER_TYPES = {
   real_past_paper: { label: 'Official past paper', plural: 'Official past papers', feature: 'officialPastPapers' },
-  ai_past_paper: { label: 'AI past paper', plural: 'AI past papers', feature: 'aiPastPapers' },
+  ai_past_paper: { label: 'AI practice paper', plural: 'AI practice papers', feature: 'aiPastPapers' },
   predicted_paper: { label: 'AI predicted paper', plural: 'AI predicted papers', feature: 'predictedPapers' },
   user_custom_test: { label: 'Custom practice', plural: 'Custom practice', feature: 'customPractice' },
 };

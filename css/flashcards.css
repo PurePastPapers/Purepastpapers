@@ -661,3 +661,20 @@ html.fc-focus .flashcards.flashcards--site { padding-top: 40px; }
 .fc-cramend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
 .fc-crambtn { margin-top: 6px; }
 .fc-cramnote { margin: 8px 2px 0; line-height: 1.4; }
+
+/* More info: an optional sticky note under the answer that explains terms on the card. Not graded. */
+.fc-mi-btn { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; padding: .35rem .75rem; font: 600 .9rem/1.2 var(--font); color: var(--ink); background: transparent; border: 1.5px dashed var(--ink); border-radius: 999px; cursor: pointer; white-space: normal; }
+.fc-mi-btn:hover { background: var(--surface-2, rgba(0,0,0,.04)); }
+.fc-mi-btn kbd { font: 600 .72rem var(--font); padding: .05rem .35rem; border: 1px solid currentColor; border-radius: 4px; opacity: .6; }
+.fc-mi-btn svg { width: 16px; height: 16px; }
+.fc-mi { position: relative; margin-top: 1.1rem; padding: 1rem 1.15rem .9rem; background: #fff4c2; border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-.4deg); color: #2b2418; white-space: normal; text-align: left; }
+:root[data-theme='dark'] .fc-mi { background: #4a3f2a; color: #f3e9d2; }
+.fc-mi .tape { position: absolute; top: -10px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: rgba(222,205,160,.85); transform: rotate(2deg); }
+.fc-mi__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .4rem; }
+.fc-mi__label { font-family: var(--font-hand, cursive); font-size: 1.15rem; margin: 0; }
+.fc-mi__close { font: 600 .8rem var(--font); background: none; border: 0; padding: 0; text-decoration: underline; color: inherit; cursor: pointer; }
+.fc-mi dl { margin: 0; display: grid; gap: .75rem; }
+.fc-mi dt { font: 700 .95rem/1.3 var(--font); }
+.fc-mi dd { margin: .1rem 0 0; font: 400 .95rem/1.45 var(--font); }
+.fc-mi .fc-mi__note { margin: .8rem 0 0; font: 400 .78rem var(--font); opacity: .75; }
+@media (prefers-reduced-motion: reduce) { .fc-mi { transform: none; } }

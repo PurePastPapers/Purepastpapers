@@ -147,6 +147,11 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 72px;
 }
+/* Wide screens: keep room for the scroll bar on short pages too, so the page width (and
+   whether the top bar's tabs fit, shell.js fitTabs) does not change from page to page. */
+@media (min-width: 1081px) {
+  html { scrollbar-gutter: stable; }
+}
 body {
   margin: 0;
   background: var(--plane);

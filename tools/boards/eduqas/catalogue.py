@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+from urllib.parse import quote, urlsplit
 from datetime import date
 from pathlib import Path
 
@@ -123,6 +124,14 @@ def refresh(codes):
     INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n")
 
 
+def geography_scheme_url(code, url):
+    """The WJEC server requires literal plus signs in these file names to be escaped."""
+    parts = urlsplit(url)
+    if code not in {'C111QS', 'C112QS'} or parts.hostname != 'pastpapers.download.wjec.co.uk':
+        return url
+    return parts._replace(path=quote(parts.path, safe='/%')).geturl()
+
+
 def build(code, qual, entry):
     level = qual.get("level", "GCSE")
     sid, stem = qual["sid"], f"EDUQAS_{code}"
@@ -156,7 +165,8 @@ def build(code, qual, entry):
             "duration_minutes": qp.get("minutes") or (same[-1]["minutes"] if same else None),
             "year": year, "series": series, "is_official_sample": False, "is_sample": False, "question_ids": [],
             "catalogue_verified": True, "resources_only": True, "official_source_url": f"{entry['source']}#tab_pastpapers",
-            "full_paper_pdf_url": qp["url"], "full_mark_scheme_pdf_url": schemes[0]["url"] if schemes else None,
+            "full_paper_pdf_url": qp["url"],
+            "full_mark_scheme_pdf_url": geography_scheme_url(code, schemes[0]["url"]) if schemes else None,
         }
         if inserts:
             record["assessment_resources"] = [{"kind": "insert", "label": "Resource material (PDF)", "url": inserts[0]["url"]}]

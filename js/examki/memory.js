@@ -9,7 +9,7 @@
 import {
   createEmptyCard, default_w as FSRS_WEIGHTS, forgetting_curve, fsrs, generatorParameters, Rating,
 } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
-import { gradeFromMarks, LEARNING_STEPS, MISS_RETRY_DAYS, RELEARNING_STEPS } from './scheduler.js';
+import { earnedFullMarks, gradeFromMarks, LEARNING_STEPS, MISS_RETRY_DAYS, missedRating, RELEARNING_STEPS } from './scheduler.js';
 
 const DAY_MS = 86_400_000;
 
@@ -63,7 +63,7 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
   const reviewed = deck.filter((card) => modelled(card, at));
   const histories = reviewed.map((card) => ({ card, history: replayHistory(card, reviews) }));
   // A question whose latest review was a miss is not remembered yet: 0 until full marks without help.
-  const missed = new Set(histories.filter(({ history }) => history.steps.at(-1)?.rating === 'Again').map(({ card }) => card.question_id));
+  const missed = new Set(histories.filter(({ history }) => missedRating(history.steps.at(-1)?.rating)).map(({ card }) => card.question_id));
   const recallOf = (card, day) => (missed.has(card.question_id) ? 0 : recallAt(card, at, day));
 
   const curve = reviewed.length ? Array.from({ length: days + 1 }, (_, day) => ({
@@ -112,8 +112,9 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
     counted.add(key);
     const week = weekly[ends.findIndex((end) => time < end)];
     if (!week) continue;
-    if (review.rating === 'Good') week.good += 1;
-    else if (review.rating === 'Again') week.again += 1;
+    // "good" is full marks unaided (Good or Easy); "again" is anything short of that.
+    if (earnedFullMarks(review.rating)) week.good += 1;
+    else if (missedRating(review.rating)) week.again += 1;
   }
 
   // Review history for the sawtooth: from the first review in view (at most `historyDays` back) to `days` ahead.
@@ -165,6 +166,16 @@ const STEP_SETS = Object.freeze([
   MINUTE_STEPS,
 ]);
 
+// The rating the server stored is what scheduled the card, so replay it. The rating rule has
+// changed over time (Good or Again only, then four levels, then 75% on big questions), so
+// recomputing from marks would replay old reviews wrongly. A review with no stored rating is
+// graded from its marks.
+const RATINGS = Object.freeze({ Again: Rating.Again, Hard: Rating.Hard, Good: Rating.Good, Easy: Rating.Easy });
+function gradeOf(review) {
+  return RATINGS[review.rating]
+    ?? gradeFromMarks({ marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true });
+}
+
 function replayWith(own, from, to) {
   const [plain, minutes] = STEP_SETS.map(({ learning, relearning }) => fsrs(generatorParameters({
     enable_fuzz: false, learning_steps: learning, relearning_steps: relearning,
@@ -173,10 +184,7 @@ function replayWith(own, from, to) {
   const steps = [];
   own.forEach((review, index) => {
     const at = new Date(instant(review.reviewed_at));
-    // The rating the server recorded at the time. The pass rule has changed since the first
-    // reviews (75% on big questions), so recomputing from marks could disagree with history.
-    const grade = review.rating === 'Good' ? Rating.Good : review.rating === 'Again' ? Rating.Again
-      : gradeFromMarks({ marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true });
+    const grade = gradeOf(review);
     card = (index >= from && index < to ? minutes : plain).next(card ?? createEmptyCard(at), at, grade).card;
     steps.push({ at: at.getTime(), rating: Rating[grade], stability: card.stability });
   });
@@ -247,7 +255,7 @@ function byDay(reviews) {
  * FSRS puts R back to 1 straight after any review (the pupil has just read the scheme), which on
  * a chart of "chance of full marks" would make a miss look like it helped.
  */
-const recallSince = (step, time) => (step.rating === 'Again' ? 0
+const recallSince = (step, time) => (missedRating(step.rating) ? 0
   : forgetting_curve(FSRS_WEIGHTS, Math.max(0, (time - step.at) / DAY_MS), step.stability));
 
 /**

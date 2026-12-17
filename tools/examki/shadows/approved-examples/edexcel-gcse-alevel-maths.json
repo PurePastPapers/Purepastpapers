@@ -1,0 +1,966 @@
+[
+ {
+  "original_question_id": "EDX_1MA1_2025_JUNE_1H_Q04_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": "1H",
+  "question_type": "maths calculation (fractions and ratio)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N12",
+   "EDX_GCSE_MATH_R5"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Find the fraction of the total for one type; subtract from the total; share the rest in the given ratio; write the requested two types as a ratio n : 1 and divide.",
+  "original_solution": "Dark 280 × 1/7 = 40; milk + white 240 shared 1 : 3 gives 60 and 180; white : dark = 180 : 40 so n = 4.5.",
+  "number_profile": {
+   "givens": "whole-number total, unit fraction, whole-number ratio",
+   "working": "all counts whole numbers",
+   "answer": "a terminating decimal ending in .5 (not a whole number)",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_1MA1_2025_JUNE_1H_Q04_U01_S1",
+    "variation": "new context (sweets), new fraction and ratio",
+    "marks": 5,
+    "command_word": "Work out",
+    "question_text": "There are 320 sweets in a jar.\nThere are only strawberry sweets, lemon sweets and orange sweets.\n\n$\\frac{1}{5}$ of the 320 sweets are strawberry sweets.\n\nThe number of lemon sweets : the number of orange sweets = 3 : 5\n\nThe number of orange sweets : the number of strawberry sweets = $n$ : 1\n\n(a) Work out the value of $n$.\nYou must show all your working.\n\n$n$ = ......................\n(5)",
+    "figures": [],
+    "answer": "2.5",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the number of strawberry sweets, eg 320 × 1/5 oe (= 64)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find one part of the ratio for lemon sweets to orange sweets, eg (320 − \"64\") ÷ (3 + 5) (= 32)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a process to find the number of orange sweets, eg \"32\" × 5 (= 160) or 320 − \"64\" − \"32\" × 3 (= 160)",
+      "accept": [
+       "Condone lemon, orange incorrectly labelled"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a ratio of orange sweets : strawberry sweets eg \"160\" : \"64\" oe, or for a process to find the value of n eg \"160\" ÷ \"64\"",
+      "accept": [
+       "Labels not required for this mark, but if seen must be correct",
+       "Must be a 2-part ratio",
+       "Allow \"64\" : \"160\" if labelled as strawberry : orange oe"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(dep P3) for 2.5 oe",
+      "accept": [
+       "A correct answer with no supportive working gets 0 marks",
+       "Condone answer of 2.5 : 1"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Strawberry: 320 ÷ 5 = 64",
+     "Rest: 320 − 64 = 256",
+     "One part: 256 ÷ 8 = 32; orange = 5 × 32 = 160",
+     "n = 160 ÷ 64 = 2.5"
+    ],
+    "common_errors": [
+     "Using 64 with the ratio directly: lemon = 3 × 64, orange = 5 × 64 (examiner report)",
+     "Arithmetic errors dividing 160 by 64 (examiner report: 180 ÷ 40 lost marks)",
+     "Stopping at 160 : 64 without finding n"
+    ],
+    "verification": {
+     "code_file": "verify/G_Q04a.py",
+     "code": "# Shadow of EDX_1MA1_2025_JUNE_1H_Q04_U01 (non-calculator): fraction of total, share remainder in a ratio, form ratio n:1\nfrom fractions import Fraction as F\nT = 320; frac = F(1, 5); r_lem, r_ora = 3, 5\nstraw = T * frac; part = (T - straw) / (r_lem + r_ora); orange = part * r_ora\nn = orange / straw\nprint(\"strawberry\", straw, \"one part\", part, \"orange\", orange)\nprint(\"ANSWER\", float(n))\nassert all(v.denominator == 1 for v in (straw, part, orange))\nassert n.denominator == 2 and n != F(9, 2)          # x.5 like the original 4.5, not equal to it\n",
+     "code_result": "2.5",
+     "number_profile_match": true,
+     "blind_solve_answer": "n = 2.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "Non-calculator: 160 ÷ 64 is mental-friendly (halve twice), like 180 ÷ 40.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2025_JUNE_1H_Q07_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": "1H",
+  "question_type": "algebra (linear inequality)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A22"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Clear the fraction (or collect terms first), collect x terms on the side with the larger coefficient, solve for the critical value, keep the inequality sign the right way round.",
+  "original_solution": "7 + x ≤ 5x/2 − 8 → 15 ≤ 3x/2 → x ≥ 10.",
+  "number_profile": {
+   "givens": "integer constants, one coefficient a fraction over 2",
+   "working": "integers after clearing the fraction",
+   "answer": "x ≥ integer (sign flips position because x ends on the right)",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_1MA1_2025_JUNE_1H_Q07_U02_S1",
+    "variation": "new numbers",
+    "marks": 3,
+    "command_word": "Solve",
+    "question_text": "(b) Solve   $9 + x \\leqslant \\dfrac{7x}{2} - 6$\n\n......................\n(3)",
+    "figures": [],
+    "answer": "x ≥ 6",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct first step working with an inequality or an equation, eg 9 + x + 6 ≤ 7x/2 − 6 + 6 or 15 + x ≤ 7x/2, or 9 + x − x ≤ 7x/2 − 6 − x or 9 ≤ 5x/2 − 6, or 9×2 + x×2 ≤ 7x/2 × 2 − 6×2 or 18 + 2x ≤ 7x − 12",
+      "accept": [
+       "Can work with an equation or incorrect inequality symbol for both M marks",
+       "For M marks step must be carried out not just intention shown"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for a correct second step, eg subtracts x from both sides or adds 6 to both sides or subtracts 2x from both sides or multiplies both sides by 2, or gives the critical value of 6",
+      "accept": [
+       "The first 2 marks can be awarded for critical value of 6, eg x = 6"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for x ≥ 6 as final answer",
+      "accept": [
+       "Accept 6 ≤ x"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Add 6: 15 + x ≤ 7x/2",
+     "Subtract x: 15 ≤ 5x/2",
+     "Multiply by 2: 30 ≤ 5x",
+     "x ≥ 6"
+    ],
+    "common_errors": [
+     "Final answer x = 6 or 6 (examiner report)",
+     "Not multiplying every term by 2 (examiner report)",
+     "Reversing the sign after dividing by a negative when collecting on the left (examiner report)"
+    ],
+    "verification": {
+     "code_file": "verify/G_Q07b.py",
+     "code": "# Shadow of Q07(b): solve 9 + x <= 7x/2 - 6\nimport sympy as sp\nx = sp.symbols('x', real=True)\nsol = sp.solve_univariate_inequality(9 + x <= sp.Rational(7, 2)*x - 6, x, relational=False)\nprint(\"ANSWER\", sol)\nassert sol == sp.Interval(6, sp.oo)   # x >= 6, integer critical value, same direction as original x >= 10\n",
+     "code_result": "Interval(6, oo)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x >= 6",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2025_JUNE_1H_Q10_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": "1H",
+  "question_type": "algebra proof",
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A6"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Write two consecutive numbers of the stated kind algebraically, expand both squares (or use difference of two squares), subtract with brackets, factorise to show the multiple.",
+  "original_solution": "(2n + 2)² − (2n)² = 8n + 4 = 4(2n + 1), a multiple of 4.",
+  "number_profile": {
+   "givens": "words only",
+   "working": "linear and quadratic expressions in n",
+   "answer": "factorised form k(an + b)",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_1MA1_2025_JUNE_1H_Q10_U01_S1",
+    "variation": "odd numbers instead of even, new target multiple (8)",
+    "marks": 3,
+    "command_word": "Prove",
+    "question_text": "Prove that the difference in the squares of two consecutive odd numbers is always a multiple of 8\n\n(Total for Question 10 is 3 marks)",
+    "figures": [],
+    "answer": "(2n + 3)² − (2n + 1)² = 8n + 8 = 8(n + 1), a multiple of 8",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for writing expressions for two consecutive odd numbers, eg 2n + 1 and 2n + 3 or 2n − 1 and 2n + 1 oe (assuming n is any integer)",
+      "accept": [
+       "For both M marks accept use of linear expressions with a difference of 2, eg n and n + 2"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for correctly expanding the squares of both expressions, eg (2n + 3)² = 4n² + 6n + 6n + 9 and (2n + 1)² = 4n² + 2n + 2n + 1, or for a correct expression using the difference of two squares, eg (2n + 3 + 2n + 1)(2n + 3 − (2n + 1)) oe",
+      "accept": [
+       "Expressions need not be simplified for this mark"
+      ]
+     },
+     {
+      "mark": "C1",
+      "criterion": "for a complete proof without any errors leading to eg 8(n + 1) or 8n (from 2n − 1 and 2n + 1), or to 8n + 8 with a statement that 8n + 8 is a multiple of 8 because 8n and 8 are both multiples of 8",
+      "accept": [
+       "A proof using eg n and n + 2 must include a statement that n is odd for the C mark to be awarded"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Odd numbers: 2n + 1 and 2n + 3",
+     "(2n + 3)² = 4n² + 12n + 9; (2n + 1)² = 4n² + 4n + 1",
+     "Difference = 8n + 8",
+     "= 8(n + 1), a multiple of 8"
+    ],
+    "common_errors": [
+     "Squaring 2n + 3 as 4n² + 9 (examiner report: (2n + 2)² to 4n² + 4n + 4)",
+     "Missing brackets when subtracting (examiner report)",
+     "Using n and n + 2 without saying n is odd (max 2 marks)",
+     "Showing with numbers only"
+    ],
+    "verification": {
+     "code_file": "verify/G_Q10.py",
+     "code": "# Shadow of Q10: difference of squares of two consecutive odd numbers is a multiple of 8\nimport sympy as sp\nn = sp.symbols('n', integer=True)\nd = sp.expand((2*n + 3)**2 - (2*n + 1)**2)\nprint(\"difference\", d, \"=\", sp.factor(d))\nprint(\"ANSWER\", sp.factor(d))\nassert sp.simplify(d - 8*(n + 1)) == 0\nassert all(((2*k + 3)**2 - (2*k + 1)**2) % 8 == 0 for k in range(-50, 50))\n",
+     "code_result": "8*(n + 1)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Difference = 8n, a multiple of 8",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "Same method; the knowledge (consecutive even vs odd algebraic form) is the same skill on the same spec point A6.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2025_JUNE_1H_Q15_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": "1H",
+  "question_type": "statistics (histogram probability)",
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_S3",
+   "EDX_GCSE_MATH_P3"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Frequency = frequency density × class width for each bar; total frequency; frequency in the requested interval using part-bars by width; probability = part ÷ total.",
+  "original_solution": "Bars give 30, 100, 120, 150 (total 400); 20–40 g: 5 × 10 + 8 × 10 = 130; P = 130/400.",
+  "number_profile": {
+   "givens": "integer frequency densities, class widths 10 or 15",
+   "working": "whole-number frequencies, total a round number",
+   "answer": "fraction that is a terminating decimal",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_1MA1_2025_JUNE_1H_Q15_U01_S1",
+    "variation": "new data set and context (lengths of fish)",
+    "marks": 4,
+    "command_word": "Work out an estimate",
+    "question_text": "The histogram gives information about the lengths, in cm, of some fish.\n\n[Figure 1: histogram]\n\nOne of these fish is taken at random.\n\nWork out an estimate for the probability that the fish will have a length between 15 cm and 35 cm.\n\n(Total for Question 15 is 4 marks)",
+    "figures": [
+     {
+      "type": "histogram",
+      "x_label": "Length (cm)",
+      "y_label": "Frequency density",
+      "x_axis": {
+       "min": 0,
+       "max": 60,
+       "major_step": 10,
+       "minor_step": 2
+      },
+      "y_axis": {
+       "min": 0,
+       "max": 12,
+       "major_step": 2,
+       "minor_step": 0.4
+      },
+      "bars": [
+       {
+        "from": 0,
+        "to": 10,
+        "frequency_density": 4
+       },
+       {
+        "from": 10,
+        "to": 25,
+        "frequency_density": 6
+       },
+       {
+        "from": 25,
+        "to": 40,
+        "frequency_density": 8
+       },
+       {
+        "from": 40,
+        "to": 55,
+        "frequency_density": 10
+       }
+      ]
+     }
+    ],
+    "answer": "140/400 oe (7/20, 0.35)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a method to find the frequency (or area) of one relevant interval, eg 4 × 10 (= 40) or 6 × 15 (= 90) or 8 × 15 (= 120) or 10 × 15 (= 150) or 6 × 10 (= 60) or 8 × 10 (= 80)",
+      "accept": [
+       "Evidence for this mark may be seen on the diagram",
+       "Accept equivalent methods (eg area in large squares)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a method to find the total frequency (or area), eg \"40\" + \"90\" + \"120\" + \"150\" (= 400)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for a method to find the frequency (or area) between 15 cm and 35 cm, eg \"60\" + \"80\" (= 140)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 140/400 oe",
+      "accept": [
+       "Accept any equivalent fraction, decimal form 0.35 or percentage form 35%"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Frequencies: 40, 90, 120, 150; total 400",
+     "15–25: 10 × 6 = 60; 25–35: 10 × 8 = 80",
+     "140 ÷ 400 = 0.35"
+    ],
+    "common_errors": [
+     "Using bar heights as frequencies (examiner report)",
+     "Adding the total wrongly (examiner report: 300 instead of 400)",
+     "Finding 140 and not dividing by the total (examiner report)",
+     "Using the whole 10–25 and 25–40 bars"
+    ],
+    "verification": {
+     "code_file": "verify/G_Q15.py",
+     "code": "# Shadow of Q15: probability estimate from a histogram, interval cuts through two bars\nfrom fractions import Fraction as F\nbars = [(0, 10, 4), (10, 25, 6), (25, 40, 8), (40, 55, 10)]\ntotal = sum((b - a) * fd for a, b, fd in bars)\nlo, hi = 15, 35\ninside = sum(max(0, min(b, hi) - max(a, lo)) * fd for a, b, fd in bars)\np = F(inside, total)\nprint(\"total\", total, \"between 15 and 35:\", inside, \"p =\", p, float(p))\nprint(\"ANSWER\", f\"{inside}/{total}\")\nassert total == 400 and inside == 140 and p != F(130, 400)\nassert (p * 100).denominator == 1        # terminating decimal like original 0.325\n",
+     "code_result": "140/400",
+     "number_profile_match": true,
+     "blind_solve_answer": "7/20 (0.35)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_01_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-level",
+  "tier": null,
+  "calculator": true,
+  "paper_code": "01",
+  "question_type": "algebra and proof (factor theorem)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_ALG_2.6",
+   "EDX_MATH_PURE_ALG_2.3"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Use the given root to get the linear factor, divide to find the quadratic factor, then show the quadratic has no real roots (discriminant, completing the square or calculus) and conclude.",
+  "original_solution": "(x + 4)(2x² − 5x + 4); b² − 4ac = 25 − 32 = −7 < 0, so −4 is the only real root.",
+  "number_profile": {
+   "givens": "integer cubic coefficients, integer root",
+   "working": "integer quadratic factor; negative integer discriminant; completed-square minimum a positive non-integer fraction",
+   "answer": "factorised form and a proof",
+   "negatives": "negative root and negative discriminant",
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_9MA0_2025_JUNE_01_Q04_U01_S1",
+    "variation": "new cubic and root",
+    "marks": 5,
+    "command_word": "Write / Hence prove",
+    "question_text": "Given that\n• $\\mathrm{f}(x) = 3x^3 + 5x^2 - 10x + 6$\n• $\\mathrm{f}(-3) = 0$\n\n(a) write f(x) in the form $(x + a)\\mathrm{Q}(x)$ where $a$ is a constant and Q(x) is a quadratic expression. (3)\n\n(b) Hence prove that −3 is the only real root of the equation f(x) = 0\n(Solutions relying on calculator technology are not acceptable.) (2)",
+    "figures": [],
+    "answer": "(a) (x + 3)(3x² − 4x + 2); (b) b² − 4ac = 16 − 24 = −8 < 0 so Q has no real roots, so −3 is the only real root",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) States or uses a = 3",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(a) Valid method to find Q(x): attempts to divide f(x) by (x + 3) to find a three-term quadratic, eg by inspection (x + 3)(3x² ... x ± 2) or by division looking for a quotient 3x² − 4x ...",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) (x + 3)(3x² − 4x + 2)",
+      "accept": [
+       "condone the missing trailing bracket",
+       "Allow to be scored if seen in (b)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Attempts to show that their 3x² − 4x + 2 does not have any (real) roots: discriminant eg 16 − 4 × 3 × 2 (= −8), or quadratic formula with values embedded, or completing the square 3(x − 2/3)² + 2/3, or calculus 6x − 4 = 0 ⇒ x = 2/3 ⇒ y = ...",
+      "accept": [
+       "do not allow directly from a calculator (2 ± √8 i)/3"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Dependent on correct Q(x) = 3x² − 4x + 2. Fully correct work, justification (eg −8 < 0, or minimum value 2/3 above the x-axis) and conclusion: so −3 is the only (real) root",
+      "accept": [
+       "NOT −8 ≠ 0 so no roots",
+       "If (x + 3) is described as a root or −3 as a factor this scores A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "f(−3) = 0 so (x + 3) is a factor",
+     "Divide: f(x) = (x + 3)(3x² − 4x + 2)",
+     "Discriminant of Q: 16 − 24 = −8 < 0",
+     "Q has no real roots, so −3 is the only real root"
+    ],
+    "common_errors": [
+     "Not concluding that −3 is the only root (examiner report)",
+     "Saying −8 ≠ 0 instead of −8 < 0",
+     "Calling (x + 3) a root or −3 a factor"
+    ],
+    "verification": {
+     "code_file": "verify/A1_Q04.py",
+     "code": "# Shadow of EDX_9MA0_2025_JUNE_01_Q04: factor theorem then prove the quadratic factor has no real roots\nimport sympy as sp\nx = sp.symbols('x')\nf = 3*x**3 + 5*x**2 - 10*x + 6\nassert f.subs(x, -3) == 0\nq, r = sp.div(f, x + 3)\ndisc = sp.discriminant(q, x)\nxm = sp.Rational(2, 3); ymin = q.subs(x, xm)\nprint(\"Q(x) =\", q, \" remainder\", r, \" discriminant\", disc, \" min of Q\", ymin)\nprint(\"ANSWER\", f\"(x+3)({q}); disc {disc} < 0 so -3 is the only real root\")\nassert r == 0 and q == 3*x**2 - 4*x + 2 and disc == -8 and ymin == sp.Rational(2, 3)\nassert len(sp.real_roots(f)) == 1\n",
+     "code_result": "(x+3)(3*x**2 - 4*x + 2); disc -8 < 0 so -3 is the only real root",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) f(x) = (x+3)(3x^2-4x+2); (b) discriminant -8 < 0 so -3 is the only real root",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "Same number of real roots (1) as the original.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_01_Q11_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-level",
+  "tier": null,
+  "calculator": true,
+  "paper_code": "01",
+  "question_type": "exponential modelling",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.5",
+   "EDX_MATH_PURE_EXP_6.7"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Use t = 0 to find A; substitute the second data point, isolate the exponential, take logs to find k; write out the full model.",
+  "original_solution": "A = 18 500; 10 500 = 18 500e^(−2.5k) ⇒ k = −(2/5)ln(21/37) = 0.227; V = 1500 + 18 500e^(−0.227t).",
+  "number_profile": {
+   "givens": "whole-pound values, time to 1 d.p.",
+   "working": "A an exact integer; exponential equals a fraction less than 1",
+   "answer": "k to 3 s.f.",
+   "negatives": false,
+   "rounding": "k to 3 significant figures"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_9MA0_2025_JUNE_01_Q11_U01_S1",
+    "variation": "new values (different asymptote, start value, data point)",
+    "marks": 4,
+    "command_word": "Find",
+    "question_text": "In this question you must show all stages of your working.\nSolutions relying on calculator technology are not acceptable.\n\nThe value of a motorbike, £V, is modelled by the equation\n\n$$V = 800 + A\\mathrm{e}^{-kt}$$\n\nwhere A and k are positive constants and t is the age of the motorbike in years.\n\nGiven that\n• the initial value of the motorbike was £15 000\n• the value of the motorbike was £9000 when it was 3 years old\n\n(a) find a complete equation for the model, giving the exact value of A and the value of k to 3 significant figures. (4)",
+    "figures": [],
+    "answer": "V = 800 + 14 200e^(−0.183t)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses t = 0, V = 15 000 ⇒ 15 000 = 800 + Ae⁰ o.e.",
+      "accept": [
+       "May be implied by 14 200"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "A = 14 200",
+      "accept": [
+       "14 200 with no working seen scores M1A1. Ignore £ if present."
+      ]
+     },
+     {
+      "mark": "dM1",
+      "criterion": "t = 3, V = 9000 ⇒ 9000 = 800 + \"14 200\"e^(−3k) and proceeds to Ce^(±3k) = D before finding k (= −(1/3)ln(41/71) = awrt 0.183)",
+      "accept": [
+       "cannot be implied by awrt ±0.183 alone: the intermediate stage must be seen",
+       "Dependent on the previous method mark"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "V = 800 + 14 200e^(−0.183t) o.e.",
+      "accept": [
+       "Allow k to be exact"
+      ]
+     }
+    ],
+    "method_steps": [
+     "t = 0: 15 000 = 800 + A, so A = 14 200",
+     "t = 3: 8200 = 14 200e^(−3k)",
+     "e^(−3k) = 41/71, k = −(1/3)ln(41/71) = 0.183",
+     "V = 800 + 14 200e^(−0.183t)"
+    ],
+    "common_errors": [
+     "Not writing the full model after finding A and k (examiner report)",
+     "Using 15 000 as A (forgetting the 800)",
+     "Going straight to k from a calculator without the intermediate stage"
+    ],
+    "verification": {
+     "code_file": "verify/A1_Q11a.py",
+     "code": "# Shadow of 9MA0 P1 Q11(a): V = 800 + A e^{-kt}, V(0) = 15000, V(3) = 9000\nimport sympy as sp\nk = sp.symbols('k', positive=True)\nA = 15000 - 800\nkval = sp.solve(sp.Eq(9000, 800 + A*sp.exp(-3*k)), k)[0]\nprint(\"A =\", A, \" k exact =\", kval, \" =\", sp.N(kval, 6))\nprint(\"ANSWER\", f\"V = 800 + {A}e^(-{sp.N(kval, 3)}t)\")\nassert A == 14200 and round(float(kval), 3) == 0.183 and abs(float(kval) - 0.227) > 0.01\n",
+     "code_result": "V = 800 + 14200e^(-0.183t)",
+     "number_profile_match": true,
+     "blind_solve_answer": "V = 800 + 14200 e^{-0.183t}",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_01_Q13_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-level",
+  "tier": null,
+  "calculator": true,
+  "paper_code": "01",
+  "question_type": "calculus (definite integral show-that)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_INT_8.5"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Substitute u = ax + 1 (or integrate by parts), split into powers of u, integrate, apply changed limits, show the exact given fraction.",
+  "original_solution": "u = 2x + 1: ∫₁⁵ (u − 1)/(4u³) du = [−1/(4u) + 1/(8u²)]₁⁵ = 2/25.",
+  "number_profile": {
+   "givens": "linear denominator cubed, integer limits",
+   "working": "fractions",
+   "answer": "an exact unit-like fraction (given answer)",
+   "negatives": false,
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_9MA0_2025_JUNE_01_Q13_U01_S1",
+    "variation": "new integrand and limits",
+    "marks": 5,
+    "command_word": "Show that",
+    "question_text": "In this question you must show all stages of your working.\nSolutions relying on calculator technology are not acceptable.\n\nShow that\n\n$$\\int_0^1 \\frac{x}{(3x+1)^3}\\,\\mathrm{d}x = \\frac{1}{32}$$\n(5)",
+    "figures": [],
+    "answer": "1/32 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Uses a suitable substitution eg u = 3x + 1 and proceeds to A∫(u − 1)/u³ (du) o.e., or by parts obtains αx(3x + 1)⁻² ± β∫(3x + 1)⁻² (dx)",
+      "accept": [
+       "Main scheme by parts: x(3x + 1)⁻²/(−6) + ∫(3x + 1)⁻²/6 (dx)"
+      ]
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Splits and integrates with at least one correct index (u⁻² → u⁻¹ or u⁻³ → u⁻²), or ±β∫(3x + 1)⁻² dx → ±γ(3x + 1)⁻¹",
+      "accept": [
+       "Dependent on the previous method mark"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "−(1/9)u⁻¹ + (1/18)u⁻² o.e., or −x/(6(3x + 1)²) − 1/(18(3x + 1)) o.e.",
+      "accept": [
+       "Allow unsimplified"
+      ]
+     },
+     {
+      "mark": "ddM1",
+      "criterion": "Substitutes correct limits (1 and 4 in u, or 0 and 1 in x) into an expression of the correct form and subtracts either way round",
+      "accept": [
+       "Evidence of limits used cannot be the given answer. Dependent on both previous method marks."
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "Shows evidence of evaluating, eg (−1/36 + 1/288) − (−1/9 + 1/18) = 1/32, with no errors including invisible brackets and all previous marks scored",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "u = 3x + 1, x = (u − 1)/3, dx = du/3",
+     "Integral = (1/9)∫₁⁴ (u⁻² − u⁻³) du",
+     "= (1/9)[−u⁻¹ + ½u⁻²]₁⁴",
+     "= (1/9)(−7/32 + 1/2) = 1/32"
+    ],
+    "common_errors": [
+     "Not splitting (u − 1)/u³ into two terms (examiner report)",
+     "Forgetting to change the limits to u = 1 and 4",
+     "Missing the factor 1/3 from dx (gives 3/32)",
+     "Showing no evaluation of limits before the given answer"
+    ],
+    "verification": {
+     "code_file": "verify/A1_Q13.py",
+     "code": "# Shadow of 9MA0 P1 Q13: show that integral_0^1 x/(3x+1)^3 dx = 1/32\nimport sympy as sp\nx, u = sp.symbols('x u')\nI = sp.integrate(x/(3*x + 1)**3, (x, 0, 1))\nIu = sp.integrate((u - 1)/(9*u**3), (u, 1, 4))\nprint(\"ANSWER\", I)\nassert I == sp.Rational(1, 32) and Iu == I and I != sp.Rational(2, 25)\n",
+     "code_result": "1/32",
+     "number_profile_match": true,
+     "blind_solve_answer": "1/32 (shown)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_01_Q14_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-level",
+  "tier": null,
+  "calculator": true,
+  "paper_code": "01",
+  "question_type": "trigonometry (identity show-that, then solve)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_TRIG_5.6",
+   "EDX_MATH_PURE_TRIG_5.8",
+   "EDX_MATH_PURE_TRIG_5.7"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Expand both compound angles with exact values to prove the identity; then replace the left side, use the double-angle formula, factorise, and solve both factors in range.",
+  "original_solution": "(a) Compound angle expansions with sin 30° = ½, cos 30° = √3/2 give 2cos x. (b) 2cos θ = 6 sin θ cos θ ⇒ cos θ = 0 or sin θ = 1/3 ⇒ θ = 19.5°, 90°, 160.5°.",
+  "number_profile": {
+   "givens": "exact-value angle (30°), √3 coefficient, integer multiple of sin 2θ",
+   "working": "exact surd values",
+   "answer": "three solutions in 0 ≤ θ < 180°: one exact (90°) and two to 1 d.p. from an arcsin of a fraction",
+   "negatives": false,
+   "rounding": "1 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_9MA0_2025_JUNE_01_Q14_U01_S1",
+    "variation": "new identity (60° angle, √3 on the sine term) and new multiple",
+    "marks": 7,
+    "command_word": "Show that / Hence solve",
+    "question_text": "In this question you must show all stages of your working.\nSolutions relying on calculator technology are not acceptable.\n\n(a) Show that\n$$\\sqrt{3}\\sin(x + 60°) + \\cos(x + 60°) \\equiv 2\\cos x$$ (3)\n\n(b) Hence solve, for 0 ≤ θ < 180°\n$$\\sqrt{3}\\sin(\\theta + 60°) + \\cos(\\theta + 60°) = 5\\sin 2\\theta$$\ngiving your answers to one decimal place, where appropriate. (4)",
+    "figures": [],
+    "answer": "(a) shown; (b) θ = 11.5°, 90°, 168.5°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Attempts to use sin(x + 60°) = sin x cos 60° ± cos x sin 60° and cos(x + 60°) = cos x cos 60° ∓ sin x sin 60°",
+      "accept": [
+       "condone sign errors and a slip with the √3"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(a) Correct expression √3(sin x cos 60° + cos x sin 60°) + cos x cos 60° − sin x sin 60°",
+      "accept": [
+       "May be implied by √3(½ sin x + (√3/2)cos x) + ½cos x − (√3/2)sin x"
+      ]
+     },
+     {
+      "mark": "A1*",
+      "criterion": "(a) States or implies sin 60° = √3/2 and cos 60° = ½ and proceeds to 2cos x with no errors including invisible brackets",
+      "accept": [
+       "Alternative: R-alpha method 2cos(x + 60° − 60°)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Sets 2cos θ = 5 sin 2θ and proceeds to A cos θ = B sin θ cos θ",
+      "accept": [
+       "May be implied by sin θ = k (k ≠ 0, 1)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) sin θ = 1/5",
+      "accept": []
+     },
+     {
+      "mark": "dM1",
+      "criterion": "(b) Finds at least one value of θ for their sin θ = k, eg awrt 11.5° or awrt 168.5°",
+      "accept": [
+       "Dependent on the previous method mark"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Deduces θ = 90° as well as awrt 11.5° and awrt 168.5° with no other values in range",
+      "accept": [
+       "Answers in radians score A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "(a) Expand: √3(½ sin x + (√3/2)cos x) + ½ cos x − (√3/2) sin x = 2cos x",
+     "(b) 2cos θ = 10 sin θ cos θ",
+     "cos θ(1 − 5 sin θ) = 0",
+     "cos θ = 0 ⇒ 90°; sin θ = 1/5 ⇒ 11.5°, 168.5°"
+    ],
+    "common_errors": [
+     "Sign error in the expansion of cos(x + 60°) (examiner report)",
+     "Dividing by cos θ and losing θ = 90°",
+     "Missing the second solution 180° − 11.5°",
+     "Bracketing errors in a show-that (not condoned)"
+    ],
+    "verification": {
+     "code_file": "verify/A1_Q14.py",
+     "code": "# Shadow of 9MA0 P1 Q14: identity then solve\nimport sympy as sp, math\nx = sp.symbols('x')\nlhs = sp.sqrt(3)*sp.sin(x + sp.pi/3) + sp.cos(x + sp.pi/3)\nassert sp.simplify(sp.expand_trig(lhs) - 2*sp.cos(x)) == 0\n# (b) 2cos(t) = 5 sin(2t), 0 <= t < 180\na = math.degrees(math.asin(0.2))\nsols = sorted([round(a, 1), round(180 - a, 1), 90.0])\n# check numerically\nfor t in sols:\n    r = math.radians(t)\n    assert abs(math.sqrt(3)*math.sin(r + math.pi/3) + math.cos(r + math.pi/3) - 5*math.sin(2*r)) < 0.02\nprint(\"ANSWER\", sols)\nassert sols == [11.5, 90.0, 168.5]\n",
+     "code_result": "[11.5, 90.0, 168.5]",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) shown; (b) theta = 11.5 deg, 90 deg, 168.5 deg",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": "Kept three solutions in range (one exact, two from arcsin), as in the original.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-level",
+  "tier": null,
+  "calculator": true,
+  "paper_code": "31",
+  "question_type": "statistics (hypothesis test)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.2"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "State the binomial model under H0, find the probability of the observed value or more extreme in the relevant tail, compare with half the significance level for a two-tailed test, conclude in context.",
+  "original_solution": "X ~ B(260, 0.015); P(X ≥ 8) = 0.0441 > 0.025, not significant; insufficient evidence the proportion of defective components has changed.",
+  "number_profile": {
+   "givens": "p to 3 d.p. as a decimal, sample size in the hundreds, observed count above the mean",
+   "working": "p-value between 0.025 and 0.05",
+   "answer": "not significant, conclusion in context",
+   "negatives": false,
+   "rounding": "p-value to 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_9MA0_2025_JUNE_31_Q03_U02_S1",
+    "variation": "new context (seed germination), new p, n and observed value",
+    "marks": 3,
+    "command_word": "Complete the test",
+    "question_text": "A garden centre sells packets of seeds.\nOn average 2.5% of the seeds fail to germinate.\n\nOnce a year, the garden centre tests whether the proportion of seeds that fail to germinate has changed using hypotheses H₀: p = 0.025 and H₁: p ≠ 0.025\n\nA random sample of 240 seeds is planted and 11 fail to germinate.\n\n(b) Using a 5% level of significance, complete the test. (3)",
+    "figures": [],
+    "answer": "P(X ≥ 11) = 0.0405 > 0.025, not significant: insufficient evidence that the proportion of seeds that fail to germinate has changed",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for sight of B(240, 0.025)",
+      "accept": [
+       "may be implied by probability of awrt 0.0405 or awrt 0.959 or correct CR X ≤ 1 and X ≥ 12, or P(X ≥ 11) = 0.04 or better"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for probability of awrt 0.0405 (selected if more probabilities seen)",
+      "accept": [
+       "If P(X ≥ 11) is explicitly seen allow 0.04 or better",
+       "or for the correct CR X ≤ 1 and X ≥ 12. Allow acceptance region [2, 11] (o.e.)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "dep on M1A1 for a correct conclusion in context: insufficient evidence that the proportion/probability of seeds that fail to germinate has changed (o.e.)",
+      "accept": [
+       "If a comparison is seen it must be with 0.025",
+       "Incorrect comparisons score A0",
+       "'Insufficient evidence that p ≠ 0.025' is A0, we need the words"
+      ]
+     },
+     {
+      "mark": "SC",
+      "criterion": "Poisson approximation Po(6): B2 and mark as M0A1A1; B1 for probability awrt 0.0426 or 0.04... if P(X ≥ 11) seen or CR as above; B1 for correct conclusion in context",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(240, 0.025) under H₀",
+     "P(X ≥ 11) = 1 − P(X ≤ 10) = 0.0405",
+     "Two-tailed: compare with 0.025; 0.0405 > 0.025, not significant",
+     "Insufficient evidence the proportion that fail to germinate has changed"
+    ],
+    "common_errors": [
+     "Comparing with 0.05 instead of 0.025 (examiner report) — here that would wrongly give 'significant'",
+     "Using P(X = 11) instead of P(X ≥ 11) (examiner report)",
+     "Conclusion without context"
+    ],
+    "verification": {
+     "code_file": "verify/A31_Q03b.py",
+     "code": "# Shadow of 9MA0 P31 Q03(b): two-tailed binomial test at 5%\nfrom math import comb\nn, p, x = 240, 0.025, 11\npmf = lambda k: comb(n, k) * p**k * (1 - p)**(n - k)\nup = 1 - sum(pmf(k) for k in range(x))\n# critical regions, each tail as close as possible to 0.025 without exceeding\nlowc = max(c for c in range(n) if sum(pmf(k) for k in range(c + 1)) <= 0.025) if pmf(0) <= 0.025 else None\nupc = min(c for c in range(n) if 1 - sum(pmf(k) for k in range(c)) <= 0.025)\nprint(\"P(X>=11) =\", round(up, 5), \" lower CR X <=\", lowc, \" upper CR X >=\", upc)\nprint(\"ANSWER\", f\"P(X>=11) = {up:.4f} > 0.025, not significant; insufficient evidence the proportion has changed\")\nassert 0.025 < up < 0.05      # trap kept: significant if wrongly compared with 0.05\nassert x < upc\n",
+     "code_result": "P(X>=11) = 0.0405 > 0.025, not significant; insufficient evidence the proportion has changed",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(X>=11) = 0.0405 > 0.025, not in critical region; insufficient evidence that the proportion failing to germinate has changed",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "Original lower critical region was X = 0; here it is X ≤ 1 (P(X ≤ 1) = 0.0179). Upper CR X ≥ 12. The observed value is 1 below the upper CR, as in the original (8 vs CR ≥ 9).",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2025_JUNE_32_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-level",
+  "tier": null,
+  "calculator": true,
+  "paper_code": "32",
+  "question_type": "mechanics (vectors, constant acceleration)",
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_MECH_KIN_7.3",
+   "EDX_MATH_PURE_VEC_10.2"
+  ],
+  "crossover_spec_points": [],
+  "method_summary": "Use v = u + at with vectors; then find the angle from the components and convert to a three-figure bearing measured clockwise from north.",
+  "original_solution": "v = (−7i + 7.8j) + 2(2i − 2.4j) = −3i + 3j; tan α = 1, bearing 315°.",
+  "number_profile": {
+   "givens": "vector components to 1 d.p., integer time",
+   "working": "velocity components integers, equal size so the angle is exact (45° family)",
+   "answer": "integer bearing",
+   "negatives": "negative components",
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "shadow_id": "EDX_9MA0_2025_JUNE_32_Q03_U02_S1",
+    "variation": "new vectors and time; direction now south-west",
+    "marks": 5,
+    "command_word": "Find",
+    "question_text": "[In this question, i and j are horizontal unit vectors due east and due north respectively.]\n\nA particle P of mass 0.8 kg moves with constant acceleration (−2.5i + 1.2j) m s⁻² on a smooth horizontal plane under the action of a constant horizontal force F N.\n\nAt time t = 0, P is moving with velocity (5i − 9.8j) m s⁻¹\n\n(b) Find the velocity of P at time t = 4 seconds. (2)\n\n(c) Find the direction of motion of P at time t = 4 seconds, giving your answer as a bearing in degrees. (3)",
+    "figures": [],
+    "answer": "(b) (−5i − 5j) m s⁻¹; (c) 225°",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) Use of v = u + at or any other complete method to find an unsimplified expression for v at t = 4: (5i − 9.8j) + 4(−2.5i + 1.2j)",
+      "accept": [
+       "condone sign errors; if integrating, must use the initial velocity as the constant"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) (−5i − 5j) (m s⁻¹) cao",
+      "accept": [
+       "Ignore if they go on and find the speed"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Use trig to find an equation in a relevant angle for their v, eg tan α = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Correct equation, eg tan α = 5/5 or sin α = 5/√(5² + 5²)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 225° cao, must come from a correct v",
+      "accept": [
+       "±45°, ±135°, −225°, 315° with no working scores M1A1",
+       "225° with no working scores all 3 marks"
+      ]
+     }
+    ],
+    "method_steps": [
+     "v = u + at = (5 − 10)i + (−9.8 + 4.8)j = −5i − 5j",
+     "Equal components: angle 45° below the negative i axis (south-west)",
+     "Bearing = 180° + 45° = 225°"
+    ],
+    "common_errors": [
+     "Misunderstanding bearings, eg giving 45° or 135° (examiner report)",
+     "Finding the bearing of the position rather than the velocity (examiner report)",
+     "Using F instead of a in v = u + at (examiner report)"
+    ],
+    "verification": {
+     "code_file": "verify/A32_Q03bc.py",
+     "code": "# Shadow of 9MA0 P32 Q03(b)(c): v = u + at, then bearing\nimport math\nu = (5, -9.8); a = (-2.5, 1.2); t = 4\nv = (round(u[0] + a[0]*t, 6), round(u[1] + a[1]*t, 6))\nbearing = math.degrees(math.atan2(v[0], v[1])) % 360   # bearing measured clockwise from north (j)\nprint(\"v =\", v, \" bearing =\", bearing)\nprint(\"ANSWER\", \"v = (-5i - 5j) m/s, bearing\", round(bearing))\nassert v == (-5, -5) and round(bearing, 6) == 225 and bearing != 315\n",
+     "code_result": "v = (-5i - 5j) m/s, bearing 225",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) (-5i - 5j) m/s; (c) 225 deg",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "Same exact-angle type (45° family) as the original; bearing differs from 315°.",
+     "blind_mark_scheme_ok": true
+    }
+   }
+  ]
+ }
+]

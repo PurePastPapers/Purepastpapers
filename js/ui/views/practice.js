@@ -18,10 +18,10 @@ import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/filter-engine.js';
 import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
-import { buildTest, minutesOf } from '../../engine/test-builder.js';
+import { buildTest, findSwap, minutesOf, orderTest } from '../../engine/test-builder.js';
 import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
 import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
-import { practiceFormulaeLinks, synergyPracticeResourcePanel } from '../assessment-resources.js';
+import { practiceFormulaeLinks, practiceReferencePanel } from '../assessment-resources.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
@@ -38,26 +38,30 @@ import { questionsForScience, scienceLeaves, sciencesOf, specForScience, validSc
 import { isTiered, questionsForTier, savedTier, searchTierIntent, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { zoomButton } from '../zoom.js';
 import { hasExaminerReport, loadReportIndex, reportLabel, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
-import { observeQuestionLayouts, placeQuestion } from '../question-fit.js';
+import { observeQuestionLayouts, tidyQuestionImages } from '../question-fit.js';
+import { choiceOnlyAnswer, initialInkHeight, isChoiceOnly, writtenAnswer } from '../answer-editor.js?v=1';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-setup.js?v=homework-manage-1';
 import { moduleScopeBanner } from '../module-scope.js';
-import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
+import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261211-pdflines';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=ipad-panel-2';
+import { createInkEditor, inkStrokeCount, renderInkPreview, transferPencilStroke, whenInkIdle } from '../ink-editor.js?v=paper-ink-1-answer-editor-1';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 
-/** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
+/** Question sources. The AI options unlock with AI practice papers (phases.js) for subjects that have AI questions. */
 const SOURCE_CHOICES = [
-  { id: 'official', label: 'Past-paper practice', types: ['real_past_paper'] },
-  { id: 'ai', label: 'AI questions', types: ['ai_past_paper', 'ai_spec_question'], feature: 'aiQuestionPool' },
-  { id: 'both', label: 'Both', types: ['real_past_paper', 'ai_past_paper', 'ai_spec_question'], feature: 'aiQuestionPool' },
+  { id: 'official', label: 'Past-paper practice', types: ['real_past_paper'],
+    hint: 'Original past-paper questions and official sample assessments.' },
+  { id: 'ai', label: 'AI questions', types: ['ai_past_paper', 'ai_spec_question'], feature: 'aiPastPapers',
+    hint: 'AI-written questions modelled on real past-paper questions, each with a full mark scheme. They are labelled AI-written and are not from the exam board.' },
+  { id: 'both', label: 'Both', types: ['real_past_paper', 'ai_past_paper', 'ai_spec_question'], feature: 'aiPastPapers',
+    hint: 'Official and AI-written questions together. AI-written questions are always labelled.' },
 ];
 
 const SORTS = {
@@ -70,6 +74,9 @@ const SORTS = {
 };
 
 const PROGRESS_FILTERS = { unmarked: 'Not tried yet', answered: 'Answered, not marked', marked: 'Marked', lost: 'Lost marks', full: 'Full marks' };
+
+const TEST_MARKS = [20, 30, 50, 80, 100];
+const TEST_ORDERS = { easy: 'Easiest first', hard: 'Hardest first', topic: 'By topic', paper: 'By paper', custom: 'My order' };
 
 const defaults = () => ({
   mode: null,
@@ -108,6 +115,13 @@ const defaults = () => ({
   page: 1,
   minutes: DEFAULT_TEST_MINUTES,
   difficulty: 'mixed',
+  // Test builder edits (Dec 2026): fill to a time or a marks target, then change the test by hand.
+  testTarget: 'minutes', // 'minutes' | 'marks'
+  testMarks: 50,
+  testOrder: 'easy', // 'easy' | 'hard' | 'topic' | 'paper' | 'custom'
+  testPinned: [],
+  testEdit: null, // { key, ids, timeLimit } while the hand edits belong to the current settings
+  testTitle: '',
   preferUnseen: true,
   prioritiseWeak: false,
   seed: Math.floor(Math.random() * 1e9),
@@ -167,14 +181,16 @@ export async function mount(element, context) {
   const canStart = hwRole !== 'teacher';
   // Answer boxes, marking and attempt tags are for pupils; teachers only browse and pick.
   const pupilTools = !teaching && canStart;
-  const subjectIds = api.getProgress().enrolled_subjects;
+  // The teacher version lists the subjects the teacher teaches; pupils see the subjects they study.
+  const taught = teaching || !user ? null : await taughtSubjects();
+  const subjectIds = taught ?? api.getProgress().enrolled_subjects;
   const [student] = await Promise.all([
     loadStudent(requested ? [...subjectIds, requested] : subjectIds),
     loadReportIndex(),
   ]);
   const { progress, bundles, latest } = student;
   const availability = new Map([...bundles].map(([id, bundle]) => [id, practiceModes(bundle)]));
-  const enrolled = progress.enrolled_subjects.filter(id => availability.get(id)?.modes.length).map(id => bundles.get(id));
+  const enrolled = subjectIds.filter(id => availability.get(id)?.modes.length).map(id => bundles.get(id));
   const explicit = bundles.get(requested);
   const bundle = explicit
     ? explicit
@@ -202,7 +218,12 @@ export async function mount(element, context) {
     }
     setHtml(
       element,
-      html`${head()}${emptyState({
+      html`${head()}${taught ? emptyState({
+        iconName: 'cap',
+        title: 'Choose the subjects you teach',
+        text: 'Build a test lists questions from the subjects you teach.',
+        action: html`<a class="btn btn--primary" href="${links.account()}">Choose subjects</a>`,
+      }) : emptyState({
         iconName: 'cap',
         title: 'Add a subject first',
         text: 'Practice is built from the subjects you study and the topics you have ticked as learned.',
@@ -230,8 +251,9 @@ export async function mount(element, context) {
   const hasExports = () => api.exportedTests().some(test => test.subject_id === subjectId);
   const exportedTestsLink = () => html`<a class="btn btn--sm" href="${links.exportedTests({ subject: subjectId })}"
     data-exported-tests ${hasExports() ? '' : 'hidden'}>Exported tests</a>`;
-  const isEnrolled = progress.enrolled_subjects.includes(subjectId);
-  const subjects = isEnrolled ? enrolled : [...enrolled, bundle];
+  // Teachers browse their subjects without saving study settings (tier, last subject) to their account.
+  const isEnrolled = !taught && subjectIds.includes(subjectId);
+  const subjects = subjectIds.includes(subjectId) ? enrolled : [...enrolled, bundle];
   // Subjects whose scored units carry a reviewed introduced_year use it for the
   // Year 12 / Year 13-only filters, and treat Year 13 as cumulative.
   const unitContentYears = subject.content_year_source === 'introduced_year';
@@ -260,7 +282,7 @@ export async function mount(element, context) {
       element,
       html`${head(subject.subject)}
         <div class="stack stack--lg" style="${scStyle(subject)}">
-          ${subjectPills(subjects, subjectId, switchSubject)}
+          ${subjectPills(subjects, subjectId, switchSubject, taught ? links.account() : undefined)}
           ${hasExports() ? html`<div class="row">${exportedTestsLink()}</div>` : ''}
           <section class="card ruled tier-prompt" data-tier-prompt>
             <h2 class="card__title">Choose Foundation or Higher for ${subject.subject}</h2>
@@ -510,9 +532,12 @@ export async function mount(element, context) {
   state.selectionVersion = 1;
   save();
 
-  const availableQuestions = practicePool(bundle);
+  const availableQuestions = practicePool(bundle, { includeAi: true });
   const questionBank = testPool(availableQuestions, bundle.papersById);
   const pool = questionsForScience(questionBank, viewScience, spec, specIndex);
+  // AI sources are offered only where this subject has AI questions.
+  const hasAiQuestions = pool.some((question) => question.source_type !== 'real_past_paper');
+  if (state.source !== 'official' && !hasAiQuestions) state.source = 'official';
   const emptyBank = () => emptyState({
     iconName: 'file',
     title: 'No practice questions available yet',
@@ -762,7 +787,6 @@ export async function mount(element, context) {
       } catch { /* the local editor remains available while storage recovers */ }
       pendingInkTargets.delete(target);
       if (!target.isConnected || target.hidden) continue;
-      target.style.minBlockSize = '';
       const localFailed = inkLocalFailures.has(valueKey);
       const cached = inkValues.get(valueKey);
       // Keep an in-flight save or sync attached to the same record when reopening the editor.
@@ -788,6 +812,7 @@ export async function mount(element, context) {
       const editor = { ...createInkEditor(target, {
         value,
         controlsBelow: true,
+        initialHeight: initialInkHeight(Number(target.dataset.answerMarks), target.clientWidth),
         historyKey: valueKey,
         onChange: (changed) => {
           invalidatePracticeAi(partId, 'Your handwriting changed. Request a new suggestion for the current answer.');
@@ -808,6 +833,9 @@ export async function mount(element, context) {
       }), valueKey, retry };
       inkEditors.set(key, editor);
       target.append(retry);
+      // Keep the answer's occupied space through the width measurement and mount.
+      // WebKit can clamp the page's scroll position if the placeholder collapses first.
+      target.style.minBlockSize = '';
       const feedback = inkFeedback.get(valueKey);
       editor.setSaveState(conflicts.length ? inkConflictMessage
         : feedback?.message || (inkHasStrokes(value) ? 'Saved on this device' : 'Ready to write'));
@@ -968,8 +996,8 @@ export async function mount(element, context) {
       ${flagged && !busy ? html`<p class="small muted">Loading your paper answer…</p>` : ''}
       ${paperPanel(record, { editable: !compare, big: compare, busy, ...(api.cloudAccountId() ? { status: 'Saved to your account' } : { note: 'Kept in this tab only. Sign in to an account to save it.' }) })}`;
   }
-  function writingControls(cardId, partId, open) {
-    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div></div>`;
+  function writingControls(cardId, partId, open, marks) {
+    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div><div data-ink-target="${partId}" data-answer-marks="${marks}" ${open ? '' : 'hidden'}></div></div>`;
   }
   function paperBoxOf(cardId, partId) {
     return [...element.querySelectorAll('.ink-answer[data-paper-card]')].find((box) => box.dataset.paperCard === cardId && box.dataset.paperPart === partId) || null;
@@ -1504,16 +1532,17 @@ export async function mount(element, context) {
   function sourceControl() {
     return html`<fieldset class="field">
       <legend class="field__label">Question source</legend>
-      <p class="field__hint">Browse original past-paper questions and official sample assessments.</p>
+      <p class="field__hint">${SOURCE_CHOICES.find((choice) => choice.id === state.source)?.hint}</p>
       <div class="seg" role="radiogroup" aria-label="Question source">
         ${SOURCE_CHOICES.map((choice) => {
-          const available = !choice.feature || isEnabled(choice.feature);
+          const available = !choice.feature || (isEnabled(choice.feature) && hasAiQuestions);
           return html`<button type="button" class="seg__opt" role="radio" aria-checked="${state.source === choice.id}" data-source="${choice.id}" ${available ? '' : 'disabled'}>
             ${choice.label}
           </button>`;
         })}
       </div>
-      ${isEnabled('aiQuestionPool') ? '' : html`<p class="field__hint">${soonBadge('aiQuestionPool')} ${FEATURES.aiQuestionPool.title} join the pool in Phase 2.</p>`}
+      ${isEnabled('aiPastPapers') && !hasAiQuestions ? html`<p class="field__hint">No AI questions for this subject yet. AI practice papers are available for Edexcel GCSE and A-level Maths.</p>`
+        : isEnabled('aiPastPapers') || isEnabled('aiQuestionPool') ? '' : html`<p class="field__hint">${soonBadge('aiQuestionPool')} ${FEATURES.aiQuestionPool.title} join the pool in Phase 2.</p>`}
     </fieldset>`;
   }
 
@@ -1568,6 +1597,56 @@ export async function mount(element, context) {
   // ───────────────────────────────── timed test ─────────────────────────────────
 
   let currentTest = null;
+  let addOpen = false;
+  let addSearch = '';
+  let addAll = false;
+  let previewEntries = []; // entries matching the current settings, for Swap and Add
+  const undoStack = [];
+  const byMarks = () => state.testTarget === 'marks';
+  const topicKey = (question) => specIndex.topicOf(question.primary_spec_points?.[0])?.id || '';
+  const topicTitle = (question) => specIndex.topicOf(question.primary_spec_points?.[0])?.title || 'Question';
+  const paperKey = (question) => {
+    const paper = bundle.papersById.get(question.paper_id || question.parts?.[0]?.paper_id);
+    return paper ? `${paper.year || ''} ${paper.series || ''} ${paper.title || ''}` : '';
+  };
+  const refOf = (question) => (question.is_linked_group ? linkedRef(question, bundle.papersById) : questionRef(question, bundle.papersById));
+  const partsOfEntry = (question) => question.part_ids || [question.question_id];
+  // Every test entry in the bank, so a saved test or an added question resolves whatever the filters say.
+  let allEntriesCache = null;
+  let allEntriesSource = null;
+  const allEntries = () => {
+    if (!allEntriesCache || allEntriesSource !== state.source) {
+      allEntriesSource = state.source;
+      allEntriesCache = new Map(testEntries(scopedPool(), pool, bundle.questionsById).map((question) => [question.question_id, question]));
+    }
+    return allEntriesCache;
+  };
+  const entryById = (id) => allEntries().get(id) || previewEntries.find((question) => question.question_id === id) || null;
+  const defaultTestTitle = (minutes) => byMarks() && currentTest ? `${currentTest.total_marks}-mark test · ${subject.subject}` : `Custom ${fmtMinutes(minutes)} test · ${subject.subject}`;
+  const testTitle = () => state.testTitle.trim() || defaultTestTitle(currentTest?.time_limit_minutes || state.minutes);
+  /** A short fingerprint of everything that feeds the automatic pick. Hand edits last while it stays the same. */
+  function buildKey(entries) {
+    const text = JSON.stringify([state.testTarget, state.minutes, state.testMarks, state.difficulty, state.seed, state.preferUnseen, state.prioritiseWeak])
+      + entries.map((question) => question.question_id).join(',');
+    let hash = 2166136261;
+    for (let index = 0; index < text.length; index++) hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+    return (hash >>> 0).toString(36);
+  }
+  const savedTests = () => (api.getProgress()?.preferences?.savedTests?.[subjectId] || []);
+  async function writeSavedTests(list) {
+    const all = { ...(api.getProgress()?.preferences?.savedTests || {}) };
+    if (list.length) all[subjectId] = list; else delete all[subjectId];
+    await api.setPreference('savedTests', all);
+  }
+  /** Change the test by hand: remember the step for Undo, then redraw the preview. */
+  function editTest(mutate) {
+    undoStack.push(JSON.stringify({ testEdit: state.testEdit, testPinned: state.testPinned, testOrder: state.testOrder, testTitle: state.testTitle, seed: state.seed }));
+    if (undoStack.length > 30) undoStack.shift();
+    const edit = state.testEdit || (state.testEdit = { key: currentTest.key, ids: null, timeLimit: null });
+    if (!edit.ids) edit.ids = currentTest.questions.map((question) => question.question_id);
+    mutate(edit);
+    change(() => {}, { keepControls: true });
+  }
 
   function builderControls(matches) {
     const perLevel = (id) => matches.filter((question) => question.difficulty === id).length;
@@ -1577,6 +1656,19 @@ export async function mount(element, context) {
       <fieldset class="card ruled builder__card tilt-3">
         <i class="tape tape--c" aria-hidden="true"></i>
         <legend class="builder__title">Length</legend>
+        <div class="seg seg--sm testtarget" role="radiogroup" aria-label="Fill the test by">
+          <button type="button" class="seg__opt" role="radio" aria-checked="${!byMarks()}" data-test-target="minutes">${icon('clock', { size: 14 })} Time</button>
+          <button type="button" class="seg__opt" role="radio" aria-checked="${byMarks()}" data-test-target="marks">${icon('target', { size: 14 })} Marks</button>
+        </div>
+        ${byMarks() ? html`<p class="hand builder__note">how many marks the test is out of</p>
+        <div class="chips">
+          ${TEST_MARKS.map((marks) => html`<button type="button" class="chip" data-test-marks="${marks}" aria-pressed="${state.testMarks === marks}">${marks} marks</button>`)}
+          <label class="row row--tight row--nowrap small">
+            <span class="muted">Custom</span>
+            <input class="input input--sm input--num" type="number" min="5" max="300" step="1" value="${state.testMarks}" data-test-marks-input aria-label="Custom total marks, 5 to 300" />
+          </label>
+        </div>
+        <p class="field__hint">The time limit is set from how long the questions take. You can change it on the test.</p>` : html`
         <p class="hand builder__note">${!pupilTools ? 'roughly how long pupils have' : 'roughly how long you have'}</p>
         <div class="chips">
           ${TEST_DURATIONS.map((minutes) => html`<button type="button" class="chip" data-minutes="${minutes}" aria-pressed="${state.minutes === minutes}">${fmtMinutes(minutes)}</button>`)}
@@ -1585,7 +1677,7 @@ export async function mount(element, context) {
             <input class="input input--sm input--num" type="number" min="5" max="240" step="5" value="${state.minutes}" data-minutes-input aria-label="Custom length in minutes, 5 to 240" aria-describedby="minutes-error" />
           </label>
         </div>
-        <p class="small field__error" id="minutes-error" data-minutes-error role="alert" hidden>Choose a length from 5 to 240 minutes.</p>
+        <p class="small field__error" id="minutes-error" data-minutes-error role="alert" hidden>Choose a length from 5 to 240 minutes.</p>`}
       </fieldset>
       <fieldset class="card ruled builder__card tilt-2">
         <i class="tape tape--c" aria-hidden="true"></i>
@@ -1621,16 +1713,47 @@ export async function mount(element, context) {
   function testPreview(unitMatches, lockedCount) {
     // A linked group goes into a test whole or not at all, and counts as one question.
     const matches = testEntries(unitMatches, pool, bundle.questionsById);
-    currentTest = buildTest(matches, {
+    previewEntries = matches;
+    const key = buildKey(matches);
+    state.testPinned = state.testPinned.filter((id) => entryById(id));
+    const pinned = state.testPinned.map(entryById).filter(Boolean);
+    const built = buildTest(matches, {
       minutes: state.minutes,
+      marks: byMarks() ? state.testMarks : null,
       difficulty: state.difficulty,
       seed: state.seed,
       latestAttempts: latest,
       preferUnseen: state.preferUnseen,
       prioritiseWeak: state.prioritiseWeak,
-      topicOf: (question) => specIndex.topicOf(question.primary_spec_points[0])?.id || '',
+      topicOf: topicKey,
+      pinned,
     });
-    currentTest.question_ids = expandLinkedIds(currentTest.question_ids, bundle.questionsById);
+    // New settings or a shuffle start a fresh pick; only pinned questions carry over.
+    if (state.testEdit && state.testEdit.key !== key) state.testEdit = null;
+    const edit = state.testEdit;
+    const picked = edit?.ids ? edit.ids.map(entryById).filter(Boolean) : built.questions;
+    const questions = state.testOrder === 'custom' ? picked : orderTest(picked, state.testOrder, { topicOf: topicTitle, paperOf: paperKey });
+    const totalMinutes = Math.round(sum(questions, minutesOf) * 10) / 10;
+    const suggested = edit?.ids
+      ? (byMarks() ? Math.max(5, Math.ceil(totalMinutes / 5) * 5) : Math.max(state.minutes, Math.ceil(totalMinutes)))
+      : built.time_limit_minutes;
+    const mix = {};
+    for (const question of questions) mix[question.difficulty] = (mix[question.difficulty] || 0) + 1;
+    currentTest = {
+      ...built,
+      key,
+      edited: Boolean(edit?.ids),
+      questions,
+      question_ids: expandLinkedIds(questions.map((question) => question.question_id), bundle.questionsById),
+      total_minutes: totalMinutes,
+      total_marks: sum(questions, (question) => question.marks),
+      suggested_minutes: suggested,
+      time_limit_minutes: edit?.timeLimit || suggested,
+      short: edit?.ids ? false : built.short,
+      mix,
+      topics: [...new Set(questions.map(topicTitle))],
+    };
+    currentTest.title = testTitle();
     const test = currentTest;
     if (!test.questions.length) {
       return html`<div class="card">
@@ -1652,16 +1775,14 @@ export async function mount(element, context) {
       <header class="testpreview__band"><h2>${teaching ? 'This homework' : !pupilTools ? 'This test' : 'Your test'}</h2><span class="hand">${!pupilTools ? 'same test for every pupil' : 'ready when you are'}</span></header>
       <div class="testpreview__body stack">
         ${practiceFormulaeLinks(testPapers)}
-        ${synergyPracticeResourcePanel(testPapers)}
-        <div class="glance glance--3">
-          <div><b>${test.questions.length}</b><span>questions</span></div>
-          <div><b>${test.total_marks}</b><span>marks</span></div>
-          <div><b>${test.total_minutes}</b><span>minutes</span></div>
-        </div>
+        ${practiceReferencePanel(testPapers)}
+        <label class="field testname"><span class="field__label">Test name</span>
+          <input class="input" type="text" maxlength="80" value="${state.testTitle}" placeholder="${defaultTestTitle(test.time_limit_minutes)}" data-test-title /></label>
+        ${testTotals(test)}
         ${pupilTools && extraTimeOf(api.getProgress().preferences)
           ? html`<p class="small muted">${icon('clock', { size: 14 })} With your ${extraTimeOf(api.getProgress().preferences)}% extra time, the clock gives you <strong class="nowrap">${fmtMinutes(withExtraTime(test.time_limit_minutes, extraTimeOf(api.getProgress().preferences)))}</strong>. <a href="${links.account()}">Change</a></p>`
           : ''}
-        ${test.time_limit_minutes > test.target_minutes
+        ${!test.edited && !byMarks() && test.time_limit_minutes > test.target_minutes
           ? banner(html`The shortest question that matches needs about ${fmtMinutes(test.total_minutes)}. That’s how much time this test will give ${pupilTools ? 'you' : 'pupils'}.`)
           : ''}
         ${test.short
@@ -1671,25 +1792,42 @@ export async function mount(element, context) {
               { type: 'warn' },
             )
           : ''}
-        <ol class="testlist">
-          ${test.questions.map(
-            (question, index) =>
-              html`<li>
+        <div class="testtools">
+          <label class="testtools__order"><span class="small muted">Order</span>
+            <select class="select select--sm" data-test-order aria-label="Question order">
+              ${Object.entries(TEST_ORDERS).map(([id, label]) => html`<option value="${id}" ${state.testOrder === id ? 'selected' : ''} ${id === 'custom' && state.testOrder !== 'custom' ? 'disabled' : ''}>${label}</option>`)}
+            </select></label>
+          <button type="button" class="btn btn--sm" data-test-undo ${undoStack.length ? '' : 'disabled'}>${icon('refresh', { size: 14 })} Undo</button>
+        </div>
+        <ol class="testlist testlist--edit" data-test-list>
+          ${test.questions.map((question, index) => {
+            const isPinned = state.testPinned.includes(question.question_id);
+            return html`<li class="testrow ${isPinned ? 'is-pinned' : ''}" draggable="true" data-test-row="${question.question_id}">
+                <span class="testrow__grip" aria-hidden="true" title="Drag to move">${icon('grip', { size: 16 })}</span>
                 <details data-test-preview="${index}">
-                  <summary class="testlist__summary">
+                  <summary class="testrow__summary">
                     <span class="testlist__num">${index + 1}</span>
-                    <span class="testlist__topic">${specIndex.topicOf(question.primary_spec_points[0])?.title || 'Question'}${question.is_linked_group ? html` <span class="small muted">· ${question.parts.length} linked parts</span>` : ''}</span>
-                    ${difficultyBadge(question.difficulty)}
-                    <span class="small muted nowrap">${plural(question.marks, 'mark')}</span>
+                    <span class="testlist__topic">${topicTitle(question)}${question.is_linked_group ? html` <span class="small muted">· ${question.parts.length} linked parts</span>` : ''}</span>
                   </summary>
                   <div class="stack stack--sm" data-test-preview-body></div>
                 </details>
-              </li>`,
-          )}
+                <span class="testrow__meta small" title="about ${fmtMinutes(Math.max(1, Math.round(minutesOf(question))))}">${difficultyBadge(question.difficulty)}<span class="muted nowrap">${plural(question.marks, 'mark')}</span></span>
+                <span class="testrow__tools">
+                  <button type="button" class="iconbtn iconbtn--up" data-test-move="up" data-id="${question.question_id}" aria-label="Move question ${index + 1} up" ${index ? '' : 'disabled'}>${icon('chevronDown', { size: 15 })}</button>
+                  <button type="button" class="iconbtn" data-test-move="down" data-id="${question.question_id}" aria-label="Move question ${index + 1} down" ${index < test.questions.length - 1 ? '' : 'disabled'}>${icon('chevronDown', { size: 15 })}</button>
+                  <button type="button" class="iconbtn ${isPinned ? 'is-on' : ''}" data-test-pin="${question.question_id}" aria-pressed="${isPinned}" aria-label="${isPinned ? 'Unpin' : 'Pin'} question ${index + 1}" title="${isPinned ? 'Pinned: stays when you shuffle' : 'Pin: keep this question when you shuffle'}">${icon(isPinned ? 'lock' : 'unlock', { size: 15 })}</button>
+                  <button type="button" class="iconbtn" data-test-swap="${question.question_id}" aria-label="Swap question ${index + 1} for a similar one" title="Swap for a similar question">${icon('shuffle', { size: 15 })}</button>
+                  <button type="button" class="iconbtn" data-test-remove="${question.question_id}" aria-label="Remove question ${index + 1}" title="Remove">${icon('x', { size: 15 })}</button>
+                </span>
+              </li>`;
+          })}
         </ol>
+        ${addQuestionPanel()}
+        ${timeLimitControl(test)}
         <div class="testpreview__actions">
-          <button type="button" class="btn btn--lg" data-shuffle>Shuffle</button>
+          <button type="button" class="btn btn--lg" data-shuffle title="${state.testPinned.length ? 'Pinned questions stay' : ''}">${icon('shuffle', { size: 16 })} ${state.testPinned.length ? `Shuffle the rest` : 'Shuffle'}</button>
           <button type="button" class="btn btn--lg" data-export-test="built">Export PDF</button>
+          <button type="button" class="btn btn--lg" data-save-test>${icon('download', { size: 16 })} Save test</button>
           ${teaching ? html`<button type="button" class="btn btn--primary btn--lg" data-set-homework="test">Set as homework</button>` : html`${canSetHw ? html`<button type="button" class="btn ${canStart ? '' : 'btn--primary'} btn--lg" data-hw-draft="test">${icon('cap', { size: 16 })} Set as homework</button>` : ''}${canStart ? html`<button type="button" class="btn btn--primary btn--lg" data-start-test>Start test</button>` : ''}`}
         </div>
         ${teaching || !canStart ? '' : html`<p class="hand testpreview__luck">good luck! you’ve got this</p>
@@ -1698,8 +1836,91 @@ export async function mount(element, context) {
           ${teaching ? `Every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : !pupilTools ? `Set it as homework and every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
           ${lockedCount ? html`${plural(lockedCount, 'question')} left out because ${lockedCount === 1 ? 'it needs' : 'they need'} topics you have not ticked.` : ''}
         </p>
+        ${savedTestsPanel()}
       </div>
     </div>`;
+  }
+
+  /** Questions, marks and minutes against the target, the difficulty mix and the topics covered. Redrawn on every edit. */
+  function testTotals(test) {
+    const target = byMarks()
+      ? html`<div class="${test.total_marks > test.target_marks ? 'is-over' : ''}"><b>${test.total_marks}</b><span>of ${test.target_marks} marks</span></div>`
+      : html`<div><b>${test.total_marks}</b><span>marks</span></div>`;
+    const minutes = byMarks()
+      ? html`<div><b>${test.total_minutes}</b><span>minutes</span></div>`
+      : html`<div class="${test.total_minutes > state.minutes + 1 ? 'is-over' : ''}"><b>${test.total_minutes}</b><span>of ${state.minutes} minutes</span></div>`;
+    const levels = DIFFICULTIES.filter((d) => test.mix[d.id]);
+    const count = test.questions.length || 1;
+    return html`<div class="glance glance--3" data-test-totals>
+        <div><b>${test.questions.length}</b><span>questions</span></div>
+        ${target}${minutes}
+      </div>
+      <div class="testmix">
+        <div class="testmix__bar" role="img" aria-label="${levels.map((d) => `${test.mix[d.id]} ${d.label.toLowerCase()}`).join(', ')}">
+          ${levels.map((d) => html`<span class="testmix__seg testmix__seg--${d.id}" style="flex:${test.mix[d.id] / count}" title="${test.mix[d.id]} ${d.label}"></span>`)}
+        </div>
+        <p class="small muted testmix__legend">${levels.map((d) => html`<span class="nowrap"><i class="testmix__dot testmix__seg--${d.id}"></i>${test.mix[d.id]} ${d.label.toLowerCase()}</span> `)}</p>
+        <details class="testmix__topics"><summary class="small">Covers ${plural(test.topics.length, 'topic')}</summary>
+          <ul class="small">${test.topics.map((title) => html`<li>${title}</li>`)}</ul></details>
+      </div>`;
+  }
+
+  function timeLimitControl(test) {
+    const own = Boolean(state.testEdit?.timeLimit);
+    return html`<div class="testlimit">
+      <label class="row row--tight row--nowrap"><span class="field__label">Time limit</span>
+        <input class="input input--sm input--num" type="number" min="1" max="300" step="1" value="${test.time_limit_minutes}" data-test-limit aria-label="Time limit in minutes" />
+        <span class="small muted">min</span></label>
+      <span class="small muted">${own ? html`suggested ${fmtMinutes(test.suggested_minutes)} · <button type="button" class="linkbtn small" data-test-limit-reset>Use suggested</button>` : 'set from your length and the questions'}</span>
+    </div>`;
+  }
+
+  function addQuestionPanel() {
+    return html`<details class="testadd" data-test-add ${addOpen ? 'open' : ''}>
+      <summary class="btn btn--sm">${icon('plus', { size: 14 })} Add a question</summary>
+      <div class="testadd__panel stack stack--sm">
+        <div class="row row--tight">
+          <label class="searchbox testadd__search">${icon('search', { size: 16 })}<input class="input input--sm" type="search" placeholder="Search topic, spec code, paper or words" value="${addSearch}" data-test-add-search aria-label="Search questions to add" /></label>
+          <label class="check small"><input type="checkbox" data-test-add-all ${addAll ? 'checked' : ''} /><span>All topics and difficulties</span></label>
+        </div>
+        <ul class="testadd__results" data-test-add-results>${addResults()}</ul>
+      </div>
+    </details>`;
+  }
+
+  function addResults() {
+    const inTest = new Set((currentTest?.questions || []).flatMap(partsOfEntry));
+    const source = addAll ? [...allEntries().values()] : previewEntries;
+    const words = addSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const found = [];
+    for (const question of source) {
+      if (partsOfEntry(question).some((id) => inTest.has(id))) continue;
+      if (words.length) {
+        const text = `${topicTitle(question)} ${(question.primary_spec_points || []).join(' ')} ${String(refOf(question)).replace(/<[^>]+>/g, ' ')} ${question.preview_text || ''}`.toLowerCase();
+        if (!words.every((word) => text.includes(word))) continue;
+      }
+      found.push(question);
+      if (found.length >= 8) break;
+    }
+    if (!found.length) return html`<li class="small muted">No other questions match${words.length ? ' that search' : ''}.${addAll ? '' : ' Tick “All topics and difficulties” to look wider.'}</li>`;
+    return found.map((question) => html`<li class="testadd__item">
+      <b class="testadd__title">${topicTitle(question)}</b>
+      <button type="button" class="btn btn--sm testadd__btn" data-test-add-id="${question.question_id}" aria-label="Add ${topicTitle(question)}, ${plural(question.marks, 'mark')}">${icon('plus', { size: 14 })} Add</button>
+      <span class="testadd__ref small muted">${refOf(question)}</span>
+      <span class="testrow__meta testadd__meta small">${difficultyBadge(question.difficulty)}<span class="muted nowrap">${plural(question.marks, 'mark')} · ${fmtMinutes(Math.max(1, Math.round(minutesOf(question))))}</span></span>
+      ${question.preview_text ? html`<span class="testadd__snip small">${question.preview_text.slice(0, 140)}${question.preview_text.length > 140 ? '…' : ''}</span>` : ''}
+    </li>`);
+  }
+
+  function savedTestsPanel() {
+    const list = savedTests();
+    if (!list.length) return '';
+    return html`<details class="testsaved"><summary class="small"><b>Saved tests (${list.length})</b></summary>
+      <ul class="testsaved__list">${list.map((saved) => html`<li>
+        <span><b>${saved.title}</b> <span class="small muted">· ${plural(saved.ids.length, 'question')} · saved ${fmtRelative(saved.saved_at).toLowerCase()}</span></span>
+        <span class="row row--tight"><button type="button" class="btn btn--sm" data-open-saved-test="${saved.id}">Open</button>
+        <button type="button" class="linkbtn small" data-delete-saved-test="${saved.id}">Delete</button></span>
+      </li>`)}</ul></details>`;
   }
 
   // ───────────────────────────────── question browser / picker ─────────────────────────────────
@@ -1811,7 +2032,7 @@ export async function mount(element, context) {
         <p class="small muted">${subject.board} · ${subject.subject} · ${question.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
-        ${open ? html`${practiceFormulaeLinks([paper])}${synergyPracticeResourcePanel([paper])}<div class="qsplit" data-qfit>
+        ${open ? html`${practiceFormulaeLinks([paper])}${practiceReferencePanel([paper], { questions: [question] })}<div class="qsplit" data-qlayout="below">
           <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
             <div class="qcompare__question" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
               <div class="qsplit__head"><span class="field__label">Question</span>${zoomButton('question')}</div>
@@ -1826,8 +2047,10 @@ export async function mount(element, context) {
           </div>
           <div class="qsplit__side stack stack--sm">
             ${pupilTools ? html`${goLine(qid)}
-            ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
-            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] || hasPaper(qid, question.question_id) ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
+            ${isChoiceOnly(question) ? choiceOnlyAnswer(question, answerOf(qid), questionRef(question, bundle.papersById)) : html`
+              ${writingControls(qid, qid, Boolean(state.inkOpen[qid]), question.marks)}
+              ${writtenAnswer({ question, value: answerOf(qid), accessibleLabel: `Your answer to ${questionRef(question, bundle.papersById)}`,
+                hidden: Boolean(state.inkOpen[qid] || hasPaper(qid, qid)) })}`}
             ${draftStatusLine(qid)}
             ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
@@ -1898,7 +2121,7 @@ export async function mount(element, context) {
         ${questionMeta(entry, { specIndex, level: levelLabel(entry, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(id) })}
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
         ${open ? html`${practiceFormulaeLinks([paper])}
-          ${synergyPracticeResourcePanel([paper])}
+          ${practiceReferencePanel([paper], { questions: entry.parts })}
           ${linkedNote(entry)}
           ${pupilTools ? goLine(id) : ''}
           <div class="qgroup__intro">${linkedIntro(entry)}</div>
@@ -1907,7 +2130,7 @@ export async function mount(element, context) {
             const partId = part.question_id;
             const key = partStateKey(id, partId);
             return html`<section class="qgroup__part" aria-label="Part ${label(part)}">
-              <div class="qsplit">
+              <div class="qsplit" data-qlayout="below">
                 <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
                   <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
                     <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses ${pupilTools ? 'your answer to' : 'the answer to'} ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
@@ -1919,8 +2142,11 @@ export async function mount(element, context) {
                   </div>` : ''}
                 </div>
                 ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
-                  ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
+                  ${isChoiceOnly(part) ? choiceOnlyAnswer(part, answerOf(id, partId), `${label(part)} of ${ref}`) : html`
+                    ${writingControls(id, partId, Boolean(state.inkOpen[key]), part.marks)}
+                    ${writtenAnswer({ question: part, value: answerOf(id, partId), label: `Your answer to ${label(part)}`,
+                      accessibleLabel: `Your answer to ${label(part)} of ${ref}`, hidden: Boolean(state.inkOpen[key] || hasPaper(id, partId)) })}`}
+                  ${draftStatusLine(key)}
                   ${aiControlsPractice(part, id, partId)}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>` : ''}
@@ -2071,19 +2297,14 @@ export async function mount(element, context) {
     if (tree) tree.scrollTop = snapshot.treeScroll;
   }
 
-  // Answer box below short questions and beside long ones, each question sized to fit the
-  // screen (js/ui/question-fit.js).
   let layoutObserver;
   function fitOpenQuestions() {
     layoutObserver?.disconnect();
+    // Leave printed question geometry in place while touch users move between answers.
     if (window.matchMedia('(any-pointer: coarse)').matches) return;
-    layoutObserver = observeQuestionLayouts(element.querySelectorAll('.qsplit[data-qfit]'), grid =>
-      placeQuestion(grid, {
-        body: grid.querySelector('.qsplit__main'),
-        card: grid.querySelector('.qsplit__main'),
-        side: grid.querySelector('.qsplit__side'),
-        available: () => window.innerHeight - 110,
-      }));
+    const strokes = inkStrokeCount();
+    layoutObserver = observeQuestionLayouts(element.querySelectorAll('.qcompare__question'), body =>
+      tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes }));
   }
 
   function draw() {
@@ -2217,7 +2438,7 @@ export async function mount(element, context) {
       ${unavailableStimulusBanner(bundle, links)}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
-        ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject)}
+        ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject, taught ? links.account() : undefined)}
         ${tiered ? tierBar() : ''}
         ${sciences.length ? scienceBar() : ''}
         ${moduleScopeBanner(bundle)}${teaching ? '' : setTextBanner(bundle)}
@@ -2415,7 +2636,147 @@ export async function mount(element, context) {
   on(element, 'change', '[data-flag]', (event, box) =>
     change(() => (state[box.dataset.flag] = box.checked), { keepControls: box.dataset.flag === 'stopwatch' || box.dataset.flag === 'preferUnseen' || box.dataset.flag === 'prioritiseWeak', keepPage: box.dataset.flag === 'stopwatch' }),
   );
-  on(element, 'click', '[data-shuffle]', () => change(() => (state.seed = Math.floor(Math.random() * 1e9)), { keepControls: true }));
+  on(element, 'click', '[data-shuffle]', () => editTest(() => {
+    state.seed = Math.floor(Math.random() * 1e9);
+    state.testEdit = null; // pinned questions stay, the rest is picked again
+  }));
+  // ── hand edits to a built test ──
+  on(element, 'click', '[data-test-target]', (event, button) => change(() => { state.testTarget = button.dataset.testTarget; }));
+  on(element, 'click', '[data-test-marks]', (event, button) => change(() => { state.testMarks = Number(button.dataset.testMarks); }));
+  const updateMarksTarget = debounce(() => {
+    const input = $('[data-test-marks-input]', element);
+    const marks = Math.round(Number(input?.value));
+    if (!element.isConnected || !input || !(marks >= 5 && marks <= 300) || marks === state.testMarks) return;
+    change(() => { state.testMarks = marks; }, { keepControls: true });
+    for (const chip of element.querySelectorAll('[data-test-marks]')) chip.setAttribute('aria-pressed', String(Number(chip.dataset.testMarks) === marks));
+  }, 350);
+  on(element, 'input', '[data-test-marks-input]', () => updateMarksTarget());
+  const moveTo = (id, index) => editTest((edit) => {
+    edit.ids = currentTest.questions.map((question) => question.question_id);
+    const from = edit.ids.indexOf(id);
+    if (from < 0) return;
+    edit.ids.splice(from, 1);
+    edit.ids.splice(Math.max(0, Math.min(index, edit.ids.length)), 0, id);
+    state.testOrder = 'custom';
+  });
+  on(element, 'click', '[data-test-move]', (event, button) => {
+    const id = button.dataset.id;
+    const index = currentTest.questions.findIndex((question) => question.question_id === id);
+    moveTo(id, index + (button.dataset.testMove === 'up' ? -1 : 1));
+    $(`[data-test-move="${button.dataset.testMove}"][data-id="${CSS.escape(id)}"]`, element)?.focus({ preventScroll: true });
+  });
+  on(element, 'click', '[data-test-remove]', (event, button) => editTest((edit) => {
+    edit.ids = edit.ids.filter((id) => id !== button.dataset.testRemove);
+    state.testPinned = state.testPinned.filter((id) => id !== button.dataset.testRemove);
+  }));
+  on(element, 'click', '[data-test-pin]', (event, button) => editTest(() => {
+    const id = button.dataset.testPin;
+    state.testPinned = state.testPinned.includes(id) ? state.testPinned.filter((other) => other !== id) : [...state.testPinned, id];
+  }));
+  on(element, 'click', '[data-test-swap]', (event, button) => {
+    const id = button.dataset.testSwap;
+    const question = entryById(id);
+    if (!question) return;
+    const allowed = state.difficulty === 'mixed' ? previewEntries : previewEntries.filter((other) => other.difficulty === state.difficulty);
+    const next = findSwap(allowed, question, { inTest: currentTest.questions, topicOf: topicKey });
+    if (!next) return toast('No other question matches these settings to swap in. Widen the topics to get more.', { type: 'info' });
+    editTest((edit) => {
+      edit.ids = edit.ids.map((other) => (other === id ? next.question_id : other));
+      if (state.testPinned.includes(id)) state.testPinned = state.testPinned.map((other) => (other === id ? next.question_id : other));
+    });
+    toast(`Swapped for ${topicTitle(next)} · ${plural(next.marks, 'mark')}.`, { type: 'success' });
+  });
+  on(element, 'change', '[data-test-order]', (event, select) => editTest(() => { state.testOrder = select.value; }));
+  on(element, 'click', '[data-test-undo]', () => {
+    const last = undoStack.pop();
+    if (!last) return;
+    change(() => Object.assign(state, JSON.parse(last)), { keepControls: true });
+  });
+  on(element, 'change', '[data-test-limit]', (event, input) => {
+    const minutes = Math.round(Number(input.value));
+    if (minutes === currentTest?.time_limit_minutes) return; // the redraw's own blur
+    if (!(minutes >= 1 && minutes <= 300)) { input.value = currentTest.time_limit_minutes; return toast('Choose a time limit from 1 to 300 minutes.', { type: 'error' }); }
+    editTest((edit) => { edit.timeLimit = minutes === currentTest.suggested_minutes ? null : minutes; });
+  });
+  on(element, 'click', '[data-test-limit-reset]', () => editTest((edit) => { edit.timeLimit = null; }));
+  on(element, 'input', '[data-test-title]', debounce(() => {
+    const input = $('[data-test-title]', element);
+    if (!input || !element.isConnected) return;
+    state.testTitle = input.value;
+    if (currentTest) currentTest.title = testTitle();
+    save();
+  }, 250));
+  element.addEventListener('toggle', (event) => { if (event.target.matches?.('[data-test-add]')) addOpen = event.target.open; }, true);
+  const refreshAdd = () => { const list = $('[data-test-add-results]', element); if (list) setHtml(list, addResults()); };
+  on(element, 'input', '[data-test-add-search]', debounce(() => { addSearch = $('[data-test-add-search]', element)?.value || ''; refreshAdd(); }, 150));
+  on(element, 'change', '[data-test-add-all]', (event, box) => { addAll = box.checked; refreshAdd(); });
+  on(element, 'click', '[data-test-add-id]', (event, button) => {
+    editTest((edit) => { edit.ids = [...edit.ids, button.dataset.testAddId]; });
+    toast('Question added to the end of the test.', { type: 'success' });
+    $('[data-test-add-search]', element)?.focus({ preventScroll: true });
+  });
+  // Drag a row to move it (the arrow buttons do the same from the keyboard).
+  let dragId = null;
+  on(element, 'dragstart', '[data-test-row]', (event, row) => {
+    if (event.target.closest('button, summary, input')) return;
+    dragId = row.dataset.testRow;
+    row.classList.add('is-dragging');
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', dragId);
+  });
+  on(element, 'dragover', '[data-test-row]', (event, row) => {
+    if (!dragId) return;
+    event.preventDefault();
+    for (const other of element.querySelectorAll('.testrow.is-drop')) if (other !== row) other.classList.remove('is-drop');
+    row.classList.add('is-drop');
+  });
+  on(element, 'drop', '[data-test-row]', (event, row) => {
+    if (!dragId) return;
+    event.preventDefault();
+    const target = currentTest.questions.findIndex((question) => question.question_id === row.dataset.testRow);
+    const id = dragId;
+    dragId = null;
+    if (id !== row.dataset.testRow) moveTo(id, target);
+  });
+  element.addEventListener('dragend', () => {
+    dragId = null;
+    for (const row of element.querySelectorAll('.testrow.is-dragging, .testrow.is-drop')) row.classList.remove('is-dragging', 'is-drop');
+  });
+  // ── saved tests (kept in account preferences, so they follow the student or teacher) ──
+  on(element, 'click', '[data-save-test]', async (event, button) => {
+    if (!currentTest?.questions.length) return;
+    const list = savedTests();
+    const saved = {
+      id: uid('TEST'), title: testTitle(), saved_at: new Date().toISOString(),
+      ids: currentTest.questions.map((question) => question.question_id), pinned: [...state.testPinned],
+      time_limit: state.testEdit?.timeLimit || null, order: state.testOrder,
+    };
+    button.disabled = true;
+    try {
+      await writeSavedTests([saved, ...list.filter((other) => other.title !== saved.title)].slice(0, 30));
+      toast(`Saved “${saved.title}”. Open it again from Saved tests below.`, { type: 'success' });
+      update({ keepControls: true });
+    } catch (error) {
+      toast(error?.message || 'Could not save this test.', { type: 'error' });
+    } finally { button.disabled = false; }
+  });
+  on(element, 'click', '[data-open-saved-test]', (event, button) => {
+    const saved = savedTests().find((other) => other.id === button.dataset.openSavedTest);
+    if (!saved) return;
+    const ids = saved.ids.filter((id) => entryById(id));
+    if (ids.length < saved.ids.length) toast(`${plural(saved.ids.length - ids.length, 'question')} from this test ${saved.ids.length - ids.length === 1 ? 'is' : 'are'} no longer available.`, { type: 'info' });
+    editTest((edit) => {
+      edit.ids = ids;
+      edit.timeLimit = saved.time_limit || null;
+      state.testPinned = (saved.pinned || []).filter((id) => ids.includes(id));
+      state.testOrder = saved.order || 'custom';
+      state.testTitle = saved.title;
+    });
+  });
+  on(element, 'click', '[data-delete-saved-test]', async (event, button) => {
+    await writeSavedTests(savedTests().filter((other) => other.id !== button.dataset.deleteSavedTest));
+    update({ keepControls: true });
+  });
   on(element, 'click', '[data-toggle-tree]', () => change(() => (state.showTree = !state.showTree)));
   on(element, 'click', '[data-focus-reset]', () => change(() => (state[focusKey()] = null)));
   on(element, 'click', '[data-focus-clear]', () => change(() => { state[focusKey()] = []; state.showTree = true; }));
@@ -3025,7 +3386,7 @@ export async function mount(element, context) {
     }
     const ids = built ? currentTest?.question_ids : state.selected;
     if (!ids?.length) return;
-    const title = built ? `Custom ${fmtMinutes(currentTest.time_limit_minutes)} test · ${subject.subject}` : `Question set · ${subject.subject}`;
+    const title = built ? currentTest.title : `Question set · ${subject.subject}`;
     button.disabled = true;
     try {
       const snapshot = createTestSnapshot({ bundle, ids, title });
@@ -3065,7 +3426,7 @@ export async function mount(element, context) {
     try {
       const saved = await openSetHomeworkDialog({
         klass: teacherClass, summary, kind: built ? 'test' : 'questions', minutes,
-        title: built ? `${fmtMinutes(minutes)} test · ${subject.subject}` : `Questions · ${subject.subject}`,
+        title: built ? (state.testTitle.trim() || `${fmtMinutes(minutes)} test · ${subject.subject}`) : `Questions · ${subject.subject}`,
         build: (title) => homeworkSnapshot(bundle, ids, title),
       });
       if (!saved) return;
@@ -3093,7 +3454,7 @@ export async function mount(element, context) {
     const minutes = built ? currentTest.time_limit_minutes : null;
     setAsHomework({
       subjectId, kind: built ? 'test' : 'questions', questionIds: ids, minutes,
-      title: built ? `${fmtMinutes(minutes)} test · ${subject.subject}` : `Questions · ${subject.subject}`,
+      title: built ? (state.testTitle.trim() || `${fmtMinutes(minutes)} test · ${subject.subject}`) : `Questions · ${subject.subject}`,
       back: { href: `#${context.path}${location.hash.includes('?') ? `?${location.hash.split('?')[1]}` : ''}`, label: built ? 'Back to the test builder' : 'Back to Practice' },
     }, context.navigate);
   });
@@ -3124,14 +3485,14 @@ export async function mount(element, context) {
       board: subject.board,
       level: subject.level,
       subject: subject.subject,
-      title: `Custom ${fmtMinutes(minutes)} test · ${subject.subject}`,
+      title: test.title,
       total_marks: test.total_marks,
       duration_minutes: minutes,
       question_ids: test.question_ids,
       full_paper_pdf_url: null,
       full_mark_scheme_pdf_url: null,
       created_at: new Date().toISOString(),
-      settings: { difficulty: state.difficulty, source: state.source, focus: activeFocus(), filters: criteria(), seed: test.seed },
+      settings: { difficulty: state.difficulty, source: state.source, focus: activeFocus(), filters: criteria(), seed: test.seed, target_marks: test.target_marks, order: state.testOrder, edited: test.edited },
     };
     await api.saveCustomTest(paper);
     const session = createSession({
@@ -3149,6 +3510,7 @@ export async function mount(element, context) {
     });
     await api.saveSession(session, { silent: true });
     state.seed = Math.floor(Math.random() * 1e9); // a fresh test next time
+    Object.assign(state, { testEdit: null, testPinned: [], testTitle: '' });
     save();
     context.navigate(routeOf(links.session(session.session_id)));
   });
@@ -3204,7 +3566,7 @@ export async function mount(element, context) {
     if (!changed) return;
     save();
     try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* not essential */ }
-    for (const area of element.querySelectorAll('textarea[data-answer]')) {
+    for (const area of element.querySelectorAll('[data-answer]')) {
       const id = partStateKey(cardOf(area), area.dataset.answer);
       if (pickedUp.has(id) && document.activeElement !== area) area.value = state.drafts[id].answer;
     }

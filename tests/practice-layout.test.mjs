@@ -274,15 +274,15 @@ test('Resetting question filters keeps the open handwriting editor', { skip }, a
   }
 });
 
-test('Find questions: answer box beside or below the question, mark scheme replaces the question', { skip }, async () => {
+test('Find questions: answer box below the question, with the mark scheme comparison above it', { skip }, async () => {
   const { page, errors } = await demoPage({ width: 1366, height: 900 });
   await page.waitForSelector('.qsplit[data-qlayout]');
-  const card = page.locator('.qcard').filter({ has: page.locator('.qsplit[data-qlayout]') }).first();
+  const card = page.locator('.qcard[data-card]').filter({ has: page.locator('.qsplit__answer') }).first();
   const layout = await card.locator('.qsplit').getAttribute('data-qlayout');
   const main = await card.locator('.qsplit__main').boundingBox();
   const side = await card.locator('.qsplit__side').boundingBox();
-  if (layout === 'below') assert.ok(main.y + main.height <= side.y, 'a short question sits above the answer box');
-  else assert.ok(main.x + main.width <= side.x, 'a long question sits to the left of the answer box');
+  assert.equal(layout, 'below');
+  assert.ok(main.y + main.height <= side.y, 'the prompt sits above the answer box');
   assert.ok(await card.locator('.qsplit__side [data-answer]').isVisible());
 
   // The demo account has done some questions before: the popup asks which attempt this is.
@@ -291,15 +291,14 @@ test('Find questions: answer box beside or below the question, mark scheme repla
   if (await popup.isVisible().catch(() => false) || await popup.waitFor({ timeout: 800 }).then(() => true, () => false)) {
     await popup.getByRole('button', { name: 'Start a new attempt' }).click();
   }
-  const fresh = page.locator('.qcard').filter({ has: page.locator('.qsplit[data-qlayout]') }).first();
-  await fresh.locator('.qsplit__answer').fill('My answer');
-  await fresh.locator('[data-scheme]').click();
+  await card.locator('.qsplit__answer').fill('My answer');
+  await card.locator('[data-scheme]').click();
   const opened = page.locator('.qcard').filter({ has: page.locator('.qsplit__main.is-scheme') }).first();
   await opened.waitFor();
-  assert.ok(await opened.locator('.qsplit__main .ms').isVisible(), 'mark scheme is on the left');
+  assert.ok(await opened.locator('.qsplit__main .ms').isVisible(), 'mark scheme stays with the question');
   assert.equal(await opened.locator('.qsplit__main .qcontent').count() >= 1, true);
   assert.equal(await opened.locator('.qsplit__answer').inputValue(), 'My answer', 'answer is kept');
-  assert.ok(await opened.locator('[data-markpick]').isVisible(), 'marks can be entered beside the scheme');
+  assert.ok(await opened.locator('[data-markpick]').isVisible(), 'marks can be entered below the scheme');
 
   await opened.locator('[data-scheme]').click();
   await page.waitForFunction(() => !document.querySelector('.qsplit__main.is-scheme'));
@@ -370,7 +369,7 @@ test('a long Foundation test preview fits a phone with a question expanded', { s
 
 test('Enlarge: question, mark scheme and answer box open large over the page', { skip }, async () => {
   const { page, errors } = await demoPage({ width: 1366, height: 900 });
-  const card = page.locator('.qcard').filter({ has: page.locator('.qsplit') }).first();
+  const card = page.locator('.qcard[data-card]').filter({ has: page.locator('.qsplit__answer') }).first();
   const small = await card.locator('.qsplit__main img').first().boundingBox();
 
   await card.locator('.qsplit__main [data-zoom]').click();
@@ -378,10 +377,11 @@ test('Enlarge: question, mark scheme and answer box open large over the page', {
   await dialog.waitFor();
   assert.match(await dialog.locator('.zoom__title').textContent(), /^Question/);
   const big = await dialog.locator('img').first().boundingBox();
-  assert.ok(big.width > small.width * 1.5, `enlarged image is ${big.width}px wide (was ${small.width}px)`);
+  assert.ok(big.width > small.width, `enlarged image is ${big.width}px wide (was ${small.width}px)`);
   assert.equal(await dialog.locator('a').count(), 0, 'the enlarged image is not a link');
   await dialog.locator('[data-zoom-step="1"]').click();
   await dialog.locator('[data-zoom-step="1"]').click();
+  assert.ok((await dialog.locator('img').first().boundingBox()).width > big.width * 1.25);
   const popups = [];
   page.context().on('page', (opened) => popups.push(opened.url()));
   const at = await dialog.locator('.zoom__body').boundingBox();
@@ -587,7 +587,7 @@ test('Practice autosaves handwriting, can retry account sync, and reopens it on 
       }
     });
     assert.equal(await answer.getByRole('button', { name: 'Save handwritten answer' }).count(), 0);
-    assert.equal(await answer.getByRole('button', { name: 'Add writing space' }).isVisible(), true);
+    assert.equal(await answer.getByRole('button', { name: '+ More space' }).isVisible(), true);
     const retry = answer.getByRole('button', { name: 'Retry handwriting save' });
     await answer.getByRole('status').getByText('Could not save handwriting on this device').waitFor();
     await answer.getByRole('button', { name: 'Use keyboard' }).click();
@@ -668,16 +668,17 @@ test('Next question opens the first card on the following results page and keeps
   } finally { await page.close(); }
 });
 
-test('long question lists lay out the next card when the pupil scrolls to it', { skip }, async () => {
+test('long question lists are stacked before and after scrolling', { skip }, async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   try {
     await page.goto(`${BASE}#/practice?subject=EDUQAS_ALEVEL_FILM_A670QS&mode=picker`);
-    const grids = page.locator('.qsplit[data-qfit]');
-    await grids.first().scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector('.qsplit[data-qfit]')?.dataset.qlayout);
-    assert.equal(await grids.last().getAttribute('data-qlayout'), null);
-    await grids.last().scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('.qsplit[data-qfit]')].at(-1)?.dataset.qlayout);
+    const grids = page.locator('.qsplit');
+    for (const grid of [grids.first(), grids.last()]) {
+      await grid.scrollIntoViewIfNeeded();
+      assert.equal(await grid.getAttribute('data-qlayout'), 'below');
+      assert.ok(await grid.evaluate(el => el.querySelector('.qsplit__main').getBoundingClientRect().bottom
+        <= el.querySelector('.qsplit__side').getBoundingClientRect().top));
+    }
   } finally { await page.close(); }
 });
 

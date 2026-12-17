@@ -1,6 +1,6 @@
 # AI marking for practice
 
-Eligible accounts can request a suggested mark for a typed answer or preview and send a handwriting JPEG. The browser uses the same question and attempt IDs when the user accepts a suggested mark. Test review submits eligible parts in order and shows the marks covered by its suggestions. A deliberate zero is saved as a mark. PDF-only sessions use a self-entered total.
+Eligible accounts can request a suggested mark for a typed answer or preview and send a handwriting JPEG. The browser uses the same question and attempt IDs when the user accepts a suggested mark. Test and timed paper review queue eligible parts in paper order, with up to six scores in flight, and show which marks the suggestions cover. A deliberate zero is saved as a mark. PDF-only sessions use a self-entered total.
 
 The Edge Function validates the current Auth user and session before returning the catalogue, checking capability, or scoring. A confirmed exact `@reachfree.co.uk` email, a current site-owner role, or active Teacher Terminal staff membership qualifies. Teacher access is established by the current server-side staff roster. Homework keeps its own authorization.
 

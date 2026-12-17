@@ -6,8 +6,10 @@ import { aiMarkingCandidate } from '../js/data/ai-marking-evidence.js';
 import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 import { startTestServer } from './helpers/server.mjs';
 
-let chromium;
-try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
+const engine = process.env.PPP_AI_BROWSER === 'webkit' ? 'webkit' : 'chromium';
+let browserType;
+try { browserType = createRequire(import.meta.url)('playwright')[engine]; } catch { /* skipped below */ }
+const launch = () => browserType.launch(engine === 'chromium' ? { executablePath: process.env.PPP_TEST_CHROMIUM } : {});
 
 const subject = 'EDX_ALEVEL_MATH_9MA0';
 const paper = 'EDX_9MA0_2025_JUNE_32';
@@ -18,13 +20,15 @@ const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
 const asQuestion = asPaper + '_Q03_U03';
 
 async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths', {
-  failFirstCatalogue = false, failFirstQuestionId = null, initialProgress = { enrolled_subjects: [subjectId] }, otherPacks = [],
+  failFirstCatalogue = false, failFirstQuestionId = null, failAsNetwork = false, scoreDelay = 150,
+  denyAi = false, guest = false, initialProgress = { enrolled_subjects: [subjectId] }, otherPacks = [],
 } = {}) {
   const pack = JSON.parse(readFileSync(new URL(`../data/packs/${slug}/${paperId}.json`, import.meta.url)));
   const questionMarks = Object.fromEntries(pack.questions.map(question => [question.question_id, question.marks]));
   await page.addInitScript(() => {
     localStorage.setItem('ppp:welcome-seen', '1');
     window.aiFixtureCalls = [];
+    window.aiFixturePeak = 0;
   });
   await page.route('**/data/packs/index.json', route => route.fulfill({
     json: { packs: [{ file: slug + '/' + paperId + '.json', subject_id: subjectId }, ...otherPacks] },
@@ -35,14 +39,14 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
       const user = { id: 'ai-qa', email: 'synthetic@reachfree.co.uk', email_confirmed_at: '2026-11-30', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
       let progress = JSON.parse(sessionStorage.getItem('fixture-cloud-progress')) || ${JSON.stringify(initialProgress)};
       let stamp = '2026-11-30T10:00:00Z';
-      let paying = false;
+      let activeScores = 0;
       let failNextCatalogue = ${failFirstCatalogue};
       let failedFirstQuestion = false;
       export function createClient() {
         return {
           auth: {
-            async getSession() { return { data: { session: { user } } }; },
-            async getUser() { return { data: { user } }; },
+            async getSession() { return { data: { session: ${guest} ? null : { user } } }; },
+            async getUser() { return { data: { user: ${guest} ? null : user } }; },
             onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
           },
           from(table) {
@@ -73,19 +77,22 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
                 window.failNextCatalogue = false;
                 return { error: { context: new Response(JSON.stringify({ status: 'unavailable' }), { status: 503 }) } };
               }
+              if (body.action === 'catalogue' && ${denyAi}) return { data: { status: 'unavailable' } };
               if (body.action === 'catalogue') return { data: {
                 status: 'available', privacyUrl: '/privacy/',
                 qualifications: ${JSON.stringify([...new Set(pack.questions.map(question => question.qualification_code))])},
                 questions: [{ id: '${vector}', requiresAnswerImage: false }],
               } };
+              window.aiFixturePeak = Math.max(window.aiFixturePeak, ++activeScores);
+              if (window.holdAiScores) {
+                await new Promise(resolve => (window.releaseAiScores ||= []).push(resolve));
+              }
+              await new Promise(resolve => setTimeout(resolve, ${scoreDelay}));
+              activeScores--;
               if (!failedFirstQuestion && body.questionId === ${JSON.stringify(failFirstQuestionId)}) {
                 failedFirstQuestion = true;
-                return { data: { status: 'failed' } };
+                return ${failAsNetwork} ? { error: {} } : { data: { status: 'failed' } };
               }
-              if (paying) throw Error('AI requests overlapped');
-              paying = true;
-              await new Promise(resolve => setTimeout(resolve, 150));
-              paying = false;
               if (body.answerText === 'Synthetic answer with an unavailable mark scheme') return { data: { status: 'unavailable' } };
               if (body.questionId.startsWith('EDX_9HI0_')) return { data: {
                 status: 'marked', marks: 12, maxMarks: 20, band: { label: 'Level 3', min: 9, max: 12 },
@@ -188,7 +195,7 @@ const reviewedEvidenceFixtures = [
 
 for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMode = 'individual', tier = 'Foundation'] of reviewedEvidenceFixtures) {
   test(`reviewed ${label} uses the same part and cap in Individual Questions and Build a Test`, {
-    skip: chromium ? false : 'Playwright is not installed',
+    skip: browserType ? false : 'Playwright is not installed',
     timeout: 60_000,
   }, async () => {
     const { server, base } = await startTestServer();
@@ -200,7 +207,7 @@ for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMo
       const question = pack.questions.find(item => item.question_id === questionId);
       const pageUrl = base + '/#/practice?subject=' + subjectId + '&mode=' + practiceMode;
       const max = question.marks;
-      browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+      browser = await launch();
       const page = await browser.newPage();
       await mockAccount(page, paperId, subjectId, bank, {
         initialProgress: { enrolled_subjects: [subjectId], preferences: { tiers: { [subjectId]: tier } } },
@@ -225,7 +232,7 @@ for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMo
       await page.locator('.runner__bar [data-finish]').click();
       await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
       const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
-      await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+      await batch.getByRole('button', { name: 'AI mark all eligible answers' }).click();
       await batch.getByText(`Suggested total: ${max} out of ${max}`).waitFor();
       await batch.getByRole('button', { name: 'Use these marks' }).click();
       await page.getByRole('button', { name: 'Save results' }).click();
@@ -240,13 +247,13 @@ for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMo
 }
 
 test('AI marking is available before the scheme in Practice and reviews test answers in order', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 90_000,
 }, async () => {
   const { server, base } = await startTestServer();
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -293,11 +300,16 @@ test('AI marking is available before the scheme in Practice and reviews test ans
       await page.getByRole('button', { name: 'Retry availability check' }).first().click();
       await batch.waitFor();
       assert.equal(await batch.getByRole('link', { name: 'AI marking privacy notice' }).isVisible(), true);
-      await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+      await batch.getByText('2 answers ready for AI marking.').waitFor();
+      await batch.getByText('1 already marked', { exact: true }).waitFor();
+      const markAll = batch.getByRole('button', { name: 'AI mark all eligible answers' });
+      assert.equal(await markAll.evaluate(button => button.classList.contains('btn--primary')), true);
+      assert.equal(await batch.evaluate(panel => panel.previousElementSibling.matches('.mark-head')), true);
+      await markAll.click();
       assert.equal(await page.getByRole('dialog', { name: 'About AI marking' }).count(), 0);
-      await batch.getByText(/Suggested total: 5 out of 5/).waitFor();
+      await batch.getByText(/Partial suggested total: 5 out of 5/).waitFor();
       assert.equal(await batch.locator('[data-ai-batch-item]').count(), 2);
-      assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [speed, vector]);
+      assert.deepEqual((await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId))).sort(), [speed, vector].sort());
       const before = await page.evaluate(async id => (await import('/js/data/api.js')).getSession(id).marks, id);
       assert.deepEqual(before, { [selfMarked]: 1 });
       await batch.getByRole('button', { name: 'Use these marks' }).click();
@@ -318,7 +330,7 @@ test('AI marking is available before the scheme in Practice and reviews test ans
 });
 
 test('the combined Edexcel Q12 offers AI marking for the whole question before the scheme', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 60_000,
 }, async () => {
   const { server, base } = await startTestServer();
@@ -326,7 +338,7 @@ test('the combined Edexcel Q12 offers AI marking for the whole question before t
   try {
     const paperId = 'EDX_9MA0_2019_JUNE_01';
     const questionId = `${paperId}_Q12_U01`;
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
     await mockAccount(page, paperId);
     await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
@@ -348,14 +360,14 @@ test('the combined Edexcel Q12 offers AI marking for the whole question before t
   }
 });
 
-test('Build a Test marks more than five typed answers in order and reviews handwriting', {
-  skip: chromium ? false : 'Playwright is not installed',
+test('Build a Test marks typed and Pencil answers together and explains which parts need self-marking', {
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 90_000,
 }, async () => {
   const { server, base } = await startTestServer();
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
     await mockAccount(page);
     await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
@@ -387,29 +399,24 @@ test('Build a Test marks more than five typed answers in order and reviews handw
     await writeWithPen(ink);
     await ink.getByText('Saved on this device', { exact: true }).waitFor();
     await page.locator('.runner__bar [data-finish]').click();
+    await page.waitForFunction(() => window.aiFixtureCalls.some(call => call.action === 'catalogue'));
+    assert.equal(await page.evaluate(() => window.aiFixtureCalls.some(call => call.action === 'score')), false);
     await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
     const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
-    await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
-    await batch.getByText(/1 answer still needs a mark/).waitFor();
-    const calls = () => page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));
-    assert.deepEqual((await calls()).map(call => [call.action, call.questionId]), typedIds.map(questionId => ['score', questionId]));
-
-    const inkPanel = page.locator(`[data-ai-panel="${inkId}"]`);
-    const mark = inkPanel.getByRole('button', { name: 'Mark with AI', exact: true });
-    await batch.getByRole('button', { name: /Review handwriting/ }).click();
-    assert.equal(await mark.evaluate(button => button === document.activeElement), true);
-    await mark.click();
-    await inkPanel.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
-    assert.equal((await calls()).length, typedIds.length);
-    await inkPanel.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
-    await inkPanel.getByText(/Suggested mark:/).waitFor();
-    const [handwritten] = (await calls()).slice(typedIds.length);
-    assert.equal((await calls()).length, typedIds.length + 1);
-    assert.equal(handwritten.questionId, inkId);
-    assert.equal(handwritten.action, 'score');
+    await batch.getByText(`${typedIds.length + 1} answers ready for AI marking.`).waitFor();
+    if (unsupportedIds.length) await batch.getByText(`${unsupportedIds.length} unsupported`).waitFor();
+    await batch.getByRole('button', { name: 'AI mark all eligible answers' }).click();
+    await batch.getByText(`Checked ${typedIds.length + 1} of ${typedIds.length + 1} answers.`, { exact: false }).waitFor();
+    const scores = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
+    assert.deepEqual(scores.map(call => call.questionId).sort(), [...typedIds, inkId].sort());
+    assert.equal(await page.evaluate(() => window.aiFixturePeak), 6, 'scoring overlaps within the six-request limit');
+    const handwritten = scores.find(call => call.questionId === inkId);
     assert.match(handwritten.image.dataUrl, /^data:image\/jpeg;base64,/);
     assert.equal(Object.hasOwn(handwritten, 'answerText'), false);
     assert.equal(await batch.locator('[data-ai-batch-item]').count(), typedIds.length);
+    await batch.locator('[data-ai-batch-notes] summary').click();
+    await batch.getByText('AI marking is not available for this question or account.', { exact: false }).waitFor();
+    await batch.getByText(/Partial suggested total:/).waitFor();
     await batch.getByRole('button', { name: 'Use these marks' }).click();
     await batch.getByText(`Added ${typedIds.length} suggested marks to this attempt.`).waitFor();
     for (const id of [typedIds[0], ...unsupportedIds]) {
@@ -433,14 +440,105 @@ test('Build a Test marks more than five typed answers in order and reviews handw
 });
 
 
+test('one whole-test action stops the queue, retries only failures and keeps suggestions stable', {
+  skip: browserType ? false : 'Playwright is not installed',
+  timeout: 75_000,
+}, async t => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await launch();
+  t.after(() => browser.close());
+  const pack = JSON.parse(readFileSync(new URL(`../data/packs/maths/${paper}.json`, import.meta.url)));
+  const slots = 6;
+  const ids = pack.questions.filter(aiMarkingCandidate).slice(0, slots + 1).map(question => question.question_id);
+  assert.equal(ids.length, slots + 1);
+  const openReview = async (page, kind, { blank = false } = {}) => {
+    await page.goto(base + '/');
+    await page.evaluate(async ({ ids, paper, subject, kind, blank }) => {
+      const { createSession } = await import('/js/data/sessions.js');
+      const api = await import('/js/data/api.js');
+      const session = createSession({ kind, subject_id: subject, paper_id: paper, title: 'AI fixture',
+        question_ids: ids, mark_mode: 'end' });
+      session.status = 'marking';
+      if (blank) session.marks[ids[0]] = 0;
+      else session.answers = Object.fromEntries(ids.map(id => [id, 'Synthetic answer']));
+      await api.saveSession(session, { silent: true });
+      location.hash = '#/session/' + session.session_id;
+    }, { ids, paper, subject, kind, blank });
+    await page.getByRole('button', { name: 'Save results', exact: true }).waitFor();
+    return page.getByRole('region', { name: 'AI marking for this attempt' });
+  };
+  const page = await browser.newPage();
+  await mockAccount(page, paper, subject, 'maths', { failFirstQuestionId: ids[0], failAsNetwork: true });
+  const batch = await openReview(page, 'custom_test');
+  const calls = () => page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
+  assert.equal((await calls()).length, 0, 'no answers are sent on opening the marking screen');
+  await page.evaluate(() => { window.holdAiScores = true; });
+  await batch.getByRole('button', { name: 'AI mark all eligible answers' }).evaluate(button => {
+    button.click();
+    document.querySelector('[data-ai-batch-start]').click();
+  });
+  await page.waitForFunction(slots => window.releaseAiScores?.length === slots, slots);
+  assert.equal(await page.evaluate(() => window.aiFixturePeak), slots);
+  await batch.getByRole('button', { name: 'Stop after current answers' }).click();
+  // Release a successful score first so progress and the partial grade can be checked
+  // while the other requests are still in flight.
+  await page.evaluate(failingId => {
+    const scores = window.aiFixtureCalls.filter(call => call.action === 'score');
+    const successIndex = scores.findIndex(call => call.questionId !== failingId);
+    window.releaseAiScores.splice(successIndex, 1)[0]();
+  }, ids[0]);
+  await batch.getByText(`Stopping. 1 of ${ids.length} answers checked.`).waitFor();
+  assert.equal(await batch.locator('[data-ai-batch-item]').count(), 1);
+  assert.equal((await calls()).length, slots);
+  await page.evaluate(() => {
+    window.holdAiScores = false;
+    window.releaseAiScores.splice(0).forEach(release => release());
+  });
+  await batch.getByText(`Stopped after checking ${slots} of ${ids.length} answers.`, { exact: false }).waitFor();
+  const first = await calls();
+  assert.equal(first.length, slots);
+  await batch.getByRole('button', { name: 'Retry failed answers' }).click();
+  await batch.getByText(/Checked 1 of 1 answers/).waitFor();
+  const afterRetry = await calls();
+  assert.equal(afterRetry.length, slots + 1);
+  assert.deepEqual(afterRetry.at(-1), first.find(call => call.questionId === ids[0]), 'retry uses the same scoring identity');
+  await batch.getByRole('button', { name: 'AI mark all eligible answers' }).click();
+  await batch.getByText(/Checked 1 of 1 answers/).waitFor();
+  assert.equal((await calls()).length, ids.length + 1);
+  assert.equal(await batch.locator('[data-ai-batch-item]').count(), ids.length);
+  assert.equal(await batch.getByRole('button', { name: /AI mark all eligible answers|Retry failed answers/ }).count(), 0);
+  const total = ids.reduce((sum, id) => sum + pack.questions.find(question => question.question_id === id).marks, 0);
+  await batch.getByText(`Suggested total: ${total} out of ${total}`, { exact: false }).waitFor();
+
+  const noEligiblePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mockAccount(noEligiblePage);
+  const noEligible = await openReview(noEligiblePage, 'custom_test', { blank: true });
+  await noEligible.getByText('No answers ready for AI marking.', { exact: false }).waitFor();
+  await noEligible.getByText(`${slots} blank · 1 already marked`, { exact: true }).waitFor();
+  assert.equal(await noEligible.getByRole('button', { name: 'AI mark all eligible answers' }).count(), 0);
+  assert.equal(await noEligiblePage.getByRole('button', { name: 'Save results', exact: true }).isEnabled(), true);
+  assert.equal(await noEligiblePage.evaluate(() => window.aiFixtureCalls.some(call => call.action === 'score')), false);
+  await noEligiblePage.close();
+
+  for (const options of [{ denyAi: true }, { guest: true }]) {
+    const blocked = await browser.newPage();
+    await mockAccount(blocked, paper, subject, 'maths', options);
+    const denied = await openReview(blocked, 'full_paper');
+    assert.equal(await denied.isVisible(), false);
+    assert.equal(await blocked.evaluate(() => window.aiFixtureCalls.some(call => call.action === 'score')), false);
+    await blocked.close();
+  }
+});
+
 test('AS Statistics shows AI marking and enables it when handwriting autosaves', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 60_000,
 }, async () => {
   const { server, base } = await startTestServer();
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
     await mockAccount(page, asPaper);
     await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
@@ -473,13 +571,13 @@ test('AS Statistics shows AI marking and enables it when handwriting autosaves',
 
 
 test('History question picker shows the suggested best-fit band and lets pupils accept the mark', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 60_000,
 }, async () => {
   const { server, base } = await startTestServer();
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
     const historySubject = 'EDX_ALEVEL_HIST_9HI0';
     const historyPaper = 'EDX_9HI0_2017_JUNE_1H';
@@ -500,7 +598,7 @@ test('History question picker shows the suggested best-fit band and lets pupils 
 });
 
 test('returning school pupil explicitly adds AQA Maths and marks its questions and test separately from Edexcel', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 90_000,
 }, async () => {
   const alternative = 'AQA_ALEVEL_MATH_7357';
@@ -517,7 +615,7 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
   const { server, base } = await startTestServer();
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage();
     await page.route('https://**', route => route.abort());
     await mockAccount(page, aqaPaper, alternative, 'aqamaths', {
@@ -574,14 +672,14 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
     await runner.locator('.runner__bar [data-finish]').click();
     await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
     const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
-    await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+    await batch.getByRole('button', { name: 'AI mark all eligible answers' }).click();
     await batch.getByRole('button', { name: 'Use these marks' }).click();
     await page.getByRole('button', { name: 'Save results' }).click();
     await page.waitForFunction(async () => (await import('/js/data/api.js')).getProgress().paper_attempts.length > 0);
     const saved = await progress();
     assert.equal(saved.paper_attempts.at(-1).subject_id, alternative);
     assert.deepEqual(saved.question_attempts.filter(item => item.subject_id === subject), [oldAttempt]);
-    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [questionId, ...ids]);
+    assert.deepEqual((await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId))).sort(), [questionId, ...ids].sort());
   } finally {
     await browser?.close();
     server.kill();
@@ -589,17 +687,21 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
 });
 
 test('a staged AQA Maths timed paper preserves typed and written answers for marking after the clock stops', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 90_000,
 }, async (t) => {
   const subjectId = 'AQA_ALEVEL_MATH_7357';
   const paperId = 'AQA_7357_2023_JUNE_01';
   const typed = paperId + '_Q01_U01', written = paperId + '_Q02_U01';
+  const pack = JSON.parse(readFileSync(new URL(`../data/packs/aqamaths/${paperId}.json`, import.meta.url)));
+  const selected = pack.questions.filter(aiMarkingCandidate).slice(0, 16);
   const { server, base } = await startTestServer();
   t.after(() => server.kill());
-  const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+  const browser = await launch();
   t.after(() => browser.close());
-  const page = await browser.newPage();
+  const page = await browser.newPage(engine === 'webkit'
+    ? { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }
+    : {});
   await page.route('https://**', route => route.abort());
   await mockAccount(page, paperId, subjectId, 'aqamaths');
   await page.goto(base + '/#/paper/' + subjectId + '/' + paperId);
@@ -608,10 +710,12 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   await clock.waitFor();
   await page.getByRole('button', { name: 'Pause the clock' }).click();
   await page.getByRole('button', { name: 'Resume the clock' }).first().click();
-  const areas = page.locator('.runner textarea[data-answer]');
+  const areas = page.locator('.runner [data-answer]');
   assert.equal(await areas.count(), 41);
   assert.equal(await page.getByRole('button', { name: 'Mark with AI', exact: true }).count(), 0);
-  await page.locator('textarea[data-answer="' + typed + '"]').fill('Synthetic timed answer');
+  for (const { question_id: id } of selected) {
+    if (id !== written) await page.locator(`textarea[data-answer="${id}"]`).fill('Synthetic timed answer');
+  }
   const ink = page.locator('[data-session-ink="' + written + '"]');
   await ink.getByRole('button', { name: 'Write with Pencil' }).click();
   await writeWithPen(ink);
@@ -619,25 +723,29 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   await page.locator('.runner__bar [data-finish]').click();
   await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
   const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
-  await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
-  await batch.getByText(/Suggested total: 1 out of 1/).waitFor();
-  const calls = () => page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
-  assert.deepEqual((await calls()).map(call => [call.questionId, call.answerText]), [[typed, 'Synthetic timed answer']]);
-  await batch.getByRole('button', { name: /Review handwriting/ }).click();
-  const panel = page.locator('[data-ai-panel="' + written + '"]');
-  await panel.getByRole('button', { name: 'Mark with AI', exact: true }).click();
-  await panel.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
-  assert.equal((await calls()).length, 1);
-  await panel.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
-  await panel.getByText(/Suggested mark: 1 out of 1/).waitFor();
-  const scores = await calls();
-  assert.deepEqual(scores.map(call => call.questionId), [typed, written]);
-  assert.match(scores[1].image.dataUrl, /^data:image\/jpeg;base64,/);
-  assert.equal(Object.hasOwn(scores[1], 'answerText'), false);
+  await batch.getByText(`${selected.length} answers ready for AI marking.`).waitFor();
+  await batch.getByText(`${pack.questions.length - selected.length} blank`, { exact: true }).waitFor();
+  const markAll = batch.getByRole('button', { name: 'AI mark all eligible answers' });
+  await markAll.waitFor();
+  assert.equal(await markAll.evaluate(button => button.getBoundingClientRect().bottom <= window.innerHeight), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  await markAll.click();
+  await batch.getByText(`Checked ${selected.length} of ${selected.length} answers.`, { exact: false }).waitFor();
+  const marks = selected.reduce((total, question) => total + question.marks, 0);
+  await batch.getByText(`Partial suggested total: ${marks} out of ${marks}`, { exact: false }).waitFor();
+  await batch.locator('[data-ai-batch-notes] summary').click();
+  assert.ok(await batch.getByText(/No answer/).count() > 0);
+  const scores = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
+  assert.deepEqual(scores.map(call => call.questionId).sort(), selected.map(q => q.question_id).sort());
+  assert.equal(await page.evaluate(() => window.aiFixturePeak), 6);
+  assert.equal(scores.find(call => call.questionId === typed).answerText, 'Synthetic timed answer');
+  const sample = scores.find(call => call.questionId === written);
+  assert.match(sample.image.dataUrl, /^data:image\/jpeg;base64,/);
+  assert.equal(Object.hasOwn(sample, 'answerText'), false);
 });
 
 test('reviewed AQA Chemistry parts accept a suggested mark and booklet-dependent parts keep self-marking', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 60_000,
 }, async () => {
   const { server, base } = await startTestServer();
@@ -647,7 +755,7 @@ test('reviewed AQA Chemistry parts accept a suggested mark and booklet-dependent
     const paperId = 'AQA_7405_2025_JUNE_03';
     const supported = paperId + '_Q01_1';
     const requiresBooklet = paperId + '_Q01_2';
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
     await mockAccount(page, paperId, subjectId, 'aqachem');
     await page.goto(base + '/#/practice?subject=' + subjectId + '&mode=individual');
@@ -672,13 +780,13 @@ test('reviewed AQA Chemistry parts accept a suggested mark and booklet-dependent
 });
 
 test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
-  skip: chromium ? false : 'Playwright is not installed',
+  skip: browserType ? false : 'Playwright is not installed',
   timeout: 60_000,
 }, async () => {
   const { server, base } = await startTestServer();
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1194, height: 834 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -687,9 +795,25 @@ test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
       marks_awarded: 2, max_marks: 3, timestamp: '2026-12-01T10:00:00Z', marked_by: 'ai-suggested', answer: 'Synthetic saved answer',
       ai_feedback: { marks: 2, max_marks: 3, earned: ['Synthetic good line'], missing: ['Synthetic next-time line'], saved_at: '2026-12-01T10:00:00Z' },
     };
-    await mockAccount(page, paper, subject, 'maths', { initialProgress: { enrolled_subjects: [subject], question_attempts: [attempt] } });
+    const kinematics = { ...attempt, attempt_id: 'att_fb_2', question_id: speed, answer: 'Synthetic kinematics answer',
+      ai_feedback: { ...attempt.ai_feedback, earned: ['Synthetic kinematics line'], missing: [] } };
+    await mockAccount(page, paper, subject, 'maths', { initialProgress: { enrolled_subjects: [subject], question_attempts: [attempt, kinematics] } });
     await page.goto(base + '/#/hub');
     await page.getByRole('link', { name: 'AI feedback', exact: true }).click();
+    // Filter by spec point: only the kinematics question (Q1, EDX_MATH_MECH_KIN_7.3) stays.
+    const filter = page.getByLabel('Topic or spec point');
+    await filter.selectOption('point:EDX_MATH_MECH_KIN_7.3');
+    await page.getByText('Showing 1 of 2').waitFor();
+    assert.equal(await page.getByText('Synthetic kinematics line').isVisible(), true);
+    assert.equal(await page.getByText('Synthetic good line').isVisible(), false);
+    // Filter by topic: the vectors question's topic hides the kinematics one.
+    const vectorTopic = await filter.locator('option[value^="topic:"]').evaluateAll(options => options.map(option => option.value).find(value => /VEC/.test(value)));
+    await filter.selectOption(vectorTopic);
+    await page.getByText('Showing 1 of 2').waitFor();
+    assert.equal(await page.getByText('Synthetic good line').isVisible(), true);
+    assert.equal(await page.getByText('Synthetic kinematics line').isVisible(), false);
+    await filter.selectOption('');
+    await page.getByText('Showing 2 of 2').waitFor();
     await page.getByText('Synthetic good line').waitFor();
     assert.equal(await page.getByText('Synthetic next-time line').isVisible(), true);
     assert.equal(await page.getByText('Synthetic saved answer').isVisible(), true);
@@ -704,7 +828,7 @@ test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
 
 
 test('linked Physics retry and test review use only the earlier energy from the selected attempt', {
-  skip: !chromium,
+  skip: !browserType,
   timeout: 90000,
 }, async () => {
   const { server, base } = await startTestServer();
@@ -715,7 +839,7 @@ test('linked Physics retry and test review use only the earlier energy from the 
     const energy = paperId + '_Q14_U01';
     const charge = paperId + '_Q14_U02';
     const pack = JSON.parse(readFileSync(new URL(`../data/packs/physics/${paperId}.json`, import.meta.url)));
-    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    browser = await launch();
     const page = await browser.newPage();
     await mockAccount(page, paperId, subjectId, 'physics', { failFirstQuestionId: charge });
     await page.route('**/data/packs/physics/' + paperId + '.json', route => route.fulfill({

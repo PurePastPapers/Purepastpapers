@@ -44,6 +44,48 @@ def merge_reference_words(words):
     return out
 
 
+def starts_with_next_table(page, words, top):
+    """Only discard a final page fragment containing the new table's column titles.
+
+    A repeated header plus even one word of a continuation, a diagram or an
+    earlier row must stay. Include digits in this check even though isolated
+    page numbers are normally ignored when measuring the bottom of a crop.
+    """
+    if any(obj['top'] < top for obj in page.images + page.curves):
+        return False
+    header = [w for w in words if w['top'] < top]
+    labels = sorted(w['text'].lower() for w in header)
+    if labels not in (['answer', 'mark', 'number', 'question'],
+                      ['additional', 'answer', 'guidance', 'mark', 'number', 'question']):
+        return False
+    left = [w for w in header if w['text'].lower() in ('question', 'number')]
+    return (all(w['x0'] < page.width * .2 for w in left)
+            and top - min(w['top'] for w in header) < 42
+            and max(w['bottom'] for w in header) <= top + 8)
+
+
+def first_table_top(page, words, top, number):
+    """Keep a complete column header when the first row starts a fresh page.
+
+    Only extend upwards over the recognised labels. Require the printed
+    question reference directly beneath the header and no earlier material.
+    Keep the row boundary for deciding where the previous scheme ends.
+    """
+    if not starts_with_next_table(page, words, top):
+        return top
+    anchors = [w for w in words if w['x0'] < page.width * .2 and 0 < w['top'] - top < 10
+               and re.match(r'^\*?Q?' + str(number) + r'(?:\b|\()', w['text'])]
+    if len(anchors) != 1 or abs(anchors[0]['top'] - top - 8) > .015:
+        return top
+    title = min(w['top'] for w in words if w['top'] < top)
+    # Some tables have a deep shaded heading, with its top border several
+    # lines above the first label. Include that border and a narrow margin.
+    border = min((obj['top'] for obj in page.rects + page.lines
+                  if title - 40 <= obj['top'] <= title and obj['x1'] - obj['x0'] > 20),
+                 default=title)
+    return max(15, min(title - 7, border - 4))
+
+
 def scheme_regions(path, question_count):
     with pdfplumber.open(path) as doc:
         page_words = [merge_reference_words(visible_words(page)) for page in doc.pages]
@@ -83,12 +125,17 @@ def scheme_regions(path, question_count):
                 page = doc.pages[index]
                 lo = top if index == pi else 15
                 hi = ey if index == ep else page.height - 15
+                if index == ep and index > pi and i + 1 < len(starts) and regions \
+                        and starts_with_next_table(page, page_words[index], hi):
+                    continue
                 words = [w for w in page_words[index] if lo <= w['top'] < hi
                          and not re.fullmatch(r'\d{1,3}', w['text'])]  # page numbers alone
                 shapes = [o for o in page.images + page.curves if lo <= o['top'] < hi and o['bottom'] - o['top'] > 3]
                 if (not words and not shapes) or hi - lo < 10:
                     continue
                 bottom = min(page.height - 15, max([w['bottom'] for w in words] + [o['bottom'] for o in shapes]) + 6)
+                if index == pi:
+                    lo = first_table_top(page, page_words[index], lo, number)
                 regions.append({'page': index + 1, 'bbox': [round(15 / page.width, 6), round(lo / page.height, 6),
                                                             round((page.width - 15) / page.width, 6), round(bottom / page.height, 6)]})
             if not regions:

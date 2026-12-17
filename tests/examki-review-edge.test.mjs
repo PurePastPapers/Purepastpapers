@@ -49,7 +49,7 @@ test('the Edge endpoint shapes the due time with the dates the database reports,
 });
 
 test('the Edge endpoint grades a 20-mark question at 75%, in step with the database rating', async () => {
-  for (const [marks, rating] of [[15, 'Good'], [14, 'Again']]) {
+  for (const [marks, rating] of [[15, 'Good'], [14, 'Hard'], [9, 'Again']]) {
     let state;
     const response = await handleExamkiReview(request({ marks }), name => env[name], async (url, options) => {
       const route = new URL(url).pathname.split('/').at(-1);
@@ -82,7 +82,7 @@ test('the Edge endpoint grades a 20-mark question at 75%, in step with the datab
 
 test('the Edge endpoint uses the verified account and scores the stored mark range', async () => {
   const calls = [];
-  const saved = { status: 'saved', rating: 'Again', revision: 1 };
+  const saved = { status: 'saved', rating: 'Hard', revision: 1 };
   const response = await handleExamkiReview(request({
     grade: 'Good', userId: 'spoofed', maxMarks: 3, schedulerState: 'spoofed',
   }), name => env[name], async (url, options) => {
@@ -101,22 +101,69 @@ test('the Edge endpoint uses the verified account and scores the stored mark ran
     assert.equal(body.p_expected_revision, 0);
     assert.equal(body.p_marks, 3);
     assert.equal(body.p_unaided, true);
+    assert.equal(body.p_easy, false, 'the four-level rating is always requested');
 
     if (route === 'examki_prepare_review') {
-      assert.equal(Object.keys(body).length, 6);
-      return Response.json({ status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 4, rating: 'Again', state: null });
+      assert.equal(Object.keys(body).length, 7);
+      return Response.json({ status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 4, rating: 'Hard', state: null });
     }
     assert.equal(route, 'examki_commit_review');
     assert.equal(body.p_retention, 75);
     assert.equal(body.p_state.last_review, reviewedAt);
     assert.equal(body.p_state.state, 'Review');
-    assert.equal(body.p_state.due, '2026-12-02T12:00:00.000Z', 'a miss comes back tomorrow');
+    assert.equal(body.p_state.due, '2026-12-02T12:00:00.000Z', 'Hard comes back tomorrow, like Again');
     return Response.json(saved);
   });
   assert.deepEqual(calls, ['user', 'examki_prepare_review', 'examki_commit_review']);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'private, no-store');
   assert.deepEqual(await response.json(), saved);
+});
+
+test('Easy is sent to the database and scheduled further out than Good', async () => {
+  const bodies = {};
+  const response = await handleExamkiReview(request({ marks: 4, easy: true }), name => env[name], async (url, options) => {
+    const route = new URL(url).pathname.split('/').at(-1);
+    if (route === 'user') return Response.json({ id: account });
+    bodies[route] = JSON.parse(options.body);
+    if (route === 'examki_prepare_review') {
+      return Response.json({ status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 4, rating: 'Easy', state: null });
+    }
+    return Response.json({ status: 'saved', rating: 'Easy', revision: 1 });
+  });
+  assert.equal(response.status, 200);
+  assert.equal(bodies.examki_prepare_review.p_easy, true);
+  assert.equal(bodies.examki_commit_review.p_easy, true);
+  const due = Date.parse(bodies.examki_commit_review.p_state.due) - Date.parse(reviewedAt);
+  assert.ok(due > 30 * 86_400_000, `an Easy first review is scheduled weeks ahead (${due / 86_400_000} days)`);
+});
+
+test('Easy without full unaided marks, or a non-boolean easy, is refused before any database call', async () => {
+  for (const overrides of [
+    { marks: 4, unaided: false, easy: true },
+    { marks: 4, easy: 'yes' },
+    { marks: 4, easy: 1 },
+  ]) {
+    const calls = [];
+    const response = await handleExamkiReview(request(overrides), name => env[name], async url => {
+      calls.push(new URL(url).pathname.split('/').at(-1));
+      return Response.json({});
+    });
+    assert.equal(response.status, 400, JSON.stringify(overrides));
+    assert.deepEqual(calls, [], 'no network call for an invalid review');
+  }
+});
+
+test('a rating that differs from the database rating is not saved', async () => {
+  const calls = [];
+  const response = await handleExamkiReview(request({ marks: 4, easy: true }), name => env[name], async (url) => {
+    const route = new URL(url).pathname.split('/').at(-1);
+    calls.push(route);
+    if (route === 'user') return Response.json({ id: account });
+    return Response.json({ status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 4, rating: 'Good', state: null });
+  });
+  assert.equal(response.status, 503);
+  assert.deepEqual(calls, ['user', 'examki_prepare_review'], 'nothing was committed');
 });
 
 test('a previous result is returned without scheduling or committing again', async () => {

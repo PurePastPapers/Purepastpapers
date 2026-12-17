@@ -1,0 +1,4220 @@
+{
+  "baseline": "2261aef5153f4a1741d1eac4a62526f9ad67f8d1",
+  "scope": "Automated text-box intersections only. A flagged margin or insert needs visual verification. No review credit.",
+  "counts": {
+    "outside": {
+      "ids": 549,
+      "question_paperRegions": 610,
+      "question_paperFlags": 288,
+      "insertRegions": 125,
+      "insertFlags": 43,
+      "distinctFlagged": 259
+    },
+    "sampled": {
+      "ids": 56,
+      "question_paperRegions": 59,
+      "question_paperFlags": 32,
+      "insertRegions": 11,
+      "insertFlags": 5,
+      "distinctFlagged": 29
+    }
+  },
+  "sources": {
+    "AQA_7036_2020_NOVEMBER_01": {
+      "questionPaper": "05018ce0d48db510d210aeffc58bc20abeb326de2b440d8f1b698c29f01c3e7e"
+    },
+    "AQA_7036_2020_NOVEMBER_02": {
+      "questionPaper": "83a872d1ee3d931362ce48466a5e449873f5cb777960162f19fe650e8cb143b6"
+    },
+    "AQA_7036_2022_JUNE_01": {
+      "questionPaper": "1b1925933517000a803de4ca02028dcfb52c0ca41c41467ef86f991ef6ac8a3a"
+    },
+    "AQA_7036_2022_JUNE_02": {
+      "questionPaper": "c758fc878d9a4d4705810abeb0c7b7858f7daf6d5fd5a86ae2603fdc336a8288"
+    },
+    "AQA_7036_2023_JUNE_01": {
+      "questionPaper": "6e051b55ccbaa2aab14147ba368da16d38f5cb2cf28e7dc27a9e966f24641626"
+    },
+    "AQA_7036_2023_JUNE_02": {
+      "questionPaper": "cbf36a2064fb1521febc0c2a74e909660ca5642db7c7129617eaf2f08eede5ca"
+    },
+    "AQA_7036_2024_JUNE_01": {
+      "questionPaper": "4f6b42f416159531c088e018673616b6d881e7ee861e10a0bd44d94edb9b9fe2"
+    },
+    "AQA_7036_2024_JUNE_02": {
+      "questionPaper": "6d0054d907c3633b6456239340c8186d0f5ae474d0e888659c1d7591a79d0683"
+    },
+    "AQA_7036_2025_JUNE_01": {
+      "questionPaper": "8b3f2f3e7da7a7f34b5880aa4aa223039f3064a8c886aee58854f89129a1c9cf"
+    },
+    "AQA_7036_2025_JUNE_02": {
+      "questionPaper": "8a54d630241be10556b260354102e17b696e70fa9d36650518862016e1d39bb6"
+    },
+    "AQA_7036_SAMPLE_01": {
+      "questionPaper": "818159db54dad2a65c0923ca8defde6845c386a2016f2d2677776d1daaadfa15"
+    },
+    "AQA_7036_SAMPLE_02": {
+      "questionPaper": "1fe41b8a106716836f66739bd5b303f6e50c10a022c72e63b6461a132c146ca8"
+    },
+    "AQA_7037_2020_NOVEMBER_01": {
+      "questionPaper": "ab85b150114b85b6d8a7f3835f0a9a936fe93cd4e36395c5dcee935b3e3d8171",
+      "insert": "d8d96a2bb3851ca5cd3b994c4b91f1821bfc26abceabd4d60da6e710149b5798"
+    },
+    "AQA_7037_2020_NOVEMBER_02": {
+      "questionPaper": "fcc572cda924af8c3587e1572dcf318a981f9d05f67ac3e68ed81f03d0241b25",
+      "insert": "0d26e8f1ef52bf56c8bbcf64c05a51a509ae0d1fcf6ed1c38fd1734c14933a0c"
+    },
+    "AQA_7037_2021_NOVEMBER_01": {
+      "questionPaper": "b14ef1a2df7ae366d506a6ca007de344bfb9377b6701c89488807a61aeffcf0b",
+      "insert": "c066f21a7809164a14dbd8c3611f8a65297ce1f304657d8c51607790946b146d"
+    },
+    "AQA_7037_2021_NOVEMBER_02": {
+      "questionPaper": "36e5694d1a21309b4ab3e5032dd9efb18c049a2abc7981bd108c3f43a46c3641",
+      "insert": "36891912fab8c7d55e854c3f42ec9f99a39e261ec75a43765c2d6d16358964a7"
+    },
+    "AQA_7037_2022_JUNE_01": {
+      "questionPaper": "325249340125dbaf24d06cf13cf307ab719c19440d48e979a56dd8e37ebb08c2",
+      "insert": "ba9fd97197d16ca8cd09ae96a1305187a1e7ffe117fdfc7cede7586bd1d11c9c"
+    },
+    "AQA_7037_2022_JUNE_02": {
+      "questionPaper": "f6baaef415294768125052e2abd1dcd95f04e72313c74ca64a94a8584d1b416b",
+      "insert": "fa86b21ac424696da69e5298da1ae17292e8cf7ef9b7b680c4280b6105f703d2"
+    },
+    "AQA_7037_2023_JUNE_01": {
+      "questionPaper": "9edec053734022a4f0bd29888c67a02d0387df92fa410c063992ce24c30a1eb8",
+      "insert": "9a3ec204c94f1c25671618ff90e0e7e0d64fa6d1a302c617efeebb3367188415"
+    },
+    "AQA_7037_2023_JUNE_02": {
+      "questionPaper": "e339f43952b65e297cf4c516a459ef8b63282c706248e631b5476d4e8022ff2a",
+      "insert": "a89cf0ac725582c17495b9b90676e5179a4a298eb8112c4960db725fd8f52ea6"
+    },
+    "AQA_7037_2024_JUNE_01": {
+      "questionPaper": "e1d89f36c6f5e7eea47478148fe356f702bd44abb8d65b56f037823362c6ee92",
+      "insert": "fb418083c40eacc18e0495cb5b4faf316f0ae53ab119dba9a46df20ec0ab748e"
+    },
+    "AQA_7037_2024_JUNE_02": {
+      "questionPaper": "df7a49627017fed5e6dc22b71911e3181c9078b552e717865f90e2cd3a12c579",
+      "insert": "8bff297078b883358aed5b6d08f8630ea565fffad8f3e9701133b9c4814fbfba"
+    },
+    "AQA_7037_2025_JUNE_01": {
+      "questionPaper": "b066bd43b9998c8c9cb2b4c0fe903920b0435d0e5d7b44a7a508498a328fcac1",
+      "insert": "5409a19bc2a65b77603c25648c95e773172b9b990b091e91202482851b6efdb7"
+    },
+    "AQA_7037_2025_JUNE_02": {
+      "questionPaper": "366b5db2175f61f7949f288411b35c0ad7a186ab8dab9d0c96ba8a7f2f808927",
+      "insert": "80d30888aa66e580d559a04349611020f2c0ffe7c28c05ff7b27c84645955277"
+    },
+    "AQA_7037_SAMPLE_01": {
+      "questionPaper": "a2de10616274f2a926fcae40f909c14933204d7df92692a030cabc2d27cf582c"
+    },
+    "AQA_7037_SAMPLE_02": {
+      "questionPaper": "5d907beb9261a3a47d4a6130ed37ff715d1792670f4cccb2b482605ddf410498"
+    }
+  },
+  "flags": [
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q01_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q02_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q03_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q03_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q03_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q04_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q04_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 29,
+      "asset": "Q04_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 33,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q05_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 36,
+      "asset": "Q05_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_01_Q05_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q05_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q01_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q01_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q01_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q01_P05",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q01_P06",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 7,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 14,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 15,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q04_P03",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2020_NOVEMBER_02_Q04_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q02_P05",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q02_P06",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q03_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q03_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q03_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 27,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q04_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q04_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 29,
+      "asset": "Q04_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 33,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 34,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 35,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q05_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 36,
+      "asset": "Q05_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_01_Q05_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q05_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q01_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q01_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 7,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 14,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 15,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2022_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 22,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q01_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q01_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q01_P06",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q02_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q03_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q03_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q03_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q04_P03",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q04_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q04_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 27,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q04_P05",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q04_P06",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 29,
+      "asset": "Q04_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 33,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 34,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 35,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q05_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 36,
+      "asset": "Q05_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_01_Q05_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q05_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q01_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 8,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 14,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 15,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 22,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 27,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2023_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q01_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q02_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P06.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q03_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q03_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q03_P06.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q04_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 32,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_01_Q05_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 34,
+      "asset": "Q05_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q01_P01",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 2,
+      "asset": "Q01_P01.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q01_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P05.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q01_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 7,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2024_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q01_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q01_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 7,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 14,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q02_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 15,
+      "asset": "Q02_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q03_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q03_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q03_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q03_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 29,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q04_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 31,
+      "asset": "Q04_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 35,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 36,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_01_Q05_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 39,
+      "asset": "Q05_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q01_P06",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 7,
+      "asset": "Q01_P06.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q02_P05",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P05.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_2025_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7036_SAMPLE_01_Q05_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 34,
+      "asset": "Q05_P04.webp",
+      "words": [
+        "the"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 9,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q03_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG5.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 30,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q05_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG9b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 31,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q05_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG10c.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q06_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q06_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q06_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 13,
+      "asset": "INS_FIG11b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_01_Q06_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 38,
+      "asset": "Q06_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q01_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG2b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 7,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q02_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG3b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 14,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q03_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG6.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q04_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG7b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 32,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2020_NOVEMBER_02_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 33,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q02_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 9,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q02_P03",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q02_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q03_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q03_P02",
+      "scope": "sampled",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG5.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q03_P03",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q03_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q06_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q06_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_01_Q06_P02",
+      "scope": "sampled",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG11.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q02_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG3b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q02_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG4b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q03_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG6b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q04_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG7c.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2021_NOVEMBER_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q01_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG2.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 9,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 15,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG5b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 22,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q06_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 35,
+      "asset": "Q06_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_01_Q06_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 36,
+      "asset": "Q06_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG1b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q02_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG4.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 7,
+      "asset": "INS_FIG5b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2022_JUNE_02_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 31,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q01_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG2.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q02_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG4c.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 19,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 20,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 7,
+      "asset": "INS_FIG6c.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 21,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 27,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q04_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG8b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 29,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 33,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 34,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q05_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG10.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q06_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 40,
+      "asset": "Q06_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_01_Q06_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 41,
+      "asset": "Q06_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q01_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q01_P02",
+      "scope": "sampled",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG1b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q01_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q02_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q02_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q02_P04",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 13,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q03_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q03_P03",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q03_P03",
+      "scope": "sampled",
+      "source": "insert",
+      "page": 7,
+      "asset": "INS_FIG6b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 25,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q05_P02",
+      "scope": "sampled",
+      "source": "question_paper",
+      "page": 33,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q05_P02",
+      "scope": "sampled",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG9b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2023_JUNE_02_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 34,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q01_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG2.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG3a.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG3b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 7,
+      "asset": "INS_FIG5b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 22,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q04_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG7b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q05_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG9.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 29,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q06_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 36,
+      "asset": "Q06_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q06_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 13,
+      "asset": "INS_FIG11.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_01_Q06_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q06_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG1b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q02_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG3b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q02_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 7,
+      "asset": "INS_FIG4b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q03_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG5c.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG7.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2024_JUNE_02_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 31,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q01_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG1.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 10,
+      "asset": "Q02_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q02_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG3.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 16,
+      "asset": "Q03_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q03_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 7,
+      "asset": "INS_FIG5.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q03_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 17,
+      "asset": "Q03_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q03_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 18,
+      "asset": "Q03_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 22,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q04_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 9,
+      "asset": "INS_FIG7.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q04_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 24,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 28,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q05_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG9.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 29,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q06_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 36,
+      "asset": "Q06_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q06_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 13,
+      "asset": "INS_FIG11.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_01_Q06_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 37,
+      "asset": "Q06_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 3,
+      "asset": "Q01_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q01_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 3,
+      "asset": "INS_FIG1b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 4,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q01_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 5,
+      "asset": "Q01_P03.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q01_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 6,
+      "asset": "Q01_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q02_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 11,
+      "asset": "Q02_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q02_P03",
+      "scope": "outside",
+      "source": "insert",
+      "page": 5,
+      "asset": "INS_FIG4b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q02_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 12,
+      "asset": "Q02_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 23,
+      "asset": "Q04_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q04_P02",
+      "scope": "outside",
+      "source": "insert",
+      "page": 11,
+      "asset": "INS_FIG7b.webp",
+      "words": [
+        "turn",
+        "over"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q04_P04",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 26,
+      "asset": "Q04_P04.webp",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q05_P02",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 31,
+      "asset": "Q05_P02.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    },
+    {
+      "question_id": "AQA_7037_2025_JUNE_02_Q05_P03",
+      "scope": "outside",
+      "source": "question_paper",
+      "page": 32,
+      "asset": "Q05_P03.webp",
+      "words": [
+        "outside",
+        "the",
+        "box"
+      ]
+    }
+  ]
+}

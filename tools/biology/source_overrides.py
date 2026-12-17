@@ -1,8 +1,7 @@
 """Checksum-bound positioning fixes for specific Biology source PDFs.
 
-An override only supplies the position of a printed label or tariff that the
-automatic OCR missed on an image-only page. It never adds or changes question
-wording: published questions remain the original source pixels. Each entry is
+Overrides supply the positions of missed printed labels, tariffs and rubric
+tables. Published questions retain the original source pixels. Each entry is
 bound to the source SHA256, so a revised PDF stops matching and is re-reviewed.
 """
 
@@ -83,3 +82,36 @@ def display_regions_for(question_sha256, scheme_sha256, question_number, units, 
             'scheme': [region(scheme, scheme_size, 0.017821, 0.982179)],
         })
     return results
+
+
+# 8BN0/02 June 2019. 6(a) needs the header above its award rows. On p.22
+# the parser treated the unnumbered bullets for 8(b)(i) as a return to 8(a).
+# Use the two printed table boundaries, including both headers and mark caps.
+STUDY_SCHEME = '08b04c2e357a48d4cc9145017300b406dfb463e4c43cd888774813bb0661e5f1'
+STUDY_TABLES = {
+    ('6', '(a)'): (3, 16, 0.095, 0.441757),
+    ('8', '(a)'): (3, 22, 0.117, 0.458081),
+    ('8', '(b)(i)'): (2, 22, 0.463, 0.783),
+}
+
+
+# 9BN0/03 June 2018, Q7. The last three parts are separate, headed tables
+# on pp. 26–27. The adjoining 7(i) row ends above the selected 7(j) table.
+ARTICLE_SCHEME = '5ccf304c3eafb4afcbb8b73b1b946540f5f4199d64999ccddd9c96994e6336e9'
+ARTICLE_TABLES = {
+    ('7', '(j)'): (2, 26, 0.41146, 0.702002),
+    ('7', '(k)'): (3, 27, 0.097407, 0.569327),
+    ('7', '(l)'): (1, 27, 0.592839, 0.70704),
+}
+
+
+def reviewed_scheme_table(scheme_sha256, unit):
+    """Use only a complete reviewed table for this exact edition and tariff."""
+    tables = {STUDY_SCHEME: STUDY_TABLES, ARTICLE_SCHEME: ARTICLE_TABLES}
+    table = tables.get(scheme_sha256, {}).get((str(unit['question_number']), unit.get('part_label')))
+    if not table:
+        return None
+    marks, page, top, bottom = table
+    if unit['marks'] != marks or unit['provenance']['original_parts'] != [unit['part_label']]:
+        raise ValueError(f"Check the scheme scope and marks for {unit['question_id']}")
+    return [{'page': page, 'bbox': [0.017821, top, 0.982179, bottom]}]

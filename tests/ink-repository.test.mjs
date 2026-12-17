@@ -255,7 +255,7 @@ test('only the active Pencil pointer can finish a stroke', browserOptions, async
       return {
         beforePenUp, changes, value, belowCanvas, touchAction: getComputedStyle(host.querySelector('.ink-editor__canvas')).touchAction,
         ratio: bounds.width / bounds.height, expandedHeightFactor: expanded.height / bounds.height,
-        expandedValue: editor.getValue(), canvasCount: host.querySelectorAll('canvas').length, legacyValue,
+        expandedValue: editor.getValue(), canvasCount: host.querySelectorAll('canvas:not(.ink-editor__live)').length, legacyValue,
       };
     });
     assert.equal(result.beforePenUp, 0);

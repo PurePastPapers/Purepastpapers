@@ -5,7 +5,7 @@ import { displayedPartLabel } from './test-snapshot.js?v=20261211-pdflines';
 import { decodePdfImage } from './test-pdf-render.js?v=20261211-pdflines';
 
 const PARAGRAPH_TAGS = new Set(['P', 'DIV', 'LI', 'TR', 'CAPTION', 'FIGCAPTION', 'BLOCKQUOTE', 'H3', 'H4', 'H5']);
-const SOURCE_LABELS = {real_past_paper: 'Official past paper', ai_past_paper: 'AI past paper', ai_spec_question: 'AI specification question', predicted_paper: 'AI predicted paper'};
+const SOURCE_LABELS = {real_past_paper: 'Official past paper', ai_past_paper: 'AI practice paper (AI-written, not an official paper)', ai_spec_question: 'AI specification question', predicted_paper: 'AI predicted paper'};
 
 /** Resolve immutable snapshot references into the renderer's selectable content blocks. */
 export async function prepareTestPdf(snapshot, questions, {kind = 'question', signal, onProgress, compact = false} = {}) {

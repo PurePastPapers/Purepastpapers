@@ -37,15 +37,30 @@ export function validateExamkiRetention(retention) {
   return retention;
 }
 
-export function gradeFromMarks({ marksAwarded, maxMarks, unaided }) {
+/**
+ * Four levels, from marks and two ticks. The database derives the same rating (prepare_review)
+ * and the Edge Function refuses a mismatch, so change all three together. A "pass" is full marks,
+ * or 75% on a question worth 9 marks or more (js/examki/pass.js).
+ *   Good  a pass, unaided
+ *   Easy  a pass, unaided, and the pupil ticked "that felt easy"
+ *   Hard  half the marks or more but not an unaided pass (including a pass with help)
+ *   Again under half the marks
+ * `easy` counts only with an unaided pass; anything else with it ticked is refused.
+ */
+export function gradeFromMarks({ marksAwarded, maxMarks, unaided, easy = false }) {
   if (!Number.isSafeInteger(marksAwarded) || !Number.isSafeInteger(maxMarks)
     || maxMarks <= 0 || marksAwarded < 0 || marksAwarded > maxMarks) {
     throw new RangeError('Enter a valid mark before reviewing an Examki question.');
   }
-  // FSRS treats Hard as a pass. Anything below the pass mark is Again. The pass mark is full
-  // marks, or 75% on a question worth 9 marks or more (js/examki/pass.js).
-  return passesMarks(marksAwarded, maxMarks) && unaided === true ? Rating.Good : Rating.Again;
+  const unaidedPass = passesMarks(marksAwarded, maxMarks) && unaided === true;
+  if (easy === true && !unaidedPass) throw new RangeError('Easy needs a pass without help.');
+  if (unaidedPass) return easy === true ? Rating.Easy : Rating.Good;
+  return marksAwarded * 2 >= maxMarks ? Rating.Hard : Rating.Again;
 }
+
+/** A pass without help: Good or Easy. Hard and Again are both "not there yet". */
+export const earnedFullMarks = (rating) => rating === 'Good' || rating === 'Easy';
+export const missedRating = (rating) => rating === 'Again' || rating === 'Hard';
 
 // No minute-long steps. A retry a minute after reading the mark scheme only tests memory of the
 // scheme, and a run of new misses becomes a pile of "answer it again now" loops. (Examki used
@@ -53,8 +68,8 @@ export function gradeFromMarks({ marksAwarded, maxMarks, unaided }) {
 // PR 517 it also had none. js/examki/memory.js replays all three eras.)
 export const LEARNING_STEPS = Object.freeze([]);
 export const RELEARNING_STEPS = Object.freeze([]);
-// Without steps FSRS can send a lapsed established card out for a week or more. A miss always
-// comes back within a day, so it is never left to fade after being got wrong.
+// Without steps FSRS can send a lapsed established card out for a week or more. A review that is
+// not there yet (Again or Hard) always comes back within a day, so it is never left to fade.
 export const MISS_RETRY_DAYS = 1;
 
 function restoreCard(state, reviewedAt) {
@@ -69,9 +84,9 @@ function restoreCard(state, reviewedAt) {
 
 /** Applies a single graded review. Use the trusted persisted preferences and review time. */
 export function rateExamkiCard({
-  state, marksAwarded, maxMarks, unaided, reviewedAt, retention = DEFAULT_RETENTION, exams = [],
+  state, marksAwarded, maxMarks, unaided, easy = false, reviewedAt, retention = DEFAULT_RETENTION, exams = [],
 }) {
-  const grade = gradeFromMarks({ marksAwarded, maxMarks, unaided });
+  const grade = gradeFromMarks({ marksAwarded, maxMarks, unaided, easy });
   const review = timestamp(reviewedAt);
   const scheduler = fsrs(generatorParameters({
     request_retention: validateExamkiRetention(retention) / 100,
@@ -81,9 +96,9 @@ export function rateExamkiCard({
     relearning_steps: [...RELEARNING_STEPS],
   }));
   const { card } = scheduler.next(restoreCard(state, review), review, grade);
-  // A miss comes back within a day, and exam dates pull a due time in (js/examki/exam.js). Both
+  // An Again or Hard comes back within a day, and exam dates pull a due time in (js/examki/exam.js). Both
   // only ever shorten a due time. Memory state is untouched.
-  const missDue = grade === Rating.Again
+  const missDue = grade === Rating.Again || grade === Rating.Hard
     ? new Date(Math.min(card.due.getTime(), review.getTime() + MISS_RETRY_DAYS * DAY_MS)) : card.due;
   const due = shapeDueForExam({ due: missDue, reviewedAt: review, exams });
   const shaped = due.getTime() !== card.due.getTime();

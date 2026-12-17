@@ -153,7 +153,7 @@ const records: readonly Evidence[] = [
       questionAsset: 'assets/biology/EDX_9BN0_2025_JUNE_01/Q01_U01.webp',
       schemeAsset: 'assets/biology/EDX_9BN0_2025_JUNE_01/Q01_U01_scheme.webp',
       questionAssetSha256: '89331e352d56ef7d90c2e001c7e8e927754ef21a9cde3d18f61f9013938fe063',
-      schemeAssetSha256: '1c5606c589cb7e5823be5ecee73fbc0931b675a3e204b16ce91ce304db56987e',
+      schemeAssetSha256: '29d20e11fe910572e5cf1594d1429b3ca23540f7ce5e17c0d866995aba16b240',
       schemeScope: 'part',
       schemeCheck: 'verified',
     },

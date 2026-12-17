@@ -93,6 +93,7 @@ function loadBundle(key, cache) {
 async function resolve(path) {
   if (urls.has(path)) return urls.get(path);
   const asset = await resolveAsset(path);
+  if (urls.has(path)) return urls.get(path);
   const url = URL.createObjectURL(new Blob([asset.data], {type: asset.mimeType}));
   urls.set(path, url);
   return url;
@@ -175,27 +176,37 @@ export function observeSourceImages(root = document) {
     }
   }, { rootMargin: '600px 0px' });
 
-  function hydrate() {
-    for (const card of waiting) {
-      if (root.contains(card)) continue;
-      viewport.unobserve(card);
-      waiting.delete(card);
-    }
-    for (const image of root.querySelectorAll(selector)) {
-      if (image.closest('details:not([open])')) continue;
-      const card = image.closest(cardSelector);
-      if (!viewport || !card || visited.has(card)) loadImage(image);
-      else if (!waiting.has(card)) {
-        waiting.add(card);
-        viewport.observe(card);
-      }
+  function queueImage(image) {
+    if (image.closest('details:not([open])')) return;
+    const card = image.closest(cardSelector);
+    if (!viewport || !card || visited.has(card)) loadImage(image);
+    else if (!waiting.has(card)) {
+      waiting.add(card);
+      viewport.observe(card);
     }
   }
-  const onToggle = event => { if (event.target.open) hydrate(); };
-  const observer = new MutationObserver(hydrate);
+
+  function hydrate(scope) {
+    if (scope.matches?.(selector)) queueImage(scope);
+    for (const image of scope.querySelectorAll?.(selector) || []) queueImage(image);
+  }
+
+  const onToggle = event => { if (event.target.open) hydrate(event.target); };
+  const observer = new MutationObserver(records => {
+    if (records.some(record => record.removedNodes.length)) {
+      for (const card of waiting) {
+        if (root.contains(card)) continue;
+        viewport.unobserve(card);
+        waiting.delete(card);
+      }
+    }
+    for (const record of records) for (const node of record.addedNodes) {
+      if (root.contains(node)) hydrate(node);
+    }
+  });
   observer.observe(root, { childList: true, subtree: true });
   root.addEventListener('toggle', onToggle, true);
-  hydrate();
+  hydrate(root);
   return () => {
     observer.disconnect();
     viewport?.disconnect();

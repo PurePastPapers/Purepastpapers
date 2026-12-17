@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { aiMarkingCandidate } from '../js/data/ai-marking.js';
 import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
 import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
-import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
+import { loadOfficialImages } from '../supabase/functions/ai-marking/official.ts';
+import { isLongEssay, validateMark } from '../supabase/functions/ai-marking/openai.ts';
 import { answerImage, cacheCrypto } from '../supabase/functions/ai-marking/security.ts';
 import { batteryChargeQuestionId, batteryEnergyQuestionId, motorResistanceQuestionId } from '../js/data/ai-marking-follow-through.js';
 
@@ -27,6 +28,30 @@ const jpeg = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw
 const image = { dataUrl: 'data:image/jpeg;base64,' + jpeg, width: 16, height: 16 };
 const point = (id, awarded, support = '', feedback = 'Practice feedback.') => ({ id, awarded, support, feedback });
 const mark = (...points) => ({ status: 'marked', points });
+
+test('distinct official bundles load together and repeated references keep the same order', async () => {
+  const a = 'https://public.example.test/prompt';
+  const b = 'https://public.example.test/scheme';
+  const started = [];
+  let active = 0;
+  let peak = 0;
+  const fetcher = async url => {
+    started.push(url);
+    peak = Math.max(peak, ++active);
+    await new Promise(resolve => setTimeout(resolve, 10));
+    active--;
+    return Response.json({ assets: { crop: { base64: 'UklGRg==' } } });
+  };
+  const question = { references: [
+    { role: 'prompt', name: 'crop', bundleUrl: a },
+    { role: 'scheme', name: 'crop', bundleUrl: b },
+    { role: 'context', name: 'crop', bundleUrl: a },
+  ] };
+  const images = await loadOfficialImages(question, fetcher);
+  assert.equal(peak, 2);
+  assert.deepEqual(started, [a, b]);
+  assert.deepEqual(images.map(image => image.role), ['prompt', 'scheme', 'context']);
+});
 
 function mockedEdge(options = {}) {
   const calls = [];
@@ -712,4 +737,13 @@ test('an explicit retry bypasses a legacy cached abstention while preserving a c
   assert.deepEqual([result.status, result.marks], ['marked', 0]);
   assert.deepEqual(await mock.send(input), result);
   assert.equal(mock.calls.filter(call => call.endpoint === 'responses').length, 1);
+});
+
+test('high-effort humanities answers get the larger output budget so reasoning cannot use it all up', () => {
+  const official = (maxMarks, humanitiesRubric) => ({ questionId: 'Q', maxMarks, references: [], ...(humanitiesRubric ? { humanitiesRubric } : {}) });
+  assert.equal(isLongEssay(official(9, 'levels')), true);
+  assert.equal(isLongEssay(official(8, 'scheme')), true);
+  assert.equal(isLongEssay(official(25, 'levels')), true);
+  assert.equal(isLongEssay(official(4, 'scheme')), false);
+  assert.equal(isLongEssay(official(9)), false);
 });

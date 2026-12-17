@@ -13,7 +13,7 @@ import { latestByQuestion, totals } from '../../engine/analytics.js';
 import { specPointScores } from '../../engine/study-summary.js';
 import { links } from '../../core/links.js';
 import { coverStyle, subjectLine, specLine } from './terminal-book.js';
-import { PARTNER_SCHOOLS } from './teacher-apply.js';
+import { PARTNER_SCHOOLS, loadPartnerSchools } from './teacher-apply.js';
 import { getClient } from '../../data/adapters/supabase-adapter.js';
 
 const PERSONALISED = ['topic', 'mistakes'];
@@ -69,6 +69,7 @@ function shelf(perClass, incomplete) {
 
 async function showSchoolCard() {
   const email = String(api.currentUser()?.email || '').toLowerCase();
+  await loadPartnerSchools();
   if (PARTNER_SCHOOLS.some(s => email.endsWith('@' + s.domain))) return false;
   return !(await Promise.resolve(api.isSiteOwner?.() ?? false).catch(() => false));
 }
@@ -85,8 +86,12 @@ function schoolCard() {
         <label class="field"><span class="field__label">Town <span class="muted">(optional)</span></span>
           <input class="input" type="text" name="town" maxlength="80" placeholder="e.g. Reading" /></label>
       </div>
-      <label class="field"><span class="field__label">A teacher we could contact <span class="muted">(optional)</span></span>
-        <input class="input" type="text" name="teacher" maxlength="160" placeholder="e.g. Ms Green, Head of Psychology" /></label>
+      <div class="site-feedback__who">
+        <label class="field"><span class="field__label">A teacher we could contact <span class="muted">(optional)</span></span>
+          <input class="input" type="text" name="teacher" maxlength="160" placeholder="e.g. Ms Green, Head of Psychology" /></label>
+        <label class="field"><span class="field__label">Teacher’s email <span class="muted">(optional)</span></span>
+          <input class="input" type="email" name="teacher_email" maxlength="254" inputmode="email" autocomplete="off" placeholder="e.g. j.green@riverside.sch.uk" /></label>
+      </div>
       <div class="site-feedback__actions">
         <button type="submit" class="btn btn--primary">Send</button>
         <p class="site-feedback__status small" role="status" aria-live="polite" data-status></p>
@@ -103,6 +108,13 @@ function wireSchoolCard(root) {
     const say = (text, type = '') => { status.textContent = text; status.className = `site-feedback__status small ${type ? `is-${type}` : ''}`; };
     const school = form.school.value.trim();
     if (school.length < 3) { form.school.focus(); return say('Type your school’s name first.', 'error'); }
+    const teacherEmail = form.teacher_email.value.trim();
+    form.teacher_email.removeAttribute('aria-invalid');
+    if (teacherEmail && (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(teacherEmail) || teacherEmail.length > 254)) {
+      form.teacher_email.setAttribute('aria-invalid', 'true');
+      form.teacher_email.focus();
+      return say('Check the teacher’s email address, or leave it blank.', 'error');
+    }
     if (button.disabled) return;
     button.disabled = true;
     say('Sending…');
@@ -113,7 +125,7 @@ function wireSchoolCard(root) {
       // Stored with the site feedback (page "school-contact"), so the existing email alerts pick it up.
       const { error } = await client.rpc('submit_site_feedback', {
         p_kind: 'other',
-        p_message: `Please get in touch with my school: ${school}${town ? ` (${town})` : ''}.${teacher ? ` Teacher to contact: ${teacher}.` : ''}`,
+        p_message: `Please get in touch with my school: ${school}${town ? ` (${town})` : ''}.${teacher ? ` Teacher to contact: ${teacher}.` : ''}${teacherEmail ? ` Teacher’s email: ${teacherEmail}.` : ''}`,
         p_email: user?.email || '',
         p_page: 'school-contact',
         p_name: user?.display_name || '',

@@ -3,6 +3,7 @@
 // /teacher/set-homework, which skips "What should they do?" and asks only which class
 // and the Who and when details. Pupils never see these buttons.
 import * as api from '../data/api.js';
+import { teacherMode } from './view-mode.js?v=teacher-view-1';
 
 const KEY = 'ppp.homework-draft';
 
@@ -19,11 +20,24 @@ export function isStaffAccount() {
 
 /**
  * Homework action visibility on learner pages. Teachers get Set as homework in place of
- * starting, and administrators get both, unless the account hides Teacher Terminal entry points.
+ * starting, unless the account hides Teacher Terminal entry points. Administrators see
+ * whichever version they chose with the view switch (view-mode.js): Teacher view gets the
+ * teacher's buttons, Student view a pupil's. ('admin', both buttons at once, is no longer
+ * returned; the switch replaced it.)
  */
 export async function homeworkRole() {
   if (api.currentUser()?.hide_teacher_terminal || !isStaffAccount()) return 'none';
-  try { return (await api.isSiteOwner()) ? 'admin' : 'teacher'; } catch { return 'teacher'; }
+  return teacherMode() ? 'teacher' : 'none';
+}
+
+/**
+ * Teacher version only (view-mode.js): the subjects the teacher teaches (Account > Subjects I
+ * teach), which Past papers and Build a test list in place of a pupil's own subjects.
+ * null outside the teacher version, so pupil pages are unchanged.
+ */
+export async function taughtSubjects() {
+  if (!teacherMode()) return null;
+  try { return (await api.teacherMySubjects())?.subjects || []; } catch { return []; }
 }
 
 /**

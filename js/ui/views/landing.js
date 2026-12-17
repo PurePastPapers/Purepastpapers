@@ -11,6 +11,7 @@ import { openWelcome } from '../welcome.js';
 import { demoForVisit } from '../demo-subjects.js';
 import { links } from '../../core/links.js';
 import { boardWaitlist, wireBoardWaitlist } from '../board-waitlist.js';
+import { schoolEnquiryButton, wireSchoolEnquiry } from '../school-enquiry.js';
 
 /** The four phases, used on the Account and coming-soon pages. */
 export function roadmap() {
@@ -18,7 +19,7 @@ export function roadmap() {
     ${PHASES.map(
       (phase) => html`<li class="phase ${phase.status === 'live' ? 'phase--live' : ''}">
         <span class="phase__num" aria-hidden="true">${phase.id}</span>
-        <div><p class="row row--tight"><strong>${phase.title}</strong>${phase.status === 'live' ? liveBadge() : phase.status === 'pilot' ? html`<span class="badge badge--live">School pilot</span>` : html`<span class="badge badge--soon">Coming soon</span>`}</p><p class="muted">${phase.summary}</p></div>
+        <div><p class="row row--tight"><strong>${phase.title}</strong>${phase.status === 'live' ? liveBadge() : phase.status === 'pilot' ? html`<span class="badge badge--live">School pilot</span>` : phase.status === 'partial' ? html`<span class="badge badge--live">Partly live</span>` : html`<span class="badge badge--soon">Coming soon</span>`}</p><p class="muted">${phase.summary}</p></div>
       </li>`,
     )}
   </ol>`;
@@ -216,6 +217,13 @@ export function mount(element, context) {
       ${!FEATURES.aiQuestionPool?.enabled && !FEATURES.predictedPapers?.enabled ? html`<p class="lp-free">Also coming soon · AI practice questions and predicted papers, kept separate from official papers.</p>` : ''}
     </section>
     <div class="lp-section">${boardWaitlist({ source: 'home' })}</div>
+    <section class="lp-section" id="schools" aria-labelledby="schools-title">
+      <div class="lp-row">
+        <div><h2 id="schools-title">For schools</h2>
+        <p>We work with partner schools on homework from real past papers, with results by class and spec point. Ask us for details or to set your school up.</p></div>
+        ${schoolEnquiryButton({ label: 'Get in touch', className: 'btn btn--primary btn--lg' })}
+      </div>
+    </section>
     <section class="lp-section lp-close" aria-labelledby="close-title">
       <h2 id="close-title">Ready for a question?</h2>
       <div class="lp-actions">${browse()}<a class="btn btn--lg" href="${links.signup()}">Create a free account</a></div>
@@ -226,7 +234,8 @@ export function mount(element, context) {
     if (element.isConnected) { section.scrollIntoView({ block: 'start' }); focusSection(section); }
   });
   const stopWaitlist = wireBoardWaitlist(element);
+  const stopEnquiry = wireSchoolEnquiry(element);
   element.querySelector('[data-open-welcome]').addEventListener('click', () => openWelcome({ navigate: context.navigate }));
   const stopMotion = paperMotion(element);
-  return () => { stopWaitlist(); stopMotion(); };
+  return () => { stopWaitlist(); stopEnquiry?.(); stopMotion(); };
 }

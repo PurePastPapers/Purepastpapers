@@ -180,19 +180,20 @@ a {
 @media (max-width: 1500px) {
   .topnav__tab--staff .staff-tab__more { display: none; }
 }
-@media (min-width: 1081px) and (max-width: 1280px) {
-  .app:has(.topnav__tab--staff) .topnav__tabs { display: none; }
-  .app:has(.topnav__tab--staff) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
-}
-/* A pupil's Homework tab is wider than the Teacher tab's short label. */
-@media (min-width: 1081px) and (max-width: 1340px) {
-  .app:has(:is([data-homework-tab], [data-classes-tab])) .topnav__tabs { display: none; }
-  .app:has(:is([data-homework-tab], [data-classes-tab])) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
-}
-/* Seven tabs (a teacher who is also in a class as a pupil) fold a little earlier still. */
-@media (min-width: 1081px) and (max-width: 1440px) {
-  .app:has(.topnav__tab--staff):has(:is([data-homework-tab], [data-classes-tab])) .topnav__tabs { display: none; }
-  .app:has(.topnav__tab--staff):has(:is([data-homework-tab], [data-classes-tab])) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+/* Wide screens (over 1080px): js/ui/shell.js (fitTabs) measures the bar and sets
+   data-nav-fit on .app. Tabs stay in the bar at full size when they fit, then at the
+   compact size, then with an administrator's view switch moved into the account menu, and
+   fold into the account menu only when even that does not fit. Below 1081px the media
+   queries further down decide. */
+@media (min-width: 1081px) {
+  .app[data-nav-fit]:not([data-nav-fit='fold']) .topnav__tabs { display: flex; }
+  .app[data-nav-fit]:not([data-nav-fit='fold']) .menu__tabs { display: none; }
+  .app:is([data-nav-fit='compact'], [data-nav-fit='noswitch']) .topnav { gap: 14px; }
+  .app:is([data-nav-fit='compact'], [data-nav-fit='noswitch']) .topnav__tabs { gap: 2px; }
+  .app:is([data-nav-fit='compact'], [data-nav-fit='noswitch']) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app[data-nav-fit='noswitch'] .view-switch--bar { display: none; }
+  .app[data-nav-fit='fold'] .topnav__tabs { display: none; }
+  .app[data-nav-fit='fold'] .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
 }
 .topnav__links {
   display: flex;
@@ -212,6 +213,36 @@ a {
 .topnav__links + .topnav__right {
   margin-left: 0;
 }
+/* Administrators' "View as Student | Teacher" switch (shell.js viewSwitch). In the top bar on
+   wide screens; inside the account menu once the tabs fold into it. */
+.view-switch {
+  flex-wrap: nowrap;
+  align-items: center;
+  flex: none;
+}
+.view-switch__label {
+  padding: 0 6px 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.view-switch .seg__opt {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.view-switch--menu {
+  display: none;
+  margin: 0 0 10px;
+}
+@media (max-width: 1080px) {
+  .view-switch--bar { display: none; }
+  .view-switch--menu { display: flex; }
+}
+.app:is([data-nav-fit='fold'], [data-nav-fit='noswitch']) .view-switch--menu { display: flex; }
 a.tag {
   text-decoration: none;
 }
@@ -1046,6 +1077,30 @@ input[type='radio'] {
   gap: 28px;
   margin-top: 34px;
 }
+/* Balance the six shortcuts on the signed-in Examki Home as space allows. */
+@media (621px <= width < 1200px) {
+  .dash-sections:has(> .dash-section:nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .dash-sections:has(> .dash-section:nth-child(6):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .dash-sections:has(> .dash-section:nth-child(6):last-child) .dash-section {
+    padding: 22px 18px 16px;
+  }
+  .dash-sections:has(> .dash-section:nth-child(6):last-child) .dash-section p {
+    padding: 0 0 30px;
+  }
+  .dash-sections:has(> .dash-section:nth-child(6):last-child) .dash-section__doodle {
+    width: 38px;
+    height: 38px;
+    right: 11px;
+    bottom: 8px;
+  }
+}
 .dash-section {
   min-height: 190px;
   padding: 26px 24px 22px;
@@ -1138,6 +1193,20 @@ input[type='radio'] {
 .resume {
   padding: 18px 20px;
 }
+.section-title > .resume-all {
+  margin-left: auto;
+}
+.resume-all__arrow {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.2s ease;
+}
+.resume-all[aria-expanded='true'] .resume-all__arrow {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .resume-all__arrow { transition: none; }
+}
 @media (max-width: 1100px) {
   .dash-sections {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1158,6 +1227,11 @@ input[type='radio'] {
   .dash-section:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     min-height: 0;
+  }
+}
+@media (max-width: 374px) {
+  .dash-sections:has(> .dash-section:nth-child(6):last-child) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

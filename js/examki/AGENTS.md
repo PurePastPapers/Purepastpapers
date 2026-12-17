@@ -11,9 +11,10 @@ migrations. It is short on purpose; the detail lives in two documents:
 ## What Examki is (one paragraph)
 
 A mistakes-only review queue for an allowlisted pilot. A missed official past-paper question
-becomes one FSRS card (ts-fsrs 5.2.3, FSRS-6 default weights, fuzz off). Reaching the pass mark without help
-is Good (full marks, or 75% on a question worth 9 marks or more); anything else is Again. There are no minute steps: a miss is always due within a day
-(`MISS_RETRY_DAYS`); the longest interval is 180 days (`MAX_INTERVAL_DAYS`). A subject's topic test, mock and exam dates
+becomes one FSRS card (ts-fsrs 5.2.3, FSRS-6 default weights, fuzz off). A pass without help (full
+marks, or 75% on a question worth 9 marks or more) is Good (Easy with the optional tick); half the
+marks or more, or a pass with help, is Hard; less is Again. There are no minute steps: an Again or Hard is always due
+within a day (`MISS_RETRY_DAYS`); the longest interval is 180 days (`MAX_INTERVAL_DAYS`). A subject's topic test, mock and exam dates
 (`js/examki/exam.js`) pull due times in so reviews land before the next one. A daily goal counts questions (5 to 10,
 default 5). The memory charts on Home are feedback only: nothing schedules from them.
 
@@ -48,10 +49,11 @@ default 5). The memory charts on Home are feedback only: nothing schedules from 
 - **Three eras of steps.** None (before PR 517), `1m`/`5m`, then none again. `memory.js` replays
   all three; do not change `LEARNING_STEPS` or `RELEARNING_STEPS` again without adding an era.
 - **The pass rule lives twice.** `passesMarks` in `js/examki/pass.js` (which the Edge Function
-  runs through `scheduler.js`) and `prepare_review` in `20261216120000_examki_big_question_pass.sql`.
+  runs through `scheduler.js`) and `prepare_review` in `20261217120000_examki_grades_dates_big_pass.sql` (the one definition that
+  has the four levels, the exam dates and this rule).
   They must agree or the Edge Function refuses the review. `memory.js` replays the rating the
-  server recorded, never one recomputed from marks, because the rule has changed since the
-  first reviews.
+  server recorded, never one recomputed from marks, because the rating rule has changed since the
+  first reviews (Good or Again, then four levels, then 75% on big questions).
 - **Exam shaping lives twice.** `examTarget` and `shapeDueForExam` in `js/examki/exam.js` and
   `exam_target` and `exam_shaped_due` in `20261214120000_examki_exam_dates.sql` must stay the same
   arithmetic, including the lead windows (14 and 42 days); `supabase/tests/examki_exam_dates.sql`

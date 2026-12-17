@@ -1,0 +1,505 @@
+{
+  "baseline": "2261aef5153f4a1741d1eac4a62526f9ad67f8d1",
+  "scope": "Automated triage only. The two patterns overlap. No review credit.",
+  "counts": {
+    "sampled": {
+      "eligible": 110,
+      "followingUnits": 42,
+      "partSchemes": 72,
+      "multiPageTails": 18,
+      "largeContextOmitted": 2,
+      "sparseSchemeTail": 1
+    },
+    "outside": {
+      "eligible": 1007,
+      "partSchemes": 642,
+      "followingUnits": 414,
+      "largeContextOmitted": 24,
+      "multiPageTails": 198,
+      "sparseSchemeTail": 12
+    }
+  },
+  "flags": [
+    {
+      "question_id": "EDX_8MA0_2018_JUNE_01_Q06_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2018_JUNE_01_Q06_U02",
+      "region": {
+        "page": 12,
+        "bbox": [
+          0.042017,
+          0.045131,
+          0.957983,
+          0.620257
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2018_JUNE_01_Q08_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2018_JUNE_01_Q08_U01",
+      "region": {
+        "page": 18,
+        "bbox": [
+          0.042017,
+          0.045131,
+          0.957983,
+          0.245694
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2018_JUNE_02_Q03_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2018_JUNE_02_Q03_U01",
+      "region": {
+        "page": 6,
+        "bbox": [
+          0.042017,
+          0.045131,
+          0.957983,
+          0.215233
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2018_JUNE_02_Q04_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2018_JUNE_02_Q04_U02",
+      "region": {
+        "page": 10,
+        "bbox": [
+          0.042017,
+          0.298393,
+          0.957983,
+          0.477736
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2018_JUNE_02_Q07_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2018_JUNE_02_Q07_U01",
+      "region": {
+        "page": 18,
+        "bbox": [
+          0.042017,
+          0.045131,
+          0.957983,
+          0.260348
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2018_JUNE_02_Q09_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 21,
+      "lowerHalfDarkFraction": 0.003955
+    },
+    {
+      "question_id": "EDX_8MA0_2019_JUNE_01_Q16_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 33,
+      "lowerHalfDarkFraction": 0.002116
+    },
+    {
+      "question_id": "EDX_8MA0_2019_JUNE_21_Q04_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2019_JUNE_21_Q04_U02",
+      "region": {
+        "page": 8,
+        "bbox": [
+          0.042001,
+          0.203396,
+          0.957999,
+          0.475799
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2020_OCTOBER_21_Q02_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2020_OCTOBER_21_Q02_U02",
+      "region": {
+        "page": 4,
+        "bbox": [
+          0.038345,
+          0.404249,
+          0.961655,
+          0.765324
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2020_OCTOBER_22_Q03_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 11,
+      "lowerHalfDarkFraction": 0.003808
+    },
+    {
+      "question_id": "EDX_8MA0_2022_JUNE_21_Q02_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2022_JUNE_21_Q02_U01",
+      "region": {
+        "page": 4,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.223313
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2023_JUNE_21_Q05_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 11,
+      "lowerHalfDarkFraction": 0.004871
+    },
+    {
+      "question_id": "EDX_8MA0_2023_JUNE_22_Q04_U03",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 10,
+      "lowerHalfDarkFraction": 0.005184
+    },
+    {
+      "question_id": "EDX_8MA0_2024_JUNE_01_Q05_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_2024_JUNE_01_Q05_U01",
+      "region": {
+        "page": 12,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.215252
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_2024_JUNE_21_Q05_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 11,
+      "lowerHalfDarkFraction": 0.003522
+    },
+    {
+      "question_id": "EDX_8MA0_2025_JUNE_01_Q15_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 41,
+      "lowerHalfDarkFraction": 0.003345
+    },
+    {
+      "question_id": "EDX_8MA0_SAMPLE_02_Q04_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_SAMPLE_02_Q04_U01",
+      "region": {
+        "page": 8,
+        "bbox": [
+          0.041997,
+          0.045137,
+          0.958003,
+          0.297842
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_8MA0_SAMPLE_02_Q04_U04",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_8MA0_SAMPLE_02_Q04_U03",
+      "region": {
+        "page": 8,
+        "bbox": [
+          0.041997,
+          0.4738,
+          0.958003,
+          0.874074
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2019_JUNE_01_Q14_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 32,
+      "lowerHalfDarkFraction": 0.003743
+    },
+    {
+      "question_id": "EDX_9MA0_2019_JUNE_02_Q11_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2019_JUNE_02_Q11_U02",
+      "region": {
+        "page": 32,
+        "bbox": [
+          0.042001,
+          0.045131,
+          0.957999,
+          0.358765
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2019_JUNE_31_Q02_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2019_JUNE_31_Q02_U02",
+      "region": {
+        "page": 6,
+        "bbox": [
+          0.041994,
+          0.045135,
+          0.958006,
+          0.39676
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2020_OCTOBER_02_Q07_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2020_OCTOBER_02_Q07_U02",
+      "region": {
+        "page": 16,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.530341
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2020_OCTOBER_02_Q07_U03",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 15,
+      "lowerHalfDarkFraction": 0.00322
+    },
+    {
+      "question_id": "EDX_9MA0_2020_OCTOBER_02_Q12_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2020_OCTOBER_02_Q12_U02",
+      "region": {
+        "page": 34,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.450593
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2022_JUNE_01_Q08_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2022_JUNE_01_Q08_U02",
+      "region": {
+        "page": 16,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.528064
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2022_JUNE_31_Q01_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2022_JUNE_31_Q01_U01",
+      "region": {
+        "page": 2,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.234397
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2022_JUNE_31_Q05_U04",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2022_JUNE_31_Q05_U03",
+      "region": {
+        "page": 12,
+        "bbox": [
+          0.038345,
+          0.504502,
+          0.961655,
+          0.691276
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_01_Q10_U02",
+      "scope": "sampled",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2023_JUNE_01_Q10_U01",
+      "region": {
+        "page": 24,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.239538
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_01_Q15_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2023_JUNE_01_Q15_U02",
+      "region": {
+        "page": 40,
+        "bbox": [
+          0.038345,
+          0.4074,
+          0.961655,
+          0.641844
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_31_Q06_U07",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2023_JUNE_31_Q06_U06",
+      "region": {
+        "page": 16,
+        "bbox": [
+          0.038345,
+          0.387891,
+          0.961655,
+          0.662754
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_31_Q06_U07",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 14,
+      "lowerHalfDarkFraction": 0.003703
+    },
+    {
+      "question_id": "EDX_9MA0_2023_JUNE_32_Q06_U04",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 19,
+      "lowerHalfDarkFraction": 0.003501
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_01_Q14_U03",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2024_JUNE_01_Q14_U02",
+      "region": {
+        "page": 38,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.364495
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q02_U04",
+      "scope": "sampled",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2024_JUNE_31_Q02_U03",
+      "region": {
+        "page": 6,
+        "bbox": [
+          0.038345,
+          0.370171,
+          0.961655,
+          0.729319
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2024_JUNE_31_Q06_U03",
+      "scope": "sampled",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 12,
+      "lowerHalfDarkFraction": 0.004623
+    },
+    {
+      "question_id": "EDX_9MA0_2025_JUNE_02_MODIFIED_Q15_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2025_JUNE_02_MODIFIED_Q15_U01",
+      "region": {
+        "page": 40,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.254876
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2025_JUNE_02_MODIFIED_Q16_U02",
+      "scope": "outside",
+      "pattern": "sparseSchemeTail",
+      "lastPage": 28,
+      "lowerHalfDarkFraction": 0.002833
+    },
+    {
+      "question_id": "EDX_9MA0_2025_JUNE_31_Q03_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2025_JUNE_31_Q03_U01",
+      "region": {
+        "page": 6,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.218813
+        ]
+      }
+    },
+    {
+      "question_id": "EDX_9MA0_2025_JUNE_31_Q05_U02",
+      "scope": "outside",
+      "pattern": "largeContextOmitted",
+      "previous": "EDX_9MA0_2025_JUNE_31_Q05_U01",
+      "region": {
+        "page": 12,
+        "bbox": [
+          0.038345,
+          0.042289,
+          0.961655,
+          0.218813
+        ]
+      }
+    }
+  ]
+}

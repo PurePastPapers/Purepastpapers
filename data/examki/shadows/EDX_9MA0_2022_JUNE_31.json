@@ -1,0 +1,2888 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (binomial)",
+  "method_summary": "Model B(n, p); point probability and an inclusive upper tail via 1 − P(X ≤ m − 1).",
+  "original_answer": "0.0197; 0.920",
+  "number_profile": {
+   "givens": "integer n, 2 d.p. p",
+   "answer": "3 s.f. probabilities"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "Priya takes a penalty kick 20 times.\n\nEach time, the probability that Priya scores is 0.35\n\nThe random variable X represents the number of times Priya scores in 20 attempts.\n\n(a) Find\n\n(i) P(X = 4)\n\n(ii) P(X ≥ 6)\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.0738; (ii) 0.755",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writing or using B(20, 0.35)",
+      "accept": [
+       "May be implied by one correct answer to 3 s.f. or by P(X ≤ 5) = awrt 0.245"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.0738",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(X ≤ 5) = awrt 0.755",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(20, 0.35)",
+     "P(X = 4) = 20C4 × 0.35^4 × 0.65^16 = 0.07382",
+     "P(X ≥ 6) = 1 − P(X ≤ 5) = 0.75460"
+    ],
+    "common_errors": [
+     "Using 1 − P(X ≤ 6) for P(X ≥ 6)",
+     "Miscopying the calculator value",
+     "Using calculator notation instead of B(n, p)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q01_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q01a",
+     "code_result": "(i) 0.0738; (ii) 0.755",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.0738 (ii) 0.7546",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "Tomasz shoots a free throw 12 times.\n\nEach time, the probability that Tomasz scores is 0.62\n\nThe random variable X represents the number of times Tomasz scores in 12 attempts.\n\n(a) Find\n\n(i) P(X = 5)\n\n(ii) P(X ≥ 8)\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.0830; (ii) 0.496",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writing or using B(12, 0.62)",
+      "accept": [
+       "May be implied by one correct answer to 3 s.f. or by P(X ≤ 7) = awrt 0.504"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.0830",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(X ≤ 7) = awrt 0.496",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(12, 0.62)",
+     "P(X = 5) = 12C5 × 0.62^5 × 0.38^7 = 0.08302",
+     "P(X ≥ 8) = 1 − P(X ≤ 7) = 0.49572"
+    ],
+    "common_errors": [
+     "Using 1 − P(X ≤ 8) for P(X ≥ 8)",
+     "Miscopying the calculator value",
+     "Using calculator notation instead of B(n, p)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q01_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q01a",
+     "code_result": "(i) 0.0830; (ii) 0.496",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.0830 (ii) 0.4957",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "Ella fires an arrow 18 times.\n\nEach time, the probability that Ella hits the gold ring is 0.27\n\nThe random variable X represents the number of times Ella hits in 18 attempts.\n\n(a) Find\n\n(i) P(X = 6)\n\n(ii) P(X ≥ 3)\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.165; (ii) 0.901",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Writing or using B(18, 0.27)",
+      "accept": [
+       "May be implied by one correct answer to 3 s.f. or by P(X ≤ 2) = awrt 0.0991"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.165",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(X ≤ 2) = awrt 0.901",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(18, 0.27)",
+     "P(X = 6) = 18C6 × 0.27^6 × 0.73^12 = 0.16471",
+     "P(X ≥ 3) = 1 − P(X ≤ 2) = 0.90092"
+    ],
+    "common_errors": [
+     "Using 1 − P(X ≤ 3) for P(X ≥ 3)",
+     "Miscopying the calculator value",
+     "Using calculator notation instead of B(n, p)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q01_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q01a",
+     "code_result": "(i) 0.165; (ii) 0.901",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.1647 (ii) 0.9009",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "question_type": "probability (normal approximation to binomial)",
+  "method_summary": "N(np, np(1 − p)) with continuity correction.",
+  "original_answer": "0.885",
+  "number_profile": {
+   "answer": "3 s.f. probability above 0.5"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": "Use a normal approximation",
+    "question_text": "Each time Priya takes a shot, the probability that Priya scores is 0.35\n\nPriya now takes 300 shots.\n\n(b) Use a normal approximation to calculate the probability that Priya scores more than 95 times.\n\n(3)",
+    "figures": [],
+    "answer": "0.875",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Correct normal model N(105, 68.25)",
+      "accept": [
+       "Or in words: normal with mean 105 and variance 68.25 (sd awrt 8.26)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Continuity correction: P(Y > 95.5)",
+      "accept": [
+       "Allow 94.5 or 96.5; may be seen in standardisation"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.875",
+      "accept": [
+       "Dependent on sight of 95.5; no correction gives 0.887, which is M0; the exact binomial value scores M0A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Y ~ N(np, np(1 − p)) = N(105, 68.25)",
+     "P(X > 95) ≈ P(Y > 95.5)",
+     "z = (95.5 − 105)/√68.25 = −1.1499",
+     "Probability = 0.87491"
+    ],
+    "common_errors": [
+     "No continuity correction (examiner report)",
+     "Using the standard deviation as the variance in N(μ, σ²)",
+     "Using the exact binomial instead of the approximation"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q01_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q01b",
+     "code_result": "0.875",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.875",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Use a normal approximation",
+    "question_text": "Each time Tomasz takes a shot, the probability that Tomasz scores is 0.62\n\nTomasz now takes 200 shots.\n\n(b) Use a normal approximation to calculate the probability that Tomasz scores more than 115 times.\n\n(3)",
+    "figures": [],
+    "answer": "0.892",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Correct normal model N(124, 47.12)",
+      "accept": [
+       "Or in words: normal with mean 124 and variance 47.12 (sd awrt 6.86)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Continuity correction: P(Y > 115.5)",
+      "accept": [
+       "Allow 114.5 or 116.5; may be seen in standardisation"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.892",
+      "accept": [
+       "Dependent on sight of 115.5; no correction gives 0.905, which is M0; the exact binomial value scores M0A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Y ~ N(np, np(1 − p)) = N(124, 47.12)",
+     "P(X > 115) ≈ P(Y > 115.5)",
+     "z = (115.5 − 124)/√47.12 = −1.2383",
+     "Probability = 0.89219"
+    ],
+    "common_errors": [
+     "No continuity correction (examiner report)",
+     "Using the standard deviation as the variance in N(μ, σ²)",
+     "Using the exact binomial instead of the approximation"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q01_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q01b",
+     "code_result": "0.892",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.892",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Use a normal approximation",
+    "question_text": "Each time Ella takes a shot, the probability that Ella hits the gold ring is 0.27\n\nElla now takes 400 shots.\n\n(b) Use a normal approximation to calculate the probability that Ella hits the gold ring more than 98 times.\n\n(3)",
+    "figures": [],
+    "answer": "0.858",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Correct normal model N(108, 78.84)",
+      "accept": [
+       "Or in words: normal with mean 108 and variance 78.84 (sd awrt 8.88)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Continuity correction: P(Y > 98.5)",
+      "accept": [
+       "Allow 97.5 or 99.5; may be seen in standardisation"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.858",
+      "accept": [
+       "Dependent on sight of 98.5; no correction gives 0.870, which is M0; the exact binomial value scores M0A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Y ~ N(np, np(1 − p)) = N(108, 78.84)",
+     "P(X > 98) ≈ P(Y > 98.5)",
+     "z = (98.5 − 108)/√78.84 = −1.0699",
+     "Probability = 0.85767"
+    ],
+    "common_errors": [
+     "No continuity correction (examiner report)",
+     "Using the standard deviation as the variance in N(μ, σ²)",
+     "Using the exact binomial instead of the approximation"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q01_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q01b",
+     "code_result": "0.858",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.858",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal, show σ)",
+  "method_summary": "Standardise with the inverse-normal z value and solve for σ.",
+  "original_answer": "x = 0.05",
+  "number_profile": {
+   "givens": "3 d.p. boundary",
+   "answer": "show σ to 2 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context, 2.5% lower tail",
+    "command_word": "Show that",
+    "question_text": "A manufacturer uses a machine to make wooden dowels.\n\nThe length of a wooden dowel, L cm, is normally distributed with\n\n• a mean of 12 cm\n• a standard deviation of x cm\n\nGiven that the proportion of wooden dowels less than 11.843 cm in length is 2.5%\n\n(a) show that x = 0.08 to 2 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "x = (11.843 − 12)/(−1.9600) = 0.08010… = 0.08 (2 d.p.)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(L < 11.843) = 0.025 ⇒ (11.843 − 12)/x = −1.9600",
+      "accept": [
+       "Allow σ for x and awrt ±1.96"
+      ]
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "x = 0.08 with a correct expression and no incorrect working",
+      "accept": [
+       "SC B1 (M0A1) for verifying: (11.843 − 12)/0.08 = −1.9625 ≈ −1.960"
+      ]
+     }
+    ],
+    "method_steps": [
+     "z-value for the lower 2.5% is −1.9600",
+     "(11.843 − 12)/x = −1.9600",
+     "x = 0.08010 = 0.08 (2 d.p.)"
+    ],
+    "common_errors": [
+     "Using +z and fudging the sign later (examiner report)",
+     "Stating the z value to too few figures"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02a",
+     "code_result": "x = (11.843 − 12)/(−1.9600) = 0.08010… = 0.08 (2 d.p.)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=0.0801 = 0.08 (2dp)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context, 1% lower tail",
+    "command_word": "Show that",
+    "question_text": "A manufacturer uses a machine to make glass tiles.\n\nThe width of a glass tile, L mm, is normally distributed with\n\n• a mean of 150 mm\n• a standard deviation of x mm\n\nGiven that the proportion of glass tiles less than 149.721 mm in width is 1%\n\n(a) show that x = 0.12 to 2 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "x = (149.721 − 150)/(−2.3263) = 0.11993… = 0.12 (2 d.p.)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(L < 149.721) = 0.01 ⇒ (149.721 − 150)/x = −2.3263",
+      "accept": [
+       "Allow σ for x and awrt ±2.33"
+      ]
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "x = 0.12 with a correct expression and no incorrect working",
+      "accept": [
+       "SC B1 (M0A1) for verifying: (149.721 − 150)/0.12 = −2.3250 ≈ −2.326"
+      ]
+     }
+    ],
+    "method_steps": [
+     "z-value for the lower 1% is −2.3263",
+     "(149.721 − 150)/x = −2.3263",
+     "x = 0.11993 = 0.12 (2 d.p.)"
+    ],
+    "common_errors": [
+     "Using +z and fudging the sign later (examiner report)",
+     "Stating the z value to too few figures"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02a",
+     "code_result": "x = (149.721 − 150)/(−2.3263) = 0.11993… = 0.12 (2 d.p.)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=0.1199 = 0.12 (2dp)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context, 5% lower tail",
+    "command_word": "Show that",
+    "question_text": "A manufacturer uses a machine to make steel bolts.\n\nThe length of a steel bolt, L mm, is normally distributed with\n\n• a mean of 45 mm\n• a standard deviation of x mm\n\nGiven that the proportion of steel bolts less than 44.753 mm in length is 5%\n\n(a) show that x = 0.15 to 2 decimal places.\n\n(2)",
+    "figures": [],
+    "answer": "x = (44.753 − 45)/(−1.6449) = 0.15017… = 0.15 (2 d.p.)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(L < 44.753) = 0.05 ⇒ (44.753 − 45)/x = −1.6449",
+      "accept": [
+       "Allow σ for x and awrt ±1.64"
+      ]
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "x = 0.15 with a correct expression and no incorrect working",
+      "accept": [
+       "SC B1 (M0A1) for verifying: (44.753 − 45)/0.15 = −1.6467 ≈ −1.645"
+      ]
+     }
+    ],
+    "method_steps": [
+     "z-value for the lower 5% is −1.6449",
+     "(44.753 − 45)/x = −1.6449",
+     "x = 0.15017 = 0.15 (2 d.p.)"
+    ],
+    "common_errors": [
+     "Using +z and fudging the sign later (examiner report)",
+     "Stating the z value to too few figures"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02a",
+     "code_result": "x = (44.753 − 45)/(−1.6449) = 0.15017… = 0.15 (2 d.p.)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=0.1502 = 0.15 (2dp)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal, expected value in context)",
+  "method_summary": "Three normal probabilities; expected profit = Σ profit × probability; scale up; nearest pound.",
+  "original_answer": "0.849; £122",
+  "number_profile": {
+   "answer": "3 s.f. probability; whole pounds"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and prices",
+    "command_word": "Calculate",
+    "question_text": "A manufacturer uses a machine to make wooden dowels.\n\nThe length of a wooden dowel, L cm, is normally distributed with mean 12 cm and standard deviation 0.08 cm.\n\n(b) Calculate the proportion of wooden dowels that are between 11.88 cm and 12.1 cm in length.\n\n(1)\n\nThe cost of producing a single wooden dowel is 15p\n\nA wooden dowel\n\n• where L < 11.88 is sold for scrap for 4p\n• where 11.88 ≤ L ≤ 12.1 is sold for 40p\n• where L > 12.1 is trimmed for an extra cost of 8p and then sold for 40p\n\n(c) Calculate the expected profit per 500 of the wooden dowels.\nGive your answer to the nearest pound.\n\n(5)",
+    "figures": [],
+    "answer": "(b) 0.828; (c) £109",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) awrt 0.828",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) P(L < 11.88) = awrt 0.0668 or P(L > 12.1) = awrt 0.106",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Both awrt 0.0668 and awrt 0.106",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Expected profit per wooden dowel = 25 × 0.828 + (−11) × 0.0668 + 17 × 0.106",
+      "accept": [
+       "Or income for all three groups with at least two correct and no extras"
+      ]
+     },
+     {
+      "mark": "M1d",
+      "criterion": "(c) × 500 (or their total income − 500 × 15p)",
+      "accept": [
+       "Must be consistent in pence or pounds"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt £109",
+      "accept": [
+       "Using integer numbers of items is A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(middle) = 0.82754",
+     "P(L < 11.88) = 0.06681, P(L > 12.1) = 0.10565",
+     "Profits: 25p, −11p, 17p",
+     "Expected profit per wooden dowel = 21.7497p",
+     "× 500 = 10874.9p = £108.75 ≈ £109"
+    ],
+    "common_errors": [
+     "Using the limit from (a) instead of the stated lower limit (examiner report)",
+     "Rounding probabilities to 2 s.f. (examiner report)",
+     "Forgetting to subtract the production cost or the extra cost",
+     "Rounding the numbers of items to integers"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U02_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02bc",
+     "code_result": "(b) 0.828; (c) £109",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.828 (c) GBP 109",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and prices",
+    "command_word": "Calculate",
+    "question_text": "A manufacturer uses a machine to make glass tiles.\n\nThe width of a glass tile, L mm, is normally distributed with mean 150 mm and standard deviation 0.12 mm.\n\n(b) Calculate the proportion of glass tiles that are between 149.85 mm and 150.2 mm in width.\n\n(1)\n\nThe cost of producing a single glass tile is 30p\n\nA glass tile\n\n• where L < 149.85 is sold for scrap for 10p\n• where 149.85 ≤ L ≤ 150.2 is sold for 75p\n• where L > 150.2 is trimmed for an extra cost of 12p and then sold for 75p\n\n(c) Calculate the expected profit per 800 of the glass tiles.\nGive your answer to the nearest pound.\n\n(5)",
+    "figures": [],
+    "answer": "(b) 0.847; (c) £300",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) awrt 0.847",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) P(L < 149.85) = awrt 0.106 or P(L > 150.2) = awrt 0.0478",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Both awrt 0.106 and awrt 0.0478",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Expected profit per glass tile = 45 × 0.847 + (−20) × 0.106 + 33 × 0.0478",
+      "accept": [
+       "Or income for all three groups with at least two correct and no extras"
+      ]
+     },
+     {
+      "mark": "M1d",
+      "criterion": "(c) × 800 (or their total income − 800 × 30p)",
+      "accept": [
+       "Must be consistent in pence or pounds"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt £300",
+      "accept": [
+       "Using integer numbers of items is A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(middle) = 0.84656",
+     "P(L < 149.85) = 0.10565, P(L > 150.2) = 0.04779",
+     "Profits: 45p, −20p, 33p",
+     "Expected profit per glass tile = 37.5593p",
+     "× 800 = 30047.4p = £300.47 ≈ £300"
+    ],
+    "common_errors": [
+     "Using the limit from (a) instead of the stated lower limit (examiner report)",
+     "Rounding probabilities to 2 s.f. (examiner report)",
+     "Forgetting to subtract the production cost or the extra cost",
+     "Rounding the numbers of items to integers"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U02_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02bc",
+     "code_result": "(b) 0.847; (c) £300",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.847 (c) GBP 300",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and prices",
+    "command_word": "Calculate",
+    "question_text": "A manufacturer uses a machine to make steel bolts.\n\nThe length of a steel bolt, L mm, is normally distributed with mean 45 mm and standard deviation 0.15 mm.\n\n(b) Calculate the proportion of steel bolts that are between 44.8 mm and 45.18 mm in length.\n\n(1)\n\nThe cost of producing a single steel bolt is 12p\n\nA steel bolt\n\n• where L < 44.8 is sold for scrap for 3p\n• where 44.8 ≤ L ≤ 45.18 is sold for 35p\n• where L > 45.18 is trimmed for an extra cost of 6p and then sold for 35p\n\n(c) Calculate the expected profit per 600 of the steel bolts.\nGive your answer to the nearest pound.\n\n(5)",
+    "figures": [],
+    "answer": "(b) 0.794; (c) £116",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) awrt 0.794",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) P(L < 44.8) = awrt 0.0912 or P(L > 45.18) = awrt 0.115",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) Both awrt 0.0912 and awrt 0.115",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Expected profit per steel bolt = 23 × 0.794 + (−9) × 0.0912 + 17 × 0.115",
+      "accept": [
+       "Or income for all three groups with at least two correct and no extras"
+      ]
+     },
+     {
+      "mark": "M1d",
+      "criterion": "(c) × 600 (or their total income − 600 × 12p)",
+      "accept": [
+       "Must be consistent in pence or pounds"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt £116",
+      "accept": [
+       "Using integer numbers of items is A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(middle) = 0.79372",
+     "P(L < 44.8) = 0.09121, P(L > 45.18) = 0.11507",
+     "Profits: 23p, −9p, 17p",
+     "Expected profit per steel bolt = 19.3908p",
+     "× 600 = 11634.5p = £116.34 ≈ £116"
+    ],
+    "common_errors": [
+     "Using the limit from (a) instead of the stated lower limit (examiner report)",
+     "Rounding probabilities to 2 s.f. (examiner report)",
+     "Forgetting to subtract the production cost or the extra cost",
+     "Rounding the numbers of items to integers"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U02_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02bc",
+     "code_result": "(b) 0.794; (c) £116",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.794 (c) GBP 116",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (binomial, judging an aim)",
+  "method_summary": "B(n, p); P(X ≤ k − 1); compare with the target proportion.",
+  "original_answer": "0.9176 < 0.95, unlikely",
+  "number_profile": {
+   "answer": "probability to 4 d.p. and conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context; aim achieved (flipped)",
+    "command_word": "Explain",
+    "question_text": "A manufacturer makes light switches in large batches.\n\nThe light switches each have a probability of 0.02 of having a fault.\n\nA random sample of 150 light switches is taken from each batch and the batch is accepted if fewer than 7 light switches are faulty.\n\nThe manufacturer's aim is for 95% of batches to be accepted.\n\n(d) Explain whether the manufacturer is likely to achieve its aim.\n\n(4)",
+    "figures": [],
+    "answer": "P(X ≤ 6) = 0.9680: the manufacturer is likely to achieve its aim since 0.9680 > 0.95",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selecting X ~ B(150, 0.02)",
+      "accept": [
+       "Allow B(150, 0.98) or Po(3)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Writing or using P(X ≤ 6) (or P(X ≥ 7))",
+      "accept": [
+       "Do not accept P(X ≤ 7) unless P(X ≤ 6) is found"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.9680 (or 0.0320)",
+      "accept": [
+       "2 d.p. or better"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct conclusion with a comparison: likely to achieve its aim since 0.9680 > 0.95",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X = number of faulty light switches, X ~ B(150, 0.02)",
+     "Accepted if X < 7, ie X ≤ 6",
+     "P(X ≤ 6) = 0.96801",
+     "Compare with 0.95"
+    ],
+    "common_errors": [
+     "Finding P(X ≤ 7) instead of P(X < 7) (examiner report)",
+     "Using a normal approximation when p is very small (examiner report)",
+     "A conclusion with no comparison"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02d",
+     "code_result": "P(X ≤ 6) = 0.9680: the manufacturer is likely to achieve its aim since 0.9680 > 0.95",
+     "number_profile_match": true,
+     "blind_solve_answer": "Probability of acceptance 0.968 > 0.95 so aim likely achieved (accepts more than 95% of batches)",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "blind checker: Part (d) only; earlier parts not shown, so method (exact binomial vs approximation) assumed exact binomial"
+    }
+   },
+   {
+    "variation": "new context; aim not achieved",
+    "command_word": "Explain",
+    "question_text": "A manufacturer makes pens in large batches.\n\nThe pens each have a probability of 0.035 of having a fault.\n\nA random sample of 120 pens is taken from each batch and the batch is accepted if fewer than 6 pens are faulty.\n\nThe manufacturer's aim is for 90% of batches to be accepted.\n\n(d) Explain whether the manufacturer is likely to achieve its aim.\n\n(4)",
+    "figures": [],
+    "answer": "P(X ≤ 5) = 0.7555: the manufacturer is unlikely to achieve its aim since 0.7555 < 0.90",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selecting X ~ B(120, 0.035)",
+      "accept": [
+       "Allow B(120, 0.965) or Po(4.2)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Writing or using P(X ≤ 5) (or P(X ≥ 6))",
+      "accept": [
+       "Do not accept P(X ≤ 6) unless P(X ≤ 5) is found"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.7555 (or 0.2445)",
+      "accept": [
+       "2 d.p. or better"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct conclusion with a comparison: unlikely to achieve its aim since 0.7555 < 0.90",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X = number of faulty pens, X ~ B(120, 0.035)",
+     "Accepted if X < 6, ie X ≤ 5",
+     "P(X ≤ 5) = 0.75551",
+     "Compare with 0.90"
+    ],
+    "common_errors": [
+     "Finding P(X ≤ 6) instead of P(X < 6) (examiner report)",
+     "Using a normal approximation when p is very small (examiner report)",
+     "A conclusion with no comparison"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02d",
+     "code_result": "P(X ≤ 5) = 0.7555: the manufacturer is unlikely to achieve its aim since 0.7555 < 0.90",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(accept)=0.756 < 0.90 so aim unlikely to be achieved",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "blind checker: Part (d) only; exact binomial assumed"
+    }
+   },
+   {
+    "variation": "new context; aim not achieved",
+    "command_word": "Explain",
+    "question_text": "A manufacturer makes memory cards in large batches.\n\nThe memory cards each have a probability of 0.01 of having a fault.\n\nA random sample of 250 memory cards is taken from each batch and the batch is accepted if fewer than 4 memory cards are faulty.\n\nThe manufacturer's aim is for 90% of batches to be accepted.\n\n(d) Explain whether the manufacturer is likely to achieve its aim.\n\n(4)",
+    "figures": [],
+    "answer": "P(X ≤ 3) = 0.7581: the manufacturer is unlikely to achieve its aim since 0.7581 < 0.90",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selecting X ~ B(250, 0.01)",
+      "accept": [
+       "Allow B(250, 0.99) or Po(2.5)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Writing or using P(X ≤ 3) (or P(X ≥ 4))",
+      "accept": [
+       "Do not accept P(X ≤ 4) unless P(X ≤ 3) is found"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.7581 (or 0.2419)",
+      "accept": [
+       "2 d.p. or better"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct conclusion with a comparison: unlikely to achieve its aim since 0.7581 < 0.90",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X = number of faulty memory cards, X ~ B(250, 0.01)",
+     "Accepted if X < 4, ie X ≤ 3",
+     "P(X ≤ 3) = 0.75812",
+     "Compare with 0.90"
+    ],
+    "common_errors": [
+     "Finding P(X ≤ 4) instead of P(X < 4) (examiner report)",
+     "Using a normal approximation when p is very small (examiner report)",
+     "A conclusion with no comparison"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q02_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q02d",
+     "code_result": "P(X ≤ 3) = 0.7581: the manufacturer is unlikely to achieve its aim since 0.7581 < 0.90",
+     "number_profile_match": true,
+     "blind_solve_answer": "P(accept)=0.758 < 0.90 so aim unlikely to be achieved",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "blind checker: Part (d) only; exact binomial assumed"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall (how trace rainfall is recorded). Changing it tests a different fact, so it is a new question, not a shadow (lesson 26).",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3",
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (summary statistics, large data set)",
+  "method_summary": "Mean and s.d. from Σr and Σr²; use station locations to compare means with a belief.",
+  "original_answer": "5.64; 9.05; no evidence",
+  "number_profile": {
+   "givens": "1 d.p. and 2 d.p. sums",
+   "answer": "3 s.f. values; conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new station and month; supports the belief (flipped)",
+    "command_word": "Calculate; State",
+    "question_text": "Kofi uses the large data set to investigate the Daily Total Rainfall, r mm, for Hurn.\n\nKofi uses the data for the 31 days of July 2015 for Hurn and calculates the following statistics\n\nn = 31     Σr = 56.8     Σr² = 412.93\n\n(b) Use these statistics to calculate\n\n(i) the mean of the Daily Total Rainfall in Hurn for July 2015,\n\n(ii) the standard deviation of the Daily Total Rainfall in Hurn for July 2015.\n\n(3)\n\nKofi believes that the mean Daily Total Rainfall in July is less in the South of the UK than in the North of the UK.\n\nThe mean Daily Total Rainfall in Leeming for July 2015 is 2.96 mm to 2 decimal places.\n\n(c) State, giving a reason, whether this provides evidence to support Kofi's belief.\n\n(2)",
+    "figures": [],
+    "answer": "(b)(i) 1.83 mm; (ii) 3.16 mm; (c) This provides evidence to support Kofi's belief: Leeming is in the North and Hurn is in the South; the mean for Hurn (1.83) is smaller than for Leeming (2.96)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) awrt 1.83",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) √(412.93/31 − mean²)",
+      "accept": [
+       "ft their mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(ii) awrt 3.16",
+      "accept": [
+       "Allow s = awrt 3.21; correct answers with no working score M1A1"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Stating that Leeming is North of Hurn (or Hurn is further south)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) Correct comparison of the means and conclusion: this provides evidence to support the belief",
+      "accept": [
+       "M1 must be awarded"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 56.8/31 = 1.8323",
+     "Variance = 412.93/31 − 1.8323² = 9.9632",
+     "s.d. = 3.1564",
+     "Locations: Hurn is in the South",
+     "Compare the means: Leeming is in the North and Hurn is in the South; the mean for Hurn (1.83) is smaller than for Leeming (2.96)"
+    ],
+    "common_errors": [
+     "Rounding the mean to 2 s.f. without a more accurate value (examiner report)",
+     "Not knowing where the large data set stations are (examiner report)",
+     "Forgetting the square root"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q03_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q03bc",
+     "code_result": "(b)(i) 1.83 mm; (ii) 3.16 mm; (c) This provides evidence to support Kofi's belief: Leeming is in the North and Hurn is in the South; the mean for Hurn (1.83) is smaller than for Leeming (2.96)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 1.83 (ii) 3.16. (c) Hurn (South) mean 1.83 < Leeming (North) 2.96, so consistent with / supports belief, though only one month and one site each so weak evidence",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "blind checker: Whether sd uses n or n-1 (population sd 3.16 used; sample sd 3.21). Whether (c) answer is 'yes' or 'not conclusive' could be read two ways"
+    }
+   },
+   {
+    "variation": "new station and month; does not support",
+    "command_word": "Calculate; State",
+    "question_text": "Megan uses the large data set to investigate the Daily Total Rainfall, r mm, for Leuchars.\n\nMegan uses the data for the 30 days of June 1987 for Leuchars and calculates the following statistics\n\nn = 30     Σr = 102.3     Σr² = 1861.47\n\n(b) Use these statistics to calculate\n\n(i) the mean of the Daily Total Rainfall in Leuchars for June 1987,\n\n(ii) the standard deviation of the Daily Total Rainfall in Leuchars for June 1987.\n\n(3)\n\nMegan believes that the mean Daily Total Rainfall in June is greater in the North of the UK than in the South of the UK.\n\nThe mean Daily Total Rainfall in Heathrow for June 1987 is 4.12 mm to 2 decimal places.\n\n(c) State, giving a reason, whether this provides evidence to support Megan's belief.\n\n(2)",
+    "figures": [],
+    "answer": "(b)(i) 3.41 mm; (ii) 7.10 mm; (c) This does not provide evidence to support Megan's belief: Leuchars is in the North and Heathrow is in the South; the mean for Heathrow (4.12) is larger than for Leuchars (3.41)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) awrt 3.41",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) √(1861.47/30 − mean²)",
+      "accept": [
+       "ft their mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(ii) awrt 7.10",
+      "accept": [
+       "Allow s = awrt 7.22; correct answers with no working score M1A1"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Stating that Leuchars is North of Heathrow (or Heathrow is further south)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) Correct comparison of the means and conclusion: this does not provide evidence to support the belief",
+      "accept": [
+       "M1 must be awarded"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 102.3/30 = 3.4100",
+     "Variance = 1861.47/30 − 3.4100² = 50.4209",
+     "s.d. = 7.1008",
+     "Locations: Heathrow is in the South",
+     "Compare the means: Leuchars is in the North and Heathrow is in the South; the mean for Heathrow (4.12) is larger than for Leuchars (3.41)"
+    ],
+    "common_errors": [
+     "Rounding the mean to 2 s.f. without a more accurate value (examiner report)",
+     "Not knowing where the large data set stations are (examiner report)",
+     "Forgetting the square root"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q03_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q03bc",
+     "code_result": "(b)(i) 3.41 mm; (ii) 7.10 mm; (c) This does not provide evidence to support Megan's belief: Leuchars is in the North and Heathrow is in the South; the mean for Heathrow (4.12) is larger than for Leuchars (3.41)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 3.41 (ii) 7.10. (c) Leuchars (North) 3.41 < Heathrow (South) 4.12, opposite of belief (North greater than South), so no support",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "blind checker: sd n vs n-1 (sample sd 7.22)"
+    }
+   },
+   {
+    "variation": "new station and month; supports the belief (flipped)",
+    "command_word": "Calculate; State",
+    "question_text": "Aisha uses the large data set to investigate the Daily Total Rainfall, r mm, for Camborne.\n\nAisha uses the data for the 30 days of September 2015 for Camborne and calculates the following statistics\n\nn = 30     Σr = 42.9     Σr² = 317.62\n\n(b) Use these statistics to calculate\n\n(i) the mean of the Daily Total Rainfall in Camborne for September 2015,\n\n(ii) the standard deviation of the Daily Total Rainfall in Camborne for September 2015.\n\n(3)\n\nAisha believes that the mean Daily Total Rainfall in September is less in the South of the UK than in the North of the UK.\n\nThe mean Daily Total Rainfall in Leuchars for September 2015 is 2.58 mm to 2 decimal places.\n\n(c) State, giving a reason, whether this provides evidence to support Aisha's belief.\n\n(2)",
+    "figures": [],
+    "answer": "(b)(i) 1.43 mm; (ii) 2.92 mm; (c) This provides evidence to support Aisha's belief: Leuchars is in the North and Camborne is in the South; the mean for Camborne (1.43) is smaller than for Leuchars (2.58)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) awrt 1.43",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) √(317.62/30 − mean²)",
+      "accept": [
+       "ft their mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(ii) awrt 2.92",
+      "accept": [
+       "Allow s = awrt 2.97; correct answers with no working score M1A1"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Stating that Leuchars is North of Camborne (or Camborne is further south)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "(c) Correct comparison of the means and conclusion: this provides evidence to support the belief",
+      "accept": [
+       "M1 must be awarded"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 42.9/30 = 1.4300",
+     "Variance = 317.62/30 − 1.4300² = 8.5424",
+     "s.d. = 2.9227",
+     "Locations: Camborne is in the South",
+     "Compare the means: Leuchars is in the North and Camborne is in the South; the mean for Camborne (1.43) is smaller than for Leuchars (2.58)"
+    ],
+    "common_errors": [
+     "Rounding the mean to 2 s.f. without a more accurate value (examiner report)",
+     "Not knowing where the large data set stations are (examiner report)",
+     "Forgetting the square root"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q03_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q03bc",
+     "code_result": "(b)(i) 1.43 mm; (ii) 2.92 mm; (c) This provides evidence to support Aisha's belief: Leuchars is in the North and Camborne is in the South; the mean for Camborne (1.43) is smaller than for Leuchars (2.58)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 1.43 (ii) 2.92. (c) Camborne (South) 1.43 < Leuchars (North) 2.58, consistent with belief (supports, though only one site each, one month)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "blind checker: sd n vs n-1 (sample sd 2.97). Question says 'September' for Leuchars/Camborne; fine."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (critique a binomial model, large data set)",
+  "method_summary": "State which binomial condition (independence or constant p) fails, in context.",
+  "original_answer": "p unlikely to be constant / days not independent",
+  "number_profile": {
+   "answer": "reason in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new setting; different model condition fails",
+    "command_word": "Explain",
+    "question_text": "Ben uses the large data set to estimate the proportion of days with no rain in Hurn for the whole of May to October 2015 to be 0.41 to 2 decimal places.\n\n(d) Explain why the distribution B(10, 0.41) might not be a reasonable model for the number of days without rain for a 10‑day festival in Hurn in early May.\n\n(1)",
+    "figures": [],
+    "answer": "The proportion of dry days varies through May to October, so 0.41 for the whole period may not be the probability for early May (p not constant)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A correct reason in context: The proportion of dry days varies through May to October, so 0.41 for the whole period may not be the probability for early May (p not constant)",
+      "accept": [
+       "Must be about why the binomial conditions fail here (independence or constant probability), in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "List the binomial conditions",
+     "Decide which one fails in this setting"
+    ],
+    "common_errors": [
+     "Saying 'n is too small'",
+     "No context"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q03_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q03d",
+     "code_result": "The proportion of dry days varies through May to October, so 0.41 for the whole period may not be the probability for early May (p not constant)",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.41 is estimated over May-Oct (whole period); proportion of dry days in early May may differ (seasonal variation); also consecutive days not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Several valid reasons possible; 1 mark"
+    }
+   },
+   {
+    "variation": "new setting; different model condition fails",
+    "command_word": "Explain",
+    "question_text": "Jas uses the large data set to estimate the proportion of days with no rain in Camborne for 1987 to be 0.29 to 2 decimal places.\n\n(d) Explain why the distribution B(7, 0.29) might not be a reasonable model for the number of days without rain at Heathrow during a 7‑day cricket festival in 1987.\n\n(1)",
+    "figures": [],
+    "answer": "The estimate is from Camborne, a different location (and climate) from Heathrow, so the probability of a dry day at Heathrow may be different",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A correct reason in context: The estimate is from Camborne, a different location (and climate) from Heathrow, so the probability of a dry day at Heathrow may be different",
+      "accept": [
+       "Must be about why the binomial conditions fail here (independence or constant probability), in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "List the binomial conditions",
+     "Decide which one fails in this setting"
+    ],
+    "common_errors": [
+     "Saying 'n is too small'",
+     "No context"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q03_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q03d",
+     "code_result": "The estimate is from Camborne, a different location (and climate) from Heathrow, so the probability of a dry day at Heathrow may be different",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0.29 was estimated from Camborne, not Heathrow; different location may have different probability of no rain (also days not independent)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Several valid reasons; 1 mark"
+    }
+   },
+   {
+    "variation": "new setting; different model condition fails",
+    "command_word": "Explain",
+    "question_text": "Ola uses the large data set to estimate the proportion of days with no rain in Leeming for 2015 to be 0.35 to 2 decimal places.\n\n(d) Explain why the distribution B(21, 0.35) might not be a reasonable model for the number of days without rain during a 21‑day building project in Leeming, which runs on 21 consecutive days.\n\n(1)",
+    "figures": [],
+    "answer": "Weather on consecutive days is not independent (a dry day is more likely to follow a dry day), so the trials are not independent",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "A correct reason in context: Weather on consecutive days is not independent (a dry day is more likely to follow a dry day), so the trials are not independent",
+      "accept": [
+       "Must be about why the binomial conditions fail here (independence or constant probability), in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "List the binomial conditions",
+     "Decide which one fails in this setting"
+    ],
+    "common_errors": [
+     "Saying 'n is too small'",
+     "No context"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q03_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q03d",
+     "code_result": "Weather on consecutive days is not independent (a dry day is more likely to follow a dry day), so the trials are not independent",
+     "number_profile_match": true,
+     "blind_solve_answer": "Consecutive days are not independent (weather on one day affects the next), so binomial may not be reasonable",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Several valid reasons; 1 mark"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1",
+   "EDX_MATH_STATS_HYP_5.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (two-tailed binomial critical region)",
+  "method_summary": "B(n, p) tails each < 0.025; actual significance = sum; compare observation.",
+  "original_answer": "X = 0 or X ≥ 10; 0.0297; evidence of change",
+  "number_profile": {
+   "answer": "critical regions, 4 d.p. probabilities, conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context; in the critical region",
+    "command_word": "Write down; Find; Comment",
+    "question_text": "A bus company knows from past records that 15% of its buses arrive late.\n\nA new timetable manager believes that there has been a change in this proportion.\n\nA random sample of 40 of its buses is taken.\n\n(a) Write down\n\n• a null hypothesis corresponding to no change in the proportion\n• an alternative hypothesis corresponding to the belief\n\n(1)\n\n(b) Using a 5% level of significance, find the critical region for a two-tailed test of the null hypothesis in (a)\n\nYou should state the probability of rejection in each tail, which should be less than 0.025\n\n(3)\n\n(c) Find the actual level of significance of the test based on your critical region from part (b)\n\n(1)\n\nIn the sample, 1 of the 40 arrived late.\n\n(d) With reference to part (b), comment on the belief.\n\n(1)",
+    "figures": [],
+    "answer": "(a) H₀: p = 0.15, H₁: p ≠ 0.15; (b) X ≤ 1 or X ≥ 12 (P = 0.0121, 0.0120); (c) 0.0241; (d) 1 is in the critical region, so there is evidence of a change in the proportion",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) H₀: p = 0.15  H₁: p ≠ 0.15",
+      "accept": [
+       "In terms of p or π; condone 15% but not 15"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Use of X ~ B(40, 0.15)",
+      "accept": [
+       "Implied by one of awrt 0.0121, 0.9880 or 0.0120"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) One tail correct: X ≤ 1 or X ≥ 12",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Both: X ≤ 1 and X ≥ 12 with P = awrt 0.0121 and awrt 0.0120",
+      "accept": [
+       "SC M0A1A0 for both regions with no probabilities and no distribution"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) awrt 0.0241",
+      "accept": [
+       "ft the sum of their two tail probabilities"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(d) 1 is in the critical region, so there is evidence of a change in the proportion",
+      "accept": [
+       "Compatible statement about 1 and their CR, in context; no contradictions"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(40, 0.15) under H₀",
+     "Lower tail: P(X ≤ 1) = 0.0121 < 0.025, P(X ≤ 2) = 0.0486 > 0.025",
+     "Upper tail: P(X ≥ 12) = 0.0120 < 0.025, P(X ≥ 11) = 0.0299 > 0.025",
+     "Actual significance = 0.0241",
+     "1 is in the critical region, so there is evidence of a change in the proportion"
+    ],
+    "common_errors": [
+     "Giving only one tail (one-tailed test)",
+     "Stating P(X = c) as the critical region",
+     "Using the probability just above 0.025 for the boundary"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q04_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q04",
+     "code_result": "(a) H₀: p = 0.15, H₁: p ≠ 0.15; (b) X ≤ 1 or X ≥ 12 (P = 0.0121, 0.0120); (c) 0.0241; (d) 1 is in the critical region, so there is evidence of a change in the proportion",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) H0: p=0.15, H1: p!=0.15 (b) CR X<=1 or X>=12; P(lower)=0.0121, P(upper)=0.0120 (c) 0.0241 (2.41%) (d) 1 lies in CR: reject H0, evidence that proportion of late buses has changed (decreased)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; not in the critical region (flipped)",
+    "command_word": "Write down; Find; Comment",
+    "question_text": "A garage knows from past records that 20% of the cars it services need new tyres.\n\nA new mechanic believes that there has been a change in this proportion.\n\nA random sample of 60 of the cars it services is taken.\n\n(a) Write down\n\n• a null hypothesis corresponding to no change in the proportion\n• an alternative hypothesis corresponding to the belief\n\n(1)\n\n(b) Using a 5% level of significance, find the critical region for a two-tailed test of the null hypothesis in (a)\n\nYou should state the probability of rejection in each tail, which should be less than 0.025\n\n(3)\n\n(c) Find the actual level of significance of the test based on your critical region from part (b)\n\n(1)\n\nIn the sample, 15 of the 60 needed new tyres.\n\n(d) With reference to part (b), comment on the belief.\n\n(1)",
+    "figures": [],
+    "answer": "(a) H₀: p = 0.2, H₁: p ≠ 0.2; (b) X ≤ 5 or X ≥ 19 (P = 0.0121, 0.0221); (c) 0.0342; (d) 15 is not in the critical region, so there is no evidence of a change in the proportion",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) H₀: p = 0.2  H₁: p ≠ 0.2",
+      "accept": [
+       "In terms of p or π; condone 20% but not 20"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Use of X ~ B(60, 0.2)",
+      "accept": [
+       "Implied by one of awrt 0.0121, 0.9779 or 0.0221"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) One tail correct: X ≤ 5 or X ≥ 19",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Both: X ≤ 5 and X ≥ 19 with P = awrt 0.0121 and awrt 0.0221",
+      "accept": [
+       "SC M0A1A0 for both regions with no probabilities and no distribution"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) awrt 0.0342",
+      "accept": [
+       "ft the sum of their two tail probabilities"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(d) 15 is not in the critical region, so there is no evidence of a change in the proportion",
+      "accept": [
+       "Compatible statement about 15 and their CR, in context; no contradictions"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(60, 0.2) under H₀",
+     "Lower tail: P(X ≤ 5) = 0.0121 < 0.025, P(X ≤ 6) = 0.0308 > 0.025",
+     "Upper tail: P(X ≥ 19) = 0.0221 < 0.025, P(X ≥ 18) = 0.0427 > 0.025",
+     "Actual significance = 0.0342",
+     "15 is not in the critical region, so there is no evidence of a change in the proportion"
+    ],
+    "common_errors": [
+     "Giving only one tail (one-tailed test)",
+     "Stating P(X = c) as the critical region",
+     "Using the probability just above 0.025 for the boundary"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q04_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q04",
+     "code_result": "(a) H₀: p = 0.2, H₁: p ≠ 0.2; (b) X ≤ 5 or X ≥ 19 (P = 0.0121, 0.0221); (c) 0.0342; (d) 15 is not in the critical region, so there is no evidence of a change in the proportion",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) H0: p=0.2, H1: p!=0.2 (b) CR X<=5 or X>=19; 0.0121 and 0.0221 (c) 0.0342 (3.42%) (d) 15 not in CR: do not reject H0, insufficient evidence of change",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; in the critical region",
+    "command_word": "Write down; Find; Comment",
+    "question_text": "A library knows from past records that 25% of books borrowed are returned late.\n\nA new librarian believes that there has been a change in this proportion.\n\nA random sample of 30 of the books borrowed is taken.\n\n(a) Write down\n\n• a null hypothesis corresponding to no change in the proportion\n• an alternative hypothesis corresponding to the belief\n\n(1)\n\n(b) Using a 5% level of significance, find the critical region for a two-tailed test of the null hypothesis in (a)\n\nYou should state the probability of rejection in each tail, which should be less than 0.025\n\n(3)\n\n(c) Find the actual level of significance of the test based on your critical region from part (b)\n\n(1)\n\nIn the sample, 13 of the 30 were returned late.\n\n(d) With reference to part (b), comment on the belief.\n\n(1)",
+    "figures": [],
+    "answer": "(a) H₀: p = 0.25, H₁: p ≠ 0.25; (b) X ≤ 2 or X ≥ 13 (P = 0.0106, 0.0216); (c) 0.0322; (d) 13 is in the critical region, so there is evidence of a change in the proportion",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) H₀: p = 0.25  H₁: p ≠ 0.25",
+      "accept": [
+       "In terms of p or π; condone 25% but not 25"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Use of X ~ B(30, 0.25)",
+      "accept": [
+       "Implied by one of awrt 0.0106, 0.9784 or 0.0216"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) One tail correct: X ≤ 2 or X ≥ 13",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) Both: X ≤ 2 and X ≥ 13 with P = awrt 0.0106 and awrt 0.0216",
+      "accept": [
+       "SC M0A1A0 for both regions with no probabilities and no distribution"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) awrt 0.0322",
+      "accept": [
+       "ft the sum of their two tail probabilities"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(d) 13 is in the critical region, so there is evidence of a change in the proportion",
+      "accept": [
+       "Compatible statement about 13 and their CR, in context; no contradictions"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ B(30, 0.25) under H₀",
+     "Lower tail: P(X ≤ 2) = 0.0106 < 0.025, P(X ≤ 3) = 0.0374 > 0.025",
+     "Upper tail: P(X ≥ 13) = 0.0216 < 0.025, P(X ≥ 12) = 0.0507 > 0.025",
+     "Actual significance = 0.0322",
+     "13 is in the critical region, so there is evidence of a change in the proportion"
+    ],
+    "common_errors": [
+     "Giving only one tail (one-tailed test)",
+     "Stating P(X = c) as the critical region",
+     "Using the probability just above 0.025 for the boundary"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q04_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q04",
+     "code_result": "(a) H₀: p = 0.25, H₁: p ≠ 0.25; (b) X ≤ 2 or X ≥ 13 (P = 0.0106, 0.0216); (c) 0.0322; (d) 13 is in the critical region, so there is evidence of a change in the proportion",
+     "number_profile_match": true,
+     "blind_solve_answer": "(a) H0: p=0.25, H1: p!=0.25 (b) CR X<=2 or X>=13; 0.0106 and 0.0216 (c) 0.0322 (3.22%) (d) 13 in CR: reject H0, evidence proportion returned late has changed (increased)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (two-way table)",
+  "method_summary": "Row total / grand total.",
+  "original_answer": "1/5",
+  "number_profile": {
+   "answer": "fraction or 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A hospital has 1600 staff.\n\nThe staff are classified as doctors, nurses or porters.\n\nThe following table shows\n• the number of staff in each classification\n• the two areas, A or B, for the staff\n\n                   A     B\nDoctors          420   180\nNurses           600   240\nPorters           90    70\n\nOne of the staff is chosen at random.\n\nFind the probability that this person\n\n(a) is classified as nurses.\n\n(1)",
+    "figures": [],
+    "answer": "21/40 (awrt 0.525)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "840/1600 or 21/40 (awrt 0.525)",
+      "accept": [
+       "Allow equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "840/1600 = 21/40"
+    ],
+    "common_errors": [
+     "Using one area only"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05a",
+     "code_result": "21/40 (awrt 0.525)",
+     "number_profile_match": true,
+     "blind_solve_answer": "21/40 = 0.525",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A university has 2800 students.\n\nThe students are classified as science, arts or business.\n\nThe following table shows\n• the number of students in each classification\n• the two areas, A or B, for the students\n\n                   A     B\nScience          960   540\nArts             420   380\nBusiness         300   200\n\nOne of the students is chosen at random.\n\nFind the probability that this person\n\n(a) is classified as arts.\n\n(1)",
+    "figures": [],
+    "answer": "2/7 (awrt 0.286)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "800/2800 or 2/7 (awrt 0.286)",
+      "accept": [
+       "Allow equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "800/2800 = 2/7"
+    ],
+    "common_errors": [
+     "Using one area only"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05a",
+     "code_result": "2/7 (awrt 0.286)",
+     "number_profile_match": true,
+     "blind_solve_answer": "2/7 = 0.286",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A council has 1800 employees.\n\nThe employees are classified as managers, clerical or manual.\n\nThe following table shows\n• the number of employees in each classification\n• the two areas, A or B, for the employees\n\n                   A     B\nManagers         300   140\nClerical         500   260\nManual           380   220\n\nOne of the employees is chosen at random.\n\nFind the probability that this person\n\n(a) is classified as clerical.\n\n(1)",
+    "figures": [],
+    "answer": "19/45 (awrt 0.422)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "760/1800 or 19/45 (awrt 0.422)",
+      "accept": [
+       "Allow equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "760/1800 = 19/45"
+    ],
+    "common_errors": [
+     "Using one area only"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05a",
+     "code_result": "19/45 (awrt 0.422)",
+     "number_profile_match": true,
+     "blind_solve_answer": "19/45 = 0.422",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (two-way table, joint)",
+  "method_summary": "Sum the cells / grand total (not conditional).",
+  "original_answer": "34/365",
+  "number_profile": {
+   "answer": "fraction or 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A hospital has 1600 staff.\n\nThe staff are classified as doctors, nurses or porters.\n\nThe following table shows\n• the number of staff in each classification\n• the two areas, A or B, for the staff\n\n                   A     B\nDoctors          420   180\nNurses           600   240\nPorters           90    70\n\nOne of the staff is chosen at random.\n\nFind the probability that this person\n\n(b) is in area B and is not classified as doctors.\n\n(1)",
+    "figures": [],
+    "answer": "31/160 (awrt 0.194)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "310/1600 or 31/160 (awrt 0.194)",
+      "accept": [
+       "Allow equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "(240 + 70)/1600 = 31/160"
+    ],
+    "common_errors": [
+     "Treating it as conditional: 310/490 (examiner report)",
+     "Multiplying probabilities as if independent (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05b",
+     "code_result": "31/160 (awrt 0.194)",
+     "number_profile_match": true,
+     "blind_solve_answer": "31/160 = 0.19375",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A university has 2800 students.\n\nThe students are classified as science, arts or business.\n\nThe following table shows\n• the number of students in each classification\n• the two areas, A or B, for the students\n\n                   A     B\nScience          960   540\nArts             420   380\nBusiness         300   200\n\nOne of the students is chosen at random.\n\nFind the probability that this person\n\n(b) is in area B and is not classified as science.\n\n(1)",
+    "figures": [],
+    "answer": "29/140 (awrt 0.207)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "580/2800 or 29/140 (awrt 0.207)",
+      "accept": [
+       "Allow equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "(380 + 200)/2800 = 29/140"
+    ],
+    "common_errors": [
+     "Treating it as conditional: 580/1120 (examiner report)",
+     "Multiplying probabilities as if independent (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05b",
+     "code_result": "29/140 (awrt 0.207)",
+     "number_profile_match": true,
+     "blind_solve_answer": "29/140 = 0.207",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A council has 1800 employees.\n\nThe employees are classified as managers, clerical or manual.\n\nThe following table shows\n• the number of employees in each classification\n• the two areas, A or B, for the employees\n\n                   A     B\nManagers         300   140\nClerical         500   260\nManual           380   220\n\nOne of the employees is chosen at random.\n\nFind the probability that this person\n\n(b) is in area B and is not classified as managers.\n\n(1)",
+    "figures": [],
+    "answer": "4/15 (awrt 0.267)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "480/1800 or 4/15 (awrt 0.267)",
+      "accept": [
+       "Allow equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "(260 + 220)/1800 = 4/15"
+    ],
+    "common_errors": [
+     "Treating it as conditional: 480/620 (examiner report)",
+     "Multiplying probabilities as if independent (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05b",
+     "code_result": "4/15 (awrt 0.267)",
+     "number_profile_match": true,
+     "blind_solve_answer": "4/15 = 0.267",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (Venn diagram, conditional)",
+  "method_summary": "Percentages of table cells fill the Venn regions; complement of union; conditional = intersection / given.",
+  "original_answer": "481, 259, 40, 130; 263/1825; 728/891",
+  "number_profile": {
+   "givens": "integer counts, whole %",
+   "answer": "integer regions; fractions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new table and percentages",
+    "command_word": "Complete; Find",
+    "question_text": "A hospital has 1600 staff.\n\nThe staff are classified as doctors, nurses or porters.\n\nThe following table shows\n• the number of staff in each classification\n• the two areas, A or B, for the staff\n\n                   A     B\nDoctors          420   180\nNurses           600   240\nPorters           90    70\n\nOne of the staff is chosen at random.\n\n• 55% of doctors in both area A and area B work night shifts\n• 30% of nurses in both area A and area B work night shifts\n• 10% of porters in both area A and area B work night shifts\n• Event F is that the person is a doctor\n• Event H is that the person works night shifts\n• Event R is that the person lives in area A\n\n(c) Using this information, complete the Venn diagram.\n\n[Venn diagram: circles H, R and F. Given: H ∩ R ∩ F′ = 189, R only = 501, H ∩ F ∩ R′ = 99, F only = 81]\n\n(4)\n\n(e) Find P([H ∪ R]′)\n\n(1)\n\n(f) Find P(F | H)\n\n(2)",
+    "figures": [],
+    "answer": "(c) H ∩ R ∩ F = 231, R ∩ F ∩ H′ = 189, H only = 79, outside = 231; (e) 39/200 (awrt 0.195); (f) 165/299 (awrt 0.552)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Correct method for one missing value, eg 55% × 420 = 231 or 30% × 240 + 10% × 70 = 79",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) One of the four missing values correct",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) A second missing value correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Fully correct: 231, 189, 79, 231",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) (81 + 231)/1600 = 39/200 (awrt 0.195)",
+      "accept": [
+       "ft their outside value"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) (99 + 231)/(99 + 231 + 189 + 79)",
+      "accept": [
+       "n/(sum of their four values in H)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(f) 165/299 (awrt 0.552)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "F ∩ H ∩ R = 55% × 420 = 231; F ∩ R ∩ H′ = 189",
+     "H only = 30% × 240 + 10% × 70 = 79",
+     "Outside = 310 − 79 = 231",
+     "(e) 312/1600",
+     "(f) 330/598"
+    ],
+    "common_errors": [
+     "Leaving the region outside all circles empty (examiner report)",
+     "Using P(F ∩ H)/P(F) instead of /P(H)",
+     "Missing the F only value in [H ∪ R]′"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U03_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05cef",
+     "code_result": "(c) H ∩ R ∩ F = 231, R ∩ F ∩ H′ = 189, H only = 79, outside = 231; (e) 39/200 (awrt 0.195); (f) 165/299 (awrt 0.552)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) H∩R∩F=231, H∩R∩F'=189, R∩F only (not H)=189, H∩F only=99, H only=79, R only=501, F only=81, outside all=231 (e) 312/1600=39/200=0.195 (f) 330/598=165/299=0.552",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": "blind checker: Venn diagram not visible; only some values given in text. 'Event F doctor' with H night shift: F∩H' is in R' so F only=81 is B doctors without nights"
+    }
+   },
+   {
+    "variation": "new table and percentages",
+    "command_word": "Complete; Find",
+    "question_text": "A university has 2800 students.\n\nThe students are classified as science, arts or business.\n\nThe following table shows\n• the number of students in each classification\n• the two areas, A or B, for the students\n\n                   A     B\nScience          960   540\nArts             420   380\nBusiness         300   200\n\nOne of the students is chosen at random.\n\n• 45% of science in both area A and area B live in university halls\n• 20% of arts in both area A and area B live in university halls\n• 60% of business in both area A and area B live in university halls\n• Event F is that the person is a science student\n• Event H is that the person lives in university halls\n• Event R is that the person studies at campus A\n\n(c) Using this information, complete the Venn diagram.\n\n[Venn diagram: circles H, R and F. Given: H ∩ R ∩ F′ = 264, R only = 456, H ∩ F ∩ R′ = 243, F only = 297]\n\n(4)\n\n(e) Find P([H ∪ R]′)\n\n(1)\n\n(f) Find P(F | H)\n\n(2)",
+    "figures": [],
+    "answer": "(c) H ∩ R ∩ F = 432, R ∩ F ∩ H′ = 528, H only = 196, outside = 384; (e) 681/2800 (awrt 0.243); (f) 135/227 (awrt 0.595)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Correct method for one missing value, eg 45% × 960 = 432 or 20% × 380 + 60% × 200 = 196",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) One of the four missing values correct",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) A second missing value correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Fully correct: 432, 528, 196, 384",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) (297 + 384)/2800 = 681/2800 (awrt 0.243)",
+      "accept": [
+       "ft their outside value"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) (243 + 432)/(243 + 432 + 264 + 196)",
+      "accept": [
+       "n/(sum of their four values in H)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(f) 135/227 (awrt 0.595)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "F ∩ H ∩ R = 45% × 960 = 432; F ∩ R ∩ H′ = 528",
+     "H only = 20% × 380 + 60% × 200 = 196",
+     "Outside = 580 − 196 = 384",
+     "(e) 681/2800",
+     "(f) 675/1135"
+    ],
+    "common_errors": [
+     "Leaving the region outside all circles empty (examiner report)",
+     "Using P(F ∩ H)/P(F) instead of /P(H)",
+     "Missing the F only value in [H ∪ R]′"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U03_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05cef",
+     "code_result": "(c) H ∩ R ∩ F = 432, R ∩ F ∩ H′ = 528, H only = 196, outside = 384; (e) 681/2800 (awrt 0.243); (f) 135/227 (awrt 0.595)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 432, 264, 528, 243, 196, 456, 297, outside 384 (e) 681/2800=0.243 (f) 675/1135=135/227=0.595",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": "blind checker: Venn diagram not visible"
+    }
+   },
+   {
+    "variation": "new table and percentages",
+    "command_word": "Complete; Find",
+    "question_text": "A council has 1800 employees.\n\nThe employees are classified as managers, clerical or manual.\n\nThe following table shows\n• the number of employees in each classification\n• the two areas, A or B, for the employees\n\n                   A     B\nManagers         300   140\nClerical         500   260\nManual           380   220\n\nOne of the employees is chosen at random.\n\n• 80% of managers in both area A and area B have a company car\n• 35% of clerical in both area A and area B have a company car\n• 15% of manual in both area A and area B have a company car\n• Event F is that the person is a manager\n• Event H is that the person has a company car\n• Event R is that the person works in area A\n\n(c) Using this information, complete the Venn diagram.\n\n[Venn diagram: circles H, R and F. Given: H ∩ R ∩ F′ = 232, R only = 648, H ∩ F ∩ R′ = 112, F only = 28]\n\n(4)\n\n(e) Find P([H ∪ R]′)\n\n(1)\n\n(f) Find P(F | H)\n\n(2)",
+    "figures": [],
+    "answer": "(c) H ∩ R ∩ F = 240, R ∩ F ∩ H′ = 60, H only = 124, outside = 356; (e) 16/75 (awrt 0.213); (f) 88/177 (awrt 0.497)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(c) Correct method for one missing value, eg 80% × 300 = 240 or 35% × 260 + 15% × 220 = 124",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) One of the four missing values correct",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(c) A second missing value correct",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) Fully correct: 240, 60, 124, 356",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) (28 + 356)/1800 = 16/75 (awrt 0.213)",
+      "accept": [
+       "ft their outside value"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) (112 + 240)/(112 + 240 + 232 + 124)",
+      "accept": [
+       "n/(sum of their four values in H)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(f) 88/177 (awrt 0.497)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "F ∩ H ∩ R = 80% × 300 = 240; F ∩ R ∩ H′ = 60",
+     "H only = 35% × 260 + 15% × 220 = 124",
+     "Outside = 480 − 124 = 356",
+     "(e) 384/1800",
+     "(f) 352/708"
+    ],
+    "common_errors": [
+     "Leaving the region outside all circles empty (examiner report)",
+     "Using P(F ∩ H)/P(F) instead of /P(H)",
+     "Missing the F only value in [H ∪ R]′"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U03_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05cef",
+     "code_result": "(c) H ∩ R ∩ F = 240, R ∩ F ∩ H′ = 60, H only = 124, outside = 356; (e) 16/75 (awrt 0.213); (f) 88/177 (awrt 0.497)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 240, 232, 60, 112, 124, 648, 28, outside 356 (e) 384/1800=16/75=0.213 (f) 352/708=88/177=0.497",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": "blind checker: Venn diagram not visible"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q05_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (two-way table, set notation)",
+  "method_summary": "Read R′ ∩ F from the table.",
+  "original_answer": "76/365",
+  "number_profile": {
+   "answer": "fraction or 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A hospital has 1600 staff.\n\nThe staff are classified as doctors, nurses or porters.\n\nThe following table shows\n• the number of staff in each classification\n• the two areas, A or B, for the staff\n\n                   A     B\nDoctors          420   180\nNurses           600   240\nPorters           90    70\n\nOne of the staff is chosen at random.\n\n• Event F is that the person is a doctor\n• Event R is that the person lives in area A\n\n(d) Find P(R′ ∩ F)\n\n(1)",
+    "figures": [],
+    "answer": "9/80 (awrt 0.113)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "180/1600 or 9/80 (awrt 0.113)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "R′ ∩ F = doctors in area B = 180",
+     "180/1600"
+    ],
+    "common_errors": [
+     "Using R ∩ F",
+     "Dividing by the number in area B"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U04_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05d",
+     "code_result": "9/80 (awrt 0.113)",
+     "number_profile_match": true,
+     "blind_solve_answer": "180/1600 = 9/80 = 0.1125",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A university has 2800 students.\n\nThe students are classified as science, arts or business.\n\nThe following table shows\n• the number of students in each classification\n• the two areas, A or B, for the students\n\n                   A     B\nScience          960   540\nArts             420   380\nBusiness         300   200\n\nOne of the students is chosen at random.\n\n• Event F is that the person is a science student\n• Event R is that the person studies at campus A\n\n(d) Find P(R′ ∩ F)\n\n(1)",
+    "figures": [],
+    "answer": "27/140 (awrt 0.193)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "540/2800 or 27/140 (awrt 0.193)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "R′ ∩ F = science in area B = 540",
+     "540/2800"
+    ],
+    "common_errors": [
+     "Using R ∩ F",
+     "Dividing by the number in area B"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U04_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05d",
+     "code_result": "27/140 (awrt 0.193)",
+     "number_profile_match": true,
+     "blind_solve_answer": "540/2800 = 27/140 = 0.193",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new table",
+    "command_word": "Find",
+    "question_text": "A council has 1800 employees.\n\nThe employees are classified as managers, clerical or manual.\n\nThe following table shows\n• the number of employees in each classification\n• the two areas, A or B, for the employees\n\n                   A     B\nManagers         300   140\nClerical         500   260\nManual           380   220\n\nOne of the employees is chosen at random.\n\n• Event F is that the person is a manager\n• Event R is that the person works in area A\n\n(d) Find P(R′ ∩ F)\n\n(1)",
+    "figures": [],
+    "answer": "7/90 (awrt 0.0778)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "140/1800 or 7/90 (awrt 0.0778)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "R′ ∩ F = managers in area B = 140",
+     "140/1800"
+    ],
+    "common_errors": [
+     "Using R ∩ F",
+     "Dividing by the number in area B"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q05_U04_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q05d",
+     "code_result": "7/90 (awrt 0.0778)",
+     "number_profile_match": true,
+     "blind_solve_answer": "140/1800 = 7/90 = 0.0778",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (interpret a scatter diagram)",
+  "method_summary": "Describe the relationship in context.",
+  "original_answer": "as m increases h decreases",
+  "number_profile": {
+   "answer": "description in context"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Interpret",
+    "question_text": "Callum is investigating a relationship. Callum takes a random sample of 17 people and records the time, t minutes, each person takes to run 1 km and the number of hours, w, each person spent training in the last month.\n\nThe results are shown on the scatter diagram.\n\n(a) Interpret the nature of the relationship between t and w\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "w",
+      "y_label": "t",
+      "points": [
+       [
+        4,
+        6.4
+       ],
+       [
+        5,
+        5.8
+       ],
+       [
+        6,
+        5.9
+       ],
+       [
+        8,
+        5.4
+       ],
+       [
+        8,
+        6.1
+       ],
+       [
+        8,
+        5.9
+       ],
+       [
+        11,
+        5.4
+       ],
+       [
+        14,
+        5.3
+       ],
+       [
+        15,
+        5.8
+       ],
+       [
+        17,
+        5.4
+       ],
+       [
+        21,
+        4.8
+       ],
+       [
+        22,
+        5.2
+       ],
+       [
+        22,
+        5.4
+       ],
+       [
+        23,
+        4.9
+       ],
+       [
+        39,
+        5.0
+       ],
+       [
+        39,
+        4.7
+       ],
+       [
+        59,
+        4.7
+       ]
+      ]
+     }
+    ],
+    "answer": "As w (the hours of training) increases, t (the time to run 1 km) decreases, with each extra unit having less effect (the curve flattens)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Idea that as w increases t decreases, in context (hours of training, time to run 1 km)",
+      "accept": [
+       "Do not allow 'negative correlation' with no context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the overall trend",
+     "Describe it in context"
+    ],
+    "common_errors": [
+     "'Negative correlation' with no context (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06a",
+     "code_result": "As w (the hours of training) increases, t (the time to run 1 km) decreases, with each extra unit having less effect (the curve flattens)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Negative correlation: as training hours increase, time to run 1 km decreases (relationship is non-linear/curved)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Scatter described by points only"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Interpret",
+    "question_text": "Leah is investigating a relationship. Leah takes a random sample of 12 positions and records the light intensity, I lux, measured at each position and the distance, d cm, of that position from a lamp.\n\nThe results are shown on the scatter diagram.\n\n(a) Interpret the nature of the relationship between I and d\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "d",
+      "y_label": "I",
+      "points": [
+       [
+        20,
+        177
+       ],
+       [
+        27,
+        110
+       ],
+       [
+        32,
+        63.0
+       ],
+       [
+        33,
+        53.6
+       ],
+       [
+        39,
+        47.8
+       ],
+       [
+        69,
+        14.4
+       ],
+       [
+        83,
+        10.1
+       ],
+       [
+        95,
+        8.2
+       ],
+       [
+        149,
+        3.4
+       ],
+       [
+        149,
+        3.4
+       ],
+       [
+        183,
+        2.1
+       ],
+       [
+        192,
+        2.2
+       ]
+      ]
+     }
+    ],
+    "answer": "As d (the distance from the lamp) increases, I (the light intensity) decreases, with each extra unit having less effect (the curve flattens)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Idea that as d increases I decreases, in context (distance from the lamp, light intensity)",
+      "accept": [
+       "Do not allow 'negative correlation' with no context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the overall trend",
+     "Describe it in context"
+    ],
+    "common_errors": [
+     "'Negative correlation' with no context (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06a",
+     "code_result": "As d (the distance from the lamp) increases, I (the light intensity) decreases, with each extra unit having less effect (the curve flattens)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Negative, non-linear relationship: as distance from lamp increases, light intensity decreases (curved, decreasing rate)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Interpret",
+    "question_text": "Imran is investigating a relationship. Imran takes a random sample of 14 people and records the time, s seconds, each person takes to type a set passage and the number of minutes, v, each person spent practising typing in the last week.\n\nThe results are shown on the scatter diagram.\n\n(a) Interpret the nature of the relationship between s and v\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "v",
+      "y_label": "s",
+      "points": [
+       [
+        14,
+        56.9
+       ],
+       [
+        14,
+        55.8
+       ],
+       [
+        19,
+        73.0
+       ],
+       [
+        28,
+        48.8
+       ],
+       [
+        47,
+        41.8
+       ],
+       [
+        49,
+        39.8
+       ],
+       [
+        56,
+        44.7
+       ],
+       [
+        57,
+        44.8
+       ],
+       [
+        67,
+        41.1
+       ],
+       [
+        74,
+        41.6
+       ],
+       [
+        85,
+        42.1
+       ],
+       [
+        148,
+        39.8
+       ],
+       [
+        157,
+        41.2
+       ],
+       [
+        232,
+        34.6
+       ]
+      ]
+     }
+    ],
+    "answer": "As v (the minutes practising) increases, s (the time to type the passage) decreases, with each extra unit having less effect (the curve flattens)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Idea that as v increases s decreases, in context (minutes practising, time to type the passage)",
+      "accept": [
+       "Do not allow 'negative correlation' with no context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at the overall trend",
+     "Describe it in context"
+    ],
+    "common_errors": [
+     "'Negative correlation' with no context (examiner report)"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06a",
+     "code_result": "As v (the minutes practising) increases, s (the time to type the passage) decreases, with each extra unit having less effect (the curve flattens)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Negative (non-linear) correlation: more practice time is associated with less typing time.",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q06_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (PMCC, one-tailed)",
+  "method_summary": "H₁: ρ < 0; table critical value for n; compare.",
+  "original_answer": "cv −0.3887; evidence of negative correlation",
+  "number_profile": {
+   "givens": "3 d.p. r",
+   "answer": "cv to 4 d.p.; conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data; significant",
+    "command_word": "Test",
+    "question_text": "Callum is investigating a relationship. Callum takes a random sample of 17 people and records the time, t minutes, each person takes to run 1 km and the number of hours, w, each person spent training in the last month.\n\nCallum codes the data using the formulae\n\nx = log₁₀ w\ny = log₁₀ t\n\nThe product moment correlation coefficient between x and y is −0.883\n\n(b) Test whether or not there is significant evidence of a negative correlation between x and y\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the critical value used\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4124; −0.883 < −0.4124, reject H₀: there is evidence of a negative correlation between x and y",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0  H₁: ρ < 0",
+      "accept": [
+       "In terms of ρ (allow p)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value −0.4124 (allow ±)",
+      "accept": [
+       "Or any cv with 0.3 < |cv| < 0.5"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion: reject H₀: there is evidence of a negative correlation between x and y",
+      "accept": [
+       "If +0.4124 is given, the comparison 0.4124 < 0.883 must be seen; contradictions score A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "n = 17, one-tailed 5%: cv = −0.4124",
+     "Compare −0.883 with −0.4124",
+     "reject H₀: there is evidence of a negative correlation between x and y"
+    ],
+    "common_errors": [
+     "Comparing the positive critical value with the negative r (examiner report)",
+     "Using r instead of ρ in the hypotheses (examiner report)",
+     "Two-tailed critical value"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06b",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4124; −0.883 < −0.4124, reject H₀: there is evidence of a negative correlation between x and y",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho<0; cv -0.4821; -0.883 in critical region so reject H0: significant evidence of negative correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "blind checker: Critical value taken from Edexcel PMCC table"
+    }
+   },
+   {
+    "variation": "new data; significant",
+    "command_word": "Test",
+    "question_text": "Leah is investigating a relationship. Leah takes a random sample of 12 positions and records the light intensity, I lux, measured at each position and the distance, d cm, of that position from a lamp.\n\nLeah codes the data using the formulae\n\nx = log₁₀ d\ny = log₁₀ I\n\nThe product moment correlation coefficient between x and y is −0.999\n\n(b) Test whether or not there is significant evidence of a negative correlation between x and y\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the critical value used\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4973; −0.999 < −0.4973, reject H₀: there is evidence of a negative correlation between x and y",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0  H₁: ρ < 0",
+      "accept": [
+       "In terms of ρ (allow p)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value −0.4973 (allow ±)",
+      "accept": [
+       "Or any cv with 0.4 < |cv| < 0.6"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion: reject H₀: there is evidence of a negative correlation between x and y",
+      "accept": [
+       "If +0.4973 is given, the comparison 0.4973 < 0.999 must be seen; contradictions score A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "n = 12, one-tailed 5%: cv = −0.4973",
+     "Compare −0.999 with −0.4973",
+     "reject H₀: there is evidence of a negative correlation between x and y"
+    ],
+    "common_errors": [
+     "Comparing the positive critical value with the negative r (examiner report)",
+     "Using r instead of ρ in the hypotheses (examiner report)",
+     "Two-tailed critical value"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06b",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4973; −0.999 < −0.4973, reject H₀: there is evidence of a negative correlation between x and y",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho<0; cv -0.4973; reject H0: significant evidence of negative correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data; significant",
+    "command_word": "Test",
+    "question_text": "Imran is investigating a relationship. Imran takes a random sample of 14 people and records the time, s seconds, each person takes to type a set passage and the number of minutes, v, each person spent practising typing in the last week.\n\nImran codes the data using the formulae\n\nx = log₁₀ v\ny = log₁₀ s\n\nThe product moment correlation coefficient between x and y is −0.844\n\n(b) Test whether or not there is significant evidence of a negative correlation between x and y\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n• state the critical value used\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4575; −0.844 < −0.4575, reject H₀: there is evidence of a negative correlation between x and y",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0  H₁: ρ < 0",
+      "accept": [
+       "In terms of ρ (allow p)"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value −0.4575 (allow ±)",
+      "accept": [
+       "Or any cv with 0.4 < |cv| < 0.6"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion: reject H₀: there is evidence of a negative correlation between x and y",
+      "accept": [
+       "If +0.4575 is given, the comparison 0.4575 < 0.844 must be seen; contradictions score A0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "n = 14, one-tailed 5%: cv = −0.4575",
+     "Compare −0.844 with −0.4575",
+     "reject H₀: there is evidence of a negative correlation between x and y"
+    ],
+    "common_errors": [
+     "Comparing the positive critical value with the negative r (examiner report)",
+     "Using r instead of ρ in the hypotheses (examiner report)",
+     "Two-tailed critical value"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06b",
+     "code_result": "H₀: ρ = 0, H₁: ρ < 0; critical value −0.4575; −0.844 < −0.4575, reject H₀: there is evidence of a negative correlation between x and y",
+     "number_profile_match": true,
+     "blind_solve_answer": "Reject H0: significant evidence of negative correlation between x and y.",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2022_JUNE_31_Q06_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.4",
+   "EDX_MATH_PURE_EXP_6.6"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "question_type": "statistics (log-log regression to power law)",
+  "method_summary": "Substitute logs, combine, remove logs: a = 10^c, k = gradient.",
+  "original_answer": "h = 83.2m^(−0.05)",
+  "number_profile": {
+   "givens": "2 d.p. coefficients",
+   "answer": "a to 3 s.f., k exact"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new line of best fit",
+    "command_word": "Use; find",
+    "question_text": "Callum is investigating a relationship. Callum takes a random sample of 17 people and records the time, t minutes, each person takes to run 1 km and the number of hours, w, each person spent training in the last month.\n\nCallum codes the data using the formulae\n\nx = log₁₀ w\ny = log₁₀ t\n\nThe equation of the line of best fit of y on x is\n\ny = −0.11x + 0.86\n\n(c) Use the equation of the line of best fit of y on x to find a model for t on w in the form\n\nt = awᵏ\n\nwhere a and k are constants to be found.\n\n(5)",
+    "figures": [],
+    "answer": "t = 7.24w^(−0.11)  (a = 10^0.86 = 7.24, k = −0.11)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitutes: log₁₀ t = −0.11 log₁₀ w + 0.86",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Power law: log₁₀ t = log₁₀ w^(−0.11) + 0.86 (or making t the subject)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Combining or separating logs, eg t = 10^0.86 × 10^(−0.11 log₁₀ w)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Removes logs: t = 10^0.86 w^(−0.11), or log₁₀ a = 0.86 and k = −0.11",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "t = awrt 7.24w^(−0.11) or t = 10^0.86 w^(−0.11)",
+      "accept": [
+       "a = awrt 7.24 and k = −0.11 scores 5/5"
+      ]
+     }
+    ],
+    "method_steps": [
+     "log₁₀ t = −0.11 log₁₀ w + 0.86",
+     "t = 10^0.86 × w^(−0.11)",
+     "a = 7.2444, k = −0.11"
+    ],
+    "common_errors": [
+     "Keeping a + between the terms after taking powers of 10 (examiner report)",
+     "Errors with the laws of indices (examiner report)",
+     "Taking a = 0.86 instead of 10^0.86"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06c",
+     "code_result": "t = 7.24w^(−0.11)  (a = 10^0.86 = 7.24, k = −0.11)",
+     "number_profile_match": true,
+     "blind_solve_answer": "t = 7.24 w^(-0.11): a=7.24, k=-0.11",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new line of best fit",
+    "command_word": "Use; find",
+    "question_text": "Leah is investigating a relationship. Leah takes a random sample of 12 positions and records the light intensity, I lux, measured at each position and the distance, d cm, of that position from a lamp.\n\nLeah codes the data using the formulae\n\nx = log₁₀ d\ny = log₁₀ I\n\nThe equation of the line of best fit of y on x is\n\ny = −1.95x + 4.77\n\n(c) Use the equation of the line of best fit of y on x to find a model for I on d in the form\n\nI = adᵏ\n\nwhere a and k are constants to be found.\n\n(5)",
+    "figures": [],
+    "answer": "I = 5.89e+04d^(−1.95)  (a = 10^4.77 = 5.89e+04, k = −1.95)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitutes: log₁₀ I = −1.95 log₁₀ d + 4.77",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Power law: log₁₀ I = log₁₀ d^(−1.95) + 4.77 (or making I the subject)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Combining or separating logs, eg I = 10^4.77 × 10^(−1.95 log₁₀ d)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Removes logs: I = 10^4.77 d^(−1.95), or log₁₀ a = 4.77 and k = −1.95",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "I = awrt 5.89e+04d^(−1.95) or I = 10^4.77 d^(−1.95)",
+      "accept": [
+       "a = awrt 5.89e+04 and k = −1.95 scores 5/5"
+      ]
+     }
+    ],
+    "method_steps": [
+     "log₁₀ I = −1.95 log₁₀ d + 4.77",
+     "I = 10^4.77 × d^(−1.95)",
+     "a = 58884.3655, k = −1.95"
+    ],
+    "common_errors": [
+     "Keeping a + between the terms after taking powers of 10 (examiner report)",
+     "Errors with the laws of indices (examiner report)",
+     "Taking a = 4.77 instead of 10^4.77"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06c",
+     "code_result": "I = 5.89e+04d^(−1.95)  (a = 10^4.77 = 5.89e+04, k = −1.95)",
+     "number_profile_match": true,
+     "blind_solve_answer": "I = 58900 d^(-1.95): a≈58900 (5.89e4), k=-1.95",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new line of best fit",
+    "command_word": "Use; find",
+    "question_text": "Imran is investigating a relationship. Imran takes a random sample of 14 people and records the time, s seconds, each person takes to type a set passage and the number of minutes, v, each person spent practising typing in the last week.\n\nImran codes the data using the formulae\n\nx = log₁₀ v\ny = log₁₀ s\n\nThe equation of the line of best fit of y on x is\n\ny = −0.19x + 1.98\n\n(c) Use the equation of the line of best fit of y on x to find a model for s on v in the form\n\ns = avᵏ\n\nwhere a and k are constants to be found.\n\n(5)",
+    "figures": [],
+    "answer": "s = 95.5v^(−0.19)  (a = 10^1.98 = 95.5, k = −0.19)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Substitutes: log₁₀ s = −0.19 log₁₀ v + 1.98",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Power law: log₁₀ s = log₁₀ v^(−0.19) + 1.98 (or making s the subject)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Combining or separating logs, eg s = 10^1.98 × 10^(−0.19 log₁₀ v)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Removes logs: s = 10^1.98 v^(−0.19), or log₁₀ a = 1.98 and k = −0.19",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "s = awrt 95.5v^(−0.19) or s = 10^1.98 v^(−0.19)",
+      "accept": [
+       "a = awrt 95.5 and k = −0.19 scores 5/5"
+      ]
+     }
+    ],
+    "method_steps": [
+     "log₁₀ s = −0.19 log₁₀ v + 1.98",
+     "s = 10^1.98 × v^(−0.19)",
+     "a = 95.4993, k = −0.19"
+    ],
+    "common_errors": [
+     "Keeping a + between the terms after taking powers of 10 (examiner report)",
+     "Errors with the laws of indices (examiner report)",
+     "Taking a = 1.98 instead of 10^1.98"
+    ],
+    "shadow_id": "EDX_9MA0_2022_JUNE_31_Q06_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2022_june_31.py::q06c",
+     "code_result": "s = 95.5v^(−0.19)  (a = 10^1.98 = 95.5, k = −0.19)",
+     "number_profile_match": true,
+     "blind_solve_answer": "s = 95.5 v^(-0.19) (a = 10^1.98 ≈ 95.5, k = -0.19)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": "Re-solved blind after an edit (QA pass 14 Dec): full marks."
+    }
+   }
+  ]
+ }
+]

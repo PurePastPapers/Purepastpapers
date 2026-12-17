@@ -122,10 +122,10 @@ test('teacher terminal presentation can be hidden for one account without changi
 
     const regular = (await accountPage(browser, base, teacher, true)).page;
     await regular.getByLabel('Account menu for Fixture account').click();
-    await regular.locator('.menu__tabs [data-staff-tab]').waitFor();
+    await regular.locator('[data-staff-tab]:visible').waitFor();
     assert.equal(await regular.locator('[data-staff-tab]').count(), 2);
     await regular.getByRole('heading', { name: 'Subjects I teach' }).waitFor();
-    await regular.locator('.menu__tabs [data-staff-tab]').click();
+    await regular.locator('[data-staff-tab]:visible').click();
     await regular.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
     await regular.close();
 
@@ -134,6 +134,9 @@ test('teacher terminal presentation can be hidden for one account without changi
     await learner.getByRole('link', { name: 'I’m a teacher' }).waitFor();
     const classes = learner.locator('.topnav__tabs [data-classes-tab]');
     await classes.waitFor({ state: 'attached' });
+    // A pupil's tabs fit a 1280px laptop, so they stay in the top bar (14 Dec complaint: they were all folded away).
+    await learner.keyboard.press('Escape');
+    await classes.waitFor({ state: 'visible' });
     assert.equal(await classes.getAttribute('href'), '#/classes');
     assert.equal(await learner.locator('[data-staff-tab]').count(), 0);
     assert.equal(await learner.getByRole('heading', { name: 'Subjects I teach' }).count(), 0);
@@ -157,7 +160,12 @@ test('the personal teacher visibility preference hides teacher actions on learne
     for (const mobile of [false, true]) {
       for (const account of [owner, visibleOwner, teacher, pupil]) {
         const { page } = await accountPage(browser, base, account, mobile);
+        // Notifications are the account's own, so staff see their teacher links in either version.
         const showTeacher = account.staff && !account.hide;
+        // Teacher actions on learner pages follow the version showing: teachers always,
+        // administrators only in Teacher view. They start in Student view, which matches a
+        // pupil's exactly (14 Dec: the view switch replaced "administrators get both buttons").
+        const teacherView = showTeacher && !account.owner;
         const canPractise = account !== teacher;
         const paperPath = `/paper/${maths}/${paper}`;
         const practicePath = `/practice?subject=${maths}`;
@@ -165,26 +173,26 @@ test('the personal teacher visibility preference hides teacher actions on learne
           await page.goto(`${base}/#/papers?subject=${maths}`);
           const card = page.locator('.paper-card').filter({ has: page.locator(`a[href="#${paperPath}"]`) });
           await card.waitFor();
-          assert.equal(await card.getByRole('button', { name: 'Set as homework' }).count(), Number(showTeacher));
-          if (!showTeacher) assert.equal(await page.locator('.paper-card [data-hw-paper]').count(), 0);
+          assert.equal(await card.getByRole('button', { name: 'Set as homework' }).count(), Number(teacherView));
+          if (!teacherView) assert.equal(await page.locator('.paper-card [data-hw-paper]').count(), 0);
           assert.equal(await card.getByRole('link', { name: 'Sit paper', exact: true }).count(), Number(canPractise));
 
           await page.goto(`${base}/#${paperPath}`);
           await page.locator('.paper-facts').waitFor();
-          assert.equal(await page.locator('[data-hw-paper]').count(), Number(showTeacher));
+          assert.equal(await page.locator('[data-hw-paper]').count(), Number(teacherView));
           assert.equal(await page.locator('[data-start="timed"]').count(), Number(canPractise));
 
           await page.goto(`${base}/#${practicePath}&mode=individual`);
           await page.locator('[data-select]').first().check();
           const selection = page.locator('.selectbar');
           await selection.waitFor();
-          assert.equal(await selection.locator('[data-hw-draft="pick"]').count(), Number(showTeacher));
+          assert.equal(await selection.locator('[data-hw-draft="pick"]').count(), Number(teacherView));
           assert.equal(await selection.locator('[data-start-set]').count(), Number(canPractise));
 
           await page.getByRole('tab', { name: 'Build a test', exact: true }).click();
           const testPreview = page.locator('.testpreview');
           await testPreview.waitFor();
-          assert.equal(await testPreview.locator('[data-hw-draft="test"]').count(), Number(showTeacher));
+          assert.equal(await testPreview.locator('[data-hw-draft="test"]').count(), Number(teacherView));
           assert.equal(await testPreview.locator('[data-start-test]').count(), Number(canPractise));
 
           await page.goto(`${base}/#/notifications`);
@@ -202,6 +210,73 @@ test('the personal teacher visibility preference hides teacher actions on learne
         }
       }
     }
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
+test('teachers get the short teacher version; administrators switch between student and teacher views', {
+  skip: !chromium && 'Playwright is not installed', timeout: 90000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  const tabs = (page) => page.locator('.topnav__tabs a').allTextContents().then(list => list.map(text => text.trim()));
+  try {
+    browser = await chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? {
+      executablePath: process.env.PPP_CHROMIUM_EXECUTABLE, args: ['--no-sandbox', '--no-zygote', '--disable-dev-shm-usage'],
+    } : {});
+    // A teacher: three tabs, no student extras, Home opens their classes, no switch.
+    const regular = (await accountPage(browser, base, teacher)).page;
+    await regular.goto(`${base}/#/`);
+    await regular.waitForURL(/#\/teacher$/);
+    await regular.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
+    assert.deepEqual(await tabs(regular), ['Classes', 'Past papers', 'Build a test']);
+    assert.equal(await regular.locator('[data-view-switch]').count(), 0);
+    await regular.getByLabel('Account menu for Fixture account').click();
+    const menu = (await regular.locator('.menu__links > a').allTextContents()).map(text => text.trim());
+    assert.deepEqual(menu, ['Account and settings']);
+    await regular.goto(`${base}/#/account`);
+    await regular.getByRole('heading', { name: 'Subjects I teach' }).waitFor();
+    for (const pupilOnly of ['Site roadmap', 'Extra time', 'Start again']) {
+      assert.equal(await regular.getByRole('heading', { name: pupilOnly, exact: true }).count(), 0, pupilOnly);
+    }
+    assert.equal(await regular.getByText('I’m studying', { exact: true }).count(), 0);
+    await regular.close();
+
+    // A pupil: the student version, unchanged, and no switch.
+    const learner = (await accountPage(browser, base, pupil)).page;
+    await learner.goto(`${base}/#/`);
+    await learner.getByRole('heading', { name: /^Hello,/ }).waitFor();
+    assert.deepEqual((await tabs(learner)).slice(0, 5), ['Home', 'Past papers', 'Practice', 'Flashcards', 'Data Hub']);
+    assert.equal(await learner.locator('[data-view-switch]').count(), 0);
+    await learner.close();
+
+    // An administrator: starts in Student view (exactly a pupil's tabs), switches both ways.
+    const admin = (await accountPage(browser, base, visibleOwner)).page;
+    await admin.goto(`${base}/#/`);
+    const toTeacher = admin.locator('.view-switch--bar [data-view-switch="teacher"]');
+    await toTeacher.waitFor();
+    assert.equal(await admin.locator('.view-switch--bar [aria-checked="true"]').innerText(), 'Student');
+    assert.equal(await admin.locator('[data-staff-tab]').count(), 0);
+    assert.deepEqual((await tabs(admin)).slice(0, 5), ['Home', 'Past papers', 'Practice', 'Flashcards', 'Data Hub']);
+    // With the view switch in the bar, the Student tabs still fit at 1280px (15 Dec: they folded away).
+    await admin.locator('.topnav__tabs [data-nav="/flashcards"]').waitFor({ state: 'visible' });
+    await toTeacher.click();
+    await admin.waitForURL(/#\/teacher$/);
+    await admin.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
+    assert.deepEqual(await tabs(admin), ['Classes', 'Past papers', 'Build a test']);
+    assert.equal(await admin.locator('.view-switch--bar [aria-checked="true"]').innerText(), 'Teacher');
+    await admin.getByLabel('Account menu for Fixture account').click();
+    await admin.getByRole('link', { name: 'Teacher requests', exact: true }).waitFor();
+    await admin.keyboard.press('Escape');
+    // The choice is remembered on this device.
+    await admin.reload();
+    await admin.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
+    await admin.locator('.view-switch--bar [data-view-switch="student"]').click();
+    await admin.getByRole('heading', { name: /^Hello,/ }).waitFor();
+    assert.equal(await admin.locator('[data-staff-tab]').count(), 0);
+    await admin.close();
   } finally {
     await browser?.close();
     server.kill();
@@ -250,7 +325,7 @@ test('homework recovery preserves available assignments and hides false empty st
   const classBook = page.getByRole('link', { name: /Fixture Maths/ });
 
   await page.getByLabel('Account menu for Fixture account').click();
-  await page.locator('.menu__tabs [data-classes-tab]').click();
+  await page.locator('[data-classes-tab]:visible').click();
   await retry.waitFor();
   assert.match(await classBook.innerText(), /1 to do.*1 overdue/s);
   assert.doesNotMatch(await main.innerText(), /All done/);
@@ -325,8 +400,10 @@ test('mark book recovery keeps available marks and withholds incomplete averages
     }
   });
   await page.getByLabel('Account menu for Fixture account').click();
-  await page.locator('.menu__tabs [data-staff-tab]').click();
-  await page.getByRole('link', { name: /Fixture Maths/ }).click();
+  await page.locator('[data-staff-tab]:visible').click();
+  // The class's exercise book, not a "This week's hand-ins" chip: those also name the class,
+  // and appear whenever a fixture due date falls on a weekday of the current week.
+  await page.getByRole('link', { name: /^Fixture Maths/ }).click();
   const retry = page.getByRole('button', { name: 'Retry marks' });
   await retry.waitFor();
   const row = page.getByRole('row', { name: /Fixture Pupil/ });

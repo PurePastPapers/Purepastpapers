@@ -70,7 +70,7 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
   const cards = (empty ? [] : cardIds).map((question_id, index) => ({
     question_id, subject_id: subject, max_marks: questions.find((entry) => entry.question_id === question_id).marks, revision: 0, due_at: new Date(clock - 2000 + index * 1000).toISOString(),
   }));
-  const state = { cards, retention: 75, queueCalls: 0, writes: [], aiRequests: [], failResponse: true, examDates: {}, examCalls: [],
+  const state = { cards, retention: 75, queueCalls: 0, writes: [], aiCatalogueCalls: 0, aiRequests: [], failResponse: true, examDates: {}, examCalls: [],
     progress: { enrolled_subjects: [subject], preferences: { examkiWalkthroughSeen: seen } } };
   if (ai) state.failResponse = false;
   const reviewed = new Map();
@@ -100,10 +100,15 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
     }
     if (path.endsWith('/ai-marking')) {
       const input = req.postDataJSON();
-      if (input.action === 'catalogue') return reply(ai ? {
-        status: 'available', privacyUrl: '/privacy/ai-marking/',
-        questions: [{ id: 'anchor', requiresAnswerImage: false }, { id: 'prerequisite', requiresAnswerImage: true }],
-      } : { status: 'unavailable' });
+      if (input.action === 'catalogue') {
+        state.aiCatalogueCalls++;
+        return reply(ai ? {
+          status: 'available', privacyUrl: '/privacy/ai-marking/', questions: [
+            { id: 'anchor', requiresAnswerImage: false }, { id: 'prerequisite', requiresAnswerImage: true },
+            { id: 'unrelated', requiresAnswerImage: false },
+          ],
+        } : { status: 'unavailable' });
+      }
       state.aiRequests.push(input);
       assert.equal(req.headers().authorization, 'Bearer ' + auth.access_token);
       if (!ai) return reply({ status: 'unavailable' }, 403);
@@ -137,7 +142,7 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
         const good = passesMarks(body.marks, card.max_marks) && body.unaided;
         card.revision++;
         card.due_at = new Date(clock + (good ? 3 : 1) * 60_000).toISOString();
-        reviewed.set(body.requestId, { status: 'saved', rating: good ? 'Good' : 'Again', due_at: card.due_at,
+        reviewed.set(body.requestId, { status: 'saved', rating: good ? 'Good' : body.marks * 2 >= card.max_marks ? 'Hard' : 'Again', due_at: card.due_at,
           revision: card.revision, marks: body.marks, max_marks: card.max_marks });
       }
       if (state.failResponse) {
@@ -187,6 +192,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await road.getByText('Review settings', { exact: true }).count(), 0, 'settings stay on the home screen');
     await blocked.getByRole('heading', { name: 'Page not found' }).waitFor();
     assert.equal(denied.queueCalls, 0, 'a 100% member outside the pilot never loads Examki data');
+    assert.equal(denied.aiCatalogueCalls, 0);
     await page.getByRole('heading', { name: 'Today' }).waitFor();
     assert.match(page.url(), /#\/complete\/examki$/);
     assert.equal(await page.locator('[data-completion-tab][href="#/complete"]').count(), 0);
@@ -225,7 +231,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByRole('button', { name: 'Show mark scheme' }).press('Enter');
     await page.getByRole('heading', { name: 'Mark your answer' }).waitFor();
     assert.ok(await page.getByText('Official grading for (b)').isVisible());
-    assert.ok(await page.getByText('To pass, every part needs full marks (75% on a part worth 9 marks or more) and this box ticked.', { exact: false }).isVisible());
+    assert.ok(await page.getByText('To pass, every part needs full marks (75% on a part worth 9 marks or more) and the first box ticked.', { exact: false }).isVisible());
     assert.ok(await page.getByText('My workings', { exact: true }).isVisible());
     assert.equal(await page.getByRole('button', { name: /with AI|for AI/ }).count(), 0);
     assert.equal(state.aiRequests.length, 0);
@@ -233,11 +239,11 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.ok(await page.getByText('Award marks for every part, including zero if needed.').isVisible());
     await page.getByRole('radio', { name: '0 out of 1' }).first().press('Enter');
     await page.getByRole('radio', { name: '1 out of 1' }).last().press('Enter');
-    await page.getByRole('checkbox').check();
+    await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByText('Could not save this review. Try again.').waitFor();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
-    await page.getByRole('heading', { name: 'Again' }).waitFor();
+    await page.getByRole('heading', { name: 'Hard' }).waitFor();
     assert.ok(await page.getByText('Part (a) was below the pass mark.', { exact: false }).isVisible(), 'the result says why a 1/1 still came back');
     assert.ok(await page.getByText('comes back tomorrow', { exact: false }).isVisible());
     assert.deepEqual(state.writes[0], state.writes[1], 'an uncertain response retries the same grading request');
@@ -256,7 +262,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await page.getByText('Use your answer to part (a).').count(), 0);
     await page.getByRole('button', { name: 'Show mark scheme' }).press('Enter');
     await page.getByRole('radio', { name: '1 out of 1' }).press('Enter');
-    await page.getByRole('checkbox').check();
+    await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByRole('heading', { name: 'Good' }).waitFor();
     assert.equal(state.writes.at(-1).unaided, true);
@@ -305,6 +311,9 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  const waitForCatalogue = () => page.waitForResponse(response => response.url().endsWith('/ai-marking') &&
+    response.request().method() === 'POST' && response.request().postDataJSON()?.action === 'catalogue');
+  const firstCatalogue = waitForCatalogue();
   await page.goto(base + '/#/complete/examki/study');
   const first = page.locator('.examki__part').first();
   const second = page.locator('.examki__part').last();
@@ -312,15 +321,21 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
     const details = await page.locator('body').innerText();
     throw new Error(error.message + '\nURL: ' + page.url() + '\nBrowser errors: ' + errors.join('; ') + '\n' + details.slice(0, 4500));
   });
+  await firstCatalogue;
+  assert.equal(state.aiCatalogueCalls, 1);
+  assert.equal(state.aiRequests.length, 0, 'warming availability during the answer never sends it');
   assert.equal(await page.locator('[data-er-fold], [data-examki-ai]').count(), 0);
   await first.getByRole('button', { name: 'Write with Pencil' }).click();
   await penStroke(first.locator('.ink-editor__canvas'));
   await first.getByText('Saved on this device', { exact: false }).waitFor();
   await page.getByRole('link', { name: 'Exit' }).click();
+  const reopenedCatalogue = waitForCatalogue();
   await page.getByRole('link', { name: 'Start reviews' }).click();
   await first.locator('.ink-editor__canvas').waitFor();
   await first.getByText('Saved on this device', { exact: false }).waitFor();
   assert.equal(await second.locator('textarea').inputValue(), 'Synthetic typed answer');
+  await reopenedCatalogue;
+  const availabilityLookups = state.aiCatalogueCalls;
   await page.getByRole('button', { name: 'Show mark scheme' }).click();
   const fold = second.locator('[data-er-fold]');
   await fold.locator('summary').click();
@@ -355,15 +370,24 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
   assert.equal(state.aiRequests.at(-1).questionId, 'prerequisite');
   assert.equal('answerText' in state.aiRequests.at(-1), false);
   assert.equal(state.writes.length, 0);
-  assert.equal(await page.getByRole('checkbox').isChecked(), false);
-  await page.getByRole('checkbox').check();
+  assert.equal(await page.getByRole('checkbox', { name: 'I worked out my answer' }).isChecked(), false);
+  await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
   await page.getByRole('button', { name: 'Save review' }).click();
   await page.getByRole('heading', { name: 'Good' }).waitFor();
   assert.equal(state.writes.length, 1);
   await page.getByRole('button', { name: 'Next question' }).click();
   await page.getByText('An unrelated option.').waitFor();
-  assert.equal(await page.locator('.ink-editor__canvas').count(), 0);
+  const undo = page.getByRole('button', { name: 'Undo', exact: true });
+  await undo.waitFor();
+  assert.equal(await undo.isEnabled(), false, 'the next answer remembers Pencil mode and starts with a blank sheet');
+  await page.getByRole('button', { name: 'Use keyboard' }).click();
   assert.equal(await page.locator('textarea').inputValue(), '');
+  const submitted = state.aiRequests.length;
+  await page.locator('textarea').fill('Synthetic next answer');
+  await page.getByRole('button', { name: 'Show mark scheme' }).click();
+  await page.getByRole('button', { name: 'Mark typed answer with AI' }).waitFor();
+  assert.equal(state.aiCatalogueCalls, availabilityLookups, 'the next card reuses availability within the study view');
+  assert.equal(state.aiRequests.length, submitted);
   assert.deepEqual(errors, []);
 });
 
@@ -523,7 +547,7 @@ test('Examki shows a big question\'s last answer, waits for the pupil to read it
   await page.getByRole('button', { name: 'Show mark scheme' }).click();
   await page.getByRole('heading', { name: 'Mark your answer' }).waitFor();
   for (let mark = 0; mark < 15; mark++) await page.getByRole('button', { name: 'One mark more' }).click();
-  await page.getByRole('checkbox').check();
+  await page.locator('[data-unaided]').check();
   await page.getByRole('button', { name: 'Save review' }).click();
   await page.getByRole('heading', { name: 'Good' }).waitFor();
   assert.equal(state.writes[0].marks, 15);
@@ -542,7 +566,7 @@ test('Examki shows a big question\'s last answer, waits for the pupil to read it
   assert.equal(await page.getByRole('heading', { name: 'Read your last answer' }).count(), 0);
 });
 
-test('Examki lets a pupil skip reading and 14 out of 20 is still a miss that says why', {
+test('Examki lets a pupil skip reading and 14 out of 20 is Hard, not a pass, and says why', {
   skip: !playwright && 'Playwright is not installed', timeout: 60_000,
 }, async t => {
   const { server, base } = await startTestServer();
@@ -565,9 +589,9 @@ test('Examki lets a pupil skip reading and 14 out of 20 is still a miss that say
   await page.getByRole('button', { name: 'Show mark scheme' }).click();
   await page.getByRole('heading', { name: 'Mark your answer' }).waitFor();
   for (let mark = 0; mark < 14; mark++) await page.getByRole('button', { name: 'One mark more' }).click();
-  await page.getByRole('checkbox').check();
+  await page.locator('[data-unaided]').check();
   await page.getByRole('button', { name: 'Save review' }).click();
-  await page.getByRole('heading', { name: 'Again' }).waitFor();
+  await page.getByRole('heading', { name: 'Hard' }).waitFor();
   assert.ok(await page.getByText('You scored 14 out of 20 on this question. Questions worth 9 marks or more pass at 15.').isVisible());
   assert.ok(await page.getByText('comes back tomorrow', { exact: false }).isVisible());
 });
@@ -580,3 +604,75 @@ async function expectEventually(check, timeout = 5000) {
   }
   assert.fail('The expected synthetic state was not saved.');
 }
+
+test('Home keeps all six Examki pilot shortcuts in complete rows at each breakpoint', {
+  skip: !playwright && 'Playwright is not installed', timeout: 45_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  const engine = process.env.PPP_EXAMKI_BROWSER === 'webkit' ? 'webkit' : 'chromium';
+  const executablePath = process.env.PPP_EXAMKI_EXECUTABLE
+    || (engine === 'chromium' ? process.env.PPP_CHROMIUM_EXECUTABLE : undefined);
+  let browser;
+  try {
+    browser = await playwright[engine].launch(executablePath ? { executablePath } : {});
+    const pilot = await browser.newContext({ viewport: { width: 1365, height: 820 } });
+    const standard = await browser.newContext({ viewport: { width: 1365, height: 820 } });
+    await Promise.all([
+      fixture(pilot, base, { pilot: true, completion: true }),
+      fixture(standard, base, { pilot: false, completion: false }),
+    ]);
+    const [page, standardPage] = await Promise.all([pilot.newPage(), standard.newPage()]);
+    await Promise.all([page.goto(base), standardPage.goto(base)]);
+    const shortcuts = (view) => view.getByRole('navigation', { name: 'Sections', exact: true }).getByRole('link');
+    const titles = ['Past papers', 'Practice', 'Flashcards', 'Examki', 'Data Hub', 'My subjects'];
+    const layout = (view) => shortcuts(view).evaluateAll((cards) => ({
+      tracks: getComputedStyle(cards[0].parentElement).gridTemplateColumns.split(' ').length,
+      rows: cards.map((card) => card.offsetTop),
+      cardWidths: cards.map(card => card.offsetWidth),
+      bounds: cards.map(card => {
+        const { left, right } = card.getBoundingClientRect();
+        return { left, right };
+      }),
+      titlesFit: cards.every(card => {
+        const title = card.querySelector('h2');
+        return title.scrollWidth <= title.clientWidth + 1;
+      }),
+      titles: cards.map((card) => card.querySelector('h2').textContent),
+      width: document.documentElement.scrollWidth,
+    }));
+    await shortcuts(page).last().waitFor();
+    await shortcuts(standardPage).last().waitFor();
+    const other = await layout(standardPage);
+    assert.equal(other.tracks, 5);
+    assert.deepEqual(other.titles, titles.filter((title) => title !== 'Examki'));
+    assert.equal(new Set(other.rows).size, 1);
+    const breakpoints = [
+      [1440, 6], [1365, 6], [1280, 6], [1200, 6],
+      [1199, 3], [900, 3], [621, 3], [620, 2], [390, 2], [375, 2], [374, 1], [320, 1],
+    ];
+    for (const [width, tracks] of breakpoints) {
+      await page.setViewportSize({ width, height: 820 });
+      // The shared navigation adapts after ResizeObserver and font layout.
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= window.innerWidth);
+      const result = await layout(page);
+      assert.deepEqual(result.titles, titles);
+      assert.equal(result.tracks, tracks, `grid tracks at ${width}px`);
+      const rows = [...new Set(result.rows)].map(top => result.rows.filter(row => row === top).length);
+      assert.deepEqual(rows, Array(titles.length / tracks).fill(tracks), `complete rows at ${width}px`);
+      assert.ok(Math.max(...result.cardWidths) - Math.min(...result.cardWidths) <= 1, `equal tracks at ${width}px`);
+      assert.ok(result.bounds.every(({ left, right }) => left >= -1 && right <= width + 1), `every card visible at ${width}px`);
+      if (tracks === 1) assert.ok(result.titlesFit, `titles fit on narrow screens at ${width}px`);
+      assert.ok(result.width <= width, `horizontal overflow at ${width}px: ${result.width}px`);
+    }
+    if (process.env.PPP_HOME_PREVIEW_DIR) {
+      await page.setViewportSize({ width: 1365, height: 760 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: `${process.env.PPP_HOME_PREVIEW_DIR}/PPP-home-desktop.png`, clip: { x: 0, y: 0, width: 1365, height: 550 }, animations: 'disabled' });
+      await page.setViewportSize({ width: 900, height: 920 });
+      await page.screenshot({ path: `${process.env.PPP_HOME_PREVIEW_DIR}/PPP-home-tablet.png`, clip: { x: 0, y: 0, width: 900, height: 835 }, animations: 'disabled' });
+    }
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});

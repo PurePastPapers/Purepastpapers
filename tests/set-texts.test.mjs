@@ -11,17 +11,20 @@ const packs = Object.fromEntries(Object.keys(SET_TEXTS).map((id) => [id, id]));
 const bank = (idOrFolder) => (SET_TEXTS[idOrFolder] ? bankOf(idOrFolder) : readdirSync(new URL(`../data/packs/${idOrFolder}/`, import.meta.url)).flatMap((file) => readJson(`data/packs/${idOrFolder}/${file}`).questions));
 const specPoints = (id) => new Set(readJson(`data/specs/${id}.json`).sections.flatMap((s) => s.topics.flatMap((t) => (t.points || []).map((p) => p.id))));
 
-test('every configured option points at real spec points and has questions', () => {
+test('every configured option points at real spec points and each slot has questions', () => {
   for (const [id, config] of Object.entries(SET_TEXTS)) {
     const points = specPoints(id);
     const questions = bank(packs[id]);
     for (const slot of config.slots) {
+      // Options without questions are listed too, so their spec points can be chosen and
+      // tracked (and hidden when another option is chosen); the picker says "No questions yet".
+      let withQuestions = 0;
       for (const option of slot.options) {
         for (const point of option.points || []) assert.ok(points.has(point), `${id} ${point}`);
         if (option.prefixes) assert.ok([...points].some((point) => optionHasPoint(option, point)), `${id} ${option.id} matches no spec point`);
-        const matched = questions.filter((q) => questionOptions({ subject_id: id }, q).some((m) => m.option.id === option.id));
-        assert.ok(matched.length > 0, `${id} ${option.id} has no questions`);
+        if (questions.some((q) => questionOptions({ subject_id: id }, q).some((m) => m.option.id === option.id))) withQuestions += 1;
       }
+      assert.ok(withQuestions > 0, `${id} ${slot.id} has no option with questions`);
     }
   }
 });
@@ -82,4 +85,24 @@ test('a registered specification can scope options by the official work identity
   assert.equal(questionForTexts(subject, { work: { id: 'OTHELLO' } }, choice), true);
   assert.equal(questionForTexts(subject, { work: { id: 'THE_TAMING_OF_THE_SHREW' } }, choice), false);
   assert.equal(questionForTexts(subject, { primary_spec_points: ['UNSEEN'] }, choice), true);
+});
+
+test('an option-based spec lists every alternative, so choosing hides the others', () => {
+  // The spec trees hold every option the board offers; any that no slot lists would never be
+  // hidden and would count in spec points learned and flashcard spec lists.
+  const alternatives = {
+    EDX_ALEVEL_HIST_9HI0: /^EDX_HIST_(1[A-H]|2[A-H][12]|3\d+)_/,
+    OCR_GCSE_HIST_J411: /^OCR_GCSE_HIST_(?!HAU)[A-Z]+_/,
+    AQA_ALEVEL_PSYCH_7182: /^AQA_PSYCH_4\.3\.([2-9]|10)_/,
+    AQA_ALEVEL_SOC_7192: /^AQA_SOC_4\.2\.[1-8]_/,
+  };
+  for (const [id, pattern] of Object.entries(alternatives)) {
+    const options = SET_TEXTS[id].slots.flatMap((slot) => slot.options);
+    const loose = [...specPoints(id)].filter((point) => pattern.test(point) && !options.some((option) => optionHasPoint(option, point)));
+    assert.deepEqual(loose, [], `${id} has spec points in no option`);
+  }
+  const subject = { subject_id: 'EDX_ALEVEL_HIST_9HI0' };
+  const spec = readJson('data/specs/EDX_ALEVEL_HIST_9HI0.json');
+  const scoped = textScopeSpec(spec, hiddenTextPoints(subject, { p1: '1h', p2: '2h2', p3: '33' }));
+  assert.deepEqual(scoped.sections.map((section) => section.id), ['EDX_HIST_SEC_P1', 'EDX_HIST_SEC_P2', 'EDX_HIST_SEC_P3']);
 });

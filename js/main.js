@@ -8,11 +8,11 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=examki-nav-2';
+import * as shell from './ui/shell.js?v=teacher-view-1-nav-fit-2';
+import { teacherMode } from './ui/view-mode.js?v=teacher-view-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
-import { installQuestionPromptJumps } from './ui/question-fit.js';
 import { installAssessmentAudioBounds } from './ui/assessment-resources.js';
 import { installModuleScopeHandlers } from './ui/module-scope.js';
 import { installSetTextHandlers } from './ui/set-text-scope.js';
@@ -26,11 +26,11 @@ import { links } from './core/links.js';
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
 const terminalView = () => import('./ui/views/teacher-terminal.js?v=marks-retry-1');
-const pupilClassesView = () => import('./ui/views/pupil-classes.js?v=homework-retry-1');
+const pupilClassesView = () => import('./ui/views/pupil-classes.js?v=school-onboarding-1');
 const joinView = () => import('./ui/views/join-class.js?v=school-progress-1');
-const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=mistakes-1'))[name] });
+const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=mistakes-1-paper-ink-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=mistakes-1'))[name] });
-const papersView = () => import('./ui/views/papers.js?v=set-from-1');
+const papersView = () => import('./ui/views/papers.js?v=set-from-1-teacher-view-1');
 const comingSoonView = () => import('./ui/views/coming-soon.js?v=ai-marking-pilot-1');
 let flashcardsStyles;
 function flashcardsView() {
@@ -56,7 +56,7 @@ function flashcardsView() {
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=examki-nav-2') : import('./ui/views/landing.js?v=paper-story-1')) },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=examki-nav-2-teacher-view-1') : import('./ui/views/landing.js?v=school-onboarding-1')) },
   { path: '/login', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'login' } },
   { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
@@ -65,30 +65,30 @@ const ROUTES = [
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=paper-scripts-2') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1-teacher-view-1-answer-editor-2') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1'), layout: 'focus' },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1-paper-ink-1-answer-editor-1-whole-test-5'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
-  { path: '/hub', load: () => import('./ui/views/hub.js?v=mistakes-1'), auth: true },
+  { path: '/hub', load: () => import('./ui/views/hub.js?v=ai-filter-1'), auth: true },
   { path: '/hub/preset', load: () => import('./ui/views/hub-preset.js?v=hub-builder-5'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
   { path: '/complete', load: () => import('./ui/views/complete.js?v=examki-nav-2'), auth: true },
-  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-7-pass-1-league-1-mistakes-1'), auth: true },
-  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-7-pass-1-league-1-mistakes-1'), auth: true, layout: 'focus', options: { mode: 'study' } },
+  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-8-league-1-mistakes-1-copy-1-grades-1-paper-ink-1-answer-editor-1-ai-2-dates-1-pass-1'), auth: true },
+  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-8-league-1-mistakes-1-copy-1-grades-1-paper-ink-1-answer-editor-1-ai-2-dates-1-pass-1'), auth: true, layout: 'focus', options: { mode: 'study' } },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
   { path: '/notifications', load: () => import('./ui/views/notifications.js?v=bell-1'), auth: true },
-  { path: '/account', load: () => import('./ui/views/account.js?v=teacher-subjects-1'), auth: true },
+  { path: '/account', load: () => import('./ui/views/account.js?v=teacher-view-1'), auth: true },
   { path: '/teacher', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-2'), auth: true, staff: true },
   { path: '/teacher/class/:classId/pupil/:studentId', load: () => import('./ui/views/teacher-pupil.js?v=pupil-progress-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/settings', load: terminalView, auth: true, staff: true },
   { path: '/teacher/school', load: () => import('./ui/views/school-boards.js?v=schools-5'), auth: true, staff: true },
-  { path: '/teacher/school/progress', load: () => import('./ui/views/school-progress.js?v=slt-tools-1'), auth: true, staff: true },
+  { path: '/teacher/school/progress', load: () => import('./ui/views/school-progress.js?v=school-onboarding-1'), auth: true, staff: true },
   { path: '/teacher/school/pupil/:studentId', load: () => import('./ui/views/school-pupil.js?v=slt-tools-1'), auth: true, staff: true },
   { path: '/teacher/set-homework', load: () => import('./ui/views/set-homework-from.js?v=set-from-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/homework', load: () => import('./ui/views/set-homework.js?v=homework-manage-1'), auth: true, staff: true },
@@ -106,9 +106,9 @@ const ROUTES = [
   { path: '/classes/:classId', load: pupilClassesView, auth: true },
   { path: '/join', load: joinView },
   { path: '/join/:code', load: joinView },
-  { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=teacher-signup-1'), auth: true },
+  { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=school-onboarding-1'), auth: true },
   { path: '/teacher-preview', load: () => import('./teacher/preview.js?v=teacher-signup-1'), auth: true },
-  { path: '/teacher-requests', load: () => import('./ui/views/teacher-requests.js?v=schools-3'), auth: true },
+  { path: '/teacher-requests', load: () => import('./ui/views/teacher-requests.js?v=school-onboarding-1'), auth: true },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
   const keys = [];
@@ -203,6 +203,8 @@ async function handleRoute() {
     afterAuth = null;
     return navigate(target, { replace: true });
   }
+  // The teacher version has no student home page: Home is the teacher's classes.
+  if (path === '/' && signedIn && teacherMode()) return navigate('/teacher', { replace: true });
 
   try {
     cleanup?.();
@@ -323,7 +325,6 @@ async function start() {
   observeSourceImages();
   observeExaminerReports();
   installZoom();
-  installQuestionPromptJumps();
   installAssessmentAudioBounds();
   installModuleScopeHandlers({
     getSubject: async (id) => (await getSubjects()).find((subject) => subject.subject_id === id) || null,
@@ -341,6 +342,13 @@ async function start() {
     shell.render();
     if (user) handleRoute(); // guest-only pages redirect onwards from here
     else navigate('/'); // signed out or account deleted
+  });
+  // The version of the site changed (a role check came back different, or an administrator used
+  // the view switch): redraw the frame, then the page. A switch opens that version's home page.
+  document.addEventListener('ppp:view-mode', (event) => {
+    shell.render();
+    if (event.detail?.chosen) navigate(event.detail.teacher ? '/teacher' : '/');
+    else handleRoute();
   });
   // An account that hasn't agreed to the current privacy policy stays in guest mode until it answers.
   api.events.on('privacy', () => openPrivacyGate());

@@ -1,0 +1,2334 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 6,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (tree diagrams)",
+  "method_summary": "Tree with stopping branches; multiply along, add across.",
+  "original_answer": "(b) 12/25; (c) 21/50",
+  "number_profile": {
+   "answer": "fractions"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new bags",
+    "command_word": "Find",
+    "question_text": "Three bags, A, B and C, each contain some red marbles and some green marbles.\n\nBag A contains 1 red marble and 7 green marbles only\nBag B contains 1 red marble and 5 green marbles only\nBag C contains 1 red marble and 3 green marbles only\n\nKemi selects at random one marble from bag A.\nIf it is red, Kemi stops selecting.\nIf it is green, Kemi continues by selecting at random one marble from bag B.\nIf it is red, Kemi stops selecting.\nIf it is green, Kemi continues by selecting at random one marble from bag C.\n\n(a) Draw a tree diagram to represent this information.\n\n(2)\n\n(b) Find the probability that Kemi selects 3 green marbles.\n\n(2)\n\n(c) Find the probability that Kemi selects at least 1 marble of each colour.\n\n(2)",
+    "figures": [],
+    "answer": "(a) A: red 1/8, green 7/8; then B: red 1/6, green 5/6; then C: red 1/4, green 3/4 (branches stop after red); (b) 35/64; (c) 21/64",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) Correct tree shape: a red branch ends, a green branch continues, for A then B then C",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(a) Correct probabilities on all branches: 1/8, 7/8; 1/6, 5/6; 1/4, 3/4",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) 7/8 × 5/6 × 3/4",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 35/64 oe",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) 7/8 × 1/6 + 7/8 × 5/6 × 1/4 (or 1 − 1/8 − 35/64)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 21/64 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Draw the tree: stop after the first red",
+     "(b) multiply the three green branches",
+     "(c) green then red from B, or green, green then red from C"
+    ],
+    "common_errors": [
+     "Drawing branches after a red marble",
+     "(c) Including the path red from A (only one colour)",
+     "Adding instead of multiplying along branches"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q01_U01_S1",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q01abc",
+     "code_result": "(a) A: red 1/8, green 7/8; then B: red 1/6, green 5/6; then C: red 1/4, green 3/4 (branches stop after red); (b) 35/64; (c) 21/64",
+     "number_profile_match": true,
+     "blind_solve_answer": "Tree: first bag A: red (stop) / green; after green, bag B: red (stop) / green; after green, bag C: red / green (no further branches). Branch probs: A R 1/8, G 7/8; B R 1/6, G 5/6; C R 1/4, G 3/4. (b) 35/64 (=0.547). (c) 21/64 (0.328)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new bags",
+    "command_word": "Find",
+    "question_text": "Three bags, A, B and C, each contain some blue counters and some yellow counters.\n\nBag A contains 1 blue counter and 4 yellow counters only\nBag B contains 1 blue counter and 3 yellow counters only\nBag C contains 1 blue counter and 1 yellow counter only\n\nTom selects at random one counter from bag A.\nIf it is blue, Tom stops selecting.\nIf it is yellow, Tom continues by selecting at random one counter from bag B.\nIf it is blue, Tom stops selecting.\nIf it is yellow, Tom continues by selecting at random one counter from bag C.\n\n(a) Draw a tree diagram to represent this information.\n\n(2)\n\n(b) Find the probability that Tom selects 3 yellow counters.\n\n(2)\n\n(c) Find the probability that Tom selects at least 1 counter of each colour.\n\n(2)",
+    "figures": [],
+    "answer": "(a) A: blue 1/5, yellow 4/5; then B: blue 1/4, yellow 3/4; then C: blue 1/2, yellow 1/2 (branches stop after blue); (b) 3/10; (c) 1/2",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) Correct tree shape: a blue branch ends, a yellow branch continues, for A then B then C",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(a) Correct probabilities on all branches: 1/5, 4/5; 1/4, 3/4; 1/2, 1/2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) 4/5 × 3/4 × 1/2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 3/10 oe",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) 4/5 × 1/4 + 4/5 × 3/4 × 1/2 (or 1 − 1/5 − 3/10)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 1/2 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Draw the tree: stop after the first blue",
+     "(b) multiply the three yellow branches",
+     "(c) yellow then blue from B, or yellow, yellow then blue from C"
+    ],
+    "common_errors": [
+     "Drawing branches after a blue counter",
+     "(c) Including the path blue from A (only one colour)",
+     "Adding instead of multiplying along branches"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q01_U01_S2",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q01abc",
+     "code_result": "(a) A: blue 1/5, yellow 4/5; then B: blue 1/4, yellow 3/4; then C: blue 1/2, yellow 1/2 (branches stop after blue); (b) 3/10; (c) 1/2",
+     "number_profile_match": true,
+     "blind_solve_answer": "Tree: first bag A: red (stop) / green; after green, bag B: red (stop) / green; after green, bag C: red / green (no further branches). Branch probs: A B 1/5, Y 4/5; B B 1/4, Y 3/4; C B 1/2, Y 1/2. (b) 3/10. (c) 1/2",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new bags",
+    "command_word": "Find",
+    "question_text": "Three bags, A, B and C, each contain some red beads and some green beads.\n\nBag A contains 2 red beads and 8 green beads only\nBag B contains 1 red bead and 4 green beads only\nBag C contains 1 red bead and 2 green beads only\n\nPriya selects at random one bead from bag A.\nIf it is red, Priya stops selecting.\nIf it is green, Priya continues by selecting at random one bead from bag B.\nIf it is red, Priya stops selecting.\nIf it is green, Priya continues by selecting at random one bead from bag C.\n\n(a) Draw a tree diagram to represent this information.\n\n(2)\n\n(b) Find the probability that Priya selects 3 green beads.\n\n(2)\n\n(c) Find the probability that Priya selects at least 1 bead of each colour.\n\n(2)",
+    "figures": [],
+    "answer": "(a) A: red 1/5, green 4/5; then B: red 1/5, green 4/5; then C: red 1/3, green 2/3 (branches stop after red); (b) 32/75; (c) 28/75",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(a) Correct tree shape: a red branch ends, a green branch continues, for A then B then C",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(a) Correct probabilities on all branches: 1/5, 4/5; 1/5, 4/5; 1/3, 2/3",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) 4/5 × 4/5 × 2/3",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 32/75 oe",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) 4/5 × 1/5 + 4/5 × 4/5 × 1/3 (or 1 − 1/5 − 32/75)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) 28/75 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Draw the tree: stop after the first red",
+     "(b) multiply the three green branches",
+     "(c) green then red from B, or green, green then red from C"
+    ],
+    "common_errors": [
+     "Drawing branches after a red bead",
+     "(c) Including the path red from A (only one colour)",
+     "Adding instead of multiplying along branches"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q01_U01_S3",
+    "marks": 6,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q01abc",
+     "code_result": "(a) A: red 1/5, green 4/5; then B: red 1/5, green 4/5; then C: red 1/3, green 2/3 (branches stop after red); (b) 32/75; (c) 28/75",
+     "number_profile_match": true,
+     "blind_solve_answer": "Tree: first bag A: red (stop) / green; after green, bag B: red (stop) / green; after green, bag C: red / green (no further branches). Branch probs: A R 1/5, G 4/5; B R 1/5, G 4/5; C R 1/3, G 2/3. (b) 32/75 (0.427). (c) 28/75 (0.373)",
+     "blind_solve_match": true,
+     "blind_mark_score": "6/6",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "question_type": "statistics (conditional probability)",
+  "method_summary": "P(B ∩ red)/P(red).",
+  "original_answer": "9/26",
+  "number_profile": {
+   "answer": "fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new bags",
+    "command_word": "Find",
+    "question_text": "Three bags, A, B and C, each contain some red marbles and some green marbles.\n\nBag A contains 1 red marble and 7 green marbles only\nBag B contains 1 red marble and 5 green marbles only\nBag C contains 1 red marble and 3 green marbles only\n\nKemi selects at random one marble from bag A.\nIf it is red, Kemi stops selecting.\nIf it is green, Kemi continues by selecting at random one marble from bag B.\nIf it is red, Kemi stops selecting.\nIf it is green, Kemi continues by selecting at random one marble from bag C.\n\n(d) Given that Kemi selects a red marble, find the probability that it was selected from bag B.\n\n(2)",
+    "figures": [],
+    "answer": "28/87",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(B and red) / P(red) = (7/8 × 1/6) / (1 − 35/64)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "28/87 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(red) = 1 − 35/64 = 29/64",
+     "P(red from B) = 7/48",
+     "Divide: 28/87"
+    ],
+    "common_errors": [
+     "Using P(red from B) without dividing",
+     "Using P(red from bag B alone) = 1/6"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q01_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q01d",
+     "code_result": "28/87",
+     "number_profile_match": true,
+     "blind_solve_answer": "28/87 (0.322)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new bags",
+    "command_word": "Find",
+    "question_text": "Three bags, A, B and C, each contain some blue counters and some yellow counters.\n\nBag A contains 1 blue counter and 4 yellow counters only\nBag B contains 1 blue counter and 3 yellow counters only\nBag C contains 1 blue counter and 1 yellow counter only\n\nTom selects at random one counter from bag A.\nIf it is blue, Tom stops selecting.\nIf it is yellow, Tom continues by selecting at random one counter from bag B.\nIf it is blue, Tom stops selecting.\nIf it is yellow, Tom continues by selecting at random one counter from bag C.\n\n(d) Given that Tom selects a blue counter, find the probability that it was selected from bag B.\n\n(2)",
+    "figures": [],
+    "answer": "2/7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(B and blue) / P(blue) = (4/5 × 1/4) / (1 − 3/10)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "2/7 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(blue) = 1 − 3/10 = 7/10",
+     "P(blue from B) = 1/5",
+     "Divide: 2/7"
+    ],
+    "common_errors": [
+     "Using P(red from B) without dividing",
+     "Using P(blue from bag B alone) = 1/4"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q01_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q01d",
+     "code_result": "2/7",
+     "number_profile_match": true,
+     "blind_solve_answer": "2/7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new bags",
+    "command_word": "Find",
+    "question_text": "Three bags, A, B and C, each contain some red beads and some green beads.\n\nBag A contains 2 red beads and 8 green beads only\nBag B contains 1 red bead and 4 green beads only\nBag C contains 1 red bead and 2 green beads only\n\nPriya selects at random one bead from bag A.\nIf it is red, Priya stops selecting.\nIf it is green, Priya continues by selecting at random one bead from bag B.\nIf it is red, Priya stops selecting.\nIf it is green, Priya continues by selecting at random one bead from bag C.\n\n(d) Given that Priya selects a red bead, find the probability that it was selected from bag B.\n\n(2)",
+    "figures": [],
+    "answer": "12/43",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "P(B and red) / P(red) = (4/5 × 1/5) / (1 − 32/75)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "12/43 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(red) = 1 − 32/75 = 43/75",
+     "P(red from B) = 4/25",
+     "Divide: 12/43"
+    ],
+    "common_errors": [
+     "Using P(red from B) without dividing",
+     "Using P(red from bag B alone) = 1/5"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q01_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q01d",
+     "code_result": "12/43",
+     "number_profile_match": true,
+     "blind_solve_answer": "12/43 (0.279)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1",
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (box plots and outliers)",
+  "method_summary": "IQR, 1.5 × IQR fences, whisker to last non-outlier.",
+  "original_answer": "outliers 7.6, 8.1; whisker 9.1 to 32.5",
+  "number_profile": {
+   "answer": "1 d.p. values"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Complete",
+    "question_text": "A partially completed box plot shows the distribution of the daily maximum air temperature, °C, recorded at a weather station, over 150 days. The box shows the lower quartile 14.2, the median 18 and the upper quartile 22. The whiskers have not been drawn.\n\nAn outlier is defined as a value\nmore than 1.5 × IQR below Q₁ or\nmore than 1.5 × IQR above Q₃\n\nThe three lowest values in the data set are 1.4, 2.1, 3.1\nThe highest value in the data set is 30.6\n\n(a) Complete the box plot, showing clearly any outliers.\n\n(4)",
+    "figures": [],
+    "answer": "IQR = 7.8; fences 2.5 and 33.7; outliers 1.4, 2.1; whiskers from 3.1 to 30.6",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "IQR = 22 − 14.2 = 7.8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "14.2 − 1.5 × 7.8 = 2.5 or 22 + 1.5 × 7.8 = 33.7",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Whiskers drawn to 3.1 and 30.6",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Plotting 1.4 and 2.1 as the only outliers",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = Q₃ − Q₁",
+     "Find both fences",
+     "Values beyond 2.5 are outliers; whisker goes to the most extreme value that is not an outlier"
+    ],
+    "common_errors": [
+     "Drawing the whisker to the fence instead of to a data value",
+     "Missing an outlier",
+     "Plotting a value inside the fence as an outlier"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02a",
+     "code_result": "IQR = 7.8; fences 2.5 and 33.7; outliers 1.4, 2.1; whiskers from 3.1 to 30.6",
+     "number_profile_match": true,
+     "blind_solve_answer": "IQR 7.8, fences 2.5 and 33.7. Whiskers from 3.1 (lower) to 30.6 (upper); outliers 1.4 and 2.1 marked with crosses",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new data (outliers at the top)",
+    "command_word": "Complete",
+    "question_text": "A partially completed box plot shows the distribution of the daily maximum wind gust, in knots, recorded at a coastal weather station, over 120 days. The box shows the lower quartile 18, the median 23 and the upper quartile 29. The whiskers have not been drawn.\n\nAn outlier is defined as a value\nmore than 1.5 × IQR below Q₁ or\nmore than 1.5 × IQR above Q₃\n\nThe three highest values in the data set are 44, 47, 52\nThe lowest value in the data set is 6\n\n(a) Complete the box plot, showing clearly any outliers.\n\n(4)",
+    "figures": [],
+    "answer": "IQR = 11; fences 1.5 and 45.5; outliers 47, 52; whiskers from 6 to 44",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "IQR = 29 − 18 = 11",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "18 − 1.5 × 11 = 1.5 or 29 + 1.5 × 11 = 45.5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Whiskers drawn to 6 and 44",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Plotting 47 and 52 as the only outliers",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = Q₃ − Q₁",
+     "Find both fences",
+     "Values beyond 45.5 are outliers; whisker goes to the most extreme value that is not an outlier"
+    ],
+    "common_errors": [
+     "Drawing the whisker to the fence instead of to a data value",
+     "Missing an outlier",
+     "Plotting a value inside the fence as an outlier"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02a",
+     "code_result": "IQR = 11; fences 1.5 and 45.5; outliers 47, 52; whiskers from 6 to 44",
+     "number_profile_match": true,
+     "blind_solve_answer": "IQR 11, fences 1.5 and 45.5. Whiskers from 6 to 44; outliers 47 and 52 marked with crosses",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Complete",
+    "question_text": "A partially completed box plot shows the distribution of the daily mean air temperature, °C, recorded at a mountain weather station, over 160 days. The box shows the lower quartile 10.4, the median 13.1 and the upper quartile 16.2. The whiskers have not been drawn.\n\nAn outlier is defined as a value\nmore than 1.5 × IQR below Q₁ or\nmore than 1.5 × IQR above Q₃\n\nThe three lowest values in the data set are 0.8, 1.6, 2.4\nThe highest value in the data set is 23.9\n\n(a) Complete the box plot, showing clearly any outliers.\n\n(4)",
+    "figures": [],
+    "answer": "IQR = 5.8; fences 1.7 and 24.9; outliers 0.8, 1.6; whiskers from 2.4 to 23.9",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "IQR = 16.2 − 10.4 = 5.8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "10.4 − 1.5 × 5.8 = 1.7 or 16.2 + 1.5 × 5.8 = 24.9",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Whiskers drawn to 2.4 and 23.9",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Plotting 0.8 and 1.6 as the only outliers",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = Q₃ − Q₁",
+     "Find both fences",
+     "Values beyond 1.7 are outliers; whisker goes to the most extreme value that is not an outlier"
+    ],
+    "common_errors": [
+     "Drawing the whisker to the fence instead of to a data value",
+     "Missing an outlier",
+     "Plotting a value inside the fence as an outlier"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02a",
+     "code_result": "IQR = 5.8; fences 1.7 and 24.9; outliers 0.8, 1.6; whiskers from 2.4 to 23.9",
+     "number_profile_match": true,
+     "blind_solve_answer": "IQR 5.8, fences 1.7 and 24.9. Whiskers from 2.4 to 23.9; outliers 0.8 and 1.6 marked with crosses",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall: which month of the Beijing data the outliers come from (lesson 26)",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (standard deviation from Sxx)",
+  "method_summary": "σ = √(Sxx/n).",
+  "original_answer": "5.19 shown",
+  "number_profile": {
+   "answer": "given 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Show",
+    "question_text": "For the daily maximum air temperature, °C, recorded at a weather station, over 150 days, the following summary statistics are produced.\n\nn = 150    Sₓₓ = 3203.418\n\n(c) Show that, to 3 significant figures, the standard deviation is 4.62 °C\n\n(1)",
+    "figures": [],
+    "answer": "σ = √(3203.418/150) = 4.6213… = 4.62 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "√(3203.418/150) = 4.6213… seen, leading to 4.62",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "σ = √(Sₓₓ/n)"
+    ],
+    "common_errors": [
+     "Dividing by n − 1 without showing the given answer",
+     "Not showing an unrounded value"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U03_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02c",
+     "code_result": "σ = √(3203.418/150) = 4.6213… = 4.62 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "sd=sqrt(3203.418/150)=sqrt(21.356)=4.62",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Show",
+    "question_text": "For the daily maximum wind gust, in knots, recorded at a coastal weather station, over 120 days, the following summary statistics are produced.\n\nn = 120    Sₓₓ = 6844.812\n\n(c) Show that, to 3 significant figures, the standard deviation is 7.55 knots\n\n(1)",
+    "figures": [],
+    "answer": "σ = √(6844.812/120) = 7.5525… = 7.55 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "√(6844.812/120) = 7.5525… seen, leading to 7.55",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "σ = √(Sₓₓ/n)"
+    ],
+    "common_errors": [
+     "Dividing by n − 1 without showing the given answer",
+     "Not showing an unrounded value"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U03_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02c",
+     "code_result": "σ = √(6844.812/120) = 7.5525… = 7.55 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "sd=sqrt(6844.812/120)=7.55",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Show",
+    "question_text": "For the daily mean air temperature, °C, recorded at a mountain weather station, over 160 days, the following summary statistics are produced.\n\nn = 160    Sₓₓ = 2617.25\n\n(c) Show that, to 3 significant figures, the standard deviation is 4.04 °C\n\n(1)",
+    "figures": [],
+    "answer": "σ = √(2617.25/160) = 4.0445… = 4.04 (shown)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "√(2617.25/160) = 4.0445… seen, leading to 4.04",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "σ = √(Sₓₓ/n)"
+    ],
+    "common_errors": [
+     "Dividing by n − 1 without showing the given answer",
+     "Not showing an unrounded value"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U03_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02c",
+     "code_result": "σ = √(2617.25/160) = 4.0445… = 4.04 (shown)",
+     "number_profile_match": true,
+     "blind_solve_answer": "sd=sqrt(2617.25/160)=4.04",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q02_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (normal percentiles)",
+  "method_summary": "2 × 1.2816σ.",
+  "original_answer": "13.3",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Calculate",
+    "question_text": "The daily maximum air temperature, °C, recorded at a weather station is modelled with the random variable\n\nT ~ N(18.5, 4.62²)\n\n(d) Using this model, calculate the 10th to 90th interpercentile range.\n\n(3)",
+    "figures": [],
+    "answer": "11.8 °C",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "z = ±1.2816 (or P₉₀ = 24.421…, P₁₀ = 12.579…)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "2 × 1.2816 × 4.62 or P₉₀ − P₁₀",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 11.8",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P₁₀ and P₉₀ are 1.2816σ either side of the mean",
+     "Range = 2 × 1.2816 × 4.62"
+    ],
+    "common_errors": [
+     "Using z = 1.6449 or 1.96",
+     "Giving P₉₀ only",
+     "Using σ² instead of σ"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U04_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02d",
+     "code_result": "11.8 °C",
+     "number_profile_match": true,
+     "blind_solve_answer": "IPR = 2*1.2816*4.62 = 11.8 C",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Calculate",
+    "question_text": "The daily maximum wind gust, in knots, recorded at a coastal weather station is modelled with the random variable\n\nT ~ N(23.5, 7.55²)\n\n(d) Using this model, calculate the 10th to 90th interpercentile range.\n\n(3)",
+    "figures": [],
+    "answer": "19.4 knots",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "z = ±1.2816 (or P₉₀ = 33.176…, P₁₀ = 13.824…)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "2 × 1.2816 × 7.55 or P₉₀ − P₁₀",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 19.4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P₁₀ and P₉₀ are 1.2816σ either side of the mean",
+     "Range = 2 × 1.2816 × 7.55"
+    ],
+    "common_errors": [
+     "Using z = 1.6449 or 1.96",
+     "Giving P₉₀ only",
+     "Using σ² instead of σ"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U04_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02d",
+     "code_result": "19.4 knots",
+     "number_profile_match": true,
+     "blind_solve_answer": "IPR = 2*1.2816*7.55 = 19.4 knots",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Calculate",
+    "question_text": "The daily mean air temperature, °C, recorded at a mountain weather station is modelled with the random variable\n\nT ~ N(13.6, 4.04²)\n\n(d) Using this model, calculate the 10th to 90th interpercentile range.\n\n(3)",
+    "figures": [],
+    "answer": "10.4 °C",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "z = ±1.2816 (or P₉₀ = 18.778…, P₁₀ = 8.422…)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "2 × 1.2816 × 4.04 or P₉₀ − P₁₀",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 10.4",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P₁₀ and P₉₀ are 1.2816σ either side of the mean",
+     "Range = 2 × 1.2816 × 4.04"
+    ],
+    "common_errors": [
+     "Using z = 1.6449 or 1.96",
+     "Giving P₉₀ only",
+     "Using σ² instead of σ"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q02_U04_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q02d",
+     "code_result": "10.4 °C",
+     "number_profile_match": true,
+     "blind_solve_answer": "IPR = 2*1.2816*4.04 = 10.4 C",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q02_U05",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4",
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall: naming LDS variables not suited to a normal model (lesson 26)",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (hypothesis test for correlation)",
+  "method_summary": "One-tailed PMCC test.",
+  "original_answer": "reject H₀ (0.446 > 0.3438)",
+  "number_profile": {
+   "answer": "conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "Kofi is investigating the relationship between the population, x thousand, and the number of shops, y, for different towns.\n\nKofi takes a random sample of 30 towns and finds the product moment correlation coefficient between x and y to be 0.352\n\n(a) Stating your hypotheses clearly, test, at the 5% level of significance, whether or not the product moment correlation coefficient for the population is greater than zero.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.3061; 0.352 > 0.3061 so reject H₀: evidence that ρ > 0",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ > 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value 0.3061",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reject H₀: there is sufficient evidence that the pmcc for the population is greater than 0 (in context)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed 5%, n = 30: cv = 0.3061",
+     "Compare 0.352 with 0.3061"
+    ],
+    "common_errors": [
+     "Two-tailed critical value",
+     "Hypotheses in terms of r"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03a",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.3061; 0.352 > 0.3061 so reject H₀: evidence that ρ > 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho>0. Critical value (n=30, 5% one-tail) 0.3061; 0.352>0.3061 so reject H0: evidence of positive correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context (flipped: not significant)",
+    "command_word": "Test",
+    "question_text": "Leah is investigating the relationship between the body mass, x kg, and the daily food intake, y grams, for different mammal species.\n\nLeah takes a random sample of 18 mammal species and finds the product moment correlation coefficient between x and y to be 0.371\n\n(a) Stating your hypotheses clearly, test, at the 5% level of significance, whether or not the product moment correlation coefficient for the population is greater than zero.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.4000; 0.371 < 0.4000 so do not reject H₀: insufficient evidence that ρ > 0",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ > 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value 0.4000",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Do not reject H₀: there is insufficient evidence that the pmcc for the population is greater than 0 (in context)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed 5%, n = 18: cv = 0.4000",
+     "Compare 0.371 with 0.4000"
+    ],
+    "common_errors": [
+     "Two-tailed critical value",
+     "Hypotheses in terms of r"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03a",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.4000; 0.371 < 0.4000 so do not reject H₀: insufficient evidence that ρ > 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho>0. Critical value (n=18, 5% one-tail) 0.4000; 0.371<0.4 so do not reject H0: insufficient evidence of positive correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "Sam is investigating the relationship between the area, x km², and the number of fish species, y, for different lakes.\n\nSam takes a random sample of 22 lakes and finds the product moment correlation coefficient between x and y to be 0.401\n\n(a) Stating your hypotheses clearly, test, at the 5% level of significance, whether or not the product moment correlation coefficient for the population is greater than zero.\n\n(3)",
+    "figures": [],
+    "answer": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.3598; 0.401 > 0.3598 so reject H₀: evidence that ρ > 0",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ > 0",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value 0.3598",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Reject H₀: there is sufficient evidence that the pmcc for the population is greater than 0 (in context)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "One-tailed 5%, n = 22: cv = 0.3598",
+     "Compare 0.401 with 0.3598"
+    ],
+    "common_errors": [
+     "Two-tailed critical value",
+     "Hypotheses in terms of r"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03a",
+     "code_result": "H₀: ρ = 0, H₁: ρ > 0; critical value 0.3598; 0.401 > 0.3598 so reject H₀: evidence that ρ > 0",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: rho=0, H1: rho>0. Critical value (n=22, 5% one-tail) 0.3598; 0.401>0.3598 so reject H0: evidence of positive correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (coded data)",
+  "method_summary": "Compare correlation coefficients.",
+  "original_answer": "0.882 closer to 1 than 0.446",
+  "number_profile": {
+   "answer": "explanation"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Explain",
+    "question_text": "Kofi is investigating the relationship between the population, x thousand, and the number of shops, y, for different towns.\n\nKofi takes a random sample of 30 towns and finds the product moment correlation coefficient between x and y to be 0.352\n\nKofi believes that a non-linear model would be a better fit to the data. Kofi codes the data using m = log₁₀x and c = log₁₀y and finds that the product moment correlation coefficient between c and m is 0.927\n\n(b) Explain how this value supports Kofi's belief.\n\n(1)",
+    "figures": [],
+    "answer": "0.927 is closer to 1 than 0.352, so there is a stronger linear relationship between c and m (log y and log x), so a model y = axⁿ fits better",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.927 is closer to 1 than 0.352 / stronger (linear) correlation for the coded data, so the non-linear model is a better fit",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Compare the two correlation coefficients"
+    ],
+    "common_errors": [
+     "Only saying 'strong positive correlation' without comparing"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03b",
+     "code_result": "0.927 is closer to 1 than 0.352, so there is a stronger linear relationship between c and m (log y and log x), so a model y = axⁿ fits better",
+     "number_profile_match": true,
+     "blind_solve_answer": "r between log y and log x (0.927) is much closer to 1 than 0.352: stronger linear relationship in the logs, so a power model y=ax^n fits better",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Explain",
+    "question_text": "Leah is investigating the relationship between the body mass, x kg, and the daily food intake, y grams, for different mammal species.\n\nLeah takes a random sample of 18 mammal species and finds the product moment correlation coefficient between x and y to be 0.371\n\nLeah believes that a non-linear model would be a better fit to the data. Leah codes the data using m = log₁₀x and c = log₁₀y and finds that the product moment correlation coefficient between c and m is 0.958\n\n(b) Explain how this value supports Leah's belief.\n\n(1)",
+    "figures": [],
+    "answer": "0.958 is closer to 1 than 0.371, so there is a stronger linear relationship between c and m (log y and log x), so a model y = axⁿ fits better",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.958 is closer to 1 than 0.371 / stronger (linear) correlation for the coded data, so the non-linear model is a better fit",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Compare the two correlation coefficients"
+    ],
+    "common_errors": [
+     "Only saying 'strong positive correlation' without comparing"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03b",
+     "code_result": "0.958 is closer to 1 than 0.371, so there is a stronger linear relationship between c and m (log y and log x), so a model y = axⁿ fits better",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.958 much closer to 1 than 0.371: stronger linear relationship between logs, supporting non-linear (power) model",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Explain",
+    "question_text": "Sam is investigating the relationship between the area, x km², and the number of fish species, y, for different lakes.\n\nSam takes a random sample of 22 lakes and finds the product moment correlation coefficient between x and y to be 0.401\n\nSam believes that a non-linear model would be a better fit to the data. Sam codes the data using m = log₁₀x and c = log₁₀y and finds that the product moment correlation coefficient between c and m is 0.874\n\n(b) Explain how this value supports Sam's belief.\n\n(1)",
+    "figures": [],
+    "answer": "0.874 is closer to 1 than 0.401, so there is a stronger linear relationship between c and m (log y and log x), so a model y = axⁿ fits better",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.874 is closer to 1 than 0.401 / stronger (linear) correlation for the coded data, so the non-linear model is a better fit",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Compare the two correlation coefficients"
+    ],
+    "common_errors": [
+     "Only saying 'strong positive correlation' without comparing"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03b",
+     "code_result": "0.874 is closer to 1 than 0.401, so there is a stronger linear relationship between c and m (log y and log x), so a model y = axⁿ fits better",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.874 much closer to 1 than 0.401: stronger linear relationship between logs, supporting non-linear (power) model",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_PURE_EXP_6.4",
+   "EDX_MATH_PURE_EXP_6.6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (log models)",
+  "method_summary": "Undo log coding to y = axⁿ.",
+  "original_answer": "a = 0.0151, n = 0.89",
+  "number_profile": {
+   "answer": "a 3 s.f., n given"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Show",
+    "question_text": "Kofi is investigating the relationship between the population, x thousand, and the number of shops, y, for different towns.\n\nKofi takes a random sample of 30 towns and finds the product moment correlation coefficient between x and y to be 0.352\n\nKofi codes the data using m = log₁₀x and c = log₁₀y and obtains the model c = −2.35 + 0.94m\n\n(c) Show that the relationship between y and x can be written in the form y = axⁿ where a and n are constants to be found.\n\n(5)",
+    "figures": [],
+    "answer": "y = 0.00447x^0.94 (a = 0.00447, n = 0.94)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "log₁₀y = −2.35 + 0.94log₁₀x",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses log laws: log₁₀y = log₁₀(10^−2.35) + log₁₀(x^0.94)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "y = 10^−2.35 × x^0.94",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = awrt 0.00447",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "n = 0.94",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Substitute m and c",
+     "Write the constant as log₁₀(10^c₀)",
+     "Combine logs and remove them"
+    ],
+    "common_errors": [
+     "a = −2.35 (forgetting to raise 10 to the power)",
+     "n = 10^0.94"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03c",
+     "code_result": "y = 0.00447x^0.94 (a = 0.00447, n = 0.94)",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=0.00447 x^0.94 (a=10^-2.35=0.00447, n=0.94)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Show",
+    "question_text": "Leah is investigating the relationship between the body mass, x kg, and the daily food intake, y grams, for different mammal species.\n\nLeah takes a random sample of 18 mammal species and finds the product moment correlation coefficient between x and y to be 0.371\n\nLeah codes the data using m = log₁₀x and c = log₁₀y and obtains the model c = 1.48 + 0.72m\n\n(c) Show that the relationship between y and x can be written in the form y = axⁿ where a and n are constants to be found.\n\n(5)",
+    "figures": [],
+    "answer": "y = 30.2x^0.72 (a = 30.2, n = 0.72)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "log₁₀y = 1.48 + 0.72log₁₀x",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses log laws: log₁₀y = log₁₀(10^1.48) + log₁₀(x^0.72)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "y = 10^1.48 × x^0.72",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = awrt 30.2",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "n = 0.72",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Substitute m and c",
+     "Write the constant as log₁₀(10^c₀)",
+     "Combine logs and remove them"
+    ],
+    "common_errors": [
+     "a = 1.48 (forgetting to raise 10 to the power)",
+     "n = 10^0.72"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03c",
+     "code_result": "y = 30.2x^0.72 (a = 30.2, n = 0.72)",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=30.2 x^0.72 (a=10^1.48=30.2, n=0.72)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Show",
+    "question_text": "Sam is investigating the relationship between the area, x km², and the number of fish species, y, for different lakes.\n\nSam takes a random sample of 22 lakes and finds the product moment correlation coefficient between x and y to be 0.401\n\nSam codes the data using m = log₁₀x and c = log₁₀y and obtains the model c = 0.63 + 0.27m\n\n(c) Show that the relationship between y and x can be written in the form y = axⁿ where a and n are constants to be found.\n\n(5)",
+    "figures": [],
+    "answer": "y = 4.27x^0.27 (a = 4.27, n = 0.27)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "log₁₀y = 0.63 + 0.27log₁₀x",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Uses log laws: log₁₀y = log₁₀(10^0.63) + log₁₀(x^0.27)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "y = 10^0.63 × x^0.27",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = awrt 4.27",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "n = 0.27",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Substitute m and c",
+     "Write the constant as log₁₀(10^c₀)",
+     "Combine logs and remove them"
+    ],
+    "common_errors": [
+     "a = 0.63 (forgetting to raise 10 to the power)",
+     "n = 10^0.27"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q03_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q03c",
+     "code_result": "y = 4.27x^0.27 (a = 4.27, n = 0.27)",
+     "number_profile_match": true,
+     "blind_solve_answer": "y=4.27 x^0.27 (a=10^0.63=4.27, n=0.27)",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (probability from a table)",
+  "method_summary": "Relative frequency.",
+  "original_answer": "0.717",
+  "number_profile": {
+   "answer": "3 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Find",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Cornwall. The daily mean total cloud cover for 120 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 2 6 15 31 36 23 7\n\nOne of the 120 days is selected at random.\n\n(a) Find the probability that it has a daily mean total cloud cover of 6 or greater.\n\n(1)",
+    "figures": [],
+    "answer": "11/20 = 0.550",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "11/20 or awrt 0.550",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Add the frequencies for 6, 7, 8 and divide by 120"
+    ],
+    "common_errors": [
+     "Including 5",
+     "Using frequency of 6 only"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04a",
+     "code_result": "11/20 = 0.550",
+     "number_profile_match": true,
+     "blind_solve_answer": "66/120 = 11/20 = 0.55",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Find",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Norfolk. The daily mean total cloud cover for 150 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 2 7 15 30 38 26 24 8\n\nOne of the 150 days is selected at random.\n\n(a) Find the probability that it has a daily mean total cloud cover of 6 or greater.\n\n(1)",
+    "figures": [],
+    "answer": "29/75 = 0.387",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "29/75 or awrt 0.387",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Add the frequencies for 6, 7, 8 and divide by 150"
+    ],
+    "common_errors": [
+     "Including 5",
+     "Using frequency of 6 only"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04a",
+     "code_result": "29/75 = 0.387",
+     "number_profile_match": true,
+     "blind_solve_answer": "58/150 = 29/75 = 0.387",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Find",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Cumbria. The daily mean total cloud cover for 200 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 1 2 9 30 58 67 33\n\nOne of the 200 days is selected at random.\n\n(a) Find the probability that it has a daily mean total cloud cover of 6 or greater.\n\n(1)",
+    "figures": [],
+    "answer": "79/100 = 0.790",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "79/100 or awrt 0.790",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Add the frequencies for 6, 7, 8 and divide by 200"
+    ],
+    "common_errors": [
+     "Including 5",
+     "Using frequency of 6 only"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04a",
+     "code_result": "79/100 = 0.790",
+     "number_profile_match": true,
+     "blind_solve_answer": "158/200 = 79/100 = 0.79",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (binomial model)",
+  "method_summary": "P(X ⩾ 6); expected frequency; compare.",
+  "original_answer": "0.703; 51.7; supports",
+  "number_profile": {
+   "answer": "3 d.p.; 1 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Find",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Cornwall. The daily mean total cloud cover for 120 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 2 6 15 31 36 23 7\n\nOne of the 120 days is selected at random.\n\nMagda models the daily mean total cloud cover with the random variable X ~ B(8, 0.7)\n\nUsing Magda's model,\n\n(b) (i) find P(X ⩾ 6)\n\n(2)\n\n(ii) find, to 1 decimal place, the expected number of days in a sample of 120 days with a daily mean total cloud cover of 7\n\n(2)\n\n(c) Explain whether or not your answers to part (b) support the use of Magda's model.\n\n(1)",
+    "figures": [],
+    "answer": "(i) 0.552; (ii) 23.7; (c) Yes: 23.7 is close to the observed 23 days with 7 oktas (and 0.552 is close to 0.550)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b)(i) 1 − P(X ⩽ 5) or P(6) + P(7) + P(8)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(i) awrt 0.552",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) 120 × P(X = 7) [= 120 × 0.1977…]",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(ii) awrt 23.7",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) Supports: compares 23.7 with 23 (or 0.552 with 0.550)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Binomial cumulative probabilities",
+     "Expected number = 120 × P(X = 7)",
+     "Compare model with observed frequencies"
+    ],
+    "common_errors": [
+     "P(X > 6) instead of P(X ⩾ 6)",
+     "Rounding before multiplying",
+     "No comparison with the data"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04b",
+     "code_result": "(i) 0.552; (ii) 23.7; (c) Yes: 23.7 is close to the observed 23 days with 7 oktas (and 0.552 is close to 0.550)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.552. (ii) 120*P(X=7)=120*0.1977=23.7. (c) Supports the model: model P(X>=6)=0.552 vs observed 0.55, expected 23.7 days vs observed 23",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data (flipped: model does not fit)",
+    "command_word": "Find",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Norfolk. The daily mean total cloud cover for 150 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 2 7 15 30 38 26 24 8\n\nOne of the 150 days is selected at random.\n\nMagda models the daily mean total cloud cover with the random variable X ~ B(8, 0.6)\n\nUsing Magda's model,\n\n(b) (i) find P(X ⩾ 6)\n\n(2)\n\n(ii) find, to 1 decimal place, the expected number of days in a sample of 150 days with a daily mean total cloud cover of 7\n\n(2)\n\n(c) Explain whether or not your answers to part (b) support the use of Magda's model.\n\n(1)",
+    "figures": [],
+    "answer": "(i) 0.315; (ii) 13.4; (c) No: 13.4 is not close to the observed 24 days with 7 oktas, so the model may not be suitable",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b)(i) 1 − P(X ⩽ 5) or P(6) + P(7) + P(8)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(i) awrt 0.315",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) 150 × P(X = 7) [= 150 × 0.0896…]",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(ii) awrt 13.4",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) Does not support: compares 13.4 with 24 (or 0.315 with 0.387)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Binomial cumulative probabilities",
+     "Expected number = 150 × P(X = 7)",
+     "Compare model with observed frequencies"
+    ],
+    "common_errors": [
+     "P(X > 6) instead of P(X ⩾ 6)",
+     "Rounding before multiplying",
+     "No comparison with the data"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04b",
+     "code_result": "(i) 0.315; (ii) 13.4; (c) No: 13.4 is not close to the observed 24 days with 7 oktas, so the model may not be suitable",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.315. (ii) 150*0.08958=13.4. (c) Does not support: observed P(>=6)=0.387 vs 0.315, and 24 days observed with 7 vs expected 13.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Find",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Cumbria. The daily mean total cloud cover for 200 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 1 2 9 30 58 67 33\n\nOne of the 200 days is selected at random.\n\nMagda models the daily mean total cloud cover with the random variable X ~ B(8, 0.8)\n\nUsing Magda's model,\n\n(b) (i) find P(X ⩾ 6)\n\n(2)\n\n(ii) find, to 1 decimal place, the expected number of days in a sample of 200 days with a daily mean total cloud cover of 7\n\n(2)\n\n(c) Explain whether or not your answers to part (b) support the use of Magda's model.\n\n(1)",
+    "figures": [],
+    "answer": "(i) 0.797; (ii) 67.1; (c) Yes: 67.1 is close to the observed 67 days with 7 oktas (and 0.797 is close to 0.790)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b)(i) 1 − P(X ⩽ 5) or P(6) + P(7) + P(8)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(i) awrt 0.797",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) 200 × P(X = 7) [= 200 × 0.3355…]",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b)(ii) awrt 67.1",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c) Supports: compares 67.1 with 67 (or 0.797 with 0.790)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Binomial cumulative probabilities",
+     "Expected number = 200 × P(X = 7)",
+     "Compare model with observed frequencies"
+    ],
+    "common_errors": [
+     "P(X > 6) instead of P(X ⩾ 6)",
+     "Rounding before multiplying",
+     "No comparison with the data"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04b",
+     "code_result": "(i) 0.797; (ii) 67.1; (c) Yes: 67.1 is close to the observed 67 days with 7 oktas (and 0.797 is close to 0.790)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.797. (ii) 200*0.33554=67.1. (c) Supports: observed 0.79 vs 0.797, and 67 days observed vs 67.1 expected",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q04_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (model assumptions)",
+  "method_summary": "Proportion; independence check.",
+  "original_answer": "0.821; not independent",
+  "number_profile": {
+   "answer": "3 d.p.; comment"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Comment",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Cornwall. The daily mean total cloud cover for 120 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 2 6 15 31 36 23 7\n\nOne of the 120 days is selected at random.\n\nMagda models the daily mean total cloud cover with the random variable X ~ B(8, 0.7), so that P(X ⩾ 6) = 0.552\n\nThere were 7 days that had a daily mean total cloud cover of 8. For these 7 days the daily mean total cloud cover for the following day is shown below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 0 0 1 1 1 2 2\n\n(d) Find the proportion of these days when the daily mean total cloud cover was 6 or greater.\n\n(1)\n\n(e) Comment on Magda's model in light of your answer to part (d).\n\n(2)",
+    "figures": [],
+    "answer": "(d) 5/7 = 0.714; (e) 0.714 is much higher than 0.552: a very cloudy day is more likely to follow a very cloudy day, so days are not independent and the model may not be suitable",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(d) awrt 0.714",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) Compares 0.714 with 0.552: much higher",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(e) Days are not independent, so the (binomial) model may not be suitable",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Proportion from the second table",
+     "Binomial needs independent trials"
+    ],
+    "common_errors": [
+     "Comparing with the wrong probability",
+     "No conclusion about the model"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U03_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04d",
+     "code_result": "(d) 5/7 = 0.714; (e) 0.714 is much higher than 0.552: a very cloudy day is more likely to follow a very cloudy day, so days are not independent and the model may not be suitable",
+     "number_profile_match": true,
+     "blind_solve_answer": "(d) 5/7 = 0.714. (e) 0.714 is greater than 0.552: after a day of 8 oktas, high cover is more likely, so days are not independent; model (which assumes independence) is not suitable",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Comment",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Norfolk. The daily mean total cloud cover for 150 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 2 7 15 30 38 26 24 8\n\nOne of the 150 days is selected at random.\n\nMagda models the daily mean total cloud cover with the random variable X ~ B(8, 0.6), so that P(X ⩾ 6) = 0.315\n\nThere were 8 days that had a daily mean total cloud cover of 8. For these 8 days the daily mean total cloud cover for the following day is shown below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 0 1 1 1 2 2 1\n\n(d) Find the proportion of these days when the daily mean total cloud cover was 6 or greater.\n\n(1)\n\n(e) Comment on Magda's model in light of your answer to part (d).\n\n(2)",
+    "figures": [],
+    "answer": "(d) 5/8 = 0.625; (e) 0.625 is much higher than 0.315: a very cloudy day is more likely to follow a very cloudy day, so days are not independent and the model may not be suitable",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(d) awrt 0.625",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) Compares 0.625 with 0.315: much higher",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(e) Days are not independent, so the (binomial) model may not be suitable",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Proportion from the second table",
+     "Binomial needs independent trials"
+    ],
+    "common_errors": [
+     "Comparing with the wrong probability",
+     "No conclusion about the model"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U03_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04d",
+     "code_result": "(d) 5/8 = 0.625; (e) 0.625 is much higher than 0.315: a very cloudy day is more likely to follow a very cloudy day, so days are not independent and the model may not be suitable",
+     "number_profile_match": true,
+     "blind_solve_answer": "(d) 5/8 = 0.625. (e) 0.625 is much greater than 0.315: high cover more likely after a cloudy day, suggesting dependence between days, so the model is unsuitable",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data (flipped: independence is supported)",
+    "command_word": "Comment",
+    "question_text": "Magda is studying the daily mean total cloud cover, in oktas, at a weather station in Cumbria. The daily mean total cloud cover for 200 days is summarised below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 1 2 9 30 58 67 33\n\nOne of the 200 days is selected at random.\n\nMagda models the daily mean total cloud cover with the random variable X ~ B(8, 0.8), so that P(X ⩾ 6) = 0.797\n\nThere were 33 days that had a daily mean total cloud cover of 8. For these 33 days the daily mean total cloud cover for the following day is shown below.\n\nDaily mean total cloud cover (oktas): 0 1 2 3 4 5 6 7 8\nFrequency (number of days):           0 0 0 1 2 4 10 11 5\n\n(d) Find the proportion of these days when the daily mean total cloud cover was 6 or greater.\n\n(1)\n\n(e) Comment on Magda's model in light of your answer to part (d).\n\n(2)",
+    "figures": [],
+    "answer": "(d) 26/33 = 0.788; (e) 0.788 is close to 0.797, so the cloud cover on a day seems independent of the day before; this supports the model",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(d) awrt 0.788",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(e) Compares 0.788 with 0.797: similar",
+      "accept": []
+     },
+     {
+      "mark": "dB1",
+      "criterion": "(e) Days appear independent, so the model is supported",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Proportion from the second table",
+     "Binomial needs independent trials"
+    ],
+    "common_errors": [
+     "Comparing with the wrong probability",
+     "No conclusion about the model"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q04_U03_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q04d",
+     "code_result": "(d) 26/33 = 0.788; (e) 0.788 is close to 0.797, so the cloud cover on a day seems independent of the day before; this supports the model",
+     "number_profile_match": true,
+     "blind_solve_answer": "(d) 26/33 = 0.788. (e) 0.788 is very close to model value 0.797: no evidence of dependence between consecutive days, consistent with the model",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (normal, finding σ and a percentile)",
+  "method_summary": "Inverse normal twice.",
+  "original_answer": "σ = 0.357, k = 25.09",
+  "number_profile": {
+   "answer": "2 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills bags of sugar. The amount put into each, D g, follows a normal distribution with mean 1000 g\n\nGiven that 20% of bags contain less than 994.6 g\n\n(a) find, to 2 decimal places, the value of k such that P(994.6 < D < k) = 0.47\n\n(5)",
+    "figures": [],
+    "answer": "σ = 6.416; k = 1002.82",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(994.6 − 1000)/σ = −0.8416",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "σ = awrt 6.416",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "P(D < k) = 0.67 or P(D > k) = 0.33",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(k − 1000)/σ = 0.4399",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = awrt 1002.82",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "z for the lower 20%: −0.8416, so σ = 6.4163",
+     "P(D < k) = 0.2 + 0.47 = 0.67",
+     "k = 1000 + 0.4399σ"
+    ],
+    "common_errors": [
+     "Using P(D < k) = 0.47",
+     "Sign error in the standardisation",
+     "Wrong z value from the table"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05a",
+     "code_result": "σ = 6.416; k = 1002.82",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=1002.82",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills cartons of juice. The amount put into each, D ml, follows a normal distribution with mean 500 ml\n\nGiven that 10% of cartons contain less than 496.8 ml\n\n(a) find, to 2 decimal places, the value of k such that P(496.8 < D < k) = 0.46\n\n(5)",
+    "figures": [],
+    "answer": "σ = 2.497; k = 500.38",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(496.8 − 500)/σ = −1.2816",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "σ = awrt 2.497",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "P(D < k) = 0.56 or P(D > k) = 0.44",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(k − 500)/σ = 0.1510",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = awrt 500.38",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "z for the lower 10%: −1.2816, so σ = 2.4969",
+     "P(D < k) = 0.1 + 0.46 = 0.56",
+     "k = 500 + 0.1510σ"
+    ],
+    "common_errors": [
+     "Using P(D < k) = 0.46",
+     "Sign error in the standardisation",
+     "Wrong z value from the table"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05a",
+     "code_result": "σ = 2.497; k = 500.38",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=500.38",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills bottles of olive oil. The amount put into each, D ml, follows a normal distribution with mean 750 ml\n\nGiven that 5% of bottles contain less than 741.2 ml\n\n(a) find, to 2 decimal places, the value of k such that P(741.2 < D < k) = 0.48\n\n(5)",
+    "figures": [],
+    "answer": "σ = 5.350; k = 750.40",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(741.2 − 750)/σ = −1.6449",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "σ = awrt 5.350",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "P(D < k) = 0.53 or P(D > k) = 0.47",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(k − 750)/σ = 0.0753",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = awrt 750.40",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "z for the lower 5%: −1.6449, so σ = 5.3499",
+     "P(D < k) = 0.05 + 0.48 = 0.53",
+     "k = 750 + 0.0753σ"
+    ],
+    "common_errors": [
+     "Using P(D < k) = 0.48",
+     "Sign error in the standardisation",
+     "Wrong z value from the table"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05a",
+     "code_result": "σ = 5.350; k = 750.40",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=750.40",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "question_type": "statistics (normal approximation to binomial)",
+  "method_summary": "N(np, np(1−p)) with continuity correction.",
+  "original_answer": "0.912",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills bags of sugar. The amount put into each, D g, follows a normal distribution with mean 1000 g\n\nGiven that 20% of bags contain less than 994.6 g\n\nThe value k is such that P(994.6 < D < k) = 0.47\n\nA random sample of 100 bags is taken.\n\n(b) Using a normal approximation, find the probability that fewer than half of these contain between 994.6 g and k g\n\n(3)",
+    "figures": [],
+    "answer": "0.692",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Y ~ B(100, 0.47) → W ~ N(47, 24.91)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "P(Y < 50) = P(Y ⩽ 49) ≈ P(W < 49.5) and standardises",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.692",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Mean np = 47, variance np(1 − p) = 24.91",
+     "Continuity correction: W < 49.5"
+    ],
+    "common_errors": [
+     "No continuity correction or using 50.5",
+     "Using variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05b",
+     "code_result": "0.692",
+     "number_profile_match": true,
+     "blind_solve_answer": "Y~B(100,0.47)~N(47,24.91); P(Y<=49)=P(Z<(49.5-47)/4.991)=0.692",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills cartons of juice. The amount put into each, D ml, follows a normal distribution with mean 500 ml\n\nGiven that 10% of cartons contain less than 496.8 ml\n\nThe value k is such that P(496.8 < D < k) = 0.46\n\nA random sample of 150 cartons is taken.\n\n(b) Using a normal approximation, find the probability that fewer than half of these contain between 496.8 ml and k ml\n\n(3)",
+    "figures": [],
+    "answer": "0.816",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Y ~ B(150, 0.46) → W ~ N(69, 37.26)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "P(Y < 75) = P(Y ⩽ 74) ≈ P(W < 74.5) and standardises",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.816",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Mean np = 69, variance np(1 − p) = 37.26",
+     "Continuity correction: W < 74.5"
+    ],
+    "common_errors": [
+     "No continuity correction or using 75.5",
+     "Using variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05b",
+     "code_result": "0.816",
+     "number_profile_match": true,
+     "blind_solve_answer": "Y~B(150,0.46)~N(69,37.26); P(Y<=74)=P(Z<0.901)=0.816",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Find",
+    "question_text": "A machine fills bottles of olive oil. The amount put into each, D ml, follows a normal distribution with mean 750 ml\n\nGiven that 5% of bottles contain less than 741.2 ml\n\nThe value k is such that P(741.2 < D < k) = 0.48\n\nA random sample of 300 bottles is taken.\n\n(b) Using a normal approximation, find the probability that fewer than half of these contain between 741.2 ml and k ml\n\n(3)",
+    "figures": [],
+    "answer": "0.737",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Y ~ B(300, 0.48) → W ~ N(144, 74.88)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "P(Y < 150) = P(Y ⩽ 149) ≈ P(W < 149.5) and standardises",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.737",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Mean np = 144, variance np(1 − p) = 74.88",
+     "Continuity correction: W < 149.5"
+    ],
+    "common_errors": [
+     "No continuity correction or using 150.5",
+     "Using variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05b",
+     "code_result": "0.737",
+     "number_profile_match": true,
+     "blind_solve_answer": "Y~B(300,0.48)~N(144,74.88); P(Y<=149)=P(Z<0.636)=0.737",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2019_JUNE_31_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.3"
+  ],
+  "crossover_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "question_type": "statistics (test for a normal mean)",
+  "method_summary": "One-tailed z-test with σ/√n.",
+  "original_answer": "p = 0.0468, reject H₀",
+  "number_profile": {
+   "answer": "conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context (flipped: not significant)",
+    "command_word": "Test",
+    "question_text": "A machine fills bags of sugar. The amount put into each, D g, follows a normal distribution with mean 1000 g\n\nThe machine is adjusted so that the standard deviation of the amount is now 4 g\n\nFollowing the adjustments, Hannah believes that the mean amount put in each is less than 1000 g\n\nShe takes a random sample of 25 bags and finds the mean amount to be 998.8 g\n\n(c) Test Hannah's belief at the 5% level of significance. You should state your hypotheses clearly.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 1000, H₁: μ < 1000; P(D̄ < 998.8) = 0.0668 > 0.05 (or critical value 998.684); do not reject H₀: insufficient evidence to support Hannah's belief",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 1000, H₁: μ < 1000",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "D̄ ~ N(1000, 4²/25)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(D̄ < 998.8) = awrt 0.0668 (z = −1.500) or critical value 998.684",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Compares 0.0668 with 0.05 (or 998.8 with 998.684)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "There is insufficient evidence to support Hannah's belief",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Standard error 4/√25",
+     "z = −1.500",
+     "One-tailed 5%"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Two-tailed test",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05c",
+     "code_result": "H₀: μ = 1000, H₁: μ < 1000; P(D̄ < 998.8) = 0.0668 > 0.05 (or critical value 998.684); do not reject H₀: insufficient evidence to support Hannah's belief",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: mu=1000, H1: mu<1000; Xbar~N(1000,4^2/25), z=-1.5 (p=0.0668)>-1.645: do not reject H0; insufficient evidence mean is less than 1000 g",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "A machine fills cartons of juice. The amount put into each, D ml, follows a normal distribution with mean 500 ml\n\nThe machine is adjusted so that the standard deviation of the amount is now 1.5 ml\n\nFollowing the adjustments, Hannah believes that the mean amount put in each is less than 500 ml\n\nShe takes a random sample of 16 cartons and finds the mean amount to be 499.3 ml\n\n(c) Test Hannah's belief at the 5% level of significance. You should state your hypotheses clearly.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 500, H₁: μ < 500; P(D̄ < 499.3) = 0.0310 < 0.05 (or critical value 499.383); reject H₀: sufficient evidence to support Hannah's belief",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 500, H₁: μ < 500",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "D̄ ~ N(500, 1.5²/16)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(D̄ < 499.3) = awrt 0.0310 (z = −1.867) or critical value 499.383",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Compares 0.0310 with 0.05 (or 499.3 with 499.383)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "There is sufficient evidence to support Hannah's belief",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Standard error 1.5/√16",
+     "z = −1.867",
+     "One-tailed 5%"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Two-tailed test",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05c",
+     "code_result": "H₀: μ = 500, H₁: μ < 500; P(D̄ < 499.3) = 0.0310 < 0.05 (or critical value 499.383); reject H₀: sufficient evidence to support Hannah's belief",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: mu=500, H1: mu<500; z=-1.867 (p=0.031)<-1.645: reject H0; evidence mean is below 500 ml",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context",
+    "command_word": "Test",
+    "question_text": "A machine fills bottles of olive oil. The amount put into each, D ml, follows a normal distribution with mean 750 ml\n\nThe machine is adjusted so that the standard deviation of the amount is now 2.4 ml\n\nFollowing the adjustments, Hannah believes that the mean amount put in each is less than 750 ml\n\nShe takes a random sample of 12 bottles and finds the mean amount to be 748.6 ml\n\n(c) Test Hannah's belief at the 5% level of significance. You should state your hypotheses clearly.\n\n(5)",
+    "figures": [],
+    "answer": "H₀: μ = 750, H₁: μ < 750; P(D̄ < 748.6) = 0.0217 < 0.05 (or critical value 748.860); reject H₀: sufficient evidence to support Hannah's belief",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 750, H₁: μ < 750",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "D̄ ~ N(750, 2.4²/12)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(D̄ < 748.6) = awrt 0.0217 (z = −2.021) or critical value 748.860",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Compares 0.0217 with 0.05 (or 748.6 with 748.860)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "There is sufficient evidence to support Hannah's belief",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Standard error 2.4/√12",
+     "z = −2.021",
+     "One-tailed 5%"
+    ],
+    "common_errors": [
+     "Using σ instead of σ/√n",
+     "Two-tailed test",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2019_JUNE_31_Q05_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2019_june_31.py::q05c",
+     "code_result": "H₀: μ = 750, H₁: μ < 750; P(D̄ < 748.6) = 0.0217 < 0.05 (or critical value 748.860); reject H₀: sufficient evidence to support Hannah's belief",
+     "number_profile_match": true,
+     "blind_solve_answer": "H0: mu=750, H1: mu<750; z=-2.02 (p=0.022)<-1.645: reject H0; evidence mean is below 750 ml",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

@@ -1,9 +1,10 @@
 // Paper lists. One view serves every paper section, kept apart by `paperType`:
 //   /papers     → Official past papers (Phase 1)
-//   /ai-papers  → AI past papers      (Phase 2, when its feature flag is enabled)
+//   /ai-papers  → AI practice papers  (Phase 2, when its feature flag is enabled)
 //   /predicted  → AI predicted papers (Phase 3, when its feature flag is enabled)
 
 import { PAPER_TYPES } from '../../config/app.config.js';
+import { isEnabled } from '../../config/phases.js';
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { fmtMinutes, groupBy, naturalCompare, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
@@ -19,12 +20,13 @@ import { banner, emptyState, meter, pageHead, ragBadge, sourceBadge } from '../u
 import { links, routeOf } from '../../core/links.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
+import { paperDisplayTitle } from '../paper-title.js';
 import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
-import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
+import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
 
 const INTRO = {
   real_past_paper: 'Find exam papers and official resources for your subjects',
-  ai_past_paper: 'full practice papers written by AI, always kept apart from official papers',
+  ai_past_paper: 'full practice papers written by AI, each modelled on a real past paper and always kept apart from official ones',
   predicted_paper: 'predicted papers for the next exam series, built from past paper trends',
 };
 
@@ -95,9 +97,12 @@ export async function mount(element, context) {
 
   if (browsingAsGuest && !requested) return mountGuestCatalogue(element, context, head);
 
-  const student = await loadStudent(requested ? [...api.getProgress().enrolled_subjects, requested] : null);
+  // The teacher version lists the subjects the teacher teaches; pupils see the subjects they study.
+  const taught = browsingAsGuest ? null : await taughtSubjects();
+  const ownIds = taught ?? api.getProgress().enrolled_subjects;
+  const student = await loadStudent(requested ? [...ownIds, requested] : taught);
   const { progress, bundles } = student;
-  const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.has_written_exam);
+  const enrolled = ownIds.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.has_written_exam);
   const requestedBundle = bundles.get(requested);
   const bundle = requestedBundle
     ? requestedBundle
@@ -106,7 +111,12 @@ export async function mount(element, context) {
     if (browsingAsGuest) return mountGuestCatalogue(element, context, head);
     setHtml(
       element,
-      html`${head()}${emptyState({
+      html`${head()}${taught ? emptyState({
+        iconName: 'cap',
+        title: 'Choose the subjects you teach',
+        text: 'Papers are listed for the subjects you teach.',
+        action: html`<a class="btn btn--primary" href="${links.account()}">Choose subjects</a>`,
+      }) : emptyState({
         iconName: 'cap',
         title: 'Add a subject first',
         text: 'Papers are listed for the subjects you study.',
@@ -121,11 +131,13 @@ export async function mount(element, context) {
     setHtml(element, html`${head(subject.subject)}${questionAvailabilityNotice(bundle, 'no-written')}`);
     return;
   }
-  const isEnrolled = enrolled.includes(bundle);
-  const visibleSubjects = isEnrolled ? enrolled : [...enrolled, bundle];
+  // Teachers browse their subjects without saving study settings (tier, last subject) to their account.
+  const isEnrolled = !taught && enrolled.includes(bundle);
+  const visibleSubjects = enrolled.includes(bundle) ? enrolled : [...enrolled, bundle];
   if (isEnrolled && progress.preferences.lastSubject !== subject.subject_id) api.setPreference('lastSubject', subject.subject_id);
 
   const papers = bundle.papers.filter((paper) => paper.paper_type === paperType);
+  const aiPaperCount = isEnabled('aiPastPapers') ? bundle.papers.filter((paper) => paper.paper_type === 'ai_past_paper').length : 0;
   // Teacher accounts can set a paper as homework. Teachers see that in place of sitting it;
   // administrators see both. Pupils see no change.
   const hwRole = await homeworkRole();
@@ -197,7 +209,7 @@ export async function mount(element, context) {
       <p class="paper-card__meta">
         ${paper.total_marks} marks${incomplete ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${practiceTime}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
       </p>
-      ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
+      ${paper.is_sample || paper.paper_type === 'ai_past_paper' ? html`<p style="margin-top:8px">${sourceBadge(paper)}${paper.shadow_of_title ? html` <span class="small muted">modelled on the official ${paperDisplayTitle({ ...paper, title: paper.shadow_of_title })}</span>` : ''}</p>` : ''}
       ${hwRole === 'teacher' ? html`<div class="paper-card__foot">
         ${settable(paper) ? html`<a class="btn btn--sm btn--ghost" href="${paperHref(paper)}">View</a>${hwButton(paper, true)}`
           : html`<span class="paper-card__status" title="Some of this paper's questions are not on the site yet, so it can't be set as homework.">Not all questions on the site yet</span><a class="btn btn--sm" href="${paperHref(paper)}">View</a>`}
@@ -229,7 +241,7 @@ export async function mount(element, context) {
       return emptyState({
         iconName: 'file',
         title: papers.length ? 'No papers match these filters' : 'No papers here yet',
-        text: papers.length ? 'Change the filters to see more.' : subject.catalogue_note || 'Papers for this subject have not been added.',
+        text: papers.length ? 'Change the filters to see more.' : paperType === 'ai_past_paper' ? 'AI practice papers are available for Edexcel GCSE Maths (1MA1 Higher) and A-level Maths (9MA0) so far.' : subject.catalogue_note || 'Papers for this subject have not been added.',
       });
     }
     // Undated official samples (year null) sort last under their own heading, never "null".
@@ -274,12 +286,17 @@ export async function mount(element, context) {
       <p class="muted small" style="margin-top:10px">
         ${paperType === 'real_past_paper'
           ? html`Question papers and mark schemes are published by ${subject.board}. ${hwRole === 'teacher' ? 'Open the paper there, or set it as homework for a class.' : 'Open the paper there, sit it here against the clock, then log your marks.'}`
-          : `${plural(papers.length, 'paper')} available.`}
+          : paperType === 'ai_past_paper' ? `${plural(papers.length, 'paper')}: AI versions of official papers, question by question, with mark schemes. Written by AI, not by ${subject.board}.` : `${plural(papers.length, 'paper')} available.`}
         ${hasUnverifiedCatalogue ? ' Paper details come from the specification, so check them against the board if something looks wrong.' : ''}
       </p>
       ${paperType === 'real_past_paper' && subject.official_url
         ? html`<a class="btn btn--sm" style="margin-top:14px" href="${subject.official_url}" target="_blank" rel="noopener">${subject.board} past papers ${icon('external', { size: 15 })}</a>`
         : ''}
+      ${paperType === 'real_past_paper' && aiPaperCount
+        ? html`<p style="margin-top:10px"><a class="btn btn--sm" href="${links.papers(subject.subject_id, 'ai_past_paper', linkTier)}">${icon('sparkle', { size: 15 })} AI practice papers (${aiPaperCount})</a></p>`
+        : paperType === 'ai_past_paper'
+          ? html`<p style="margin-top:10px"><a class="btn btn--sm" href="${links.papers(subject.subject_id, 'real_past_paper', linkTier)}">Official past papers</a></p>`
+          : ''}
     </div>
     <div class="card tilt-2 side-filters">
       <i class="tape tape--l" aria-hidden="true"></i>
@@ -328,7 +345,7 @@ export async function mount(element, context) {
       <div class="stack stack--lg" style="${scStyle(subject)}">
         ${browsingAsGuest
           ? html`<div><a class="btn btn--sm" href="${guestCatalogueHref(subject)}">Choose another subject or board</a></div>`
-          : subjectPills(visibleSubjects, subject.subject_id, (id) => links.papers(id, paperType, id === subject.subject_id ? requestedTier : null))}
+          : subjectPills(visibleSubjects, subject.subject_id, (id) => links.papers(id, paperType, id === subject.subject_id ? requestedTier : null), taught ? links.account() : undefined)}
         ${subject.catalogue_note ? banner(subject.catalogue_note) : ''}
         ${moduleScopeBanner(bundle)}
         <div class="with-side">
