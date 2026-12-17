@@ -155,9 +155,10 @@ export function resolveTestSnapshot(snapshot, bundle, { sourceRevisions = {} } =
       if (current === part.fingerprint || matchesPreviousBiologyBTopicBasis(question, paper, part.fingerprint)) {
         return { question, paper };
       }
-      // J560 exports made before parts were linked retain the exact printed selection.
+      // OCR exports made before parts were linked retain the exact printed selection.
       // Accept the former fingerprint only if clearing the new links accounts for all changes.
-      if (question.subject_id === 'OCR_GCSE_MATHS_J560' && question.depends_on_question_ids?.length) {
+      if ((question.subject_id === 'OCR_GCSE_MATHS_J560' || /^OCR_J(?:24[789]|25[0789]|260)_/.test(question.paper_id))
+          && question.depends_on_question_ids?.length) {
         const frozenQuestion = { ...question, depends_on_question_ids: [] };
         if (contentFingerprint(frozenQuestion, paper) === part.fingerprint) {
           return { question: frozenQuestion, paper };
@@ -167,7 +168,8 @@ export function resolveTestSnapshot(snapshot, bundle, { sourceRevisions = {} } =
       const review = reviews.find((entry) => entry && entry.before === part.fingerprint && entry.after === current);
       if (!review) return null;
       return {
-        question, paper, compatibleRevision: true,
+        question: review.previouslyStandalone ? { ...question, depends_on_question_ids: [] } : question,
+        paper, compatibleRevision: true,
         promptRevised: Boolean(review.promptRevised), compatibleCrops: review.compatibleCrops,
         compatibleSchemeCrops: review.compatibleSchemeCrops,
       };

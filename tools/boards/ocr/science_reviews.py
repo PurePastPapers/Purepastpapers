@@ -70,3 +70,40 @@ def apply_layout(result, qp=None, ms=None, *, write=False, draw=render):
         by_key[key]['scheme_scope'] = scope
     for key, note in review.get('notes', {}).items():
         by_key[key]['scheme_source_note'] = note
+
+# Only earlier student work belongs here. Supplied data, alternate methods
+# and optional error-carried-forward marks do not require an extra answer.
+REQUIRES = json.loads(Path(__file__).with_name('reviewed-science-prerequisites.json').read_text(encoding='utf-8'))
+POWER_NOTE = ('<p>The printed reference to (b)(ii) is a misprint. Use the power '
+              'from 17(c)(ii), as specified in the mark scheme.</p>')
+
+
+def apply_prerequisites(result):
+    pid = result['paper']['paper_id']
+    review = REQUIRES.get(pid)
+    if not review:
+        return
+    questions = result['questions']
+    by_label = {item['part_label']: item for item in questions}
+    order = {item['question_id']: index for index, item in enumerate(questions)}
+    if len(by_label) != len(questions):
+        raise ValueError(f'{pid}: duplicate science part labels')
+    for label, (key, marks) in review['parts'].items():
+        item = by_label.get(label)
+        if (not item or item['paper_id'] != pid or item['question_id'] != f'{pid}_{key}'
+                or item['marks'] != marks or item['provenance']['question_paper_sha256'] != review['source']
+                or item['provenance']['mark_scheme_sha256'] != review['scheme']):
+            raise ValueError(f'{pid}: check the OCR prerequisite review for {label}')
+    for label, inputs in review['requires'].items():
+        item = by_label[label]
+        earlier = [by_label[name] for name in inputs]
+        ids = [q['question_id'] for q in earlier]
+        if (not ids or any(q['parent_question_id'] != item['parent_question_id'] for q in earlier)
+                or sorted(set(ids + [item['question_id']]), key=order.get) != ids + [item['question_id']]
+                or item.get('depends_on_question_ids', ids) != ids):
+            raise ValueError(f'{pid}: incompatible earlier work for {label}')
+        item['depends_on_question_ids'] = ids
+        if pid == 'OCR_J249_2022_JUNE_01' and label == '17(c)(iii)':
+            if item['content']['question_html'] not in ('', POWER_NOTE):
+                raise ValueError('Recheck the reference note for 17(c)(iii)')
+            item['content']['question_html'] = POWER_NOTE

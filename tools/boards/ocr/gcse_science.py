@@ -27,7 +27,7 @@ from pathlib import Path
 from tools.boards.common.packs import ROOT, write_json, write_pack
 from tools.boards.ocr import written_bank as wb
 from tools.boards.ocr.science_materials import attach_science_materials
-from tools.boards.ocr.science_reviews import apply_layout
+from tools.boards.ocr.science_reviews import apply_layout, apply_prerequisites
 
 SITE = 'https://www.ocr.org.uk'
 DATA = ROOT / 'data'
@@ -349,6 +349,7 @@ def bank(code, sources, write, report, index):
         if res:
             apply_layout(res, sources / wb.split_url(paper['full_paper_pdf_url'])[0],
                          sources / wb.split_url(paper['full_mark_scheme_pdf_url'])[0], write=write)
+            apply_prerequisites(res)
             for qq in res['questions']:
                 qq['tier'] = paper.get('tier')
             results.append(res)
