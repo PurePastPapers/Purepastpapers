@@ -3205,7 +3205,7 @@
               0.041997,
               0.461172,
               0.958003,
-              0.505425
+              0.502226
             ]
           }
         ],
@@ -3238,7 +3238,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop above the new grid.",
+        "part_display_review_source": "d09be12a6c3822e06fc8ebfab127f87c4e271bdfd6a4cfa219fd7a1b5e027b1b"
       },
       "part_label": "(a)"
     },
@@ -3334,21 +3337,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "The diagram below shows triangle P and triangle Q drawn on a grid. y 7 6 5 Q 4 3 2 P 1 x O 1 2 3 4 5 6 7 8 9 10 11 12",
         "context_regions": [
           {
             "page": 13,
             "bbox": [
-              0.041997,
-              0.506285,
-              0.958003,
-              0.769565
+              0.042,
+              0.502226,
+              0.958,
+              0.772255
             ]
           }
         ],
-        "context_includes_stem_image": "Q12_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3361,7 +3362,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 13,
+            "bbox": [
+              0.042,
+              0.502226,
+              0.958,
+              0.772255
+            ]
+          }
+        ],
+        "part_display_review": "Only the newly printed axes and shapes belong to this task. Omit the earlier assignment and diagram.",
+        "part_display_review_source": "d09be12a6c3822e06fc8ebfab127f87c4e271bdfd6a4cfa219fd7a1b5e027b1b"
       },
       "part_label": "(b)"
     },

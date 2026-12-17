@@ -363,16 +363,15 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.443868,
-              0.958003,
-              0.764472
+              0.042,
+              0.488131,
+              0.958,
+              0.767804
             ]
           }
         ],
-        "context_includes_stem_image": "Q02_stem.webp",
         "context_reasons": [
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -394,7 +393,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.042,
+              0.488131,
+              0.958,
+              0.767804
+            ]
+          }
+        ],
+        "part_display_review": "Only the newly printed axes and shapes belong to this task. Omit the earlier assignment and diagram.",
+        "part_display_review_source": "73abf37749e48833e21e25fcf5fc4cf4a4a3b22bceb506606a500143e7276d24"
       },
       "part_label": "(b)"
     },

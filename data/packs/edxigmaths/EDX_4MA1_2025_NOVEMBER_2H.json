@@ -1227,7 +1227,7 @@
               0.041997,
               0.069827,
               0.958003,
-              0.224212
+              0.221068
             ]
           }
         ],
@@ -1260,7 +1260,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop above the new grid.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(a)"
     },
@@ -1356,21 +1359,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_bridge_text": "The region R, shown shaded in the diagram, is bounded by three straight lines. y 5 4 3 R 2 1 x O –5 – 4 –3 –2 –1 1 2 3 4 5 –1 –2 –3 – 4 –5",
         "context_regions": [
           {
             "page": 10,
             "bbox": [
-              0.041997,
-              0.225072,
-              0.958003,
-              0.6444
+              0.042,
+              0.221068,
+              0.958,
+              0.647626
             ]
           }
         ],
-        "context_includes_stem_image": "Q10_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1383,7 +1384,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.221068,
+              0.958,
+              0.647626
+            ]
+          }
+        ],
+        "part_display_review": "Only the newly printed axes and shapes belong to this task. Omit the earlier assignment and diagram.",
+        "part_display_review_source": "8587afa6e422ad755da972ecb2c1a02109e83447251574e997cf4ec259ca7494"
       },
       "part_label": "(b)"
     },

@@ -373,3 +373,21 @@ test('Page turns bring in the new grid, data, rule or condition even when the ta
     assert.ok(r.some(x => x.page === page && x.bbox[3] > end),q.question_id);
   }
 });
+
+test('A second printed grid stands alone without the previous transformation or another set of axes', () => {
+  for (const [paper,ref,start,end] of [
+    ['2019_JUNE_1F','Q11_U02',.516,.79],
+    ['2020_NOVEMBER_2FR','Q13_U02',.399,.82],
+    ['2025_JUNE_2H','Q02_U02',.48,.76],
+  ]) {
+    const q = internationalPart(paper,ref);
+    const v = q.provenance;
+    assert.equal(v.context_regions.length,1);
+    assert.equal(v.context_includes_stem_image,undefined);
+    const [,top,,bottom] = v.context_regions[0].bbox;
+    assert.ok(top >= start && bottom >= end,q.question_id);
+  }
+  const v = internationalPart('2023_NOVEMBER_1H','Q12_U03').provenance;
+  assert.ok(v.context_regions[0].bbox[3] > .558);
+  assert.equal(v.context_regions[0].bbox[3],v.source_regions[0].bbox[1]);
+});

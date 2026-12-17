@@ -4534,7 +4534,7 @@
               0.041997,
               0.353023,
               0.958003,
-              0.397276
+              0.393175
             ]
           }
         ],
@@ -4567,7 +4567,10 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "part_display_review": "Stop above the new grid.",
+        "part_display_review_source": "5516afbba4ce1c891b10634a50546865c64a75ff1985c41c948473c4d48d24ba"
       },
       "part_label": "(a)"
     },
@@ -4667,16 +4670,15 @@
           {
             "page": 19,
             "bbox": [
-              0.041997,
-              0.353023,
-              0.958003,
-              0.66715
+              0.042,
+              0.393175,
+              0.958,
+              0.670623
             ]
           }
         ],
-        "context_includes_stem_image": "Q19_stem.webp",
         "context_reasons": [
-          "earlier figure or data"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -4698,7 +4700,21 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 19,
+            "bbox": [
+              0.042,
+              0.393175,
+              0.958,
+              0.670623
+            ]
+          }
+        ],
+        "part_display_review": "Only the newly printed axes and shapes belong to this task. Omit the earlier assignment and diagram.",
+        "part_display_review_source": "5516afbba4ce1c891b10634a50546865c64a75ff1985c41c948473c4d48d24ba"
       },
       "part_label": "(b)"
     },
