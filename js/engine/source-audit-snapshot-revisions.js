@@ -2,6 +2,16 @@
 // Identities, marks and official documents match. Updated crops require both exact
 // pin hashes. Historic editable snapshots can have more than one reviewed version.
 export const sourceAuditSnapshotRevisions = {
+  EDX_4MA1_2018_JUNE_1FR_Q20_U01: [{"before":"51f16de880a95b4e0a7be43d4af971aae032475da8ebb1126fe0e206b84dbd2e","after":"23e0e9e483418af206c816f8ab1f29674ecaa19d2aa181d011cd22464b4bd8a6"}],
+  EDX_4MA1_2018_JUNE_1FR_Q20_U02: [{"before":"9f97c560975c50d41c05e44772438923308ab9efd3ff1e44af8fe76e6d184d72","after":"d90e60271364fe36ca1eeb2189850c73e23266bf5c43ccb58cd545269f07e81e"}],
+  EDX_4MA1_2019_JUNE_1F_Q09_U03: [{"before":"3bede19de140da635325efa7bff1d40228ed3d2b4e2bc9b096282a41fe0ef53c","after":"a69bb80d4f1b3d007ea0a9cd204dd337dc288240aacc0353143c28e84849d9fa"}],
+  EDX_4MA1_2020_NOVEMBER_2HR_Q12_U01: [{"before":"aace07dfefe0fdb456a516ba5164c6c6fb66c4d6b642a7600a6337f579a6397d","after":"607754006f06153ea52254c14ea3c6281520abf68b7f8db26911a47bc727632f"}],
+  EDX_4MA1_2021_NOVEMBER_1H_Q09_U02: [{"before":"fe175e88279e1e2d98b6b3f847d48aa3563b5ceecb4c319adcb7fbc89b69a6bf","after":"411b8d3cb8ef69509e281460ff0b52af2273fd3f1cbe9fa4ccee63dc13372aa6","previouslyStandalone":true}],
+  EDX_4MA1_2022_JUNE_1FR_Q07_U04: [{"before":"c7d01e8b10e0bff6caca29ca3343a8864c272072264faba1127e5b3e35353aed","after":"5d9756b99d477ce22193ca275e58d3e54ddd24cd6a3b4ccd186bf6f7c8d3cbc9"}],
+  EDX_4MA1_2025_JUNE_1F_Q06_U03: [{"before":"5f376ce149c93d19003ae2fbef19ddd4da7b61e7d2ef11f2448d03c804deb54c","after":"7f4c669db24fafafb5a880a584585e9b7958a16c9fe737fa10d18ad81d8a371a"}],
+  EDX_4MA1_2025_JUNE_1H_Q14_U02: [{"before":"8272204945515137554d1e677dd727a87ce9c0538ff5a8bd57eb40c17b2e531b","after":"8adaaa2e42f5ce98e63d6d0b44efaa14a3540898dc2d6d3e8a2300dca24be890"}],
+  EDX_9FM0_SAMPLE_01_Q06_U03: [{"before":"0f4fbfef433c95f3e3ce71328b8c57eb2f3605a0fc255c0c9a26f2e5a13ba60c","after":"4e0cf7eaa212d502c6aac40f64b22ceab0555c03f3e62d4ecb4c522393319315","compatibleCrops":["f6e67b2d650f60db0622e071b13341a2f6eadfc5639e4ad6940732fe2c439da9","dad8153b6a7cf332a509d6c6ed92acc0eced67afd817f3c71c18d0ccc85c6079"]}],
+  EDX_8FM0_2025_JUNE_01_Q09_U02: [{"before":"d3c2f157c3bfdc5e2bdd687d840ed7c4cd396557380f43fc3325365ec4697c70","after":"544dd9d9f613b92d44818f82c6601b5ab000370bc7059aea64a51bb82e51526b"}],
   EDX_1MA1_2019_JUNE_2H_Q20_U02: [{"before":"cb9a1922c97da66216c48b2d0ade8a9e6479f6b2dd31e62db693bb66523d4211","after":"71028924f315160170b7cdd9823038c97ddbeb2cb7b434e07155be602548a9fc","compatibleSchemeCrops":["3cf642075bdca5287d046610af6e0dc42f5c76c8f751ab7f83eea462a1eca51d","ff8c557f576e5284c2ddb735a8feaa751ff056687f9b4c3911604f38391d6aaf"]}],
   EDX_1MA1_2019_JUNE_3H_Q08_U02: [{"before":"ff75b15a96b2c38eaea2ed56b28a3d54a361fa89b91e2495e18a5b8ed34b7ee2","after":"aea378190442db35a05104f3fb8c40cb234b64ed4ae233062ac3a64cec1b6810","compatibleSchemeCrops":["1bfaccdd14fb6faf50aed02eded109b2170380237db10e05f44cdd7e7478ed55","6970077266b598634a3e71ef916190fed8a07b01192301a86f24ccfb9b973142"]}],
   EDX_4MA1_2018_JUNE_2FR_Q21_U04: [{"before":"e3e14282932f0af70f5acbffd816e67aab5ff3aa9a57f3a3b6b1dbd04f943f47","after":"221ba68def6aff78cbd562e4bce0539c00b541f987d50dd619bb42abdcb1577e","compatibleSchemeCrops":["b00cff4b4d01f4dc76398f18694fab54ddd3d3d7f9c8fa95b3c270019cfd2aa0","e20e7416b35549de3d8ab06966031a259b236a2418bc753ceafada5ccae397af"]}],

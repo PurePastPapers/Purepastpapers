@@ -137,3 +137,25 @@ test('GCSE Maths part schemes retain the alternative method and final explanatio
     assert.deepEqual(reviews[id].assets[name].regions, unit.provenance.part_scheme_regions);
   }
 });
+
+test('Repeated inequalities require the earlier solution on Higher, and scheme misprints keep paper marks', () => {
+  const paper = name => load('packs/edxigmaths/EDX_4MA1_' + name + '.json').questions;
+  const inequality = paper('2021_NOVEMBER_1H').filter(q => q.question_number === '9');
+  assert.deepEqual(inequality[1].depends_on_question_ids, [inequality[0].question_id]);
+  for (const [name, number, marks] of [
+    ['2018_JUNE_1FR', '20', 3], ['2019_JUNE_1F', '9', 7], ['2020_NOVEMBER_2HR', '12', 2],
+    ['2022_JUNE_1FR', '7', 6], ['2025_JUNE_1F', '6', 3], ['2025_JUNE_1H', '14', 4],
+  ]) {
+    const parts = paper(name).filter(q => q.question_number === number);
+    assert.equal(parts.reduce((sum, q) => sum + q.marks, 0), marks);
+    assert.match(parts.at(-1).scheme_source_note, new RegExp(marks + ' marks'));
+  }
+});
+
+test('Further Maths standalone practice supplies the printed mean and identifies the distance under review', () => {
+  const unit = (paper, id) => load('packs/fmaths/EDX_' + paper + '.json').questions.find(q => q.question_id.endsWith(id));
+  const mean = unit('9FM0_SAMPLE_01', 'Q06_U03');
+  assert.ok(!mean.depends_on_question_ids?.length);
+  assert.ok(mean.provenance.context_regions.some(({ page, bbox }) => page === 12 && bbox[1] <= .227 && bbox[3] >= .292));
+  assert.match(unit('8FM0_2025_JUNE_01', 'Q09_U02').context.shared_stem_html, /shortest distance/);
+});
