@@ -141,3 +141,11 @@ test('the complete 2022 1CH question 6 scheme has separate answer crops for 6(b)
     assert.deepEqual(q.provenance.scheme_regions.map(r => r.page), [18, 19, 20]);
   }
 });
+
+test('Combined Science retains the second valid comparison on the continuation page', () => {
+  const id = 'EDX_1SC0_2021_NOVEMBER_1CF_Q06_U05';
+  const part = units.find(q => q.question_id === id);
+  assert.equal(part.marks, 3);
+  assert.deepEqual(part.provenance.part_scheme_regions.map(r => r.page), [12, 13]);
+  assert.ok(part.provenance.part_scheme_regions[1].bbox[3] >= .31);
+});

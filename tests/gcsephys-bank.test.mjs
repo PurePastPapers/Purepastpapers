@@ -197,3 +197,19 @@ test('every referenced GCSE Physics crop is packaged losslessly with its recorde
   }
   assert.equal(assetsChecked, coverage.totals.image_assets);
 });
+
+test('Physics retains both graph examples, the force arrows and all calculation awards', () => {
+  const parts = new Map(units.map(unit => [unit.question_id, unit]));
+  const check = (id, page, end) => {
+    const q = parts.get('EDX_1PH0_' + id);
+    assert.equal(q.scheme_scope, 'part', id);
+    for (const rows of [q.provenance.part_scheme_regions, q.provenance.scheme_regions]) {
+      assert.ok(rows.some(row => row.page === page && row.bbox[3] >= end), id);
+    }
+  };
+  check('2022_JUNE_1F_Q07_U02', 18, .74);
+  check('2023_JUNE_1H_Q01_U01', 5, .37);
+  check('2022_JUNE_2F_Q10_U03', 34, .30);
+  check('2022_JUNE_2F_Q10_U04', 34, .71);
+  check('2023_JUNE_2F_Q10_U04', 35, .65);
+});

@@ -50,6 +50,11 @@ def apply_paper(job):
                     q['context']['full_scheme_image_url'] = f'assets/gcsephys/{paper_id}/{whole}'
                     q['content']['mark_scheme_image_url'] = f'assets/gcsephys/{paper_id}/{name}'
                     q['scheme_scope'] = 'part'
+                    if 'scheme_question_number' in entry:
+                        reference = q['question_number'] + ''.join(q['provenance']['original_parts'])
+                        if reference != entry['scheme_question_number']:
+                            raise ValueError(f'Printed part changed for {record}')
+                        q['scheme_question_number'] = reference
                     q['provenance']['part_scheme_regions'] = regions
                     q['provenance']['part_scheme_region_page_pixels'] = page_pixels
                     q['provenance']['part_scheme_check'] = 'verified'
