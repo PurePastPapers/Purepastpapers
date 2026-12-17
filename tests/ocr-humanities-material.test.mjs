@@ -131,3 +131,32 @@ test('Printed play headings and topic areas take precedence over keywords in the
     assert.ok(qs.every(q => q.provenance.tag_review === 'source_reviewed'));
   }
 });
+
+test('Economics uses the shared levels grid and only the chosen essay guidance', () => {
+  const load = suffix => paper('ocreconomics', 'OCR_H460_' + suffix);
+  for (const [pid, starts, grid] of [
+    ['2024_JUNE_01', [[18, 19, 20], [21, 22], [24, 25, 26], [27, 28]], [[17, 18], [23, 24]]],
+    ['2024_JUNE_02', [[21, 22, 23], [24, 25], [28, 29], [30, 31]], [[19, 20], [26, 27]]],
+    ['2025_JUNE_02', [[22, 23, 24, 25], [26, 27, 28], [29, 30, 31], [32, 33]], [[20, 21], [20, 21]]],
+  ]) {
+    const qs = load(pid);
+    starts.forEach((pages, i) => {
+      const q = qs.find(q => q.question_number === String(i + 2));
+      const shared = grid[Math.floor(i / 2)];
+      const question = pid.startsWith('2024') ? [shared[0]] : [];
+      assert.deepEqual(q.provenance.scheme_regions.map(x => x.page), [...question, ...pages, ...shared], q.question_id);
+      assert.equal(q.marks, 25);
+    });
+  }
+  const rows = (pid, number) => load(pid).find(q => q.question_number === number).provenance.scheme_regions;
+  for (const [pid, a, b] of [['2022_JUNE_02', '1(a)', '1(b)'], ['2023_JUNE_01', '1(a)(i)', '1(a)(ii)'],
+    ['2024_JUNE_01', '1(c)(i)', '1(c)(ii)']]) {
+    const last = rows(pid, a).at(-1);
+    const next = rows(pid, b)[0];
+    assert.ok(last.page < next.page || (last.page === next.page && last.bbox[3] <= next.bbox[1]));
+  }
+  assert.equal(rows('2025_JUNE_02', '1(f)').at(-1).page, 19);
+  assert.equal(rows('2022_JUNE_02', '5').at(-1).page, 36);
+  assert.equal(rows('2021_NOVEMBER_01', '5').at(-1).page, 26);
+  assert.ok(rows('2024_JUNE_01', '1(b)').at(-1).bbox[3] > .925);
+});
