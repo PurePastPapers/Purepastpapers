@@ -158,3 +158,45 @@ def complete(paper, questions, report):
         paper.update(choice_groups=groups, choice_choose=choose)
     report[pid] = {'units': len(active), 'marks': sum(marks.values()), 'paper_marks': total,
                    'skipped': [], 'counted_marks': total}
+
+
+SOURCES = json.loads(Path(__file__).with_name('pearson-sources.json').read_bytes())
+
+
+def add_sources(paper, questions, assets, qp, render):
+    """Attach the board's appendix as context, never as a prerequisite answer."""
+    pid = paper['paper_id']
+    if pid not in SOURCES:
+        return
+    review, source = SOURCES[pid], ROWS[pid]
+    if sha256(Path(qp.name).read_bytes()).hexdigest() != source['qp']:
+        raise ValueError(f'{pid}: wrong source edition')
+    pdf = paper['full_paper_pdf_url'].split('#')[0]
+    page = review['page']
+    if 'figures' not in review:
+        if not 1 < page <= len(qp) or 'resource booklet' not in ' '.join(qp[page-1].get_text().lower().split()):
+            raise ValueError(f'{pid}: missing Resource Booklet heading')
+        resource = {'kind': 'resource_booklet', 'label': f'Resource booklet (PDF page {page})',
+                    'url': f'{pdf}#page={page}'}
+        materials = paper.setdefault('assessment_resources', [])
+        if resource not in materials:
+            materials.append(resource)
+        return
+    by_id = {q['question_id']: q for q in questions}
+    for code, area in review['figures'].items():
+        name = f'Reference_{code}.webp'
+        assets[name] = render(qp, [area])
+    for key, codes in review['parts'].items():
+        q = by_id[pid + '_' + key]
+        figures, regions = [], []
+        for code in codes:
+            area = review['figures'][code]
+            title = ('Interpretation ' if code.isdigit() else 'Source ') + code
+            if key == 'Q03C' and code in 'BC':
+                title += ' (optional)'
+            figures.append({'label': title, 'source': 'question_paper',
+                            'image_url': f'assets/{source["bank"]}/{pid}/Reference_{code}.webp',
+                            'official_url': f'{pdf}#page={area["page"]}'})
+            regions.append(deepcopy(area))
+        q['context']['figures'] = figures
+        q['provenance']['context_regions'] = regions

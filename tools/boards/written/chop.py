@@ -509,6 +509,9 @@ def build_paper(paper, board, slug, category, cache, report):
         with fitz.open(qp.name) as source, fitz.open(ms.name) as scheme_source:
             pearson_tasks.apply(paper, questions, assets, source, scheme_source, render)
     if pearson_tasks.checked(paper):
+        if pid in pearson_tasks.SOURCES:
+            with fitz.open(qp.name) as sources:
+                pearson_tasks.add_sources(paper, questions, assets, sources, render)
         pearson_tasks.complete(paper, questions, report)
         return questions, assets
     active = [q for q in questions if not q.get('historical_only')]

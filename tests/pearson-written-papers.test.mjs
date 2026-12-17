@@ -91,3 +91,50 @@ test('History booklet pacing uses the shared exam time only for the two-booklet 
   }
   assert.deepEqual([...counts].sort(),[[105,36],[110,9],[55,10]]);
 });
+
+test('the right History sources accompany independent analysis without copying the previous answer', () => {
+  let tagged = 0;
+  for (const {papers:[p],questions} of all) {
+    if (p.spec_code!=='1HI0') continue;
+    const sources = p.paper_code.startsWith('1'), interpretations = p.paper_code.startsWith('3');
+    if (!sources && !interpretations) continue;
+    for (const q of questions) {
+      const id = q.question_id.slice(p.paper_id.length + 1);
+      let labels = [];
+      if (sources && id==='Q02A') labels = ['Source A','Source B'];
+      if (sources && id==='Q02B') labels = [q.preview_text.match(/Study (Source [AB])/)[1]];
+      if (interpretations) {
+        if (id==='Q01' && p.paper_id!=='EDX_1HI0_2019_JUNE_33') labels = ['Source A'];
+        if (id==='Q03A') labels = ['Source B','Source C'];
+        if (['Q03B','Q03C','Q03D'].includes(id)) labels = ['Interpretation 1','Interpretation 2'];
+        if (id==='Q03C') labels.push('Source B (optional)','Source C (optional)');
+      }
+      assert.deepEqual((q.context.figures || []).map(v => v.label),labels,q.question_id);
+      if (labels.length) {
+        assert.equal(q.provenance.context_regions.length,labels.length);
+        for (const [i, fig] of q.context.figures.entries()) {
+          assert.equal(fig.official_url,p.full_paper_pdf_url.split('#')[0] + '#page=' + q.provenance.context_regions[i].page);
+        }
+        assert.ok(!q.depends_on_question_ids?.length);
+        tagged++;
+      }
+    }
+  }
+  assert.equal(tagged,190);
+});
+
+test('embedded resource booklets stay discoverable beside the top-of-file paper link', async () => {
+  const {practiceReferencePanel} = await import('../js/ui/assessment-resources.js');
+  let count = 0;
+  for (const {papers:[paper],questions} of all) {
+    if (paper.spec_code!=='1GA0' && !(paper.spec_code==='1GB0' && paper.paper_code==='03')) continue;
+    const [resource] = paper.assessment_resources || [];
+    assert.equal(resource?.kind,'resource_booklet',paper.paper_id);
+    assert.ok(resource.url.startsWith(paper.full_paper_pdf_url + '#page='));
+    const shown = String(practiceReferencePanel([paper],{questions:[questions[0]]}));
+    assert.ok(shown.includes(resource.url));
+    assert.ok(String(practiceReferencePanel([paper])).includes(resource.url));
+    count++;
+  }
+  assert.equal(count,31);
+});

@@ -71,18 +71,24 @@ function renderResourceLinks(resources, { className, paper }) {
 
 // These Geography inserts are shared by a whole paper rather than indexed on each part.
 const isEduqasGeography = paper => /^EDUQAS_GCSE_GEOG_C11[12]QS$/.test(paper?.subject_id);
+const embeddedBooklet = (resource, paper) => resource.kind === 'resource_booklet'
+  && resource.url?.startsWith(paper.full_paper_pdf_url?.split('#')[0] + '#page=');
 
 export function practiceReferencePanel(papers, { questions = [], includeSynergy = true } = {}) {
   const selected = new Set(questions.map(q => q.paper_id));
   const unique = new Map(papers.filter(paper => paper && (isSynergyPaper4(paper) ? includeSynergy
-    : isEduqasGeography(paper) || selected.has(paper.paper_id)))
+    : isEduqasGeography(paper) || selected.has(paper.paper_id)
+      || paper.assessment_resources?.some(resource => embeddedBooklet(resource, paper))))
     .map(paper => [paper.paper_id, paper]));
   const rows = [...unique.values()].flatMap(paper => {
     if (isSynergyPaper4(paper)) return [{ paper, links: assessmentResourceLinks(paper, { className: 'btn btn--sm' }) }];
     const parts = questions.filter(question => question.paper_id === paper.paper_id);
     const inserts = (paper.assessment_resources || []).filter(resource => isPaperMaterial(resource)
       && !(parts.length && parts.every(part => (part.context?.official_resources || [])
-        .some(item => item.url?.split('#')[0] === resource.url?.split('#')[0]))));
+        // The generic question-paper link opens the cover. A resource
+        // booklet in that same PDF can start dozens of pages later.
+        .some(item => embeddedBooklet(resource, paper) ? item.url === resource.url
+          : item.url?.split('#')[0] === resource.url?.split('#')[0]))));
     const links = renderResourceLinks(inserts, { className: 'btn btn--sm', paper });
     return links.length ? [{ paper, links }] : [];
   });

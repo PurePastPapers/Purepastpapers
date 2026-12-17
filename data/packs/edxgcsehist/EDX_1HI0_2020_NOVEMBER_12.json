@@ -180,6 +180,20 @@
             "label": "Official question paper",
             "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_12_que_20201112.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "Source A",
+            "source": "question_paper",
+            "image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_12/Reference_A.webp",
+            "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_12_que_20201112.pdf#page=18"
+          },
+          {
+            "label": "Source B",
+            "source": "question_paper",
+            "image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_12/Reference_B.webp",
+            "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_12_que_20201112.pdf#page=19"
+          }
         ]
       },
       "content": {
@@ -226,7 +240,27 @@
         "reviewer_type": "model",
         "tag_review": "model_inferred",
         "tag_basis": "Paper 1 questions 1-2 are the historic environment",
-        "tag_confidence": 0.95
+        "tag_confidence": 0.95,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.054,
+              0.078148,
+              0.922,
+              0.441024
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.054,
+              0.049199,
+              0.922,
+              0.445218
+            ]
+          }
+        ]
       },
       "primary_spec_points": [
         "EDX_1HI0_12_HE"
@@ -268,6 +302,14 @@
             "label": "Official question paper",
             "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_12_que_20201112.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "Source A",
+            "source": "question_paper",
+            "image_url": "assets/edxgcsehist/EDX_1HI0_2020_NOVEMBER_12/Reference_A.webp",
+            "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_12_que_20201112.pdf#page=18"
+          }
         ]
       },
       "content": {
@@ -305,7 +347,18 @@
         "reviewer_type": "model",
         "tag_review": "model_inferred",
         "tag_basis": "Paper 1 questions 1-2 are the historic environment",
-        "tag_confidence": 0.95
+        "tag_confidence": 0.95,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.054,
+              0.078148,
+              0.922,
+              0.441024
+            ]
+          }
+        ]
       },
       "primary_spec_points": [
         "EDX_1HI0_12_HE"
