@@ -67,6 +67,8 @@ def update_unit(unit, reviewed, units):
         # Keep the published id and original tariff indices unchanged.
         unit['part_label'] = reviewed['part_label']
         unit['provenance']['original_parts'] = reviewed['original_parts']
+    if 'scheme_source_note' in reviewed:
+        unit['scheme_source_note'] = reviewed['scheme_source_note']
     if 'scheme_reference' in reviewed:
         ref = reviewed['scheme_reference']
         if ref != f"{unit['question_number']}{unit['part_label']}":
@@ -162,6 +164,8 @@ def apply_reviews(repo, sources, paper_ids=None, aliases=None):
         if any(qid not in units for qid in reviewed_units):
             raise ValueError(f'{paper}: reviewed units do not match the current pack')
         for qid, details in reviewed_units.items():
+            if 'scheme_source_note' in details and not review.get('scheme_source_sha256'):
+                raise ValueError(f'{qid}: a scheme correction needs the reviewed source hash')
             if 'scheme_reference' in details:
                 name = qid.removeprefix(f'{paper}_') + '_scheme.webp'
                 if review.get('assets', {}).get(name, {}).get('scope') != 'part_scheme':

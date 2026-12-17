@@ -1673,6 +1673,63 @@
           }
         ],
         "evidence": "Include both transformations and the condition on point A, without the answer space for (a)."
+      },
+      "Q13_U01_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.023755,
+              0.586291,
+              0.976245,
+              0.798748
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.83
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 13(a) from the appendix."
+      },
+      "Q13_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.023755226149752947,
+              0.586291171134852,
+              0.9762447738502471,
+              0.8586152993348115
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.023755226149752947,
+              0.03359537727608681,
+              0.9762447738502471,
+              0.17718443862124583
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.83
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q13."
       }
     },
     "question_source_sha256": "e3a0f24b0f23abf4ba7815243a7943243e5cf894d5483a687fb54c714ac46379",
@@ -2202,9 +2259,112 @@
           }
         ],
         "evidence": "Start at the printed rule for 6 on p8, clear of the preceding answer."
+      },
+      "Q02_U01_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.023753,
+              0.435724,
+              0.976247,
+              0.630879
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.301
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 2(a) from the appendix."
+      },
+      "Q02_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.023752969121140142,
+              0.43572406841167965,
+              0.9762470308788599,
+              0.7989175094922886
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.301
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q2."
+      },
+      "Q18_U03_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023753,
+              0.818272,
+              0.976247,
+              0.873963
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.304,
+              0.968,
+              0.72
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 18(c) from the appendix."
+      },
+      "Q18_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023752969121140142,
+              0.5845093914855011,
+              0.9762470308788599,
+              0.8568792715298545
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.304,
+              0.968,
+              0.72
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q18."
       }
     },
-    "question_source_sha256": "2bb7e9e8cca24e7098f4c78d020e1f6f0305007b3dbd3b91fc6099e6480fa71e"
+    "question_source_sha256": "2bb7e9e8cca24e7098f4c78d020e1f6f0305007b3dbd3b91fc6099e6480fa71e",
+    "units": {
+      "EDX_1MA1_2021_NOVEMBER_2H_Q02_U01": {
+        "marks": 2,
+        "evidence": "The factor trees in the PDF are for the printed HCF question.",
+        "scheme_source_note": "The appendix says “Question 1”. The factors of 60 and 84 are for Question 2(a)."
+      }
+    }
   },
   "EDX_1MA1_2021_NOVEMBER_3F": {
     "scheme_source_sha256": "cd0b32330395dedc095c96a005ab80217b4085dac1e2d95973404ab7f4bff4b2",
@@ -2469,9 +2629,18 @@
               0.9762470308788599,
               0.8385422009173078
             ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.715
+            ]
           }
         ],
-        "evidence": "Start at the printed rule for 28 on p13, clear of the preceding answer."
+        "evidence": "Include the published worked material following the main marking table for Q28."
       }
     },
     "question_source_sha256": "e0f5a547fc476c3669f91dffa91b41b818424c9ded8af996b71f336c2bb83eda"
@@ -2553,8 +2722,90 @@
           }
         ],
         "evidence": "Pearson question paper p8: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q08_U01_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.023753,
+              0.773818,
+              0.976247,
+              0.816256
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.639
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 8(a) from the appendix."
+      },
+      "Q08_U02_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.023753,
+              0.816256,
+              0.976247,
+              0.871947
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.032,
+              0.104,
+              0.968,
+              0.646
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 8(b) from the appendix."
+      },
+      "Q08_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.023752969121140142,
+              0.7738175464534122,
+              0.9762470308788599,
+              0.8548632102415913
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.639
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.032,
+              0.104,
+              0.968,
+              0.646
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q8."
       }
-    }
+    },
+    "scheme_source_sha256": "c56a044d5a87d0f7e7197a53068973010e1b83c5a6c8f95e7694aa2498ff07c7"
   },
   "EDX_1MA1_2022_JUNE_1F": {
     "question_source_sha256": "c87eedc6ebaee195c53c513d9252f1847869b35992673b4c4c2ab1782e6e9083",
@@ -2704,8 +2955,81 @@
           }
         ],
         "evidence": "Include the printed data or condition introduced after the preceding part on page 10."
+      },
+      "Q03_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.023755226149752947,
+              0.2877018074312976,
+              0.9762447738502471,
+              0.3264036820533495
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.523
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q3."
+      },
+      "Q17_U01_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.023755,
+              0.138152,
+              0.976245,
+              0.277195
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.032,
+              0.146,
+              0.968,
+              0.804
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 17(a) from the appendix."
+      },
+      "Q17_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.505232278438487
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.032,
+              0.146,
+              0.968,
+              0.804
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q17."
       }
-    }
+    },
+    "scheme_source_sha256": "28d8f3275fa783fcb37e17269bb9a1ad4f36f4ee19ef2c82d33d05e328fd661c"
   },
   "EDX_1MA1_2022_JUNE_1H": {
     "question_source_sha256": "fd774945a7fb0a16f8b17516f66cf1c23fcc8c0b4cebfcaf1805911784e667f7",
@@ -2855,6 +3179,30 @@
           }
         ],
         "evidence": "Start at the printed rule for 14 on p12, clear of the preceding answer."
+      },
+      "Q21_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.6814461805884362
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.032,
+              0.085,
+              0.968,
+              0.839
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q21."
       }
     }
   },
@@ -2959,6 +3307,30 @@
           }
         ],
         "evidence": "Pearson question paper p14: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q27_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.40965302694349265
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.886
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q27."
       }
     },
     "question_source_sha256": "ba8236e50a4d4478e1cf7f1cc51ee4ecd921d12be3561f91bf267f353fb72414",
@@ -3093,8 +3465,33 @@
           }
         ],
         "evidence": "Pearson question paper p18: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q07_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.023755226149752947,
+              0.5068444534032118,
+              0.9762447738502471,
+              0.758053886985151
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.884
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q7."
       }
-    }
+    },
+    "scheme_source_sha256": "5bc11a77146c4b3783883595ecb8f6a08f24318e2f32c99d5437a1ade037c7d6"
   },
   "EDX_1MA1_2022_JUNE_3F": {
     "scheme_source_sha256": "b7a59400a2ebb362336d67bc5fc2e5da09bcd7bae68024a00ce1a421ab0b4faf",
@@ -3158,6 +3555,30 @@
           }
         ],
         "evidence": "Start at the printed rule for 4 on p6, clear of the preceding answer."
+      },
+      "Q21_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.28220896324665734
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.443
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q21."
       }
     },
     "question_source_sha256": "0339c4df4b80c4ad293cfb3f920a3db2d8b7e6b33738fca0fb1fea9054e6fe2e"
@@ -3452,6 +3873,54 @@
           }
         ],
         "evidence": "Pearson question paper p16: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q09_U02_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.023755,
+              0.572313,
+              0.976245,
+              0.690837
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.741
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 9(b) from the appendix."
+      },
+      "Q09_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.023755226149752947,
+              0.48724934489014315,
+              0.9762447738502471,
+              0.6958766377746423
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.741
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q9."
       }
     },
     "question_source_sha256": "3778344a6b1df53bd443b596bf8ed5010180d6e7739d72c71f18ba7b7dd9b837"
@@ -5007,8 +5476,33 @@
           }
         ],
         "evidence": "Include the printed data or condition introduced after the preceding part on page 11."
+      },
+      "Q11_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.023761999809904004,
+              0.6486205830982131,
+              0.976238000190096,
+              0.7723610103452909
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.785
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q11."
       }
-    }
+    },
+    "scheme_source_sha256": "b7b260604a7b3eeedbfb69fe2d64c23f54820e4b960846fa61b75c1c601bf266"
   },
   "EDX_1MA1_2023_NOVEMBER_1H": {
     "question_source_sha256": "9726c9e9c101625fb4273c9842041f9a4d03cc6c001ad1cd4b4e8451a5c8e747",
@@ -5506,6 +6000,30 @@
           }
         ],
         "evidence": "Start at the printed rule for 24 on p13, clear of the preceding answer."
+      },
+      "Q19_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.3673228515756233
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.654
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q19."
       }
     },
     "question_source_sha256": "30e178ec66b771e8791940df68dfc7a049d0845a4a56371be29122d6b21f5b3e",
@@ -5693,6 +6211,63 @@
           }
         ],
         "evidence": "Start at the printed rule for 19 on p16, clear of the preceding answer."
+      },
+      "Q20_U02_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.023755,
+              0.117659,
+              0.976245,
+              0.166842
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.023755,
+              0.200975,
+              0.976245,
+              0.298385
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.032,
+              0.107,
+              0.968,
+              0.74
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 20(b) from the appendix."
+      },
+      "Q20_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.30342444399650614
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.032,
+              0.107,
+              0.968,
+              0.74
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q20."
       }
     },
     "question_source_sha256": "cf95f5e5085e67b114d0f146cf30b4b93c9ef756f569b2d3ed3371178ded0e52",
@@ -6254,6 +6829,30 @@
           }
         ],
         "evidence": "Include the printed data or condition introduced after the preceding part on page 10."
+      },
+      "Q13_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023755226149752947,
+              0.43585742121884036,
+              0.9762447738502471,
+              0.6233532217966807
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.032,
+              0.127,
+              0.968,
+              0.819
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q13."
       }
     }
   },
@@ -7356,6 +7955,30 @@
           }
         ],
         "evidence": "Start at the printed rule for 25 on p15, clear of the preceding answer."
+      },
+      "Q22_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.8695166297117517
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.032,
+              0.124,
+              0.968,
+              0.842
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q22."
       }
     },
     "question_source_sha256": "6a1cc0a90008ee17a4e834145a2cb2de6a3de0334feb9327842c7c56fe6e57f6",
@@ -7395,9 +8018,18 @@
               0.976245,
               0.64696301
             ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.49,
+              0.142,
+              0.82,
+              0.59
+            ]
           }
         ],
-        "evidence": "The official table rule on page 14 closes question 13 before the visible question 14 marking row."
+        "evidence": "Include the matching worked example for 13(b)(ii) from the appendix."
       },
       "Q15_U01.webp": {
         "scope": "question",
@@ -7458,6 +8090,54 @@
           }
         ],
         "evidence": "Include the relationship between w and t and the given pair. The calculation and the sketch are independent."
+      },
+      "Q03_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.848351542027817
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.032,
+              0.146,
+              0.459,
+              0.767
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q3."
+      },
+      "Q13_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.6348428408251026
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.49,
+              0.142,
+              0.82,
+              0.59
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q13."
       }
     },
     "question_source_sha256": "69e3909ede5a9e0c5a3813c6476e6343b971a68963252f1654ccd22183d2daed"
@@ -7956,6 +8636,54 @@
           }
         ],
         "evidence": "Pearson question paper p9: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q09_U02_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.023755,
+              0.758232,
+              0.976245,
+              0.875126
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.899
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 9(b) from the appendix."
+      },
+      "Q09_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.023755226149752947,
+              0.6307378552711147,
+              0.9762447738502471,
+              0.8609175569441644
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.899
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q9."
       }
     },
     "question_source_sha256": "549e92568c20b29917cba658c18582e2db3ca37c2944d52626c65eabea90900d",
@@ -8251,6 +8979,126 @@
           }
         ],
         "evidence": "Include the printed data or condition introduced after the preceding part on page 14."
+      },
+      "Q12_U01_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023755,
+              0.141982,
+              0.976245,
+              0.315116
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.483
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 12(a) from the appendix."
+      },
+      "Q12_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.6951129476584023
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.483
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q12."
+      },
+      "Q15_U01_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.023755,
+              0.141982,
+              0.976245,
+              0.463876
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.785
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 15(a) from the appendix."
+      },
+      "Q15_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.5122533955438476
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.785
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q15."
+      },
+      "Q22_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.023755226149752947,
+              0.3122936235973931,
+              0.9762447738502471,
+              0.5013684069072095
+            ]
+          },
+          {
+            "page": 24,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.651
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q22."
       }
     },
     "units": {
@@ -8261,7 +9109,8 @@
           "EDX_1MA1_2025_JUNE_2H_Q15_U01"
         ]
       }
-    }
+    },
+    "scheme_source_sha256": "39011b0cc6455a2c890582acb7290e50ac51b5f65decb9b6c9c32696a15c2796"
   },
   "EDX_1MA1_2025_JUNE_3F": {
     "scheme_source_sha256": "54c8166fd8ee16ac29b245dec4d67fbcb13598aa7b77b9e2b07e9c11fe4787d1",
@@ -8463,6 +9312,30 @@
           }
         ],
         "evidence": "Start at the printed rule for 14 on p9, clear of the preceding answer."
+      },
+      "Q25_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.5798136128468724
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.887
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q25."
       }
     },
     "question_source_sha256": "3e7522b5acae131468a6936bb8513e81e19e2971ef41e0fa5ddb2afac9c27de7"
@@ -8583,6 +9456,30 @@
           }
         ],
         "evidence": "Start at the printed rule for 17 on p21, clear of the preceding answer."
+      },
+      "Q04_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.023755226149752947,
+              0.1142992676207755,
+              0.9762447738502471,
+              0.5798136128468724
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.032,
+              0.102,
+              0.968,
+              0.889
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q4."
       }
     },
     "question_source_sha256": "797f487401dd356664864ed22df66a0e089dd3fa0b594c57a6b8be0a8fa987fe",
@@ -8807,8 +9704,33 @@
           }
         ],
         "evidence": "Pearson question paper p20: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q17_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.023752969121140142,
+              0.11446470212694458,
+              0.9762470308788599,
+              0.346016487466819
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.032,
+              0.104,
+              0.968,
+              0.802
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q17."
       }
-    }
+    },
+    "scheme_source_sha256": "e7e9ec53a5e6f1c1864e29471e04719f22c864b21d56e709dc54fb2cbb52078f"
   },
   "EDX_1MA1_2022_NOVEMBER_1F": {
     "question_source_sha256": "35059ed60325d3b74bffd482cb1499344dbc0774c8d2e0431bfe850eedbc6100",
@@ -9093,7 +10015,56 @@
           }
         ],
         "evidence": "Pearson question paper: the next page supplies the standalone task’s complete unscored lead-in and any required figure."
+      },
+      "Q21_U01_scheme.webp": {
+        "scope": "part_scheme",
+        "regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.023755,
+              0.100458,
+              0.976245,
+              0.206015
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.032,
+              0.127,
+              0.968,
+              0.611
+            ]
+          }
+        ],
+        "evidence": "Include the matching worked example for 21(a) from the appendix."
+      },
+      "Q21_scheme.webp": {
+        "scope": "full_scheme",
+        "regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.023755226149752947,
+              0.07677323120338647,
+              0.9762447738502471,
+              0.39352724585097093
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.032,
+              0.127,
+              0.968,
+              0.611
+            ]
+          }
+        ],
+        "evidence": "Include the published worked material following the main marking table for Q21."
       }
-    }
+    },
+    "scheme_source_sha256": "64ae7dc5b471c69fc6e60109c96437003f76fbeaf3c6df0d243c6ecab317fcb5"
   }
 }

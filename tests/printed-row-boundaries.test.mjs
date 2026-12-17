@@ -1501,3 +1501,23 @@ test('OCR Further Maths includes shaded solutions and named appendix examples on
   assert.ok(covers(rows('2024_JUNE_Y433_Q06_U03'), 19, .109, .803));
   assert.ok(rows('2023_JUNE_Y434_Q09_U04').at(-1).bbox[3] < .65);
 });
+
+test('Edexcel GCSE Maths appends the relevant worked answer without unrelated tasks or accessibility notes', () => {
+  const v = key => part('gcsemaths', 'EDX_1MA1_' + key);
+  const ratio = v('2021_NOVEMBER_3H_Q08_U01');
+  assert.deepEqual(ratio.scheme_regions.slice(-2).map(a => a.page), [17,18]);
+  assert.equal(ratio.part_scheme_regions.at(-1).page, 17);
+  assert.equal(v('2021_NOVEMBER_3H_Q08_U02').part_scheme_regions.at(-1).page, 18);
+  const syn = paper('gcsemaths', 'EDX_1MA1_2021_NOVEMBER_2H');
+  const hcf = syn.find(q => q.question_id.endsWith('Q02_U01'));
+  assert.match(hcf.scheme_source_note, /Question 1.*60.*84.*2\(a\)/);
+  assert.ok(hcf.provenance.part_scheme_regions.at(-1).bbox[3] < .31);
+  assert.ok(v('2021_NOVEMBER_2H_Q18_U03').part_scheme_regions.at(-1).bbox[1] > .30);
+  const cost = v('2024_NOVEMBER_2H_Q03_U01').scheme_regions.at(-1);
+  const graph = v('2024_NOVEMBER_2H_Q13_U03').part_scheme_regions.at(-1);
+  assert.equal(cost.page, 22);
+  assert.equal(graph.page, 22);
+  assert.ok(cost.bbox[2] < graph.bbox[0]);
+  assert.ok(covers(v('2025_JUNE_3F_Q25_U01').scheme_regions, 23, .13, .85));
+  assert.ok(!v('2022_JUNE_3H_Q18_U01').scheme_regions.some(a => a.page === 23));
+});
