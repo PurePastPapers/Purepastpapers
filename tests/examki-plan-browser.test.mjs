@@ -194,10 +194,9 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   const begin = () => page.getByRole('button', { name: 'Show mark scheme' }).click();
   const next = () => page.getByRole('button', { name: 'Next question' }).click();
   const save = () => page.getByRole('button', { name: 'Save review' }).click();
-  const more = () => page.getByRole('button', { name: 'One mark more' }).click();
+  const pick = (n) => page.getByRole('radio', { name: new RegExp(`^${n} out of`) }).click();
   await begin();
-  await more();
-  await page.getByRole('button', { name: 'One mark fewer' }).click();
+  await pick(0);
   await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
   await save();
   await page.getByRole('heading', { name: 'Again' }).waitFor();
@@ -216,8 +215,7 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
   assert.ok(await page.getByText('A question you missed before.').isVisible());
   await begin();
-  await more();
-  await more();
+  await pick(2);
   await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
   await save();
   await page.getByRole('heading', { name: 'Good' }).waitFor();
@@ -243,8 +241,7 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   assert.ok(await page.getByText('A question you missed before.').isVisible());
   const lapseAt = state.now;
   await begin();
-  await more();
-  await page.getByRole('button', { name: 'One mark fewer' }).click();
+  await pick(0);
   await save();
   await page.getByRole('heading', { name: 'Again' }).waitFor();
   assert.equal(Date.parse(state.cards[0].due_at) - lapseAt, 300_000);
