@@ -48,6 +48,25 @@ test('a clipped Chemistry setup, a shared force diagram and split DNA prompts fo
   }
 });
 
+test('printed grids, figures and tables are available when the task first uses them', () => {
+  for (const [bank, id, name, page, top, bottom] of [
+    ['chema', 'J248_2022_JUNE_02', '22(b)', 23, .075, .758],
+    ['chema', 'J248_2022_JUNE_04', '16(b)', 11, .075, .758],
+    ['physa', 'J249_2020_NOVEMBER_02', '22(b)(i)', 23, .079, .498],
+    ['physa', 'J249_2020_NOVEMBER_04', '17(b)(i)', 11, .079, .499],
+    ['physa', 'J249_2021_NOVEMBER_01', '16(b)(i)', 10, .596, .853],
+    ['comba', 'J250_2020_NOVEMBER_06', '14(b)', 16, .233, .501],
+    ['comba', 'J250_2021_NOVEMBER_02', '13(a)(i)', 11, .461, .696],
+    ['physb', 'J259_2018_JUNE_02', '6(b)(i)', 16, .42, .775],
+    ['physb', 'J259_2018_JUNE_04', '5(b)(i)', 16, .435, .794],
+    ['physb', 'J259_2022_JUNE_04', '4(a)', 6, .412, .906],
+  ]) {
+    const q = label(pack('ocrgcse' + bank, 'OCR_' + id), name);
+    assert.ok(q.provenance.question_regions.some(r =>
+      r.page === page && r.bbox[1] <= top && r.bbox[3] >= bottom), q.question_id);
+  }
+});
+
 test('all OCR GCSE science labels are unique and in order, with unchanged caps and verifiable crops', () => {
   let papers = 0, parts = 0;
   for (const bank of ['bioa','biob','chema','chemb','physa','physb','comba','combb'].map(name => 'ocrgcse' + name)) {

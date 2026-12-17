@@ -23,6 +23,11 @@ for (const [bank, code, names] of [
   ['combb','J260_2022_JUNE_07',['10(a)','10(b)','10(c)']],
   ['combb','J260_2025_JUNE_03',['4(c)(i)','4(c)(ii)']],
   ['comba','J250_2019_JUNE_11',['12(b)(i)','12(b)(ii)']],
+  ['comba','J250_2021_NOVEMBER_02',['13(a)(i)','13(a)(ii)']],
+  ['chema','J248_2022_JUNE_02',['22(b)','22(c)']],
+  ['chema','J248_2022_JUNE_04',['16(b)','16(c)']],
+  ['physb','J259_2018_JUNE_02',['6(b)(ii)','6(c)']],
+  ['physb','J259_2018_JUNE_04',['5(b)(ii)','5(c)']],
 ]) {
   test(code + ' ' + names.at(-1) + ' includes earlier work in printed order and keeps individual marks', () => {
     const {get, selection} = paper(bank, code);
@@ -86,6 +91,6 @@ test('all reviewed science paths use printed order, distinct tasks and separate 
       edges += inputs.length;
     }
   }
-  assert.equal(targets, 319);
-  assert.equal(edges, 331);
+  assert.equal(targets, 320);
+  assert.equal(edges, 332);
 });
