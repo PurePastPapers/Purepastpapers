@@ -63,7 +63,20 @@ def render(document, regions):
         width, height = page.get_size()
         a, b, c, d = region['bbox']
         cropped = page.render(scale=1.5, crop=(a*width, (1-d)*height, (1-c)*width, b*height))
-        crops.append(cropped.to_pil().convert('RGB'))
+        image = cropped.to_pil().convert('RGB')
+        # In some schemes the number, response, mark and guidance columns
+        # change question at different heights. Exclude only the recorded
+        # adjacent cells, in the same page coordinates as the parent crop.
+        for left, top, right, bottom in region.get('exclude_rects', []):
+            if not (0 <= left < right <= 1 and 0 <= top < bottom <= 1):
+                raise ValueError('Invalid scheme cell exclusion')
+            x0 = max(0, round((left-a) * image.width / (c-a)))
+            x1 = min(image.width, round((right-a) * image.width / (c-a)))
+            y0 = max(0, round((top-b) * image.height / (d-b)))
+            y1 = min(image.height, round((bottom-b) * image.height / (d-b)))
+            if x1 > x0 and y1 > y0:
+                image.paste('white', (x0, y0, x1, y1))
+        crops.append(image)
         cropped.close()
         page.close()
     if not crops:

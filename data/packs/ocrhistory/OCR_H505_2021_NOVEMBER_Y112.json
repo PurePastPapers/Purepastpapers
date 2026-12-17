@@ -24,12 +24,27 @@
       "resources_only": false,
       "question_ids": [
         "OCR_H505_2021_NOVEMBER_Y112_Q1",
+        "OCR_H505_2021_NOVEMBER_Y112_Q2",
         "OCR_H505_2021_NOVEMBER_Y112_Q3"
       ],
       "official_source_url": "https://www.ocr.org.uk/Images/667024-question-paper-britain-1900-1951.pdf",
       "full_paper_pdf_url": "https://www.ocr.org.uk/Images/667024-question-paper-britain-1900-1951.pdf",
       "full_mark_scheme_pdf_url": "https://www.ocr.org.uk/Images/667082-mark-scheme-britain-1900-1951.pdf",
-      "coverage_status": "complete"
+      "coverage_status": "complete",
+      "choice_groups": [
+        [
+          [
+            "OCR_H505_2021_NOVEMBER_Y112_Q2"
+          ],
+          [
+            "OCR_H505_2021_NOVEMBER_Y112_Q3"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1
+      ],
+      "choice_note": "Answer the compulsory questions and the printed number of optional questions."
     }
   ],
   "questions": [
@@ -101,42 +116,127 @@
           {
             "page": 4,
             "bbox": [
-              0.0285063,
-              0.1974487,
-              0.9714937,
-              0.928633
+              0.019,
+              0.200168,
+              0.981,
+              0.87951
             ]
           },
           {
             "page": 5,
             "bbox": [
-              0.0285063,
-              0.1157783,
-              0.9714937,
-              0.928633
+              0.019,
+              0.116818,
+              0.981,
+              0.881122
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0285063,
-              0.1145688,
-              0.9714937,
-              0.928633
+              0.019,
+              0.115608,
+              0.981,
+              0.492507
             ]
           },
           {
-            "page": 7,
+            "page": 10,
             "bbox": [
-              0.0285063,
-              0.1145688,
-              0.9714937,
-              0.928633
+              0.019,
+              0.156482,
+              0.981,
+              0.738111
             ]
           }
         ],
         "original_parts": [
           "1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "difficulty_basis": "Official mark tariff and extended-response demand"
+      }
+    },
+    {
+      "question_id": "OCR_H505_2021_NOVEMBER_Y112_Q2",
+      "source_type": "real_past_paper",
+      "paper_id": "OCR_H505_2021_NOVEMBER_Y112",
+      "subject_id": "OCR_ALEVEL_HIST_H505",
+      "board": "OCR",
+      "subject": "History",
+      "level": "A-Level",
+      "qualification_code": "H505",
+      "spec_code": "H505",
+      "is_as": false,
+      "is_sample": false,
+      "is_official_sample": false,
+      "year": 2021,
+      "series": "November",
+      "component": "H505/Y112",
+      "question_number": "2",
+      "marks": 20,
+      "section": "B",
+      "subject_category": "Humanities (Essay)",
+      "difficulty": "hard",
+      "estimated_minutes": 36,
+      "primary_spec_points": [
+        "OCR_H505_Y112_B"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Assess the impact of foreign affairs on domestic government during the period from 1929 to 1939.",
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "2",
+      "context": {},
+      "content": {
+        "question_image_url": "assets/ocrhistory/OCR_H505_2021_NOVEMBER_Y112/Q2.webp",
+        "mark_scheme_image_url": "assets/ocrhistory/OCR_H505_2021_NOVEMBER_Y112/Q2_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "qualification_code": "H505",
+        "specification_version": "3.2 (July 2026)",
+        "question_source_url": "https://www.ocr.org.uk/Images/667024-question-paper-britain-1900-1951.pdf",
+        "question_source_sha256": "2ab2b846fe691829b2946a7ff47d750d613de48750fdb98007bf07126c2fe26d",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/667082-mark-scheme-britain-1900-1951.pdf",
+        "scheme_source_sha256": "384b4bfd32829df2930868f9da4e8608c2827447081fc5ce0e9e80443b7eb7c5",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0403174,
+              0.1596462,
+              0.9596826,
+              0.2009271
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.019,
+              0.157737,
+              0.981,
+              0.796966
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.019,
+              0.13179,
+              0.981,
+              0.855829
+            ]
+          }
+        ],
+        "original_parts": [
+          "2"
         ],
         "original_tariff_indices": [
           0
@@ -204,19 +304,28 @@
           {
             "page": 8,
             "bbox": [
-              0.0285063,
-              0.1550177,
-              0.9714937,
-              0.928633
+              0.019,
+              0.157737,
+              0.981,
+              0.876088
             ]
           },
           {
             "page": 9,
             "bbox": [
-              0.0285063,
-              0.1148639,
-              0.9714937,
-              0.928633
+              0.019,
+              0.115903,
+              0.981,
+              0.671499
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.019,
+              0.13179,
+              0.981,
+              0.855829
             ]
           }
         ],

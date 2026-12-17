@@ -25,6 +25,7 @@ import pypdfium2 as pdfium
 from tools.boards.common.packs import ROOT, write_json, write_pack
 from tools.boards.ocr.science import render
 from tools.ocrhum.sources import CONFIG, compact, read_json, sha256
+from tools.ocrhum import reviewed_material
 
 QNUM = re.compile(r"^\*?(\d{1,2})[.*#]*$")
 COMPACT = re.compile(r"^\*?(\d{1,2})\s*((?:\([a-z]{1,4}\))+)\*?[.:]?$")
@@ -155,6 +156,11 @@ def layout(path, source):
                     events.append(("or", text.upper().rstrip(".:"), line))
                     continue
                 found = split_label(words, q, parts)
+                # The enumerated rules in Source C are still part of Q1. Consuming
+                # "2." here hid the genuine Q2 at the start of Section B.
+                if source["paper_id"] in ("OCR_H505_2021_NOVEMBER_Y111", "OCR_H505_2021_NOVEMBER_Y112") \
+                        and section == "A" and q == 1 and found == (2, []):
+                    found = None
                 if found:
                     new_q, new_parts = found
                     if new_q != q:
@@ -186,6 +192,12 @@ def layout(path, source):
                 current["rows"].append(line)
                 current["since"].append(line)
                 right = "".join(w[4] for w in words if w[0] > page.rect.width * .72)
+                # Two specimens lack the complete printed [20] at the end of
+                # the final alternative. Both schemes identify Q3* as 20 marks.
+                if q == 3 and section == "B" and n == 6 and not current["tariffs"] and (
+                        (source["paper_id"] == "OCR_H505_SAMPLE_Y108" and text == "you agree?")
+                        or (source["paper_id"] == "OCR_H505_SAMPLE_Y109" and text == "[20")):
+                    right = "[20]"
                 if (m := TARIFF.search(right)) and "total" not in text.lower()[-20:]:
                     events.append(("unit", {"q": q, "label": label_of(q, parts), "marks": int(m[1]),
                                             "section": section, "rows": current["since"],
@@ -656,6 +668,7 @@ def make_paper(source, paper, cfg, cache, output):
         finished["choice_groups"] = groups
         finished["choice_choose"] = choose
         finished["choice_note"] = "Answer the compulsory questions and the printed number of optional questions."
+    reviewed_material.apply(cfg["slug"], finished, records, assets, qp, ms)
     entry = write_pack(cfg["slug"], finished, records, assets, repo=output)
     return entry, finished, records
 

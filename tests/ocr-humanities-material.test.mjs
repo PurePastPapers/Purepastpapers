@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read = file => JSON.parse(readFileSync(file));
+const paper = (slug, pid) => read('data/packs/' + slug + '/' + pid + '.json').questions.filter(q => !q.historical_only);
+const spans = entries => entries.map(({page, bbox}) => [page, bbox[1], bbox[3]]);
+
+function checkMaterials(code, slug, total, tasks) {
+  test(code + ' packs reproduce the reviewed source pages and complete relevant grids', () => {
+    const manifest = read('tools/ocrhum/' + code + '-materials.json');
+    assert.equal(Object.keys(manifest).length, total);
+    let count = 0;
+    for (const [pid, m] of Object.entries(manifest)) {
+      const qs = paper(slug, pid);
+      assert.deepEqual(qs.map(q => q.question_id), Object.keys(m.units).map(k => pid + '_' + k));
+      const used = new Set();
+      for (const q of qs) {
+        count++;
+        const id = q.question_id;
+        const u = m.units[id.slice(pid.length + 1)];
+        const v = q.provenance;
+        assert.equal(q.marks, u.marks, id);
+        assert.equal(q.part_label || q.question_number, u.label, id);
+        assert.equal(v.scheme_source_sha256, m.ms, id);
+        if (m.qp) assert.equal(v.question_source_sha256, m.qp, id);
+        if (u.prompt) assert.deepEqual(spans(v.source_regions), u.prompt, id);
+        if (u.material) {
+          const figures = q.context?.figures || [];
+          assert.deepEqual(figures.map(f => f.label), u.material.map(k => m.material[k][0]), id);
+          assert.deepEqual(spans(v.context_regions || []), u.material.flatMap(k => m.material[k][1]), id);
+          for (const k of u.material) used.add(k);
+        }
+        if (u.scheme) {
+          const parts = u.grid ? [...u.scheme, ...m.grids[u.grid]] : u.scheme;
+          assert.deepEqual(spans(v.scheme_regions), parts, id);
+          for (const [i,[page]] of u.scheme.entries()) {
+            assert.deepEqual(v.scheme_regions[i].exclude_rects, u.trim?.[page], id);
+          }
+        }
+        if (code === 'h505') assert.equal(u.grid, String(q.marks), id);
+      }
+      assert.deepEqual([...used].sort(), Object.keys(m.material || {}).sort(), pid);
+    }
+    assert.equal(count, tasks);
+  });
+}
+
+checkMaterials('h505', 'ocrhistory', 326, 1211);
+
+test('History comparison and essay have distinct guidance and printed mark limits', () => {
+  const [, , comparison, essay] = paper('ocrhistory', 'OCR_H505_2023_JUNE_Y203');
+  assert.notDeepEqual(comparison.provenance.scheme_regions, essay.provenance.scheme_regions);
+  assert.deepEqual([comparison.marks, essay.marks], [10, 20]);
+  assert.equal(essay.provenance.scheme_regions[0].page, 10);
+  assert.ok(essay.provenance.scheme_regions[0].bbox[1] > .33);
+  const [, , conflict] = paper('ocrhistory', 'OCR_H505_2023_JUNE_Y221');
+  assert.equal(conflict.marks, 10);
+  assert.match(conflict.scheme_source_note, /10 marks.*shows 20/);
+});
+
+test('History Section B retains both 20-mark options even with numbered sources or damaged tariffs', () => {
+  for (const code of ['2021_NOVEMBER_Y111','2021_NOVEMBER_Y112','SAMPLE_Y108','SAMPLE_Y109']) {
+    const pid = 'OCR_H505_' + code;
+    const {questions, papers:[p]} = read('data/packs/ocrhistory/' + pid + '.json');
+    assert.deepEqual(questions.map(q => q.question_number), ['1','2','3']);
+    assert.deepEqual(questions.map(q => q.marks), [30,20,20]);
+    assert.deepEqual(p.choice_groups, [[[pid + '_Q2'], [pid + '_Q3']]]);
+    assert.deepEqual(p.choice_choose, [1]);
+    assert.equal(p.total_marks, 50);
+    assert.ok(questions[0].context.figures.length);
+    assert.ok(questions.slice(1).every(q => !q.context?.figures?.length));
+    if (p.is_official_sample) assert.match(questions[2].scheme_source_note, /20/);
+  }
+});

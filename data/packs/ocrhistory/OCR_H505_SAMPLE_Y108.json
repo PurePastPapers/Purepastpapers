@@ -24,12 +24,27 @@
       "resources_only": false,
       "question_ids": [
         "OCR_H505_SAMPLE_Y108_Q1",
-        "OCR_H505_SAMPLE_Y108_Q2"
+        "OCR_H505_SAMPLE_Y108_Q2",
+        "OCR_H505_SAMPLE_Y108_Q3"
       ],
       "official_source_url": "https://www.ocr.org.uk/Images/170320-unit-h505-y108-the-early-stuarts-and-the-origins-of-the-civil-war-1603-1660-sample-assessment-material.pdf",
       "full_paper_pdf_url": "https://www.ocr.org.uk/Images/170320-unit-h505-y108-the-early-stuarts-and-the-origins-of-the-civil-war-1603-1660-sample-assessment-material.pdf#page=3",
       "full_mark_scheme_pdf_url": "https://www.ocr.org.uk/Images/170320-unit-h505-y108-the-early-stuarts-and-the-origins-of-the-civil-war-1603-1660-sample-assessment-material.pdf#page=7",
-      "coverage_status": "complete"
+      "coverage_status": "complete",
+      "choice_groups": [
+        [
+          [
+            "OCR_H505_SAMPLE_Y108_Q2"
+          ],
+          [
+            "OCR_H505_SAMPLE_Y108_Q3"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1
+      ],
+      "choice_note": "Answer the compulsory questions and the printed number of optional questions."
     }
   ],
   "questions": [
@@ -101,46 +116,46 @@
           {
             "page": 16,
             "bbox": [
-              0.0285022,
-              0.1766405,
-              0.9714978,
-              0.9400282
+              0.019,
+              0.179351,
+              0.981,
+              0.872758
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.0285022,
-              0.0726273,
-              0.9714978,
-              0.9400282
+              0.019,
+              0.303622,
+              0.981,
+              0.874771
             ]
           },
           {
             "page": 18,
             "bbox": [
-              0.0285022,
-              0.0726273,
-              0.9714978,
-              0.9400282
+              0.019,
+              0.384354,
+              0.981,
+              0.882422
             ]
           },
           {
             "page": 19,
             "bbox": [
-              0.0285022,
-              0.0726273,
-              0.9714978,
-              0.9400282
+              0.019,
+              0.178989,
+              0.981,
+              0.232002
             ]
           },
           {
-            "page": 20,
+            "page": 14,
             "bbox": [
-              0.0285022,
-              0.0726273,
-              0.9714978,
-              0.0952097
+              0.019,
+              0.156899,
+              0.981,
+              0.713099
             ]
           }
         ],
@@ -213,37 +228,19 @@
           {
             "page": 20,
             "bbox": [
-              0.0285022,
-              0.1766405,
-              0.9714978,
-              0.9400282
+              0.019,
+              0.179351,
+              0.981,
+              0.721718
             ]
           },
           {
-            "page": 21,
+            "page": 15,
             "bbox": [
-              0.0285022,
-              0.0726273,
-              0.9714978,
-              0.9400282
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.0285022,
-              0.0726273,
-              0.9714978,
-              0.9400282
-            ]
-          },
-          {
-            "page": 23,
-            "bbox": [
-              0.0403348,
-              0.0814961,
-              0.9596652,
-              0.9763058
+              0.019,
+              0.097838,
+              0.981,
+              0.850404
             ]
           }
         ],
@@ -255,6 +252,92 @@
         ],
         "difficulty_basis": "Official mark tariff and extended-response demand"
       }
+    },
+    {
+      "question_id": "OCR_H505_SAMPLE_Y108_Q3",
+      "source_type": "real_past_paper",
+      "paper_id": "OCR_H505_SAMPLE_Y108",
+      "subject_id": "OCR_ALEVEL_HIST_H505",
+      "board": "OCR",
+      "subject": "History",
+      "level": "A-Level",
+      "qualification_code": "H505",
+      "spec_code": "H505",
+      "is_as": false,
+      "is_sample": false,
+      "is_official_sample": true,
+      "year": null,
+      "series": "Sample",
+      "component": "H505/Y108",
+      "question_number": "3",
+      "marks": 20,
+      "section": "B",
+      "subject_category": "Humanities (Essay)",
+      "difficulty": "hard",
+      "estimated_minutes": 36,
+      "primary_spec_points": [
+        "OCR_H505_Y108_B"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "‘The breakdown of Charles I’s Personal Rule in 1640 was sudden and unexpected.’ How far do you agree?",
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "3",
+      "context": {},
+      "content": {
+        "question_image_url": "assets/ocrhistory/OCR_H505_SAMPLE_Y108/Q3.webp",
+        "mark_scheme_image_url": "assets/ocrhistory/OCR_H505_SAMPLE_Y108/Q3_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "qualification_code": "H505",
+        "specification_version": "3.2 (July 2026)",
+        "question_source_url": "https://www.ocr.org.uk/Images/170320-unit-h505-y108-the-early-stuarts-and-the-origins-of-the-civil-war-1603-1660-sample-assessment-material.pdf",
+        "question_source_sha256": "601498b3861f573938dc2f889175b050599a140a15289fab0a0c038835742c32",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/170320-unit-h505-y108-the-early-stuarts-and-the-origins-of-the-civil-war-1603-1660-sample-assessment-material.pdf",
+        "scheme_source_sha256": "601498b3861f573938dc2f889175b050599a140a15289fab0a0c038835742c32",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0402658,
+              0.3354933,
+              0.9597342,
+              0.3747665
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.019,
+              0.180559,
+              0.981,
+              0.751299
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.097838,
+              0.981,
+              0.850404
+            ]
+          }
+        ],
+        "original_parts": [
+          "3"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "difficulty_basis": "Official mark tariff and extended-response demand"
+      },
+      "scheme_source_note": "The specimen question paper has an incomplete or missing mark label. The official scheme awards 20 marks for Question 3."
     }
   ]
 }
