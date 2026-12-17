@@ -41,3 +41,18 @@ test('June 2025 Environmental Science keeps the scored table and both essay alte
     assert.equal(essay.context.stem_image_url, undefined);
   }
 });
+
+test('Environmental Science excludes unrelated tables from preceding numbered questions', () => {
+  for (const [edition, cases] of [
+    ['2021_NOVEMBER_01', [['Q06_1',14], ['Q06_3',14], ['Q07_1',16]]],
+    ['2021_NOVEMBER_02', [['Q06_1'], ['Q06_2']]],
+    ['2022_JUNE_01', [['Q04_4',10], ['Q05_2',12]]],
+  ]) {
+    const pack = readPaper(edition);
+    for (const [id, page] of cases) {
+      const q = part(pack, id);
+      assert.deepEqual(q.provenance.context_regions.map(region => region.page), page ? [page] : [], q.question_id);
+      assert.equal(!!q.context.stem_image_url, !!page, q.question_id);
+    }
+  }
+});

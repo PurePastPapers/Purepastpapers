@@ -47,7 +47,7 @@ test('Environmental Science serves only the replayed parts with exact source ima
     }
   }
   assert.equal(scored, 322);
-  assert.equal(eligible, 100);
+  assert.equal(eligible, 101);
 });
 
 test('repaired choices, research setup and selected scheme are all checked before grading', async () => {
@@ -88,7 +88,7 @@ test('figure repairs use the correct independent prompt or exact reduced shared 
   const paper2024 = 'AQA_7447_2024_JUNE_01';
   for (const [paper, served, held] of [
     [paper2021, [['07_3', 1, false], ['08_2', 2, true], ['10_6', 4, true]], ['07_1', '09_3', '10_4']],
-    [paper2022, [['05_4', 4, false], ['07_1', 3, true], ['08_2', 1, true]], ['02_2', '07_3', '08_3']],
+    [paper2022, [['05_2', 2, true], ['05_4', 4, false], ['07_1', 3, true], ['08_2', 1, true]], ['02_2', '07_3', '08_3']],
     [paper2024, [['03_2', 2, true], ['04_2', 2, true], ['04_3', 2, false], ['04_5', 1, true]], ['04_1', '06_1', '08_4']],
   ]) {
     const { questions } = await read(packPath(paper));

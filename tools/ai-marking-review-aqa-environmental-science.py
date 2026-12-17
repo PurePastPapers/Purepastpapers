@@ -82,9 +82,14 @@ IMAGE_CONTEXT_REPAIRS = {
 }
 
 
-# Each inherited crop includes one unrelated preceding question's source.
-# Keep the exact printed context for these scoped parts and archive the old crop.
+# The final page belongs to this task. A single page here means the
+# entire inherited stem belongs to a previous question.
 INHERITED_CONTEXT_REPAIRS = {
+    NOVEMBER_2021_PAPER_1: {
+        '06.1': (7, 8, 14), '06.3': (7, 8, 14), '07.1': (7, 8, 16),
+    },
+    NOVEMBER_2021_PAPER_2: {'06.1': (12,), '06.2': (12,)},
+    'AQA_7447_2022_JUNE_01': {'04.4': (6, 10), '05.2': (6, 12)},
     'AQA_7447_2023_JUNE_01': {
         '05.2': (8, 12), '05.3': (8, 12),
     },
@@ -177,9 +182,10 @@ def part_regions(pid, unit, qdoc):
     prompt, stem = unit['regions'], unit['context_regions']
     inherited = INHERITED_CONTEXT_REPAIRS.get(pid, {}).get(unit['label'])
     if inherited is not None:
-        if tuple(region['page'] for region in stem) != inherited:
+        kept = inherited[-1:] if len(inherited) > 1 else ()
+        if tuple(region['page'] for region in stem) not in (inherited, kept):
             raise ValueError(f'{pid} {unit["label"]}: inherited context no longer matches the reviewed source')
-        return prompt, stem[1:]
+        return prompt, stem[-1:] if kept else []
     reviewed = IMAGE_CONTEXT_REPAIRS.get(pid, {}).get(unit['label'])
     if reviewed is not None:
         # These are text/table windows, never regenerated or transcribed data.
@@ -374,12 +380,21 @@ def restore_inherited_context(pack, bundle, units, qdoc, pid):
         q, unit = by_label[label], units[label]
         provenance, context = q['provenance'], q['context']
         _, stem = part_regions(pid, unit, qdoc)
-        if provenance['context_regions'] not in (unit['context_regions'], stem):
+        old = provenance['context_regions']
+        # The 2022 Q5.2 parser already isolates the graph. The former
+        # published image also contained a table from Q2 on page 6.
+        extra_table = (pid == 'AQA_7447_2022_JUNE_01' and label == '05.2'
+                       and [r['page'] for r in old] == [6, 12] and old[1:] == stem)
+        if old not in (unit['context_regions'], stem) and not extra_table:
             raise ValueError(f'{q["question_id"]}: inherited source was already changed')
         prefix = f'assets/{BANK}/{pid}/'
-        old_name = Path(context['stem_image_url']).name
-        if not pins_for(qdoc, provenance['context_regions'], bundle['assets'].get(old_name)):
+        old_name = Path(context.get('stem_image_url', '')).name
+        if old and not pins_for(qdoc, old, bundle['assets'].get(old_name)):
             raise ValueError(f'{q["question_id"]}: original published crop could not be verified')
+        if not stem:
+            context.pop('stem_image_url', None)
+            provenance['context_regions'] = []
+            continue
         name = 'CTX_' + digest(json.dumps(stem).encode())[:12] + '.webp'
         restore_crop(qdoc, stem, name, bundle)
         provenance['context_regions'] = stem
@@ -450,7 +465,7 @@ def main():
     parser.add_argument('--repair-image-context', action='store_true',
                         help='Rebuild the individually reviewed text and table context crops from their official pages.')
     parser.add_argument('--repair-inherited-context', action='store_true',
-                        help='Restore the six pinned stems while retaining old archived images.')
+                        help='Restore the pinned stems while retaining old archived images.')
     parser.add_argument('--paper', action='append',
                         help='Replay only these published paper IDs. Output covers only the selected papers.')
     args = parser.parse_args()
