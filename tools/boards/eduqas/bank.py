@@ -36,7 +36,7 @@ import pypdfium2 as pdfium
 sys.path.insert(0, str(Path(__file__).parent))
 from english_tasks import apply_english_tasks  # noqa: E402
 from reviewed_parts import apply_reviewed_parts  # noqa: E402
-from section_choices import apply_reviewed_sections  # noqa: E402
+from section_choices import apply_reviewed_sections, reviews as section_reviews  # noqa: E402
 from boards_cache import fetch, path_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -511,12 +511,17 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     resources = {"official_resources": [{"label": "Resource Material", "url": booklet}],
                  "full_question_pdf_url": qp} if booklet else {}   # the paper also prints an extract
     stem_urls = {k: asset(f"Q{int(k[0]):02d}{'_' + k[1].upper() if k[1] else ''}_stem.webp", qr.crop(v)) for k, v in stems.items()}
+    replacements = section_reviews().get(pid, {}).get("parts", {})
     whole_scheme = {}
     per_minute = paper["duration_minutes"] / paper["total_marks"]
     for n, u in enumerate(units, start=1):
         base = f"Q{int(u['q']):02d}_P{n:02d}"
         regions_ms, scope = found[u["label"]]
-        if scope == "question":
+        if replacements.get(base, {}).get("scheme"):
+            # Some boxed numbers resolve to a whole section or more than
+            # twenty pages. The edition-checked crop is rendered below.
+            scheme_url = None
+        elif scope == "question":
             key = u["q"]
             if key not in whole_scheme:
                 whole_scheme[key] = asset(f"Q{int(u['q']):02d}_scheme.webp", mr.crop(regions_ms))

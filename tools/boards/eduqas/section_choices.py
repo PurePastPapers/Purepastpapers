@@ -53,6 +53,8 @@ def correct_units(review, paper, questions, qr, mr, asset, assets):
         q.update(part_label=label, question_number=number, parent_question_id=f"{pid}_Q{int(number):02d}")
         if q["scheme_scope"] == "part":
             q["scheme_question_number"] = label
+        if rule.get("pinned_render"):
+            q["provenance"]["extraction_version"] = "eduqas-boxed-numbers-v2"
         context = q["context"]
         if rule.get("drop_stem"):
             unused.add(context.pop("stem_image_url"))
