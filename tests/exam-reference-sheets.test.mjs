@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {assessmentResourceLinks,practiceFormulaeLinks} from '../js/ui/assessment-resources.js';
+import {assessmentResourceLinks,practiceFormulaeLinks,practiceReferencePanel} from '../js/ui/assessment-resources.js';
 import {prepareTestPdf} from '../js/engine/test-pdf-content.js';
 import {paperReferenceSheets} from '../js/engine/question-resources.js';
 
@@ -83,4 +83,37 @@ test('Mixed tests distinguish identically labelled embedded sheets by the select
   assert.equal((html.match(/href=/g)||[]).length,2);
   const visible = html.replace(/<[^>]+>/g,' ');
   for (const p of ps) assert.ok(visible.includes(p.title), p.paper_id);
+});
+
+test('Eduqas maps inside a question PDF open on the map, including for an individual practice task', async () => {
+  for (const [id,page] of [['EDUQAS_C111QS_2023_SUMMER_2',34],['EDUQAS_C112QS_2023_SUMMER_1',26]]) {
+    const paper = load(id);
+    const map = paper.assessment_resources?.find(r=>r.kind==='resource_booklet');
+    assert.equal(map?.url,paper.full_paper_pdf_url+'#page='+page);
+    assert.match(map.label,/OS map/);
+    assert.ok(String(assessmentResourceLinks(paper)).includes(map.url),id);
+    const question = {paper_id:id,question_id:'a',question_number:'1',content:{question_html:'<p>Use the map</p>'},
+      context:{official_resources:[{kind:'question_paper',url:paper.full_paper_pdf_url,label:'Full paper'}]}};
+    assert.ok(String(practiceReferencePanel([paper],{questions:[question]})).includes(map.url),id);
+    const parts = [{id:'a',reference:'1',maxMarks:1}];
+    const out = await prepareTestPdf({version:1,groups:[{number:1,reference:'test',parts}]},new Map([['a',{paper,question}]]));
+    assert.equal(out.question.groups[0].blocks.filter(b=>b.type==='link' && b.url===map.url).length,1,id);
+  }
+});
+
+test('Eduqas embedded resource folders and literal plus signs in scheme filenames survive catalogue refresh', () => {
+  const bindings = read('tools/boards/eduqas/embedded-booklets.json');
+  const sources = ['GCSE_LATIN_C990QS','ALEVEL_GEOG_A110QS','GCSE_GEOG_C111QS','GCSE_GEOG_C112QS',
+    'ALEVEL_ENGLANGLIT_A710QS','GCSE_DT_C600QS'].flatMap(course=>read('data/papers/EDUQAS_'+course+'.json'));
+  const byId = new Map(sources.map(p=>[p.paper_id,p]));
+  for (const [id,{page,file}] of Object.entries(bindings)) {
+    const p=byId.get(id);
+    assert.ok(p.full_paper_pdf_url.endsWith('/'+file));
+    assert.ok(p.assessment_resources?.some(r=>r.url===p.full_paper_pdf_url+'#page='+page),id);
+  }
+  for (const id of ['A710QS_2019_SUMMER_1','A710QS_2019_SUMMER_2','A710QS_2019_SUMMER_3','C600QS_2019_SUMMER_1']) {
+    const link = byId.get('EDUQAS_'+id).full_mark_scheme_pdf_url;
+    assert.match(link,/%2B/);
+    assert.doesNotMatch(link,/[+ ]|%252B/);
+  }
 });

@@ -34,6 +34,7 @@ import pdfplumber
 import pypdfium2 as pdfium
 
 sys.path.insert(0, str(Path(__file__).parent))
+from booklets import link_booklet  # noqa: E402
 from english_tasks import apply_english_tasks  # noqa: E402
 from reviewed_parts import apply_reviewed_parts  # noqa: E402
 from section_choices import apply_reviewed_sections, reviews as section_reviews  # noqa: E402
@@ -597,6 +598,7 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
         raise ValueError(f"{pid}: prompt review covers an unknown unit")
     apply_english_tasks(paper, questions, qr, mr, asset, assets)
     pack_paper = {k: v for k, v in paper.items() if k not in ("resources_only", "catalogue_verified")}
+    link_booklet(pack_paper, qsha)
     apply_reviewed_official_links(paper, questions, selected_numbers)
     apply_reviewed_parts(pack_paper, questions, qr, mr, asset, assets)
     apply_reviewed_sections(pack_paper, questions, qr, mr, asset, assets)

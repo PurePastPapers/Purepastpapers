@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from gcse_english_language import SITE, get, tab  # noqa: E402
 from listening import review_listening  # noqa: E402
+from booklets import link_booklet  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data"
@@ -135,10 +136,10 @@ def refresh(codes):
     INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n")
 
 
-def geography_scheme_url(code, url):
+def scheme_url(url):
     """The WJEC server requires literal plus signs in these file names to be escaped."""
     parts = urlsplit(url)
-    if code not in {'C111QS', 'C112QS'} or parts.hostname != 'pastpapers.download.wjec.co.uk':
+    if parts.hostname != 'pastpapers.download.wjec.co.uk' or '+' not in parts.path:
         return url
     return parts._replace(path=quote(parts.path, safe='/%')).geturl()
 
@@ -177,13 +178,14 @@ def build(code, qual, entry):
             "year": year, "series": series, "is_official_sample": False, "is_sample": False, "question_ids": [],
             "catalogue_verified": True, "resources_only": True, "official_source_url": f"{entry['source']}#tab_pastpapers",
             "full_paper_pdf_url": qp["url"],
-            "full_mark_scheme_pdf_url": geography_scheme_url(code, schemes[0]["url"]) if schemes else None,
+            "full_mark_scheme_pdf_url": scheme_url(schemes[0]["url"]) if schemes else None,
         }
         if inserts:
             record["assessment_resources"] = [{"kind": "insert", "label": "Resource material (PDF)", "url": inserts[0]["url"]}]
         if (series, year) in reports:
             record["examiner_report_url"] = reports[(series, year)]
         review_listening(record)
+        link_booklet(record)
         papers.append(record)
     for record in papers:  # a cover that hides its time: use the time printed on the component's other papers
         if not record["duration_minutes"]:
