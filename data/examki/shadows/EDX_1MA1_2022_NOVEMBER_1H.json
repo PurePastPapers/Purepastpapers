@@ -1,0 +1,6042 @@
+[
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q01_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "number (prime factor form)",
+  "method_summary": "Factor tree, then write with powers.",
+  "original_answer": "2² × 5³",
+  "number_profile": {
+   "givens": "3-digit integer",
+   "answer": "product of two prime powers, both exponents at least 2"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "Write 392 as a product of powers of its prime factors.\n\n(Total for Question 1 is 3 marks)",
+    "figures": [],
+    "answer": "2³ × 7²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a complete method to find prime factors, could be shown on a complete factor tree with no more than one error or by division by prime factors with no more than one error",
+      "accept": [
+       "Condone the inclusion of 1 for the method marks"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for complete factorisation, eg 2, 2, 2, 7, 7",
+      "accept": [
+       "Could be shown on a fully correct factor tree"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 2³ × 7²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Divide by prime factors: 2, 2, 2, 7, 7",
+     "Write with powers: 2³ × 7²"
+    ],
+    "common_errors": [
+     "Writing 2 × 2 × 5 × 5 × 5 style answers without powers (examiner report)",
+     "Leaving the answer as a list of repeated primes without powers",
+     "Including 1 or a non-prime in the product",
+     "Arithmetic slips in the factor tree"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q01_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q01",
+     "code_result": "2³ × 7²",
+     "number_profile_match": true,
+     "blind_solve_answer": "2^3 x 7^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "Write 675 as a product of powers of its prime factors.\n\n(Total for Question 1 is 3 marks)",
+    "figures": [],
+    "answer": "3³ × 5²",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a complete method to find prime factors, could be shown on a complete factor tree with no more than one error or by division by prime factors with no more than one error",
+      "accept": [
+       "Condone the inclusion of 1 for the method marks"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for complete factorisation, eg 3, 3, 3, 5, 5",
+      "accept": [
+       "Could be shown on a fully correct factor tree"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 3³ × 5²",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Divide by prime factors: 3, 3, 3, 5, 5",
+     "Write with powers: 3³ × 5²"
+    ],
+    "common_errors": [
+     "Writing 2 × 2 × 5 × 5 × 5 style answers without powers (examiner report)",
+     "Leaving the answer as a list of repeated primes without powers",
+     "Including 1 or a non-prime in the product",
+     "Arithmetic slips in the factor tree"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q01_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q01",
+     "code_result": "3³ × 5²",
+     "number_profile_match": true,
+     "blind_solve_answer": "3^3 x 5^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new number",
+    "command_word": null,
+    "question_text": "Write 972 as a product of powers of its prime factors.\n\n(Total for Question 1 is 3 marks)",
+    "figures": [],
+    "answer": "2² × 3⁵",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a complete method to find prime factors, could be shown on a complete factor tree with no more than one error or by division by prime factors with no more than one error",
+      "accept": [
+       "Condone the inclusion of 1 for the method marks"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for complete factorisation, eg 2, 2, 3, 3, 3, 3, 3",
+      "accept": [
+       "Could be shown on a fully correct factor tree"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 2² × 3⁵",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Divide by prime factors: 2, 2, 3, 3, 3, 3, 3",
+     "Write with powers: 2² × 3⁵"
+    ],
+    "common_errors": [
+     "Writing 2 × 2 × 5 × 5 × 5 style answers without powers (examiner report)",
+     "Leaving the answer as a list of repeated primes without powers",
+     "Including 1 or a non-prime in the product",
+     "Arithmetic slips in the factor tree"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q01_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q01",
+     "code_result": "2² × 3⁵",
+     "number_profile_match": true,
+     "blind_solve_answer": "2^2 x 3^5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N2",
+   "EDX_GCSE_MATH_N8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "fractions (add mixed numbers)",
+  "method_summary": "Common denominator, add, mixed number.",
+  "original_answer": "3 17/20",
+  "number_profile": {
+   "answer": "mixed number with fraction part < 1"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new mixed numbers",
+    "command_word": null,
+    "question_text": "(a) Work out 2 1/3 + 1 1/4\nGive your answer as a mixed number.\n\n(2)",
+    "figures": [],
+    "answer": "3 7/12",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for finding two fractions with a correct common denominator (multiple of 12), with at least one correct corresponding numerator, eg 4/12, 3/12",
+      "accept": [
+       "May be from 1/3 and 1/4 or from 7/3 and 5/4"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 3 7/12 or an equivalent mixed number",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Fractions with denominator 12: 4/12 + 3/12 = 7/12",
+     "Whole numbers 2 + 1 = 3",
+     "Answer 3 7/12"
+    ],
+    "common_errors": [
+     "Not writing the answer as a mixed number, or arithmetic errors (examiner report)",
+     "Not writing the answer as a mixed number",
+     "Arithmetic errors when converting to improper fractions",
+     "Adding the denominators"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q02a",
+     "code_result": "3 7/12",
+     "number_profile_match": true,
+     "blind_solve_answer": "3 7/12",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new mixed numbers",
+    "command_word": null,
+    "question_text": "(a) Work out 1 2/5 + 3 1/2\nGive your answer as a mixed number.\n\n(2)",
+    "figures": [],
+    "answer": "4 9/10",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for finding two fractions with a correct common denominator (multiple of 10), with at least one correct corresponding numerator, eg 4/10, 5/10",
+      "accept": [
+       "May be from 2/5 and 1/2 or from 7/5 and 7/2"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 4 9/10 or an equivalent mixed number",
+      "accept": []
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "for an answer of 4.9 if M0 scored",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Fractions with denominator 10: 4/10 + 5/10 = 9/10",
+     "Whole numbers 1 + 3 = 4",
+     "Answer 4 9/10"
+    ],
+    "common_errors": [
+     "Not writing the answer as a mixed number, or arithmetic errors (examiner report)",
+     "Not writing the answer as a mixed number",
+     "Arithmetic errors when converting to improper fractions",
+     "Adding the denominators"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q02a",
+     "code_result": "4 9/10",
+     "number_profile_match": true,
+     "blind_solve_answer": "4 9/10",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new mixed numbers",
+    "command_word": null,
+    "question_text": "(a) Work out 3 3/7 + 1 1/3\nGive your answer as a mixed number.\n\n(2)",
+    "figures": [],
+    "answer": "4 16/21",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for finding two fractions with a correct common denominator (multiple of 21), with at least one correct corresponding numerator, eg 9/21, 7/21",
+      "accept": [
+       "May be from 3/7 and 1/3 or from 24/7 and 4/3"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 4 16/21 or an equivalent mixed number",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Fractions with denominator 21: 9/21 + 7/21 = 16/21",
+     "Whole numbers 3 + 1 = 4",
+     "Answer 4 16/21"
+    ],
+    "common_errors": [
+     "Not writing the answer as a mixed number, or arithmetic errors (examiner report)",
+     "Not writing the answer as a mixed number",
+     "Arithmetic errors when converting to improper fractions",
+     "Adding the denominators"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q02a",
+     "code_result": "4 16/21",
+     "number_profile_match": true,
+     "blind_solve_answer": "4 16/21",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N2",
+   "EDX_GCSE_MATH_N8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "fractions (show a mixed-number division)",
+  "method_summary": "Improper fraction, divide, simplify.",
+  "original_answer": "shown",
+  "number_profile": {
+   "answer": "shown (target is a proper fraction)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new numbers",
+    "command_word": null,
+    "question_text": "(b) Show that 3 1/3 ÷ 4 = 5/6\n\n(2)",
+    "figures": [],
+    "answer": "Shown: 3 1/3 ÷ 4 = 10/3 ÷ 4 = 10/12 = 5/6",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for 10/3 ÷ 4 oe, or 10/3 × 1/4 oe, or a correct first step towards the answer",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for an unsimplified fraction which could lead to 5/6, eg 10/12, and a conclusion that this equals 5/6",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "3 1/3 = 10/3",
+     "10/3 ÷ 4 = 10/3 × 1/4 = 10/12",
+     "Cancel to 5/6"
+    ],
+    "common_errors": [
+     "Dividing only the whole-number part by 4",
+     "Multiplying by 4 instead of dividing",
+     "Not converting to an improper fraction first"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q02b",
+     "code_result": "Shown: 3 1/3 ÷ 4 = 10/3 ÷ 4 = 10/12 = 5/6",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": null,
+    "question_text": "(b) Show that 1 3/5 ÷ 6 = 4/15\n\n(2)",
+    "figures": [],
+    "answer": "Shown: 1 3/5 ÷ 6 = 8/5 ÷ 6 = 8/30 = 4/15",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for 8/5 ÷ 6 oe, or 8/5 × 1/6 oe, or a correct first step towards the answer",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for an unsimplified fraction which could lead to 4/15, eg 8/30, and a conclusion that this equals 4/15",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "1 3/5 = 8/5",
+     "8/5 ÷ 6 = 8/5 × 1/6 = 8/30",
+     "Cancel to 4/15"
+    ],
+    "common_errors": [
+     "Dividing only the whole-number part by 6",
+     "Multiplying by 6 instead of dividing",
+     "Not converting to an improper fraction first"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q02b",
+     "code_result": "Shown: 1 3/5 ÷ 6 = 8/5 ÷ 6 = 8/30 = 4/15",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new numbers",
+    "command_word": null,
+    "question_text": "(b) Show that 2 1/4 ÷ 6 = 3/8\n\n(2)",
+    "figures": [],
+    "answer": "Shown: 2 1/4 ÷ 6 = 9/4 ÷ 6 = 9/24 = 3/8",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for 9/4 ÷ 6 oe, or 9/4 × 1/6 oe, or a correct first step towards the answer",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for an unsimplified fraction which could lead to 3/8, eg 9/24, and a conclusion that this equals 3/8",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "2 1/4 = 9/4",
+     "9/4 ÷ 6 = 9/4 × 1/6 = 9/24",
+     "Cancel to 3/8"
+    ],
+    "common_errors": [
+     "Dividing only the whole-number part by 6",
+     "Multiplying by 6 instead of dividing",
+     "Not converting to an improper fraction first"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q02_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q02b",
+     "code_result": "Shown: 2 1/4 ÷ 6 = 9/4 ÷ 6 = 9/24 = 3/8",
+     "number_profile_match": true,
+     "blind_solve_answer": "shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q03_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "indices (laws of indices, negative power)",
+  "method_summary": "Add inside, multiply outside.",
+  "original_answer": "2⁶",
+  "number_profile": {
+   "givens": "negative power times positive power, outer power",
+   "answer": "single power of the same base, positive exponent"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new base and powers",
+    "command_word": null,
+    "question_text": "Simplify (2⁻⁷ × 2¹⁰)³\nGive your answer as a power of 2\n\n(Total for Question 3 is 2 marks)",
+    "figures": [],
+    "answer": "2⁹",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for the start of a method of simplification, eg 2⁻⁷ × 2¹⁰ = 2³ or 2⁻²¹ or 2³⁰",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "for an answer of 512 (the evaluated number) if M0 scored",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Add the powers inside the brackets: 2⁻⁷ × 2¹⁰ = 2³",
+     "Multiply the powers: (2³)³ = 2⁹"
+    ],
+    "common_errors": [
+     "Writing (a³)² as a⁶-style errors such as 4⁶ (examiner report)",
+     "Reading a negative power as a negative number (examiner report)",
+     "Writing (2³)³ as 8³ or 6³",
+     "Reading 2⁻⁷ as −128",
+     "Adding the powers outside the brackets instead of multiplying"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q03_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q03",
+     "code_result": "2⁹",
+     "number_profile_match": true,
+     "blind_solve_answer": "2^9",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base and powers",
+    "command_word": null,
+    "question_text": "Simplify (3⁻² × 3⁶)²\nGive your answer as a power of 3\n\n(Total for Question 3 is 2 marks)",
+    "figures": [],
+    "answer": "3⁸",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for the start of a method of simplification, eg 3⁻² × 3⁶ = 3⁴ or 3⁻⁴ or 3¹²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "for an answer of 6561 (the evaluated number) if M0 scored",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Add the powers inside the brackets: 3⁻² × 3⁶ = 3⁴",
+     "Multiply the powers: (3⁴)² = 3⁸"
+    ],
+    "common_errors": [
+     "Writing (a³)² as a⁶-style errors such as 4⁶ (examiner report)",
+     "Reading a negative power as a negative number (examiner report)",
+     "Writing (3⁴)² as 9⁴ or 6⁴",
+     "Reading 3⁻² as −9",
+     "Adding the powers outside the brackets instead of multiplying"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q03_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q03",
+     "code_result": "3⁸",
+     "number_profile_match": true,
+     "blind_solve_answer": "3^8",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base and powers",
+    "command_word": null,
+    "question_text": "Simplify (5⁻⁴ × 5⁶)²\nGive your answer as a power of 5\n\n(Total for Question 3 is 2 marks)",
+    "figures": [],
+    "answer": "5⁴",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for the start of a method of simplification, eg 5⁻⁴ × 5⁶ = 5² or 5⁻⁸ or 5¹²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "for an answer of 625 (the evaluated number) if M0 scored",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Add the powers inside the brackets: 5⁻⁴ × 5⁶ = 5²",
+     "Multiply the powers: (5²)² = 5⁴"
+    ],
+    "common_errors": [
+     "Writing (a³)² as a⁶-style errors such as 4⁶ (examiner report)",
+     "Reading a negative power as a negative number (examiner report)",
+     "Writing (5²)² as 25² or 10²",
+     "Reading 5⁻⁴ as −625",
+     "Adding the powers outside the brackets instead of multiplying"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q03_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q03",
+     "code_result": "5⁴",
+     "number_profile_match": true,
+     "blind_solve_answer": "5^4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q04_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "number (decimal multiplication)",
+  "method_summary": "Digits, then count decimal places.",
+  "original_answer": "0.00128",
+  "number_profile": {
+   "givens": "0.00n and 0.nn",
+   "answer": "5 d.p. decimal"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new decimals",
+    "command_word": null,
+    "question_text": "Work out 0.006 × 0.28\n\n(Total for Question 4 is 2 marks)",
+    "figures": [],
+    "answer": "0.00168",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for digits 168",
+      "accept": [
+       "or for correct placement of the decimal point following one arithmetical error, eg 6 × 28 = 178 with an answer of 0.00178"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 0.00168 or 1.68 × 10⁻³",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply the digits: 6 × 28 = 168",
+     "3 decimal places + 2 decimal places = 5 decimal places",
+     "Answer 0.00168"
+    ],
+    "common_errors": [
+     "Getting the digits but failing to place the decimal point (examiner report)",
+     "Misplacing the decimal point",
+     "Arithmetic slips in the digit multiplication",
+     "Counting only some of the decimal places"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q04_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q04",
+     "code_result": "0.00168",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.00168",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new decimals",
+    "command_word": null,
+    "question_text": "Work out 0.003 × 0.47\n\n(Total for Question 4 is 2 marks)",
+    "figures": [],
+    "answer": "0.00141",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for digits 141",
+      "accept": [
+       "or for correct placement of the decimal point following one arithmetical error, eg 3 × 47 = 151 with an answer of 0.00151"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 0.00141 or 1.41 × 10⁻³",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply the digits: 3 × 47 = 141",
+     "3 decimal places + 2 decimal places = 5 decimal places",
+     "Answer 0.00141"
+    ],
+    "common_errors": [
+     "Getting the digits but failing to place the decimal point (examiner report)",
+     "Misplacing the decimal point",
+     "Arithmetic slips in the digit multiplication",
+     "Counting only some of the decimal places"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q04_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q04",
+     "code_result": "0.00141",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.00141",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new decimals",
+    "command_word": null,
+    "question_text": "Work out 0.009 × 0.34\n\n(Total for Question 4 is 2 marks)",
+    "figures": [],
+    "answer": "0.00306",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for digits 306",
+      "accept": [
+       "or for correct placement of the decimal point following one arithmetical error, eg 9 × 34 = 316 with an answer of 0.00316"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 0.00306 or 3.06 × 10⁻³",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply the digits: 9 × 34 = 306",
+     "3 decimal places + 2 decimal places = 5 decimal places",
+     "Answer 0.00306"
+    ],
+    "common_errors": [
+     "Getting the digits but failing to place the decimal point (examiner report)",
+     "Misplacing the decimal point",
+     "Arithmetic slips in the digit multiplication",
+     "Counting only some of the decimal places"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q04_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q04",
+     "code_result": "0.00306",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.00306",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q05_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_S2",
+   "EDX_GCSE_MATH_R3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (expected number from a sample table)",
+  "method_summary": "Fraction of sample × total.",
+  "original_answer": "7500",
+  "number_profile": {
+   "givens": "integers, sample total not 100",
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and numbers",
+    "command_word": null,
+    "question_text": "A café is going to sell 24 000 muffins next year.\n60 customers are asked which of four flavours of muffin they would be most likely to buy.\nThe table shows information about the results.\n\nChocolate: 14\nLemon: 21\nBlueberry: 9\nBanana: 16\n\nWork out how many lemon muffins the café should sell next year.\n\n(Total for Question 5 is 2 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Flavour",
+       "Number of people"
+      ],
+      "rows": [
+       [
+        "Chocolate",
+        "14"
+       ],
+       [
+        "Lemon",
+        "21"
+       ],
+       [
+        "Blueberry",
+        "9"
+       ],
+       [
+        "Banana",
+        "16"
+       ]
+      ]
+     }
+    ],
+    "answer": "8400",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find the expected number of lemon, eg 21/60 × 24000 oe or 21/\"14+21+9+16\" × 24000 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Total asked = 14 + 21 + 9 + 16 = 60",
+     "Fraction choosing lemon = 21/60",
+     "21/60 × 24000 = 8400"
+    ],
+    "common_errors": [
+     "Dividing the total by the frequency, or finding a percentage of the total (examiner report)",
+     "Working out 24000 ÷ 21",
+     "Finding 21% of 24000 (the total asked is not 100)",
+     "Arithmetic slips in the multiplication or division"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q05_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q05",
+     "code_result": "8400",
+     "number_profile_match": true,
+     "blind_solve_answer": "8400",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and numbers",
+    "command_word": null,
+    "question_text": "A company is going to make 36 000 phones next year.\n120 people are asked which of four colours they would be most likely to buy.\nThe table shows information about the results.\n\nBlack: 38\nSilver: 27\nBlue: 35\nRed: 20\n\nWork out how many silver phones the company should make next year.\n\n(Total for Question 5 is 2 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Colour",
+       "Number of people"
+      ],
+      "rows": [
+       [
+        "Black",
+        "38"
+       ],
+       [
+        "Silver",
+        "27"
+       ],
+       [
+        "Blue",
+        "35"
+       ],
+       [
+        "Red",
+        "20"
+       ]
+      ]
+     }
+    ],
+    "answer": "8100",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find the expected number of silver, eg 27/120 × 36000 oe or 27/\"38+27+35+20\" × 36000 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Total asked = 38 + 27 + 35 + 20 = 120",
+     "Fraction choosing silver = 27/120",
+     "27/120 × 36000 = 8100"
+    ],
+    "common_errors": [
+     "Dividing the total by the frequency, or finding a percentage of the total (examiner report)",
+     "Working out 36000 ÷ 27",
+     "Finding 27% of 36000 (the total asked is not 100)",
+     "Arithmetic slips in the multiplication or division"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q05_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q05",
+     "code_result": "8100",
+     "number_profile_match": true,
+     "blind_solve_answer": "8100",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and numbers",
+    "command_word": null,
+    "question_text": "A factory is going to make 20 000 bicycles next year.\n50 people are asked which of four models W, X, Y and Z they would be most likely to buy.\nThe table shows information about the results.\n\nW: 13\nX: 16\nY: 9\nZ: 12\n\nWork out how many model W bicycles the factory should make next year.\n\n(Total for Question 5 is 2 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Model",
+       "Number of people"
+      ],
+      "rows": [
+       [
+        "W",
+        "13"
+       ],
+       [
+        "X",
+        "16"
+       ],
+       [
+        "Y",
+        "9"
+       ],
+       [
+        "Z",
+        "12"
+       ]
+      ]
+     }
+    ],
+    "answer": "5200",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find the expected number of model W, eg 13/50 × 20000 oe or 13/\"13+16+9+12\" × 20000 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Total asked = 13 + 16 + 9 + 12 = 50",
+     "Fraction choosing model W = 13/50",
+     "13/50 × 20000 = 5200"
+    ],
+    "common_errors": [
+     "Dividing the total by the frequency, or finding a percentage of the total (examiner report)",
+     "Working out 20000 ÷ 13",
+     "Finding 13% of 20000 (the total asked is not 100)",
+     "Arithmetic slips in the multiplication or division"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q05_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q05",
+     "code_result": "5200",
+     "number_profile_match": true,
+     "blind_solve_answer": "5200",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R5",
+   "EDX_GCSE_MATH_R8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "ratio (combine two ratios)",
+  "method_summary": "Match the common term.",
+  "original_answer": "2 : 6 : 5",
+  "number_profile": {
+   "givens": "two ratios sharing a term",
+   "answer": "3-part ratio, one ratio doubled"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "Zara writes down three numbers p, q and r\n\np : q = 1 : 4\nq : r = 8 : 7\n\n(a)(i) Find p : q : r\n\n(2)",
+    "figures": [],
+    "answer": "2 : 8 : 7",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to compare ratios, eg p : q = 2 : 8 or q : r = 4 : 3.5",
+      "accept": [
+       "Could use 32 or any common multiple of 4 and 8"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 2 : 8 : 7 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Make the q values equal: p : q = 1 : 4 = 2 : 8",
+     "q : r = 8 : 7",
+     "p : q : r = 2 : 8 : 7"
+    ],
+    "common_errors": [
+     "Not matching the common term, giving answers such as a doubled last term (examiner report)",
+     "Joining the ratios without matching the q values, eg 2 : 8 : 8 : 7",
+     "Giving 2 : 8 : 14",
+     "Using a common multiple but not writing the ratio in simplest form"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06a",
+     "code_result": "2 : 8 : 7",
+     "number_profile_match": true,
+     "blind_solve_answer": "2:8:7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "Hamza writes down three numbers x, y and z\n\nx : y = 2 : 5\ny : z = 10 : 7\n\n(a)(i) Find x : y : z\n\n(2)",
+    "figures": [],
+    "answer": "4 : 10 : 7",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to compare ratios, eg x : y = 4 : 10 or y : z = 5 : 3.5",
+      "accept": [
+       "Could use 50 or any common multiple of 5 and 10"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 4 : 10 : 7 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Make the y values equal: x : y = 2 : 5 = 4 : 10",
+     "y : z = 10 : 7",
+     "x : y : z = 4 : 10 : 7"
+    ],
+    "common_errors": [
+     "Not matching the common term, giving answers such as a doubled last term (examiner report)",
+     "Joining the ratios without matching the y values, eg 4 : 10 : 10 : 7",
+     "Giving 4 : 10 : 14",
+     "Using a common multiple but not writing the ratio in simplest form"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06a",
+     "code_result": "4 : 10 : 7",
+     "number_profile_match": true,
+     "blind_solve_answer": "4:10:7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "Ioan writes down three numbers u, v and w\n\nu : v = 3 : 4\nv : w = 8 : 5\n\n(a)(i) Find u : v : w\n\n(2)",
+    "figures": [],
+    "answer": "6 : 8 : 5",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to compare ratios, eg u : v = 6 : 8 or v : w = 4 : 2.5",
+      "accept": [
+       "Could use 32 or any common multiple of 4 and 8"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 6 : 8 : 5 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Make the v values equal: u : v = 3 : 4 = 6 : 8",
+     "v : w = 8 : 5",
+     "u : v : w = 6 : 8 : 5"
+    ],
+    "common_errors": [
+     "Not matching the common term, giving answers such as a doubled last term (examiner report)",
+     "Joining the ratios without matching the v values, eg 6 : 8 : 8 : 5",
+     "Giving 6 : 8 : 10",
+     "Using a common multiple but not writing the ratio in simplest form"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06a",
+     "code_result": "6 : 8 : 5",
+     "number_profile_match": true,
+     "blind_solve_answer": "6:8:5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R8",
+   "EDX_GCSE_MATH_R3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "ratio (fraction of the total from a 3-part ratio)",
+  "method_summary": "Part over total.",
+  "original_answer": "2/13",
+  "number_profile": {
+   "answer": "proper fraction, simplest form"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "Zara writes down three numbers p, q and r\n\np : q = 1 : 4\nq : r = 8 : 7\n\n(a)(ii) Express p as a fraction of the total of the three numbers p, q and r\n\n(2)",
+    "figures": [],
+    "answer": "2/17",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for process to find the fraction, eg 2/(2 + 8 + 7) or p/(p + q + r) with the ratio 2 : 8 : 7",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 2/17 oe or ft (a)(i)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "p : q : r = 2 : 8 : 7",
+     "Total = 2 + 8 + 7 = 17",
+     "p is 2/17 of the total"
+    ],
+    "common_errors": [
+     "Adding the parts wrongly or giving a fraction with a decimal denominator (examiner report)",
+     "Giving 2/15 or 2/8",
+     "Adding the parts incorrectly to get the wrong total",
+     "Giving a fraction with a decimal denominator"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06b",
+     "code_result": "2/17",
+     "number_profile_match": true,
+     "blind_solve_answer": "2/17",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "Hamza writes down three numbers x, y and z\n\nx : y = 2 : 5\ny : z = 10 : 7\n\n(a)(ii) Express x as a fraction of the total of the three numbers x, y and z\n\n(2)",
+    "figures": [],
+    "answer": "4/21",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for process to find the fraction, eg 4/(4 + 10 + 7) or x/(x + y + z) with the ratio 4 : 10 : 7",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 4/21 oe or ft (a)(i)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x : y : z = 4 : 10 : 7",
+     "Total = 4 + 10 + 7 = 21",
+     "x is 4/21 of the total"
+    ],
+    "common_errors": [
+     "Adding the parts wrongly or giving a fraction with a decimal denominator (examiner report)",
+     "Giving 4/17 or 4/10",
+     "Adding the parts incorrectly to get the wrong total",
+     "Giving a fraction with a decimal denominator"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06b",
+     "code_result": "4/21",
+     "number_profile_match": true,
+     "blind_solve_answer": "4/21",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new ratios",
+    "command_word": null,
+    "question_text": "Ioan writes down three numbers u, v and w\n\nu : v = 3 : 4\nv : w = 8 : 5\n\n(a)(ii) Express u as a fraction of the total of the three numbers u, v and w\n\n(2)",
+    "figures": [],
+    "answer": "6/19",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for process to find the fraction, eg 6/(6 + 8 + 5) or u/(u + v + w) with the ratio 6 : 8 : 5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 6/19 oe or ft (a)(i)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "u : v : w = 6 : 8 : 5",
+     "Total = 6 + 8 + 5 = 19",
+     "u is 6/19 of the total"
+    ],
+    "common_errors": [
+     "Adding the parts wrongly or giving a fraction with a decimal denominator (examiner report)",
+     "Giving 6/13 or 6/8",
+     "Adding the parts incorrectly to get the wrong total",
+     "Giving a fraction with a decimal denominator"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06b",
+     "code_result": "6/19",
+     "number_profile_match": true,
+     "blind_solve_answer": "6/19",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U03",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R8",
+   "EDX_GCSE_MATH_A2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "ratio (chained multiples to a ratio)",
+  "method_summary": "Express in one letter.",
+  "original_answer": "1 : 10",
+  "number_profile": {
+   "answer": "1 : n"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new multipliers",
+    "command_word": null,
+    "question_text": "Gwen writes down three numbers a, b and c\n\nb = 3a\nc = 4b\n\n(b) Find a : c\n\n(2)",
+    "figures": [],
+    "answer": "1 : 12",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to express all numbers in terms of one number, eg c = 4 × 3a (= 12a) or a = b/3 or 3a = c/4, or for assigning values in the ratio given, eg a = 1, b = 3, c = 12",
+      "accept": [
+       "or for b : a : c = 3 : 1 : 12 oe"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1 : 12 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "c = 4b = 4 × 3a = 12a",
+     "a : c = 1 : 12"
+    ],
+    "common_errors": [
+     "Giving the ratio the wrong way round, or leaving it unsimplified in terms of another letter (examiner report)",
+     "Giving 12 : 1 (the wrong way round)",
+     "Leaving the ratio as 1 : 4b",
+     "Using 7 instead of 3 × 4"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U03_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06c",
+     "code_result": "1 : 12",
+     "number_profile_match": true,
+     "blind_solve_answer": "1:12",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new multipliers",
+    "command_word": null,
+    "question_text": "Tomasz writes down three numbers r, s and t\n\ns = 2r\nt = 7s\n\n(b) Find r : t\n\n(2)",
+    "figures": [],
+    "answer": "1 : 14",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to express all numbers in terms of one number, eg t = 7 × 2r (= 14r) or r = s/2 or 2r = t/7, or for assigning values in the ratio given, eg r = 1, s = 2, t = 14",
+      "accept": [
+       "or for s : r : t = 2 : 1 : 14 oe"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1 : 14 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "t = 7s = 7 × 2r = 14r",
+     "r : t = 1 : 14"
+    ],
+    "common_errors": [
+     "Giving the ratio the wrong way round, or leaving it unsimplified in terms of another letter (examiner report)",
+     "Giving 14 : 1 (the wrong way round)",
+     "Leaving the ratio as 1 : 7s",
+     "Using 9 instead of 2 × 7"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U03_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06c",
+     "code_result": "1 : 14",
+     "number_profile_match": true,
+     "blind_solve_answer": "1:14",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new multipliers",
+    "command_word": null,
+    "question_text": "Imani writes down three numbers g, h and k\n\nh = 3g\nk = 5h\n\n(b) Find g : k\n\n(2)",
+    "figures": [],
+    "answer": "1 : 15",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to express all numbers in terms of one number, eg k = 5 × 3g (= 15g) or g = h/3 or 3g = k/5, or for assigning values in the ratio given, eg g = 1, h = 3, k = 15",
+      "accept": [
+       "or for h : g : k = 3 : 1 : 15 oe"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1 : 15 oe",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "k = 5h = 5 × 3g = 15g",
+     "g : k = 1 : 15"
+    ],
+    "common_errors": [
+     "Giving the ratio the wrong way round, or leaving it unsimplified in terms of another letter (examiner report)",
+     "Giving 15 : 1 (the wrong way round)",
+     "Leaving the ratio as 1 : 5h",
+     "Using 8 instead of 3 × 5"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q06_U03_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q06c",
+     "code_result": "1 : 15",
+     "number_profile_match": true,
+     "blind_solve_answer": "1:15",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q07_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R11"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "compound measures (pressure)",
+  "method_summary": "Area of base, then force ÷ area.",
+  "original_answer": "1250",
+  "number_profile": {
+   "answer": "integer N/m²"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new force and base",
+    "command_word": null,
+    "question_text": "pressure = force/area\n\nA shipping container exerts a force of 9000 newtons on the ground.\nThe base in contact with the ground is a 3 m by 4 m rectangle.\n\nWork out the pressure on the ground.\n\n(Total for Question 7 is 2 marks)",
+    "figures": [],
+    "answer": "750 newtons/m²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to use area of base in the formula, eg 9000/(3 × 4)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Area = 3 × 4 = 12 m²",
+     "Pressure = 9000 ÷ 12 = 750 newtons/m²"
+    ],
+    "common_errors": [
+     "Multiplying force by area instead of dividing, or using the wrong area (examiner report)",
+     "Working out 9000 × 12",
+     "Using 3 + 4 or the perimeter instead of the area",
+     "Arithmetic slips in the long division"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q07_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q07",
+     "code_result": "750 newtons/m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "750 N/m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: units of pressure not stated (assume N/m^2)"
+    }
+   },
+   {
+    "variation": "new force and base",
+    "command_word": null,
+    "question_text": "pressure = force/area\n\nA generator exerts a force of 22000 newtons on the ground.\nThe base in contact with the ground is a 5 m by 4 m rectangle.\n\nWork out the pressure on the ground.\n\n(Total for Question 7 is 2 marks)",
+    "figures": [],
+    "answer": "1100 newtons/m²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to use area of base in the formula, eg 22000/(5 × 4)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Area = 5 × 4 = 20 m²",
+     "Pressure = 22000 ÷ 20 = 1100 newtons/m²"
+    ],
+    "common_errors": [
+     "Multiplying force by area instead of dividing, or using the wrong area (examiner report)",
+     "Working out 22000 × 20",
+     "Using 5 + 4 or the perimeter instead of the area",
+     "Arithmetic slips in the long division"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q07_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q07",
+     "code_result": "1100 newtons/m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "1100 N/m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: units of pressure not stated (assume N/m^2)"
+    }
+   },
+   {
+    "variation": "new force and base",
+    "command_word": null,
+    "question_text": "pressure = force/area\n\nA statue exerts a force of 13500 newtons on the ground.\nThe base in contact with the ground is a 3 m by 5 m rectangle.\n\nWork out the pressure on the ground.\n\n(Total for Question 7 is 2 marks)",
+    "figures": [],
+    "answer": "900 newtons/m²",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to use area of base in the formula, eg 13500/(3 × 5)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Area = 3 × 5 = 15 m²",
+     "Pressure = 13500 ÷ 15 = 900 newtons/m²"
+    ],
+    "common_errors": [
+     "Multiplying force by area instead of dividing, or using the wrong area (examiner report)",
+     "Working out 13500 × 15",
+     "Using 3 + 5 or the perimeter instead of the area",
+     "Arithmetic slips in the long division"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q07_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q07",
+     "code_result": "900 newtons/m²",
+     "number_profile_match": true,
+     "blind_solve_answer": "900 N/m^2",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: units of pressure not stated (assume N/m^2)"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q08_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "number (HCF with conditions)",
+  "method_summary": "Multiples of the HCF that meet the conditions.",
+  "original_answer": "m = 35, n = 14",
+  "number_profile": {
+   "answer": "a valid pair of integers"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new conditions",
+    "command_word": null,
+    "question_text": "Two numbers m and n are such that\n\nm is a multiple of 3\nn is an odd number\nthe highest common factor (HCF) of m and n is 5\n\nWrite down a possible value for m and a possible value for n.\n\n(Total for Question 8 is 2 marks)",
+    "figures": [],
+    "answer": "m = 15, n = 25",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for at least 5 multiples of 3 (with no more than 1 incorrect) or for at least 5 multiples of 5 (with no more than 1 incorrect), or for m = a multiple of 15 and n = a multiple of 5, or for m = 15 or n = 25",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for a correct pair of values, eg m = 15 and n = 25",
+      "accept": [
+       "Any pair with m a multiple of 3, n odd, and HCF 5"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Both m and n must be multiples of 5",
+     "m is also a multiple of 3, so a multiple of 15: try 15",
+     "n is odd and a multiple of 5: try 25",
+     "HCF(15, 25) = 5"
+    ],
+    "common_errors": [
+     "Choosing two multiples of 5 whose HCF is bigger than 5",
+     "Finding only the HCF condition and forgetting that n must be odd",
+     "Using 5 itself for both numbers"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q08_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q08",
+     "code_result": "m = 15, n = 25",
+     "number_profile_match": true,
+     "blind_solve_answer": "m=15, n=5",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new conditions",
+    "command_word": null,
+    "question_text": "Two numbers m and n are such that\n\nm is a multiple of 4\nn is an odd number\nthe highest common factor (HCF) of m and n is 9\n\nWrite down a possible value for m and a possible value for n.\n\n(Total for Question 8 is 2 marks)",
+    "figures": [],
+    "answer": "m = 36, n = 27",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for at least 5 multiples of 4 (with no more than 1 incorrect) or for at least 5 multiples of 9 (with no more than 1 incorrect), or for m = a multiple of 36 and n = a multiple of 9, or for m = 36 or n = 27",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for a correct pair of values, eg m = 36 and n = 27",
+      "accept": [
+       "Any pair with m a multiple of 4, n odd, and HCF 9"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Both m and n must be multiples of 9",
+     "m is also a multiple of 4, so a multiple of 36: try 36",
+     "n is odd and a multiple of 9: try 27",
+     "HCF(36, 27) = 9"
+    ],
+    "common_errors": [
+     "Choosing two multiples of 9 whose HCF is bigger than 9",
+     "Finding only the HCF condition and forgetting that n must be odd",
+     "Using 9 itself for both numbers"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q08_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q08",
+     "code_result": "m = 36, n = 27",
+     "number_profile_match": true,
+     "blind_solve_answer": "m=36, n=9",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new conditions",
+    "command_word": null,
+    "question_text": "Two numbers m and n are such that\n\nm is a multiple of 7\nn is an even number\nthe highest common factor (HCF) of m and n is 11\n\nWrite down a possible value for m and a possible value for n.\n\n(Total for Question 8 is 2 marks)",
+    "figures": [],
+    "answer": "m = 77, n = 22",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for at least 5 multiples of 7 (with no more than 1 incorrect) or for at least 5 multiples of 11 (with no more than 1 incorrect), or for m = a multiple of 77 and n = a multiple of 11, or for m = 77 or n = 22",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for a correct pair of values, eg m = 77 and n = 22",
+      "accept": [
+       "Any pair with m a multiple of 7, n even, and HCF 11"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Both m and n must be multiples of 11",
+     "m is also a multiple of 7, so a multiple of 77: try 77",
+     "n is even and a multiple of 11: try 22",
+     "HCF(77, 22) = 11"
+    ],
+    "common_errors": [
+     "Choosing two multiples of 11 whose HCF is bigger than 11",
+     "Finding only the HCF condition and forgetting that n must be even",
+     "Using 11 itself for both numbers"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q08_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q08",
+     "code_result": "m = 77, n = 22",
+     "number_profile_match": true,
+     "blind_solve_answer": "m=77, n=22",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A12"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "graphs (complete table for a cubic)",
+  "method_summary": "Substitute each x.",
+  "original_answer": "−4, −5, 0, 5",
+  "number_profile": {
+   "answer": "4 integers including negatives and zero"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "(a) Complete the table of values for y = 5x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 12, ?, ?, ?, ?, 2, −12\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "x",
+       "-3",
+       "-2",
+       "-1",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "rows": [
+       [
+        "y",
+        "12",
+        "",
+        "",
+        "",
+        "",
+        "2",
+        "-12"
+       ]
+      ]
+     }
+    ],
+    "answer": "y = −2, −4, 0, 4 for x = −2, −1, 0, 1",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for all 4 values correct",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 2 or 3 correct values",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x = −2: y = 5 × (−2) − (−2)³ = −2",
+     "x = −1: y = 5 × (−1) − (−1)³ = −4",
+     "x = 0: y = 5 × (0) − (0)³ = 0",
+     "x = 1: y = 5 × (1) − (1)³ = 4"
+    ],
+    "common_errors": [
+     "Sign errors when cubing negative values of x (examiner report)",
+     "Cubing a negative number and getting a positive value",
+     "Taking the negative of 5x as well",
+     "Sign errors when subtracting a negative cube"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q09a",
+     "code_result": "y = −2, −4, 0, 4 for x = −2, −1, 0, 1",
+     "number_profile_match": true,
+     "blind_solve_answer": "-2, -4, 0, 4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "(a) Complete the table of values for y = 8x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 3, ?, ?, ?, ?, 8, −3\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "x",
+       "-3",
+       "-2",
+       "-1",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "rows": [
+       [
+        "y",
+        "3",
+        "",
+        "",
+        "",
+        "",
+        "8",
+        "-3"
+       ]
+      ]
+     }
+    ],
+    "answer": "y = −8, −7, 0, 7 for x = −2, −1, 0, 1",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for all 4 values correct",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 2 or 3 correct values",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x = −2: y = 8 × (−2) − (−2)³ = −8",
+     "x = −1: y = 8 × (−1) − (−1)³ = −7",
+     "x = 0: y = 8 × (0) − (0)³ = 0",
+     "x = 1: y = 8 × (1) − (1)³ = 7"
+    ],
+    "common_errors": [
+     "Sign errors when cubing negative values of x (examiner report)",
+     "Cubing a negative number and getting a positive value",
+     "Taking the negative of 8x as well",
+     "Sign errors when subtracting a negative cube"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q09a",
+     "code_result": "y = −8, −7, 0, 7 for x = −2, −1, 0, 1",
+     "number_profile_match": true,
+     "blind_solve_answer": "-8, -7, 0, 7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "(a) Complete the table of values for y = x³ − 5x\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: −12, ?, ?, ?, ?, −2, 12\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "x",
+       "-3",
+       "-2",
+       "-1",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "rows": [
+       [
+        "y",
+        "-12",
+        "",
+        "",
+        "",
+        "",
+        "-2",
+        "12"
+       ]
+      ]
+     }
+    ],
+    "answer": "y = 2, 4, 0, −4 for x = −2, −1, 0, 1",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for all 4 values correct",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 2 or 3 correct values",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "x = −2: y = (−2)³ − 5 × (−2) = 2",
+     "x = −1: y = (−1)³ − 5 × (−1) = 4",
+     "x = 0: y = (0)³ − 5 × (0) = 0",
+     "x = 1: y = (1)³ − 5 × (1) = −4"
+    ],
+    "common_errors": [
+     "Sign errors when cubing negative values of x (examiner report)",
+     "Cubing a negative number and getting a positive value",
+     "Taking the negative of 5x as well",
+     "Sign errors when subtracting a negative cube"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q09a",
+     "code_result": "y = 2, 4, 0, −4 for x = −2, −1, 0, 1",
+     "number_profile_match": true,
+     "blind_solve_answer": "2, 4, 0, -4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A12"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "graphs (draw a cubic)",
+  "method_summary": "Plot points, smooth curve.",
+  "original_answer": "Graph drawn",
+  "number_profile": {
+   "answer": "graph"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "(b) Here is a table of values for y = 5x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 12, −2, −4, 0, 4, 2, −12\n\nOn the grid, draw the graph of y = 5x − x³ for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −15 to 15, with grid lines]\n\n(2)",
+    "figures": [
+     {
+      "type": "grid",
+      "x_range": [
+       -3,
+       3
+      ],
+      "y_range": [
+       -15,
+       15
+      ]
+     },
+     {
+      "type": "table",
+      "columns": [
+       "x",
+       "-3",
+       "-2",
+       "-1",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "rows": [
+       [
+        "y",
+        "12",
+        "-2",
+        "-4",
+        "0",
+        "4",
+        "2",
+        "-12"
+       ]
+      ]
+     }
+    ],
+    "answer": "Smooth curve through (−3, 12), (−2, −2), (−1, −4), (0, 0), (1, 4), (2, 2), (3, −12)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for a fully correct graph",
+      "accept": [
+       "Accept a freehand curve drawn that is not made of line segments",
+       "Ignore anything outside the required range"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "ft for plotting at least 5 of the points from their table correctly",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Plot the 7 points from the table",
+     "Join with a smooth curve"
+    ],
+    "common_errors": [
+     "Joining the points with straight line segments",
+     "Plotting a point at the wrong height or on the wrong x value",
+     "Drawing a cubic with the wrong orientation"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q09b",
+     "code_result": "Smooth curve through (−3, 12), (−2, −2), (−1, −4), (0, 0), (1, 4), (2, 2), (3, −12)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Smooth curve through the 7 points",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: Graph drawing cannot be given in text"
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "(b) Here is a table of values for y = 8x − x³\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: 3, −8, −7, 0, 7, 8, −3\n\nOn the grid, draw the graph of y = 8x − x³ for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −15 to 15, with grid lines]\n\n(2)",
+    "figures": [
+     {
+      "type": "grid",
+      "x_range": [
+       -3,
+       3
+      ],
+      "y_range": [
+       -15,
+       15
+      ]
+     },
+     {
+      "type": "table",
+      "columns": [
+       "x",
+       "-3",
+       "-2",
+       "-1",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "rows": [
+       [
+        "y",
+        "3",
+        "-8",
+        "-7",
+        "0",
+        "7",
+        "8",
+        "-3"
+       ]
+      ]
+     }
+    ],
+    "answer": "Smooth curve through (−3, 3), (−2, −8), (−1, −7), (0, 0), (1, 7), (2, 8), (3, −3)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for a fully correct graph",
+      "accept": [
+       "Accept a freehand curve drawn that is not made of line segments",
+       "Ignore anything outside the required range"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "ft for plotting at least 5 of the points from their table correctly",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Plot the 7 points from the table",
+     "Join with a smooth curve"
+    ],
+    "common_errors": [
+     "Joining the points with straight line segments",
+     "Plotting a point at the wrong height or on the wrong x value",
+     "Drawing a cubic with the wrong orientation"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q09b",
+     "code_result": "Smooth curve through (−3, 3), (−2, −8), (−1, −7), (0, 0), (1, 7), (2, 8), (3, −3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Smooth curve through the 7 points",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: Graph drawing cannot be given in text"
+    }
+   },
+   {
+    "variation": "new function",
+    "command_word": null,
+    "question_text": "(b) Here is a table of values for y = x³ − 5x\n\nx: −3, −2, −1, 0, 1, 2, 3\ny: −12, 2, 4, 0, −4, −2, 12\n\nOn the grid, draw the graph of y = x³ − 5x for values of x from −3 to 3\n[Grid: x axis from −3 to 3, y axis from −15 to 15, with grid lines]\n\n(2)",
+    "figures": [
+     {
+      "type": "grid",
+      "x_range": [
+       -3,
+       3
+      ],
+      "y_range": [
+       -15,
+       15
+      ]
+     },
+     {
+      "type": "table",
+      "columns": [
+       "x",
+       "-3",
+       "-2",
+       "-1",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "rows": [
+       [
+        "y",
+        "-12",
+        "2",
+        "4",
+        "0",
+        "-4",
+        "-2",
+        "12"
+       ]
+      ]
+     }
+    ],
+    "answer": "Smooth curve through (−3, −12), (−2, 2), (−1, 4), (0, 0), (1, −4), (2, −2), (3, 12)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for a fully correct graph",
+      "accept": [
+       "Accept a freehand curve drawn that is not made of line segments",
+       "Ignore anything outside the required range"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "ft for plotting at least 5 of the points from their table correctly",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Plot the 7 points from the table",
+     "Join with a smooth curve"
+    ],
+    "common_errors": [
+     "Joining the points with straight line segments",
+     "Plotting a point at the wrong height or on the wrong x value",
+     "Drawing a cubic with the wrong orientation"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q09_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q09b",
+     "code_result": "Smooth curve through (−3, −12), (−2, 2), (−1, 4), (0, 0), (1, −4), (2, −2), (3, 12)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Smooth curve through the 7 points",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "blind checker: Graph drawing cannot be given in text"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_P3",
+   "EDX_GCSE_MATH_P8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (estimate from relative frequency, two spins)",
+  "method_summary": "Relative frequency, square.",
+  "original_answer": "1/16",
+  "number_profile": {
+   "answer": "fraction (square of a relative frequency)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new spinner and results",
+    "command_word": null,
+    "question_text": "Lina spins a biased 5-sided spinner 60 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 21, 9, 12, 6, 12\n\nLina is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 5 both times.\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Score",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "rows": [
+       [
+        "Frequency",
+        "21",
+        "9",
+        "12",
+        "6",
+        "12"
+       ]
+      ]
+     }
+    ],
+    "answer": "1/25",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find probability of getting a score of 5, eg 12/(21+9+12+6+12) (= 12/60) oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1/25 oe",
+      "accept": [
+       "Accept any equivalent fraction, decimal (0.04) or percentage (4%)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(score 5) = 12/60 = 1/5",
+     "P(score 5 twice) = 1/5 × 1/5 = 1/25"
+    ],
+    "common_errors": [
+     "Treating the biased spinner as fair, or adding instead of multiplying (examiner report)",
+     "Using 1/5 because the spinner is biased (it is not)",
+     "Adding the probabilities, 1/5 + 1/5",
+     "Giving the probability for one spin"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q10a",
+     "code_result": "1/25",
+     "number_profile_match": true,
+     "blind_solve_answer": "1/25",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner and results",
+    "command_word": null,
+    "question_text": "Lina spins a biased 6-sided spinner 80 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5, 6\nFrequency: 20, 14, 12, 14, 10, 10\n\nLina is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 6 both times.\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Score",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "rows": [
+       [
+        "Frequency",
+        "20",
+        "14",
+        "12",
+        "14",
+        "10",
+        "10"
+       ]
+      ]
+     }
+    ],
+    "answer": "1/64",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find probability of getting a score of 6, eg 10/(20+14+12+14+10+10) (= 10/80) oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1/64 oe",
+      "accept": [
+       "Accept any equivalent fraction, decimal (0.015625) or percentage (1.5625%)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(score 6) = 10/80 = 1/8",
+     "P(score 6 twice) = 1/8 × 1/8 = 1/64"
+    ],
+    "common_errors": [
+     "Treating the biased spinner as fair, or adding instead of multiplying (examiner report)",
+     "Using 1/6 because the spinner is biased (it is not)",
+     "Adding the probabilities, 1/8 + 1/8",
+     "Giving the probability for one spin"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q10a",
+     "code_result": "1/64",
+     "number_profile_match": true,
+     "blind_solve_answer": "1/64",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner and results",
+    "command_word": null,
+    "question_text": "Lina spins a biased 5-sided spinner 50 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 7, 9, 6, 8, 20\n\nLina is now going to spin the spinner another two times.\n\n(a) Work out an estimate for the probability that she gets a score of 5 both times.\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Score",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "rows": [
+       [
+        "Frequency",
+        "7",
+        "9",
+        "6",
+        "8",
+        "20"
+       ]
+      ]
+     }
+    ],
+    "answer": "4/25",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find probability of getting a score of 5, eg 20/(7+9+6+8+20) (= 20/50) oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 4/25 oe",
+      "accept": [
+       "Accept any equivalent fraction, decimal (0.16) or percentage (16%)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(score 5) = 20/50 = 2/5",
+     "P(score 5 twice) = 2/5 × 2/5 = 4/25"
+    ],
+    "common_errors": [
+     "Treating the biased spinner as fair, or adding instead of multiplying (examiner report)",
+     "Using 1/5 because the spinner is biased (it is not)",
+     "Adding the probabilities, 2/5 + 2/5",
+     "Giving the probability for one spin"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q10a",
+     "code_result": "4/25",
+     "number_profile_match": true,
+     "blind_solve_answer": "4/25",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_P3",
+   "EDX_GCSE_MATH_P5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (estimate a percentage from frequencies)",
+  "method_summary": "Frequency ÷ total × 100.",
+  "original_answer": "15%",
+  "number_profile": {
+   "answer": "whole-number percentage"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new spinner and results",
+    "command_word": null,
+    "question_text": "Lina spins a biased 5-sided spinner 60 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 21, 9, 12, 6, 12\n\nDerek is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Derek can expect to get a score of 1\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Score",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "rows": [
+       [
+        "Frequency",
+        "21",
+        "9",
+        "12",
+        "6",
+        "12"
+       ]
+      ]
+     }
+    ],
+    "answer": "35%",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find the proportion of 1s, eg 21/60 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Proportion of 1s = 21/60",
+     "As a percentage: 21/60 × 100 = 35%"
+    ],
+    "common_errors": [
+     "Dividing the total by the frequency, or not converting to a percentage (examiner report)",
+     "Dividing 60 by 21",
+     "Giving the fraction without converting to a percentage",
+     "Using 1/5 because the spinner is biased"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U02_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q10b",
+     "code_result": "35%",
+     "number_profile_match": true,
+     "blind_solve_answer": "35%",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner and results",
+    "command_word": null,
+    "question_text": "Lina spins a biased 6-sided spinner 80 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5, 6\nFrequency: 20, 14, 12, 14, 10, 10\n\nDerek is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Derek can expect to get a score of 1\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Score",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "rows": [
+       [
+        "Frequency",
+        "20",
+        "14",
+        "12",
+        "14",
+        "10",
+        "10"
+       ]
+      ]
+     }
+    ],
+    "answer": "25%",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find the proportion of 1s, eg 20/80 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Proportion of 1s = 20/80",
+     "As a percentage: 20/80 × 100 = 25%"
+    ],
+    "common_errors": [
+     "Dividing the total by the frequency, or not converting to a percentage (examiner report)",
+     "Dividing 80 by 20",
+     "Giving the fraction without converting to a percentage",
+     "Using 1/6 because the spinner is biased"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U02_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q10b",
+     "code_result": "25%",
+     "number_profile_match": true,
+     "blind_solve_answer": "25%",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new spinner and results",
+    "command_word": null,
+    "question_text": "Lina spins a biased 5-sided spinner 50 times.\nHere are her results.\n\nScore: 1, 2, 3, 4, 5\nFrequency: 7, 9, 6, 8, 20\n\nDerek is going to spin the spinner a large number of times.\n\n(b) Work out an estimate for the percentage of times Derek can expect to get a score of 1\n\n(2)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Score",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "rows": [
+       [
+        "Frequency",
+        "7",
+        "9",
+        "6",
+        "8",
+        "20"
+       ]
+      ]
+     }
+    ],
+    "answer": "14%",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find the proportion of 1s, eg 7/50 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Proportion of 1s = 7/50",
+     "As a percentage: 7/50 × 100 = 14%"
+    ],
+    "common_errors": [
+     "Dividing the total by the frequency, or not converting to a percentage (examiner report)",
+     "Dividing 50 by 7",
+     "Giving the fraction without converting to a percentage",
+     "Using 1/5 because the spinner is biased"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q10_U02_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q10b",
+     "code_result": "14%",
+     "number_profile_match": true,
+     "blind_solve_answer": "14%",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q11_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "transformations (describe an enlargement)",
+  "method_summary": "Name, scale factor, centre.",
+  "original_answer": "Enlargement, scale factor 1/3, centre (0, 2)",
+  "number_profile": {
+   "answer": "enlargement, fractional scale factor, centre with an integer coordinate pair"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new scale factor and centre",
+    "command_word": null,
+    "question_text": "[Diagram: coordinate grid with both axes from 0 to 16 in steps of 2. Shape P is a trapezium with vertices (4, 10), (12, 10), (10, 6), (6, 6). Shape Q is a trapezium with vertices (3, 6), (7, 6), (6, 4), (4, 4).]\n\nDescribe fully the single transformation that maps shape P onto shape Q.\n\n(Total for Question 11 is 2 marks)",
+    "figures": [
+     {
+      "type": "polygons",
+      "x_range": [
+       0,
+       16
+      ],
+      "y_range": [
+       0,
+       16
+      ],
+      "polygons": {
+       "P": [
+        [
+         4,
+         10
+        ],
+        [
+         12,
+         10
+        ],
+        [
+         10,
+         6
+        ],
+        [
+         6,
+         6
+        ]
+       ],
+       "Q": [
+        [
+         3,
+         6
+        ],
+        [
+         7,
+         6
+        ],
+        [
+         6,
+         4
+        ],
+        [
+         4,
+         4
+        ]
+       ]
+      }
+     }
+    ],
+    "answer": "Enlargement, scale factor 1/2, centre (2, 2)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for enlargement scale factor 1/2 centre (2, 2)",
+      "accept": [
+       "No marks if more than one transformation is given"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for any 2 aspects",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Shape Q is the same shape as P but smaller, so it is an enlargement",
+     "Lengths are 1/2 of the length on P, so the scale factor is 1/2",
+     "Lines joining matching vertices meet at (2, 2), which is the centre"
+    ],
+    "common_errors": [
+     "Wrong scale factor (e.g. the reciprocal or a negative value) and a missing or wrong centre of enlargement (examiner report)",
+     "Giving the scale factor as 2 or −2",
+     "Not giving the centre of enlargement",
+     "Calling it a reduction or a translation without the three aspects"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q11_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q11",
+     "code_result": "Enlargement, scale factor 1/2, centre (2, 2)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Enlargement, scale factor 1/2, centre (2,2)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new scale factor and centre",
+    "command_word": null,
+    "question_text": "[Diagram: coordinate grid with both axes from 0 to 16 in steps of 2. Shape P is a trapezium with vertices (2, 11), (8, 11), (5, 5), (2, 5). Shape Q is a trapezium with vertices (10, 5), (12, 5), (11, 3), (10, 3).]\n\nDescribe fully the single transformation that maps shape P onto shape Q.\n\n(Total for Question 11 is 2 marks)",
+    "figures": [
+     {
+      "type": "polygons",
+      "x_range": [
+       0,
+       16
+      ],
+      "y_range": [
+       0,
+       16
+      ],
+      "polygons": {
+       "P": [
+        [
+         2,
+         11
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       "Q": [
+        [
+         10,
+         5
+        ],
+        [
+         12,
+         5
+        ],
+        [
+         11,
+         3
+        ],
+        [
+         10,
+         3
+        ]
+       ]
+      }
+     }
+    ],
+    "answer": "Enlargement, scale factor 1/3, centre (14, 2)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for enlargement scale factor 1/3 centre (14, 2)",
+      "accept": [
+       "No marks if more than one transformation is given"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for any 2 aspects",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Shape Q is the same shape as P but smaller, so it is an enlargement",
+     "Lengths are 1/3 of the length on P, so the scale factor is 1/3",
+     "Lines joining matching vertices meet at (14, 2), which is the centre"
+    ],
+    "common_errors": [
+     "Wrong scale factor (e.g. the reciprocal or a negative value) and a missing or wrong centre of enlargement (examiner report)",
+     "Giving the scale factor as 3 or −3",
+     "Not giving the centre of enlargement",
+     "Calling it a reduction or a translation without the three aspects"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q11_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q11",
+     "code_result": "Enlargement, scale factor 1/3, centre (14, 2)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Enlargement, scale factor 1/3, centre (14,2)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new scale factor and centre",
+    "command_word": null,
+    "question_text": "[Diagram: coordinate grid with both axes from 0 to 16 in steps of 2. Shape P is a trapezium with vertices (4, 12), (12, 12), (12, 8), (8, 8). Shape Q is a trapezium with vertices (13, 6), (15, 6), (15, 5), (14, 5).]\n\nDescribe fully the single transformation that maps shape P onto shape Q.\n\n(Total for Question 11 is 2 marks)",
+    "figures": [
+     {
+      "type": "polygons",
+      "x_range": [
+       0,
+       16
+      ],
+      "y_range": [
+       0,
+       16
+      ],
+      "polygons": {
+       "P": [
+        [
+         4,
+         12
+        ],
+        [
+         12,
+         12
+        ],
+        [
+         12,
+         8
+        ],
+        [
+         8,
+         8
+        ]
+       ],
+       "Q": [
+        [
+         13,
+         6
+        ],
+        [
+         15,
+         6
+        ],
+        [
+         15,
+         5
+        ],
+        [
+         14,
+         5
+        ]
+       ]
+      }
+     }
+    ],
+    "answer": "Enlargement, scale factor 1/4, centre (16, 4)",
+    "mark_scheme": [
+     {
+      "mark": "B2",
+      "criterion": "for enlargement scale factor 1/4 centre (16, 4)",
+      "accept": [
+       "No marks if more than one transformation is given"
+      ]
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for any 2 aspects",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Shape Q is the same shape as P but smaller, so it is an enlargement",
+     "Lengths are 1/4 of the length on P, so the scale factor is 1/4",
+     "Lines joining matching vertices meet at (16, 4), which is the centre"
+    ],
+    "common_errors": [
+     "Wrong scale factor (e.g. the reciprocal or a negative value) and a missing or wrong centre of enlargement (examiner report)",
+     "Giving the scale factor as 4 or −4",
+     "Not giving the centre of enlargement",
+     "Calling it a reduction or a translation without the three aspects"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q11_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q11",
+     "code_result": "Enlargement, scale factor 1/4, centre (16, 4)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Enlargement, scale factor 1/4, centre (16,4)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q12_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A19"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (linear simultaneous equations)",
+  "method_summary": "Eliminate, substitute.",
+  "original_answer": "x = 3, y = −2",
+  "number_profile": {
+   "givens": "both equations need multiplying",
+   "answer": "positive x, negative y, integers"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new equations",
+    "command_word": null,
+    "question_text": "Solve the simultaneous equations\n\n4x + 3y = 7\n3x + 2y = 6\n\n(Total for Question 12 is 4 marks)",
+    "figures": [],
+    "answer": "x = 4, y = −3",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct method to eliminate either variable or rearrangement of one equation leading to substitution (condone one arithmetic error)",
+      "accept": [
+       "Trial and improvement methods score 0 marks unless both x and y are correct"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for either correct value of x or correct value of y",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for a correct substitution of the found value into one of the equations or a correct method leading to the second value (condone one arithmetic error)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 4, y = −3",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply to match the coefficients of x: 3 × (1) and 4 × (2) both give 12x",
+     "Subtract to eliminate x and solve for y",
+     "y = −3",
+     "Substitute into an equation: x = 4"
+    ],
+    "common_errors": [
+     "Arithmetic errors in multiplying and subtracting equations (examiner report)",
+     "Arithmetic errors when multiplying or subtracting",
+     "Adding instead of subtracting when the signs differ",
+     "Not substituting the found value back to get the second variable"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q12_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q12",
+     "code_result": "x = 4, y = −3",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=4, y=-3",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new equations",
+    "command_word": null,
+    "question_text": "Solve the simultaneous equations\n\n3x + 4y = 7\n2x + 3y = 4\n\n(Total for Question 12 is 4 marks)",
+    "figures": [],
+    "answer": "x = 5, y = −2",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct method to eliminate either variable or rearrangement of one equation leading to substitution (condone one arithmetic error)",
+      "accept": [
+       "Trial and improvement methods score 0 marks unless both x and y are correct"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for either correct value of x or correct value of y",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for a correct substitution of the found value into one of the equations or a correct method leading to the second value (condone one arithmetic error)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 5, y = −2",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply to match the coefficients of x: 2 × (1) and 3 × (2) both give 6x",
+     "Subtract to eliminate x and solve for y",
+     "y = −2",
+     "Substitute into an equation: x = 5"
+    ],
+    "common_errors": [
+     "Arithmetic errors in multiplying and subtracting equations (examiner report)",
+     "Arithmetic errors when multiplying or subtracting",
+     "Adding instead of subtracting when the signs differ",
+     "Not substituting the found value back to get the second variable"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q12_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q12",
+     "code_result": "x = 5, y = −2",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=5, y=-2",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new equations",
+    "command_word": null,
+    "question_text": "Solve the simultaneous equations\n\n5x + 3y = 7\n4x + 5y = 3\n\n(Total for Question 12 is 4 marks)",
+    "figures": [],
+    "answer": "x = 2, y = −1",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for a correct method to eliminate either variable or rearrangement of one equation leading to substitution (condone one arithmetic error)",
+      "accept": [
+       "Trial and improvement methods score 0 marks unless both x and y are correct"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for either correct value of x or correct value of y",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(dep M1) for a correct substitution of the found value into one of the equations or a correct method leading to the second value (condone one arithmetic error)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "x = 2, y = −1",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Multiply to match the coefficients of x: 4 × (1) and 5 × (2) both give 20x",
+     "Subtract to eliminate x and solve for y",
+     "y = −1",
+     "Substitute into an equation: x = 2"
+    ],
+    "common_errors": [
+     "Arithmetic errors in multiplying and subtracting equations (examiner report)",
+     "Arithmetic errors when multiplying or subtracting",
+     "Adding instead of subtracting when the signs differ",
+     "Not substituting the found value back to get the second variable"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q12_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q12",
+     "code_result": "x = 2, y = −1",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=2, y=-1",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q13_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_R10"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "proportion (inverse, complete a table)",
+  "method_summary": "Find k, divide.",
+  "original_answer": "p = 4, t = 20, p = 50",
+  "number_profile": {
+   "answer": "three integers"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new constant",
+    "command_word": null,
+    "question_text": "y is inversely proportional to x\n\nComplete the table of values.\n\nx: 90, 18, ?, 3\ny: 1, ?, 6, ?\n\n(Total for Question 13 is 3 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "x",
+       "90",
+       "18",
+       "",
+       "3"
+      ],
+      "rows": [
+       [
+        "y",
+        "1",
+        "",
+        "6",
+        ""
+       ]
+      ]
+     }
+    ],
+    "answer": "y = 5 (when x = 18), x = 15 (when y = 6), y = 30 (when x = 3)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find a missing value of y, y = 5, 30",
+      "accept": [
+       "eg 90/18 oe (= 5) or 90/3 oe (= 30), or for y = 90/x",
+       "Marks for 5 or 30 can only be awarded if in correct cell of table or unambiguous in working"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to find the missing value of x, eg 90 ÷ 6 (= 15) or 90/6",
+      "accept": [
+       "Mark for 15 can only be awarded if in correct cell of table or unambiguous in working",
+       "or for finding both missing values of y"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "y = k/x; y = 1 when x = 90, so k = 90",
+     "x = 18: y = 90 ÷ 18 = 5",
+     "y = 6: x = 90 ÷ 6 = 15",
+     "x = 3: y = 90 ÷ 3 = 30"
+    ],
+    "common_errors": [
+     "Using direct proportion instead of inverse proportion (examiner report)",
+     "Using direct proportion instead of inverse proportion",
+     "Finding the missing x by multiplying instead of dividing",
+     "Arithmetic slips with the divisions"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q13_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q13",
+     "code_result": "y = 5 (when x = 18), x = 15 (when y = 6), y = 30 (when x = 3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "x=15; y=5; y=30",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new constant",
+    "command_word": null,
+    "question_text": "v is inversely proportional to w\n\nComplete the table of values.\n\nw: 48, 12, ?, 3\nv: 1, ?, 8, ?\n\n(Total for Question 13 is 3 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "w",
+       "48",
+       "12",
+       "",
+       "3"
+      ],
+      "rows": [
+       [
+        "v",
+        "1",
+        "",
+        "8",
+        ""
+       ]
+      ]
+     }
+    ],
+    "answer": "v = 4 (when w = 12), w = 6 (when v = 8), v = 16 (when w = 3)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find a missing value of v, v = 4, 16",
+      "accept": [
+       "eg 48/12 oe (= 4) or 48/3 oe (= 16), or for v = 48/w",
+       "Marks for 4 or 16 can only be awarded if in correct cell of table or unambiguous in working"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to find the missing value of w, eg 48 ÷ 8 (= 6) or 48/8",
+      "accept": [
+       "Mark for 6 can only be awarded if in correct cell of table or unambiguous in working",
+       "or for finding both missing values of v"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "v = k/w; v = 1 when w = 48, so k = 48",
+     "w = 12: v = 48 ÷ 12 = 4",
+     "v = 8: w = 48 ÷ 8 = 6",
+     "w = 3: v = 48 ÷ 3 = 16"
+    ],
+    "common_errors": [
+     "Using direct proportion instead of inverse proportion (examiner report)",
+     "Using direct proportion instead of inverse proportion",
+     "Finding the missing w by multiplying instead of dividing",
+     "Arithmetic slips with the divisions"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q13_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q13",
+     "code_result": "v = 4 (when w = 12), w = 6 (when v = 8), v = 16 (when w = 3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "w=6; v=4; v=16",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new constant",
+    "command_word": null,
+    "question_text": "A is inversely proportional to n\n\nComplete the table of values.\n\nn: 75, 15, ?, 5\nA: 1, ?, 3, ?\n\n(Total for Question 13 is 3 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "n",
+       "75",
+       "15",
+       "",
+       "5"
+      ],
+      "rows": [
+       [
+        "A",
+        "1",
+        "",
+        "3",
+        ""
+       ]
+      ]
+     }
+    ],
+    "answer": "A = 5 (when n = 15), n = 25 (when A = 3), A = 15 (when n = 5)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for method to find a missing value of A, A = 5, 15",
+      "accept": [
+       "eg 75/15 oe (= 5) or 75/5 oe (= 15), or for A = 75/n",
+       "Marks for 5 or 15 can only be awarded if in correct cell of table or unambiguous in working"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to find the missing value of n, eg 75 ÷ 3 (= 25) or 75/3",
+      "accept": [
+       "Mark for 25 can only be awarded if in correct cell of table or unambiguous in working",
+       "or for finding both missing values of A"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "A = k/n; A = 1 when n = 75, so k = 75",
+     "n = 15: A = 75 ÷ 15 = 5",
+     "A = 3: n = 75 ÷ 3 = 25",
+     "n = 5: A = 75 ÷ 5 = 15"
+    ],
+    "common_errors": [
+     "Using direct proportion instead of inverse proportion (examiner report)",
+     "Using direct proportion instead of inverse proportion",
+     "Finding the missing n by multiplying instead of dividing",
+     "Arithmetic slips with the divisions"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q13_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q13",
+     "code_result": "A = 5 (when n = 15), n = 25 (when A = 3), A = 15 (when n = 5)",
+     "number_profile_match": true,
+     "blind_solve_answer": "n=25; A=5; A=15",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q14_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_S3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (histogram, unequal widths)",
+  "method_summary": "Frequency density, bars.",
+  "original_answer": "1, 5, 6, 1.5",
+  "number_profile": {
+   "answer": "4 bars, some densities non-integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The table shows information about the heights, in centimetres, of some sunflower plants.\n\n40 < h ≤ 60: 40\n60 < h ≤ 70: 45\n70 < h ≤ 80: 70\n80 < h ≤ 100: 30\n\nOn the grid, draw a histogram for this information.\n[Grid: horizontal axis height from 30 to 110; vertical axis frequency density from 0 to 8]\n\n(Total for Question 14 is 3 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Height (h cm)",
+       "Frequency"
+      ],
+      "rows": [
+       [
+        "40 < h ≤ 60",
+        "40"
+       ],
+       [
+        "60 < h ≤ 70",
+        "45"
+       ],
+       [
+        "70 < h ≤ 80",
+        "70"
+       ],
+       [
+        "80 < h ≤ 100",
+        "30"
+       ]
+      ]
+     },
+     {
+      "type": "grid",
+      "x_range": [
+       30,
+       110
+      ],
+      "y_range": [
+       0,
+       8
+      ],
+      "y_label": "Frequency density"
+     }
+    ],
+    "answer": "Bars (frequency density): 40 < h ≤ 60: 2; 60 < h ≤ 70: 4.5; 70 < h ≤ 80: 7; 80 < h ≤ 100: 1.5",
+    "mark_scheme": [
+     {
+      "mark": "B3",
+      "criterion": "for fully correct histogram, eg relative heights 2, 4.5, 7, 1.5",
+      "accept": [
+       "Frequency densities are 2, 4.5, 7, 1.5"
+      ]
+     },
+     {
+      "mark": "(B2",
+      "criterion": "for 3 correct bars or for frequency ÷ class interval for at least 3 frequencies and 2 correct bars of different widths",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 2 correct bars of different widths or for frequency ÷ class interval for at least 3 frequencies",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Frequency density = frequency ÷ class width",
+     "40 < h ≤ 60: 40 ÷ 20 = 2",
+     "60 < h ≤ 70: 45 ÷ 10 = 4.5",
+     "70 < h ≤ 80: 70 ÷ 10 = 7",
+     "80 < h ≤ 100: 30 ÷ 20 = 1.5",
+     "Draw bars with these heights over the class intervals, with no gaps"
+    ],
+    "common_errors": [
+     "Plotting frequency instead of frequency density; right densities but bars on the wrong intervals (examiner report)",
+     "Plotting the frequency as the bar height",
+     "Dividing by the wrong class width",
+     "Drawing the last bar with the wrong width"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q14_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q14",
+     "code_result": "Bars (frequency density): 40 < h ≤ 60: 2; 60 < h ≤ 70: 4.5; 70 < h ≤ 80: 7; 80 < h ≤ 100: 1.5",
+     "number_profile_match": true,
+     "blind_solve_answer": "Bars: 40-60 height 2; 60-70 height 4.5; 70-80 height 7; 80-100 height 1.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The table shows information about the times, in minutes, taken by some pupils to complete a puzzle.\n\n10 < t ≤ 20: 15\n20 < t ≤ 25: 20\n25 < t ≤ 30: 35\n30 < t ≤ 40: 25\n\nOn the grid, draw a histogram for this information.\n[Grid: horizontal axis time from 0 to 50; vertical axis frequency density from 0 to 8]\n\n(Total for Question 14 is 3 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Time (t minutes)",
+       "Frequency"
+      ],
+      "rows": [
+       [
+        "10 < t ≤ 20",
+        "15"
+       ],
+       [
+        "20 < t ≤ 25",
+        "20"
+       ],
+       [
+        "25 < t ≤ 30",
+        "35"
+       ],
+       [
+        "30 < t ≤ 40",
+        "25"
+       ]
+      ]
+     },
+     {
+      "type": "grid",
+      "x_range": [
+       0,
+       50
+      ],
+      "y_range": [
+       0,
+       8
+      ],
+      "y_label": "Frequency density"
+     }
+    ],
+    "answer": "Bars (frequency density): 10 < t ≤ 20: 1.5; 20 < t ≤ 25: 4; 25 < t ≤ 30: 7; 30 < t ≤ 40: 2.5",
+    "mark_scheme": [
+     {
+      "mark": "B3",
+      "criterion": "for fully correct histogram, eg relative heights 1.5, 4, 7, 2.5",
+      "accept": [
+       "Frequency densities are 1.5, 4, 7, 2.5"
+      ]
+     },
+     {
+      "mark": "(B2",
+      "criterion": "for 3 correct bars or for frequency ÷ class interval for at least 3 frequencies and 2 correct bars of different widths",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 2 correct bars of different widths or for frequency ÷ class interval for at least 3 frequencies",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Frequency density = frequency ÷ class width",
+     "10 < t ≤ 20: 15 ÷ 10 = 1.5",
+     "20 < t ≤ 25: 20 ÷ 5 = 4",
+     "25 < t ≤ 30: 35 ÷ 5 = 7",
+     "30 < t ≤ 40: 25 ÷ 10 = 2.5",
+     "Draw bars with these heights over the class intervals, with no gaps"
+    ],
+    "common_errors": [
+     "Plotting frequency instead of frequency density; right densities but bars on the wrong intervals (examiner report)",
+     "Plotting the frequency as the bar height",
+     "Dividing by the wrong class width",
+     "Drawing the last bar with the wrong width"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q14_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q14",
+     "code_result": "Bars (frequency density): 10 < t ≤ 20: 1.5; 20 < t ≤ 25: 4; 25 < t ≤ 30: 7; 30 < t ≤ 40: 2.5",
+     "number_profile_match": true,
+     "blind_solve_answer": "Bars: 10-20 h1.5; 20-25 h4; 25-30 h7; 30-40 h2.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": null,
+    "question_text": "The table shows information about the masses, in grams, of some tomatoes.\n\n60 < m ≤ 80: 10\n80 < m ≤ 90: 40\n90 < m ≤ 100: 55\n100 < m ≤ 130: 45\n\nOn the grid, draw a histogram for this information.\n[Grid: horizontal axis mass from 50 to 140; vertical axis frequency density from 0 to 8]\n\n(Total for Question 14 is 3 marks)",
+    "figures": [
+     {
+      "type": "table",
+      "columns": [
+       "Mass (m grams)",
+       "Frequency"
+      ],
+      "rows": [
+       [
+        "60 < m ≤ 80",
+        "10"
+       ],
+       [
+        "80 < m ≤ 90",
+        "40"
+       ],
+       [
+        "90 < m ≤ 100",
+        "55"
+       ],
+       [
+        "100 < m ≤ 130",
+        "45"
+       ]
+      ]
+     },
+     {
+      "type": "grid",
+      "x_range": [
+       50,
+       140
+      ],
+      "y_range": [
+       0,
+       8
+      ],
+      "y_label": "Frequency density"
+     }
+    ],
+    "answer": "Bars (frequency density): 60 < m ≤ 80: 0.5; 80 < m ≤ 90: 4; 90 < m ≤ 100: 5.5; 100 < m ≤ 130: 1.5",
+    "mark_scheme": [
+     {
+      "mark": "B3",
+      "criterion": "for fully correct histogram, eg relative heights 0.5, 4, 5.5, 1.5",
+      "accept": [
+       "Frequency densities are 0.5, 4, 5.5, 1.5"
+      ]
+     },
+     {
+      "mark": "(B2",
+      "criterion": "for 3 correct bars or for frequency ÷ class interval for at least 3 frequencies and 2 correct bars of different widths",
+      "accept": []
+     },
+     {
+      "mark": "(B1",
+      "criterion": "for 2 correct bars of different widths or for frequency ÷ class interval for at least 3 frequencies",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Frequency density = frequency ÷ class width",
+     "60 < m ≤ 80: 10 ÷ 20 = 0.5",
+     "80 < m ≤ 90: 40 ÷ 10 = 4",
+     "90 < m ≤ 100: 55 ÷ 10 = 5.5",
+     "100 < m ≤ 130: 45 ÷ 30 = 1.5",
+     "Draw bars with these heights over the class intervals, with no gaps"
+    ],
+    "common_errors": [
+     "Plotting frequency instead of frequency density; right densities but bars on the wrong intervals (examiner report)",
+     "Plotting the frequency as the bar height",
+     "Dividing by the wrong class width",
+     "Drawing the last bar with the wrong width"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q14_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q14",
+     "code_result": "Bars (frequency density): 60 < m ≤ 80: 0.5; 80 < m ≤ 90: 4; 90 < m ≤ 100: 5.5; 100 < m ≤ 130: 1.5",
+     "number_profile_match": true,
+     "blind_solve_answer": "Bars: 60-80 h0.5; 80-90 h4; 90-100 h5.5; 100-130 h1.5",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q15_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G18"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mensuration (sector angle from arc length)",
+  "method_summary": "Arc/circumference × 360.",
+  "original_answer": "40",
+  "number_profile": {
+   "answer": "integer degrees"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new radius and arc",
+    "command_word": null,
+    "question_text": "[Diagram: a sector of a circle with centre O and radius 12 cm; the angle at the centre is x°]\n\nThe diagram shows a sector of a circle of radius 12 cm.\n\nThe length of the arc is 5π cm.\n\nWork out the value of x.\n\n(Total for Question 15 is 3 marks)",
+    "figures": [],
+    "answer": "x = 75",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start to the process, eg x/360 × 2 × π × 12 (= 5π) oe or x/360 = 5π/(2 × π × 12) oe",
+      "accept": [
+       "Any arrangement equivalent to this equation acceptable"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find x, eg 5π/24π × 360 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Circumference = 2 × π × 12 = 24π",
+     "Fraction of circle = 5π/24π = 5/24",
+     "x = 5/24 × 360 = 75"
+    ],
+    "common_errors": [
+     "Using πr² or πr instead of 2πr for the circumference (examiner report)",
+     "Using πr² or πr instead of 2πr for the circumference",
+     "Not multiplying the fraction by 360",
+     "Using 12 as the diameter"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q15_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q15",
+     "code_result": "x = 75",
+     "number_profile_match": true,
+     "blind_solve_answer": "75",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new radius and arc",
+    "command_word": null,
+    "question_text": "[Diagram: a sector of a circle with centre O and radius 15 cm; the angle at the centre is x°]\n\nThe diagram shows a sector of a circle of radius 15 cm.\n\nThe length of the arc is 6π cm.\n\nWork out the value of x.\n\n(Total for Question 15 is 3 marks)",
+    "figures": [],
+    "answer": "x = 72",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start to the process, eg x/360 × 2 × π × 15 (= 6π) oe or x/360 = 6π/(2 × π × 15) oe",
+      "accept": [
+       "Any arrangement equivalent to this equation acceptable"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find x, eg 6π/30π × 360 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Circumference = 2 × π × 15 = 30π",
+     "Fraction of circle = 6π/30π = 1/5",
+     "x = 1/5 × 360 = 72"
+    ],
+    "common_errors": [
+     "Using πr² or πr instead of 2πr for the circumference (examiner report)",
+     "Using πr² or πr instead of 2πr for the circumference",
+     "Not multiplying the fraction by 360",
+     "Using 15 as the diameter"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q15_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q15",
+     "code_result": "x = 72",
+     "number_profile_match": true,
+     "blind_solve_answer": "72",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new radius and arc",
+    "command_word": null,
+    "question_text": "[Diagram: a sector of a circle with centre O and radius 30 cm; the angle at the centre is x°]\n\nThe diagram shows a sector of a circle of radius 30 cm.\n\nThe length of the arc is 11π cm.\n\nWork out the value of x.\n\n(Total for Question 15 is 3 marks)",
+    "figures": [],
+    "answer": "x = 66",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for a start to the process, eg x/360 × 2 × π × 30 (= 11π) oe or x/360 = 11π/(2 × π × 30) oe",
+      "accept": [
+       "Any arrangement equivalent to this equation acceptable"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process to find x, eg 11π/60π × 360 oe",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Circumference = 2 × π × 30 = 60π",
+     "Fraction of circle = 11π/60π = 11/60",
+     "x = 11/60 × 360 = 66"
+    ],
+    "common_errors": [
+     "Using πr² or πr instead of 2πr for the circumference (examiner report)",
+     "Using πr² or πr instead of 2πr for the circumference",
+     "Not multiplying the fraction by 360",
+     "Using 30 as the diameter"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q15_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q15",
+     "code_result": "x = 66",
+     "number_profile_match": true,
+     "blind_solve_answer": "66",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (prove an identity of squares)",
+  "method_summary": "Expand, simplify, factorise.",
+  "original_answer": "Proof",
+  "number_profile": {
+   "answer": "identity proved"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new identity",
+    "command_word": null,
+    "question_text": "(a) Prove that\n(2m + 3)² − (2n − 1)² = 4(m + n + 1)(m − n + 2)\n\n(3)",
+    "figures": [],
+    "answer": "(2m + 3)² − (2n − 1)² = 4(m + n + 1)(m − n + 2) proved",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for expansion of (2m + 3)² or (2n − 1)², all 4 terms correct with or without signs (and no additional terms) or 3 out of 4 terms correct with signs, eg 4m² + 12m + 9 or 4n² − 4n + 1",
+      "accept": [
+       "or for correct expansion of 4(m + n + 1)(m − n + 2) or (m + n + 1)(m − n + 2)",
+       "or for [2m + 3 + 2n − 1][(2m + 3) − (2n − 1)]"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for correct expression after expansion for (2m + 3)² − (2n − 1)², eg (4m² + 12m + 9) − (4n² − 4n + 1)",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for a complete proof without any errors",
+      "accept": [
+       "eg uses difference of two squares to show that LHS = RHS, or expands both sides and shows that LHS = RHS",
+       "Must see correct expression"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Expand: 4m² + 12m + 9 and 4n² − 4n + 1",
+     "Subtract: 4m² + 12m + 9 − (4n² − 4n + 1)",
+     "Simplify and factorise out 4, then factorise the rest",
+     "= 4(m + n + 1)(m − n + 2)"
+    ],
+    "common_errors": [
+     "Expanding but failing to show the full chain of working to the factorised form (examiner report)",
+     "Sign errors when subtracting the second bracket",
+     "Missing the middle term when expanding a squared bracket",
+     "Not showing each step of the factorisation"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q16a",
+     "code_result": "(2m + 3)² − (2n − 1)² = 4(m + n + 1)(m − n + 2) proved",
+     "number_profile_match": true,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new identity",
+    "command_word": null,
+    "question_text": "(a) Prove that\n(2m + 1)² − (2n + 3)² = 4(m + n + 2)(m − n − 1)\n\n(3)",
+    "figures": [],
+    "answer": "(2m + 1)² − (2n + 3)² = 4(m + n + 2)(m − n − 1) proved",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for expansion of (2m + 1)² or (2n + 3)², all 4 terms correct with or without signs (and no additional terms) or 3 out of 4 terms correct with signs, eg 4m² + 4m + 1 or 4n² + 12n + 9",
+      "accept": [
+       "or for correct expansion of 4(m + n + 2)(m − n − 1) or (m + n + 2)(m − n − 1)",
+       "or for [2m + 1 + 2n + 3][(2m + 1) − (2n + 3)]"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for correct expression after expansion for (2m + 1)² − (2n + 3)², eg (4m² + 4m + 1) − (4n² + 12n + 9)",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for a complete proof without any errors",
+      "accept": [
+       "eg uses difference of two squares to show that LHS = RHS, or expands both sides and shows that LHS = RHS",
+       "Must see correct expression"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Expand: 4m² + 4m + 1 and 4n² + 12n + 9",
+     "Subtract: 4m² + 4m + 1 − (4n² + 12n + 9)",
+     "Simplify and factorise out 4, then factorise the rest",
+     "= 4(m + n + 2)(m − n − 1)"
+    ],
+    "common_errors": [
+     "Expanding but failing to show the full chain of working to the factorised form (examiner report)",
+     "Sign errors when subtracting the second bracket",
+     "Missing the middle term when expanding a squared bracket",
+     "Not showing each step of the factorisation"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q16a",
+     "code_result": "(2m + 1)² − (2n + 3)² = 4(m + n + 2)(m − n − 1) proved",
+     "number_profile_match": true,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new identity",
+    "command_word": null,
+    "question_text": "(a) Prove that\n(2m − 1)² − (2n − 3)² = 4(m + n − 2)(m − n + 1)\n\n(3)",
+    "figures": [],
+    "answer": "(2m − 1)² − (2n − 3)² = 4(m + n − 2)(m − n + 1) proved",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for expansion of (2m − 1)² or (2n − 3)², all 4 terms correct with or without signs (and no additional terms) or 3 out of 4 terms correct with signs, eg 4m² − 4m + 1 or 4n² − 12n + 9",
+      "accept": [
+       "or for correct expansion of 4(m + n − 2)(m − n + 1) or (m + n − 2)(m − n + 1)",
+       "or for [2m − 1 + 2n − 3][(2m − 1) − (2n − 3)]"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "for correct expression after expansion for (2m − 1)² − (2n − 3)², eg (4m² − 4m + 1) − (4n² − 12n + 9)",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for a complete proof without any errors",
+      "accept": [
+       "eg uses difference of two squares to show that LHS = RHS, or expands both sides and shows that LHS = RHS",
+       "Must see correct expression"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Expand: 4m² − 4m + 1 and 4n² − 12n + 9",
+     "Subtract: 4m² − 4m + 1 − (4n² − 12n + 9)",
+     "Simplify and factorise out 4, then factorise the rest",
+     "= 4(m + n − 2)(m − n + 1)"
+    ],
+    "common_errors": [
+     "Expanding but failing to show the full chain of working to the factorised form (examiner report)",
+     "Sign errors when subtracting the second bracket",
+     "Missing the middle term when expanding a squared bracket",
+     "Not showing each step of the factorisation"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q16a",
+     "code_result": "(2m − 1)² − (2n − 3)² = 4(m + n − 2)(m − n + 1) proved",
+     "number_profile_match": true,
+     "blind_solve_answer": "Proved",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A6"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (reasoning from an identity)",
+  "method_summary": "Read the factor of 4.",
+  "original_answer": "Yes",
+  "number_profile": {
+   "answer": "verdict flipped to No with a reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new claim (verdict flipped)",
+    "command_word": null,
+    "question_text": "It has been shown that, for integers m and n,\n(2m + 3)² − (2n − 1)² = 4(m + n + 1)(m − n + 2)\n\nBen says that this result shows that the difference of the squares of any two odd numbers must be a multiple of 12\n\n(b) Is Ben correct?\nYou must give reasons for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "No: the result only shows a multiple of 4, eg 3² − 1² = 8, which is not a multiple of 12",
+    "mark_scheme": [
+     {
+      "mark": "C1",
+      "criterion": "for no with a valid explanation, eg the right-hand side only has 4 as a factor, so the difference is a multiple of 4 but not necessarily of 12",
+      "accept": [
+       "or a counter-example such as 3² − 1² = 8, which is not a multiple of 12"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The factor outside the brackets is 4",
+     "Nothing in the result shows a factor of 12",
+     "Counter-example: 3² − 1² = 8, and 8 is not a multiple of 12"
+    ],
+    "common_errors": [
+     "Testing with numbers rather than explaining in general terms (examiner report)",
+     "Saying yes because the result is a multiple of 4 without checking the claim",
+     "Testing only values that happen to work",
+     "Saying the result must be a multiple of 4 and 12"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q16b",
+     "code_result": "No: the result only shows a multiple of 4, eg 3² − 1² = 8, which is not a multiple of 12",
+     "number_profile_match": true,
+     "blind_solve_answer": "No, Ben is incorrect",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new claim (verdict flipped)",
+    "command_word": null,
+    "question_text": "It has been shown that, for integers m and n,\n(2m + 1)² − (2n + 3)² = 4(m + n + 2)(m − n − 1)\n\nMia says that this result shows that the difference of the squares of any two odd numbers must be a multiple of 16\n\n(b) Is Mia correct?\nYou must give reasons for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "No: the result only shows a multiple of 4, eg 7² − 3² = 40, which is not a multiple of 16",
+    "mark_scheme": [
+     {
+      "mark": "C1",
+      "criterion": "for no with a valid explanation, eg the right-hand side only has 4 as a factor, so the difference is a multiple of 4 but not necessarily of 16",
+      "accept": [
+       "or a counter-example such as 7² − 3² = 40, which is not a multiple of 16"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The factor outside the brackets is 4",
+     "Nothing in the result shows a factor of 16",
+     "Counter-example: 7² − 3² = 40, and 40 is not a multiple of 16"
+    ],
+    "common_errors": [
+     "Testing with numbers rather than explaining in general terms (examiner report)",
+     "Saying yes because the result is a multiple of 4 without checking the claim",
+     "Testing only values that happen to work",
+     "Saying the result must be a multiple of 4 and 16"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q16b",
+     "code_result": "No: the result only shows a multiple of 4, eg 7² − 3² = 40, which is not a multiple of 16",
+     "number_profile_match": true,
+     "blind_solve_answer": "No, Mia is incorrect",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new claim (verdict flipped)",
+    "command_word": null,
+    "question_text": "It has been shown that, for integers m and n,\n(2m − 1)² − (2n − 3)² = 4(m + n − 2)(m − n + 1)\n\nRavi says that this result shows that the difference of the squares of any two odd numbers must be a multiple of 6\n\n(b) Is Ravi correct?\nYou must give reasons for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "No: the result only shows a multiple of 4, eg 3² − 1² = 8, which is not a multiple of 6",
+    "mark_scheme": [
+     {
+      "mark": "C1",
+      "criterion": "for no with a valid explanation, eg the right-hand side only has 4 as a factor, so the difference is a multiple of 4 but not necessarily of 6",
+      "accept": [
+       "or a counter-example such as 3² − 1² = 8, which is not a multiple of 6"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The factor outside the brackets is 4",
+     "Nothing in the result shows a factor of 6",
+     "Counter-example: 3² − 1² = 8, and 8 is not a multiple of 6"
+    ],
+    "common_errors": [
+     "Testing with numbers rather than explaining in general terms (examiner report)",
+     "Saying yes because the result is a multiple of 4 without checking the claim",
+     "Testing only values that happen to work",
+     "Saying the result must be a multiple of 4 and 6"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q16_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q16b",
+     "code_result": "No: the result only shows a multiple of 4, eg 3² − 1² = 8, which is not a multiple of 6",
+     "number_profile_match": true,
+     "blind_solve_answer": "No, Ravi is incorrect",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q17_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_N7"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "indices (fractional power of a fraction)",
+  "method_summary": "Root then power.",
+  "original_answer": "16/81",
+  "number_profile": {
+   "answer": "proper fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new fraction and power",
+    "command_word": null,
+    "question_text": "Work out the value of (27/64)^(4/3)\n\n(Total for Question 17 is 2 marks)",
+    "figures": [],
+    "answer": "81/256",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for showing the cube root of 27 = 3 and the cube root of 64 = 4, or an intention to find the cube root and raise to the power 4",
+      "accept": [
+       "eg (3/4)⁴, or ((27/64)^(1/3))⁴"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Take the cube root of the top and bottom: 27/64 → 3/4",
+     "Raise to the power 4: (3/4)⁴ = 81/256"
+    ],
+    "common_errors": [
+     "Reaching a fraction such as (a/b)⁴ but failing to evaluate it correctly (examiner report)",
+     "Raising to the power 4 but not taking the root",
+     "Finding the cube root but not raising to the power 4",
+     "Arithmetic errors evaluating 4⁴"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q17_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q17",
+     "code_result": "81/256",
+     "number_profile_match": true,
+     "blind_solve_answer": "81/256",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new fraction and power",
+    "command_word": null,
+    "question_text": "Work out the value of (16/81)^(3/4)\n\n(Total for Question 17 is 2 marks)",
+    "figures": [],
+    "answer": "8/27",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for showing the fourth root of 16 = 2 and the fourth root of 81 = 3, or an intention to find the fourth root and raise to the power 3",
+      "accept": [
+       "eg (2/3)³, or ((16/81)^(1/4))³"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Take the fourth root of the top and bottom: 16/81 → 2/3",
+     "Raise to the power 3: (2/3)³ = 8/27"
+    ],
+    "common_errors": [
+     "Reaching a fraction such as (a/b)⁴ but failing to evaluate it correctly (examiner report)",
+     "Raising to the power 3 but not taking the root",
+     "Finding the fourth root but not raising to the power 3",
+     "Arithmetic errors evaluating 3³"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q17_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q17",
+     "code_result": "8/27",
+     "number_profile_match": true,
+     "blind_solve_answer": "8/27",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new fraction and power",
+    "command_word": null,
+    "question_text": "Work out the value of (64/125)^(2/3)\n\n(Total for Question 17 is 2 marks)",
+    "figures": [],
+    "answer": "16/25",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for showing the cube root of 64 = 4 and the cube root of 125 = 5, or an intention to find the cube root and raise to the power 2",
+      "accept": [
+       "eg (4/5)², or ((64/125)^(1/3))²"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Take the cube root of the top and bottom: 64/125 → 4/5",
+     "Raise to the power 2: (4/5)² = 16/25"
+    ],
+    "common_errors": [
+     "Reaching a fraction such as (a/b)⁴ but failing to evaluate it correctly (examiner report)",
+     "Raising to the power 2 but not taking the root",
+     "Finding the cube root but not raising to the power 2",
+     "Arithmetic errors evaluating 5²"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q17_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q17",
+     "code_result": "16/25",
+     "number_profile_match": true,
+     "blind_solve_answer": "16/25",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q18_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G10"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "geometry (circle theorem proof with a tangent)",
+  "method_summary": "Tangent ⟂ radius, isosceles triangle, angle sum.",
+  "original_answer": "Result shown (angle ABC = x/2)",
+  "number_profile": {
+   "answer": "angle result shown, reasons given"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new target (angle ABD)",
+    "command_word": null,
+    "question_text": "[Diagram: a circle with centre O. A and B are points on the circle, and the lines OA, OB and AB are drawn. The straight line DBC touches the circle at B, with D on the same side of AB as O and C on the opposite side of AB from O.]\n\nA and B are points on a circle, centre O.\nDBC is the tangent to the circle at B.\nAngle AOB = x°\n\nShow that angle ABD = (180 − x/2)°\nYou must give a reason for each stage of your working.\n\n(Total for Question 18 is 3 marks)",
+    "figures": [],
+    "answer": "Angle ABD = (180 − x/2)° shown",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for angle OBD = 90° or for method to find angle OBA or OAB, eg (180 − x)/2 or 90 − x/2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to find angle ABD, eg 90 + \"(90 − x/2)\" oe or 180 − angle ABC",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for correct algebra leading to angle ABD = 180 − x/2 and one circle theorem relevant to their method, eg the tangent to a circle is perpendicular to the radius, or triangle OAB is isosceles (OA = OB radii)",
+      "accept": [
+       "Reasons need to be linked to their method"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Angle OBD = 90° (the tangent is perpendicular to the radius)",
+     "OA = OB (radii) so triangle OAB is isosceles and angle OBA = (180 − x)/2 = 90 − x/2",
+     "Angle ABD = angle OBD + angle OBA = 90 + 90 − x/2 = 180 − x/2"
+    ],
+    "common_errors": [
+     "Using arbitrary numerical values instead of an algebraic approach; finding angle OBC = 90° but stopping there (examiner report)",
+     "Using an arbitrary number, such as 45, instead of an algebraic approach",
+     "Finding angle OBC = 90° but not going on to complete the proof",
+     "Giving working without a reason for each stage"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q18_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q18",
+     "code_result": "Angle ABD = (180 − x/2)° shown",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new given (angle ABC)",
+    "command_word": null,
+    "question_text": "[Diagram: a circle with centre O. A and B are points on the circle, and the lines OA, OB and AB are drawn. The straight line DBC touches the circle at B, with D on the same side of AB as O and C on the opposite side of AB from O.]\n\nA and B are points on a circle, centre O.\nDBC is the tangent to the circle at B.\nAngle ABC = z°\n\nShow that angle AOB = 2z°\nYou must give a reason for each stage of your working.\n\n(Total for Question 18 is 3 marks)",
+    "figures": [],
+    "answer": "Angle AOB = 2z° shown",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for angle OBC = 90° or for method to find angle OBA, eg 90 − z",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to find angle AOB, eg 180 − 2 × \"(90 − z)\" oe",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for correct algebra leading to angle AOB = 2z and one circle theorem relevant to their method, eg the tangent to a circle is perpendicular to the radius, or the base angles of an isosceles triangle are equal",
+      "accept": [
+       "Reasons need to be linked to their method"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Angle OBC = 90° (the tangent is perpendicular to the radius)",
+     "Angle OBA = 90 − z",
+     "OA = OB (radii), so angle OAB = angle OBA = 90 − z",
+     "Angle AOB = 180 − 2(90 − z) = 2z (angles in a triangle add to 180°)"
+    ],
+    "common_errors": [
+     "Using arbitrary numerical values instead of an algebraic approach; finding angle OBC = 90° but stopping there (examiner report)",
+     "Using an arbitrary number, such as 45, instead of an algebraic approach",
+     "Finding angle OBC = 90° but not going on to complete the proof",
+     "Giving working without a reason for each stage"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q18_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q18",
+     "code_result": "Angle AOB = 2z° shown",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new quantity (angle at the circumference)",
+    "command_word": null,
+    "question_text": "[Diagram: a circle with centre O. A and B are points on the circle, and the lines OA, OB and AB are drawn. The straight line DBC touches the circle at B, with D on the same side of AB as O and C on the opposite side of AB from O.]\n\nA and B are points on a circle, centre O.\nDBC is the tangent to the circle at B.\nP is a point on the circumference of the circle on the major arc AB (the arc on the same side of AB as O).\nAngle APB = w°\n\nShow that angle ABC = w°\nYou must give a reason for each stage of your working.\n\n(Total for Question 18 is 3 marks)",
+    "figures": [],
+    "answer": "Angle ABC = w° shown",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "for angle AOB = 2w or for angle OBC = 90°",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "for method to find angle ABC, eg 90 − \"(180 − 2w)/2\" oe or 90 − (90 − w)",
+      "accept": []
+     },
+     {
+      "mark": "C1",
+      "criterion": "for correct algebra leading to angle ABC = w and one circle theorem relevant to their method, eg the angle at the centre of a circle is twice the angle at the circumference, or the tangent to a circle is perpendicular to the radius",
+      "accept": [
+       "or the alternate segment theorem",
+       "Reasons need to be linked to their method"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Angle AOB = 2w (the angle at the centre is twice the angle at the circumference)",
+     "OA = OB (radii) so angle OBA = (180 − 2w)/2 = 90 − w",
+     "Angle OBC = 90° (the tangent is perpendicular to the radius)",
+     "Angle ABC = 90 − (90 − w) = w"
+    ],
+    "common_errors": [
+     "Using arbitrary numerical values instead of an algebraic approach; finding angle OBC = 90° but stopping there (examiner report)",
+     "Using an arbitrary number, such as 45, instead of an algebraic approach",
+     "Finding angle OBC = 90° but not going on to complete the proof",
+     "Giving working without a reason for each stage"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q18_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q18",
+     "code_result": "Angle ABC = w° shown",
+     "number_profile_match": true,
+     "blind_solve_answer": "Shown",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q19_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A18",
+   "EDX_GCSE_MATH_A4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "algebra (equation with algebraic fractions, surd solution)",
+  "method_summary": "Common denominator, quadratic, formula.",
+  "original_answer": "−1/2 ± (1/2)√2",
+  "number_profile": {
+   "answer": "a ± b√c, fractions",
+   "rounding": null
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new right-hand side",
+    "command_word": null,
+    "question_text": "Solve 1/x − 1/(x + 1) = 5\nGive your answer in the form a ± b√5 where a and b are fractions.\n\n(Total for Question 19 is 5 marks)",
+    "figures": [],
+    "answer": "x = −1/2 ± (3/10)√5",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for using a common denominator, eg 1/x − 1/(x + 1) = ((x + 1) − x)/(x(x + 1)) (= 5) or x + 1 − x = 5x(x + 1)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for expanding and rearranging to get 5x² + 5x − 1 (= 0)",
+      "accept": [
+       "Note we don't need to see = 0; just the LHS is sufficient",
+       "Accept other forms of the 3 term quadratic, eg 5x² + 5x = 1"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P1) ft for a method to solve their 3 term quadratic equation, eg (−5 ± √(5² − 4 × 5 × (−1)))/(2 × 5) or completing the square",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for values of x, eg (−5 ± √45)/10",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for −1/2 ± (3/10)√5 oe in the form a ± b√5 where a and b are fractions",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Common denominator: ((x + 1) − x)/(x(x + 1)) = 1/(x(x + 1)) = 5",
+     "1 = 5x(x + 1), so 5x² + 5x − 1 = 0",
+     "x = (−5 ± √(25 + 20))/10 = (−5 ± √45)/10",
+     "√45 = 3√5, so x = −1/2 ± (3/10)√5"
+    ],
+    "common_errors": [
+     "Not reaching a three-term quadratic after combining the fractions (examiner report)",
+     "Errors when combining the fractions (not using a common denominator)",
+     "Errors rearranging to the three-term quadratic",
+     "Sign errors when substituting into the quadratic formula",
+     "Not simplifying √45"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q19_U01_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q19",
+     "code_result": "x = −1/2 ± (3/10)√5",
+     "number_profile_match": true,
+     "blind_solve_answer": "x = -1/2 ± (3/10)√5",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new right-hand side",
+    "command_word": null,
+    "question_text": "Solve 1/x − 1/(x + 1) = 8\nGive your answer in the form a ± b√6 where a and b are fractions.\n\n(Total for Question 19 is 5 marks)",
+    "figures": [],
+    "answer": "x = −1/2 ± (1/4)√6",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for using a common denominator, eg 1/x − 1/(x + 1) = ((x + 1) − x)/(x(x + 1)) (= 8) or x + 1 − x = 8x(x + 1)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for expanding and rearranging to get 8x² + 8x − 1 (= 0)",
+      "accept": [
+       "Note we don't need to see = 0; just the LHS is sufficient",
+       "Accept other forms of the 3 term quadratic, eg 8x² + 8x = 1"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P1) ft for a method to solve their 3 term quadratic equation, eg (−8 ± √(8² − 4 × 8 × (−1)))/(2 × 8) or completing the square",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for values of x, eg (−8 ± √96)/16",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for −1/2 ± (1/4)√6 oe in the form a ± b√6 where a and b are fractions",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Common denominator: ((x + 1) − x)/(x(x + 1)) = 1/(x(x + 1)) = 8",
+     "1 = 8x(x + 1), so 8x² + 8x − 1 = 0",
+     "x = (−8 ± √(64 + 32))/16 = (−8 ± √96)/16",
+     "√96 = 4√6, so x = −1/2 ± (1/4)√6"
+    ],
+    "common_errors": [
+     "Not reaching a three-term quadratic after combining the fractions (examiner report)",
+     "Errors when combining the fractions (not using a common denominator)",
+     "Errors rearranging to the three-term quadratic",
+     "Sign errors when substituting into the quadratic formula",
+     "Not simplifying √96"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q19_U01_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q19",
+     "code_result": "x = −1/2 ± (1/4)√6",
+     "number_profile_match": true,
+     "blind_solve_answer": "x = -1/2 ± (1/4)√6",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new right-hand side",
+    "command_word": null,
+    "question_text": "Solve 1/x − 1/(x + 1) = 12\nGive your answer in the form a ± b√3 where a and b are fractions.\n\n(Total for Question 19 is 5 marks)",
+    "figures": [],
+    "answer": "x = −1/2 ± (1/3)√3",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for using a common denominator, eg 1/x − 1/(x + 1) = ((x + 1) − x)/(x(x + 1)) (= 12) or x + 1 − x = 12x(x + 1)",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for expanding and rearranging to get 12x² + 12x − 1 (= 0)",
+      "accept": [
+       "Note we don't need to see = 0; just the LHS is sufficient",
+       "Accept other forms of the 3 term quadratic, eg 12x² + 12x = 1"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "(dep P1) ft for a method to solve their 3 term quadratic equation, eg (−12 ± √(12² − 4 × 12 × (−1)))/(2 × 12) or completing the square",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for values of x, eg (−12 ± √192)/24",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for −1/2 ± (1/3)√3 oe in the form a ± b√3 where a and b are fractions",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Common denominator: ((x + 1) − x)/(x(x + 1)) = 1/(x(x + 1)) = 12",
+     "1 = 12x(x + 1), so 12x² + 12x − 1 = 0",
+     "x = (−12 ± √(144 + 48))/24 = (−12 ± √192)/24",
+     "√192 = 8√3, so x = −1/2 ± (1/3)√3"
+    ],
+    "common_errors": [
+     "Not reaching a three-term quadratic after combining the fractions (examiner report)",
+     "Errors when combining the fractions (not using a common denominator)",
+     "Errors rearranging to the three-term quadratic",
+     "Sign errors when substituting into the quadratic formula",
+     "Not simplifying √192"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q19_U01_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q19",
+     "code_result": "x = −1/2 ± (1/3)√3",
+     "number_profile_match": true,
+     "blind_solve_answer": "x = -1/2 ± (1/3)√3",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q20_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_P8",
+   "EDX_GCSE_MATH_P9"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (without replacement, different colours)",
+  "method_summary": "1 − P(same) or all six ways.",
+  "original_answer": "62/110",
+  "number_profile": {
+   "answer": "fraction, denominator from n(n−1)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new colours and counts",
+    "command_word": null,
+    "question_text": "Maya has 11 counters in a bag.\nThere are\n4 red\n6 blue\nand 1 green\nShe takes at random 2 of these counters.\n\nWork out the probability that the two are of different colours.\n\n(Total for Question 20 is 3 marks)",
+    "figures": [],
+    "answer": "34/55",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to find a probability of 2 different colours, eg 4/11 × 6/10 or 6/11 × 4/10 or 4/11 × 1/10 or 1/11 × 4/10 or 6/11 × 1/10 or 1/11 × 6/10",
+      "accept": [
+       "May see fraction with denominator 110"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process, eg 4/11 × 6/10 + 4/11 × 1/10 + 6/11 × 4/10 + 6/11 × 1/10 + 1/11 × 4/10 + 1/11 × 6/10",
+      "accept": [
+       "OR: P1 for process to find a probability of 2 of the same colour, eg 4/11 × 3/10, then P1 for a complete process, eg 1 − (4/11 × 3/10 + 6/11 × 5/10 + 1/11 × 0/10)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 34/55 oe",
+      "accept": [
+       "Accept equivalent fraction, decimal (0.6182…) or percentage form"
+      ]
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "for an answer of 68/121 (replacement)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Items are not replaced: second denominator is 10",
+     "P(same colour) = 4/11 × 3/10 + 6/11 × 5/10 + 1/11 × 0/10 = 21/55",
+     "P(different) = 1 − 21/55 = 34/55"
+    ],
+    "common_errors": [
+     "Using only three of the six ways of getting different colours (examiner report)",
+     "Not recognising that the first item is not replaced (examiner report)",
+     "Using the same denominator for both picks (replacement)",
+     "Using only three of the six ways of getting different colours",
+     "Adding instead of multiplying the probabilities along a branch"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q20_U01_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q20",
+     "code_result": "34/55",
+     "number_profile_match": true,
+     "blind_solve_answer": "34/55",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new colours and counts",
+    "command_word": null,
+    "question_text": "There are 10 sweets in a box.\nThere are\n3 mint\n5 toffee\nand 2 fudge\nPriya takes at random 2 of these sweets.\n\nWork out the probability that the two are of different colours.\n\n(Total for Question 20 is 3 marks)",
+    "figures": [],
+    "answer": "31/45",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to find a probability of 2 different colours, eg 3/10 × 5/9 or 5/10 × 3/9 or 3/10 × 2/9 or 2/10 × 3/9 or 5/10 × 2/9 or 2/10 × 5/9",
+      "accept": [
+       "May see fraction with denominator 90"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process, eg 3/10 × 5/9 + 3/10 × 2/9 + 5/10 × 3/9 + 5/10 × 2/9 + 2/10 × 3/9 + 2/10 × 5/9",
+      "accept": [
+       "OR: P1 for process to find a probability of 2 of the same colour, eg 3/10 × 2/9, then P1 for a complete process, eg 1 − (3/10 × 2/9 + 5/10 × 4/9 + 2/10 × 1/9)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 31/45 oe",
+      "accept": [
+       "Accept equivalent fraction, decimal (0.6889…) or percentage form"
+      ]
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "for an answer of 31/50 (replacement)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Items are not replaced: second denominator is 9",
+     "P(same colour) = 3/10 × 2/9 + 5/10 × 4/9 + 2/10 × 1/9 = 14/45",
+     "P(different) = 1 − 14/45 = 31/45"
+    ],
+    "common_errors": [
+     "Using only three of the six ways of getting different colours (examiner report)",
+     "Not recognising that the first item is not replaced (examiner report)",
+     "Using the same denominator for both picks (replacement)",
+     "Using only three of the six ways of getting different colours",
+     "Adding instead of multiplying the probabilities along a branch"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q20_U01_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q20",
+     "code_result": "31/45",
+     "number_profile_match": true,
+     "blind_solve_answer": "31/45",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new colours and counts",
+    "command_word": null,
+    "question_text": "Leo has 9 pens in a pencil case.\nThere are\n5 black\n3 blue\nand 1 red\nHe takes at random 2 of these pens.\n\nWork out the probability that the two are of different colours.\n\n(Total for Question 20 is 3 marks)",
+    "figures": [],
+    "answer": "23/36",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to find a probability of 2 different colours, eg 5/9 × 3/8 or 3/9 × 5/8 or 5/9 × 1/8 or 1/9 × 5/8 or 3/9 × 1/8 or 1/9 × 3/8",
+      "accept": [
+       "May see fraction with denominator 72"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for a complete process, eg 5/9 × 3/8 + 5/9 × 1/8 + 3/9 × 5/8 + 3/9 × 1/8 + 1/9 × 5/8 + 1/9 × 3/8",
+      "accept": [
+       "OR: P1 for process to find a probability of 2 of the same colour, eg 5/9 × 4/8, then P1 for a complete process, eg 1 − (5/9 × 4/8 + 3/9 × 2/8 + 1/9 × 0/8)"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 23/36 oe",
+      "accept": [
+       "Accept equivalent fraction, decimal (0.6389…) or percentage form"
+      ]
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "for an answer of 46/81 (replacement)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Items are not replaced: second denominator is 8",
+     "P(same colour) = 5/9 × 4/8 + 3/9 × 2/8 + 1/9 × 0/8 = 13/36",
+     "P(different) = 1 − 13/36 = 23/36"
+    ],
+    "common_errors": [
+     "Using only three of the six ways of getting different colours (examiner report)",
+     "Not recognising that the first item is not replaced (examiner report)",
+     "Using the same denominator for both picks (replacement)",
+     "Using only three of the six ways of getting different colours",
+     "Adding instead of multiplying the probabilities along a branch"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q20_U01_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q20",
+     "code_result": "23/36",
+     "number_profile_match": true,
+     "blind_solve_answer": "23/36",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q21_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A12"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "graphs (minimum of a trig graph)",
+  "method_summary": "Know the cosine curve, apply the transformation.",
+  "original_answer": "(180, −1)",
+  "number_profile": {
+   "answer": "(180, negative integer)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new equation",
+    "command_word": null,
+    "question_text": "[Diagram: a sketch of part of the curve with equation y = 2 cos x° for 0 ≤ x ≤ 360, with P marked at its only minimum point]\n\nThe diagram shows a sketch of part of the curve with equation y = 2 cos x°\n\nP is a minimum point on the curve.\n\nWrite down the coordinates of P.\n\n(Total for Question 21 is 2 marks)",
+    "figures": [],
+    "answer": "(180, −2)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for 180",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for −2",
+      "accept": []
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "if B0 scored for answer of (−2, 180)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "The cosine curve has its minimum when x = 180",
+     "y = 2 × (−1) = −2"
+    ],
+    "common_errors": [
+     "Giving only one correct coordinate, typically the y value, or the coordinates swapped (examiner report)",
+     "Giving x = 90",
+     "Giving the minimum value of y as −1 (ignoring the stretch or translation)",
+     "Writing the coordinates the wrong way round"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q21_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q21",
+     "code_result": "(180, −2)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(180, -2)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new equation",
+    "command_word": null,
+    "question_text": "[Diagram: a sketch of part of the curve with equation y = cos x° − 2 for 0 ≤ x ≤ 360, with P marked at its only minimum point]\n\nThe diagram shows a sketch of part of the curve with equation y = cos x° − 2\n\nP is a minimum point on the curve.\n\nWrite down the coordinates of P.\n\n(Total for Question 21 is 2 marks)",
+    "figures": [],
+    "answer": "(180, −3)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for 180",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for −3",
+      "accept": []
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "if B0 scored for answer of (−3, 180)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "The cosine curve has its minimum when x = 180",
+     "y = 1 × (−1) − 2 = −3"
+    ],
+    "common_errors": [
+     "Giving only one correct coordinate, typically the y value, or the coordinates swapped (examiner report)",
+     "Giving x = 90",
+     "Giving the minimum value of y as −1 (ignoring the stretch or translation)",
+     "Writing the coordinates the wrong way round"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q21_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q21",
+     "code_result": "(180, −3)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(180, -3)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new equation",
+    "command_word": null,
+    "question_text": "[Diagram: a sketch of part of the curve with equation y = 3 cos x° − 1 for 0 ≤ x ≤ 360, with P marked at its only minimum point]\n\nThe diagram shows a sketch of part of the curve with equation y = 3 cos x° − 1\n\nP is a minimum point on the curve.\n\nWrite down the coordinates of P.\n\n(Total for Question 21 is 2 marks)",
+    "figures": [],
+    "answer": "(180, −4)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for 180",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "for −4",
+      "accept": []
+     },
+     {
+      "mark": "SC B1",
+      "criterion": "if B0 scored for answer of (−4, 180)",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "The cosine curve has its minimum when x = 180",
+     "y = 3 × (−1) − 1 = −4"
+    ],
+    "common_errors": [
+     "Giving only one correct coordinate, typically the y value, or the coordinates swapped (examiner report)",
+     "Giving x = 90",
+     "Giving the minimum value of y as −1 (ignoring the stretch or translation)",
+     "Writing the coordinates the wrong way round"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q21_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q21",
+     "code_result": "(180, −4)",
+     "number_profile_match": true,
+     "blind_solve_answer": "(180, -4)",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q22_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G22",
+   "EDX_GCSE_MATH_G21"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "trigonometry (sine rule, exact value of sin 30)",
+  "method_summary": "Sine rule with sin 30 = 1/2.",
+  "original_answer": "65/214",
+  "number_profile": {
+   "answer": "m/n integers, simplest form",
+   "note": "angle fixed at 30° because it is the only exact sine giving a rational answer; lengths and labels changed"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new lengths and labels",
+    "command_word": null,
+    "question_text": "[Diagram: triangle PQR with angle at P equal to 30°, side PR = 8.4 cm and side QR = 11.5 cm; not drawn accurately]\n\nHere is triangle PQR.\nAngle RPQ = 30°\nPR = 8.4 cm\nQR = 11.5 cm\n\nWork out the value of sin PQR\nGive your answer in the form m/n where m and n are integers.\n\n(Total for Question 22 is 4 marks)",
+    "figures": [],
+    "answer": "42/115",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for sin 30 = 0.5",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for use of the sine rule with values substituted, eg 8.4/sin PQR = 11.5/sin 30 oe",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for (sin PQR =) 8.4 × sin 30/11.5 oe or for a complete process to find sin PQR, eg 8.4 × 0.5/11.5",
+      "accept": [
+       "Answer of 4.2/11.5 or 8.4/23 gets 3 marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 42/115 oe",
+      "accept": [
+       "Answer must be in the form m/n where m and n are integers"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Side PR is opposite angle Q; side QR is opposite the 30° angle",
+     "8.4/sin PQR = 11.5/sin 30",
+     "sin PQR = 8.4 × 0.5/11.5 = 42/115"
+    ],
+    "common_errors": [
+     "Not knowing that sin 30 = 0.5, or losing the final mark by leaving non-integers in the fraction (examiner report)",
+     "Not knowing that sin 30 = 0.5",
+     "Putting the side lengths the wrong way round in the sine rule",
+     "Leaving the answer as a fraction with decimals, eg 4.2/11.5"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q22_U01_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q22",
+     "code_result": "42/115",
+     "number_profile_match": true,
+     "blind_solve_answer": "42/115",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new lengths and labels",
+    "command_word": null,
+    "question_text": "[Diagram: triangle XYZ with angle at X equal to 30°, side XZ = 7.3 cm and side YZ = 9.4 cm; not drawn accurately]\n\nHere is triangle XYZ.\nAngle ZXY = 30°\nXZ = 7.3 cm\nYZ = 9.4 cm\n\nWork out the value of sin XYZ\nGive your answer in the form m/n where m and n are integers.\n\n(Total for Question 22 is 4 marks)",
+    "figures": [],
+    "answer": "73/188",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for sin 30 = 0.5",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for use of the sine rule with values substituted, eg 7.3/sin XYZ = 9.4/sin 30 oe",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for (sin XYZ =) 7.3 × sin 30/9.4 oe or for a complete process to find sin XYZ, eg 7.3 × 0.5/9.4",
+      "accept": [
+       "Answer of 3.65/9.4 or 7.3/18.8 gets 3 marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 73/188 oe",
+      "accept": [
+       "Answer must be in the form m/n where m and n are integers"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Side XZ is opposite angle Y; side YZ is opposite the 30° angle",
+     "7.3/sin XYZ = 9.4/sin 30",
+     "sin XYZ = 7.3 × 0.5/9.4 = 73/188"
+    ],
+    "common_errors": [
+     "Not knowing that sin 30 = 0.5, or losing the final mark by leaving non-integers in the fraction (examiner report)",
+     "Not knowing that sin 30 = 0.5",
+     "Putting the side lengths the wrong way round in the sine rule",
+     "Leaving the answer as a fraction with decimals, eg 3.65/9.4"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q22_U01_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q22",
+     "code_result": "73/188",
+     "number_profile_match": true,
+     "blind_solve_answer": "73/188",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new lengths and labels",
+    "command_word": null,
+    "question_text": "[Diagram: triangle DEF with angle at D equal to 30°, side DF = 5.9 cm and side EF = 12.3 cm; not drawn accurately]\n\nHere is triangle DEF.\nAngle FDE = 30°\nDF = 5.9 cm\nEF = 12.3 cm\n\nWork out the value of sin DEF\nGive your answer in the form m/n where m and n are integers.\n\n(Total for Question 22 is 4 marks)",
+    "figures": [],
+    "answer": "59/246",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "for sin 30 = 0.5",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for use of the sine rule with values substituted, eg 5.9/sin DEF = 12.3/sin 30 oe",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for (sin DEF =) 5.9 × sin 30/12.3 oe or for a complete process to find sin DEF, eg 5.9 × 0.5/12.3",
+      "accept": [
+       "Answer of 2.95/12.3 or 5.9/24.6 gets 3 marks"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 59/246 oe",
+      "accept": [
+       "Answer must be in the form m/n where m and n are integers"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Side DF is opposite angle E; side EF is opposite the 30° angle",
+     "5.9/sin DEF = 12.3/sin 30",
+     "sin DEF = 5.9 × 0.5/12.3 = 59/246"
+    ],
+    "common_errors": [
+     "Not knowing that sin 30 = 0.5, or losing the final mark by leaving non-integers in the fraction (examiner report)",
+     "Not knowing that sin 30 = 0.5",
+     "Putting the side lengths the wrong way round in the sine rule",
+     "Leaving the answer as a fraction with decimals, eg 2.95/12.3"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q22_U01_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q22",
+     "code_result": "59/246",
+     "number_profile_match": true,
+     "blind_solve_answer": "59/246",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A24",
+   "EDX_GCSE_MATH_N8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "sequences (geometric with surds, next term)",
+  "method_summary": "Common ratio, multiply.",
+  "original_answer": "4000",
+  "number_profile": {
+   "answer": "integer (rational term after surd terms)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new surd",
+    "command_word": null,
+    "question_text": "Here are the first five terms of a geometric sequence.\n\n√3   6   12√3   72   144√3\n\n(a) Work out the next term of the sequence.\n\n(2)",
+    "figures": [],
+    "answer": "864",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to identify the common ratio, eg 6 ÷ √3 (= 2√3) or 144√3 ÷ 72 oe, or for a process to find the next term of the sequence, eg 72 × (72 ÷ 6)",
+      "accept": [
+       "May use any 2 consecutive terms"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Common ratio = 6 ÷ √3 = 2√3",
+     "Next term = 144√3 × 2√3",
+     "= 864"
+    ],
+    "common_errors": [
+     "Multiplying the last term by 2 instead of the common ratio, eg 400√5 × 2√5 evaluated as 8000 (examiner report)",
+     "Multiplying the last term by 2 instead of 2√3",
+     "Mistakes with √3 × √3",
+     "Using the difference between terms"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q23a",
+     "code_result": "864",
+     "number_profile_match": true,
+     "blind_solve_answer": "864",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new surd",
+    "command_word": null,
+    "question_text": "Here are the first five terms of a geometric sequence.\n\n√2   6   18√2   108   324√2\n\n(a) Work out the next term of the sequence.\n\n(2)",
+    "figures": [],
+    "answer": "1944",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to identify the common ratio, eg 6 ÷ √2 (= 3√2) or 324√2 ÷ 108 oe, or for a process to find the next term of the sequence, eg 108 × (108 ÷ 6)",
+      "accept": [
+       "May use any 2 consecutive terms"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Common ratio = 6 ÷ √2 = 3√2",
+     "Next term = 324√2 × 3√2",
+     "= 1944"
+    ],
+    "common_errors": [
+     "Multiplying the last term by 2 instead of the common ratio, eg 400√5 × 2√5 evaluated as 8000 (examiner report)",
+     "Multiplying the last term by 3 instead of 3√2",
+     "Mistakes with √2 × √2",
+     "Using the difference between terms"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q23a",
+     "code_result": "1944",
+     "number_profile_match": true,
+     "blind_solve_answer": "1944",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new surd",
+    "command_word": null,
+    "question_text": "Here are the first five terms of a geometric sequence.\n\n√6   12   24√6   288   576√6\n\n(a) Work out the next term of the sequence.\n\n(2)",
+    "figures": [],
+    "answer": "6912",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to identify the common ratio, eg 12 ÷ √6 (= 2√6) or 576√6 ÷ 288 oe, or for a process to find the next term of the sequence, eg 288 × (288 ÷ 12)",
+      "accept": [
+       "May use any 2 consecutive terms"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Common ratio = 12 ÷ √6 = 2√6",
+     "Next term = 576√6 × 2√6",
+     "= 6912"
+    ],
+    "common_errors": [
+     "Multiplying the last term by 2 instead of the common ratio, eg 400√5 × 2√5 evaluated as 8000 (examiner report)",
+     "Multiplying the last term by 2 instead of 2√6",
+     "Mistakes with √6 × √6",
+     "Using the difference between terms"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q23a",
+     "code_result": "6912",
+     "number_profile_match": true,
+     "blind_solve_answer": "6912",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_A24",
+   "EDX_GCSE_MATH_N8"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "sequences (geometric, first term from two terms)",
+  "method_summary": "r² from terms two apart, back to first term.",
+  "original_answer": "5",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new terms",
+    "command_word": null,
+    "question_text": "The 4th term of a geometric sequence is (7√3)/9\nThe 6th term of this sequence is (7√3)/27\n\nGiven that the terms of this sequence are all positive,\n\n(b) work out the first term of this sequence.\nYou must show all your working.\n\n(3)",
+    "figures": [],
+    "answer": "7",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to find the ratio of the 4th and 6th terms, eg (7√3)/27 ÷ (7√3)/9 (= 1/3) or (7√3)/9 ÷ (7√3)/27 (= 3)",
+      "accept": [
+       "or for finding that the 2nd term is (7√3)/3"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for complete process to find 1st term, eg (7√3)/9 ÷ (1/3) ÷ (√3/3), or (7√3)/9 ÷ [(1/3) × (√3/3)]",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "Award 0 marks for a correct answer with no supportive working"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r² = 6th term ÷ 4th term = 1/3",
+     "r = √(1/3) = √3/3 (terms are positive)",
+     "4th term = a × r³, so a = (7√3)/9 ÷ r³ = 7"
+    ],
+    "common_errors": [
+     "Using the ratio of the 4th and 6th terms as r instead of r²",
+     "Taking r = −√3/3 even though the terms are positive",
+     "Errors with surds when dividing"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q23b",
+     "code_result": "7",
+     "number_profile_match": true,
+     "blind_solve_answer": "7",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": null,
+    "question_text": "The 4th term of a geometric sequence is (3√5)/25\nThe 6th term of this sequence is (3√5)/125\n\nGiven that the terms of this sequence are all positive,\n\n(b) work out the first term of this sequence.\nYou must show all your working.\n\n(3)",
+    "figures": [],
+    "answer": "3",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to find the ratio of the 4th and 6th terms, eg (3√5)/125 ÷ (3√5)/25 (= 1/5) or (3√5)/25 ÷ (3√5)/125 (= 5)",
+      "accept": [
+       "or for finding that the 2nd term is (3√5)/5"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for complete process to find 1st term, eg (3√5)/25 ÷ (1/5) ÷ (√5/5), or (3√5)/25 ÷ [(1/5) × (√5/5)]",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "Award 0 marks for a correct answer with no supportive working"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r² = 6th term ÷ 4th term = 1/5",
+     "r = √(1/5) = √5/5 (terms are positive)",
+     "4th term = a × r³, so a = (3√5)/25 ÷ r³ = 3"
+    ],
+    "common_errors": [
+     "Using the ratio of the 4th and 6th terms as r instead of r²",
+     "Taking r = −√5/5 even though the terms are positive",
+     "Errors with surds when dividing"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q23b",
+     "code_result": "3",
+     "number_profile_match": true,
+     "blind_solve_answer": "3",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new terms",
+    "command_word": null,
+    "question_text": "The 4th term of a geometric sequence is (3√2)/2\nThe 6th term of this sequence is (3√2)/4\n\nGiven that the terms of this sequence are all positive,\n\n(b) work out the first term of this sequence.\nYou must show all your working.\n\n(3)",
+    "figures": [],
+    "answer": "6",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to find the ratio of the 4th and 6th terms, eg (3√2)/4 ÷ (3√2)/2 (= 1/2) or (3√2)/2 ÷ (3√2)/4 (= 2)",
+      "accept": [
+       "or for finding that the 2nd term is 3√2"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for complete process to find 1st term, eg (3√2)/2 ÷ (1/2) ÷ (√2/2), or (3√2)/2 ÷ [(1/2) × (√2/2)]",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": [
+       "Award 0 marks for a correct answer with no supportive working"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r² = 6th term ÷ 4th term = 1/2",
+     "r = √(1/2) = √2/2 (terms are positive)",
+     "4th term = a × r³, so a = (3√2)/2 ÷ r³ = 6"
+    ],
+    "common_errors": [
+     "Using the ratio of the 4th and 6th terms as r instead of r²",
+     "Taking r = −√2/2 even though the terms are positive",
+     "Errors with surds when dividing"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q23_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q23b",
+     "code_result": "6",
+     "number_profile_match": true,
+     "blind_solve_answer": "6",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U01",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G17",
+   "EDX_GCSE_MATH_A5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mensuration (equal volumes, ratio of r to h)",
+  "method_summary": "Equate volumes, cancel, ratio.",
+  "original_answer": "1 : 4",
+  "number_profile": {
+   "answer": "ratio of integers in simplest form"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new solids",
+    "command_word": null,
+    "question_text": "[Diagram: a hemisphere of radius r and a cone with base radius r and vertical height h]\n\nHere are a solid hemisphere and a solid cone.\n\nVolume of hemisphere = (2/3)πr³      Volume of cone = (1/3)πr²h\n\nAll measurements are in cm.\nThe volume of the hemisphere is equal to the volume of the cone.\n\n(a) Find r : h\nGive your answer in its simplest form.\n\n(2)",
+    "figures": [],
+    "answer": "1 : 2",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to equate the two volumes, (2/3)πr³ = (1/3)πr²h",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Equate: (2/3)πr³ = (1/3)πr²h",
+     "Divide both sides by πr² and rearrange to find h in terms of r",
+     "h = 2r, so r : h = 1 : 2"
+    ],
+    "common_errors": [
+     "Giving the ratio r : h the wrong way round, eg 4 : 1 (examiner report)",
+     "Giving the ratio the wrong way round, h : r = 2 : 1",
+     "Not cancelling πr² correctly",
+     "Using the wrong fraction of πr³ for the solid"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q24a",
+     "code_result": "1 : 2",
+     "number_profile_match": true,
+     "blind_solve_answer": "1 : 2",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new solids",
+    "command_word": null,
+    "question_text": "[Diagram: a sphere of radius r and a cylinder with base radius r and height h]\n\nHere are a solid sphere and a solid cylinder.\n\nVolume of sphere = (4/3)πr³      Volume of cylinder = πr²h\n\nAll measurements are in cm.\nThe volume of the sphere is equal to the volume of the cylinder.\n\n(a) Find r : h\nGive your answer in its simplest form.\n\n(2)",
+    "figures": [],
+    "answer": "3 : 4",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to equate the two volumes, (4/3)πr³ = πr²h",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Equate: (4/3)πr³ = πr²h",
+     "Divide both sides by πr² and rearrange to find h in terms of r",
+     "h = (4/3)r, so r : h = 3 : 4"
+    ],
+    "common_errors": [
+     "Giving the ratio r : h the wrong way round, eg 4 : 1 (examiner report)",
+     "Giving the ratio the wrong way round, h : r = 4 : 3",
+     "Not cancelling πr² correctly",
+     "Using the wrong fraction of πr³ for the solid"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q24a",
+     "code_result": "3 : 4",
+     "number_profile_match": true,
+     "blind_solve_answer": "3 : 4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new solids",
+    "command_word": null,
+    "question_text": "[Diagram: a sphere of radius r and a cone with base radius r and vertical height h]\n\nHere are a solid sphere and a solid cone.\n\nVolume of sphere = (4/3)πr³      Volume of cone = (1/3)πr²h\n\nAll measurements are in cm.\nThe volume of the cone is 2 times the volume of the sphere.\n\n(a) Find r : h\nGive your answer in its simplest form.\n\n(2)",
+    "figures": [],
+    "answer": "1 : 8",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to equate the two volumes, (1/3)πr²h = 2 × (4/3)πr³",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "cao",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Equate: (1/3)πr²h = 2 × (4/3)πr³",
+     "Divide both sides by πr² and rearrange to find h in terms of r",
+     "h = 8r, so r : h = 1 : 8"
+    ],
+    "common_errors": [
+     "Giving the ratio r : h the wrong way round, eg 4 : 1 (examiner report)",
+     "Giving the ratio the wrong way round, h : r = 8 : 1",
+     "Not cancelling πr² correctly",
+     "Using the wrong fraction of πr³ for the solid"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q24a",
+     "code_result": "1 : 8",
+     "number_profile_match": true,
+     "blind_solve_answer": "1 : 8",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U02",
+  "subject_id": "EDX_GCSE_MATH_1MA1",
+  "board": "Edexcel",
+  "level": "GCSE",
+  "tier": "Higher",
+  "calculator": false,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_GCSE_MATH_G17",
+   "EDX_GCSE_MATH_A5"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "mensuration (equal surface areas, Pythagoras, surd ratio)",
+  "method_summary": "Equate areas, l = kr, Pythagoras.",
+  "original_answer": "1 : √8",
+  "number_profile": {
+   "answer": "1 : √n"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new solids and areas",
+    "command_word": null,
+    "question_text": "[Diagram: a hemisphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid hemisphere and a solid cone.\n\nTotal surface area of hemisphere = 3πr²      Curved area of cone = πrl\n\nAll measurements are in cm.\nThe total surface area of the hemisphere is equal to the total surface area of the cone.\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
+    "figures": [],
+    "answer": "1 : √3",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to equate surface areas, eg 3πr² = πr² + πrl",
+      "accept": [
+       "Can be implied by 2r = l"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to substitute l = √(h² + r²) into their equation, eg 2r = √(h² + r²) or 4r² = h² + r²",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to isolate term in r² after substituting for l, eg 3r² = h²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1 : √3",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Equate: 3πr² = πr² + πrl, so l = 2r",
+     "l² = h² + r² so 4r² = h² + r²",
+     "h² = 3r², so h = √3 r",
+     "r : h = 1 : √3"
+    ],
+    "common_errors": [
+     "Forgetting the area of the base of the cone",
+     "Not using Pythagoras to link l and h",
+     "Giving h : r = √3 : 1"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U02_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q24b",
+     "code_result": "1 : √3",
+     "number_profile_match": true,
+     "blind_solve_answer": "1 : √8",
+     "blind_solve_match": false,
+     "blind_mark_score": "2/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new solids and areas",
+    "command_word": null,
+    "question_text": "[Diagram: a sphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid sphere and a solid cone.\n\nSurface area of sphere = 4πr²      Curved area of cone = πrl\n\nAll measurements are in cm.\nThe surface area of the sphere is equal to the curved surface area of the cone.\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
+    "figures": [],
+    "answer": "1 : √15",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to equate surface areas, eg 4πr² = πrl",
+      "accept": [
+       "Can be implied by 4r = l"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to substitute l = √(h² + r²) into their equation, eg 4r = √(h² + r²) or 16r² = h² + r²",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to isolate term in r² after substituting for l, eg 15r² = h²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1 : √15",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "Equate: 4πr² = πrl, so l = 4r",
+     "l² = h² + r² so 16r² = h² + r²",
+     "h² = 15r², so h = √15 r",
+     "r : h = 1 : √15"
+    ],
+    "common_errors": [
+     "Including the area of the base when only the curved area is used",
+     "Not using Pythagoras to link l and h",
+     "Giving h : r = √15 : 1"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U02_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q24b",
+     "code_result": "1 : √15",
+     "number_profile_match": true,
+     "blind_solve_answer": "1 : √15",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   },
+   {
+    "variation": "new solids and areas",
+    "command_word": null,
+    "question_text": "[Diagram: a sphere of radius r and a cone with base radius r, slant height l and vertical height h]\n\nHere are a solid sphere and a solid cone.\n\nSurface area of sphere = 4πr²      Curved area of cone = πrl\n\nAll measurements are in cm.\nThe total surface area of the cone is 3/2 times the surface area of the sphere.\n\n(b) Find r : h\nGive your answer in the form 1 : √n where n is an integer.\n\n(4)",
+    "figures": [],
+    "answer": "1 : √24",
+    "mark_scheme": [
+     {
+      "mark": "P1",
+      "criterion": "for process to equate surface areas, eg πr² + πrl = (3/2) × 4πr²",
+      "accept": [
+       "Can be implied by 5r = l"
+      ]
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to substitute l = √(h² + r²) into their equation, eg 5r = √(h² + r²) or 25r² = h² + r²",
+      "accept": []
+     },
+     {
+      "mark": "P1",
+      "criterion": "for process to isolate term in r² after substituting for l, eg 24r² = h²",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "for 1 : √24",
+      "accept": [
+       "oe, eg 1 : 2√6"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Equate: πr² + πrl = (3/2) × 4πr², so l = 5r",
+     "l² = h² + r² so 25r² = h² + r²",
+     "h² = 24r², so h = √24 r",
+     "r : h = 1 : √24"
+    ],
+    "common_errors": [
+     "Forgetting the area of the base of the cone",
+     "Not using Pythagoras to link l and h",
+     "Giving h : r = √24 : 1"
+    ],
+    "shadow_id": "EDX_1MA1_2022_NOVEMBER_1H_Q24_U02_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_1ma1_2022_november_1h.py::q24b",
+     "code_result": "1 : √24",
+     "number_profile_match": true,
+     "blind_solve_answer": "1 : √24",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": "CHANGED after blind check: needs a new blind solve"
+    }
+   }
+  ]
+ }
+]
