@@ -40,6 +40,27 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('IT prompts include both response headings for the corresponding comparison', () => {
+  for (const [key, page, end] of [
+    ['2018_JANUARY_U1_Q02_P06', 6, .45], ['2018_JANUARY_U1_Q02_P09', 8, .44],
+    ['2019_JUNE_U1_Q02_P08', 11, .37], ['2020_JANUARY_U1_Q01_P05', 4, .41],
+    ['2021_JANUARY_U1_Q01_P06', 5, .4], ['2022_JUNE_U1_Q01_P04', 3, .55],
+    ['2023_JUNE_U1_Q02_P06', 6, .42], ['2024_JUNE_U1_Q02_P10', 9, .37],
+    ['2024_JUNE_U1_Q03_P14', 15, .4],
+  ]) assert.ok(covers(part('btecit', 'BTEC_IT_' + key).question_regions, page, end - .02, end), key);
+});
+
+test('Sport anatomy labels are written answers and Figure 1 stays with all four bones', () => {
+  const [a, b] = paper('btecsport', 'BTEC_SPORT_2023_JANUARY_U1');
+  assert.ok(covers(a.provenance.question_regions, 2, .13, .82));
+  assert.equal(a.multiple_choice, false);
+  assert.match(b.preview_text, /^\(b\) State/);
+  assert.ok(b.provenance.question_regions[0].bbox[1] >= .82);
+  for (const q of paper('btecsport', 'BTEC_SPORT_2019_JANUARY_U1')) {
+    if (!q.historical_only && ['6', '9'].includes(q.question_number)) assert.equal(q.multiple_choice, false);
+  }
+});
+
 test('Business retains the forecast, graph and accounts that students must complete', () => {
   for (const [key, page, top, bottom] of [
     ['2017_JUNE_U3_Q09_P11', 10, .19, .84],
