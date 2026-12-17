@@ -21,7 +21,7 @@ from tools.boards.common.packs import ROOT, write_pack
 from tools.boards.ocr.science import render
 
 HERE = Path(__file__).resolve().parent
-BOOKS = {'H408': 'ocrclassciv', 'H472': 'ocrenglit', 'H505': 'ocrhistory'}
+BOOKS = {'H408': 'ocrclassciv', 'H472': 'ocrenglit', 'H505': 'ocrhistory', 'H573': 'ocrrs'}
 
 
 @lru_cache(None)
