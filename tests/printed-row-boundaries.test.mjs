@@ -1562,3 +1562,46 @@ test('Mechanics guidance follows its part and publisher contact pages stay out o
   assert.ok(!m.scheme_regions.some(a => a.page === 28));
   assert.ok(!part('fmaths', 'EDX_9FM0_2019_JUNE_P3A_Q08_U01').scheme_regions.some(a => a.page === 25));
 });
+
+test('OCR Chemistry answers retain the whole printed structure, with Q1(b) on its own page', () => {
+  const r = id => part('chem', 'OCR_H432_' + id).scheme_regions;
+  const peaks = r('2025_JUNE_03_Q01_b');
+  const skeletal = r('2025_JUNE_03_Q02_a_i');
+  assert.deepEqual(peaks.map(x => x.page), [11]);
+  assert.ok(covers(peaks, 11, .139, .64));
+  assert.deepEqual(skeletal.map(x => x.page), [12]);
+  assert.ok(covers(skeletal, 12, .14, .51));
+  assert.ok(covers(r('2025_JUNE_02_Q19_a_i'), 22, .15, .245));
+  assert.ok(covers(r('2022_JUNE_02_Q16_b_iii'), 14, .16, .86));
+  for (const part of ['i', 'ii', 'iii', 'iv']) {
+    assert.ok(covers(r('2017_JUNE_03_Q05_a_' + part), 19, .19, .217));
+  }
+  assert.deepEqual(r('2017_JUNE_03_Q04_c_ii').map(x => x.page), [18]);
+  assert.equal(r('2019_JUNE_03_Q06_b').at(-1).page, 22);
+});
+
+test('OCR Computer Science uses row edges around vertically centred labels and nested tables', () => {
+  const r = (year, id) => part('cs', 'OCR_H446_' + year + '_02_Q' + id).scheme_regions;
+  assert.ok(covers(r('2021_NOVEMBER', '02_b'), 13, .11, .69));
+  assert.ok(covers(r('2022_JUNE', '04_a_i'), 19, .11, .31));
+  assert.ok(covers(r('2022_JUNE', '05_c_i'), 20, .20, .65));
+  assert.ok(r('2022_JUNE', '05_b').at(-1).bbox[3] < .20);
+  assert.ok(covers(r('2022_JUNE', '07_b'), 22, .11, .49));
+  for (const [key, page, top, end] of [['03_a', 9, .25, .71], ['04_b', 12, .31, .49],
+    ['06_c', 14, .29, .58], ['07_b_iii', 16, .11, .54]]) {
+    assert.ok(covers(r('2024_JUNE', key), page, top, end), key);
+  }
+  assert.ok(covers(part('cs', 'OCR_H046_2025_JUNE_02_Q03_W').scheme_regions, 10, .09, .65));
+});
+
+test('OCR Food and D&T marking tables include pictures below the last line of type', () => {
+  for (const [id, page, lower] of [['2023_JUNE_01_Q02_P07', 12, .666], ['2022_JUNE_01_Q02_P04', 14, .76],
+    ['2022_JUNE_01_Q03_P02', 16, .887], ['2024_JUNE_01_Q02_P01', 11, .85]]) {
+    const rows = part('ocrgcsedt', 'OCR_J310_' + id).scheme_regions;
+    assert.equal(rows.at(-1).page, page);
+    assert.ok(rows.at(-1).bbox[3] >= lower, id);
+  }
+  const food = id => part('ocrgcsefood', 'OCR_J309_' + id).scheme_regions;
+  assert.ok(covers(food('2022_JUNE_01_Q01_P01'), 9, .166, .897));
+  for (const n of [2, 3, 4]) assert.deepEqual(food('2021_NOVEMBER_01_Q10_P0' + n).map(r => r.page), [21]);
+});

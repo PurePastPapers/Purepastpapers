@@ -596,7 +596,7 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         written_review.complete_paper(pk, questions, assets, qp, slug, render if write else None)
         if write:
             written_review.reuse_unchanged_images(ROOT / 'data', slug, pid, questions, assets)
-    if code in ('J198', 'J199'):
+    if code in ('J198', 'J199', 'J309', 'J310'):
         from tools.boards.common import table_rows
         table_rows.apply(code.lower(), pid, questions, assets if write else {}, qp, ms)
     return {'paper': pk, 'questions': questions, 'assets': assets}, 'ok'
