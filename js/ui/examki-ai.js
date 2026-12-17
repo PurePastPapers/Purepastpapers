@@ -10,12 +10,31 @@ const failureMessage = {
   busy: 'A marking request is already running. Try again in a moment.',
 };
 
+const catalogueLifetime = 60_000;
+
+// The catalogue only describes availability. The score endpoint independently
+// checks the current account and coverage for every submitted answer.
+export function createExamkiAiCatalogue(owner) {
+  let cached;
+  let expiresAt = 0;
+  let pending;
+  return function getCatalogue() {
+    if (cached && performance.now() < expiresAt) return Promise.resolve(cached);
+    pending ??= requestAiMarkingCatalogue({ owner }).then(result => {
+      cached = result;
+      expiresAt = performance.now() + catalogueLifetime;
+      return result;
+    }).finally(() => { pending = null; });
+    return pending;
+  };
+}
+
 async function hashAnswer(answer) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(answer));
   return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function bindExamkiAi(element, { parts, draft, ink, owner, active }) {
+export function bindExamkiAi(element, { parts, draft, ink, owner, active, getCatalogue }) {
   const partById = new Map(parts.map(part => [part.question_id, part]));
   const states = new Map(parts.map(part => [part.question_id, {}]));
   let catalogue;
@@ -73,7 +92,7 @@ export function bindExamkiAi(element, { parts, draft, ink, owner, active }) {
     availability = 'loading';
     for (const id of partById.keys()) refresh(id);
     try {
-      catalogue = await requestAiMarkingCatalogue({ owner });
+      catalogue = await getCatalogue();
       availability = 'ready';
     } catch {
       availability = 'failed';
