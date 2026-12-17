@@ -773,7 +773,8 @@
       "scheme_question_number": "5(a)(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_02R/Q05_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_02R/Q05_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_02R/Q05_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JANUARY_02R/Q05_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -809,7 +810,7 @@
             "page": 10,
             "bbox": [
               0.041997,
-              0.138918,
+              0.135757,
               0.958003,
               0.228283
             ]
@@ -870,7 +871,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.135757
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.135757
+            ]
+          }
+        ],
+        "part_display_review": "Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "ede12411c58f71e6557f5c41cecbaa396f83a0260c6ab0314be6e568a1ce2fcd"
       },
       "part_label": "(a) + (b)"
     },
@@ -976,8 +1005,16 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The line k is perpendicular to l and passes through the point A.",
         "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.135757
+            ]
+          },
           {
             "page": 10,
             "bbox": [
@@ -998,8 +1035,7 @@
           }
         ],
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1030,7 +1066,39 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.135757
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.041997,
+              0.138918,
+              0.958003,
+              0.179607
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.041997,
+              0.229143,
+              0.958003,
+              0.254087
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part.",
+        "part_display_review_source": "ede12411c58f71e6557f5c41cecbaa396f83a0260c6ab0314be6e568a1ce2fcd"
       },
       "part_label": "(c)"
     },
@@ -1136,8 +1204,16 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "Line k intersects the x-axis at the point C.",
         "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.135757
+            ]
+          },
           {
             "page": 10,
             "bbox": [
@@ -1145,6 +1221,15 @@
               0.138918,
               0.958003,
               0.179607
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.04,
+              0.228,
+              0.96,
+              0.254
             ]
           },
           {
@@ -1158,8 +1243,7 @@
           }
         ],
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -1190,7 +1274,48 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.135757
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.041997,
+              0.138918,
+              0.958003,
+              0.179607
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.04,
+              0.228,
+              0.96,
+              0.254
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.041997,
+              0.300359,
+              0.958003,
+              0.327679
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part.",
+        "part_display_review_source": "ede12411c58f71e6557f5c41cecbaa396f83a0260c6ab0314be6e568a1ce2fcd"
       },
       "part_label": "(d)"
     },

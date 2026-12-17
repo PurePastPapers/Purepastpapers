@@ -391,3 +391,31 @@ test('A second printed grid stands alone without the previous transformation or 
   assert.ok(v.context_regions[0].bbox[3] > .558);
   assert.equal(v.context_regions[0].bbox[3],v.source_regions[0].bbox[1]);
 });
+
+const internationalFurther = (paper,ref) => load('packs/edxigfpm/EDX_4PM1_' + paper + '.json')
+  .questions.find(q => q.question_id.endsWith('_' + ref));
+
+test('International Further Maths gives every applicable task the original diagram, vector data or equation', () => {
+  for (const [paper,question,parts,page,bottom] of [
+    ['2019_JUNE_01R','07',[1,2],16,.12],
+    ['2022_JUNE_01','10',[1,2,3],30,.45],
+    ['2023_JUNE_01R','03',[1,2],6,.37],
+    ['2023_JUNE_02','10',[1,2,3,4,5],30,.13],
+    ['2025_NOVEMBER_02','11',[1,2],28,.57],
+  ]) {
+    for (const i of parts) {
+      const q = internationalFurther(paper,'Q' + question + '_U0' + i);
+      assert.ok(q.context.stem_image_url,q.question_id);
+      assert.ok(q.provenance.context_regions.some(r => r.page === page && r.bbox[1] < .065 && r.bbox[3] > bottom),q.question_id);
+    }
+  }
+});
+
+test('An asymptote and intercept sketch needs both independent results and the axes where supplied', () => {
+  for (const [paper,number] of [['2023_JUNE_02','10'],['2023_JUNE_02R','09']]) {
+    const [a,b,c] = [1,2,3].map(i => internationalFurther(paper,'Q' + number + '_U0' + i));
+    assert.deepEqual(c.depends_on_question_ids,[a.question_id,b.question_id]);
+    assert.ok(!b.depends_on_question_ids?.includes(a.question_id));
+    if (number === '09') assert.ok(c.provenance.source_regions.some(r => r.page === 25 && r.bbox[3] >= .7));
+  }
+});

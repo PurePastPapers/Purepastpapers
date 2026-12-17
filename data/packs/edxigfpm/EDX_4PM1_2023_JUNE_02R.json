@@ -3232,7 +3232,8 @@
       "scheme_question_number": "9",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_full.webp",
-        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_stem.webp\" alt=\"Shared source stem for question 9\" />"
+        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_stem.webp\" alt=\"Shared source stem for question 9\" />",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3277,7 +3278,7 @@
             "page": 24,
             "bbox": [
               0.038345,
-              0.1549495149585513,
+              0.146,
               0.961655,
               0.22309235763418625
             ]
@@ -3298,8 +3299,34 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "scheme_only",
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-        "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38"
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },
@@ -3347,7 +3374,8 @@
       "scheme_question_number": "9",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_full.webp",
-        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U02_context.webp\" alt=\"Shared source stem for question 9\" />"
+        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U02_context.webp\" alt=\"Shared source stem for question 9\" />",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3414,8 +3442,34 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "scheme_only",
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-        "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38"
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. This standalone part needs the same original diagram or equation.",
+        "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ]
       },
       "part_label": "(b)(i)–(ii)"
     },
@@ -3462,7 +3516,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U03_context.webp\" alt=\"Shared source stem for question 9\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3566,11 +3621,40 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them.",
+        "part_display_review": "Include the original facing grid or axes with the instruction to draw on them. Retain the earlier calculated result needed here, with its own mark limit. This standalone part needs the same original diagram or equation.",
         "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ]
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JUNE_02R_Q09_U01",
+        "EDX_4PM1_2023_JUNE_02R_Q09_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2023_JUNE_02R_Q09_U04",
@@ -3615,7 +3699,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U04_context.webp\" alt=\"Shared source stem for question 9\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3709,7 +3794,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ],
+        "part_display_review": "This standalone part needs the same original diagram or equation.",
+        "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38"
       },
       "part_label": "(d)"
     },
@@ -3758,7 +3871,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U05_context.webp\" alt=\"Shared source stem for question 9\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_02R/Q09_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3863,9 +3977,34 @@
           }
         ],
         "part_scheme_check": "reference_matched",
-        "part_display_review": "The facing axes belong to the sketch. End this later calculation at its own tariff.",
+        "part_display_review": "The facing axes belong to the sketch. End this later calculation at its own tariff. This standalone part needs the same original diagram or equation.",
         "part_display_review_source": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38",
-        "question_region_box": "CropBox"
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.146
+            ]
+          }
+        ]
       },
       "part_label": "(e)"
     },

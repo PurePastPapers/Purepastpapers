@@ -474,7 +474,8 @@
       "scheme_scope": "full_question",
       "scheme_question_number": "3",
       "context": {
-        "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q03_full.webp"
+        "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q03_full.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q03_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -510,7 +511,7 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.382403,
+              0.378338,
               0.958003,
               0.500243
             ]
@@ -533,8 +534,34 @@
         "context_basis": "grouped_dependency",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "part_display_review": "The published label must cover all the printed Roman numerals within this allocation.",
-        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
+        "part_display_review": "The published label must cover all the printed Roman numerals within this allocation. Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.378338
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.378338
+            ]
+          }
+        ]
       },
       "part_label": "(a) + (b)(i)–(ii)"
     },
@@ -637,8 +664,16 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The bisector of angle ABC meets AC at the point M",
         "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.378338
+            ]
+          },
           {
             "page": 6,
             "bbox": [
@@ -650,7 +685,7 @@
           }
         ],
         "context_reasons": [
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -690,7 +725,30 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.378338
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.041997,
+              0.501103,
+              0.958003,
+              0.52492
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
       "part_label": "(c)"
     },
@@ -3217,7 +3275,8 @@
       "scheme_question_number": "10",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_full.webp",
-        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_stem.webp\" alt=\"Shared source stem for question 10\" />"
+        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_stem.webp\" alt=\"Shared source stem for question 10\" />",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3244,7 +3303,7 @@
             "page": 30,
             "bbox": [
               0.041997,
-              0.45572750343126983,
+              0.454748,
               0.958003,
               0.5308398548740659
             ]
@@ -3266,8 +3325,34 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "scheme_only",
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.454748
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.454748
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },
@@ -3314,7 +3399,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_U02_context.webp\" alt=\"Shared source stem for question 10\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3381,7 +3467,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.454748
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.454748
+            ]
+          }
+        ],
+        "part_display_review": "This standalone part needs the same original diagram or equation.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
       "part_label": "(b)"
     },
@@ -3428,7 +3542,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_U03_context.webp\" alt=\"Shared source stem for question 10\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2023_JUNE_01R/Q10_U03_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3495,9 +3610,58 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.454748
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.52,
+              0.96,
+              0.553
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.454748
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.52,
+              0.96,
+              0.553
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "8e098d1eaac48bd89fe6c882682ee6567c1d853f69f822b0b30512f3457971fd"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2023_JUNE_01R_Q10_U02"
+      ]
     }
   ],
   "build_signature": "389ba9f92539013b823653ee35eb696aaea29bd075cec0e81308c033fae61c8e"

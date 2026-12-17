@@ -592,7 +592,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_stem.webp\" alt=\"Shared source stem for question 4\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -619,7 +620,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.3311763598429485,
+              0.330119,
               0.958003,
               0.4039038377364251
             ]
@@ -641,8 +642,34 @@
         "qualification_code": "4PM1",
         "part_display": "scheme_only",
         "part_scheme_check": "joint_tariff_whole_question",
-        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award.",
-        "part_display_review_source": "fd2b9fca6b04320251083ba64af003abbc9deebb9c86897c654531ed1943712e"
+        "part_display_review": "The roman numerals share one printed mark allocation. Both the task and its label cover the full award. Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "fd2b9fca6b04320251083ba64af003abbc9deebb9c86897c654531ed1943712e",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.330119
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.330119
+            ]
+          }
+        ]
       },
       "part_label": "(a)(i)–(ii)"
     },
@@ -689,7 +716,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_full.webp",
         "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_U02_context.webp\" alt=\"Shared source stem for question 4\" />",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JUNE_01R/Q04_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -765,7 +793,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.330119
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.330119
+            ]
+          }
+        ],
+        "part_display_review": "This standalone part needs the same original diagram or equation.",
+        "part_display_review_source": "fd2b9fca6b04320251083ba64af003abbc9deebb9c86897c654531ed1943712e"
       },
       "part_label": "(b)"
     },

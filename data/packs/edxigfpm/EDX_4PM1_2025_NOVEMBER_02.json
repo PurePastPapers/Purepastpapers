@@ -3761,7 +3761,8 @@
       "scheme_question_number": "11(a)(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_02/Q11_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_02/Q11_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_02/Q11_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_02/Q11_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3815,7 +3816,7 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.581678,
+              0.583086,
               0.958003,
               0.694514
             ]
@@ -3884,7 +3885,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.583086
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.583086
+            ]
+          }
+        ],
+        "part_display_review": "Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "26aa78e77ce4dad46740d377c814a101b7e319ea35a47defdbb75e47c42f62b4"
       },
       "part_label": "(a) + (b)"
     },
@@ -4005,8 +4034,16 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The midpoint of AE is P and the midpoint of BE is Q",
         "context_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.583086
+            ]
+          },
           {
             "page": 28,
             "bbox": [
@@ -4027,8 +4064,7 @@
           }
         ],
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -4059,7 +4095,39 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.583086
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.041997,
+              0.581678,
+              0.958003,
+              0.629204
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.041997,
+              0.695374,
+              0.958003,
+              0.720318
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part.",
+        "part_display_review_source": "26aa78e77ce4dad46740d377c814a101b7e319ea35a47defdbb75e47c42f62b4"
       },
       "part_label": "(c)"
     }

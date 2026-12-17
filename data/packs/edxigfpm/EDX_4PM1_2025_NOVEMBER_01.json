@@ -2906,7 +2906,8 @@
       "scheme_question_number": "10(a)(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q10_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q10_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q10_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q10_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2942,7 +2943,7 @@
             "page": 30,
             "bbox": [
               0.041997,
-              0.12697,
+              0.127596,
               0.958003,
               0.248646
             ]
@@ -3002,7 +3003,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_reasons": [
+          "Printed setup for this part"
+        ],
+        "context_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          }
+        ],
+        "part_display_review": "Include the printed diagram, givens or method instruction preceding the first scored line. Start the scored task immediately below its printed setup.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd"
       },
       "part_label": "(a) + (b)"
     },
@@ -3106,8 +3135,16 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "50,(cid:31)5 (cid:30) (cid:29) The point C with coordinates lies on L 2 Given that L passes through A 2",
         "context_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          },
           {
             "page": 30,
             "bbox": [
@@ -3128,8 +3165,7 @@
           }
         ],
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3160,7 +3196,39 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.041997,
+              0.12697,
+              0.958003,
+              0.171488
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.041997,
+              0.242292,
+              0.958003,
+              0.303594
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd"
       },
       "part_label": "(c)(i)",
       "lead_in_overlap": {
@@ -3272,8 +3340,16 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "50,(cid:31)5 (cid:30) (cid:29) The point C with coordinates lies on L 2 Given that L passes through A 2",
         "context_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          },
           {
             "page": 30,
             "bbox": [
@@ -3294,9 +3370,7 @@
           }
         ],
         "context_reasons": [
-          "builds on the previous answer",
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3327,7 +3401,39 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.041997,
+              0.12697,
+              0.958003,
+              0.171488
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.041997,
+              0.242292,
+              0.958003,
+              0.347447
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd"
       },
       "part_label": "(c)(ii)",
       "depends_on_question_ids": [
@@ -3437,39 +3543,46 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "(cid:31) (cid:30) The point D has coordinates m,n 15 10 −3 The length of CD is and the gradient of BD is",
         "context_regions": [
           {
             "page": 30,
             "bbox": [
-              0.041997,
-              0.12697,
-              0.958003,
-              0.171488
+              0.042,
+              0.053,
+              0.958,
+              0.127596
             ]
           },
           {
             "page": 30,
             "bbox": [
-              0.041997,
-              0.306466,
-              0.958003,
-              0.347157
+              0.04,
+              0.126,
+              0.96,
+              0.171
             ]
           },
           {
             "page": 30,
             "bbox": [
-              0.041997,
-              0.390215,
-              0.958003,
-              0.450291
+              0.04,
+              0.24,
+              0.96,
+              0.295
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.39,
+              0.96,
+              0.449
             ]
           }
         ],
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3509,7 +3622,48 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.126,
+              0.96,
+              0.171
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.24,
+              0.96,
+              0.295
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.39,
+              0.96,
+              0.449
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd"
       },
       "part_label": "(d)",
       "lead_in_overlap": {
@@ -3517,7 +3671,10 @@
         "stems": [
           "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q10_U04_context.webp"
         ]
-      }
+      },
+      "depends_on_question_ids": [
+        "EDX_4PM1_2025_NOVEMBER_01_Q10_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2025_NOVEMBER_01_Q10_U05",
@@ -3625,24 +3782,42 @@
           {
             "page": 30,
             "bbox": [
-              0.041997,
-              0.12697,
-              0.958003,
-              0.171488
+              0.042,
+              0.053,
+              0.958,
+              0.127596
             ]
           },
           {
             "page": 30,
             "bbox": [
-              0.041997,
-              0.306466,
-              0.958003,
-              0.347157
+              0.04,
+              0.126,
+              0.96,
+              0.171
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.24,
+              0.96,
+              0.295
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.39,
+              0.96,
+              0.449
             ]
           }
         ],
         "context_reasons": [
-          "earlier \"show that\" result"
+          "Printed setup for this part"
         ],
         "part_scheme_regions": [
           {
@@ -3682,9 +3857,53 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "question_region_box": "CropBox",
+        "context_regions_refined": [
+          {
+            "page": 30,
+            "bbox": [
+              0.042,
+              0.053,
+              0.958,
+              0.127596
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.126,
+              0.96,
+              0.171
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.24,
+              0.96,
+              0.295
+            ]
+          },
+          {
+            "page": 30,
+            "bbox": [
+              0.04,
+              0.39,
+              0.96,
+              0.449
+            ]
+          }
+        ],
+        "part_display_review": "Give the original geometry or function alongside the local conditions for this part. Retain the earlier calculated result needed here, with its own mark limit.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd"
       },
-      "part_label": "(e)"
+      "part_label": "(e)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2025_NOVEMBER_01_Q10_U04"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2025_NOVEMBER_01_Q11_U01",
