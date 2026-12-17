@@ -329,3 +329,21 @@ test('written responses can use pinned printed figures while missing or graphica
     }
   }
 });
+
+test('reviewed response diagrams and units retain their approved question and exact marking evidence', async () => {
+  for (const [pid, part] of [
+    ['AQA_8462_2022_JUNE_2F', '04_1'],
+    ['AQA_8462_2023_JUNE_2H', '08_2'],
+    ['AQA_8464_2021_NOVEMBER_C2F', '02_4'],
+    ['AQA_8464_2022_JUNE_C2H', '02_3'],
+  ]) {
+    const { questions } = await read(packPath(pid));
+    const q = questions.find(row => row.question_id === pid + '_Q' + part);
+    const official = resolvePackQuestion(q, questions, bankFor(pid), false);
+    assert.equal(official?.maxMarks, q.marks, q.question_id);
+    const bundle = await read(bundlePath(pid));
+    assert.ok(await loadOfficialImages(official, async () => Response.json(bundle)), q.question_id);
+    bundle.assets['Q' + part + '.webp'] = bundle.assets['Q' + part + '_scheme.webp'];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+  }
+});

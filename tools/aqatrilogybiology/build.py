@@ -9,6 +9,7 @@ import re
 import fitz
 
 from tools.boards.aqa import science_layout as science
+from tools.boards.aqa import response_areas
 from tools.boards.aqa.science_render import render
 from tools.boards.common.packs import ROOT, write_json, write_pack
 
@@ -192,6 +193,7 @@ def build_form(component, manifest, review, points, cache):
                                   "scheme_tariff_basis": row.get("tariff_basis", "printed_award_column")}})
             scope, heading = ("part", label) if label in report_anchors else (("whole_question", parent) if parent in report_anchors else ("paper", None))
             metadata["reportAnchor"] = {"scope": scope, "heading": heading, "pages": sorted(report_anchors.get(heading, []))}
+        response_areas.apply(pid, questions, assets, qp)
     available = sum(q["marks"] for q in questions)
     paper = {**common, "paper_type": "real_past_paper", "paper_code": component, "official_paper_code": reference,
              "title": f"June 2025 · Trilogy Biology Paper {component[1]} ({tier})", "total_marks": 70, "duration_minutes": 75,

@@ -18,6 +18,7 @@ import fitz
 from tools.boards.aqa import science_layout as layout
 from tools.boards.aqa import science_schemes as schemes
 from tools.boards.aqa.science_build import check_identity
+from tools.boards.aqa import response_areas
 from tools.boards.aqa.science_render import render
 from tools.boards.common.packs import ROOT, write_json, write_pack
 
@@ -333,6 +334,7 @@ def build_component(component, source, review, subject, leaves, cache):
                     "official_codes": refs, "part_scheme_check": "printed_label_and_tariff_reconciled",
                     "extraction_version": "aqa-8461-jun25-review-v1"},
             })
+        response_areas.apply(pid, records, assets, qdoc)
     available = sum(r["marks"] for r in records)
     paper.update(question_ids=[r["question_id"] for r in records], available_marks=available,
                  resources_only=not records, coverage_status="complete" if available == 100 else "partial")

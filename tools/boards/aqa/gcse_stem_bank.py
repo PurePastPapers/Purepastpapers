@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools.boards.aqa import science_layout as layout  # noqa: E402
 from tools.boards.aqa import science_schemes as schemes  # noqa: E402
+from tools.boards.aqa import response_areas
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 from tools.aqagcsebiojune25.build import extended_row  # noqa: E402
@@ -44,6 +45,16 @@ SUBJECTS = {
 _lines = layout.lines
 
 
+def label_baseline(spans):
+    first = fitz.Rect(spans[0]["bbox"])
+    # Some Synergy labels raise the second digit and dot by 2.002 pt.
+    # The final part digit sits on the same baseline as the leading zero.
+    final = fitz.Rect(spans[-1]["bbox"])
+    if spans[-1]["text"].strip().isdigit() and 2 < final.y0 - first.y0 < 2.01:
+        return fitz.Rect(first.x0, final.y0, first.x1, final.y1)
+    return first
+
+
 def split_label_lines(page, *, split_marking_labels=False, split_question_digits=False):
     """Some Synergy editions set "1 . 1" and the prompt in one text line (a 14pt point
     raises the line box). Emit the bold label pieces on the first digit's baseline."""
@@ -56,7 +67,7 @@ def split_label_lines(page, *, split_marking_labels=False, split_question_digits
             spans = [s for b in page.get_text("dict")["blocks"] for ln in b.get("lines", [])
                      for s in ln["spans"] if fitz.Rect(ln["bbox"]) == row.box and s["text"].strip()]
             if spans:
-                first = fitz.Rect(spans[0]["bbox"])
+                first = label_baseline(spans)
                 yield layout.Line(row.page, fitz.Rect(row.box.x0, first.y0, row.box.x1, first.y1), row.text,
                                   row.font, spans[0]["size"])
                 continue
@@ -69,8 +80,13 @@ def split_label_lines(page, *, split_marking_labels=False, split_question_digits
                 if "Bold" not in span["font"] and span["text"].strip():
                     break
                 bold.append(span)
+                # "Table 1" and "Figure 3" can also be bold on this line.
+                # Stop at the printed label, before the prompt can widen it
+                # beyond the number rail and absorb a second marked part.
+                if re.sub(r"\s+", "", "".join(s["text"] for s in bold)) == f"{match[1]}.{match[2]}":
+                    break
             if spans and bold and len(bold) < len(spans):
-                first = fitz.Rect(bold[0]["bbox"])
+                first = label_baseline(bold)
                 box = fitz.Rect(first.x0, first.y0, max(fitz.Rect(s["bbox"]).x1 for s in bold if s["text"].strip()), first.y1)
                 yield layout.Line(row.page, box, f"{match[1]} . {match[2]}", bold[0]["font"], bold[0]["size"])
                 rest = spans[len(bold):]
@@ -528,6 +544,7 @@ def build_paper(paper, files, sid, slug, leaves, subject):
                                "part_scheme_check": "printed_label_and_tariff_reconciled",
                                "extraction_version": VERSION},
             })
+        response_areas.apply(pid, records, assets, qdoc)
     total = paper.get("total_marks") or extracted["expected_marks"]
     available = sum(r["marks"] for r in records)
     coverage = {"paper": pid, "officialTotalMarks": total, "scoredMarks": available,

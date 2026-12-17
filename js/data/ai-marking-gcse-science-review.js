@@ -374,7 +374,7 @@ export default {
       "AQA_8462_2023_JUNE_2H_Q08_2": {
         "assets": {
           "CTX_db5904c87ddea718.webp": "419ea9c9a576eaccbe9036fde6ce79e0ded3c34ee7dc1ff6cecc063757332a9a",
-          "Q08_2.webp": "c8e6563723dd2908e56006a43fc06547612cded6e33b26ebe8046471cfe7ab4d",
+          "Q08_2.webp": "80fdf53917c5402413747e4d52e0775b907354b7159aacbff5a1838d65e73c2f",
           "Q08_2_scheme.webp": "9926bf21d7614f0ca88d9667785e6bb33aa3364803688273f188d28088706e10"
         },
         "label": "08.2",

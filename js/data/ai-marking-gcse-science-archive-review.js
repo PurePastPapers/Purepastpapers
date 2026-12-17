@@ -997,7 +997,7 @@ export default {
       "AQA_8462_2022_JUNE_2F_Q04_1": {
         "assets": {
           "CTX_b1aaa76f28bbe6dc.webp": "7791ac33747bf9bdfa14d173a8ed0eb0d0bd85fb8469da3baf3f59942fe630a2",
-          "Q04_1.webp": "5cad8175b7f3d87d885193b72f418a61ce4e81648ebb8a410c238f745350541c",
+          "Q04_1.webp": "c79f6640755c1007ab01e3c1e2062d10ea5630bad6ffee5b8c95ff4cc299ae01",
           "Q04_1_scheme.webp": "ae02f3d48cfeff86a8297e239ab6276d6c79ee99c6dd554c32051584201077d6"
         },
         "label": "04.1",
@@ -1844,7 +1844,7 @@ export default {
       "AQA_8464_2021_NOVEMBER_C2F_Q02_4": {
         "assets": {
           "CTX_17f97e08ca70de99.webp": "22cc9277ebe4ef3c47886b49058f417874a41e80473a4846b0e914578f2d278b",
-          "Q02_4.webp": "5e901981b19c0c8ad2b52655f0bbac2f512a8d6f1a09b51a166c277789d969e6",
+          "Q02_4.webp": "3fbb6201c16cc3a1e033e8361168f9adf5386e820509bdc3c682f357ab62322f",
           "Q02_4_scheme.webp": "564e5be1ed8e4d40fedc061e43972db7422f058bbc7309a33de5748aef4d435a"
         },
         "label": "02.4",
@@ -2752,7 +2752,7 @@ export default {
       },
       "AQA_8464_2022_JUNE_C2H_Q02_3": {
         "assets": {
-          "Q02_3.webp": "92280af32d03be63395fecb355a0c29e64468b59c3b3cbe698eff81f7dd69dac",
+          "Q02_3.webp": "d8ee1c87d58f9e148e31f26f3ca15e6f194a0af20e854d55b9ed3cf1a7da185e",
           "Q02_3_scheme.webp": "9427f4ca86baed3014bdc359ab5a4d5a6f2f160dcda107d4b15dde0a3c3523cc"
         },
         "label": "02.3",

@@ -640,6 +640,7 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
     units = archive.layout.extract(qpath)['units']
     archive.extend_regions(qdoc, units)
     archive.restore_reviewed_source_regions(pid, source_hashes[0], units)
+    archive.response_areas.extend_archive_prompts(pid, source_hashes[0], units)
     positions = label_positions(qdoc)
     schemes, _ = archive.schemes.extract(spath, units)
     by_label = {unit['label']: unit for unit in units}

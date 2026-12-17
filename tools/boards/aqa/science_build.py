@@ -16,6 +16,7 @@ import re
 import fitz
 
 from . import science_layout, science_schemes
+from tools.boards.aqa import response_areas
 from .science_render import render
 from .science_reports import credits_from_report, report_sections
 from .science_spec import spec_tree
@@ -236,6 +237,7 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                                            if automatic_credit else ''), 'mark_scheme_html':'',
                                        'question_image_url':crop(qdoc,unit['regions'],f'{name}.webp'),
                                        'mark_scheme_image_url':crop(mark_doc,mark_row['regions'],f'{name}_scheme.webp')}})
+        response_areas.apply(pid, records, assets, qdoc)
     return paper, records, assets
 
 
