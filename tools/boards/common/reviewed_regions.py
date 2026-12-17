@@ -91,6 +91,18 @@ def apply(review, pid, questions, assets, qp, ms, render):
                     raise ValueError(f'{uid}: invalid source region')
                 normalised.append({'page': area['page'], 'bbox': [left, top, right, bottom]})
             pv[region_key] = deepcopy(areas)
+            # The GCSE builder points all three question links at the first
+            # prompt page. A moved fragment can otherwise leave them behind.
+            if role == 'q' and pid.startswith('EDX_1') and '#page=' in pv.get('question_source_url', ''):
+                old = pv['question_source_url']
+                new = old.split('#')[0] + '#page=' + str(areas[0]['page'])
+                pv['question_source_url'] = new
+                context = q['context']
+                if context.get('full_question_pdf_url') == old:
+                    context['full_question_pdf_url'] = new
+                for link in context.get('official_resources', []):
+                    if link.get('kind') == 'question_pdf' and link.get('url') == old:
+                        link['url'] = new
             assets[url[len(prefix):]] = render(source, normalised)
 
 

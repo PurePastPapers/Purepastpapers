@@ -219,6 +219,11 @@ for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
         assert.equal(pv.question_source_sha256 || pv.question_paper_sha256, spec.qp, id);
         assert.equal(pv.scheme_source_sha256 || pv.mark_scheme_sha256, spec.ms, id);
         if (unit.q) assert.deepEqual(pv.source_regions || pv.question_regions, unit.q, id);
+        if (unit.q && /^EDX_1/.test(pid) && pv.question_source_url) {
+          assert.equal(new URL(pv.question_source_url).hash, '#page=' + unit.q[0].page, id);
+          assert.equal(q.context.full_question_pdf_url, pv.question_source_url, id);
+          assert.ok(q.context.official_resources.some(r => r.url === pv.question_source_url), id);
+        }
         if (unit.s) assert.deepEqual(pv.part_scheme_regions?.length ? pv.part_scheme_regions : pv.scheme_regions, unit.s, id);
       }
     }
