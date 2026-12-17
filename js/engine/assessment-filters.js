@@ -5,6 +5,7 @@ import { qualificationCode } from './paper-identity.js';
 import { questionOptions } from './set-texts.js';
 import { questionResourceUrl } from './question-resources.js';
 import { printedChoice } from './printed-choices.js';
+import { activities, sciencePractice, topics } from './aqa-science-practice-data.js';
 
 const distinct = list => [...new Set(list.filter(Boolean))];
 const languageTasks = new Set(['1EN0', 'C700QS', 'J351', '9EN0', 'H470', 'J282', '9FR0', '9GN0']);
@@ -17,6 +18,7 @@ const labelFor = {
   work: ['Text or set work', 'All works'], poem: ['Named poem', 'Any named poem'], route: ['Study option', 'All options'],
   task: ['Task or skill', 'Any task'],
   calculator: ['Calculator', 'Either setting'], science: ['Science', 'All sciences'],
+  scienceTopic: ['Science topic', 'All topics'], practical: ['Required practical', 'All practicals'],
   family: ['Paper or component', 'All papers'], section: ['Section', 'All sections'], format: ['Question type', 'All types'],
   eligibility: ['Resit texts', 'Include all texts'],
 };
@@ -185,7 +187,16 @@ function assessmentRow(q, p, details, index, subject, code, resits) {
   }
   if (q.multiple_choice === true || q.question_type === 'multiple_choice' || printedChoice(q)) row.format.push('choice');
   if (q.extended_response === true || q.question_type === 'extended_response') row.format.push('extended');
-  if (lineage.some(a => a.some(n => practical.test(n.title)))) row.format.push('practical');
+  const edition = sciencePractice[q.paper_id];
+  if (Array.isArray(edition) && edition[0] === q.provenance?.scheme_source_sha256
+      && q.question_id.startsWith(q.paper_id + '_') && activities[code]) {
+    const record = edition[1][q.question_id.slice(q.paper_id.length + 1)];
+    if (record && record[0] === q.marks) {
+      row.practical = record[1].map(String);
+      row.scienceTopic = record[2];
+    }
+  }
+  if (row.practical?.length || lineage.some(a => a.some(n => practical.test(n.title)))) row.format.push('practical');
   if (q.context?.official_resources?.some(playback)) row.format.push('audio');
   if (q.context?.official_resources?.some(r => ['recording_download', 'audio_archive'].includes(r.kind) && questionResourceUrl(r))) {
     row.format.push('archive');
@@ -211,6 +222,8 @@ export function createAssessmentFilters(questions, papers, index, subject = ques
     assessmentRow(q, papers.get(q.paper_id), info.get(q.paper_id) || {}, index, subject, code, resits)]));
   function label(key, value) {
     if (key === 'family') return names.get(value);
+    if (key === 'scienceTopic') return topics[value] + ' · ' + value;
+    if (key === 'practical') return value + ' · ' + activities[code][Number(value) - 1];
     if (code === '8365' && key === 'calculator') return value === 'no' ? 'Paper 1 · Non-calculator' : 'Paper 2 · Calculator';
     return captions[key]?.[value] || value;
   }
@@ -260,10 +273,13 @@ export function createAssessmentFilters(questions, papers, index, subject = ques
 
   function compile(values, input) {
     // A bare P1 can be a spec code. Recognise the shorthand only in a pair.
-    let paper, number;
-    const search = input.replace(/\b(?:paper|component|unit|p)\s*0*(\d+)\s*[,·-]?\s*(?:question|q)\s*0*(\d+)\b/i,
+    let paper, number, activity;
+    const query = activities[code] ? input.replace(/\b(?:rpa?|(?:required\s+)?practical(?:\s+activity)?)\s*0*(\d+)\b/i,
+      (_, n) => { activity = n; return ' '; }) : input;
+    const search = query.replace(/\b(?:paper|component|unit|p)\s*0*(\d+)\s*[,·-]?\s*(?:question|q)\s*0*(\d+)\b/i,
       (_, p, n) => { paper = p; number = Number(n); return ' '; });
-    const matches = q => fits(rows.get(q.question_id), values) && (!paper ||
+    const matches = q => fits(rows.get(q.question_id), values)
+      && (!activity || rows.get(q.question_id)?.practical?.includes(activity)) && (!paper ||
       (info.get(q.paper_id)?.number === paper && parseInt(q.question_number, 10) === number));
     return { search, matches, text };
   }

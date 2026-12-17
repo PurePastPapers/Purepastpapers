@@ -163,3 +163,50 @@ test('printed choices can sit beside one-mark written responses in the same ques
     assert.deepEqual(ids(matches),ids(list.slice(2)));
   }
 });
+
+test('AQA practical searches use the numbering of the chosen science course', () => {
+  for (const [code, total, label, id] of [
+    ['8461', 10, 'Microscopy', 'AQA_8461_2020_NOVEMBER_1F_Q01_5'],
+    ['8462', 8, 'Making a soluble salt', 'AQA_8462_2025_JUNE_1F_Q07_2'],
+    ['8463', 10, 'Specific heat capacity', 'AQA_8463_2025_JUNE_1F_Q09_1'],
+    ['8464', 21, 'Microscopy', 'AQA_8464_2020_NOVEMBER_B1F_Q06_5'],
+    ['8465', 21, 'Density', 'AQA_8465_2021_NOVEMBER_1F_Q09_8'],
+  ]) {
+    const {qs, study, options} = fixture(code);
+    const choices = options('practical');
+    assert.equal(choices.length, total, code);
+    assert.equal(choices.find(x => x.value === '1').label, '1 · ' + label);
+    const one = qs.find(q => q.question_id === id);
+    assert.ok(study.compile({practical:'1',format:'practical'}).matches(one), id);
+    assert.ok(!study.compile({practical:'4'}).matches(one), id);
+  }
+});
+
+test('Synergy separates topic areas within a paper while keeping crossover tags', () => {
+  const {qs, study, options} = fixture('8465');
+  assert.equal(options('scienceTopic').length, 25);
+  const match = study.compile({scienceTopic:'4.7.1'});
+  assert.ok(match.matches(qs.find(q => q.question_id === 'AQA_8465_2024_JUNE_4H_Q04_3')));
+  assert.ok(!match.matches(qs.find(q => q.question_id === 'AQA_8465_2021_NOVEMBER_1F_Q09_8')));
+  const all = options('scienceTopic').map(o => study.compile({scienceTopic: o.value}));
+  assert.ok(qs.every(q => all.some(filter => filter.matches(q))));
+  const a = qs.find(q => q.question_id === 'AQA_8465_2024_JUNE_4H_Q04_3');
+  for (const changed of [{...a, marks: 2}, {...a, provenance: {...a.provenance, scheme_source_sha256: '0'.repeat(64)}}]) {
+    const rows = createStudyFilters(qs.map(q => q === a ? changed : q));
+    assert.ok(!rows.compile({scienceTopic:'4.7.1'}).matches(changed));
+  }
+});
+
+test('a practical number matches exactly and combines with the tier', () => {
+  const {qs, study, check} = fixture('8464');
+  const selected = study.compile({practical:'1'});
+  const ten = study.compile({practical:'10'});
+  const multiple = study.compile({practical:'3'});
+  const fourth = study.compile({practical:'4'});
+  const part = qs.find(q => q.question_id === 'AQA_8464_2022_JUNE_B1H_Q03_3');
+  assert.ok(multiple.matches(part) && fourth.matches(part));
+  assert.ok(qs.some(q => ten.matches(q) && !selected.matches(q)));
+  for (const search of ['RPA1', 'RP 01', 'required practical 1']) {
+    check({search,tiers:['Foundation']}, (q,p) => selected.matches(q) && p.tier === 'Foundation');
+  }
+});
