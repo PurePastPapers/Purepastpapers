@@ -653,3 +653,18 @@ test('Eduqas reading tasks show the full printed line range above the boxed ques
   const first = paper('eduqasgcseenglang','EDUQAS_C700QS_2020_AUTUMN_U20')[0];
   assert.ok(first.provenance.source_regions[0].bbox[3] < .276);
 });
+
+test('Statistics follow-ups use the previous work once and keep both mark caps', () => {
+  for (const [year,first,next,pg,score] of [
+    ['2021_NOVEMBER_1F','8(a)','8(b)',9,1], ['2023_JUNE_1H','18(b)(i)','18(b)(ii)',25,2],
+  ]) {
+    const qs = paper('aqagcsestats','AQA_8382_' + year);
+    const a = qs.find(q => q.part_label === first);
+    const b = qs.find(q => q.part_label === next);
+    assert.deepEqual(b.depends_on_question_ids,[a.question_id]);
+    assert.equal(b.marks,score);
+    assert.deepEqual(b.provenance.question_regions.map(r => r.page), [pg]);
+    assert.ok(covers(b.provenance.question_regions,pg,.0785,.13));
+    assert.ok(a.provenance.question_regions.some(r => r.page === pg-1 && r.bbox[3] > .68));
+  }
+});

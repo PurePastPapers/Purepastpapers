@@ -157,11 +157,13 @@ SETUP = {
 PROMPTS = {
     '2020_NOVEMBER_1H': {'16(g)': (27, 61, 412), '16(h)': (27, 428, 474)},
     '2020_NOVEMBER_2F': {'8(b)(ii)': (9, 62, 100)},
+    # The linked predecessor already includes the work space and complete table.
+    '2021_NOVEMBER_1F': {'8(b)': (9, 61, 116)},
     '2021_NOVEMBER_2H': {'10(f)(i)': (14, 61, 252), '10(f)(ii)': (14, 416, 460)},
     '2022_JUNE_1H': {'9(a)': (10, 61, 515), '12(c)': (15, 60, 105)},
     '2022_JUNE_2F': {'6(e)': (7, 438, 618), '11(b)': (13, 411, 765)},
     '2023_JUNE_1F': {'10(b)': (23, 73, 462)},
-    '2023_JUNE_1H': {'18(d)': (27, 61, 536)},
+    '2023_JUNE_1H': {'18(b)(ii)': (25, 61, 115), '18(d)': (27, 61, 536)},
     '2025_JUNE_1H': {'5(c)': (7, 292, 746)},
     'SAMPLE_1F': {
         # The choice rows sit below the mark allocation in this specimen.
