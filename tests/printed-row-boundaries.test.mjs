@@ -762,3 +762,31 @@ test('OCR diagrams extend past the last word without swallowing the next part or
   const gradient = find('ocrgcsemaths','OCR_J560_2022_NOVEMBER_03_Q16_U02');
   assert.deepEqual(gradient.depends_on_question_ids,['OCR_J560_2022_NOVEMBER_03_Q16_U01']);
 });
+
+test('OCR supplies the graph or measurements to each independent reader and links student-drawn lines', () => {
+  const physical = 'OCR_J383_2022_JUNE_03_Q01_U0';
+  assert.ok(covers(part('ocrgcsegeoga', physical + 4).source_regions, 2, 530, 758));
+  const coast = 'OCR_J384_2025_JUNE_01';
+  const questions = paper('ocrgcsegeogb', coast);
+  assert.deepEqual(questions.find(q => q.scheme_question_number === '3(c)(ii)').depends_on_question_ids, [coast + '_Q03_U04']);
+  assert.ok(covers(part('ocrgcsegeoga', 'OCR_J383_2023_JUNE_03_Q04_U03').context_regions, 10, 217, 474));
+  const climate = paper('ocrgcsegeogb', 'OCR_J384_2024_JUNE_01');
+  for (const q of climate.filter(q => ['1(a)(ii)', '1(a)(iii)'].includes(q.scheme_question_number))) {
+    assert.ok(covers(q.provenance.context_regions, 2, 161, 539));
+    assert.equal(q.depends_on_question_ids?.length || 0, 0);
+  }
+});
+
+test('OCR short commands, fractions, translation vectors and answer boxes survive part boundaries', () => {
+  const get = id => part('ocrgcsemaths', 'OCR_J560_' + id);
+  const first = paper('ocrgcsemaths', 'OCR_J560_2017_JUNE_02').filter(q => q.scheme_question_number.startsWith('2(a)'));
+  assert.equal(first.length, 2);
+  for (const q of first) assert.ok(q.provenance.context_regions.length);
+  assert.ok(covers(get('2019_JUNE_02_Q03_U02').source_regions, 3, 148, 181));
+  const second = get('2019_NOVEMBER_02_Q03_U02');
+  assert.equal(second.context_regions.length, 1);
+  assert.ok(covers(second.source_regions, 3, 156, 196));
+  assert.ok(covers(get('2022_NOVEMBER_01_Q11_U03').source_regions, 8, 612, 677));
+  assert.ok(covers(get('2024_JUNE_02_Q20_U01').source_regions, 12, 300, 340));
+  assert.ok(covers(part('ocrgcseecon', 'OCR_J205_2024_JUNE_01_Q21_U04').source_regions, 13, 63, 77));
+});
