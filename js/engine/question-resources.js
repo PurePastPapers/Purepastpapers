@@ -36,6 +36,11 @@ export function questionSchemePdfLinks(question) {
   const decision = award && officialResourceUrl(award.url);
   const links = decision ? [{url: decision, label: `Official full-credit decision (PDF page ${award.page})`}] : [];
   const source = officialResourceUrl(question.provenance?.scheme_source_url);
+  if (!decision && question.response_type === 'automatic_credit'
+      && question.provenance?.scheme_document_kind === 'examiner_report') {
+    const page = source?.match?.(/#page=([1-9]\d*)$/)?.[1];
+    if (page) links.push({url: source, label: `Official full-credit decision in the examiner report (PDF page ${page})`});
+  }
   const { grid, indicative, end } = question.scheme_pdf_pages || {};
   if (!source || ![grid, indicative, end].every(Number.isInteger) || grid < 1 || indicative < 1
     || indicative > end || (grid > indicative && grid <= end)) return links;

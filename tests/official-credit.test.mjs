@@ -63,3 +63,14 @@ test('the cord graph keeps its erratum and supplied table value without charging
   assert.deepEqual(retiredLinkedMembers('LINKED_'+prefix+'i',byId),
     ['i','ii','iii','iv_1','iv_2'].map(k => prefix+k));
 });
+
+test('a report used in place of a scheme is labelled with the actual decision page', () => {
+  const { questions } = read('data/packs/aqachem/AQA_7405_2017_JUNE_01.json');
+  const task = questions.find(q => q.part_label === '10.3');
+  assert.equal(task.response_type, 'automatic_credit');
+  assert.equal(task.provenance.scheme_document_kind, 'examiner_report');
+  assert.deepEqual(questionSchemePdfLinks(task), [{
+    url: task.provenance.scheme_source_url, label: 'Official full-credit decision in the examiner report (PDF page 6)',
+  }]);
+  assert.deepEqual(questionSchemePdfLinks({...task, response_type: 'written'}), []);
+});

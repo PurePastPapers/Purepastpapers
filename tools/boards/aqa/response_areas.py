@@ -25,6 +25,7 @@ from pathlib import Path
 import fitz
 
 from tools.boards.aqa.science_render import render
+from tools.boards.common import reviewed_regions
 from tools.boards.common.packs import ROOT, write_json
 
 REVIEW = json.loads(Path(__file__).with_name('response-areas.json').read_bytes())
@@ -52,6 +53,10 @@ def load_crops():
 
 
 CROPS = load_crops()
+SCHEME_CROPS = {
+    pid: {**item, 'units': {key: unit for key, unit in item['units'].items() if 's' in unit}}
+    for pid, item in CROPS.items() if any('s' in unit for unit in item['units'].values())
+}
 
 
 def extend(uid, update, original):
@@ -135,7 +140,7 @@ def extend_archive_prompts(pid, digest, units):
             unit['context_regions'] = reviewed_context(pid + '_' + key, update, unit['context_regions'])
 
 
-def apply(pid, questions, assets, doc):
+def apply(pid, questions, assets, doc, scheme=None):
     review = REVIEW.get(pid)
     if not review:
         return
@@ -175,6 +180,10 @@ def apply(pid, questions, assets, doc):
                 q['context']['stem_image_url'] = prefix + name
             else:
                 q['context'].pop('stem_image_url', None)
+    if pid in SCHEME_CROPS:
+        if scheme is None:
+            raise ValueError(f'{pid}: supply the original mark scheme')
+        reviewed_regions.apply(SCHEME_CROPS, pid, questions, assets, doc, scheme, render)
 
 
 def replay(sources, write=False, papers=None):
@@ -192,7 +201,14 @@ def replay(sources, write=False, papers=None):
             raise ValueError(f'{pid}: wrong paper')
         assets = {}
         with fitz.open(source) as doc:
-            apply(pid, pack['questions'], assets, doc)
+            if pid in SCHEME_CROPS:
+                ms = sources / (review['ms'] + '.pdf')
+                if sha256(ms.read_bytes()).hexdigest() != review['ms']:
+                    raise ValueError(f'{pid}: wrong mark scheme')
+                with fitz.open(ms) as scheme:
+                    apply(pid, pack['questions'], assets, doc, scheme)
+            else:
+                apply(pid, pack['questions'], assets, doc)
         stored = json.loads(atlas.read_bytes())
         new = deepcopy(stored['assets'])
         for name, data in assets.items():

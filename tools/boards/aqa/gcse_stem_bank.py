@@ -565,7 +565,7 @@ def build_paper(paper, files, sid, slug, leaves, subject):
                                "part_scheme_check": "printed_label_and_tariff_reconciled",
                                "extraction_version": VERSION},
             })
-        response_areas.apply(pid, records, assets, qdoc)
+        response_areas.apply(pid, records, assets, qdoc, sdoc)
         if reviewed:
             extra, images = gcse_recovery.build(paper, slug, leaves, qdoc, sdoc)
             records = gcse_recovery.merge(paper.copy(), records, extra)

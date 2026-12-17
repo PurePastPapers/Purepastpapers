@@ -42,7 +42,7 @@ test('science crop reviews preserve both source pins, task marks and correspondi
       assert.equal(q.provenance.question_source_sha256, paper.qp, id);
       assert.equal(q.provenance.scheme_source_sha256, paper.ms, id);
       for (const [role, field, url] of [['q','source_regions',q.content.question_image_url],
-        ['c','context_regions',q.context.stem_image_url]]) {
+        ['c','context_regions',q.context.stem_image_url], ['s','scheme_regions',q.content.mark_scheme_image_url]]) {
         if (!entry[role]) continue;
         assert.deepEqual(q.provenance[field], entry[role], id);
         if (!entry[role].length) {
@@ -55,4 +55,20 @@ test('science crop reviews preserve both source pins, task marks and correspondi
       }
     }
   }
+});
+
+test('the November 2020 equation scheme stops before the calculation on the following page', () => {
+  for (const [paper, first, next, page] of [['2F', 'Q08_6', 'Q08_7', 16], ['2H', 'Q01_6', 'Q01_7', 8]]) {
+    const id = 'AQA_8463_2020_NOVEMBER_' + paper;
+    const equation = get('aqagcsephysics', id, first);
+    assert.equal(equation.marks, 1);
+    assert.deepEqual([...new Set(equation.provenance.scheme_regions.map(row => row.page))], [page]);
+    assert.equal(get('aqagcsephysics', id, next).provenance.scheme_regions[0].page, page + 1);
+  }
+});
+
+test('the next Biology question uses its own table without the previous withdrawal notice', () => {
+  const qs = pack('aqagcsebio', 'AQA_8461_2018_JUNE_1H').questions.filter(q => q.question_number === '07' || Number(q.question_number) === 7);
+  assert.equal(qs.length, 5);
+  for (const q of qs) assert.deepEqual(q.provenance.context_regions.map(r => r.page), ['07.3', '07.5'].includes(q.part_label) ? [24, 26] : [24]);
 });
