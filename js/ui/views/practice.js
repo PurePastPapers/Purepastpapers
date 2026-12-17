@@ -1993,10 +1993,16 @@ export async function mount(element, context) {
         <summary class="fpop__btn"><span class="fpop__label">${label}</span><span class="fpop__value ${['Any', 'All', 'Year, paper'].includes(value) ? '' : 'is-set'}">${value}</span>${icon('chevronDown', { size: 14 })}</summary>
         <div class="fpop__panel ${wide ? 'fpop__panel--wide' : ''}">${body}</div>
       </details>`;
+    const searchControls = html`
+        <label class="fbar__search searchbox">${icon('search', { size: 16 })}<input class="input input--sm" type="search" placeholder="${study.isEnglish ? 'Try P1 Q2 or language analysis' : study.isFilm ? 'Try a film pair or essay term' : 'Search text, P1 Q2 or spec code'}" value="${state.search}" data-search aria-label="Search text or spec code" /></label>
+        <button type="button" class="linkbtn small fbar__reset" data-reset-filters>Reset</button>`;
     return html`<div class="card question-filters fbar" aria-labelledby="question-filters-title">
       <i class="tape tape--c" aria-hidden="true"></i>
       <h2 class="sr-only" id="question-filters-title">Filter questions</h2>
-      ${studyControls(mainFields)}
+      ${mainFields.length ? html`<div class="fbar__quick">
+        ${studyControls(mainFields)}
+        ${searchControls}
+      </div>` : ''}
       <div class="fbar__row">
         ${coveredSwitch(false)}
         ${pop('topics', 'Topics', topicsValue, topicsControl(true), true)}
@@ -2018,8 +2024,7 @@ export async function mount(element, context) {
           <option value="" disabled ${state.shuffled ? 'selected' : ''}>Sort</option>
           ${Object.entries(SORTS).map(([id, label]) => html`<option value="${id}" ${!state.shuffled && state.sort === id ? 'selected' : ''}>${label}</option>`)}
         </select></label>
-        <label class="fbar__search searchbox">${icon('search', { size: 16 })}<input class="input input--sm" type="search" placeholder="${study.isEnglish ? 'Try P1 Q2 or language analysis' : study.isFilm ? 'Try a film pair or essay term' : 'Search text, P1 Q2 or spec code'}" value="${state.search}" data-search aria-label="Search text or spec code" /></label>
-        <button type="button" class="linkbtn small fbar__reset" data-reset-filters>Reset</button>
+        ${mainFields.length ? '' : searchControls}
       </div>
     </div>`;
   }

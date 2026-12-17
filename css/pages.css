@@ -328,7 +328,7 @@
   color: var(--ink);
 }
 .browser > aside > .card,
-.browser [data-controls] > .card {
+.browser [data-controls] > .card:where(:not(.fbar)) {
   padding: 24px 24px 26px;
 }
 .selectbar {

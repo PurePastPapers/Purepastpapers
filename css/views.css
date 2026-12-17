@@ -877,6 +877,11 @@
 .study-filters .select { width: 100%; min-height: 40px; text-overflow: ellipsis; }
 .study-filters .field__hint { flex-basis: 100%; }
 .fbar .study-filters { margin-bottom: 12px; }
+.fbar__quick { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-bottom: 10px; }
+.fbar__quick .study-filters { flex: 2 1 400px; margin: 0; }
+.fbar__quick .fbar__search { flex: 1 1 265px; }
+.fbar__quick .fbar__reset { min-height: 40px; }
+.fbar__quick:has(.field__hint) .study-filters { flex-basis: 100%; }
 .fbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .fpop { position: static; }
 .fpop__btn {
@@ -905,6 +910,7 @@
 .fbar .browser-paper-filters { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 @media (max-width: 720px) {
   .fbar { position: relative; top: auto; padding: 12px; }
+  .fbar__quick .fbar__search { flex-basis: 190px; }
   .fbar__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .fpop, .fbar__sort { min-width: 0; }
   .fpop__btn { min-width: 0; overflow: hidden; }
