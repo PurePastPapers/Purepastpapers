@@ -93,7 +93,7 @@
       "scheme_scope": "part",
       "scheme_question_number": "1(a)",
       "context": {
-        "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q01_stem.webp"
+        "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q01_P01_context.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -107,7 +107,16 @@
               0.060476,
               0.382871,
               0.920581,
-              0.407815
+              0.58
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.060476,
+              0.108,
+              0.920581,
+              0.908
             ]
           }
         ],
@@ -115,10 +124,10 @@
           {
             "page": 5,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.810858
+              0.044,
+              0.172983,
+              0.963,
+              0.802056
             ]
           }
         ],
@@ -126,8 +135,20 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.060476,
+              0.154813,
+              0.920581,
+              0.377486
+            ]
+          }
+        ]
+      },
+      "scheme_source_note": "This row covers 1(a) and (b). Mark only 1(a) out of 5."
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_2_Q01_P02",
@@ -156,7 +177,7 @@
         "EDUQAS_C490QS_EL_E8"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Close water valve Lock door Is water level correct? Is door closed? Is water at 50 °C? Switch off heater (b) Complete the ‘NO’ paths from the decision boxes.",
+      "preview_text": "(b) Complete the ‘NO’ paths from the decision boxes.\b Start NO YES Open water valve NO YES Switch on heater NO YES Continue to the rest",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -168,7 +189,7 @@
       "scheme_scope": "part",
       "scheme_question_number": "1(b)",
       "context": {
-        "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q01_stem.webp"
+        "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q01_P02_context.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -180,9 +201,18 @@
             "page": 4,
             "bbox": [
               0.060476,
-              0.411379,
+              0.589,
               0.920581,
               0.622286
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.060476,
+              0.108,
+              0.920581,
+              0.907
             ]
           }
         ],
@@ -190,19 +220,10 @@
           {
             "page": 5,
             "bbox": [
-              0.042759,
-              0.193818,
-              0.650893,
-              0.862864
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.172983,
+              0.963,
+              0.802056
             ]
           }
         ],
@@ -210,8 +231,20 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
-      }
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.060476,
+              0.154813,
+              0.920581,
+              0.377486
+            ]
+          }
+        ]
+      },
+      "scheme_source_note": "This row covers 1(a) and (b). Mark only 1(b) out of 3."
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_2_Q02_P03",
@@ -274,10 +307,10 @@
           {
             "page": 6,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.621951
+              0.044,
+              0.172983,
+              0.963,
+              0.613149
             ]
           }
         ],
@@ -350,10 +383,10 @@
           {
             "page": 6,
             "bbox": [
-              0.042759,
-              0.612719,
-              0.650893,
-              0.812269
+              0.044,
+              0.613149,
+              0.963,
+              0.803467
             ]
           }
         ],
@@ -425,19 +458,10 @@
           {
             "page": 6,
             "bbox": [
-              0.042759,
-              0.803074,
-              0.650893,
-              0.886548
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.803467,
+              0.963,
+              0.877746
             ]
           }
         ],
@@ -509,10 +533,10 @@
           {
             "page": 7,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.234798
+              0.044,
+              0.172983,
+              0.963,
+              0.225996
             ]
           }
         ],
@@ -584,19 +608,10 @@
           {
             "page": 7,
             "bbox": [
-              0.042759,
-              0.223697,
-              0.650893,
-              0.427031
-            ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.225996,
+              0.963,
+              0.36619
             ]
           }
         ],
@@ -668,10 +683,10 @@
           {
             "page": 8,
             "bbox": [
-              0.042759,
-              0.170583,
-              0.650893,
-              0.300813
+              0.044,
+              0.172983,
+              0.963,
+              0.292011
             ]
           }
         ],
@@ -743,10 +758,10 @@
           {
             "page": 8,
             "bbox": [
-              0.042759,
-              0.290116,
-              0.650893,
-              0.407445
+              0.044,
+              0.292011,
+              0.963,
+              0.398643
             ]
           }
         ],
@@ -819,19 +834,10 @@
           {
             "page": 8,
             "bbox": [
-              0.042759,
-              0.398246,
-              0.650893,
-              0.751092
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.398643,
+              0.963,
+              0.74229
             ]
           }
         ],
@@ -903,19 +909,10 @@
           {
             "page": 9,
             "bbox": [
-              0.042759,
-              0.170583,
-              0.650893,
-              0.499597
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.489518
+              0.044,
+              0.172983,
+              0.963,
+              0.438789
             ]
           }
         ],
@@ -977,7 +974,7 @@
               0.060476,
               0.112052,
               0.920581,
-              0.535388
+              0.888
             ]
           }
         ],
@@ -985,19 +982,10 @@
           {
             "page": 10,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.601492
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.172983,
+              0.963,
+              0.59269
             ]
           }
         ],
@@ -1059,7 +1047,7 @@
               0.060476,
               0.112052,
               0.920581,
-              0.194011
+              0.888
             ]
           }
         ],
@@ -1067,19 +1055,10 @@
           {
             "page": 11,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.692233
-            ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.172983,
+              0.963,
+              0.631392
             ]
           }
         ],
@@ -1152,10 +1131,10 @@
           {
             "page": 12,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.394443
+              0.044,
+              0.172983,
+              0.963,
+              0.385641
             ]
           }
         ],
@@ -1227,19 +1206,10 @@
           {
             "page": 12,
             "bbox": [
-              0.042759,
-              0.385245,
-              0.650893,
-              0.55382
-            ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.385641,
+              0.963,
+              0.545018
             ]
           }
         ],
@@ -1269,7 +1239,7 @@
       "series": "Summer",
       "component": "2",
       "question_number": "5",
-      "part_label": "5(b)(ii)",
+      "part_label": "5(b)(ii) · I",
       "marks": 1,
       "estimated_minutes": 1,
       "difficulty": "easy",
@@ -1287,7 +1257,7 @@
         "mark_scheme_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q05_P16_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "5(b)(ii)",
+      "scheme_question_number": "5(b)(ii) · I",
       "context": {
         "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q05_B_stem.webp"
       },
@@ -1305,25 +1275,25 @@
               0.920581,
               0.424478
             ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.060476,
+              0.465,
+              0.920581,
+              0.91
+            ]
           }
         ],
         "scheme_regions": [
           {
             "page": 13,
             "bbox": [
-              0.042759,
-              0.172589,
-              0.650893,
-              0.79826
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.172983,
+              0.963,
+              0.789458
             ]
           }
         ],
@@ -1332,7 +1302,8 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "scheme_source_note": "This row covers the separate tasks in 5(b)(ii). Mark only I out of 1."
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_2_Q05_P17",
@@ -1353,7 +1324,7 @@
       "series": "Summer",
       "component": "2",
       "question_number": "5",
-      "part_label": "5(b)(ii)",
+      "part_label": "5(b)(ii) · II",
       "marks": 6,
       "estimated_minutes": 7,
       "difficulty": "medium",
@@ -1371,9 +1342,9 @@
         "mark_scheme_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q05_P17_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "5(b)(ii)",
+      "scheme_question_number": "5(b)(ii) · II",
       "context": {
-        "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q05_B_stem.webp"
+        "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q05_P17_context.webp"
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -1395,19 +1366,10 @@
           {
             "page": 13,
             "bbox": [
-              0.042759,
-              0.172589,
-              0.650893,
-              0.79826
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.172983,
+              0.963,
+              0.789458
             ]
           }
         ],
@@ -1415,8 +1377,29 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.060476,
+              0.112052,
+              0.920581,
+              0.284317
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.060476,
+              0.370361,
+              0.920581,
+              0.424478
+            ]
+          }
+        ]
+      },
+      "scheme_source_note": "This row covers the separate tasks in 5(b)(ii). Mark only II out of 6."
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_2_Q05_P18",
@@ -1480,10 +1463,10 @@
           {
             "page": 14,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.234798
+              0.044,
+              0.172983,
+              0.963,
+              0.225996
             ]
           }
         ],
@@ -1556,10 +1539,10 @@
           {
             "page": 14,
             "bbox": [
-              0.042759,
-              0.225703,
-              0.650893,
-              0.287912
+              0.044,
+              0.225996,
+              0.963,
+              0.27911
             ]
           }
         ],
@@ -1623,7 +1606,7 @@
               0.060476,
               0.316354,
               0.920581,
-              0.692141
+              0.888
             ]
           }
         ],
@@ -1631,19 +1614,10 @@
           {
             "page": 14,
             "bbox": [
-              0.042759,
-              0.276711,
-              0.650893,
-              0.630216
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.042759,
-              0.124817,
-              0.650893,
-              0.181785
+              0.044,
+              0.27911,
+              0.963,
+              0.569408
             ]
           }
         ],
@@ -1715,10 +1689,10 @@
           {
             "page": 15,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.606027
+              0.044,
+              0.172983,
+              0.963,
+              0.597225
             ]
           }
         ],
@@ -1727,7 +1701,8 @@
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.71
-      }
+      },
+      "scheme_source_note": "The scheme labels 6(a), 6(b) and 6(c) as 6(a)(i), 6(a)(ii) and 6(b) respectively."
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_2_Q06_P22",
@@ -1788,21 +1763,12 @@
         ],
         "scheme_regions": [
           {
-            "page": 16,
+            "page": 15,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.582443
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.042759,
-              0.119306,
-              0.650893,
-              0.170093
+              0.044,
+              0.597225,
+              0.963,
+              0.881375
             ]
           }
         ],
@@ -1811,7 +1777,8 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "scheme_source_note": "The scheme labels 6(a), 6(b) and 6(c) as 6(a)(i), 6(a)(ii) and 6(b) respectively."
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_2_Q06_P23",
@@ -1848,10 +1815,10 @@
         "question_html": "",
         "question_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q06_P23.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q06_scheme.webp"
+        "mark_scheme_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q06_P23_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "6",
+      "scheme_scope": "part",
+      "scheme_question_number": "6(c)",
       "context": {
         "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_2/Q06_stem.webp"
       },
@@ -1867,7 +1834,7 @@
               0.060476,
               0.112713,
               0.920581,
-              0.151957
+              0.888
             ]
           }
         ],
@@ -1875,19 +1842,10 @@
           {
             "page": 16,
             "bbox": [
-              0.042759,
-              0.172552,
-              0.650893,
-              0.582443
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.042759,
-              0.119306,
-              0.650893,
-              0.170093
+              0.044,
+              0.172983,
+              0.963,
+              0.521635
             ]
           }
         ],
@@ -1896,7 +1854,8 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "scheme_source_note": "The scheme labels 6(a), 6(b) and 6(c) as 6(a)(i), 6(a)(ii) and 6(b) respectively."
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_2_Q07_P24",
@@ -1957,19 +1916,19 @@
           {
             "page": 17,
             "bbox": [
-              0.042759,
-              0.15831,
-              0.650893,
-              0.885742
+              0.044,
+              0.161291,
+              0.963,
+              0.87694
             ]
           },
           {
             "page": 18,
             "bbox": [
-              0.042759,
-              0.119306,
-              0.650893,
-              0.572364
+              0.044,
+              0.161291,
+              0.963,
+              0.471242
             ]
           }
         ],

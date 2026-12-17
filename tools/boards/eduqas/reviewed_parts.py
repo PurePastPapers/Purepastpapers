@@ -3,11 +3,18 @@ import json
 from pathlib import Path
 
 REVIEWS = Path(__file__).with_name("reviewed-parts.json")
+ELECTRONICS = Path(__file__).with_name("reviewed-electronics.json")
 
 
 def apply_reviewed_parts(paper, questions, qr, mr, asset, assets):
+    apply_boundaries(REVIEWS, paper, questions, qr, mr, asset, assets)
+    if paper["paper_id"].startswith(("EDUQAS_A490QS_", "EDUQAS_C490QS_")):
+        apply_boundaries(ELECTRONICS, paper, questions, qr, mr, asset, assets)
+
+
+def apply_boundaries(path, paper, questions, qr, mr, asset, assets):
     pid = paper["paper_id"]
-    review = json.loads(REVIEWS.read_text()).get(pid)
+    review = json.loads(path.read_bytes()).get(pid)
     if not review:
         return
     by_id = {q["question_id"]: q for q in questions}
@@ -31,6 +38,13 @@ def apply_reviewed_parts(paper, questions, qr, mr, asset, assets):
         if regions := correction.get("source"):
             v["source_regions"] = regions
             content["question_image_url"] = asset(f"{key}.webp", qr.crop(regions))
+        if regions := correction.get("context"):
+            previous = q["context"].get("stem_image_url")
+            v["context_regions"] = regions
+            q["context"]["stem_image_url"] = asset(f"{key}_context.webp", qr.crop(regions))
+            if previous and not any(other.get("context", {}).get("stem_image_url") == previous
+                                    for other in questions):
+                assets.pop(previous.rsplit("/", 1)[-1], None)
         if regions := correction.get("scheme"):
             if q.get("context", {}).get("official_scheme_required"):
                 raise ValueError(f"{unit}: keep the reviewed official grid link")
@@ -59,6 +73,16 @@ def apply_reviewed_parts(paper, questions, qr, mr, asset, assets):
         if right != left + 1:
             raise ValueError(f"{pid}: expected adjacent graph and explanation")
         questions[left:right + 1] = [first, second]
+    # An earlier answer is different from an unscored stem. Only link the
+    # reviewed work, in its corrected printed order and on the same question.
+    for key, correction in review["parts"].items():
+        if not (requires := correction.get("requires")):
+            continue
+        q = by_id[f"{pid}_{key}"]
+        if any(by_id[uid]["question_number"] != q["question_number"]
+               or questions.index(by_id[uid]) >= questions.index(q) for uid in requires):
+            raise ValueError(f"{pid} {key}: earlier work has changed")
+        q["depends_on_question_ids"] = requires
     if review.get("section_b"):
         # The six published C111 component 1/2 covers require both compulsory
         # questions followed by one of two equal-tariff options.

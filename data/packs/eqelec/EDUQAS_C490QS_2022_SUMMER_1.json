@@ -122,10 +122,10 @@
           {
             "page": 5,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.325304
+              0.044,
+              0.185077,
+              0.963,
+              0.448062
             ]
           }
         ],
@@ -187,7 +187,7 @@
               0.060476,
               0.297133,
               0.920581,
-              0.705172
+              0.723023
             ]
           }
         ],
@@ -195,10 +195,10 @@
           {
             "page": 5,
             "bbox": [
-              0.042759,
-              0.447631,
-              0.650893,
-              0.689814
+              0.044,
+              0.448062,
+              0.963,
+              0.681012
             ]
           }
         ],
@@ -236,7 +236,7 @@
         "EDUQAS_C490QS_EL_E4"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Which single logic gate could produce the same output Q?",
+      "preview_text": "Which single logic gate could produce the same output Q? (ii)",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -247,7 +247,9 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(b)(ii)",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqelec/EDUQAS_C490QS_2022_SUMMER_1/Q01_P03_context.webp"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -258,7 +260,7 @@
             "page": 4,
             "bbox": [
               0.060476,
-              0.3401067,
+              0.722023,
               0.920581,
               0.777788
             ]
@@ -268,10 +270,10 @@
           {
             "page": 5,
             "bbox": [
-              0.042759,
-              0.680618,
-              0.650893,
-              0.764093
+              0.044,
+              0.681012,
+              0.963,
+              0.755291
             ]
           }
         ],
@@ -279,7 +281,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.060476,
+              0.340107,
+              0.920581,
+              0.723023
+            ]
+          }
+        ]
       }
     },
     {
@@ -341,19 +354,10 @@
           {
             "page": 5,
             "bbox": [
-              0.042759,
-              0.754962,
-              0.650893,
-              0.817208
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.755291,
+              0.963,
+              0.808406
             ]
           }
         ],
@@ -415,7 +419,7 @@
               0.060476,
               0.115606,
               0.920581,
-              0.154803
+              0.888
             ]
           }
         ],
@@ -423,19 +427,10 @@
           {
             "page": 6,
             "bbox": [
-              0.042759,
-              0.182083,
-              0.650893,
-              0.388094
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.185077,
+              0.963,
+              0.327286
             ]
           }
         ],
@@ -508,19 +503,10 @@
           {
             "page": 7,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.623866
-            ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.185077,
+              0.963,
+              0.615064
             ]
           }
         ],
@@ -584,7 +570,7 @@
               0.060476,
               0.112052,
               0.920581,
-              0.136996
+              0.351159
             ]
           }
         ],
@@ -592,10 +578,10 @@
           {
             "page": 8,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.51794
+              0.044,
+              0.185077,
+              0.963,
+              0.509138
             ]
           }
         ],
@@ -633,7 +619,7 @@
         "EDUQAS_C490QS_EL_E4"
       ],
       "crossover_spec_points": [],
-      "preview_text": "A Q B (ii) Cross out all redundant NAND gates.",
+      "preview_text": "(ii) Cross out all redundant NAND gates.",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -657,7 +643,7 @@
             "page": 7,
             "bbox": [
               0.060476,
-              0.156207,
+              0.353159,
               0.920581,
               0.383155
             ]
@@ -667,19 +653,10 @@
           {
             "page": 8,
             "bbox": [
-              0.042759,
-              0.508845,
-              0.650893,
-              0.853289
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.509138,
+              0.963,
+              0.844487
             ]
           }
         ],
@@ -688,7 +665,10 @@
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "depends_on_question_ids": [
+        "EDUQAS_C490QS_2022_SUMMER_1_Q02_P07"
+      ]
     },
     {
       "question_id": "EDUQAS_C490QS_2022_SUMMER_1_Q02_P09",
@@ -751,19 +731,10 @@
           {
             "page": 9,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.427535
-            ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.185077,
+              0.963,
+              0.386851
             ]
           }
         ],
@@ -835,10 +806,10 @@
           {
             "page": 10,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.31069
+              0.044,
+              0.185077,
+              0.963,
+              0.301888
             ]
           }
         ],
@@ -910,10 +881,10 @@
           {
             "page": 10,
             "bbox": [
-              0.042759,
-              0.301458,
-              0.650893,
-              0.363704
+              0.044,
+              0.301888,
+              0.963,
+              0.354902
             ]
           }
         ],
@@ -985,10 +956,10 @@
           {
             "page": 10,
             "bbox": [
-              0.042759,
-              0.354609,
-              0.650893,
-              0.565511
+              0.044,
+              0.354902,
+              0.963,
+              0.556709
             ]
           }
         ],
@@ -1060,10 +1031,10 @@
           {
             "page": 10,
             "bbox": [
-              0.042759,
-              0.556316,
-              0.650893,
-              0.63979
+              0.044,
+              0.556709,
+              0.963,
+              0.630988
             ]
           }
         ],
@@ -1135,19 +1106,10 @@
           {
             "page": 10,
             "bbox": [
-              0.042759,
-              0.630659,
-              0.650893,
-              0.744944
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.522274
+              0.044,
+              0.630988,
+              0.963,
+              0.684136
             ]
           }
         ],
@@ -1211,7 +1173,7 @@
               0.060476,
               0.154596,
               0.920581,
-              0.193794
+              0.539046
             ]
           }
         ],
@@ -1219,19 +1181,10 @@
           {
             "page": 11,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.591715
-            ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.185077,
+              0.963,
+              0.582913
             ]
           }
         ],
@@ -1269,7 +1222,7 @@
         "EDUQAS_C490QS_EL_E1"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Temperature sensing unit Input Motor unit Latch unit Process Solenoid unit Moisture sensing unit Output OR gate (b) The following block diagram shows a burglar ",
+      "preview_text": "(b) The following block diagram shows a burglar alarm designed to protect a small business property. Rear Door Delay Unit Sensor OR Gate AND Gate MOSFET Siren Front Door Sensor Pulse Generator The specification for the alarm is as follows: ",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -1293,9 +1246,9 @@
             "page": 10,
             "bbox": [
               0.060476,
-              0.220015,
+              0.541046,
               0.920581,
-              0.871384
+              0.89
             ]
           },
           {
@@ -1312,28 +1265,19 @@
           {
             "page": 12,
             "bbox": [
-              0.042759,
-              0.184479,
-              0.650893,
-              0.873849
+              0.044,
+              0.185077,
+              0.963,
+              0.865047
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.575186
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.185077,
+              0.963,
+              0.514379
             ]
           }
         ],
@@ -1398,7 +1342,7 @@
               0.060476,
               0.407932,
               0.920581,
-              0.458972
+              0.566088
             ]
           }
         ],
@@ -1406,10 +1350,10 @@
           {
             "page": 14,
             "bbox": [
-              0.042759,
-              0.182677,
-              0.650893,
-              0.35806
+              0.044,
+              0.185077,
+              0.963,
+              0.349258
             ]
           }
         ],
@@ -1448,7 +1392,7 @@
         "EDUQAS_C490QS_EL_E2"
       ],
       "crossover_spec_points": [],
-      "preview_text": "OUT(A) (b) What is the output voltage V ?",
+      "preview_text": "(b) What is the output voltage VOUT(B)? [1]",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -1472,9 +1416,9 @@
             "page": 12,
             "bbox": [
               0.060476,
-              0.4109308,
+              0.565088,
               0.920581,
-              0.594417
+              0.608509
             ]
           }
         ],
@@ -1482,10 +1426,10 @@
           {
             "page": 14,
             "bbox": [
-              0.042759,
-              0.348827,
-              0.650893,
-              0.411107
+              0.044,
+              0.349258,
+              0.963,
+              0.402305
             ]
           }
         ],
@@ -1523,7 +1467,7 @@
         "EDUQAS_C490QS_EL_E2"
       ],
       "crossover_spec_points": [],
-      "preview_text": "OUT(B) (c) A 1 kΩ load resistor is now connected across the output of these power supplies. 9 V 9 V 100 mA 6.2 kΩ R 6.8 kΩ 1 kΩ V 4.7 V 1 kΩ V OUT(A) OUT(B) 0 V",
+      "preview_text": "A 1 kΩ load resistor is now connected across the output of these power supplies. (c) 9 V 9 V 100 mA 6.2 kΩ 6.8 kΩ 1 kΩ 1 kΩ 4.7 V V OUT(A) V OUT(B) 0 V 0 V Calculate the new output voltages VOUT(A), and VOUT(B).",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -1547,7 +1491,7 @@
             "page": 12,
             "bbox": [
               0.060476,
-              0.575442,
+              0.607509,
               0.920581,
               0.905115
             ]
@@ -1558,7 +1502,7 @@
               0.060476,
               0.112052,
               0.920581,
-              0.163091
+              0.507716
             ]
           }
         ],
@@ -1566,10 +1510,10 @@
           {
             "page": 14,
             "bbox": [
-              0.042759,
-              0.400006,
-              0.650893,
-              0.704126
+              0.044,
+              0.402305,
+              0.963,
+              0.695324
             ]
           }
         ],
@@ -1607,7 +1551,7 @@
         "EDUQAS_C490QS_EL_E2"
       ],
       "crossover_spec_points": [],
-      "preview_text": "OUT(A) OUT(B) (d) The load resistance is now changed to 500 Ω. Circle how this would affect the output voltage in each circuit.",
+      "preview_text": "The load resistance is now changed to 500 Ω. Circle how this would affect the output (d) voltage in each circuit. Circuit A: equals 0 V decreases stays the same increases equals 9 V Circuit B: equals 0 V decreases stays the same increases e",
       "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
@@ -1631,9 +1575,9 @@
             "page": 13,
             "bbox": [
               0.060476,
-              0.1165359,
+              0.506716,
               0.920581,
-              0.550352
+              0.888
             ]
           }
         ],
@@ -1641,19 +1585,10 @@
           {
             "page": 14,
             "bbox": [
-              0.042759,
-              0.694994,
-              0.650893,
-              0.851777
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.695324,
+              0.963,
+              0.79097
             ]
           }
         ],
@@ -1725,10 +1660,10 @@
           {
             "page": 15,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.246892
+              0.044,
+              0.185077,
+              0.963,
+              0.23809
             ]
           }
         ],
@@ -1800,10 +1735,10 @@
           {
             "page": 15,
             "bbox": [
-              0.042759,
-              0.235792,
-              0.650893,
-              0.429752
+              0.044,
+              0.23809,
+              0.963,
+              0.42095
             ]
           }
         ],
@@ -1875,10 +1810,10 @@
           {
             "page": 15,
             "bbox": [
-              0.042759,
-              0.42052,
-              0.650893,
-              0.504031
+              0.044,
+              0.42095,
+              0.963,
+              0.495229
             ]
           }
         ],
@@ -1950,19 +1885,10 @@
           {
             "page": 15,
             "bbox": [
-              0.042759,
-              0.494799,
-              0.650893,
-              0.705738
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.495229,
+              0.963,
+              0.696936
             ]
           }
         ],
@@ -2034,19 +1960,10 @@
           {
             "page": 16,
             "bbox": [
-              0.042759,
-              0.184199,
-              0.650893,
-              0.462306
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.185077,
+              0.963,
+              0.401498
             ]
           }
         ],
@@ -2118,10 +2035,10 @@
           {
             "page": 17,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.333165
+              0.044,
+              0.185077,
+              0.963,
+              0.324363
             ]
           }
         ],
@@ -2193,10 +2110,10 @@
           {
             "page": 17,
             "bbox": [
-              0.042759,
-              0.323933,
-              0.650893,
-              0.537593
+              0.044,
+              0.324363,
+              0.963,
+              0.528791
             ]
           }
         ],
@@ -2268,10 +2185,10 @@
           {
             "page": 17,
             "bbox": [
-              0.042759,
-              0.528499,
-              0.650893,
-              0.698179
+              0.044,
+              0.528791,
+              0.963,
+              0.689377
             ]
           }
         ],
@@ -2343,19 +2260,10 @@
           {
             "page": 17,
             "bbox": [
-              0.042759,
-              0.689048,
-              0.650893,
-              0.751293
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.042759,
-              0.136911,
-              0.650893,
-              0.193879
+              0.044,
+              0.689377,
+              0.963,
+              0.742491
             ]
           }
         ],
@@ -2428,10 +2336,10 @@
           {
             "page": 18,
             "bbox": [
-              0.042759,
-              0.184647,
-              0.650893,
-              0.415541
+              0.044,
+              0.185077,
+              0.963,
+              0.302694
             ]
           }
         ],
