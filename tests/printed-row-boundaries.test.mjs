@@ -1121,3 +1121,16 @@ test('Statistics diagrams and the final Further Maths award survive the page bre
   assert.ok(covers(part('aqagcsefmath','AQA_8365_2023_JUNE_01_Q16_P20').scheme_regions, 22, .14, .565));
   assert.ok(covers(part('aqagcsefmath','AQA_8365_2024_JUNE_01_Q09_P09').scheme_regions, 10, .55, .8));
 });
+
+test('Science answers include continuation tables, level descriptors and alternative calculations', () => {
+  const s = (bank, key) => part(bank, 'AQA_' + key).scheme_regions;
+  assert.ok(covers(s('aqabiology', '7402_2023_JUNE_03_Q03_3'), 11, .11, .85));
+  assert.ok(covers(s('aqachem', '7405_2018_JUNE_02_Q03_5'), 16, .13, .56));
+  assert.ok(covers(s('aqachem', '7405_2025_JUNE_02_Q07_2'), 30, .14, .61));
+  assert.ok(covers(s('aqaphysics', '7408_2025_JUNE_01_Q02_4'), 11, .18, .52));
+  assert.ok(covers(s('aqaphysics', '7408_2020_NOVEMBER_3A_Q03_2'), 17, .68, .85));
+  assert.ok(covers(s('aqagcsechem', '8462_2024_JUNE_2F_Q08_5'), 25, .12, .54));
+  assert.ok(covers(s('aqagcsephysics', '8463_2020_NOVEMBER_2H_Q06_6'), 18, .11, .9));
+  assert.ok(covers(s('aqatrilogy', '8464_2024_JUNE_B2F_Q03_8'), 18, .12, .35));
+  assert.ok(covers(s('aqasynergy', '8465_SAMPLE_2H_Q06_3'), 15, .11, .42));
+});

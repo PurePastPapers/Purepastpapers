@@ -237,7 +237,7 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                                            if automatic_credit else ''), 'mark_scheme_html':'',
                                        'question_image_url':crop(qdoc,unit['regions'],f'{name}.webp'),
                                        'mark_scheme_image_url':crop(mark_doc,mark_row['regions'],f'{name}_scheme.webp')}})
-        response_areas.apply(pid, records, assets, qdoc)
+        response_areas.apply(pid, records, assets, qdoc, mdoc)
     return paper, records, assets
 
 
