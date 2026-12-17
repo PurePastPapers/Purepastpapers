@@ -27,6 +27,7 @@ from pathlib import Path
 from tools.boards.common.packs import ROOT, write_json, write_pack
 from tools.boards.ocr import written_bank as wb
 from tools.boards.ocr.science_materials import attach_science_materials
+from tools.boards.ocr.science_reviews import apply_layout
 
 SITE = 'https://www.ocr.org.uk'
 DATA = ROOT / 'data'
@@ -346,6 +347,8 @@ def bank(code, sources, write, report, index):
         rows[paper['paper_id']] = why if res is None else f"ok {len(res['questions'])} units"
         print(f"  {paper['paper_id']}: {rows[paper['paper_id']]}", flush=True)
         if res:
+            apply_layout(res, sources / wb.split_url(paper['full_paper_pdf_url'])[0],
+                         sources / wb.split_url(paper['full_mark_scheme_pdf_url'])[0], write=write)
             for qq in res['questions']:
                 qq['tier'] = paper.get('tier')
             results.append(res)
