@@ -28,6 +28,14 @@ const fixture = code => {
   return {qs, papers, study, options, check, specIndex};
 };
 
+test('OCR Twenty First Century includes the mixed-science papers at both tiers', () => {
+  const mixed = fixture('J260');
+  for (const [tier, code] of [['Foundation', '04'], ['Higher', '08']]) {
+    mixed.check({study:{science:'Combined science'},tiers:[tier]}, (q,p) => p.paper_code === code);
+  }
+  mixed.check({study:{science:'Biology'}}, (q,p) => ['01','05'].includes(p.paper_code));
+});
+
 test('calculator choice and printed paper numbers work across years without leaking tiers', () => {
   for (const code of ['1MA1', '8300', 'J560', '8365']) {
     const {check, options} = fixture(code);

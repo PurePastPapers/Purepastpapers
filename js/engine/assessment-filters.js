@@ -158,7 +158,7 @@ function assessmentRow(q, p, details, index, subject, code, resits) {
   const calc = calculator(q, p, code);
   if (calc != null) row.calculator = [calc ? 'yes' : 'no'];
   if (['8464', 'J250', 'J260'].includes(code)) {
-    row.science = [q.science || details.title?.match(/\b(Biology|Chemistry|Physics)\b/i)?.[1]];
+    row.science = [q.science || details.title?.match(/\b(Biology|Chemistry|Physics|Combined science)\b/i)?.[1]];
   }
 
   if (q.study_option || q.work?.title) row.work = [q.study_option || q.work.title];
