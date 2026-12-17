@@ -31,8 +31,13 @@ test('OCR maths crops stop on table rules and do not borrow another answer', () 
         assert.equal(q.marks, rule.marks);
         assert.equal(pv.question_source_sha256,review.qp);
         assert.equal(pv.scheme_source_sha256,review.ms);
-        assert.deepEqual(rows,rule.s);
-        parts++;
+        if (rule.s) {
+          assert.deepEqual(rows,rule.s, q.question_id);
+          parts++;
+        }
+        if (rule.q) assert.deepEqual(pv.source_regions,rule.q, q.question_id);
+        if (rule.c) assert.deepEqual(pv.context_regions,rule.c, q.question_id);
+        if (rule.primary_spec_points) assert.deepEqual(q.primary_spec_points,rule.primary_spec_points, q.question_id);
       }
       if(previous?.page===rows[0].page) assert.ok(previous.bbox[3] <= rows[0].bbox[1]+.01, q.question_id);
       previous=rows.at(-1);
