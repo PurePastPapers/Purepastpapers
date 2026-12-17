@@ -69,6 +69,18 @@ test('Statistics carries data forward without treating an opening A as an answer
   assert.ok(covers(usedCars[33].provenance.source_regions, 22, .074, .356));
 });
 
+test('A printed figure caption travels with the actual image and the data each task cites', () => {
+  const tasks = paper('edxpsych', 'EDX_1PS0_2023_JUNE_02');
+  for (const q of tasks.slice(3, 6)) assert.ok(covers(q.provenance.source_regions, 4, .073, .29));
+  assert.ok(covers(tasks[15].provenance.source_regions, 10, .262, .703));
+  const heart = paper('btecappsci', 'BTEC_APPSCI_2024_JANUARY_U5B');
+  for (const q of heart.slice(6, 8)) assert.ok(covers(q.provenance.question_regions, 6, .081, .419));
+  const wave = paper('btecappsci', 'BTEC_APPSCI_2023_JANUARY_U1P');
+  for (const q of [wave[1], wave[3]]) assert.ok(covers(q.provenance.question_regions, 2, .47, .62));
+  const sky = paper('edxastro', 'EDX_1AS0_2023_JUNE_01');
+  assert.ok(covers(sky[0].provenance.source_regions, 5, .08, .245));
+});
+
 test('Psychology students get the axes and brain diagram on the task that asks for them', () => {
   for (const [key, page, top, bottom] of [
     ['2020_NOVEMBER_02_Q04_P14', 8, .15, .631],
