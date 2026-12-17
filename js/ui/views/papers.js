@@ -17,7 +17,8 @@ import { saveSubjectSettings, scStyle, tintPage } from '../subject-colours.js';
 import { isTiered, savedTier, tierRequired, validTier } from '../../engine/tiers.js';
 import { banner, emptyState, meter, pageHead, ragBadge, sourceBadge } from '../ui.js';
 import { links, routeOf } from '../../core/links.js';
-import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
+import { filterPaperLibrary, paperFilterLabel, specimen } from '../../engine/paper-filters.js';
+import { isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
 import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
@@ -143,7 +144,10 @@ export async function mount(element, context) {
   const hwButton = (paper, primary) => html`<button type="button" class="btn btn--sm ${primary ? 'btn--primary' : ''}" data-hw-paper="${paper.paper_id}">${icon('cap', { size: 15 })} Set as homework</button>`;
   const summaries = paperSummaries(progress.paper_attempts);
   const inProgress = new Set(api.resumableSessions().map((session) => session.paper_id).filter(Boolean));
-  const years = [...new Set(papers.map((paper) => paper.year).filter(Boolean))].sort((a, b) => b - a);
+  const official = papers.filter(p => !p.is_sample);
+  const years = [...new Set(official.filter(p => !specimen(p)).map(p => p.year).filter(Boolean))].sort((a, b) => b - a);
+  const hasSpecimens = official.some(specimen);
+  const series = [...new Set(official.filter(p => !specimen(p)).map(p => p.series).filter(Boolean))].sort(naturalCompare);
   const tiers = [...new Set(papers.map((paper) => paper.tier).filter(Boolean))];
   // Tiered GCSEs list the student's saved tier by default (owner request 2026-11-19). The other
   // tier appears only when they switch the visible Tier control (or a link names a tier).
@@ -158,7 +162,7 @@ export async function mount(element, context) {
     ? subject.qualifications || [] : [];
   const references = paperType === 'real_past_paper'
     ? (subject.assessment_references || []).filter(reference => isSafeUrl(reference.url)) : [];
-  const filters = { qualification: 'all', year: 'all', code: 'all', status: 'all', level: 'all', tier: linkTier || (tiers.includes(chosenTier) ? chosenTier : 'all') };
+  const filters = { qualification: 'all', year: 'all', series: 'all', code: 'all', status: 'all', level: 'all', tier: linkTier || (tiers.includes(chosenTier) ? chosenTier : 'all') };
   const codesFor = (tier) => [...new Set(papers.filter((paper) => !paper.is_sample && (tier === 'all' || paper.tier === tier)).map((paper) => paper.paper_code))].sort(naturalCompare);
   let codes = codesFor(filters.tier);
 
@@ -168,6 +172,24 @@ export async function mount(element, context) {
     if (inProgress.has(paper.paper_id)) return 'progress';
     return paper.resources_only ? 'resources' : 'todo';
   };
+
+  const storageKey = ['ppp:papers', api.currentUser()?.id || 'guest', subject.subject_id, paperType].join(':');
+  const statuses = [['todo', 'Not started'], ['progress', 'In progress'], ['done', 'Completed'], ['resources', 'Resources only']]
+    .filter(([value]) => official.some(p => statusOf(p) === value));
+  const remember = () => {
+    try { sessionStorage.setItem(storageKey, JSON.stringify(filters)); } catch { /* Storage is optional. */ }
+  };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    if (saved && saved.tier === filters.tier) {
+      const choices = { code: codes, qualification: qualifications.map(q => q.code), level: levels,
+        year: [...years.map(String), ...(hasSpecimens ? ['specimens'] : [])], series,
+        status: hwRole === 'teacher' ? [] : statuses.map(([id]) => id) };
+      for (const [key, allowed] of Object.entries(choices)) {
+        if (allowed.length > 1 && allowed.includes(saved[key])) filters[key] = saved[key];
+      }
+    }
+  } catch { /* Ignore obsolete saved selections. */ }
 
   const resumeFor = new Map(api.resumableSessions().filter((session) => session.paper_id).map((session) => [session.paper_id, session]));
   const paperHref = (paper) => links.paper(subject.subject_id, paper.paper_id);
@@ -227,11 +249,7 @@ export async function mount(element, context) {
   }
 
   function list() {
-    const visible = papers.filter(
-      (paper) =>
-        (filters.status === 'all' || statusOf(paper) === filters.status) &&
-        (paper.is_sample || ((filters.level === 'all' || levelOf(paper, subject) === filters.level) && (filters.qualification === 'all' || eligibleQualificationCodes(paper).includes(filters.qualification)) && (filters.year === 'all' || String(paper.year) === filters.year) && (filters.code === 'all' || paper.paper_code === filters.code) && (filters.tier === 'all' || paper.tier === filters.tier))),
-    );
+    const visible = filterPaperLibrary(papers, filters, subject, statusOf);
     const demo = visible.filter((paper) => paper.is_sample);
     const bySeries = groupBy(visible.filter((paper) => !paper.is_sample), (paper) => `${paper.year}|${paper.series || ''}`);
     if (!visible.length) {
@@ -275,6 +293,9 @@ export async function mount(element, context) {
         ${options.map(([value, text]) => html`<button type="button" class="chip chip--sm" role="radio" aria-checked="${filters[key] === value}" tabindex="${filters[key] === value ? 0 : -1}" data-filter="${key}" data-value="${value}">${text}</button>`)}
       </div>
     </div>`;
+  const hasSideFilters = () => qualifications.length > 1 || levels.length > 1 || (tiers.length > 1 && !tieredSubject)
+    || years.length + Number(hasSpecimens) > 1 || series.length > 1 || codes.length > 1
+    || (hwRole !== 'teacher' && statuses.length > 1);
   const sidebar = () => html`<div class="card ruled tilt-3 side-subject">
       <i class="tape tape--c" aria-hidden="true"></i>
       <div class="side-subject__band"></div>
@@ -290,17 +311,24 @@ export async function mount(element, context) {
         ? html`<a class="btn btn--sm" style="margin-top:14px" href="${subject.official_url}" target="_blank" rel="noopener">${subject.board} past papers ${icon('external', { size: 15 })}</a>`
         : ''}
     </div>
-    <div class="card tilt-2 side-filters">
+    ${hasSideFilters() ? html`<div class="card tilt-2 side-filters">
       <i class="tape tape--l" aria-hidden="true"></i>
       <h2 class="h3">Find a paper</h2>
       ${qualifications.length > 1 ? filterGroup('qualification', 'Qualification', [['all', 'Both'], ...qualifications.map(({code, label}) => [code, label])]) : ''}
       ${levels.length > 1 ? filterGroup('level', 'Level', [['all', 'Both'], ...levels.map((level) => [level, level])]) : ''}
       ${tiers.length > 1 && !tieredSubject ? filterGroup('tier', 'Tier', [['all', 'Both'], ...tiers.map((tier) => [tier, tier])]) : ''}
-      ${filterGroup('year', 'Year', [['all', 'All'], ...years.map((year) => [String(year), String(year)])])}
-      ${codes.length > 1 ? filterGroup('code', 'Paper', [['all', 'All'], ...codes.map((code) => [code, papers.find((paper) => paper.paper_code === code)?.official_paper_code?.split('/')[1] || (/^P\d+$/.test(code) ? `Paper ${code.slice(1)}` : code)])]) : ''}
-      ${hwRole === 'teacher' ? '' : filterGroup('status', 'Status', [['all', 'All'], ['todo', 'Not started'], ['progress', 'In progress'], ['done', 'Completed'],
-        ...(papers.some(paper => paper.resources_only) ? [['resources', 'Resources only']] : [])])}
-    </div>
+      ${years.length + Number(hasSpecimens) > 1 ? filterGroup('year', 'Year', [['all', 'All'],
+        ...years.map(year => [String(year), String(year)]), ...(hasSpecimens ? [['specimens', 'Specimens']] : [])]) : ''}
+      ${series.length > 1 ? filterGroup('series', 'Exam series', [['all', 'All'], ...series.map(v => [v,v])]) : ''}
+      ${codes.length > 6 ? html`<label class="field"><span class="field__label">Paper or option</span>
+        <select class="select select--sm" data-paper-code>
+          <option value="all">All papers</option>
+          ${codes.map(code => html`<option value="${code}" ${filters.code === code ? 'selected' : ''}>${paperFilterLabel(official, code)}</option>`)}
+        </select></label>`
+        : codes.length > 1 ? filterGroup('code', 'Paper', [['all', 'All'], ...codes.map(code => [code, /^P\d+$/.test(code) ? 'Paper ' + code.slice(1) : code])]) : ''}
+      ${hwRole !== 'teacher' && statuses.length > 1 ? filterGroup('status', 'Status', [['all','All'], ...statuses]) : ''}
+      <button type="button" class="linkbtn small" data-clear-papers ${Object.entries(filters).some(([k,v]) => k !== 'tier' && v !== 'all') ? '' : 'hidden'}>Clear paper filters</button>
+    </div>` : ''}
     ${hwRole === 'teacher' ? '' : html`<div class="card tilt-1 side-progress">
       <i class="tape tape--r" aria-hidden="true"></i>
       <h2 class="h3">Completed</h2>
@@ -373,8 +401,26 @@ export async function mount(element, context) {
       back: { href: location.hash, label: 'Back to Past papers' } }, context.navigate);
   });
 
+  function applyFilters() {
+    remember();
+    const clear = $('[data-clear-papers]', element);
+    if (clear) clear.hidden = !Object.entries(filters).some(([k,v]) => k !== 'tier' && v !== 'all');
+    setHtml($('[data-list]', element), list());
+  }
+  on(element, 'change', '[data-paper-code]', (_, select) => {
+    filters.code = select.value;
+    applyFilters();
+  });
+  on(element, 'click', '[data-clear-papers]', () => {
+    for (const key of Object.keys(filters)) if (key !== 'tier') filters[key] = 'all';
+    setHtml($('[data-side]', element), sidebar());
+    applyFilters();
+  });
   on(element, 'click', '[data-filter]', (event, chip) => {
     filters[chip.dataset.filter] = chip.dataset.value;
+    if (filters.year === 'specimens' && filters.series !== 'all') {
+      filters[chip.dataset.filter === 'year' ? 'series' : 'year'] = 'all';
+    }
     if (chip.dataset.filter === 'tier') {
       // Paper codes follow the tier; a code from the other tier no longer applies.
       codes = codesFor(filters.tier);
@@ -383,15 +429,15 @@ export async function mount(element, context) {
       const holder = $('[data-tier-holder]', element);
       if (holder) setHtml(holder, tierBar());
     }
-    for (const other of element.querySelectorAll(`[data-filter="${chip.dataset.filter}"]`)) {
-      const selected = other.dataset.value === filters[chip.dataset.filter];
+    for (const other of element.querySelectorAll('[data-filter]')) {
+      const selected = other.dataset.value === filters[other.dataset.filter];
       other.setAttribute('aria-checked', String(selected));
       other.tabIndex = selected ? 0 : -1;
     }
     if (chip.dataset.filter === 'tier') {
       $(`[data-filter="tier"][data-value="${CSS.escape(filters.tier)}"]`, element)?.focus();
     }
-    setHtml($('[data-list]', element), list());
+    applyFilters();
   });
   on(element, 'click', '[data-save-tier]', async (event, button) => {
     const tier = validTier(subject, button.dataset.saveTier);

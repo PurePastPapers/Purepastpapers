@@ -103,6 +103,27 @@ for (const width of [390, 820, 1366]) {
       await check(pair);
       await page.locator('[data-clear-chip="study"][data-chip-value="film"]').click();
       assert.equal(await field('partner').count(), 0);
+
+      await page.goto(base + '/#/papers?subject=OCR_ALEVEL_HIST_H505');
+      const paperCode = page.locator('[data-paper-code]');
+      const papers = page.locator('.paper-card h3 a');
+      await paperCode.selectOption('Y202');
+      assert.match(await paperCode.locator(':checked').innerText(), /Charlemagne/);
+      const sitting = (key, value) => page.locator('[data-filter="' + key + '"][data-value="' + value + '"]');
+      await sitting('series', 'June').click();
+      assert.equal(await papers.count(), 4);
+      assert.ok((await papers.evaluateAll(items => items.map(a => a.href))).every(url => /_JUNE_Y202/.test(url)));
+      await page.reload();
+      await paperCode.waitFor();
+      assert.equal(await paperCode.inputValue(), 'Y202');
+      assert.equal(await papers.count(), 4);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await sitting('year', 'specimens').click();
+      assert.equal(await papers.count(), 1);
+      assert.match(await papers.getAttribute('href'), /_SAMPLE_Y202/);
+      await page.locator('[data-clear-papers]').click();
+      assert.equal(await paperCode.inputValue(), 'all');
+      assert.ok(await papers.count() > 100);
       assert.deepEqual(errors, []);
     } finally {
       await page.close();
