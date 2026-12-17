@@ -22,10 +22,9 @@
    "series": "November",
    "resources_only": false,
    "question_ids": [
-    "EDX_1DT0_2021_NOVEMBER_1F_Q01_P01",
+    "EDX_1DT0_2021_NOVEMBER_1F_Q01_P01_TABLE",
     "EDX_1DT0_2021_NOVEMBER_1F_Q01_P02",
     "EDX_1DT0_2021_NOVEMBER_1F_Q01_P03",
-    "EDX_1DT0_2021_NOVEMBER_1F_Q01_P04",
     "EDX_1DT0_2021_NOVEMBER_1F_Q02_P05",
     "EDX_1DT0_2021_NOVEMBER_1F_Q02_P06",
     "EDX_1DT0_2021_NOVEMBER_1F_Q02_P07",
@@ -65,7 +64,7 @@
  ],
  "questions": [
   {
-   "question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01_P01",
+   "question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01_P01_TABLE",
    "parent_question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01",
    "source_type": "real_past_paper",
    "is_sample": false,
@@ -84,23 +83,23 @@
    "component": "1F",
    "question_number": "1",
    "part_label": "1(a)",
-   "marks": 3,
-   "estimated_minutes": 3,
+   "marks": 4,
+   "estimated_minutes": 4,
    "difficulty": "medium",
    "introduced_year": 10,
    "primary_spec_points": [
     "EDX_1DT0_CORE_C6"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Core 1 (a) The materials that products are made from are chosen because of their properties. Figure 1 shows a table of products. For each of the products shown, give a property of the material it is made from that makes the material suitabl",
+   "preview_text": "1 (a) The materials that products are made from are chosen because of their properties. Figure 1 shows a table of products. For each of the products shown, give a property of the material it is made from that makes the material suitable for the product.",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P01.webp",
+    "question_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P01_TABLE.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P01_scheme.webp"
+    "mark_scheme_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P01_TABLE_scheme.webp"
    },
    "scheme_scope": "part",
    "context": {
@@ -123,19 +122,25 @@
     "question_source_sha256": "02e26dc021633cb90a0187c6fc53a6bddda22b89b39ffe84facabd3989933aae",
     "scheme_source_sha256": "ffa5220a7d4156c3cea105e614ccae8db8b9a34ba576e44711ca253f03a5a744",
     "printed_tariffs": [
-     3
+     1,
+     1,
+     1,
+     1
     ],
     "original_parts": [
-     "1(a)"
+     "1(a)(i)",
+     "1(a)(ii)",
+     "1(a)(iii)",
+     "1(a)(iv)"
     ],
     "source_regions": [
      {
       "page": 2,
       "bbox": [
        0.04,
-       0.097801,
+       0.153604,
        0.96,
-       0.806176
+       0.925298
       ]
      }
     ],
@@ -144,9 +149,9 @@
       "page": 4,
       "bbox": [
        0.04,
-       0.207477,
+       0.205411,
        0.96,
-       0.875664
+       0.888929
       ]
      }
     ],
@@ -184,7 +189,7 @@
     "EDX_1DT0_CORE_C2"
    ],
    "crossover_spec_points": [],
-   "preview_text": "House style Figure 1 For all the (b) Explain one advantage of using wind to generate energy. (2)",
+   "preview_text": "(b) Explain one advantage of using wind to generate energy. (2)",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -221,24 +226,6 @@
      "1(b)"
     ],
     "source_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.04,
-       0.097801,
-       0.96,
-       0.121558
-      ]
-     },
-     {
-      "page": 2,
-      "bbox": [
-       0.04,
-       0.87037,
-       0.96,
-       0.934478
-      ]
-     },
      {
       "page": 3,
       "bbox": [
@@ -294,7 +281,7 @@
     "EDX_1DT0_CORE_C2"
    ],
    "crossover_spec_points": [],
-   "preview_text": "As wind turbines get bigger and taller they produce more power. (c) Figure 2 shows a table of information about two different wind turbines. Wind Turbine A Wind Turbine B Power (kW) 500 800 Figure 2 Calculate how much more power wind turbin",
+   "preview_text": "As wind turbines get bigger and taller they produce more power. (c) Figure 2 shows a table of information about two different wind turbines. Wind Turbine A Wind Turbine B Power (kW) Figure 2 Calculate how much more power wind turbine B prod",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -332,122 +319,12 @@
     ],
     "source_regions": [
      {
-      "page": 2,
-      "bbox": [
-       0.04,
-       0.097801,
-       0.96,
-       0.121558
-      ]
-     },
-     {
       "page": 3,
       "bbox": [
        0.04,
        0.24829,
        0.96,
        0.457665
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 5,
-      "bbox": [
-       0.04,
-       0.420959,
-       0.96,
-       0.63767
-      ]
-     }
-    ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01_P04",
-   "parent_question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "EDX_1DT0_2021_NOVEMBER_1F",
-   "subject_id": "EDX_GCSE_DT_1DT0",
-   "board": "Edexcel",
-   "level": "GCSE",
-   "subject": "Design and Technology",
-   "spec_code": "1DT0",
-   "qualification_code": "1DT0",
-   "is_as": false,
-   "is_official_sample": false,
-   "subject_category": "Applied / Mixed",
-   "year": 2021,
-   "series": "November",
-   "component": "1F",
-   "question_number": "1",
-   "part_label": "1(c)",
-   "marks": 1,
-   "estimated_minutes": 1,
-   "difficulty": "easy",
-   "introduced_year": 10,
-   "primary_spec_points": [
-    "EDX_1DT0_CORE_C6"
-   ],
-   "crossover_spec_points": [],
-   "preview_text": "Answer %",
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "multiple_choice": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P04.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P04_scheme.webp"
-   },
-   "scheme_scope": "part",
-   "context": {
-    "official_resources": [
-     {
-      "kind": "question_pdf",
-      "label": "Official full question (PDF)",
-      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2"
-     }
-    ],
-    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2",
-    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_rms_20220224.pdf",
-    "official_scheme_required": true
-   },
-   "provenance": {
-    "extractor": "edexcel-gcse-chop-v1",
-    "review_status": "auto_reconciled",
-    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2",
-    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_rms_20220224.pdf#page=5",
-    "question_source_sha256": "02e26dc021633cb90a0187c6fc53a6bddda22b89b39ffe84facabd3989933aae",
-    "scheme_source_sha256": "ffa5220a7d4156c3cea105e614ccae8db8b9a34ba576e44711ca253f03a5a744",
-    "printed_tariffs": [
-     1
-    ],
-    "original_parts": [
-     "1(c)"
-    ],
-    "source_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.04,
-       0.097801,
-       0.96,
-       0.121558
-      ]
-     },
-     {
-      "page": 3,
-      "bbox": [
-       0.04,
-       0.689591,
-       0.96,
-       0.713347
       ]
      }
     ],
@@ -846,6 +723,15 @@
        0.069323,
        0.96,
        0.608063
+      ]
+     },
+     {
+      "page": 7,
+      "bbox": [
+       0.04,
+       0.067,
+       0.96,
+       0.556
       ]
      }
     ],
@@ -1860,15 +1746,6 @@
        0.96,
        0.819515
       ]
-     },
-     {
-      "page": 14,
-      "bbox": [
-       0.04,
-       0.085017,
-       0.96,
-       0.108769
-      ]
      }
     ],
     "tag_review": "model_inferred",
@@ -1957,7 +1834,7 @@
        0.04,
        0.069323,
        0.96,
-       0.347122
+       0.75251
       ]
      }
     ],
@@ -2463,7 +2340,7 @@
        0.04,
        0.24829,
        0.96,
-       0.333793
+       0.71937
       ]
      }
     ],
@@ -2757,7 +2634,7 @@
        0.04,
        0.069323,
        0.96,
-       0.211785
+       0.647
       ]
      }
     ],
@@ -2806,7 +2683,7 @@
     "EDX_1DT0_1F_M3"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Figure 13 Working out space Products are manufactured using different scales of production. (d) Explain two reasons for manufacturing the flat-packed television stand in batches. (6)",
+   "preview_text": "Products are manufactured using different scales of production. (d) Explain two reasons for manufacturing the flat-packed television stand in batches. (6)",
    "include_in_custom_pool": true,
    "extended_response": true,
    "multiple_choice": false,
@@ -2850,15 +2727,6 @@
        0.069323,
        0.96,
        0.653802
-      ]
-     },
-     {
-      "page": 22,
-      "bbox": [
-       0.04,
-       0.580185,
-       0.96,
-       0.640616
       ]
      },
      {
@@ -3291,6 +3159,201 @@
     "tag_confidence": 0.7
    },
    "section": "Section B"
+  },
+  {
+   "question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01_P01",
+   "parent_question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1DT0_2021_NOVEMBER_1F",
+   "subject_id": "EDX_GCSE_DT_1DT0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Design and Technology",
+   "spec_code": "1DT0",
+   "qualification_code": "1DT0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Applied / Mixed",
+   "year": 2021,
+   "series": "November",
+   "component": "1F",
+   "question_number": "1",
+   "part_label": "1(a)",
+   "marks": 3,
+   "estimated_minutes": 3,
+   "difficulty": "medium",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1DT0_CORE_C6"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "Core 1 (a) The materials that products are made from are chosen because of their properties. Figure 1 shows a table of products. For each of the products shown, give a property of the material it is made from that makes the material suitabl",
+   "include_in_custom_pool": false,
+   "extended_response": false,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P01.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P01_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_rms_20220224.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_rms_20220224.pdf#page=4",
+    "question_source_sha256": "02e26dc021633cb90a0187c6fc53a6bddda22b89b39ffe84facabd3989933aae",
+    "scheme_source_sha256": "ffa5220a7d4156c3cea105e614ccae8db8b9a34ba576e44711ca253f03a5a744",
+    "printed_tariffs": [
+     3
+    ],
+    "original_parts": [
+     "1(a)"
+    ],
+    "source_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.04,
+       0.097801,
+       0.96,
+       0.806176
+      ]
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 4,
+      "bbox": [
+       0.04,
+       0.207477,
+       0.96,
+       0.875664
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "keyword rules",
+    "tag_confidence": 0.7
+   },
+   "section": "Section A",
+   "historical_only": true
+  },
+  {
+   "question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01_P04",
+   "parent_question_id": "EDX_1DT0_2021_NOVEMBER_1F_Q01",
+   "source_type": "real_past_paper",
+   "is_sample": false,
+   "paper_id": "EDX_1DT0_2021_NOVEMBER_1F",
+   "subject_id": "EDX_GCSE_DT_1DT0",
+   "board": "Edexcel",
+   "level": "GCSE",
+   "subject": "Design and Technology",
+   "spec_code": "1DT0",
+   "qualification_code": "1DT0",
+   "is_as": false,
+   "is_official_sample": false,
+   "subject_category": "Applied / Mixed",
+   "year": 2021,
+   "series": "November",
+   "component": "1F",
+   "question_number": "1",
+   "part_label": "1(c)",
+   "marks": 1,
+   "estimated_minutes": 1,
+   "difficulty": "easy",
+   "introduced_year": 10,
+   "primary_spec_points": [
+    "EDX_1DT0_CORE_C6"
+   ],
+   "crossover_spec_points": [],
+   "preview_text": "Answer %",
+   "include_in_custom_pool": false,
+   "extended_response": false,
+   "multiple_choice": false,
+   "content": {
+    "question_html": "",
+    "question_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P04.webp",
+    "mark_scheme_html": "",
+    "mark_scheme_image_url": "assets/edxdt/EDX_1DT0_2021_NOVEMBER_1F/Q01_P04_scheme.webp"
+   },
+   "scheme_scope": "part",
+   "context": {
+    "official_resources": [
+     {
+      "kind": "question_pdf",
+      "label": "Official full question (PDF)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2"
+     }
+    ],
+    "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2",
+    "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_rms_20220224.pdf",
+    "official_scheme_required": true
+   },
+   "provenance": {
+    "extractor": "edexcel-gcse-chop-v1",
+    "review_status": "auto_reconciled",
+    "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_que_20211119.pdf#page=2",
+    "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/design-and-technology/2017/exam-materials/1DT0_1F_rms_20220224.pdf#page=5",
+    "question_source_sha256": "02e26dc021633cb90a0187c6fc53a6bddda22b89b39ffe84facabd3989933aae",
+    "scheme_source_sha256": "ffa5220a7d4156c3cea105e614ccae8db8b9a34ba576e44711ca253f03a5a744",
+    "printed_tariffs": [
+     1
+    ],
+    "original_parts": [
+     "1(c)"
+    ],
+    "source_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.04,
+       0.097801,
+       0.96,
+       0.121558
+      ]
+     },
+     {
+      "page": 3,
+      "bbox": [
+       0.04,
+       0.689591,
+       0.96,
+       0.713347
+      ]
+     }
+    ],
+    "scheme_regions": [
+     {
+      "page": 5,
+      "bbox": [
+       0.04,
+       0.420959,
+       0.96,
+       0.63767
+      ]
+     }
+    ],
+    "tag_review": "model_inferred",
+    "tag_basis": "keyword rules",
+    "tag_confidence": 0.7
+   },
+   "section": "Section A",
+   "historical_only": true
   }
  ],
  "build_signature": "523c51e4b71cbcbc4ad1da0c7e6d0dce57cb457c4ed5af748e207e79ccb31d36"

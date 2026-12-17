@@ -40,6 +40,52 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('DT material tables retain all four products, their marking rows and historical attempts', () => {
+  const reviews = read('tools/boards/common/table-1dt0.json');
+  assert.equal(Object.keys(reviews).length, 34);
+  for (const pid of Object.keys(reviews)) {
+    const pack = read('data/packs/edxdt/' + pid + '.json');
+    const active = pack.questions.filter(q => !q.historical_only);
+    assert.deepEqual(pack.papers[0].question_ids, active.map(q => q.question_id));
+    assert.equal(active.reduce((sum, q) => sum + q.marks, 0), 100);
+    if (pid.includes('2023_JUNE')) {
+      const [a, b] = active;
+      assert.deepEqual([a.part_label, b.part_label], ['1(a)(i)–(iii)', '1(a)(iv)']);
+      assert.deepEqual([a.marks, b.marks], [3, 1]);
+      assert.ok(covers(a.provenance.source_regions, 2, .17, .76));
+      assert.ok(covers(b.provenance.source_regions, 2, .77, .88));
+      assert.equal(b.multiple_choice, false);
+      assert.ok(a.provenance.scheme_regions[0].bbox[3] < b.provenance.scheme_regions[0].bbox[1]);
+    } else {
+      assert.equal(active[0].marks, 4);
+      assert.ok(covers(active[0].provenance.source_regions, 2, .18, .89), pid);
+      assert.ok(active[0].provenance.scheme_regions[0].bbox[1] < .22);
+    }
+    if (pid.endsWith('2021_NOVEMBER_1F')) {
+      assert.deepEqual(active.slice(0, 3).map(q => [q.part_label, q.marks]), [['1(a)', 4], ['1(b)', 2], ['1(c)', 2]]);
+      for (const key of ['Q01_P01', 'Q01_P04']) {
+        const q = pack.questions.find(q => q.question_id === pid + '_' + key);
+        assert.ok(q.historical_only && !q.include_in_custom_pool);
+      }
+    }
+  }
+});
+
+test('DT grids and outline drawings appear on the tasks that require them', () => {
+  for (const [key, page, top, bottom] of [
+    ['2019_JUNE_1A_Q02_P06', 5, .19, .895],
+    ['2019_JUNE_1A_Q04_P14', 10, .25, .911],
+    ['2021_NOVEMBER_1D_Q02_P07', 7, .1, .51],
+    ['2021_NOVEMBER_1F_Q07_P27', 22, .21, .61],
+    ['2023_JUNE_1A_Q07_P26', 23, .11, .73],
+    ['2024_JUNE_1A_Q02_P07', 5, .14, .89],
+    ['2024_JUNE_1A_Q02_P08', 5, .14, .45],
+    ['2024_JUNE_1A_Q05_P17', 15, .37, .8],
+  ]) assert.ok(covers(part('edxdt', 'EDX_1DT0_' + key).source_regions, page, top, bottom), key);
+  const p = paper('edxdt', 'EDX_1DT0_2024_JUNE_1A');
+  assert.ok(!p.find(q => q.part_label === '2(d)(ii)').depends_on_question_ids?.length);
+});
+
 test('IT prompts include both response headings for the corresponding comparison', () => {
   for (const [key, page, end] of [
     ['2018_JANUARY_U1_Q02_P06', 6, .45], ['2018_JANUARY_U1_Q02_P09', 8, .44],
