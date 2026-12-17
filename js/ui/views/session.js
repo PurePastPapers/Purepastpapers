@@ -642,7 +642,7 @@ export async function mount(element, context) {
       const range = picker.querySelector('[data-pick-range]');
       if (range) range.value = '0';
       const output = picker.querySelector('[data-pick-value]');
-      if (output) output.innerHTML = '<span class="markpick__hint">Slide to your mark</span>';
+      if (output) output.innerHTML = `<span class="markpick__hint">${range ? 'Slide to your mark' : 'Tap your mark'}</span>`;
     }
     const markbar = $('[data-markbar]', element);
     if (markbar && !wholePaper) markbar.textContent = markbarText();

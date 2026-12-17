@@ -66,7 +66,9 @@ async function markZero(page) {
   if (!(await answer.isVisible())) await card.locator('[data-open]').click();
   await answer.fill('Synthetic wrong working');
   await card.getByRole('button', { name: /Show mark scheme/ }).click();
-  await card.locator('[data-pick-range]').first().evaluate(range => {
+  const button = card.locator('[data-markpick] [data-pick="1"]').first();
+  if (await button.count()) await button.click();
+  else await card.locator('[data-pick-range]').first().evaluate(range => {
     range.value = '1';
     range.dispatchEvent(new Event('input', { bubbles: true }));
     range.dispatchEvent(new Event('change', { bubbles: true }));
