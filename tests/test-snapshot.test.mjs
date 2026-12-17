@@ -270,9 +270,9 @@ test('real AQA Politics choice groups preserve their two allowed alternatives an
   assert.equal(snapshot.totalMarks, 25);
 });
 
-for (const { subjectSlug, paperId, unit, label, marks } of [
+for (const { subjectSlug, paperId, unit, label, marks, prerequisite } of [
   { subjectSlug: 'edxigmaths', paperId: 'EDX_4MA1_2021_JUNE_2H', unit: 'Q22_U01', label: /Q22$/, marks: 4 },
-  { subjectSlug: 'edxigfpm', paperId: 'EDX_4PM1_2022_JANUARY_02', unit: 'Q10_U05', label: /Q10\(e\)\(i\)–\(ii\)$/, marks: 3 },
+  { subjectSlug: 'edxigfpm', paperId: 'EDX_4PM1_2022_JANUARY_02', unit: 'Q10_U05', label: /Q10\(e\)\(i\)–\(ii\)$/, marks: 3, prerequisite: 'Q10_U04' },
 ]) {
   test(`preserves the original and intermediate saved tests for ${paperId} ${unit}`, async () => {
     const id = `${paperId}_${unit}`;
@@ -289,8 +289,9 @@ for (const { subjectSlug, paperId, unit, label, marks } of [
     const snapshot = makeSnapshot(bundle, [id], []);
     const pinned = await pinTestCrops(snapshot, resolveTestSnapshot(snapshot, bundle), { checksums });
     const [group] = pinned.groups;
-    const [part] = group.parts;
-    assert.equal(group.parts.length, 1);
+    const part = group.parts.at(-1);
+    assert.deepEqual(group.parts.map(p => p.id), prerequisite ? [paperId + '_' + prerequisite, id] : [id]);
+    assert.equal(pinned.totalMarks, prerequisite ? 11 : marks);
     assert.equal(part.maxMarks, marks);
     assert.match(part.reference, label);
 
@@ -301,10 +302,13 @@ for (const { subjectSlug, paperId, unit, label, marks } of [
       [firstPublishedRepair.after, firstPublishedRepair.compatibleCrops[1]],
     ];
     for (const [fingerprint, promptCrops] of precedingVersions) {
-      const saved = { ...pinned, groups: [{ ...group, parts: [{ ...part, fingerprint, promptCrops }] }] };
+      // These versions were saved as standalone questions, before linking (e) to (d).
+      const savedPart = { ...part, label: '', fingerprint, promptCrops };
+      const saved = { ...pinned, totalMarks: marks, groups: [{ ...group, reference: part.reference, parts: [savedPart] }] };
       const resolved = resolveTestSnapshot(saved, bundle, { sourceRevisions: sourceAuditSnapshotRevisions });
       const verified = await verifyTestCrops(saved, resolved, { checksums });
       assert.equal(verified.get(id)?.compatibleRevision, true);
+      assert.deepEqual(verified.get(id).question.depends_on_question_ids ?? [], []);
       assert.equal(verified.get(id).promptRevised, false);
       assert.equal(verified.get(id).schemeRevised, false);
       assert.equal(scoreTestSnapshot(saved, { mode: 'parts', marks: { [id]: marks } }, verified).awarded, marks);

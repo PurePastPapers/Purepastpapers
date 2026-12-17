@@ -959,3 +959,35 @@ test('Question edges keep the final printed line and exclude adjacent tasks and 
   assert.equal(first.page, 7);
   assert.ok(first.bbox[1] * 842 >= 630.6 && first.bbox[1] * 842 <= 631.25);
 });
+
+test('The October AS Physics marking examples stay with (a)(i) and (a)(ii)', () => {
+  const s = n => part('physics', 'EDX_8PH0_2021_OCTOBER_01_Q14_U0' + n).part_scheme_regions;
+  assert.ok(covers(s(1), 14, .19, .235));
+  assert.ok(covers(s(2), 14, .24, .445));
+  assert.equal(s(2).at(-1).bbox[3], s(3).at(-1).bbox[1]);
+  assert.equal(part('physics', 'EDX_8PH0_2020_OCTOBER_01_Q14_U01').scheme_regions.at(-1).page, 17);
+});
+
+test('The graph and its rubric in Biology start at the question header', () => {
+  const s = n => part('biology', 'EDX_8BN0_2022_JUNE_01_Q02_U0' + n).part_scheme_regions;
+  assert.ok(covers(s(2), 6, .31, .72));
+  assert.equal(s(1).at(-1).bbox[3], s(2)[0].bbox[1]);
+  assert.ok(covers(part('biology', 'EDX_9BN0_2021_NOVEMBER_01_Q03_U03').part_scheme_regions, 9, .57, .8));
+});
+
+test('International GCSE Maths starts with the entire answer including working above the number', () => {
+  const s = k => part('edxigmaths', 'EDX_4MA1_2019_JUNE_1FR_Q' + k);
+  const bottom = s('14_U02').part_scheme_regions.at(-1).bbox[3];
+  assert.ok(bottom < .354);
+  assert.equal(bottom, s('14_U01').scheme_regions.at(-1).bbox[3]);
+  assert.equal(s('15_U01').scheme_regions[0].bbox[1], bottom);
+  assert.equal(s('15_U01').scheme_regions.at(-1).page, 10);
+  assert.ok(covers(part('edxigmaths', 'EDX_4MA1_2019_JUNE_1H_Q20_U01').scheme_regions, 20, .153, .21));
+});
+
+test('GCSE Maths keeps the whole elevation diagram and excludes the previous answer', () => {
+  const s = k => part('gcsemaths', 'EDX_1MA1_' + k + '_U01').scheme_regions;
+  assert.ok(covers(s('2022_NOVEMBER_2F_Q19'), 11, .18, .29));
+  assert.ok(covers(s('2022_NOVEMBER_2H_Q02'), 6, .45, .57));
+  assert.ok(s('2019_JUNE_2F_Q04')[0].bbox[1] > .314);
+});

@@ -329,13 +329,13 @@
           0.017821,
           0.093294,
           0.982179,
-          0.400327
+          0.3071678
         ]
       }
     ],
     "scheme_source_sha256": "b8f12095af446812bc7d16ef1e86033ba90e84bed48d4360c30ca391a01225bd",
     "marks": 1,
-    "review": "Start at the table heading. The first answer starts above the printed part number. End before the following table heading and its first answer on the next page. Start at the table heading. The first answer starts above the printed part number.",
+    "review": "Start at the table heading. The first answer starts above the printed part number. End before the following table heading and its first answer on the next page. Start at the table heading. The first answer starts above the printed part number. Stop on p6 at the table boundary before 2(a)(ii).",
     "full_scheme_regions": [
       {
         "page": 6,
@@ -1746,7 +1746,7 @@
         "page": 21,
         "bbox": [
           0.017815,
-          0.178331,
+          0.1335641,
           0.982185,
           0.896989
         ]
@@ -1781,7 +1781,18 @@
     ],
     "scheme_source_sha256": "e7db99d7734ba14cee9919b6cefaa5057a640034a6c4115d38c117a3bf52ddcf",
     "marks": 3,
-    "review": "End before the following table heading and its first answer on the next page."
+    "review": "End before the following table heading and its first answer on the next page. Include the start of the table for 8 on p21, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.017815,
+          0.1335641,
+          0.982185,
+          0.56863
+        ]
+      }
+    ]
   },
   "EDX_9BN0_2021_NOVEMBER_01_Q07_U01": {
     "source_sha256": "de14a5887a628b56f266d9b1830f4b9c76c01a391ff66feca3d41a07549ee139",
@@ -2823,5 +2834,3124 @@
     "scheme_source_sha256": "54e93665457f77cff50bc441a459a46d754aed7e685e66c705e4988f332aa08b",
     "marks": 2,
     "review": "End before the following table heading and its first answer on the next page."
+  },
+  "EDX_8BN0_2017_JUNE_01_Q02_U01": {
+    "source_sha256": "d61d1d8a7d74ae30964d15098d0449b8375e366a9d6c43d9a708726fb7755754",
+    "full_scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.165164,
+          0.982179,
+          0.632331
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.820612
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.408597
+        ]
+      }
+    ],
+    "scheme_source_sha256": "f9e333e2b8c453c35a5b8c9cddeb994e57cbc34b3079f9606a6e89ff3651013f",
+    "marks": 1,
+    "review": "The scheme on p9 starts with 3. End before that page."
+  },
+  "EDX_8BN0_2017_JUNE_01_Q03_U01": {
+    "source_sha256": "d61d1d8a7d74ae30964d15098d0449b8375e366a9d6c43d9a708726fb7755754",
+    "full_scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.590614
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.500328
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.522093
+        ]
+      }
+    ],
+    "scheme_source_sha256": "f9e333e2b8c453c35a5b8c9cddeb994e57cbc34b3079f9606a6e89ff3651013f",
+    "marks": 2,
+    "review": "Include the start of the table for 3 on p9, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.384203
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2017_JUNE_01_Q05_U01": {
+    "source_sha256": "d61d1d8a7d74ae30964d15098d0449b8375e366a9d6c43d9a708726fb7755754",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.099935,
+          0.982179,
+          0.894297
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.694989
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.650031
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.835122
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.726698
+        ]
+      }
+    ],
+    "scheme_source_sha256": "f9e333e2b8c453c35a5b8c9cddeb994e57cbc34b3079f9606a6e89ff3651013f",
+    "marks": 1,
+    "review": "The scheme on p19 starts with 6. End before that page."
+  },
+  "EDX_8BN0_2017_JUNE_01_Q06_U01": {
+    "source_sha256": "d61d1d8a7d74ae30964d15098d0449b8375e366a9d6c43d9a708726fb7755754",
+    "full_scheme_regions": [
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.743829
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.658933
+        ]
+      }
+    ],
+    "scheme_source_sha256": "f9e333e2b8c453c35a5b8c9cddeb994e57cbc34b3079f9606a6e89ff3651013f",
+    "marks": 3,
+    "review": "Include the start of the table for 6 on p19, from the printed rule. The scheme on p21 starts with 7. End before that page. Include the start of the table for 6 on p19, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.402543
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2017_JUNE_01_Q07_U01": {
+    "source_sha256": "d61d1d8a7d74ae30964d15098d0449b8375e366a9d6c43d9a708726fb7755754",
+    "full_scheme_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.1689507,
+          0.982179,
+          0.471878
+        ]
+      },
+      {
+        "page": 22,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.610566
+        ]
+      },
+      {
+        "page": 23,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.588196
+        ]
+      }
+    ],
+    "scheme_source_sha256": "f9e333e2b8c453c35a5b8c9cddeb994e57cbc34b3079f9606a6e89ff3651013f",
+    "marks": 2,
+    "review": "Include the start of the table for 7 on p21, from the printed rule. The scheme on p24 starts with 8. End before that page. Include the start of the table for 7 on p21, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.1689507,
+          0.982179,
+          0.467839
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2017_JUNE_01_Q08_U01": {
+    "source_sha256": "d61d1d8a7d74ae30964d15098d0449b8375e366a9d6c43d9a708726fb7755754",
+    "full_scheme_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.815372
+        ]
+      },
+      {
+        "page": 25,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.5229
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.843955
+        ]
+      }
+    ],
+    "scheme_source_sha256": "f9e333e2b8c453c35a5b8c9cddeb994e57cbc34b3079f9606a6e89ff3651013f",
+    "marks": 1,
+    "review": "Include the start of the table for 8 on p24, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.29432
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2019_JUNE_01_Q01_U01": {
+    "source_sha256": "dac7154c1b864c5376d80c668b11d9a416bda31dc6c63725aaba2df2b66dd75f",
+    "full_scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.017821,
+          0.126092,
+          0.982179,
+          0.8696
+        ]
+      },
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.895671
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.1498052
+        ]
+      }
+    ],
+    "scheme_source_sha256": "cfe8c3ba333f804ae5602ad522e68f8852ac37508ea9c6bd75c6e394edee1dee",
+    "marks": 1,
+    "review": "Stop on p6 at the table boundary before 2."
+  },
+  "EDX_8BN0_2019_JUNE_01_Q01_U04": {
+    "source_sha256": "dac7154c1b864c5376d80c668b11d9a416bda31dc6c63725aaba2df2b66dd75f",
+    "scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.106064,
+          0.982179,
+          0.563684
+        ]
+      },
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.579535,
+          0.982179,
+          0.895671
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.1498052
+        ]
+      }
+    ],
+    "scheme_source_sha256": "cfe8c3ba333f804ae5602ad522e68f8852ac37508ea9c6bd75c6e394edee1dee",
+    "marks": 3,
+    "review": "Stop on p6 at the table boundary before 2."
+  },
+  "EDX_8BN0_2019_JUNE_01_Q02_U01": {
+    "source_sha256": "dac7154c1b864c5376d80c668b11d9a416bda31dc6c63725aaba2df2b66dd75f",
+    "full_scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.1498052,
+          0.982179,
+          0.740015
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.720265
+        ]
+      }
+    ],
+    "scheme_source_sha256": "cfe8c3ba333f804ae5602ad522e68f8852ac37508ea9c6bd75c6e394edee1dee",
+    "marks": 2,
+    "review": "Include the start of the table for 2 on p6, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.1498052,
+          0.982179,
+          0.484281
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2020_OCTOBER_02_Q05_U01": {
+    "source_sha256": "79e1ae296027255b43f4ccb618c7bdb6908aa0839cccbd6bf4cb8adddeb6b1bb",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.150866,
+          0.982179,
+          0.791406
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.507246
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.3348784
+        ]
+      }
+    ],
+    "scheme_source_sha256": "fc74445dd7c11b4a922cd01f0defb2315f3461b2287bdf3bd144016453d60a2e",
+    "marks": 1,
+    "review": "Stop on p16 at the table boundary before 6."
+  },
+  "EDX_8BN0_2020_OCTOBER_02_Q06_U01": {
+    "source_sha256": "79e1ae296027255b43f4ccb618c7bdb6908aa0839cccbd6bf4cb8adddeb6b1bb",
+    "full_scheme_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.3348784,
+          0.982179,
+          0.803498
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.851059
+        ]
+      }
+    ],
+    "scheme_source_sha256": "fc74445dd7c11b4a922cd01f0defb2315f3461b2287bdf3bd144016453d60a2e",
+    "marks": 2,
+    "review": "Include the start of the table for 6 on p16, from the printed rule."
+  },
+  "EDX_8BN0_2022_JUNE_01_Q02_U02": {
+    "source_sha256": "1a46b8b139ff91066211a0062cbe343af7b4ab7ad33403670d37d103c8863914",
+    "scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.3071678,
+          0.982179,
+          0.953088
+        ]
+      }
+    ],
+    "scheme_source_sha256": "b8f12095af446812bc7d16ef1e86033ba90e84bed48d4360c30ca391a01225bd",
+    "marks": 4,
+    "review": "Include the start of the table for 2(a)(ii) on p6, from the printed rule."
+  },
+  "EDX_8BN0_2022_JUNE_02_Q02_U01": {
+    "source_sha256": "5daa271fa2e19f9f5c6103121528ef2e3ab332795667b2c56fae0b8cf47e2c11",
+    "full_scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.119637,
+          0.982179,
+          0.696895
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.025169,
+          0.982179,
+          0.5043794
+        ]
+      }
+    ],
+    "scheme_source_sha256": "3b3750b709d45312f22d7c79ffe0eec6e849d33a44cafdd95ad6d6faa2019a22",
+    "marks": 1,
+    "review": "Stop on p7 at the table boundary before 3."
+  },
+  "EDX_8BN0_2022_JUNE_02_Q03_U01": {
+    "source_sha256": "5daa271fa2e19f9f5c6103121528ef2e3ab332795667b2c56fae0b8cf47e2c11",
+    "full_scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.5043794,
+          0.982179,
+          0.780954
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.017821,
+          0.025169,
+          0.982179,
+          0.742899
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.025169,
+          0.982179,
+          0.419029
+        ]
+      }
+    ],
+    "scheme_source_sha256": "3b3750b709d45312f22d7c79ffe0eec6e849d33a44cafdd95ad6d6faa2019a22",
+    "marks": 3,
+    "review": "Include the start of the table for 3 on p7, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.5043794,
+          0.982179,
+          0.797544
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2023_JUNE_01_Q01_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.017821,
+          0.224414,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 2,
+    "review": "The scheme on p6 starts with 2. End before that page."
+  },
+  "EDX_8BN0_2023_JUNE_01_Q02_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.1499731,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 1,
+    "review": "Include the start of the table for 2 on p6, from the printed rule. The scheme on p9 starts with 3. End before that page. Include the start of the table for 2 on p6, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.1499731,
+          0.982179,
+          0.404155
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2023_JUNE_01_Q03_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.1288123,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 2,
+    "review": "Include the start of the table for 3 on p9, from the printed rule. The scheme on p12 starts with 4. End before that page. Include the start of the table for 3 on p9, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.1288123,
+          0.982179,
+          0.338053
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2023_JUNE_01_Q04_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 2,
+    "review": "Include the start of the table for 4 on p12, from the printed rule. The scheme on p14 starts with 5. End before that page. Include the start of the table for 4 on p12, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.276333
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2023_JUNE_01_Q05_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 1,
+    "review": "Include the start of the table for 5 on p14, from the printed rule. The scheme on p17 starts with 6. End before that page. Include the start of the table for 5 on p14, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.339262
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2023_JUNE_01_Q06_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.1279726,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 4,
+    "review": "Include the start of the table for 6 on p17, from the printed rule. The scheme on p20 starts with 7. End before that page. Include the start of the table for 6 on p17, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.1279726,
+          0.982179,
+          0.929883
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2023_JUNE_01_Q07_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 22,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 2,
+    "review": "Include the start of the table for 7 on p20, from the printed rule. The scheme on p23 starts with 8. End before that page."
+  },
+  "EDX_8BN0_2023_JUNE_01_Q08_U01": {
+    "source_sha256": "3f83cf1cf6406534f0b6a7732f233fc41b6f937871f465aeabcbc8666981c946",
+    "full_scheme_regions": [
+      {
+        "page": 23,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 24,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 25,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.934921
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2ddaa6783f07fbd4dcffb4f15189cacdc5a378fa460cabae294d87cb0b11f178",
+    "marks": 2,
+    "review": "Include the start of the table for 8 on p23, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 23,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.384203
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_01_Q01_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.017821,
+          0.210844,
+          0.982179,
+          0.861535
+        ]
+      },
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.6015719
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 1,
+    "review": "Stop on p5 at the table boundary before 2."
+  },
+  "EDX_8BN0_2025_JUNE_01_Q02_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.6015719,
+          0.982179,
+          0.794214
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.798049
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.255317
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 1,
+    "review": "Include the start of the table for 2 on p5, from the printed rule. The scheme on p8 starts with 3. End before that page. Include the start of the table for 2 on p5, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.6015719,
+          0.982179,
+          0.809956
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_01_Q03_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.658189
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.838359
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 2,
+    "review": "Include the start of the table for 3 on p8, from the printed rule. The scheme on p10 starts with 4. End before that page. Include the start of the table for 3 on p8, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.384119
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_01_Q04_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.412319
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.793617
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 3,
+    "review": "Include the start of the table for 4 on p10, from the printed rule. The scheme on p12 starts with 5. End before that page. Include the start of the table for 4 on p10, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.428053
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_01_Q05_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.755126
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.800257
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.48326
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 1,
+    "review": "Include the start of the table for 5 on p12, from the printed rule. The scheme on p15 starts with 6. End before that page. Include the start of the table for 5 on p12, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.320234
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_01_Q06_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.866975
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.678134
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.838347
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 1,
+    "review": "Include the start of the table for 6 on p15, from the printed rule. The scheme on p18 starts with 7. End before that page. Include the start of the table for 6 on p15, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.339178
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_01_Q07_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.870996
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.734794
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.459491
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 3,
+    "review": "Include the start of the table for 7 on p18, from the printed rule. The scheme on p21 starts with 8. End before that page. Include the start of the table for 7 on p18, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.433898
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_01_Q08_U01": {
+    "source_sha256": "8d1dfeaaa55a124cb8a9877e394b6e6c0e8008da2c7cee08b776c2614de7734a",
+    "full_scheme_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.863552
+        ]
+      },
+      {
+        "page": 22,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.502192
+        ]
+      },
+      {
+        "page": 23,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.865553
+        ]
+      },
+      {
+        "page": 24,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.773448
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d223c0f9ebd2a49db60a2e4a783fe954f0c191eb805dd2244523f8c29b80b5c5",
+    "marks": 1,
+    "review": "Include the start of the table for 8 on p21, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.1076515,
+          0.982179,
+          0.339178
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2025_JUNE_02_Q01_U01": {
+    "source_sha256": "bb33303085955a61b72d7c46b3d83911c48431100678f0490f2993c0453da313",
+    "full_scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.017821,
+          0.134757,
+          0.982179,
+          0.8537
+        ]
+      },
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.6252519
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2459dc19f5e2726ff75e2077c2aa41515be307b4d586398f892cb7baed05919b",
+    "marks": 2,
+    "review": "Stop on p5 at the table boundary before 2."
+  },
+  "EDX_8BN0_2025_JUNE_02_Q02_U01": {
+    "source_sha256": "bb33303085955a61b72d7c46b3d83911c48431100678f0490f2993c0453da313",
+    "full_scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.6252519,
+          0.982179,
+          0.862568
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.875238
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2459dc19f5e2726ff75e2077c2aa41515be307b4d586398f892cb7baed05919b",
+    "marks": 1,
+    "review": "Include the start of the table for 2 on p5, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.6252519,
+          0.982179,
+          0.867594
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2019_JUNE_01_Q05_U01": {
+    "source_sha256": "ba20161fbd978155a57fd2e982ee625039e0611760c3ff6621c350876586896d",
+    "full_scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.169219,
+          0.982179,
+          0.88794
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.899422
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.4601639
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d91f2f0caf967f7a26391d0d9fa4199b10e86567287f585842c516a9a175967e",
+    "marks": 3,
+    "review": "Stop on p14 at the table boundary before 6."
+  },
+  "EDX_9BN0_2019_JUNE_01_Q06_U01": {
+    "source_sha256": "ba20161fbd978155a57fd2e982ee625039e0611760c3ff6621c350876586896d",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.4601639,
+          0.982179,
+          0.771852
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.569318
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.69064
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.604989
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d91f2f0caf967f7a26391d0d9fa4199b10e86567287f585842c516a9a175967e",
+    "marks": 1,
+    "review": "Include the start of the table for 6 on p14, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.4601639,
+          0.982179,
+          0.768239
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2020_OCTOBER_02_Q06_U01": {
+    "source_sha256": "f2a0fca77b00fd8488bf2b072f69d5ee4db87d2342bc9584407dba6c955d74e7",
+    "full_scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.076716,
+          0.982179,
+          0.892973
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.508451
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.5642886
+        ]
+      }
+    ],
+    "scheme_source_sha256": "3046c7e7729ae554158688abef51cca495f0a39c886bca64f0307e83a033ca47",
+    "marks": 2,
+    "review": "Stop on p17 at the table boundary before 7."
+  },
+  "EDX_9BN0_2020_OCTOBER_02_Q07_U01": {
+    "source_sha256": "f2a0fca77b00fd8488bf2b072f69d5ee4db87d2342bc9584407dba6c955d74e7",
+    "full_scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.5642886,
+          0.982179,
+          0.877291
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.421792
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.682674
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.537471
+        ]
+      }
+    ],
+    "scheme_source_sha256": "3046c7e7729ae554158688abef51cca495f0a39c886bca64f0307e83a033ca47",
+    "marks": 2,
+    "review": "Include the start of the table for 7 on p17, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.5642886,
+          0.982179,
+          0.873237
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2020_OCTOBER_03_Q03_U01": {
+    "source_sha256": "53777547e937cf017005d7a749aa67455fce4bbdd761eb558615d19fa43e60f1",
+    "full_scheme_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.017821,
+          0.101705,
+          0.982179,
+          0.854284
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.776896
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.4623472
+        ]
+      }
+    ],
+    "scheme_source_sha256": "c0bd5b75605428cd3b7f6ea7a1a9a2f8aa315319f5a8b65f1f0cedaeb4cb5dad",
+    "marks": 1,
+    "review": "Stop on p10 at the table boundary before 4."
+  },
+  "EDX_9BN0_2020_OCTOBER_03_Q04_U01": {
+    "source_sha256": "53777547e937cf017005d7a749aa67455fce4bbdd761eb558615d19fa43e60f1",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.4623472,
+          0.982179,
+          0.700314
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.916759
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.66041
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.699104
+        ]
+      }
+    ],
+    "scheme_source_sha256": "c0bd5b75605428cd3b7f6ea7a1a9a2f8aa315319f5a8b65f1f0cedaeb4cb5dad",
+    "marks": 1,
+    "review": "Include the start of the table for 4 on p10, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.4623472,
+          0.982179,
+          0.695889
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2021_NOVEMBER_01_Q03_U02": {
+    "source_sha256": "de14a5887a628b56f266d9b1830f4b9c76c01a391ff66feca3d41a07549ee139",
+    "scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017816,
+          0.118349,
+          0.982184,
+          0.5687697
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6ded394e367a2481c745181a39310022b887c8df2d712f923c6066ec8f4bc566",
+    "marks": 3,
+    "review": "Stop on p9 at the table boundary before 3(b)(ii)."
+  },
+  "EDX_9BN0_2021_NOVEMBER_01_Q03_U03": {
+    "source_sha256": "de14a5887a628b56f266d9b1830f4b9c76c01a391ff66feca3d41a07549ee139",
+    "scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017816,
+          0.5687697,
+          0.982184,
+          0.854969
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6ded394e367a2481c745181a39310022b887c8df2d712f923c6066ec8f4bc566",
+    "marks": 2,
+    "review": "Include the start of the table for 3(b)(ii) on p9, from the printed rule."
+  },
+  "EDX_9BN0_2021_NOVEMBER_01_Q04_U01": {
+    "source_sha256": "de14a5887a628b56f266d9b1830f4b9c76c01a391ff66feca3d41a07549ee139",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.017816,
+          0.114223,
+          0.982184,
+          0.854628
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.458539
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.4983874
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6ded394e367a2481c745181a39310022b887c8df2d712f923c6066ec8f4bc566",
+    "marks": 1,
+    "review": "Stop on p12 at the table boundary before 5."
+  },
+  "EDX_9BN0_2021_NOVEMBER_01_Q05_U01": {
+    "source_sha256": "de14a5887a628b56f266d9b1830f4b9c76c01a391ff66feca3d41a07549ee139",
+    "full_scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017816,
+          0.4983874,
+          0.982184,
+          0.887182
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.28498
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.459748
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6ded394e367a2481c745181a39310022b887c8df2d712f923c6066ec8f4bc566",
+    "marks": 3,
+    "review": "Include the start of the table for 5 on p12, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017816,
+          0.4983874,
+          0.982184,
+          0.882987
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2021_NOVEMBER_01_Q08_U01": {
+    "source_sha256": "de14a5887a628b56f266d9b1830f4b9c76c01a391ff66feca3d41a07549ee139",
+    "full_scheme_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.017816,
+          0.155924,
+          0.982184,
+          0.667667
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.512872
+        ]
+      },
+      {
+        "page": 22,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.811711
+        ]
+      },
+      {
+        "page": 23,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.864502
+        ]
+      },
+      {
+        "page": 24,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.2331519
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6ded394e367a2481c745181a39310022b887c8df2d712f923c6066ec8f4bc566",
+    "marks": 1,
+    "review": "Stop on p24 at the table boundary before 9."
+  },
+  "EDX_9BN0_2021_NOVEMBER_01_Q09_U01": {
+    "source_sha256": "de14a5887a628b56f266d9b1830f4b9c76c01a391ff66feca3d41a07549ee139",
+    "full_scheme_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.017816,
+          0.2331519,
+          0.982184,
+          0.872467
+        ]
+      },
+      {
+        "page": 25,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.756261
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.017816,
+          0.025197,
+          0.982184,
+          0.610726
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6ded394e367a2481c745181a39310022b887c8df2d712f923c6066ec8f4bc566",
+    "marks": 1,
+    "review": "Include the start of the table for 9 on p24, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 24,
+        "bbox": [
+          0.017816,
+          0.2331519,
+          0.982184,
+          0.492441
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2021_NOVEMBER_02_Q01_U01": {
+    "source_sha256": "d621deb13d4cd890f249d2d969f1e0eabd4237d35299116184e1f29445f05f12",
+    "full_scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.017821,
+          0.157932,
+          0.982179,
+          0.896374
+        ]
+      },
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.256617
+        ]
+      }
+    ],
+    "scheme_source_sha256": "49ea7e18840033c75dd5f7fc2eb20717225feffdb84fcd4fa92f9d2d70e21c73",
+    "marks": 2,
+    "review": "Stop on p5 at the table boundary before 2."
+  },
+  "EDX_9BN0_2021_NOVEMBER_02_Q02_U01": {
+    "source_sha256": "d621deb13d4cd890f249d2d969f1e0eabd4237d35299116184e1f29445f05f12",
+    "full_scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.256617,
+          0.982179,
+          0.895971
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.508023
+        ]
+      }
+    ],
+    "scheme_source_sha256": "49ea7e18840033c75dd5f7fc2eb20717225feffdb84fcd4fa92f9d2d70e21c73",
+    "marks": 2,
+    "review": "Include the start of the table for 2 on p5, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.256617,
+          0.982179,
+          0.58817
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2021_NOVEMBER_02_Q09_U01": {
+    "source_sha256": "d621deb13d4cd890f249d2d969f1e0eabd4237d35299116184e1f29445f05f12",
+    "full_scheme_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.017821,
+          0.136167,
+          0.982179,
+          0.67338
+        ]
+      },
+      {
+        "page": 27,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.456431
+        ]
+      },
+      {
+        "page": 28,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.763983
+        ]
+      },
+      {
+        "page": 29,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.852744
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.2841596
+        ]
+      }
+    ],
+    "scheme_source_sha256": "49ea7e18840033c75dd5f7fc2eb20717225feffdb84fcd4fa92f9d2d70e21c73",
+    "marks": 1,
+    "review": "Stop on p30 at the table boundary before 10."
+  },
+  "EDX_9BN0_2021_NOVEMBER_02_Q10_U01": {
+    "source_sha256": "d621deb13d4cd890f249d2d969f1e0eabd4237d35299116184e1f29445f05f12",
+    "full_scheme_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.017821,
+          0.2841596,
+          0.982179,
+          0.760844
+        ]
+      },
+      {
+        "page": 31,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.853549
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.89262
+        ]
+      }
+    ],
+    "scheme_source_sha256": "49ea7e18840033c75dd5f7fc2eb20717225feffdb84fcd4fa92f9d2d70e21c73",
+    "marks": 5,
+    "review": "Include the start of the table for 10 on p30, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.017821,
+          0.2841596,
+          0.982179,
+          0.756751
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2022_JUNE_02_Q03_U01": {
+    "source_sha256": "0f95e661162482e03e835b9663a9c7f823d19fde9061cfee64c1608d5749f045",
+    "full_scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017821,
+          0.136167,
+          0.982179,
+          0.698801
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.893679
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.3446191
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b3d373e0fac03dc897667b9b07d88be127a14b88051df610bde2865c7a40dab",
+    "marks": 1,
+    "review": "Stop on p11 at the table boundary before 4."
+  },
+  "EDX_9BN0_2022_JUNE_02_Q04_U01": {
+    "source_sha256": "0f95e661162482e03e835b9663a9c7f823d19fde9061cfee64c1608d5749f045",
+    "full_scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.3446191,
+          0.982179,
+          0.843413
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.90436
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.3661158
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b3d373e0fac03dc897667b9b07d88be127a14b88051df610bde2865c7a40dab",
+    "marks": 2,
+    "review": "Include the start of the table for 4 on p11, from the printed rule. Stop on p13 at the table boundary before 5."
+  },
+  "EDX_9BN0_2022_JUNE_02_Q05_U01": {
+    "source_sha256": "0f95e661162482e03e835b9663a9c7f823d19fde9061cfee64c1608d5749f045",
+    "full_scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.3661158,
+          0.982179,
+          0.885013
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.887029
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.532592
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b3d373e0fac03dc897667b9b07d88be127a14b88051df610bde2865c7a40dab",
+    "marks": 1,
+    "review": "Include the start of the table for 5 on p13, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.3661158,
+          0.982179,
+          0.879975
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2022_JUNE_02_Q06_U01": {
+    "source_sha256": "0f95e661162482e03e835b9663a9c7f823d19fde9061cfee64c1608d5749f045",
+    "full_scheme_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.118331,
+          0.982179,
+          0.82388
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.561892
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.5345627
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b3d373e0fac03dc897667b9b07d88be127a14b88051df610bde2865c7a40dab",
+    "marks": 1,
+    "review": "Stop on p18 at the table boundary before 7."
+  },
+  "EDX_9BN0_2022_JUNE_02_Q07_U01": {
+    "source_sha256": "0f95e661162482e03e835b9663a9c7f823d19fde9061cfee64c1608d5749f045",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.5345627,
+          0.982179,
+          0.893478
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.840072
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.415882
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.877557
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b3d373e0fac03dc897667b9b07d88be127a14b88051df610bde2865c7a40dab",
+    "marks": 2,
+    "review": "Include the start of the table for 7 on p18, from the printed rule."
+  },
+  "EDX_9BN0_2022_JUNE_03_Q04_U01": {
+    "source_sha256": "f1d3a97171fb5b5fc7e4e5655e0f9084a57ffe0cabda2af370dcae92520eaa96",
+    "full_scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.144026,
+          0.982179,
+          0.862854
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.6027475
+        ]
+      }
+    ],
+    "scheme_source_sha256": "178b8a218319f0e7a07d91a8653658e9daf89834064ab07de4606bcb1bee8e96",
+    "marks": 2,
+    "review": "Stop on p14 at the table boundary before 5."
+  },
+  "EDX_9BN0_2022_JUNE_03_Q05_U01": {
+    "source_sha256": "f1d3a97171fb5b5fc7e4e5655e0f9084a57ffe0cabda2af370dcae92520eaa96",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.6027475,
+          0.982179,
+          0.907643
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.862802
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.794215
+        ]
+      }
+    ],
+    "scheme_source_sha256": "178b8a218319f0e7a07d91a8653658e9daf89834064ab07de4606bcb1bee8e96",
+    "marks": 2,
+    "review": "Include the start of the table for 5 on p14, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.6027475,
+          0.982179,
+          0.902605
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2023_JUNE_02_Q05_U01": {
+    "source_sha256": "ef0592ee3a4871f1d6cb0010b5cf923230697578e9899759a527191c5cc5108e",
+    "full_scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.100497,
+          0.982179,
+          0.81941
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.534159
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.6635429
+        ]
+      }
+    ],
+    "scheme_source_sha256": "920c5feb4e180b661b9653d85e92000dea9b3b2c1a6122710d604f76fb474037",
+    "marks": 3,
+    "review": "Stop on p14 at the table boundary before 6."
+  },
+  "EDX_9BN0_2023_JUNE_02_Q06_U01": {
+    "source_sha256": "ef0592ee3a4871f1d6cb0010b5cf923230697578e9899759a527191c5cc5108e",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.6635429,
+          0.982179,
+          0.875228
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.706099
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.453143
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.856888
+        ]
+      }
+    ],
+    "scheme_source_sha256": "920c5feb4e180b661b9653d85e92000dea9b3b2c1a6122710d604f76fb474037",
+    "marks": 1,
+    "review": "Include the start of the table for 6 on p14, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.6635429,
+          0.982179,
+          0.872189
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2023_JUNE_02_Q07_U01": {
+    "source_sha256": "ef0592ee3a4871f1d6cb0010b5cf923230697578e9899759a527191c5cc5108e",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.192026,
+          0.982179,
+          0.790339
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.76676
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.79966
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.4299342
+        ]
+      }
+    ],
+    "scheme_source_sha256": "920c5feb4e180b661b9653d85e92000dea9b3b2c1a6122710d604f76fb474037",
+    "marks": 5,
+    "review": "Stop on p21 at the table boundary before 8."
+  },
+  "EDX_9BN0_2023_JUNE_02_Q08_U01": {
+    "source_sha256": "ef0592ee3a4871f1d6cb0010b5cf923230697578e9899759a527191c5cc5108e",
+    "full_scheme_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.4299342,
+          0.982179,
+          0.820015
+        ]
+      },
+      {
+        "page": 22,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.870794
+        ]
+      },
+      {
+        "page": 23,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.864748
+        ]
+      },
+      {
+        "page": 24,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.872809
+        ]
+      }
+    ],
+    "scheme_source_sha256": "920c5feb4e180b661b9653d85e92000dea9b3b2c1a6122710d604f76fb474037",
+    "marks": 2,
+    "review": "Include the start of the table for 8 on p21, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.4299342,
+          0.982179,
+          0.816774
+        ]
+      },
+      {
+        "page": 23,
+        "bbox": [
+          0.017821,
+          0.453815,
+          0.982179,
+          0.864748
+        ]
+      },
+      {
+        "page": 24,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.877227
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2023_JUNE_03_Q04_U01": {
+    "source_sha256": "9881ce7586a78469d2a7f8effffd04af3bec8d1dde7afc079f083be01f407b65",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.017821,
+          0.076322,
+          0.982179,
+          0.861113
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.5354024
+        ]
+      }
+    ],
+    "scheme_source_sha256": "188556b1a76268959ed0d2ccbd53494b85f79d109cfc630aede840cf654c83a8",
+    "marks": 2,
+    "review": "Stop on p11 at the table boundary before 5."
+  },
+  "EDX_9BN0_2023_JUNE_03_Q05_U01": {
+    "source_sha256": "9881ce7586a78469d2a7f8effffd04af3bec8d1dde7afc079f083be01f407b65",
+    "full_scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.5354024,
+          0.982179,
+          0.703875
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.838715
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.747204
+        ]
+      }
+    ],
+    "scheme_source_sha256": "188556b1a76268959ed0d2ccbd53494b85f79d109cfc630aede840cf654c83a8",
+    "marks": 1,
+    "review": "Include the start of the table for 5 on p11, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.017821,
+          0.5354024,
+          0.982179,
+          0.721399
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2023_JUNE_03_Q06_U01": {
+    "source_sha256": "9881ce7586a78469d2a7f8effffd04af3bec8d1dde7afc079f083be01f407b65",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.076322,
+          0.982179,
+          0.863699
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.744181
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.4709123
+        ]
+      }
+    ],
+    "scheme_source_sha256": "188556b1a76268959ed0d2ccbd53494b85f79d109cfc630aede840cf654c83a8",
+    "marks": 3,
+    "review": "Stop on p16 at the table boundary before 7."
+  },
+  "EDX_9BN0_2023_JUNE_03_Q07_U01": {
+    "source_sha256": "9881ce7586a78469d2a7f8effffd04af3bec8d1dde7afc079f083be01f407b65",
+    "full_scheme_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.4709123,
+          0.982179,
+          0.796428
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.431774
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.858493
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.902427
+        ]
+      }
+    ],
+    "scheme_source_sha256": "188556b1a76268959ed0d2ccbd53494b85f79d109cfc630aede840cf654c83a8",
+    "marks": 2,
+    "review": "Include the start of the table for 7 on p16, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.4709123,
+          0.982179,
+          0.813953
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2024_JUNE_02_Q06_U01": {
+    "source_sha256": "211ce4b5b6c00b28c905849e07583880954da41ce73dfb88778131c946268287",
+    "full_scheme_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.121297,
+          0.982179,
+          0.827673
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.540238
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.443067
+        ]
+      }
+    ],
+    "scheme_source_sha256": "eae5e4b524373441a87a746ce6651f9e04359b6986a25c52fa51a556f99d1081",
+    "marks": 1,
+    "review": "The scheme on p19 starts with 7. End before that page."
+  },
+  "EDX_9BN0_2024_JUNE_02_Q06_U04": {
+    "source_sha256": "211ce4b5b6c00b28c905849e07583880954da41ce73dfb88778131c946268287",
+    "scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017821,
+          0.106921,
+          0.982179,
+          0.461591
+        ]
+      }
+    ],
+    "scheme_source_sha256": "eae5e4b524373441a87a746ce6651f9e04359b6986a25c52fa51a556f99d1081",
+    "marks": 3,
+    "review": "The scheme on p19 starts with 7. End before that page."
+  },
+  "EDX_9BN0_2024_JUNE_02_Q07_U01": {
+    "source_sha256": "211ce4b5b6c00b28c905849e07583880954da41ce73dfb88778131c946268287",
+    "full_scheme_regions": [
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.1499731,
+          0.982179,
+          0.701867
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.889738
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.570871
+        ]
+      }
+    ],
+    "scheme_source_sha256": "eae5e4b524373441a87a746ce6651f9e04359b6986a25c52fa51a556f99d1081",
+    "marks": 2,
+    "review": "Include the start of the table for 7 on p19, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 19,
+        "bbox": [
+          0.017821,
+          0.1499731,
+          0.982179,
+          0.40355
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2025_JUNE_01_Q01_U01": {
+    "source_sha256": "941752a6b1e168a117e62e520f28f92696e996de83ea0ec39d95d6681ae7ffae",
+    "full_scheme_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.017821,
+          0.100597,
+          0.982179,
+          0.936154
+        ]
+      },
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.025166,
+          0.982179,
+          0.6377089
+        ]
+      }
+    ],
+    "scheme_source_sha256": "3bdcd0342583fa523b08b7ce03e43383e3f6a9c38cb4b8c54d61553d18bc6bad",
+    "marks": 3,
+    "review": "Stop on p5 at the table boundary before 2."
+  },
+  "EDX_9BN0_2025_JUNE_01_Q02_U01": {
+    "source_sha256": "941752a6b1e168a117e62e520f28f92696e996de83ea0ec39d95d6681ae7ffae",
+    "full_scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.6377089,
+          0.982179,
+          0.844751
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.017821,
+          0.025166,
+          0.982179,
+          0.725765
+        ]
+      }
+    ],
+    "scheme_source_sha256": "3bdcd0342583fa523b08b7ce03e43383e3f6a9c38cb4b8c54d61553d18bc6bad",
+    "marks": 1,
+    "review": "Include the start of the table for 2 on p5, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017821,
+          0.6377089,
+          0.982179,
+          0.839717
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2025_JUNE_02_Q05_U01": {
+    "source_sha256": "0df1edc5d74dd2be33b5fa7d39ae94807c003632f3cf6f8dbac8f970e51a209c",
+    "full_scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.017821,
+          0.136167,
+          0.982179,
+          0.859519
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.764432
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.5090353
+        ]
+      }
+    ],
+    "scheme_source_sha256": "72eb7ed65ad6044c24998e92edcd1ce52a07b0ae31968f045ea27aabbfc3d39d",
+    "marks": 1,
+    "review": "Stop on p14 at the table boundary before 6."
+  },
+  "EDX_9BN0_2025_JUNE_02_Q06_U01": {
+    "source_sha256": "0df1edc5d74dd2be33b5fa7d39ae94807c003632f3cf6f8dbac8f970e51a209c",
+    "full_scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.5090353,
+          0.982179,
+          0.646309
+        ]
+      },
+      {
+        "page": 15,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.802461
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.856686
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017821,
+          0.025191,
+          0.982179,
+          0.821139
+        ]
+      }
+    ],
+    "scheme_source_sha256": "72eb7ed65ad6044c24998e92edcd1ce52a07b0ae31968f045ea27aabbfc3d39d",
+    "marks": 1,
+    "review": "Include the start of the table for 6 on p14, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.017821,
+          0.5090353,
+          0.982179,
+          0.673922
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2016_JUNE_01_Q01_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 5,
+        "bbox": [
+          0.017815,
+          0.100257,
+          0.982185,
+          0.85837
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 2,
+    "review": "The scheme on p6 starts with 2. End before that page."
+  },
+  "EDX_8BN0_2016_JUNE_01_Q02_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.56654
+        ]
+      },
+      {
+        "page": 7,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.700809
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.45576
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 2,
+    "review": "Include the start of the table for 2 on p6, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.314808
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2016_JUNE_01_Q03_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.017815,
+          0.100433,
+          0.982185,
+          0.641341
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.59255
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 1,
+    "review": "The scheme on p11 starts with 4. End before that page."
+  },
+  "EDX_8BN0_2016_JUNE_01_Q04_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.70182
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.431265
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 1,
+    "review": "Include the start of the table for 4 on p11, from the printed rule. The scheme on p13 starts with 5. End before that page. Include the start of the table for 4 on p11, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.224992
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2016_JUNE_01_Q05_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.580353
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.633476
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 4,
+    "review": "Include the start of the table for 5 on p13, from the printed rule. The scheme on p15 starts with 6. End before that page. Include the start of the table for 5 on p13, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.57619
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2016_JUNE_01_Q06_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.017815,
+          0.1288599,
+          0.982185,
+          0.564222
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.900601
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.543562
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 1,
+    "review": "Include the start of the table for 6 on p15, from the printed rule. The scheme on p18 starts with 7. End before that page. Include the start of the table for 6 on p15, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.017815,
+          0.1288599,
+          0.982185,
+          0.228319
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2016_JUNE_01_Q07_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.600004
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.588521
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 1,
+    "review": "Include the start of the table for 7 on p18, from the printed rule. The scheme on p20 starts with 8. End before that page. Include the start of the table for 7 on p18, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.247472
+        ]
+      }
+    ]
+  },
+  "EDX_8BN0_2016_JUNE_01_Q08_U01": {
+    "source_sha256": "e5809510474dc703d7541542659bfecc32e1c12e1ce8c51282148b655df0be61",
+    "full_scheme_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.792037
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.868343
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0b24370f4ba9d8f0072278a0bb7fc60caf9e75ad6f7d3e79438e0d351fd49fb5",
+    "marks": 1,
+    "review": "Include the start of the table for 8 on p20, from the printed rule.",
+    "scheme_regions": [
+      {
+        "page": 20,
+        "bbox": [
+          0.017815,
+          0.1280199,
+          0.982185,
+          0.224992
+        ]
+      }
+    ]
+  },
+  "EDX_9BN0_2019_JUNE_02_Q07_U01": {
+    "source_sha256": "885a5c508039414a687bb72e7f38d4bb3ba067710af1464bbfdd36dd8518d247",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.017815,
+          0.100433,
+          0.982185,
+          0.725323
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.798
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.896083
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.017815,
+          0.025201,
+          0.982185,
+          0.1335641
+        ]
+      }
+    ],
+    "scheme_source_sha256": "e7db99d7734ba14cee9919b6cefaa5057a640034a6c4115d38c117a3bf52ddcf",
+    "marks": 1,
+    "review": "Stop on p21 at the table boundary before 8."
   }
 }
