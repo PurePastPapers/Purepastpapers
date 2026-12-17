@@ -159,3 +159,29 @@ test('Further Maths standalone practice supplies the printed mean and identifies
   assert.ok(mean.provenance.context_regions.some(({ page, bbox }) => page === 12 && bbox[1] <= .227 && bbox[3] >= .292));
   assert.match(unit('8FM0_2025_JUNE_01', 'Q09_U02').context.shared_stem_html, /shortest distance/);
 });
+
+test('Biology keeps the next answer out of the preceding scheme and includes it in its own first row', () => {
+  const paper = id => load('packs/biology/EDX_' + id + '.json').questions;
+  for (const [name, number, page, top] of [
+    ['9BN0_2024_JUNE_01', '5', 11, .622], ['9BN0_2024_JUNE_01', '10', 24, .182],
+    ['8BN0_2022_JUNE_01', '3', null, .15],
+  ]) {
+    const parts = paper(name);
+    const q = parts.find(q => q.question_number === number);
+    const prev = parts.find(q => +q.question_number === +number - 1);
+    for (const [first] of [q.provenance.scheme_regions, q.provenance.part_scheme_regions]) {
+      if (page) assert.equal(first.page, page);
+      assert.ok(first.bbox[1] < top);
+      const last = prev.provenance.scheme_regions.at(-1);
+      assert.ok(last.page < first.page || (last.page === first.page && last.bbox[3] <= first.bbox[1]));
+    }
+  }
+  for (const paperId of ['8BN0_SAMPLE_01', '8BN0_SAMPLE_02', '9BN0_SAMPLE_01', '9BN0_SAMPLE_02', '9BN0_SAMPLE_03']) {
+    const parts = paper(paperId);
+    for (const [i, part] of parts.entries()) {
+      if (i && parts[i-1].question_number !== part.question_number) {
+        assert.ok(parts[i-1].provenance.scheme_regions.at(-1).page < part.provenance.scheme_regions[0].page, part.question_id);
+      }
+    }
+  }
+});
