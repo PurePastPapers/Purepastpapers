@@ -1521,3 +1521,16 @@ test('Edexcel GCSE Maths appends the relevant worked answer without unrelated ta
   assert.ok(covers(v('2025_JUNE_3F_Q25_U01').scheme_regions, 23, .13, .85));
   assert.ok(!v('2022_JUNE_3H_Q18_U01').scheme_regions.some(a => a.page === 23));
 });
+
+test('A geometric-series proof example and a labour-market diagram survive unusual page endings', () => {
+  const pid = 'EDX_9MA0_2020_OCTOBER_02';
+  const [a,b] = paper('maths', pid).filter(q => q.question_number === '15');
+  assert.ok(covers(a.provenance.part_scheme_regions, 27, .827, .999));
+  assert.ok(covers(a.provenance.part_scheme_regions, 28, .115, .24));
+  assert.match(a.scheme_source_note, /printed|original/);
+  assert.ok(!b.provenance.part_scheme_regions.some(r => r.page === 28));
+  assert.ok(covers(b.provenance.scheme_regions, 27, .827, .999));
+  const rows = part('edxalecona', 'EDX_9EC0_2021_OCTOBER_01_Q01B').scheme_regions;
+  assert.ok(covers(rows, 5, .11, .48));
+  assert.deepEqual(rows.map(r => r.page), [4,5]);
+});
