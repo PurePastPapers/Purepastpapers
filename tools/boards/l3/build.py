@@ -310,11 +310,11 @@ def build_paper(sid, cfg, cand, cache, subject, write):
     if existing:
         saved = reviewed_layout(slug, pk, questions, write)
         pk, questions, assets = saved['paper'], saved['questions'], saved['assets']
-    if sid == 'BTEC_L3_APPSCI':
+    if sid in ('BTEC_L3_APPSCI', 'BTEC_L3_BUS'):
         if str(REPO) not in sys.path:
             sys.path.insert(0, str(REPO))
         from tools.boards.common import table_rows
-        table_rows.apply('appsci', pid, questions, assets, qp, ms)
+        table_rows.apply(sid.split('_')[-1].lower(), pid, questions, assets, qp, ms)
     return paper, {'paper': pk, 'questions': questions, 'assets': assets}, 'ok'
 
 

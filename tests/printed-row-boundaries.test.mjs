@@ -40,6 +40,32 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('Business retains the forecast, graph and accounts that students must complete', () => {
+  for (const [key, page, top, bottom] of [
+    ['2017_JUNE_U3_Q09_P11', 10, .19, .84],
+    ['2017_JUNE_U3_Q10_P13', 12, .2, .914],
+    ['2018_JANUARY_U3_Q09_P11', 15, .12, .854],
+    ['2022_JUNE_U3_Q11_P16', 20, .1, .18],
+    ['2022_JUNE_U3_Q11_P16', 19, .15, .67],
+    ['2023_JUNE_U3_Q10_P12', 12, .37, .42],
+    ['2023_JUNE_U3_Q11_P15', 18, .19, .91],
+    ['2024_JANUARY_U3_Q10_P10', 12, .12, .83],
+    ['2024_JANUARY_U3_Q10_P13', 12, .19, .83],
+  ]) assert.ok(covers(part('btecbus', 'BTEC_BUS_' + key).question_regions, page, top, bottom), key);
+});
+
+test('The whole of 11(a) is one scored task and only the comparison needs the earlier work', () => {
+  for (const session of ['2022_JUNE', '2023_JUNE', '2024_JANUARY']) {
+    const tasks = paper('btecbus', 'BTEC_BUS_' + session + '_U3').filter(q => q.question_number === '11');
+    assert.equal(tasks[0].part_label, '11(a)');
+    assert.equal(tasks[0].marks, session.startsWith('2022') ? 7 : 5);
+    if (session.startsWith('2024')) {
+      assert.deepEqual(tasks[3].depends_on_question_ids, [tasks[0].question_id]);
+      for (const j of [1, 2, 4]) assert.ok(!tasks[j].depends_on_question_ids?.length);
+    }
+  }
+});
+
 test('Computer Science keeps the printed table, grid, flowchart and final trace row', () => {
   for (const [key, page, top, bottom] of [
     ['2023_JUNE_01_Q01_P01', 2, .27, .425],
