@@ -19,7 +19,7 @@ export function roadmap() {
     ${PHASES.map(
       (phase) => html`<li class="phase ${phase.status === 'live' ? 'phase--live' : ''}">
         <span class="phase__num" aria-hidden="true">${phase.id}</span>
-        <div><p class="row row--tight"><strong>${phase.title}</strong>${phase.status === 'live' ? liveBadge() : phase.status === 'pilot' ? html`<span class="badge badge--live">School pilot</span>` : html`<span class="badge badge--soon">Coming soon</span>`}</p><p class="muted">${phase.summary}</p></div>
+        <div><p class="row row--tight"><strong>${phase.title}</strong>${phase.status === 'live' ? liveBadge() : phase.status === 'pilot' ? html`<span class="badge badge--live">School pilot</span>` : phase.status === 'partial' ? html`<span class="badge badge--live">Partly live</span>` : html`<span class="badge badge--soon">Coming soon</span>`}</p><p class="muted">${phase.summary}</p></div>
       </li>`,
     )}
   </ol>`;

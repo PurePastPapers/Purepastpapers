@@ -6,9 +6,14 @@ context. Shadows are **not** Pearson/Edexcel questions and must never be shown o
 as real exam content. Each one links to the real question it shadows through
 `original_question_id` (which points to `data/packs/...`).
 
-These files are **not on the live site** (`/data/examki/` is in `.assetsignore`) and are
-**not** in Practice. They are stored here for ExamKI (FSRS review of methods). Putting them
-on the site needs William's go-ahead.
+These files are **not on the live site** (`/data/examki/` is in `.assetsignore`). They are
+stored here for ExamKI (FSRS review of methods) and are the source of the **AI practice
+papers**: `tools/examki/publish/build.py` typesets them (exam-style HTML, diagrams, mark
+schemes) into `data/packs/examki-ai/<PAPER>_AI.json` (three AI versions, A/B/C, of each
+paper, `paper_type`/`source_type` `ai_past_paper`) and `data/examki-assets/<PAPER>.json`
+(the diagrams). On the site they are labelled AI-written everywhere, listed under AI practice
+papers (`/ai-papers`), and enter Practice only when a student chooses the AI question source.
+See `tools/examki/publish/README.md`.
 
 ## What is here
 

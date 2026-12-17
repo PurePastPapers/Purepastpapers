@@ -21,7 +21,7 @@ for (const subject of subjects) {
   const questions = bundle.questions.filter(q => q.source_type === 'real_past_paper');
   const ids = new Set(questions.map(q => q.question_id));
   const indexed = bundle.papers.filter(p => p.paper_type === 'real_past_paper' && p.question_ids.some(id => ids.has(id)));
-  rows.push({ subject, questions: questions.length, indexed: indexed.length, papers: bundle.papers.length });
+  rows.push({ subject, questions: questions.length, indexed: indexed.length, papers: bundle.papers.filter(p => p.paper_type !== 'ai_past_paper').length });
   invalidateContent();
 }
 const brand = `<span class="public-mark" aria-hidden="true"><svg viewBox="${PPP_VIEWBOX}"><path fill="currentColor" fill-rule="evenodd" d="${PPP_PATH}"/></svg></span>Pure Past Papers`;
