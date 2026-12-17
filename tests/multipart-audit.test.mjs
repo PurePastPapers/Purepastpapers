@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { sectionsFor } from '../js/engine/examiner-report.js';
 import { filterQuestionCards } from '../js/engine/filter-engine.js';
-import { expandLinkedIds, linkGroups, restoreBranchDrafts, retiredLinkedMembers, runnerItems } from '../js/engine/linked-parts.js';
+import { expandLinkedIds, linkGroups, restoreBranchDrafts, restorePracticeSelection, retiredLinkedMembers, runnerItems } from '../js/engine/linked-parts.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import { createTestSnapshot, pinTestCrops, resolveTestSnapshot, scoreTestSnapshot, verifyTestCrops } from '../js/engine/test-snapshot.js';
 import { sourceAuditSnapshotRevisions as sourceRevisions } from '../js/engine/source-audit-snapshot-revisions.js';
@@ -235,4 +235,28 @@ test('A qualitative model comparison can use the printed premise independently',
   const b = questionsById.get(pid + '_Q03_U02');
   assert.match(b.context.shared_stem_html, /projection speed/);
   assert.deepEqual(expandLinkedIds([b.question_id],questionsById),[b.question_id]);
+});
+
+test('Old practice selections survive retired groups and the OCR cord graph correction', () => {
+  for (const [slug, pid, names] of [
+    ['edxigfpm', 'EDX_4PM1_2023_JUNE_02', ['Q07_U02', 'Q07_U04']],
+    ['edxigmaths', 'EDX_4MA1_2025_JUNE_2H', ['Q13_U02', 'Q13_U03', 'Q13_U04']],
+    ['edxstats', 'EDX_1ST0_2023_JUNE_1H', ['Q06_P22', 'Q06_P23']],
+    ['ocrchemb', 'OCR_H433_2021_NOVEMBER_01', ['Q34_d', 'Q34_e_i']],
+    ['ocrphysb', 'OCR_H557_2024_JUNE_03', ['Q01_b_ii', 'Q01_b_iii', 'Q01_c_ii']],
+  ]) {
+    const {questionsById} = bank(slug, pid);
+    const ids = names.map(name => pid + '_' + name);
+    assert.deepEqual(retiredLinkedMembers('LINKED_' + ids[0], questionsById), ids);
+  }
+  const pid = 'OCR_H556_2024_JUNE_01';
+  const {questionsById} = bank('ocrphysics', pid);
+  const prefix = pid + '_Q18_a_', first = prefix + 'i', branch = 'LINKED_BRANCH_' + prefix;
+  assert.deepEqual(retiredLinkedMembers(branch + 'ii', questionsById), [first, prefix + 'ii']);
+  const pool = [...questionsById.values()].filter(q => q.include_in_custom_pool !== false);
+  assert.deepEqual(restorePracticeSelection([first, prefix + 'ii'], questionsById, pool), [prefix + 'ii']);
+  for (const part of ['iii', 'iv_1', 'iv_2']) {
+    assert.deepEqual(restorePracticeSelection([branch + part], questionsById, pool), [branch + part]);
+    assert.ok(!expandLinkedIds([branch + part], questionsById).includes(first));
+  }
 });

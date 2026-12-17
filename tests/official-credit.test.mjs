@@ -45,7 +45,10 @@ test('credit is a deliberate full-score action while previous marks remain intac
   assert.match(picker, /data-pick="3"/);
   assert.doesNotMatch(picker, /data-pick="0"|type="range"/);
   assert.match(picker, /Record 3 marks/);
-  assert.match(String(markPicker({id:'Q', max:3})), /type="range"/);
+  const ordinary = String(markPicker({id:'Q', max:3}));
+  assert.deepEqual([...ordinary.matchAll(/data-pick="(\d+)"/g)].map(match => +match[1]), [0, 1, 2, 3]);
+  assert.doesNotMatch(ordinary, /Record 3 marks/);
+  assert.match(String(markPicker({id:'Q', max:11})), /type="range"/);
 });
 
 test('the cord graph keeps its erratum and supplied table value without charging an automatic mark', () => {

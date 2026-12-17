@@ -9,6 +9,9 @@ const BRANCH_PREFIX = 'LINKED_BRANCH_';
 // These published groups were retired after checking the printed context.
 // Preserve their selected parts in drafts saved before the dependency correction.
 const retiredGroups = new Map([
+  ['LINKED_BRANCH_OCR_H556_2024_JUNE_01_Q18_a_ii', [
+    'OCR_H556_2024_JUNE_01_Q18_a_i', 'OCR_H556_2024_JUNE_01_Q18_a_ii',
+  ]],
   ['LINKED_OCR_H556_2024_JUNE_01_Q18_a_i', [
     'OCR_H556_2024_JUNE_01_Q18_a_i', 'OCR_H556_2024_JUNE_01_Q18_a_ii', 'OCR_H556_2024_JUNE_01_Q18_a_iii',
     'OCR_H556_2024_JUNE_01_Q18_a_iv_1', 'OCR_H556_2024_JUNE_01_Q18_a_iv_2',
@@ -43,6 +46,22 @@ const retiredGroups = new Map([
 // Old drafts can still name a group whose calculation and prior task
 // are now resolved on their own. Retain exactly those formerly selected IDs.
 for (const [paper, ...selections] of [
+  ['EDX_1ST0_2019_JUNE_2H', 'Q08_P29 Q08_P30'],
+  ['EDX_1ST0_2023_JUNE_1H', 'Q06_P22 Q06_P23'],
+  ['EDX_4MA1_2020_NOVEMBER_1HR', 'Q11_U02 Q11_U03'],
+  ['EDX_4MA1_2020_NOVEMBER_2H', 'Q10_U02 Q10_U03 Q10_U04'],
+  ['EDX_4MA1_2021_JANUARY_1HR', 'Q11_U02 Q11_U03 Q11_U04'],
+  ['EDX_4MA1_2022_JANUARY_1H', 'Q12_U02 Q12_U03 Q12_U04'],
+  ['EDX_4MA1_2022_JUNE_2H', 'Q13_U02 Q13_U03 Q13_U04'],
+  ['EDX_4MA1_2024_JUNE_2H', 'Q13_U02 Q13_U03 Q13_U04'],
+  ['EDX_4MA1_2024_NOVEMBER_2H', 'Q13_U02 Q13_U03 Q13_U04'],
+  ['EDX_4MA1_2025_JUNE_1HR', 'Q12_U02 Q12_U03'],
+  ['EDX_4MA1_2025_JUNE_2H', 'Q13_U02 Q13_U03 Q13_U04'],
+  ['EDX_4PM1_2020_JANUARY_01', 'Q09_U02 Q09_U03'],
+  ['EDX_4PM1_2020_NOVEMBER_01R', 'Q05_U02 Q05_U03'],
+  ['EDX_4PM1_2023_JUNE_02', 'Q07_U02 Q07_U04'],
+  ['OCR_H433_2021_NOVEMBER_01', 'Q34_d Q34_e_i'],
+  ['OCR_H557_2024_JUNE_03', 'Q01_b_ii Q01_b_iii Q01_c_ii'],
   ['AQA_7402_2017_JUNE_01', 'Q09_2 Q09_3'],
   ['AQA_7402_2018_JUNE_01', 'Q04_1 Q04_2'],
   ['AQA_7402_2018_JUNE_03', 'Q02_2 Q02_3', 'Q04_1 Q04_2'],
