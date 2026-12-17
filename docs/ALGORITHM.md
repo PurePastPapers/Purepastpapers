@@ -122,6 +122,11 @@ mark range and that a result is not committed twice.
 | AI suggested mark | Only when entitled and the part is covered; fills the picker, never saves |
 | Practice attempt | Each saved review also adds the target part's mark to `progress.question_attempts` (`origin: 'examki'`), so it counts in the coin league and Data Hub; it never adds a card |
 
+Examki starts the availability lookup on the answer screen and keeps its result in memory for
+up to 60 seconds within the same account's study view. Each score requires an explicit request
+and the scoring endpoint checks access and evidence again. The Examki browser test covers the
+early lookup, reuse on the next card, typed and Pencil requests, and the separate review save.
+
 ### 6a. Memory charts (`js/examki/memory.js`, "How well you remember it")
 
 **Misses are drawn as 0%.** FSRS gives R = 1 straight after any review, including Again, because

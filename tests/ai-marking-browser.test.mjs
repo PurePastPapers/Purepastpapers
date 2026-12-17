@@ -409,7 +409,7 @@ test('Build a Test marks typed and Pencil answers together and explains which pa
     await batch.getByText(`Checked ${typedIds.length + 1} of ${typedIds.length + 1} answers.`, { exact: false }).waitFor();
     const scores = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
     assert.deepEqual(scores.map(call => call.questionId).sort(), [...typedIds, inkId].sort());
-    assert.equal(await page.evaluate(() => window.aiFixturePeak), 4, 'scoring overlaps within the four-request limit');
+    assert.equal(await page.evaluate(() => window.aiFixturePeak), 6, 'scoring overlaps within the six-request limit');
     const handwritten = scores.find(call => call.questionId === inkId);
     assert.match(handwritten.image.dataUrl, /^data:image\/jpeg;base64,/);
     assert.equal(Object.hasOwn(handwritten, 'answerText'), false);
@@ -449,7 +449,9 @@ test('one whole-test action stops the queue, retries only failures and keeps sug
   const browser = await launch();
   t.after(() => browser.close());
   const pack = JSON.parse(readFileSync(new URL(`../data/packs/maths/${paper}.json`, import.meta.url)));
-  const ids = pack.questions.filter(aiMarkingCandidate).slice(0, 5).map(question => question.question_id);
+  const slots = 6;
+  const ids = pack.questions.filter(aiMarkingCandidate).slice(0, slots + 1).map(question => question.question_id);
+  assert.equal(ids.length, slots + 1);
   const openReview = async (page, kind, { blank = false } = {}) => {
     await page.goto(base + '/');
     await page.evaluate(async ({ ids, paper, subject, kind, blank }) => {
@@ -476,8 +478,8 @@ test('one whole-test action stops the queue, retries only failures and keeps sug
     button.click();
     document.querySelector('[data-ai-batch-start]').click();
   });
-  await page.waitForFunction(() => window.releaseAiScores?.length === 4);
-  assert.equal(await page.evaluate(() => window.aiFixturePeak), 4);
+  await page.waitForFunction(slots => window.releaseAiScores?.length === slots, slots);
+  assert.equal(await page.evaluate(() => window.aiFixturePeak), slots);
   await batch.getByRole('button', { name: 'Stop after current answers' }).click();
   // Release a successful score first so progress and the partial grade can be checked
   // while the other requests are still in flight.
@@ -486,25 +488,25 @@ test('one whole-test action stops the queue, retries only failures and keeps sug
     const successIndex = scores.findIndex(call => call.questionId !== failingId);
     window.releaseAiScores.splice(successIndex, 1)[0]();
   }, ids[0]);
-  await batch.getByText('Stopping. 1 of 5 answers checked.').waitFor();
+  await batch.getByText(`Stopping. 1 of ${ids.length} answers checked.`).waitFor();
   assert.equal(await batch.locator('[data-ai-batch-item]').count(), 1);
-  assert.equal((await calls()).length, 4);
+  assert.equal((await calls()).length, slots);
   await page.evaluate(() => {
     window.holdAiScores = false;
     window.releaseAiScores.splice(0).forEach(release => release());
   });
-  await batch.getByText(/Stopped after checking 4 of 5 answers/).waitFor();
+  await batch.getByText(`Stopped after checking ${slots} of ${ids.length} answers.`, { exact: false }).waitFor();
   const first = await calls();
-  assert.equal(first.length, 4);
+  assert.equal(first.length, slots);
   await batch.getByRole('button', { name: 'Retry failed answers' }).click();
   await batch.getByText(/Checked 1 of 1 answers/).waitFor();
   const afterRetry = await calls();
-  assert.equal(afterRetry.length, 5);
+  assert.equal(afterRetry.length, slots + 1);
   assert.deepEqual(afterRetry.at(-1), first.find(call => call.questionId === ids[0]), 'retry uses the same scoring identity');
   await batch.getByRole('button', { name: 'AI mark all eligible answers' }).click();
   await batch.getByText(/Checked 1 of 1 answers/).waitFor();
-  assert.equal((await calls()).length, 6);
-  assert.equal(await batch.locator('[data-ai-batch-item]').count(), 5);
+  assert.equal((await calls()).length, ids.length + 1);
+  assert.equal(await batch.locator('[data-ai-batch-item]').count(), ids.length);
   assert.equal(await batch.getByRole('button', { name: /AI mark all eligible answers|Retry failed answers/ }).count(), 0);
   const total = ids.reduce((sum, id) => sum + pack.questions.find(question => question.question_id === id).marks, 0);
   await batch.getByText(`Suggested total: ${total} out of ${total}`, { exact: false }).waitFor();
@@ -513,7 +515,7 @@ test('one whole-test action stops the queue, retries only failures and keeps sug
   await mockAccount(noEligiblePage);
   const noEligible = await openReview(noEligiblePage, 'custom_test', { blank: true });
   await noEligible.getByText('No answers ready for AI marking.', { exact: false }).waitFor();
-  await noEligible.getByText('4 blank · 1 already marked', { exact: true }).waitFor();
+  await noEligible.getByText(`${slots} blank · 1 already marked`, { exact: true }).waitFor();
   assert.equal(await noEligible.getByRole('button', { name: 'AI mark all eligible answers' }).count(), 0);
   assert.equal(await noEligiblePage.getByRole('button', { name: 'Save results', exact: true }).isEnabled(), true);
   assert.equal(await noEligiblePage.evaluate(() => window.aiFixtureCalls.some(call => call.action === 'score')), false);
@@ -691,6 +693,8 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   const subjectId = 'AQA_ALEVEL_MATH_7357';
   const paperId = 'AQA_7357_2023_JUNE_01';
   const typed = paperId + '_Q01_U01', written = paperId + '_Q02_U01';
+  const pack = JSON.parse(readFileSync(new URL(`../data/packs/aqamaths/${paperId}.json`, import.meta.url)));
+  const selected = pack.questions.filter(aiMarkingCandidate).slice(0, 16);
   const { server, base } = await startTestServer();
   t.after(() => server.kill());
   const browser = await launch();
@@ -709,7 +713,9 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   const areas = page.locator('.runner [data-answer]');
   assert.equal(await areas.count(), 41);
   assert.equal(await page.getByRole('button', { name: 'Mark with AI', exact: true }).count(), 0);
-  await page.locator('textarea[data-answer="' + typed + '"]').fill('Synthetic timed answer');
+  for (const { question_id: id } of selected) {
+    if (id !== written) await page.locator(`textarea[data-answer="${id}"]`).fill('Synthetic timed answer');
+  }
   const ink = page.locator('[data-session-ink="' + written + '"]');
   await ink.getByRole('button', { name: 'Write with Pencil' }).click();
   await writeWithPen(ink);
@@ -717,19 +723,21 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   await page.locator('.runner__bar [data-finish]').click();
   await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
   const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
-  await batch.getByText('2 answers ready for AI marking.').waitFor();
-  await batch.getByText('39 blank', { exact: true }).waitFor();
+  await batch.getByText(`${selected.length} answers ready for AI marking.`).waitFor();
+  await batch.getByText(`${pack.questions.length - selected.length} blank`, { exact: true }).waitFor();
   const markAll = batch.getByRole('button', { name: 'AI mark all eligible answers' });
   await markAll.waitFor();
   assert.equal(await markAll.evaluate(button => button.getBoundingClientRect().bottom <= window.innerHeight), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
   await markAll.click();
-  await batch.getByText(/Checked 2 of 2 answers/).waitFor();
-  await batch.getByText(/Partial suggested total: 2 out of 2/).waitFor();
+  await batch.getByText(`Checked ${selected.length} of ${selected.length} answers.`, { exact: false }).waitFor();
+  const marks = selected.reduce((total, question) => total + question.marks, 0);
+  await batch.getByText(`Partial suggested total: ${marks} out of ${marks}`, { exact: false }).waitFor();
   await batch.locator('[data-ai-batch-notes] summary').click();
   assert.ok(await batch.getByText(/No answer/).count() > 0);
   const scores = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
-  assert.deepEqual(scores.map(call => call.questionId).sort(), [typed, written].sort());
+  assert.deepEqual(scores.map(call => call.questionId).sort(), selected.map(q => q.question_id).sort());
+  assert.equal(await page.evaluate(() => window.aiFixturePeak), 6);
   assert.equal(scores.find(call => call.questionId === typed).answerText, 'Synthetic timed answer');
   const sample = scores.find(call => call.questionId === written);
   assert.match(sample.image.dataUrl, /^data:image\/jpeg;base64,/);

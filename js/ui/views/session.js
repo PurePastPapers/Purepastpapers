@@ -37,7 +37,7 @@ import { createFilePicker, hydrateRecordImages } from '../paper-answer.js?v=pape
 import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-2';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
-const AI_BATCH_CONCURRENCY = 4;
+const AI_BATCH_CONCURRENCY = 6;
 
 /**
  * Qualification shown in a session header. Paper sessions keep their paper's identity;
@@ -734,7 +734,7 @@ export async function mount(element, context) {
   }
 
   const aiBatchResults = () => questions.filter(question => aiBatchItem(question).status === 'scored');
-  const aiBatchUnapplied = () => aiBatchResults().filter(question => {
+  const aiBatchUnapplied = (scored = aiBatchResults()) => scored.filter(question => {
     const id = question.question_id;
     return aiMarking.get(id).phase === 'result' && session.marks[id] == null;
   });
@@ -752,7 +752,7 @@ export async function mount(element, context) {
     const marked = parts.filter(part => part.reason === 'marked').length;
     const skipped = [blank && `${blank} blank`, unsupported && `${unsupported} unsupported`, marked && `${marked} already marked`].filter(Boolean);
     const scored = parts.filter(part => part.status === 'scored').map(part => part.question);
-    const unapplied = aiBatchUnapplied();
+    const unapplied = aiBatchUnapplied(scored);
     const awarded = scored.reduce((total, question) => total + aiMarking.get(question.question_id).suggestion.marks, 0);
     const scoredMax = scored.reduce((total, question) => total + question.marks, 0);
     const attemptMax = Math.max(sum(questions, question => question.marks), session.total_marks || 0);

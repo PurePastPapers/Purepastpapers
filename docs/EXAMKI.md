@@ -106,8 +106,10 @@ stored on the server per pupil.
   question per day only), a memory-over-time chart (subject average or one question; a miss
   drops the line to 0% until the next full marks) and weekly results. Exact rules:
   [ALGORITHM.md](ALGORITHM.md) 6a.
-- **AI marking:** where the pupil is entitled and the part is covered, a suggested mark can fill
-  the picker. It never saves a review on its own.
+- **AI marking:** Examki checks availability while the pupil answers, and reuses a completed
+  lookup briefly across cards in the same study view. An eligible pupil can then request a
+  suggestion for a covered part. Using the suggestion only fills the mark picker. Saving the
+  review remains a separate action.
 - When nothing is due, the page shows the next due time. The study screen checks again then;
   Home does not refresh itself. The time can belong to a card that could not be opened. When the goal is
   met and reviews are still due, the study screen says "Done for today" with "Do 5 more".
