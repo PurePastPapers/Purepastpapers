@@ -21,39 +21,46 @@
       "is_official_sample": false,
       "is_sample": false,
       "question_ids": [
-        "OCR_J351_2025_JUNE_01_Q01_P01",
-        "OCR_J351_2025_JUNE_01_Q01_P02",
-        "OCR_J351_2025_JUNE_01_Q01_P03",
-        "OCR_J351_2025_JUNE_01_Q02_P01",
-        "OCR_J351_2025_JUNE_01_Q03_P01",
-        "OCR_J351_2025_JUNE_01_Q04_P01",
-        "OCR_J351_2025_JUNE_01_Q05_P01",
-        "OCR_J351_2025_JUNE_01_Q06_P01"
+        "OCR_J351_2025_JUNE_01_Q01_P01_ED25",
+        "OCR_J351_2025_JUNE_01_Q01_P02_ED25",
+        "OCR_J351_2025_JUNE_01_Q01_P03_ED25",
+        "OCR_J351_2025_JUNE_01_Q02_P01_ED25",
+        "OCR_J351_2025_JUNE_01_Q03_P01_ED25",
+        "OCR_J351_2025_JUNE_01_Q04_P01_ED25",
+        "OCR_J351_2025_JUNE_01_Q05_P01_ED25",
+        "OCR_J351_2025_JUNE_01_Q06_P01_ED25"
       ],
       "resources_only": false,
-      "official_source_url": "https://www.ocr.org.uk/Images/753301-question-paper-communicating-information-and-ideas.pdf",
-      "full_paper_pdf_url": "https://www.ocr.org.uk/Images/753301-question-paper-communicating-information-and-ideas.pdf",
+      "official_source_url": "https://www.ocr.org.uk/qualifications/gcse/english-language-j351-from-2015/assessment/",
+      "full_paper_pdf_url": null,
       "full_mark_scheme_pdf_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf",
-      "question_source_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+      "question_source_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
       "scheme_source_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
       "insert_pdf_url": "https://www.ocr.org.uk/Images/753302-question-paper-communicating-information-and-ideas-insert.pdf",
-      "assessment_note": "Use the official OCR links to practise on paper and check your answers.",
+      "assessment_note": "These questions use OCR’s June 2025 large-print edition. The standard link supplied the June 2024 paper. Use the 18pt paper inside the ZIP.",
       "choice_groups": [
         [
           [
-            "OCR_J351_2025_JUNE_01_Q05_P01"
+            "OCR_J351_2025_JUNE_01_Q05_P01_ED25"
           ],
           [
-            "OCR_J351_2025_JUNE_01_Q06_P01"
+            "OCR_J351_2025_JUNE_01_Q06_P01_ED25"
           ]
         ]
+      ],
+      "assessment_resources": [
+        {
+          "kind": "question_archive",
+          "url": "https://www.ocr.org.uk/Images/753305-modified-papers.zip",
+          "label": "OCR J351-01 QP A4 18pt Jun25 (ZIP)"
+        }
       ]
     }
   ],
   "questions": [
     {
-      "question_id": "OCR_J351_2025_JUNE_01_Q01_P01",
-      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01",
+      "question_id": "OCR_J351_2025_JUNE_01_Q01_P01_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01_ED25",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "OCR_J351_2025_JUNE_01",
@@ -71,34 +78,34 @@
       "component": "01",
       "question_number": "1",
       "part_label": "1(a)",
-      "marks": 1,
-      "estimated_minutes": 2,
+      "marks": 2,
+      "estimated_minutes": 3,
       "difficulty": "easy",
       "primary_spec_points": [
         "OCR_GCSE_ENGLANG_READ.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P01.webp",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P01_ED25.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P01_scheme.webp"
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P01_ED25_scheme.webp"
       },
       "scheme_scope": "part",
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
-        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
         "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
         "question_regions": [
           {
-            "page": 2,
+            "page": 3,
             "bbox": [
-              0.0252,
-              0.1494,
-              0.9748,
-              0.32944
+              0.035,
+              0.024,
+              0.965,
+              0.622
             ]
           }
         ],
@@ -106,19 +113,33 @@
           {
             "page": 13,
             "bbox": [
-              0.01782,
-              0.35668,
-              0.98218,
-              0.47689
+              0.019,
+              0.32648,
+              0.981,
+              0.4705
             ]
           }
-        ]
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "insert_source_sha256": "d1089ee14a6b4a16f7ceeb08259637e0150d746cda94856059cced4d580e6027",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=13"
       },
-      "section": "Section A"
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753302-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed both reading texts from the public insert."
+      }
     },
     {
-      "question_id": "OCR_J351_2025_JUNE_01_Q01_P02",
-      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01",
+      "question_id": "OCR_J351_2025_JUNE_01_Q01_P02_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01_ED25",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "OCR_J351_2025_JUNE_01",
@@ -143,27 +164,36 @@
         "OCR_GCSE_ENGLANG_READ.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P02.webp",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P02_ED25.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P02_scheme.webp"
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P02_ED25_scheme.webp"
       },
       "scheme_scope": "part",
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
-        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
         "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
         "question_regions": [
           {
-            "page": 2,
+            "page": 3,
             "bbox": [
-              0.0252,
-              0.33471,
-              0.9748,
-              0.39121
+              0.035,
+              0.212,
+              0.965,
+              0.336
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.035,
+              0.623,
+              0.965,
+              0.824
             ]
           }
         ],
@@ -171,19 +201,33 @@
           {
             "page": 13,
             "bbox": [
-              0.01782,
-              0.47521,
-              0.98218,
-              0.61883
+              0.019,
+              0.4705,
+              0.981,
+              0.61244
             ]
           }
-        ]
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "insert_source_sha256": "d1089ee14a6b4a16f7ceeb08259637e0150d746cda94856059cced4d580e6027",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=13"
       },
-      "section": "Section A"
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753302-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed both reading texts from the public insert."
+      }
     },
     {
-      "question_id": "OCR_J351_2025_JUNE_01_Q01_P03",
-      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01",
+      "question_id": "OCR_J351_2025_JUNE_01_Q01_P03_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01_ED25",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "OCR_J351_2025_JUNE_01",
@@ -201,34 +245,43 @@
       "component": "01",
       "question_number": "1",
       "part_label": "1(c)",
-      "marks": 2,
-      "estimated_minutes": 3,
+      "marks": 1,
+      "estimated_minutes": 2,
       "difficulty": "easy",
       "primary_spec_points": [
         "OCR_GCSE_ENGLANG_READ.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P03.webp",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P03_ED25.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P03_scheme.webp"
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P03_ED25_scheme.webp"
       },
       "scheme_scope": "part",
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
-        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
         "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
         "question_regions": [
           {
-            "page": 2,
+            "page": 3,
             "bbox": [
-              0.0252,
-              0.39649,
-              0.9748,
-              0.54565
+              0.035,
+              0.212,
+              0.965,
+              0.336
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.035,
+              0.02,
+              0.965,
+              0.247
             ]
           }
         ],
@@ -236,28 +289,33 @@
           {
             "page": 13,
             "bbox": [
-              0.01782,
-              0.61715,
-              0.98218,
-              0.92506
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.01782,
-              0.0958,
-              0.98218,
-              0.44121
+              0.019,
+              0.61244,
+              0.981,
+              0.88683
             ]
           }
-        ]
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "insert_source_sha256": "d1089ee14a6b4a16f7ceeb08259637e0150d746cda94856059cced4d580e6027",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=13"
       },
-      "section": "Section A"
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753302-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed both reading texts from the public insert."
+      }
     },
     {
-      "question_id": "OCR_J351_2025_JUNE_01_Q02_P01",
-      "parent_question_id": "OCR_J351_2025_JUNE_01_Q02",
+      "question_id": "OCR_J351_2025_JUNE_01_Q02_P01_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q02_ED25",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "OCR_J351_2025_JUNE_01",
@@ -282,56 +340,70 @@
         "OCR_GCSE_ENGLANG_READ.3"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q02_P01.webp",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q02_P01_ED25.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q02_P01_scheme.webp"
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q02_P01_ED25_scheme.webp"
       },
       "scheme_scope": "part",
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
-        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
         "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
         "question_regions": [
           {
-            "page": 3,
+            "page": 5,
             "bbox": [
-              0.0252,
-              0.0722,
-              0.9748,
-              0.91633
+              0.035,
+              0.018,
+              0.965,
+              0.394
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 14,
+            "page": 13,
             "bbox": [
-              0.01782,
-              0.43953,
-              0.98218,
-              0.82972
+              0.019,
+              0.88683,
+              0.981,
+              0.954
             ]
           },
           {
-            "page": 15,
+            "page": 14,
             "bbox": [
-              0.01782,
-              0.07901,
-              0.98218,
-              0.90347
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
-        ]
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "insert_source_sha256": "d1089ee14a6b4a16f7ceeb08259637e0150d746cda94856059cced4d580e6027",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=13"
       },
-      "section": "Section A"
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753302-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed both reading texts from the public insert."
+      }
     },
     {
-      "question_id": "OCR_J351_2025_JUNE_01_Q03_P01",
-      "parent_question_id": "OCR_J351_2025_JUNE_01_Q03",
+      "question_id": "OCR_J351_2025_JUNE_01_Q03_P01_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q03_ED25",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "OCR_J351_2025_JUNE_01",
@@ -353,30 +425,30 @@
       "estimated_minutes": 18,
       "difficulty": "hard",
       "primary_spec_points": [
-        "OCR_GCSE_ENGLANG_WRITE.2"
+        "OCR_GCSE_ENGLANG_READ.2"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q03_P01.webp",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q03_P01_ED25.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q03_P01_scheme.webp"
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q03_P01_ED25_scheme.webp"
       },
       "scheme_scope": "part",
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
-        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
         "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
         "question_regions": [
           {
-            "page": 4,
+            "page": 7,
             "bbox": [
-              0.0252,
-              0.0722,
-              0.9748,
-              0.20591
+              0.035,
+              0.019,
+              0.965,
+              0.384
             ]
           }
         ],
@@ -384,37 +456,42 @@
           {
             "page": 15,
             "bbox": [
-              0.01782,
-              0.90179,
-              0.98218,
-              0.93713
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           },
           {
             "page": 16,
             "bbox": [
-              0.01782,
-              0.1218,
-              0.98218,
-              0.60835
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.01782,
-              0.07901,
-              0.98218,
-              0.85048
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
-        ]
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "insert_source_sha256": "d1089ee14a6b4a16f7ceeb08259637e0150d746cda94856059cced4d580e6027",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=15"
       },
-      "section": "Section A"
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753302-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed both reading texts from the public insert."
+      }
     },
     {
-      "question_id": "OCR_J351_2025_JUNE_01_Q04_P01",
-      "parent_question_id": "OCR_J351_2025_JUNE_01_Q04",
+      "question_id": "OCR_J351_2025_JUNE_01_Q04_P01_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q04_ED25",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "OCR_J351_2025_JUNE_01",
@@ -439,7 +516,695 @@
         "OCR_GCSE_ENGLANG_READ.3"
       ],
       "crossover_spec_points": [],
+      "include_in_custom_pool": false,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q04_P01_ED25.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q04_P01_ED25_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
+        "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
+        "question_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.035,
+              0.019,
+              0.965,
+              0.582
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          }
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "insert_source_sha256": "d1089ee14a6b4a16f7ceeb08259637e0150d746cda94856059cced4d580e6027",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=17"
+      },
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753302-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed both reading texts from the public insert."
+      }
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q05_P01_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q05_ED25",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "June",
+      "component": "01",
+      "question_number": "5",
+      "part_label": "5",
+      "marks": 40,
+      "estimated_minutes": 60,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_WRITE.1"
+      ],
+      "crossover_spec_points": [],
       "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q05_P01_ED25.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q05_P01_ED25_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
+        "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
+        "question_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.035,
+              0.021,
+              0.965,
+              0.692
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.41789
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.019,
+              0.89086,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          }
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=19"
+      },
+      "section": "Section B"
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q06_P01_ED25",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q06_ED25",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "June",
+      "component": "01",
+      "question_number": "6",
+      "part_label": "6",
+      "marks": 40,
+      "estimated_minutes": 60,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_WRITE.1"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q06_P01_ED25.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q06_P01_ED25_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "eba143a26f816728cb56898680a86c2c48ef84d885af34fa912b54572b40b6b4",
+        "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
+        "question_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.035,
+              0.021,
+              0.965,
+              0.334
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.035,
+              0.021,
+              0.965,
+              0.514
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.019,
+              0.41789,
+              0.981,
+              0.89086
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.019,
+              0.89086,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          }
+        ],
+        "archive_sha256": "ec9b50c0e86b8f1e6478027c3ae9121c32530d28e13bf8fe8a1925dcff6934ee",
+        "archive_member": "Modified/J351-01 QP A4 18pt Jun25.pdf",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753400-mark-scheme-communication-information-and-ideas.pdf#page=19"
+      },
+      "section": "Section B"
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q01_P01",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2024,
+      "series": "June",
+      "component": "01",
+      "question_number": "1",
+      "part_label": "1(a)",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_READ.1"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": false,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P01_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0252,
+              0.1494,
+              0.9748,
+              0.32944
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.19066,
+              0.981,
+              0.43971
+            ]
+          }
+        ],
+        "insert_source_sha256": "4ad3ebe2b28edef8bc6c5b5a9e2ed92659f28085585cd97fb9f6dd6d3d886b5a",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=12"
+      },
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727557-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ]
+      },
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q01_P02",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2024,
+      "series": "June",
+      "component": "01",
+      "question_number": "1",
+      "part_label": "1(b)",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_READ.1"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": false,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P02_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0252,
+              0.33471,
+              0.9748,
+              0.39121
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.43971,
+              0.981,
+              0.65694
+            ]
+          }
+        ],
+        "insert_source_sha256": "4ad3ebe2b28edef8bc6c5b5a9e2ed92659f28085585cd97fb9f6dd6d3d886b5a",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=12"
+      },
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727557-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ]
+      },
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q01_P03",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2024,
+      "series": "June",
+      "component": "01",
+      "question_number": "1",
+      "part_label": "1(c)",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_READ.1"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": false,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q01_P03_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
+        "question_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0252,
+              0.39649,
+              0.9748,
+              0.54565
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.019,
+              0.65694,
+              0.981,
+              0.954
+            ]
+          }
+        ],
+        "insert_source_sha256": "4ad3ebe2b28edef8bc6c5b5a9e2ed92659f28085585cd97fb9f6dd6d3d886b5a",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=12"
+      },
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727557-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ]
+      },
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q02_P01",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2024,
+      "series": "June",
+      "component": "01",
+      "question_number": "2",
+      "part_label": "2",
+      "marks": 6,
+      "estimated_minutes": 9,
+      "difficulty": "medium",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_READ.3"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": false,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q02_P01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q02_P01_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
+        "question_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0252,
+              0.0722,
+              0.9748,
+              0.91633
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          }
+        ],
+        "insert_source_sha256": "4ad3ebe2b28edef8bc6c5b5a9e2ed92659f28085585cd97fb9f6dd6d3d886b5a",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=13"
+      },
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727557-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed Text 2 from the public insert."
+      },
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q03_P01",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2024,
+      "series": "June",
+      "component": "01",
+      "question_number": "3",
+      "part_label": "3",
+      "marks": 12,
+      "estimated_minutes": 18,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_READ.2"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": false,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q03_P01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcseenglang/OCR_J351_2025_JUNE_01/Q03_P01_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "provenance": {
+        "extractor": "ocr-gcse-written-bank-v1",
+        "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
+        "question_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0252,
+              0.0722,
+              0.9748,
+              0.20591
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          }
+        ],
+        "insert_source_sha256": "4ad3ebe2b28edef8bc6c5b5a9e2ed92659f28085585cd97fb9f6dd6d3d886b5a",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=14"
+      },
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727557-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed Text 2 from the public insert."
+      },
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
+    },
+    {
+      "question_id": "OCR_J351_2025_JUNE_01_Q04_P01",
+      "parent_question_id": "OCR_J351_2025_JUNE_01_Q04",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "OCR_J351_2025_JUNE_01",
+      "subject_id": "OCR_GCSE_ENGLANG_J351",
+      "board": "OCR",
+      "level": "GCSE",
+      "subject": "English Language",
+      "spec_code": "J351",
+      "qualification_code": "J351",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2024,
+      "series": "June",
+      "component": "01",
+      "question_number": "4",
+      "part_label": "4",
+      "marks": 18,
+      "estimated_minutes": 27,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "OCR_GCSE_ENGLANG_READ.3"
+      ],
+      "crossover_spec_points": [],
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -451,7 +1216,7 @@
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
         "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
-        "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
         "question_regions": [
           {
             "page": 4,
@@ -483,26 +1248,40 @@
         ],
         "scheme_regions": [
           {
-            "page": 18,
+            "page": 16,
             "bbox": [
-              0.01782,
-              0.09661,
-              0.98218,
-              0.60542
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           },
           {
-            "page": 19,
+            "page": 17,
             "bbox": [
-              0.01782,
-              0.10162,
-              0.98218,
-              0.14617
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
-        ]
+        ],
+        "insert_source_sha256": "4ad3ebe2b28edef8bc6c5b5a9e2ed92659f28085585cd97fb9f6dd6d3d886b5a",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=16"
       },
-      "section": "Section A"
+      "section": "Section A",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "source_booklet",
+            "label": "Official reading insert (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727557-question-paper-communicating-information-and-ideas-insert.pdf"
+          }
+        ],
+        "required_stimulus_unavailable": "OCR removed Text 2 from the public insert."
+      },
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
     },
     {
       "question_id": "OCR_J351_2025_JUNE_01_Q05_P01",
@@ -519,7 +1298,7 @@
       "is_as": false,
       "is_official_sample": false,
       "subject_category": "Humanities (Essay)",
-      "year": 2025,
+      "year": 2024,
       "series": "June",
       "component": "01",
       "question_number": "5",
@@ -528,10 +1307,10 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "OCR_GCSE_ENGLANG_WRITE.2"
+        "OCR_GCSE_ENGLANG_WRITE.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -543,7 +1322,7 @@
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
         "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
-        "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
         "question_regions": [
           {
             "page": 6,
@@ -584,17 +1363,47 @@
         ],
         "scheme_regions": [
           {
+            "page": 18,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.42363
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.019,
+              0.86299,
+              0.981,
+              0.954
+            ]
+          },
+          {
             "page": 19,
             "bbox": [
-              0.01782,
-              0.14449,
-              0.98218,
-              0.49051
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
-        ]
+        ],
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=18"
       },
-      "section": "Section B"
+      "section": "Section B",
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
     },
     {
       "question_id": "OCR_J351_2025_JUNE_01_Q06_P01",
@@ -611,7 +1420,7 @@
       "is_as": false,
       "is_official_sample": false,
       "subject_category": "Humanities (Essay)",
-      "year": 2025,
+      "year": 2024,
       "series": "June",
       "component": "01",
       "question_number": "6",
@@ -620,10 +1429,10 @@
       "estimated_minutes": 60,
       "difficulty": "hard",
       "primary_spec_points": [
-        "OCR_GCSE_ENGLANG_WRITE.2"
+        "OCR_GCSE_ENGLANG_WRITE.1"
       ],
       "crossover_spec_points": [],
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -635,7 +1444,7 @@
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
         "question_paper_sha256": "4d0cf680859afb7e7cbe9bef46448f38bef81dcadda1835bdac30051f3f3c31c",
-        "mark_scheme_sha256": "fe24ec77005c6c11c733323cf5af2110873955dfe99b45d7e5a75f2e42ee0da0",
+        "mark_scheme_sha256": "d9ed33a9cb8c8184f4782302b3b916561c5f28af1d6d1bd29c0db04d2c85322c",
         "question_regions": [
           {
             "page": 9,
@@ -649,44 +1458,47 @@
         ],
         "scheme_regions": [
           {
+            "page": 18,
+            "bbox": [
+              0.019,
+              0.42363,
+              0.981,
+              0.86299
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.019,
+              0.86299,
+              0.981,
+              0.954
+            ]
+          },
+          {
             "page": 19,
             "bbox": [
-              0.01782,
-              0.48883,
-              0.98218,
-              0.92906
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           },
           {
             "page": 20,
             "bbox": [
-              0.01782,
-              0.0958,
-              0.98218,
-              0.82227
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.01782,
-              0.07984,
-              0.98218,
-              0.65501
-            ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.01782,
-              0.10102,
-              0.98218,
-              0.55773
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
-        ]
+        ],
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727658-mark-scheme-communication-information-and-ideas.pdf#page=18"
       },
-      "section": "Section B"
+      "section": "Section B",
+      "historical_only": true,
+      "scheme_source_note": "The original 2025 link supplied the June 2024 question. This saved attempt now shows the matching June 2024 mark scheme."
     }
   ]
 }

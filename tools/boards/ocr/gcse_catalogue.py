@@ -126,6 +126,14 @@ def papers_for(code, cfg, page, sources):
         if g.get('insert'):
             paper['insert_pdf_url'] = g['insert']
         paper['assessment_note'] = 'Use the official OCR links to practise on paper and check your answers.'
+        if pid == 'OCR_J351_2025_JUNE_01':
+            # The standard link is a duplicate 2024 booklet. Keep the verified
+            # archive reference when refreshing the paper list independently.
+            pack = ROOT / 'data/packs' / cfg['slug'] / f'{pid}.json'
+            corrected = json.loads(pack.read_text())['papers'][0]
+            for field in ('full_paper_pdf_url', 'official_source_url', 'question_source_sha256',
+                          'assessment_resources', 'assessment_note'):
+                paper[field] = corrected[field]
         out.append(paper)
     return out, skipped
 

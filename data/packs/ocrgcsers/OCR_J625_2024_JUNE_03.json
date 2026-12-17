@@ -30,7 +30,8 @@
         "OCR_J625_2024_JUNE_03_Q02_U01",
         "OCR_J625_2024_JUNE_03_Q02_U02",
         "OCR_J625_2024_JUNE_03_Q02_U03",
-        "OCR_J625_2024_JUNE_03_Q02_U04"
+        "OCR_J625_2024_JUNE_03_Q02_U04",
+        "OCR_J625_2024_JUNE_03_Q02_U05"
       ],
       "full_paper_pdf_url": "https://www.ocr.org.uk/Images/727627-question-paper-judaism-beliefs-and-teachings-and-practices.pdf",
       "full_mark_scheme_pdf_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf",
@@ -39,8 +40,8 @@
       "resources_only": false,
       "question_source_sha256": "fad287c6d79ac848e01f081c53d2a98256cae471da31ae46b5794300138d88df",
       "scheme_source_sha256": "12ed39c87fb3ae3cfdb6de15cf2dfcb8a25c46ba954c93c832fa5ddd445a4b65",
-      "coverage_status": "partial",
-      "available_marks": 48
+      "coverage_status": "complete",
+      "available_marks": 63
     }
   ],
   "questions": [
@@ -125,10 +126,10 @@
           {
             "page": 12,
             "bbox": [
-              36,
-              85.36139678955078,
-              805.5999755859375,
-              292.84136962890625
+              0.019,
+              0.041,
+              0.981,
+              0.489
             ]
           }
         ],
@@ -220,10 +221,10 @@
           {
             "page": 12,
             "bbox": [
-              36,
-              292.84136962890625,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.489,
+              0.981,
+              0.954
             ]
           }
         ],
@@ -315,19 +316,10 @@
           {
             "page": 13,
             "bbox": [
-              36,
-              85.36139678955078,
-              805.5999755859375,
-              551.8673706054688
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              36,
-              45,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
         ],
@@ -395,7 +387,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727627-question-paper-judaism-beliefs-and-teachings-and-practices.pdf#page=3",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf#page=15",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf#page=14",
         "question_source_sha256": "fad287c6d79ac848e01f081c53d2a98256cae471da31ae46b5794300138d88df",
         "scheme_source_sha256": "12ed39c87fb3ae3cfdb6de15cf2dfcb8a25c46ba954c93c832fa5ddd445a4b65",
         "printed_tariffs": [
@@ -418,39 +410,30 @@
         "context_regions": [],
         "scheme_regions": [
           {
+            "page": 14,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
             "page": 15,
             "bbox": [
-              36,
-              85.36139678955078,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           },
           {
             "page": 16,
             "bbox": [
-              36,
-              81.85724639892578,
-              805.5999755859375,
-              551.8673706054688
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              36,
-              45,
-              805.5999755859375,
-              551.8673706054688
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              36,
-              45,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
         ],
@@ -518,7 +501,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727627-question-paper-judaism-beliefs-and-teachings-and-practices.pdf#page=4",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf#page=19",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf#page=17",
         "question_source_sha256": "fad287c6d79ac848e01f081c53d2a98256cae471da31ae46b5794300138d88df",
         "scheme_source_sha256": "12ed39c87fb3ae3cfdb6de15cf2dfcb8a25c46ba954c93c832fa5ddd445a4b65",
         "printed_tariffs": [
@@ -541,21 +524,48 @@
         "context_regions": [],
         "scheme_regions": [
           {
+            "page": 17,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
             "page": 19,
             "bbox": [
-              36,
-              85.36139678955078,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           },
           {
             "page": 20,
             "bbox": [
-              36,
-              81.85724639892578,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.019,
+              0.12777,
+              0.981,
+              0.953
             ]
           }
         ],
@@ -647,10 +657,10 @@
           {
             "page": 21,
             "bbox": [
-              36,
-              90.99140167236328,
-              805.5999755859375,
-              296.0613708496094
+              0.019,
+              0.041,
+              0.981,
+              0.49441
             ]
           }
         ],
@@ -742,10 +752,10 @@
           {
             "page": 21,
             "bbox": [
-              36,
-              296.0613708496094,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.49441,
+              0.981,
+              0.954
             ]
           }
         ],
@@ -837,19 +847,10 @@
           {
             "page": 22,
             "bbox": [
-              36,
-              90.99140167236328,
-              805.5999755859375,
-              551.8673706054688
-            ]
-          },
-          {
-            "page": 23,
-            "bbox": [
-              36,
-              45,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
         ],
@@ -916,7 +917,7 @@
         "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727627-question-paper-judaism-beliefs-and-teachings-and-practices.pdf#page=7",
-        "scheme_source_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf#page=24",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf#page=23",
         "question_source_sha256": "fad287c6d79ac848e01f081c53d2a98256cae471da31ae46b5794300138d88df",
         "scheme_source_sha256": "12ed39c87fb3ae3cfdb6de15cf2dfcb8a25c46ba954c93c832fa5ddd445a4b65",
         "printed_tariffs": [
@@ -939,21 +940,30 @@
         "context_regions": [],
         "scheme_regions": [
           {
+            "page": 23,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
             "page": 24,
             "bbox": [
-              36,
-              85.36139678955078,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           },
           {
             "page": 25,
             "bbox": [
-              36,
-              81.85724639892578,
-              805.5999755859375,
-              551.8673706054688
+              0.019,
+              0.041,
+              0.981,
+              0.954
             ]
           }
         ],
@@ -962,6 +972,118 @@
         "tag_confidence": 0.7
       },
       "part_label": "(d)",
+      "parent_question_id": "OCR_J625_2024_JUNE_03_Q02"
+    },
+    {
+      "question_id": "OCR_J625_2024_JUNE_03_Q02_U05",
+      "subject_id": "OCR_GCSE_RS_J625",
+      "subject": "Religious Studies",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J625",
+      "qualification_code": "J625",
+      "year": 2024,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J625_2024_JUNE_03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "component": "03",
+      "tier": null,
+      "question_number": "2",
+      "scheme_question_number": "2(e)",
+      "marks": 15,
+      "estimated_minutes": 14,
+      "difficulty": "hard",
+      "extended_response": true,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J625_03_COMM"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(e)* ‘Women have an important role in Jewish rites of passage.’ Discuss this statement. In your answer, you should: • Analyse and evaluate the importance of poi",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/727627-question-paper-judaism-beliefs-and-teachings-and-practices.pdf#page=8"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/727627-question-paper-judaism-beliefs-and-teachings-and-practices.pdf#page=8",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf",
+        "official_scheme_required": true,
+        "full_question_image_url": "assets/ocrgcsers/OCR_J625_2024_JUNE_03/Q02_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsers/OCR_J625_2024_JUNE_03/Q02_U05.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsers/OCR_J625_2024_JUNE_03/Q02_U05_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "source_reviewed",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/727627-question-paper-judaism-beliefs-and-teachings-and-practices.pdf#page=8",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/727707-mark-scheme-judaism-beliefs-and-teachings-and-practices.pdf#page=26",
+        "question_source_sha256": "fad287c6d79ac848e01f081c53d2a98256cae471da31ae46b5794300138d88df",
+        "scheme_source_sha256": "12ed39c87fb3ae3cfdb6de15cf2dfcb8a25c46ba954c93c832fa5ddd445a4b65",
+        "printed_tariffs": [
+          15
+        ],
+        "original_parts": [
+          "(e)"
+        ],
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.035,
+              0.069,
+              0.965,
+              0.365
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.019,
+              0.041,
+              0.981,
+              0.954
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "Judaism, rites of passage and the role of women"
+      },
+      "part_label": "(e)",
       "parent_question_id": "OCR_J625_2024_JUNE_03_Q02"
     }
   ]

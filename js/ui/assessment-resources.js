@@ -64,7 +64,7 @@ function renderResourceLinks(resources, { className, paper }) {
     return true;
   }).map(({ kind, label, url }) => {
     const formulae = url === fmfb16.url ? ' btn--fmfb16' : '';
-    const wrapLabel = url === pearsonTables.url || kind === 'science_sheet' || (kind === 'insert' && isSynergyPaper4(paper)) ? ' btn--wrap-label' : '';
+    const wrapLabel = url === pearsonTables.url || kind === 'question_archive' || kind === 'science_sheet' || (kind === 'insert' && isSynergyPaper4(paper)) ? ' btn--wrap-label' : '';
     return html`<a class="${className}${formulae}${wrapLabel}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
   });
 }

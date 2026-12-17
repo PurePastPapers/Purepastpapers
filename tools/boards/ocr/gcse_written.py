@@ -305,10 +305,17 @@ def paper_meta(code, row):
 
 
 def build_pack(code, paper, row, sources):
+    from tools.boards.ocr import reviewed_sections
     qual = QUALS[code]
     qpath = local(sources, code, row['question_paper']['url'])
     mpath = local(sources, code, row['mark_scheme']['url'])
     pid, slug, total = paper['paper_id'], qual['slug'], paper['total_marks']
+    if pid in reviewed_sections.SECTIONS:
+        reviewed = reviewed_sections.rebuild(pid, slug, mpath, mpath.parent, qp=qpath, fetch=True)
+        updated = reviewed['paper']
+        entry = write_pack(slug, updated, reviewed['questions'], reviewed['assets'], repo=ROOT)
+        return entry, updated, {'paper_id': pid, 'status': 'published',
+                                'units': len(updated['question_ids']), 'marks': updated['total_marks'], 'held': []}
     if not total:
         raise ValueError('no printed total on the cover')
     with fitz.open(qpath) as qdoc, fitz.open(mpath) as mdoc:
@@ -487,7 +494,8 @@ def build(sources, codes):
                 ledger.append({'paper_id': paper['paper_id'], 'status': 'catalogue_only', 'reason': str(error)[:300]})
                 continue
             paper['resources_only'] = False
-            for key in ('coverage_status', 'available_marks', 'insert_pdf_url'):
+            for key in ('coverage_status', 'available_marks', 'insert_pdf_url', 'full_paper_pdf_url',
+                        'official_source_url', 'question_source_sha256', 'assessment_resources', 'assessment_note'):
                 if key in pack_paper:
                     paper[key] = pack_paper[key]
             index['packs'].append(entry)

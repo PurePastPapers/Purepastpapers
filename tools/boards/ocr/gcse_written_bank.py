@@ -445,7 +445,16 @@ def needs_audio(unit, cfg, over):
 
 def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     import pdfplumber
+    from tools.boards.ocr import reviewed_sections
     qurl, msurl = paper.get('full_paper_pdf_url'), paper.get('full_mark_scheme_pdf_url')
+    pid = paper['paper_id']
+    if pid in reviewed_sections.SECTIONS:
+        ms = fetch(msurl, sources) if do_fetch else sources / split_url(msurl)[0]
+        if not ms or not ms.exists():
+            return None, 'reviewed mark scheme not available'
+        qp = None if not qurl else sources / split_url(qurl)[0]
+        return reviewed_sections.rebuild(pid, cfg['slug'], ms, sources, fetch=do_fetch,
+                                         qp=qp if qp and qp.exists() else None), 'ok'
     if not qurl or not msurl:
         return None, 'no paper or scheme link'
     qname, _ = split_url(qurl)

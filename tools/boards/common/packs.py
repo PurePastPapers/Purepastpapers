@@ -37,8 +37,9 @@ def write_pack(slug, paper, questions, assets, *, repo=ROOT):
     pid, sid = paper["paper_id"], paper["subject_id"]
     if not re.fullmatch(r"[a-z]+", slug) or not re.fullmatch(r"[A-Z0-9_]+", pid):
         raise ValueError(f"Unsupported source image path: {slug}/{pid}")
-    ids = [q["question_id"] for q in questions]
-    if not ids or len(set(ids)) != len(ids) or ids != paper.get("question_ids", ids):
+    all_ids = [q["question_id"] for q in questions]
+    ids = [q["question_id"] for q in questions if not q.get("historical_only")]
+    if not ids or len(set(all_ids)) != len(all_ids) or ids != paper.get("question_ids", ids):
         raise ValueError(f"{pid}: missing, duplicate or out-of-order question IDs")
     if any(q["subject_id"] != sid or q["paper_id"] != pid or q.get("marks", 0) <= 0 for q in questions):
         raise ValueError(f"{pid}: inconsistent unit")

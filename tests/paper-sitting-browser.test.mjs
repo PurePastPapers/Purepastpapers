@@ -9,6 +9,33 @@ try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /
 const subject = 'EDX_ALEVEL_HIST_9HI0';
 const paper = 'EDX_9HI0_2024_JUNE_1H';
 
+test('the corrected OCR editions link the right downloads on a phone', {
+  skip: chromium ? false : 'Playwright is not installed', timeout: 45_000,
+}, async t => {
+  const {server,base} = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  for (const [subject,pid,archive,wrong,total] of [
+    ['OCR_GCSE_ENGLANG_J351','OCR_J351_2025_JUNE_01','753305','753301',2],
+    ['OCR_GCSE_RS_J625','OCR_J625_2025_JUNE_02','753375','753368',10],
+  ]) {
+    await page.goto(base + '/#/paper/' + subject + '/' + pid);
+    await page.locator('a[href*="/'+archive+'-modified-papers.zip"]').waitFor();
+    assert.equal(await page.locator('a[href*="/'+wrong+'-"]').count(),0);
+    assert.equal(await page.locator('[data-start]').count(),total===2?0:2);
+    if (await page.locator('[data-more]').count()) await page.locator('[data-more]').click();
+    const ids=await page.locator('[data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
+    assert.equal(ids.length,total);
+    assert.ok(ids.every(id=>id.endsWith('_ED25')));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+  assert.deepEqual(errors,[]);
+});
+
 test('redacted routes can use a complete copy, while available choices still work interactively', {
   skip: chromium ? false : 'Playwright is not installed',
   timeout: 45_000,
