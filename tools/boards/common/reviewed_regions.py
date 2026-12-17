@@ -51,7 +51,8 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             areas = booklet['areas']
             figures = []
             insert = booklet.get('insert')
-            pdf = pv['question_source_url'].split('#')[0]
+            # The AQA written importer stores the PDF link on the paper.
+            pdf = (pv.get('question_source_url') or booklet['url']).split('#')[0]
             if insert:
                 path = resolve_insert(insert) if resolve_insert else None
                 if not path or sha256(path.read_bytes()).hexdigest() != insert['sha256']:

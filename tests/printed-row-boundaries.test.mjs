@@ -13,6 +13,34 @@ function part(bank, id) {
   return paper(bank, id.slice(0, id.lastIndexOf('_Q'))).find(q => q.question_id === id).provenance;
 }
 
+test('AQA Economics and Drama keep the shared source on independently selectable questions', () => {
+  const reviews = read('tools/boards/common/table-aqa-figures.json');
+  let economics = 0, drama = 0;
+  for (const [pid, review] of Object.entries(reviews)) {
+    const {papers: [p], questions} = read('data/packs/' + review.bank + '/' + pid + '.json');
+    const section = pid.startsWith('AQA_8136_');
+    const targets = section ? questions.slice(-5) : [questions.find(q =>
+      q.question_number === (/SAMPLE/.test(pid) ? '4' : /2020|2025/.test(pid) ? '2' : '3'))];
+    for (const q of targets) {
+      assert.equal(q.context.figures?.length, review.booklet.areas.length, q.question_id);
+      assert.deepEqual(q.provenance.context_regions, review.booklet.areas);
+      assert.deepEqual(q.depends_on_question_ids || [], []);
+      q.context.figures.forEach((figure, index) => {
+        assert.equal(figure.official_url, p.full_paper_pdf_url + '#page=' + review.booklet.areas[index].page);
+        assert.match(figure.label, section ? /Section B/ : /Figure 1/);
+      });
+      if (section) economics++;
+      else drama++;
+    }
+    if (section) {
+      assert.equal(targets[0].part_label, '22');
+      assert.equal(targets[0].provenance.question_regions.length, 1);
+      assert.equal(questions.at(-6).context.figures, undefined);
+    }
+  }
+  assert.deepEqual([economics, drama], [70, 7]);
+});
+
 test('PE tables share their stimuli and keep independent exercise and sport answers selectable', () => {
   const tasks = paper('edxpe', 'EDX_1PE0_2023_JUNE_01');
   const [a, b] = tasks.slice(4, 6);
