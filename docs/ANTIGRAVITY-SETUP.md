@@ -17,23 +17,24 @@ Antigravity finds these on its own when the repo is opened as a project. Nothing
 Differences from the Claude version, and why:
 
 - Claude's built-in `Explore` subagent is Antigravity's built-in `research` subagent, so the rule names `research`.
-- Antigravity subagents can only pick a model tier: `inherit`, `flash` or `pro` (Gemini tiers). There is no Sonnet or Haiku per subagent, so both helpers use `flash`, the cheap fast tier, which matches the intent of `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` and the Haiku verifier. Change a file to `pro` or `inherit` if the work needs more depth.
+- Claude Opus 5.5 / Sonnet 5.5 / Haiku become Gemini models (see section 2). Antigravity subagents can only pick a Gemini model tier: `inherit`, `flash` or `pro`. Both helpers use `flash`, the cheap fast tier, which matches the intent of `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` and the Haiku verifier. Change a file to `pro` or `inherit` if the work needs more depth.
 - `maxTurns`, `effort` and `omitClaudeMd` have no Antigravity equivalent, so they are left out.
 - The rule adds one line: do not start `/swarm`, `/boost` or `/teamwork` unless asked, because they use much more quota.
 - Only the two helper agents are ported. The ten `ppp-*` area agents in `.claude/agents/` are not ported yet.
 
 ## 2. Settings to change in the Antigravity app (cannot be set from the repo)
 
-The lead model lives in the app's settings, not in a repo file. To match "Opus leads, Sonnet does the work":
+This setup uses **Gemini models only**. The lead model lives in the app's settings, not in a repo file. The Gemini version of "Opus leads, Sonnet does the work" is "Gemini 4 Neon leads, Gemini 4 Hydrogen does the work":
 
 1. Open **Settings > Models > Orchestrator Settings**.
-2. **Orchestrator Model (planner):** Claude Opus 5.5, thinking level **Medium**.
-3. **Executor Model:** Claude Sonnet 5.5, thinking level **Medium**.
+2. **Orchestrator Model (planner):** Gemini 4 Neon, thinking level **Medium** (stands in for Claude Opus 5.5 at medium effort).
+3. **Executor Model:** Gemini 4 Hydrogen, thinking level **Medium** (stands in for Claude Sonnet 5.5 at medium effort).
 4. In a conversation, pick **Orchestrator** in the model selector under the prompt box.
+5. Do not pick the Claude models in the model selector for this repo.
 
 Orchestrator makes the planner explore, plan and review, and hands file edits, builds and tests to the executor, which is the same split as the Claude setup.
 
-Plan needed: Orchestrator and the Claude models need a paid Google AI Pro plan (not a trial) or Google AI Ultra. On a plan without them, use Orchestrator with Gemini 4 Neon (Medium) as planner and Gemini 4 Hydrogen as executor.
+Plan needed: Orchestrator and Gemini 4 Neon need Google AI Ultra or a paid Google AI Pro plan (or a trial on an eligible premium device). Gemini 4 Carbon (Medium) can be the planner instead of Neon. On Free or Google AI Plus, Orchestrator is not offered: pick Gemini 4 Hydrogen on its own.
 
 No equivalent found:
 
@@ -49,4 +50,4 @@ No equivalent found:
 
 ## 4. Prompt to paste into Antigravity
 
-> Read `docs/ANTIGRAVITY-SETUP.md`, `.agents/rules/delegation.md`, `.agents/agents/implementer.md`, `.agents/agents/verifier.md` and `PROJECT_NOTES.md`. Confirm that the delegation rule and both custom subagents are loaded (Customizations > Installed). Then work as the lead agent described there: plan and review yourself, use `research` for broad discovery, hand bounded multi-file work to `implementer` with a clear brief, and send test runs (`npm test`, `npm run validate`) to `verifier`. Do not change `.claude/`, `.codex/`, `CLAUDE.md` or `AGENTS.md`.
+> Read `docs/ANTIGRAVITY-SETUP.md`, `.agents/rules/delegation.md`, `.agents/agents/implementer.md`, `.agents/agents/verifier.md` and `PROJECT_NOTES.md`. Confirm that the delegation rule and both custom subagents are loaded (Customizations > Installed). Use Gemini models only. Then work as the lead agent described there: plan and review yourself, use `research` for broad discovery, hand bounded multi-file work to `implementer` with a clear brief, and send test runs (`npm test`, `npm run validate`) to `verifier`. Do not change `.claude/`, `.codex/`, `CLAUDE.md` or `AGENTS.md`.
