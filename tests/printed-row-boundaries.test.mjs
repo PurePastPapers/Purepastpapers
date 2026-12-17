@@ -1218,3 +1218,22 @@ test('OCR specimen kinetics uses k from 17(a)(i) and leaves the temperature grap
   assert.deepEqual(get('b').context.intros, get('a_i').context.intros);
   assert.equal(get('b').context.stem_image_url, undefined);
 });
+
+test('Pearson Design and Technology keeps the drawing, flowchart and chart in the matching mark row', () => {
+  for (const route of 'ABCDEF') {
+    const pid = 'EDX_1DT0_2024_JUNE_1' + route;
+    const rows = paper('edxdt', pid);
+    assert.ok(covers(rows.find(q => q.part_label === '2(d)(ii)').provenance.scheme_regions, 10, .49, .69));
+    assert.ok(rows.find(q => q.part_label === '2(d)(i)').provenance.scheme_regions.at(-1).bbox[3] < .42);
+  }
+  for (const route of 'ADEF') {
+    const ref = 'EDX_1DT0_2019_JUNE_1' + route + '_Q04_P14';
+    assert.ok(covers(part('edxdt', ref).scheme_regions, 12, .28, .718));
+  }
+  for (const [code, page, start, end] of [
+    ['2023_JUNE_1A_Q07_P26', 23, .414, .858],
+    ['2020_NOVEMBER_1B_Q05_P15', 14, .085, .61],
+    ['2022_JUNE_1C_Q05_P16', 14, .46, .966],
+    ['2025_JUNE_1F_Q06_P19', 19, .39, .65],
+  ]) assert.ok(covers(part('edxdt', 'EDX_1DT0_' + code).scheme_regions, page, start, end), code);
+});
