@@ -9,6 +9,35 @@ try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /
 const subject = 'EDX_ALEVEL_HIST_9HI0';
 const paper = 'EDX_9HI0_2024_JUNE_1H';
 
+test('redacted routes can use a complete copy, while available choices still work interactively', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 45_000,
+}, async t => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(base + '/#/paper/AQA_ALEVEL_POL_7152/AQA_7152_2022_JUNE_02');
+  await page.getByText(/your own complete copy/).waitFor();
+  await page.locator('[data-start="untimed"]').click();
+  await page.getByRole('button', {name:'Sit from source'}).waitFor();
+  assert.equal(await page.locator('[name="paper-option-0"]').count(),0);
+  await page.getByRole('button',{name:'Cancel'}).click();
+  await page.goto(base + '/#/paper/AQA_GCSE_GEOG_8035/AQA_8035_2022_JUNE_02');
+  await page.getByText(/GCSE Geography/).first().waitFor();
+  await page.locator('[data-start="untimed"]').click();
+  const choice = page.getByRole('dialog', { name:'Choose your paper questions' });
+  await choice.waitFor();
+  assert.equal(await choice.getByText(/Unavailable for a full interactive sitting/).count(), 3);
+  const radio = choice.locator('[name="paper-option-0"]');
+  assert.equal(await radio.count(),1);
+  assert.equal(await radio.getAttribute('value'),'0');
+  await radio.check();
+  await choice.getByRole('button', {name:'Continue'}).click();
+  await page.waitForURL(/#\/session\//);
+});
+
 test('a History sitting keeps its chosen questions, section instructions and saved 60-mark score', {
   skip: chromium ? false : 'Playwright is not installed',
   timeout: 45_000,

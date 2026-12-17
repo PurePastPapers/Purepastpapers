@@ -20,7 +20,7 @@ import { links, routeOf } from '../../core/links.js';
 import { filterPaperLibrary, paperFilterLabel, specimen } from '../../engine/paper-filters.js';
 import { isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
-import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperSittingOptions, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
 
 const INTRO = {
@@ -139,8 +139,6 @@ export async function mount(element, context) {
   // Teacher accounts can set a paper as homework. Teachers see that in place of sitting it;
   // administrators see both. Pupils see no change.
   const hwRole = await homeworkRole();
-  const settable = (paper) => !paper.is_sample && paper.question_ids?.length
-    && (paperChoiceGroups(paper).length || (!paper.choice_rule && paperSessionQuestionIds(paper, paper.question_ids, bundle.questionsById).length));
   const hwButton = (paper, primary) => html`<button type="button" class="btn btn--sm ${primary ? 'btn--primary' : ''}" data-hw-paper="${paper.paper_id}">${icon('cap', { size: 15 })} Set as homework</button>`;
   const summaries = paperSummaries(progress.paper_attempts);
   const inProgress = new Set(api.resumableSessions().map((session) => session.paper_id).filter(Boolean));
@@ -211,14 +209,16 @@ export async function mount(element, context) {
     const questions = paper.question_ids.map(id => bundle.questionsById.get(id)).filter(Boolean);
     const questionCount = paperPracticeEntries(questions, bundle.questionsById).length;
     const incomplete = !isCompletePaper(paper);
+    const { interactive } = paperSittingOptions(paper, bundle.questionsById);
+    const settable = !paper.is_sample && interactive;
     const canSit = canSitPaper(paper, {
-      hasQuestions: Boolean(questionCount),
+      hasQuestions: interactive,
       hasPaperPdf: isSafeUrl(paper.full_paper_pdf_url),
     });
     const optionPractice = isAqaFurtherMathsPaper3Option(paper);
     const practiceTime = optionPractice ? `${fmtMinutes(paperPracticeMinutes(paper))} suggested option practice`
       : `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
-    const action = canSit ? optionPractice ? 'Practise option' : paper.component_of ? 'Sit component' : 'Sit paper'
+    const action = canSit ? !interactive && paper.question_ids.length ? 'Sit with your copy' : optionPractice ? 'Practise option' : paper.component_of ? 'Sit component' : 'Sit paper'
       : questionCount ? 'View available questions'
         : isSafeUrl(paper.official_source_url) ? 'Find official source' : 'View paper details';
     return html`<li class="card ruled paper-card tilt-${[3, 2, 4, 1][index % 4]}">
@@ -230,7 +230,7 @@ export async function mount(element, context) {
       </p>
       ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
       ${hwRole === 'teacher' ? html`<div class="paper-card__foot">
-        ${settable(paper) ? html`<a class="btn btn--sm btn--ghost" href="${paperHref(paper)}">View</a>${hwButton(paper, true)}`
+        ${settable ? html`<a class="btn btn--sm btn--ghost" href="${paperHref(paper)}">View</a>${hwButton(paper, true)}`
           : html`<span class="paper-card__status" title="Some of this paper's questions are not on the site yet, so it can't be set as homework.">Not all questions on the site yet</span><a class="btn btn--sm" href="${paperHref(paper)}">View</a>`}
       </div>` : html`<div class="paper-card__foot">
         ${status === 'done'
@@ -244,7 +244,7 @@ export async function mount(element, context) {
             : paper.resources_only
               ? html`<span class="paper-card__status">${paper.catalogue_verified ? 'Source resources' : 'Source unavailable'}</span><a class="btn btn--sm" href="${paperHref(paper)}">View resources</a>`
               : html`<span class="paper-card__status">Not started</span><a class="btn btn--sm" href="${paperHref(paper)}">${action}</a>`}
-      </div>${hwRole === 'admin' && settable(paper) ? html`<div class="paper-card__hw">${hwButton(paper, false)}</div>` : ''}`}
+      </div>${hwRole === 'admin' && settable ? html`<div class="paper-card__hw">${hwButton(paper, false)}</div>` : ''}`}
     </li>`;
   }
 

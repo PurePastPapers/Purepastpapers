@@ -95,3 +95,48 @@ export function paperSessionQuestionIds(paper, questionIds, questionsById) {
   const marks = questions.reduce((sum, question) => sum + question.marks, 0);
   return marks === paper.total_marks ? questionIds : [];
 }
+
+// A paper can have the right raw mark sum but no complete route, or a single
+// valid alternative among several redacted ones. Keep the published indexes
+// intact for the choice labels and for selections with shared questions.
+export function paperSittingOptions(paper, questionsById) {
+  const groups = paperChoiceGroups(paper).map(group => ({ ...group, available: new Set() }));
+  if (!paper.question_ids?.length || paper.historical_only || paper.resources_only || !isCompletePaper(paper)
+      || (paper.choice_rule && paper.choice_rule !== DISTINCT_WORKS)) return { groups, interactive: false };
+
+  let interactive = false;
+  let remaining = groups.reduce((n,g) => n + g.options.length, 0);
+  const selections = groups.map(() => []);
+  // Use the same scoring, work and shared-option rules as the session.
+  // Stop once every option has been seen in at least one complete route.
+  function visit(i, start) {
+    if (i === groups.length) {
+      const ids = paperQuestionSelection(paper, groups, selections, questionsById);
+      if (!ids || !paperSessionQuestionIds(paper, ids, questionsById).length) return;
+      interactive = true;
+      selections.forEach((chosen, index) => {
+        const { available } = groups[index];
+        for (const option of chosen) {
+          if (!available.has(option)) remaining--;
+          available.add(option);
+        }
+      });
+      return;
+    }
+    const { count, options } = groups[i];
+    const selected = selections[i];
+    if (selected.length === count) return visit(i + 1, 0);
+    const last = options.length - count + selected.length;
+    for (let k = start; k <= last && remaining; k++) {
+      selected.push(k);
+      visit(i, k + 1);
+      selected.pop();
+    }
+  }
+  visit(0, 0);
+  return { groups, interactive };
+}
+
+export function canAssignPaper(paper, questionsById) {
+  return Boolean(paper && !paper.is_sample && paperSittingOptions(paper, questionsById).interactive);
+}

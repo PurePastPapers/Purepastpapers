@@ -5,7 +5,7 @@ import { html, setHtml, on } from '../../core/dom.js';
 import { links } from '../../core/links.js';
 import * as api from '../../data/api.js';
 import { getSubjects, getBundle, specIndex } from '../../data/content-repository.js';
-import { paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { canAssignPaper, paperSittingOptions, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
 import { officialResourceUrl } from '../../engine/question-resources.js';
 import { personalisedCandidates } from '../../engine/homework-personalised.js';
 import { mountSpecTree } from '../spec-tree.js';
@@ -60,7 +60,7 @@ export async function mountSetHomework(element, context) {
     if (element.querySelector('[data-hw-details]')) disposeDetails = wireHomeworkDetails(element);
   }
 
-  const papers = () => bundle.papers.filter(p => p.question_ids?.length && (paperChoiceGroups(p).length || (!p.choice_rule && paperSessionQuestionIds(p, p.question_ids, bundle.questionsById).length)));
+  const papers = () => bundle.papers.filter(p => canAssignPaper(p, bundle.questionsById));
   function paperStep() {
     return html`<section class="stack"><h2 class="hw-step"><span>2</span> Choose the paper</h2><div class="card stack">
         <label class="field"><span class="field__label">Paper</span><select class="select" data-paper><option value="">Choose a paper</option>${papers().map(p => html`<option value="${p.paper_id}">${p.title || p.paper_code || p.paper_id}</option>`)}</select></label>
@@ -110,7 +110,7 @@ export async function mountSetHomework(element, context) {
         : 'Each pupil gets questions on the points you tick that they have not done before.';
     }),
     on(element, 'change', '[data-paper]', (_event, select) => {
-      const paper = bundle.papersById.get(select.value), groups = paper ? paperChoiceGroups(paper) : [];
+      const paper = bundle.papersById.get(select.value), groups = paper ? paperSittingOptions(paper, bundle.questionsById).groups : [];
       const title = element.querySelector('[name="hw-title"]');
       if (paper && title && !title.value) title.value = paper.title || '';
       const parts = paper ? paper.question_ids.map(id => bundle.questionsById.get(id)).filter(Boolean) : [];
@@ -118,6 +118,7 @@ export async function mountSetHomework(element, context) {
       setHtml(element.querySelector('[data-paper-info]'), paper ? html`<p class="small">${officialResourceUrl(paper.full_paper_pdf_url) ? html`<a href="${officialResourceUrl(paper.full_paper_pdf_url)}" target="_blank" rel="noopener">Open the original paper</a> · ` : ''}${marks} marks${paper.duration_minutes ? ` · ${hours(paper.duration_minutes)}` : ''}</p>
         ${paper.choice_note ? html`<p>${paper.choice_note}</p>` : ''}
         ${groups.map((group, index) => html`<fieldset class="stack"><legend>Choice ${index + 1}: choose ${group.count}</legend>${group.options.map((ids, optionIndex) => {
+          if (!group.available.has(optionIndex)) return '';
           const questions = ids.map(id => bundle.questionsById.get(id)).filter(Boolean);
           const label = questions.map(q => `Question ${q.question_number}${q.part_label || ''}${q.work?.title ? `, ${q.work.title} (${q.work.type})` : ''}`).join(', ') || `Option ${optionIndex + 1}`;
           return html`<label class="check"><input type="${group.count === 1 ? 'radio' : 'checkbox'}" name="choice-${index}" value="${optionIndex}"><span>${label}</span></label>`;
@@ -138,10 +139,10 @@ export async function mountSetHomework(element, context) {
         if (form.dataset.set === 'paper') {
           const paper = bundle.papersById.get(element.querySelector('[data-paper]').value);
           if (!paper?.question_ids?.length) throw new Error('Choose a paper.');
-          const groups = paperChoiceGroups(paper);
+          const groups = paperSittingOptions(paper, bundle.questionsById).groups;
           const selected = groups.map((_group, index) => [...element.querySelectorAll(`[name=choice-${index}]:checked`)].map(input => Number(input.value)));
           const ids = paperQuestionSelection(paper, groups, selected, bundle.questionsById);
-          if (!ids || !paperSessionQuestionIds(paper, ids, bundle.questionsById).length) throw new Error('Choose the required options. The paper must have all required questions and resources available.');
+          if (!canAssignPaper(paper, bundle.questionsById) || !ids || !paperSessionQuestionIds(paper, ids, bundle.questionsById).length) throw new Error('Choose the required options. The paper must have all required questions and resources available.');
           const snapshot = homeworkSnapshot(bundle, ids, details.title);
           if (snapshot.groups.flatMap(g => g.parts).some(part => !ids.includes(part.id))) throw new Error('The selected options need additional linked questions. Please choose another paper.');
           await createFixedHomework(classId, 'paper', snapshot, { ...details, minutes: paper.duration_minutes || null });

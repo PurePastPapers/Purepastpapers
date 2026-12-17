@@ -4,7 +4,7 @@ import { html, setHtml, on } from '../../core/dom.js';
 import { fmtMinutes, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { getSubjects, getBundle } from '../../data/content-repository.js';
-import { paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { canAssignPaper, paperSittingOptions, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
 import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { questionRef } from '../question-view.js';
 import { emptyState, pageHead, toast } from '../ui.js';
@@ -35,12 +35,12 @@ export async function mount(element, context) {
   const matching = live.filter(fits), others = live.filter(c => !fits(c));
 
   const paper = draft.kind === 'paper' ? bundle.papersById.get(draft.paperId) : null;
-  const groups = paper ? paperChoiceGroups(paper) : [];
+  const groups = paper ? paperSittingOptions(paper, bundle.questionsById).groups : [];
   const fixedIds = draft.kind === 'paper' ? (paper?.question_ids || []) : expandLinkedIds(draft.questionIds || [], bundle.questionsById);
   const questions = fixedIds.map(id => bundle.questionsById.get(id)).filter(Boolean);
   const marks = paper?.total_marks || questions.reduce((total, q) => total + (Number(q.marks) || 0), 0);
   const minutes = paper?.duration_minutes || draft.minutes || null;
-  if (!questions.length) {
+  if (!questions.length || (draft.kind === 'paper' && !canAssignPaper(paper, bundle.questionsById))) {
     setHtml(element, html`${pageHead({ title: 'Set homework', crumbs })}${emptyState({ iconName: 'file', title: 'These questions are no longer available', text: 'Go back and choose again.', action: draft.back ? html`<a class="btn btn--primary" href="${draft.back.href}">${draft.back.label}</a>` : '' })}`);
     return;
   }
@@ -58,6 +58,7 @@ export async function mount(element, context) {
         ${draft.back ? html`<a class="btn btn--sm btn--ghost" href="${draft.back.href}">Change</a>` : ''}
       </div>
       ${groups.length ? html`<div class="stack" data-choices>${paper.choice_note ? html`<p class="small">${paper.choice_note}</p>` : ''}${groups.map((group, index) => html`<fieldset class="stack"><legend>Choice ${index + 1}: choose ${group.count}</legend>${group.options.map((ids, optionIndex) => {
+        if (!group.available.has(optionIndex)) return '';
         const label = ids.map(id => bundle.questionsById.get(id)).filter(Boolean).map(q => `Question ${q.question_number}${q.part_label || ''}${q.work?.title ? `, ${q.work.title} (${q.work.type})` : ''}`).join(', ') || `Option ${optionIndex + 1}`;
         return html`<label class="check"><input type="${group.count === 1 ? 'radio' : 'checkbox'}" name="choice-${index}" value="${optionIndex}"><span>${label}</span></label>`;
       })}</fieldset>`)}</div>` : ''}
@@ -110,7 +111,7 @@ export async function mount(element, context) {
         if (paper) {
           const selected = groups.map((_group, index) => [...element.querySelectorAll(`[name=choice-${index}]:checked`)].map(input => Number(input.value)));
           ids = paperQuestionSelection(paper, groups, selected, bundle.questionsById);
-          if (!ids || !paperSessionQuestionIds(paper, ids, bundle.questionsById).length) throw new Error('Choose the paper’s options at the top first.');
+          if (!canAssignPaper(paper, bundle.questionsById) || !ids || !paperSessionQuestionIds(paper, ids, bundle.questionsById).length) throw new Error('Choose the paper’s options at the top first.');
         }
         busy = true; button.disabled = true; status.textContent = 'Setting homework…';
         const snapshot = homeworkSnapshot(bundle, ids, details.title);

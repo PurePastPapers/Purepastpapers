@@ -14,7 +14,7 @@ import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARG
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
 import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
-import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
+import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, DISTINCT_WORKS, paperSittingOptions, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { doodle } from '../doodles.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { icon } from '../icons.js';
@@ -43,7 +43,7 @@ export async function mount(element, context) {
   const unavailableReasons = [...new Set(questions.map(question => question.context?.required_stimulus_unavailable).filter(Boolean))];
   const unavailableReason = unavailableReasons.some(reason => /recording/i.test(reason))
     ? `They need ${paper.board || 'the exam board'}'s listening recording, which is not public. Use the official paper with your teacher's copy of the recording.`
-    : unavailableReasons.length === 1 ? unavailableReasons[0] : 'The original materials they need could not be included.';
+    : unavailableReasons.length === 1 && typeof unavailableReasons[0] === 'string' ? unavailableReasons[0] : 'The original materials they need could not be included.';
   const locked = practiceQuestions.filter((question) => missingSpecPoints(question, learned, specIndex).length > 0);
   const openSession = api.resumableSessions().find((session) => session.paper_id === paper.paper_id);
   const pdf = isSafeUrl(paper.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
@@ -135,8 +135,11 @@ export async function mount(element, context) {
   const availableMarks = Number.isFinite(paper.available_marks) ? paper.available_marks : null;
   const incomplete = !isCompletePaper(paper);
   const replacement = paper.historical_only && bundle.papersById.get(paper.replaced_by);
+  const { groups, interactive } = paperSittingOptions(paper, bundle.questionsById);
+  const settable = !paper.is_sample && interactive;
+  const sourceOnly = !interactive && !incomplete && !paper.resources_only && !paper.historical_only && Boolean(pdf);
   const canSit = !paper.historical_only && canSitPaper(paper, {
-    hasQuestions: Boolean(practiceQuestions.length),
+    hasQuestions: interactive,
     hasPaperPdf: Boolean(pdf),
   });
   // Teacher accounts can set this paper as homework: teachers in place of sitting it,
@@ -144,8 +147,6 @@ export async function mount(element, context) {
   const hwRole = await homeworkRole();
   // Teachers (not administrators) look a paper over to set it; they don't sit or practise it.
   const teacherView = hwRole === 'teacher';
-  const settable = !paper.is_sample && paper.question_ids?.length
-    && (paperChoiceGroups(paper).length || (!paper.choice_rule && paperSessionQuestionIds(paper, paper.question_ids, bundle.questionsById).length));
   const hwButton = hwRole !== 'none' && settable ? html`<button type="button" class="btn ${hwRole === 'teacher' ? 'btn--primary' : ''}" data-hw-paper>${icon('cap', { size: 16 })} Set as homework</button>` : '';
   const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, optionPractice ? 'one Paper 3 option' : time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
@@ -184,9 +185,12 @@ export async function mount(element, context) {
           <i class="tape tape--c" aria-hidden="true"></i>
           <div class="section-title">
             <h2 class="card__title">${paper.resources_only ? 'Assessment resources' : 'Questions'}</h2>
-            ${practiceQuestions.length ? html`<span class="hand">${teacherView ? 'the questions on this paper' : 'choose a question to practise'}</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
+            ${practiceQuestions.length ? html`<span class="hand">${teacherView ? 'the questions on this paper' : 'choose a question to practise'}</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : sourceOnly ? `${paper.total_marks} full paper` : paper.total_marks} marks</span>` : ''}
           </div>
           ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. ${teacherView ? 'Only the listed questions are on the site.' : 'Practise the listed questions or log a score from the complete source.'}`, { type: 'warn' }) : ''}
+          ${sourceOnly && paper.question_ids.length ? banner(teacherView
+            ? 'The questions here do not make up a complete sitting. You can set individual questions as homework.'
+            : 'You need your own complete copy and any required resources for the full paper. You can use the timer and enter a total score, or practise the available questions below.', { type: 'warn' }) : ''}
           ${replacement ? html`<a class="btn" href="${links.paper(subject.subject_id, replacement.paper_id)}">Open ${replacement.title}</a>` : ''}
           ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
           ${practiceQuestions.length && paper.assessment_note ? html`<p class="muted">${paper.assessment_note}</p>` : ''}
@@ -256,8 +260,7 @@ export async function mount(element, context) {
   });
 
   async function chooseQuestions() {
-    const groups = paperChoiceGroups(paper);
-    if (!groups.length) return paper.question_ids;
+    if (!interactive || !groups.length) return paper.question_ids;
     const workChoices = paper.choice_rule === DISTINCT_WORKS;
     const choices = (dialog) => groups.map((_, index) =>
       [...dialog.querySelectorAll(`[name="paper-option-${index}"]:checked`)].map(input => Number(input.value)));
@@ -282,6 +285,9 @@ export async function mount(element, context) {
               const fallbackLabel = workChoices && work ? `${questionRef(option[0])} · ${work.title} (${work.type})`
                 : ambiguous ? option.map(question => questionRef(question)).join(', ') : number ? `Question ${number}` : `Option ${optionIndex + 1}`;
               const label = paper.choice_option_labels?.[index]?.[optionIndex] || fallbackLabel;
+              if (!groups[index].available.has(optionIndex)) {
+                return html`<span class="muted small">${label} · Unavailable for a full interactive sitting</span>`;
+              }
               return html`<label class="check">
                 <input type="${count === 1 ? 'radio' : 'checkbox'}" name="paper-option-${index}" value="${optionIndex}" />
                 <span>${label}</span>
@@ -299,7 +305,9 @@ export async function mount(element, context) {
             const selections = choices(dialog);
             const missing = groups.findIndex(({ count }, index) => selections[index].length !== count);
             if (missing >= 0) return workChoices ? 'Choose exactly two essay questions.' : `Choose exactly ${groups[missing].count} in choice ${missing + 1}.`;
-            if (paperQuestionSelection(paper, groups, selections, bundle.questionsById)) return null;
+            const ids = paperQuestionSelection(paper, groups, selections, bundle.questionsById);
+            if (ids) return paperSessionQuestionIds(paper, ids, bundle.questionsById).length
+              ? null : 'This combination needs missing material. Choose another option.';
             return workChoices ? 'Choose two different texts, or one text and one film.'
               : 'Choose two different depth studies, with one part (c) option from each.';
           },
@@ -313,14 +321,14 @@ export async function mount(element, context) {
     if (!canSit) return;
     const selection = await chooseQuestions();
     if (!selection) return;
-    const questionIds = paperSessionQuestionIds(paper, selection, bundle.questionsById);
+    const questionIds = interactive ? paperSessionQuestionIds(paper, selection, bundle.questionsById) : [];
     if (selection.length && !questionIds.length && !pdf) {
       toast('This selection needs materials that are missing from the interactive paper. Use the official source to find the complete paper and log your score.', { type: 'info' });
       return;
     }
     if (selection.length && !questionIds.length && !(await confirmDialog({
       title: 'Sit the complete paper from its source',
-      message: `Some questions needed for this sitting are missing here. Use the full source paper and enter your score out of ${paper.total_marks}.`,
+      message: `Some questions needed for this sitting are missing here. Only continue if you have a complete copy, including any extracts and recordings. Enter your score out of ${paper.total_marks}.`,
       confirmLabel: 'Sit from source',
     }))) return;
     const session = createSession({

@@ -3,6 +3,39 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper} from '../js/engine/paper-choice.js';
 import {validatePaper} from '../js/data/schema.js';
+import * as choices from '../js/engine/paper-choice.js';
+
+test('a redacted compulsory source cannot be assigned as an interactive Politics sitting', () => {
+  const pack = JSON.parse(readFileSync('data/packs/politics/AQA_7152_2022_JUNE_02.json'));
+  const [paper] = pack.papers;
+  const byId = new Map(pack.questions.map(q => [q.question_id, q]));
+  assert.equal(choices.paperSittingOptions(paper, byId).interactive, false);
+  assert.equal(choices.canAssignPaper(paper, byId), false);
+});
+
+test('one valid essay path stays available while unsuitable options keep their original positions', () => {
+  const pack = JSON.parse(readFileSync('data/packs/gcsegeog/AQA_8035_2022_JUNE_02.json'));
+  const [paper] = pack.papers;
+  const byId = new Map(pack.questions.map(q => [q.question_id, q]));
+  const sitting = choices.paperSittingOptions(paper, byId);
+  assert.ok(sitting.interactive);
+  assert.deepEqual([...sitting.groups[0].available], [0]);
+  assert.equal(sitting.groups[0].options.length,4);
+  assert.ok(choices.canAssignPaper(paper, byId));
+  for (const hold of [{historical_only:true},{is_sample:true},{resources_only:true},{coverage_status:'partial'}]) {
+    assert.equal(choices.canAssignPaper({...paper,...hold}, byId), false);
+  }
+});
+
+test('a missing extract blocks paired options with shared tasks, retaining an independent route', () => {
+  const ids = ['shared','a','b','c','d'];
+  const rows = new Map(ids.map(id => [id, {marks: 5}]));
+  rows.get('shared').context = {required_stimulus_unavailable:true};
+  const paper = {question_ids:ids, total_marks:10, choice_groups:[[['shared','a'],['shared','b'],['c','d']]]};
+  assert.deepEqual([...choices.paperSittingOptions(paper, rows).groups[0].available], [2]);
+  rows.delete('d');
+  assert.equal(choices.canAssignPaper(paper,rows), false);
+});
 
 test('a Spanish writing paper accepts two texts or one text and one film from different works', () => {
   const textA = {id: 'text-a', type: 'text', title: 'Text A'};
