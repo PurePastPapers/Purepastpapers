@@ -190,6 +190,47 @@ def difficulty(m):
     return 'easy' if m <= 2 else 'medium' if m <= 8 else 'hard'
 
 
+def reviewed_layout(slug, paper, raw, write):
+    """Preserve manual regrouping, history, topics and context on the same edition.
+
+    Check the new extraction against the original parts, including those that
+    now exist only for saved work. Reviewed crops are reapplied afterwards.
+    """
+    pid = paper['paper_id']
+    path = REPO / 'data/packs' / slug / (pid + '.json')
+    if not path.exists():
+        return None
+    pack = json.loads(path.read_bytes())
+    previous, = pack['papers']
+    cards = pack['questions']
+    by_id = {q['question_id']: q for q in cards}
+    active = [q for q in cards if not q.get('historical_only')]
+    if (len(cards) != len(by_id) or [q['question_id'] for q in active] != previous['question_ids']
+            or any(previous[k] != paper[k] for k in ('paper_id', 'subject_id', 'total_marks', 'paper_code'))
+            or sum(q['marks'] for q in active) != paper['total_marks']):
+        raise ValueError(f'{pid}: review the published layout')
+    sources = {(q['provenance']['question_paper_sha256'], q['provenance']['mark_scheme_sha256'])
+               for q in raw + cards}
+    if len(sources) != 1 or any(q['paper_id'] != pid for q in cards):
+        raise ValueError(f'{pid}: source changed')
+    if any(by_id.get(q['question_id'], {}).get('marks') != q['marks'] for q in raw):
+        raise ValueError(f'{pid}: raw part or tariff changed')
+    assets = {}
+    if write:
+        path = REPO / 'data' / (slug + '-assets') / (pid + '.json')
+        catalogue = json.loads(path.read_bytes())
+        for name, entry in catalogue['assets'].items():
+            data = base64.b64decode(entry['base64'], validate=True)
+            if sha(data) != entry['sha256']:
+                raise ValueError(f'{pid}: invalid asset {name}')
+            assets[name] = data
+        for q in cards:
+            for key in ('question_image_url', 'mark_scheme_image_url'):
+                if q['content'][key].removeprefix(f'assets/{slug}/{pid}/') not in assets:
+                    raise ValueError(f"{q['question_id']}: missing {key}")
+    return {'paper': previous, 'questions': cards, 'assets': assets}
+
+
 def build_paper(sid, cfg, cand, cache, subject, write):
     pid, unit, sub, year, series, qps, mss = cand
     style = 'pearson' if cfg['board'] == 'Pearson' else 'wjec'
@@ -233,6 +274,8 @@ def build_paper(sid, cfg, cand, cache, subject, write):
         return paper, None, 'no duration on cover'
     point = f'{sid}_U{unit}{sub}'
     slug = cfg['slug']
+    existing = (REPO / 'data/packs' / slug / (pid + '.json')).exists()
+    qhash, mhash = sha(qp.read_bytes()), sha(ms.read_bytes())
     per_min = paper['duration_minutes'] / paper['total_marks']
     questions, assets = [], {}
     for n, u in enumerate(units):
@@ -240,7 +283,7 @@ def build_paper(sid, cfg, cand, cache, subject, write):
         qid = f'{pid}_{qn}_P{n + 1:02d}'
         local = qid[len(pid) + 1:]
         scope, sregions = schemes[u['label']]
-        if write:
+        if write and not existing:
             assets[f'{local}.webp'] = chop.render(qp, u['regions'])
             assets[f'{local}_scheme.webp'] = chop.render(ms, sregions)
         q = {'question_id': qid, 'parent_question_id': f'{pid}_{qn}', 'source_type': 'real_past_paper', 'is_sample': False,
@@ -256,7 +299,7 @@ def build_paper(sid, cfg, cand, cache, subject, write):
                          'mark_scheme_html': '', 'mark_scheme_image_url': f'assets/{slug}/{pid}/{local}_scheme.webp'},
              'scheme_scope': scope, 'context': {},
              'provenance': {'extractor': VERSION, 'review_status': 'auto_reconciled',
-                            'question_paper_sha256': sha(qp.read_bytes()), 'mark_scheme_sha256': sha(ms.read_bytes()),
+                            'question_paper_sha256': qhash, 'mark_scheme_sha256': mhash,
                             'question_regions': u['regions'], 'scheme_regions': sregions}}
         if u.get('section'):
             q['section'] = u['section']
@@ -264,6 +307,9 @@ def build_paper(sid, cfg, cand, cache, subject, write):
     pk = dict(paper)
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions]})
     pk.pop('catalogue_verified', None)
+    if existing:
+        saved = reviewed_layout(slug, pk, questions, write)
+        pk, questions, assets = saved['paper'], saved['questions'], saved['assets']
     if sid == 'BTEC_L3_APPSCI':
         if str(REPO) not in sys.path:
             sys.path.insert(0, str(REPO))
@@ -321,6 +367,9 @@ def main():
         slug = cfg['slug']
         packdir = REPO / 'data/packs' / slug
         packdir.mkdir(parents=True, exist_ok=True)
+        missing = {p.stem for p in packdir.glob('*.json')} - {r['paper']['paper_id'] for r in results}
+        if missing:
+            raise ValueError(f'{sid}: refusing to drop published papers {sorted(missing)}')
         for old in packdir.glob('*.json'):
             old.unlink()
         for old in (REPO / f'data/{slug}-assets').glob('*.json'):
