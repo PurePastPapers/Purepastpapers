@@ -1403,3 +1403,26 @@ test('Reviewed Further Maths prompts, diagrams and supplied results survive a re
     }
   }
 });
+
+test('Printed workspaces stay with their task and the first row of a matrix stays with its definition', () => {
+  const regular = name => part('aqamaths', 'AQA_7357_' + name);
+  assert.ok(covers(regular('2019_JUNE_01_Q11_U01').source_regions, 15, .10, .4));
+  assert.ok(covers(regular('2019_JUNE_03_Q04_U01').source_regions, 3, .27, .63));
+  assert.ok(covers(regular('2022_JUNE_01_Q11_U02').source_regions, 20, .55, .92));
+  assert.equal(regular('2022_JUNE_01_Q11_U03').source_lead_in_regions, undefined);
+  assert.equal(regular('2020_NOVEMBER_03_Q12_U02').source_lead_in_regions, undefined);
+  assert.ok(covers(regular('2025_JUNE_02_Q06_U01').context_regions, 8, .082, .12));
+  const further = name => part('aqaalfmath', 'AQA_7367_' + name);
+  for (const [key, page, top, bottom] of [
+    ['2019_JUNE_3D_Q07_U03', 11, .14, .503], ['2019_JUNE_3D_Q07_U04', 11, .62, .844],
+    ['2019_JUNE_3D_Q08_U05', 16, .55, .82], ['2020_NOVEMBER_3D_Q06_U03', 11, .13, .39],
+    ['2022_JUNE_3D_Q08_U02', 14, .74, .917], ['2022_JUNE_3D_Q08_U02', 15, .09, .47],
+    ['2023_JUNE_3D_Q05_U03', 7, .14, .324], ['2023_JUNE_3D_Q07_U03', 11, .55, .57],
+    ['2025_JUNE_3D_Q06_U01', 8, .675, .73], ['2025_JUNE_3D_Q07_U03', 11, .365, .41],
+    ['2025_JUNE_3D_Q08_U02', 12, .515, .6], ['2025_JUNE_3D_Q09_U03', 16, .7, .768],
+  ]) assert.ok(covers(further(key).source_regions, page, top, bottom), key);
+  assert.ok(covers(further('2019_JUNE_3D_Q08_U01').context_regions, 15, .10, .28));
+  assert.equal(further('2019_JUNE_3D_Q08_U04').context_regions.some(r => r.page === 15), false);
+  assert.ok(covers(further('2021_NOVEMBER_01_Q11_U01').context_regions, 16, .09, .2));
+  assert.ok(covers(further('2021_NOVEMBER_01_Q12_U01').context_regions, 18, .09, .15));
+});

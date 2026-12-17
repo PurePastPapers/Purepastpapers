@@ -12,7 +12,7 @@ import fitz
 from tools.aqamaths.report_pages import report_page_links
 from tools.aqamaths.reports import extract_report
 from tools.aqamaths.spec import COMPONENTS, POINT_YEARS, SLUG, SUBJECT, SUBJECT_ID, build_spec, spec_id
-from tools.boards.aqa.maths import LOST, extract_questions, extract_schemes, render
+from tools.boards.aqa.maths import LOST, assign_workspaces, extract_questions, extract_schemes, render
 from tools.boards.aqa.maths_archive import extract_archived_schemes
 from tools.boards.aqa.science_layout import source_region
 from tools.boards.common.packs import ROOT, write_json, write_pack
@@ -68,6 +68,7 @@ def build_paper(key, documents, repo, resource_urls=None):
     reviews = read_review(REVIEW_DIR / (key + '.tsv'))
     with fitz.open(qp_path) as qdoc, fitz.open(ms_path) as mdoc:
         segments, maximum = extract_questions(qdoc)
+        assign_workspaces(key, qp['sha256'], segments)
         units = [s for s in segments if s.marks is not None]
         if set(reviews) != {s.label for s in units} or any(LOST.search(s.text) for s in segments):
             raise ValueError(f'{key}: review must match every available printed tariff')
@@ -204,6 +205,7 @@ def pending_review(key, documents):
     try:
         with fitz.open(documents['question_paper'][1]) as qdoc:
             segments, maximum = extract_questions(qdoc)
+            assign_workspaces(key, documents['question_paper'][0]['sha256'], segments)
     except ValueError as error:
         result['question_review_blocker'] = str(error)
         return result

@@ -21,7 +21,7 @@ import fitz
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.boards.aqa.maths import LOST, extract_questions, extract_schemes, render  # noqa: E402
+from tools.boards.aqa.maths import LOST, assign_workspaces, extract_questions, extract_schemes, render  # noqa: E402
 from tools.boards.aqa.maths_archive import extract_archived_schemes  # noqa: E402
 from tools.boards.aqa import further_maths_prompts  # noqa: E402
 from tools.boards.aqa.further_maths_review import apply_review  # noqa: E402
@@ -59,6 +59,7 @@ def build_paper(code, paper, qpath, mpath, qp, ms, subject):
     assets, questions = {}, []
     with fitz.open(qpath) as qdoc, fitz.open(mpath) as mdoc:
         segments, maximum = extract_questions(qdoc)
+        assign_workspaces(pid, qsha, segments)
         if maximum != paper['total_marks']:
             raise ValueError(f"cover maximum {maximum} != catalogue {paper['total_marks']}")
         units = [s for s in segments if s.marks is not None]

@@ -255,6 +255,11 @@ def repair(slug, path, files, dry, report):
             regions_by_text.append(({'page': s['page'], 'bbox': s['bbox']}, s['text']))
         for u in units:
             own = text_of(qdoc, (u['provenance'].get('context_regions') or []) + u['provenance']['source_regions'])
+            # A diagram annotated in a required earlier part is already
+            # presented with the task (e.g. 7367, June 2019 3D, 7(b)(ii)).
+            if slug == 'aqaalfmath':
+                for prior in u.get('depends_on_question_ids', []):
+                    own += '\n' + texts[prior]
             shown = {json.dumps(r, sort_keys=True) for r in u['provenance'].get('context_regions') or []}
             shown |= {json.dumps({'page': s['page'], 'bbox': s['bbox']}, sort_keys=True) for s in acc
                       if s['before'] <= label_of(u)}

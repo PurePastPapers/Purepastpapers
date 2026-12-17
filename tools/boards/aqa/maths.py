@@ -3,6 +3,8 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from io import BytesIO
+import json
+from pathlib import Path
 import re
 
 import fitz
@@ -231,6 +233,38 @@ def extract_questions(doc):
     if len({s.label for s in units}) != len(units):
         raise ValueError('Duplicate printed question labels')
     return segments, expected
+
+
+def assign_workspaces(pid, digest, segments):
+    """Reunite a task with its post-tariff diagram or response fields.
+
+    The first line of a new matrix or exponent can start *above* the next
+    question number. Other material really does introduce the next part.
+    Only move the reviewed source bands, checking both ends of the move.
+    """
+    review = json.loads(Path(__file__).with_name('maths-workspaces.json').read_bytes()).get(pid)
+    if not review:
+        return
+    if review['qp'] != digest:
+        raise ValueError(f'{pid}: changed question paper, check printed workspaces')
+    for label, rule in review['units'].items():
+        unit, = (s for s in segments if s.label == label and s.marks == rule['marks'])
+        if unit.bridge != rule['tail']:
+            raise ValueError(f'{pid} {label}: changed post-tariff material')
+        if 'network' in rule:
+            # The page for Figure 3 is printed after 8(b). Keep it here in
+            # the booklet. Its two named uses are handled by the prompt review.
+            unit.bridge = rule['network']
+            continue
+        target = unit
+        if 'to' in rule:
+            target = segments[segments.index(unit) + 1]
+            if target.label != rule['to'] or target.marks is not None:
+                raise ValueError(f'{pid} {label}: changed introduction')
+        if target.regions != rule['before']:
+            raise ValueError(f'{pid} {target.label}: changed prompt')
+        target.regions = rule['regions']
+        unit.bridge = []
 
 
 def scheme_page(page):

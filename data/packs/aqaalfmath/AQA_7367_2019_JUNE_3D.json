@@ -1664,7 +1664,7 @@
               0.0755952,
               0.0873588,
               0.9092858,
-              0.1430291
+              0.5083799
             ]
           }
         ],
@@ -1768,7 +1768,7 @@
               0.0755952,
               0.5146314,
               0.9092858,
-              0.6164293
+              0.8492796
             ]
           }
         ],
@@ -1780,15 +1780,6 @@
               0.0873585,
               0.9092858,
               0.5126754
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.0755952,
-              0.1335554,
-              0.9092858,
-              0.5079183
             ]
           }
         ],
@@ -1805,11 +1796,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "Requires the network completed on the previous part"
       },
       "part_label": "(b)(ii)",
       "scheme_part": "(b)(ii)",
-      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q07"
+      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q07",
+      "depends_on_question_ids": [
+        "AQA_7367_2019_JUNE_3D_Q07_U03"
+      ]
     },
     {
       "question_id": "AQA_7367_2019_JUNE_3D_Q07_U05",
@@ -1893,15 +1888,6 @@
               0.0873585,
               0.9092858,
               0.5126754
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.0755952,
-              0.612512,
-              0.9092858,
-              0.8475869
             ]
           }
         ],
@@ -2013,6 +1999,15 @@
               0.9092858,
               0.5131442
             ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.0755952,
+              0.0873585,
+              0.9092858,
+              0.8374015
+            ]
           }
         ],
         "scheme_regions": [
@@ -2028,10 +2023,7 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7,
-        "named_context": [
-          "Figure 3"
-        ]
+        "tag_confidence": 0.7
       },
       "part_label": "(a)(i)",
       "scheme_part": "(a)(i)",
@@ -2126,6 +2118,15 @@
               0.9092858,
               0.5131442
             ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.0755952,
+              0.0873585,
+              0.9092858,
+              0.8374015
+            ]
           }
         ],
         "scheme_regions": [
@@ -2142,13 +2143,14 @@
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7,
-        "named_context": [
-          "Figure 3"
-        ]
+        "dependency_detected": "Requires the network completed on the previous part"
       },
       "part_label": "(a)(ii)",
       "scheme_part": "(a)(ii)",
-      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q08"
+      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q08",
+      "depends_on_question_ids": [
+        "AQA_7367_2019_JUNE_3D_Q08_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2019_JUNE_3D_Q08_U03",
@@ -2293,7 +2295,7 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/9b3e9864aa1f3b40fbd3acffda3ddc5788984c83.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_U04_context.webp",
+        "stem_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_U03_context.webp",
         "full_question_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_full.webp"
       },
       "content": {
@@ -2336,15 +2338,6 @@
               0.0873588,
               0.9092858,
               0.5131442
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.0755952,
-              0.0873585,
-              0.9092858,
-              0.2018542
             ]
           }
         ],
@@ -2437,7 +2430,7 @@
               0.0755952,
               0.436113,
               0.9092858,
-              0.5510342
+              0.8255235
             ]
           }
         ],

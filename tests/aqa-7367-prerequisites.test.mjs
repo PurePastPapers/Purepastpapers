@@ -168,3 +168,10 @@ test('7367 printed assumptions and results are shown without adding a second sco
     assert.ok(!expandLinkedIds([target.question_id], questions).includes(before.question_id));
   }
 });
+
+test('June 2019 Discrete requires the annotated flow and completed activity network only when used', () => {
+  const {questions, part} = paperBank('2019_JUNE_3D');
+  for (const refs of [['Q07_U03', 'Q07_U04'], ['Q08_U01', 'Q08_U02'], ['Q07_U05'], ['Q08_U04']]) {
+    assert.deepEqual(expandLinkedIds([part(refs.at(-1))], questions), refs.map(part));
+  }
+});
