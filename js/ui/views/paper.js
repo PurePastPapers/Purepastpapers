@@ -14,7 +14,7 @@ import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARG
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
 import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
-import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, DISTINCT_WORKS, paperSittingOptions, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
+import { optionPracticeNote, isPearsonHistoryBooklet, paperPracticeMinutes, DISTINCT_WORKS, paperSittingOptions, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { doodle } from '../doodles.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { icon } from '../icons.js';
@@ -126,7 +126,7 @@ export async function mount(element, context) {
   }
 
   const time = `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
-  const optionPractice = isAqaFurtherMathsPaper3Option(paper);
+  const optionPractice = optionPracticeNote(paper);
   const practiceMinutes = paperPracticeMinutes(paper);
   const extraPct = extraTimeOf(progress.preferences);
   const timedLabel = extraPct && practiceMinutes
@@ -148,7 +148,7 @@ export async function mount(element, context) {
   // Teachers (not administrators) look a paper over to set it; they don't sit or practise it.
   const teacherView = hwRole === 'teacher';
   const hwButton = hwRole !== 'none' && settable ? html`<button type="button" class="btn ${hwRole === 'teacher' ? 'btn--primary' : ''}" data-hw-paper>${icon('cap', { size: 16 })} Set as homework</button>` : '';
-  const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, optionPractice ? 'one Paper 3 option' : time, paper.tier ? `${paper.tier} tier` : null]
+  const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, isPearsonHistoryBooklet(paper) ? 'one Paper 2 booklet' : optionPractice ? 'one Paper 3 option' : time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
     .join(' · ');
 
@@ -177,7 +177,7 @@ export async function mount(element, context) {
         <span class="muted">${facts}</span>
       </p>
       ${canSit && hwRole !== 'teacher' && !openSession && !paper.resources_only ? html`<p class="small muted paper-script-hint">Writing on paper? You can attach photos or a PDF of your script while you sit it.</p>` : ''}
-      ${optionPractice ? html`<p class="small muted">${AQA_FURTHER_MATHS_PAPER_3_NOTE}</p>` : ''}
+      ${optionPractice ? html`<p class="small muted">${optionPractice}</p>` : ''}
       ${paper.duration_note ? html`<p class="small muted">${paper.duration_note}</p>` : ''}
       ${paper.is_sample ? banner(paper.sample_note || 'Demo content.', { type: 'demo' }) : ''}
       <div class="split paper-layout">

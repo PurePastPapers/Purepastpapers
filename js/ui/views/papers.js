@@ -20,7 +20,7 @@ import { links, routeOf } from '../../core/links.js';
 import { filterPaperLibrary, paperFilterLabel, specimen } from '../../engine/paper-filters.js';
 import { isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
-import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperSittingOptions, paperPracticeEntries } from '../../engine/paper-choice.js';
+import { canSitPaper, optionPracticeNote, paperPracticeMinutes, paperSittingOptions, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { homeworkRole, setAsHomework, taughtSubjects } from '../teacher-homework-draft.js';
 
 const INTRO = {
@@ -215,7 +215,7 @@ export async function mount(element, context) {
       hasQuestions: interactive,
       hasPaperPdf: isSafeUrl(paper.full_paper_pdf_url),
     });
-    const optionPractice = isAqaFurtherMathsPaper3Option(paper);
+    const optionPractice = optionPracticeNote(paper);
     const practiceTime = optionPractice ? `${fmtMinutes(paperPracticeMinutes(paper))} suggested option practice`
       : `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
     const action = canSit ? !interactive && paper.question_ids.length ? 'Sit with your copy' : optionPractice ? 'Practise option' : paper.component_of ? 'Sit component' : 'Sit paper'

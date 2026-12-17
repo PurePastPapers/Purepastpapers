@@ -69,3 +69,25 @@ test('2025 History and 2022 Geography B offer one of the printed alternatives', 
   assert.equal(split.question_ids.filter(id => id.includes('_Q02A_')).length,3);
   assert.ok(!split.question_ids.includes(split.paper_id+'_Q02A'));
 });
+
+test('History booklet pacing uses the shared exam time only for the two-booklet sittings', async () => {
+  const { paperPracticeMinutes, questionPracticeMinutes, optionPracticeNote } =
+    await import('../js/engine/paper-choice.js');
+  const counts = new Map();
+  for (const {papers:[paper],questions} of all) {
+    if (paper.spec_code !== '1HI0' || !/^[PB]/.test(paper.paper_code)) continue;
+    const joint = [2019,2020,2023,2024,2025].includes(paper.year);
+    const expected = joint && paper.year !== 2025 ? 53 : 55;
+    assert.equal(paperPracticeMinutes(paper),expected,paper.paper_id);
+    if (joint) {
+      assert.match(optionPracticeNote(paper),/both booklets/);
+      assert.match(optionPracticeNote(paper),new RegExp(expected + ' minutes'));
+      for (const q of questions) assert.equal(questionPracticeMinutes(q,paper),q.marks * expected / 32);
+    } else {
+      assert.equal(optionPracticeNote(paper),null);
+      assert.equal(questionPracticeMinutes(questions[0],paper),questions[0].estimated_minutes);
+    }
+    counts.set(paper.duration_minutes,(counts.get(paper.duration_minutes) || 0) + 1);
+  }
+  assert.deepEqual([...counts].sort(),[[105,36],[110,9],[55,10]]);
+});

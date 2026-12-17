@@ -20,13 +20,30 @@ export function isAqaFurtherMathsPaper3Option(paper) {
 export const AQA_FURTHER_MATHS_PAPER_3_NOTE =
   'AQA Paper 3 combines two options for 100 marks in 2 hours. Suggested practice for this 50-mark option is 1 hour.';
 
+// The two 32-mark booklets share one sitting. The 2021 and 2022
+// editions have their own 55-minute timing and no shared label.
+export function isPearsonHistoryBooklet(paper) {
+  return paper?.subject_id === 'EDX_GCSE_HIST_1HI0' && /^(?:B[1-4]|P[1-5])$/.test(paper.paper_code)
+    && paper.total_marks === 32 && [105,110].includes(paper.duration_minutes)
+    && /both Paper 2 booklets/i.test(paper.duration_label || '');
+}
+
 export function paperPracticeMinutes(paper) {
+  if (isPearsonHistoryBooklet(paper)) return Math.ceil(paper.duration_minutes / 2);
   return isAqaFurtherMathsPaper3Option(paper) ? 60 : paper.duration_minutes;
+}
+
+export function optionPracticeNote(paper) {
+  if (isAqaFurtherMathsPaper3Option(paper)) return AQA_FURTHER_MATHS_PAPER_3_NOTE;
+  if (!isPearsonHistoryBooklet(paper)) return null;
+  return 'Edexcel History Paper 2 allows ' + paper.duration_minutes +
+    ' minutes for both booklets. Suggested practice for this 32-mark booklet is ' +
+    paperPracticeMinutes(paper) + ' minutes.';
 }
 
 /** Derive option time from the mark tariff rather than scaling the imported estimate. */
 export function questionPracticeMinutes(question, paper) {
-  return question.source_type === 'real_past_paper' && isAqaFurtherMathsPaper3Option(paper)
+  return question.source_type === 'real_past_paper' && (isAqaFurtherMathsPaper3Option(paper) || isPearsonHistoryBooklet(paper))
     ? question.marks * paperPracticeMinutes(paper) / paper.total_marks
     : question.estimated_minutes;
 }

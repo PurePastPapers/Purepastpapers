@@ -14,7 +14,7 @@ import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingU
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks, practiceFormulaeLinks, practiceReferencePanel } from '../assessment-resources.js';
-import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
+import { optionPracticeNote } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
 import { choiceOnlyAnswer, isChoiceOnly, isChoiceQuestion as isChoice, writtenAnswer } from '../answer-editor.js?v=1';
@@ -176,12 +176,12 @@ export async function mount(element, context) {
 
   const paperPdf = isSafeUrl(paper?.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
   const paperResources = assessmentResourceLinks(paper);
-  const optionPractice = isAqaFurtherMathsPaper3Option(paper);
+  const optionPractice = optionPracticeNote(paper);
   const paperReport = reportSourceUrl(paper);
   const paperInstructions = () => fullPaper && (paper?.choice_note || paperPdf || paperResources.length)
     ? html`<details class="card fold runner__paper-instructions" open>
         <summary>Paper instructions and resources</summary>
-        ${optionPractice ? html`<p>${AQA_FURTHER_MATHS_PAPER_3_NOTE}</p>` : ''}
+        ${optionPractice ? html`<p>${optionPractice}</p>` : ''}
         ${paper?.choice_note ? html`<p>${paper.choice_note}</p>` : ''}
         <div class="row row--tight">
           ${paperPdf ? html`<a class="btn btn--sm" href="${paperPdf}" target="_blank" rel="noopener">Original question paper (PDF)</a>` : ''}
@@ -1263,7 +1263,7 @@ export async function mount(element, context) {
           : ''}
         <article class="card stack">
           <h1 class="h2" tabindex="-1">${optionPractice ? 'Practise the option' : 'Sit the paper'}</h1>
-          ${optionPractice ? html`<p class="muted">${AQA_FURTHER_MATHS_PAPER_3_NOTE}</p>` : ''}
+          ${optionPractice ? html`<p class="muted">${optionPractice}</p>` : ''}
           <p class="muted">
             Work through the paper from its PDF or a printed copy. ${session.timer.mode === 'countdown' ? pacing : 'There is no time limit.'}
             When you finish, mark it with the mark scheme and enter your total out of ${session.total_marks}.
