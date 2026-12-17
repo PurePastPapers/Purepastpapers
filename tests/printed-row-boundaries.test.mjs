@@ -1134,3 +1134,19 @@ test('Science answers include continuation tables, level descriptors and alterna
   assert.ok(covers(s('aqatrilogy', '8464_2024_JUNE_B2F_Q03_8'), 18, .12, .35));
   assert.ok(covers(s('aqasynergy', '8465_SAMPLE_2H_Q06_3'), 15, .11, .42));
 });
+
+test('Pearson Further Pure Maths keeps the marking notes after the last total', () => {
+  const pv = suffix => part('edxigfpm', 'EDX_4PM1_' + suffix);
+  const pages = s => [...new Set(s.map(z => z.page))];
+  const c = pv('2021_JUNE_01_Q11_U03');
+  assert.deepEqual(pages(c.scheme_regions).slice(-3), [26, 27, 28]);
+  assert.ok(covers(c.part_scheme_regions, 28, .1, .42));
+  const a = pv('2021_JUNE_01_Q11_U01');
+  assert.equal(a.part_scheme_regions.at(-1).page, 26);
+  assert.ok(a.part_scheme_regions.at(-1).bbox[3] < .22);
+  const last = pv('2024_JUNE_01_Q10_U03');
+  assert.ok(covers(last.part_scheme_regions, 29, .09, .32));
+  assert.ok(covers(last.part_scheme_regions, 31, .09, .9));
+  assert.ok(!pages(last.part_scheme_regions).includes(30));
+  assert.ok(covers(pv('2025_NOVEMBER_02_Q11_U02').part_scheme_regions, 37, .09, .82));
+});

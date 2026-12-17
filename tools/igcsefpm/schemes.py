@@ -29,6 +29,26 @@ def merge_digits(words):
     return out
 
 
+def reviewed_tables(tables, overrides, paper_id, question_hash, scheme_hash):
+    """Use the same reviewed full solution during initial render and part splitting.
+
+    In 4PM1 the total can precede several further pages of worked methods,
+    diagrams and guidance. The override belongs to the entire numbered
+    question even when stored on just one of its units.
+    """
+    seen = {}
+    for uid, record in overrides.items():
+        if not uid.startswith(paper_id + '_Q') or 'full_scheme_regions' not in record:
+            continue
+        if (record['source_sha256'], record['scheme_source_sha256']) != (question_hash, scheme_hash):
+            raise ValueError(f'{uid}: reviewed table belongs to another edition')
+        key = str(int(uid[len(paper_id) + 2:].split('_', 1)[0]))
+        regions = record['full_scheme_regions']
+        if key not in tables or not regions or seen.setdefault(key, regions) != regions:
+            raise ValueError(f'{uid}: inconsistent full scheme review')
+    return {**tables, **seen}
+
+
 def header_rows(words):
     """Tops of header rows: a 'Q' at the left with 'Working'/'Answer' and 'Mark' on the same line."""
     out = []

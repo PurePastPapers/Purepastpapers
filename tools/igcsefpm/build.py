@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gcsemaths'))
 from render import SourceRenderer  # noqa: E402  (shared renderer)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from schemes import scheme_regions  # noqa: E402  (4PM1 scheme layout)
+from schemes import reviewed_tables, scheme_regions  # noqa: E402  (4PM1 scheme layout)
 
 SUBJECT = 'EDX_IGCSE_FPM_4PM1'
 SLUG = 'edxigfpm'
@@ -68,6 +68,10 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
         if not derivation or derivation['cache_sha256'] != ms_sha or derivation['original_source_sha256'] != paper['documents']['mark_scheme']['sha256']:
             raise ValueError('Scheme source revision mismatch')
     schemes = scheme_regions(ms, len(candidate['questions']))
+    overrides = repo / 'data' / 'imports' / SLUG / 'part-display-overrides.json'
+    if overrides.exists():
+        schemes = reviewed_tables(schemes, json.loads(overrides.read_bytes()), paper['paper_id'],
+                                  candidate['source_sha256'], ms_sha)
     renderer, scheme_renderer = SourceRenderer(qp), SourceRenderer(ms)
     with pdfplumber.open(qp) as doc:
         sizes = [(p.cropbox[2] - p.cropbox[0], p.cropbox[3] - p.cropbox[1]) for p in doc.pages]
