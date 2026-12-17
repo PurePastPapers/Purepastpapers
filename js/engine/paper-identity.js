@@ -7,11 +7,23 @@
 
 const LEVELS = new Set(['AS', 'A-Level', 'GCSE', 'Level 3']);
 
-/** Decimal part labels already contain the printed parent question number. */
+/** Decimal or zero-padded part labels may already contain the printed parent number. */
 export function printedQuestionNumber(question) {
   const number = String(question.question_number ?? '');
   const label = String(question.part_label || '').trim();
-  return /^\d+\.\d+$/.test(label) && Number(label.split('.')[0]) === Number(number) ? label : number;
+  return /^\d+(?:\.\d+)?$/.test(label) && Number(label.split('.')[0]) === Number(number) ? label : number;
+}
+
+/** Use the same source reference on practice cards, in the runner and in new PDFs. */
+export function printedQuestionReference(question) {
+  if (question.printed_reference) return question.printed_reference;
+  const number = printedQuestionNumber(question);
+  const label = String(question.part_label || '').trim();
+  const compact = value => value.replace(/[\s()]/g, '').toLowerCase();
+  if (!label || compact(number).endsWith(compact(label))) return 'Q' + number;
+  // For instance 4(a)(ii), (a)(ii) and a(ii) all describe the same printed part.
+  const part = label.startsWith(number + '(') ? label.slice(number.length) : label;
+  return 'Q' + number + part.replace(/^([^()]+)(.*)$/, '($1)$2');
 }
 
 /** The qualification code a paper or question belongs to, e.g. "8PH0". */

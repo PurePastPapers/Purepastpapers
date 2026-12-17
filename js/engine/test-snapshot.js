@@ -1,7 +1,7 @@
 import { sha256, toHex } from '../core/sha256.js';
 import { sourceImageBytes, sourceImageChecksums } from '../data/source-images.js?v=20261211-pdflines';
 import { expandLinkedIds, runnerItems } from './linked-parts.js';
-import { printedQuestionNumber } from './paper-identity.js';
+import { printedQuestionReference } from './paper-identity.js';
 import { testSnapshotRevisions } from './test-snapshot-revisions.js';
 
 const digest = (value) => toHex(sha256(JSON.stringify(value)));
@@ -54,13 +54,8 @@ function matchesPreviousBiologyBTopicBasis(question, paper, fingerprint) {
 }
 
 function partReference(question, paper) {
-  const number = printedQuestionNumber(question);
-  const label = String(question.part_label || '').trim();
-  const normalise = (value) => value.replace(/[\s()]/g, '').toLowerCase();
-  const suffix = label && !normalise(number).endsWith(normalise(label))
-    ? label.replace(/^([^()]+)(.*)$/, '($1)$2') : '';
   const qualification = question.qualification_code ?? paper?.spec_code;
-  return [paper?.board || question.board, qualification, paper?.title || paper?.paper_code, `Q${number}${suffix}`]
+  return [paper?.board || question.board, qualification, paper?.title || paper?.paper_code, printedQuestionReference(question)]
     .filter(Boolean).join(' · ');
 }
 
@@ -96,7 +91,7 @@ export function createTestSnapshot({ bundle, ids, title, choices = [] }) {
       const paper = papersById.get(question.paper_id);
       return {
         id: question.question_id,
-        label: item.group ? spansNumbers ? `Q${question.question_number}${question.part_label || ''}`
+        label: item.group ? spansNumbers ? printedQuestionReference(question)
           : question.part_label || `Q${question.question_number}` : '',
         reference: partReference(question, paper),
         maxMarks: question.marks,

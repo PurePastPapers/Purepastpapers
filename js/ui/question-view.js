@@ -6,7 +6,7 @@ import { earlierPromptGroups } from '../engine/earlier-prompts.js';
 import { sourceImage } from '../data/source-images.js';
 import { fmtMinutes } from '../core/utils.js';
 import { isReviewResource, leadInStems, linkedPartStem, officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
-import { eligibleQualificationCodes, printedQuestionNumber } from '../engine/paper-identity.js';
+import { eligibleQualificationCodes, printedQuestionReference } from '../engine/paper-identity.js';
 import { difficultyBadge, sourceBadge } from './ui.js';
 import { icon } from './icons.js';
 
@@ -210,17 +210,7 @@ export function questionSnippet(question, length = 220) {
 export function questionRef(question, papersById) {
   const paper = papersById?.get(question.paper_id);
   const paperLabel = paper ? paper.title.replace(/:.*/, '') : question.source_type === 'ai_spec_question' ? 'AI question' : '';
-  const number = printedQuestionNumber(question);
-  // Older packs may already carry "7(b)"; new part records can keep number "7".
-  const normalise = (value) => String(value).replace(/[\s()]/g, '').toLowerCase();
-  const hasPart = question.part_label && normalise(number).endsWith(normalise(question.part_label));
-  // Some OCR packs repeat the number in the part label ("4(c)" on question 4): show Q4(c), not Q4(4)(c).
-  const label = String(question.part_label || '').trim().replace(new RegExp(`^${String(number).replace(/[^\w]/g, '\\$&')}(?=\\()`), '');
-  // Accept original "(b)(ii)" labels and compact "b(ii)" without inventing
-  // an extra wrapper around the whole nested path.
-  const suffix = label.startsWith('(') ? label : label.replace(/^([^()]+)(.*)$/, '($1)$2');
-  const part = label && !hasPart ? suffix : '';
-  return [paperLabel, `Q${number}${part}`].filter(Boolean).join(' · ');
+  return [paperLabel, printedQuestionReference(question)].filter(Boolean).join(' · ');
 }
 
 export const marksPill = (marks) => html`<span class="marks-pill">${marks} ${marks === 1 ? 'mark' : 'marks'}</span>`;
@@ -287,7 +277,7 @@ export function linkedSpagSource(part, entry) {
 export function linkedPartLabel(part, entry) {
   if (linkedSpagSource(part, entry)) return 'Spelling, punctuation and grammar';
   const spans = new Set(entry.parts.map((item) => String(item.question_number))).size > 1;
-  return spans ? `Q${part.question_number}${part.part_label && !/^\d/.test(part.part_label) ? part.part_label : ''}` : (part.part_label || `Q${part.question_number}`);
+  return spans ? printedQuestionReference(part) : (part.part_label || printedQuestionReference(part));
 }
 
 /** The earlier parts of the group whose answers this part uses. */

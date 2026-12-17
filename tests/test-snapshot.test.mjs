@@ -312,3 +312,24 @@ for (const { subjectSlug, paperId, unit, label, marks } of [
     }
   });
 }
+
+test('export references keep the printed number exactly once and preserve decimal and nested parts', () => {
+  for (const [number, label, expected] of [
+    ['4','4(a)','Q4(a)'], ['4','4(a)(ii)','Q4(a)(ii)'], ['4','(a)(ii)','Q4(a)(ii)'],
+    ['4','4.2','Q4.2'], ['04','04.2','Q04.2'], ['4(a)','(a)','Q4(a)'],
+    ['4','4','Q4'], ['4','a(ii)','Q4(a)(ii)'], ['4','04','Q04'],
+  ]) {
+    const bundle = fixture();
+    Object.assign(bundle.questionsById.get('q4b'), {question_number:number, part_label:label});
+    const [part] = makeSnapshot(bundle, ['q4b']).groups[0].parts;
+    assert.equal(part.reference.split(' · ').at(-1), expected);
+  }
+});
+
+test('a linked export crossing question numbers keeps each complete subpart label', () => {
+  const bundle = fixture();
+  bundle.questionsById.get('q3a').part_label = '3(a)';
+  Object.assign(bundle.questionsById.get('q3b'), {question_number:'4', part_label:'4.2'});
+  const [group] = makeSnapshot(bundle, ['q3b']).groups;
+  assert.deepEqual(group.parts.map(p => p.label), ['Q3(a)','Q4.2']);
+});
