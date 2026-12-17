@@ -70,3 +70,54 @@ test('Show original source qualifications once, without mislabelling a demo or i
   for (const phrase of ['Shared','Article unavailable','Extract A','Exemplar','Q01']) assert.equal(text.split(phrase).length, 2);
   assert.equal(String(paperCoverageDetails({is_sample:true, sample_note:'Demo'})), '');
 });
+
+test('OCR Ancient History depth studies and Classical Civilisation essay pairs allow precisely the printed routes', async () => {
+  const {paperSessionQuestionIds,paperQuestionSelection} = await import('../js/engine/paper-choice.js');
+  let restored = 0, routes = 0;
+  const assertSelection = (p, groups, selected, byId) => {
+    const ordered = paperQuestionSelection(p,groups,selected,byId);
+    assert.deepEqual(paperSessionQuestionIds(p,ordered,byId),ordered);
+    assert.equal(byId.size,new Set(p.question_ids).size);
+    assert.deepEqual(ordered,p.question_ids.filter(k=>ordered.includes(k)));
+    assert.equal(ordered.reduce((n,id)=>n+byId.get(id).marks,0),p.total_marks);
+    routes++;
+    return ordered;
+  };
+  for (const [bank,code] of [['ocrgcseanchist','J198'],['ocrgcseclassciv','J199']]) {
+    for (const file of readdirSync('data/packs/'+bank).filter(f=>f.endsWith('.json'))) {
+      const {papers:[p],questions} = read('data/packs/'+bank+'/'+file);
+      const byId = new Map(questions.map(q=>[q.question_id,q]));
+      const {interactive,groups} = paperSittingOptions(p,byId);
+      if (code === 'J198' && p.total_marks !== 60) {
+        assert.match(p.choice_group_labels?.[0] || '',/depth study/i,p.paper_id);
+        assert.match(p.choice_option_labels[0][0],/_0?1$|_12$/.test(p.paper_id) ? /Tyranny/ : /Hannibal/);
+      }
+      if (p.year > 2023 || !p.year || !(code === 'J198' ? p.total_marks !== 60 : groups.length === 2)) continue;
+      assert.equal(interactive,true,p.paper_id);
+      assert.equal(canAssignPaper(p,byId),true);
+      assert.equal(paperSessionQuestionIds(p,p.question_ids,byId).length,0);
+      assert.equal(paperQuestionSelection(p,groups,groups.map(()=>[0,1]),byId),null);
+      if (code === 'J198') {
+        assert.equal(groups.length,1);
+        const offset = p.total_marks === 105 ? 5 : 0;
+        for (const i of [0,1,2]) {
+          const ids = assertSelection(p,groups,[[i]],byId);
+          const numbers = new Set(ids.map(k=>Number(byId.get(k).question_number)));
+          assert.deepEqual([...numbers].filter(n=>n>offset),Array.from({length:5},(_,j)=>offset+i*5+j+1));
+        }
+      } else {
+        assert.deepEqual(groups.map(g=>g.options.length),[2,2]);
+        for (const a of [0,1]) for (const b of [0,1]) {
+          const ids = assertSelection(p,groups,[[a],[b]],byId);
+          for (const [i,k] of [a,b].entries()) {
+            assert.ok(ids.includes(groups[i].options[k][0]));
+            assert.ok(!ids.includes(groups[i].options[1-k][0]));
+          }
+        }
+      }
+      restored++;
+    }
+  }
+  assert.equal(restored,13);
+  assert.equal(routes,47);
+});

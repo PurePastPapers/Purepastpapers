@@ -590,7 +590,9 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     pk.pop('catalogue_verified', None)
     if reviewed:
         written_review.apply(questions, reviewed, points, qurl)
+    if reviewed or pid in gcse_choices.CLASSICS:
         gcse_choices.apply({'papers': [pk], 'questions': questions})
+    if reviewed:
         written_review.complete_paper(pk, questions, assets, qp, slug, render if write else None)
         if write:
             written_review.reuse_unchanged_images(ROOT / 'data', slug, pid, questions, assets)

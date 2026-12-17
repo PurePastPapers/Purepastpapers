@@ -17,8 +17,54 @@ import itertools
 import json
 import sys
 from collections import OrderedDict
+from pathlib import Path
 
 from tools.boards.common.packs import ROOT, write_json
+
+CLASSICS = json.loads(Path(__file__).with_name('classics-choices.json').read_bytes())
+STUDIES = {
+    'greece': ('From Tyranny to Democracy', 'Athens in the Age of Pericles', 'Alexander the Great'),
+    'rome': ('Hannibal and the Second Punic War', 'Cleopatra', 'Britannia'),
+}
+
+
+def classics(pack, review):
+    """Use the instructions on the cover even when the PDF loses its section headings."""
+    p = pack['papers'][0]
+    pid = p['paper_id']
+    by_id = {q['question_id']: q for q in pack['questions']}
+    rows = [by_id[key] for key in p['question_ids']]
+    if not rows or any(q['provenance']['question_paper_sha256'] != review['qp'] for q in rows):
+        raise ValueError(f'{pid}: review the new cover before assigning options')
+
+    def option(numbers, expected):
+        selected = [q for q in rows if int(q['question_number']) in numbers]
+        if ({int(q['question_number']) for q in selected} != set(numbers)
+                or sum(q['marks'] for q in selected) != expected):
+            raise ValueError(f'{pid}: incomplete printed option {numbers}')
+        return [q['question_id'] for q in selected]
+
+    if 'essay_pairs' in review:
+        pairs = review['essay_pairs']
+        groups = [[option([n], 15) for n in pair] for pair in pairs]
+        p['choice_group_labels'] = ['Section A essay', 'Section B essay'] if len(pairs) == 2 else ['Essay']
+    else:
+        start = review['first_study']
+        first_section = 'A' if start == 1 else 'B'
+        groups = [[option(range(a, a+5), 45) for a in range(start, start+15, 5)]]
+        p['choice_group_labels'] = ['Depth study']
+        p['choice_option_labels'] = [[f'Section {chr(ord(first_section)+i)} · {name}'
+                                      for i, name in enumerate(STUDIES[review['studies']])]]
+    removed = sum(by_id[key]['marks'] for group in groups for opt in group[1:] for key in opt)
+    if sum(q['marks'] for q in rows) - removed != p['total_marks']:
+        raise ValueError(f'{pid}: route does not match the cover total')
+    p.update(choice_groups=groups, choice_choose=[1] * len(groups))
+    if (review.get('resolved') and p.get('coverage_status') == 'partial'
+            and not p.get('excluded_questions') and p.get('available_marks') is None
+            and not any(q.get('context', {}).get('required_stimulus_unavailable') for q in rows)):
+        # Only the old section inference failed for these specific editions.
+        p.pop('coverage_status')
+    return f'{len(groups)} printed choice group(s)'
 
 
 def structure(pack):
@@ -81,6 +127,9 @@ def tail_len(section, marks):
 
 
 def apply(pack):
+    review = CLASSICS.get(pack['papers'][0]['paper_id'])
+    if review:
+        return classics(pack, review)
     paper, sections, marks = structure(pack)
     if sum(marks.values()) <= paper['total_marks']:
         return 'reconciles'

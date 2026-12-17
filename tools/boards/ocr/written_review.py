@@ -58,16 +58,6 @@ def complete_paper(paper, questions, assets, question_pdf, slug, render):
     """Restore verified options and attach the original passage to independent starting parts."""
     pid = paper['paper_id']
     review = REVIEWS[pid]
-    if review.get('depth_studies'):
-        # OCR J198 June 2023 has no section headings in the parsed question rows.
-        # Common Section A (60), then one complete 45-mark depth study.
-        options = []
-        for lo, hi in review['depth_studies']:
-            group = [q for q in questions if lo <= int(q['question_number']) <= hi]
-            if sum(q['marks'] for q in group) != 45:
-                raise ValueError(f'{pid}: incomplete depth study')
-            options.append([q['question_id'] for q in group])
-        paper.update(choice_groups=[options], choice_choose=[1])
     if review.get('source_booklet') and paper.get('insert_pdf_url') != review['source_booklet']:
         raise ValueError(f'{pid}: recheck the linked design insert')
     for n, passage in enumerate(review.get('passages', []), 1):
