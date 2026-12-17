@@ -247,7 +247,7 @@ test('teachers get the short teacher version; administrators switch between stud
     // A pupil: the student version, unchanged, and no switch.
     const learner = (await accountPage(browser, base, pupil)).page;
     await learner.goto(`${base}/#/`);
-    await learner.getByRole('heading', { name: /^Hello,/ }).waitFor();
+    await learner.locator('.dash-hello h1').waitFor();
     assert.deepEqual((await tabs(learner)).slice(0, 5), ['Home', 'Past papers', 'Practice', 'Flashcards', 'Data Hub']);
     assert.equal(await learner.locator('[data-view-switch]').count(), 0);
     await learner.close();
@@ -274,7 +274,7 @@ test('teachers get the short teacher version; administrators switch between stud
     await admin.reload();
     await admin.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
     await admin.locator('.view-switch--bar [data-view-switch="student"]').click();
-    await admin.getByRole('heading', { name: /^Hello,/ }).waitFor();
+    await admin.locator('.dash-hello h1').waitFor();
     assert.equal(await admin.locator('[data-staff-tab]').count(), 0);
     await admin.close();
   } finally {

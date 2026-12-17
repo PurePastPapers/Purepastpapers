@@ -10,6 +10,7 @@ import { examkiAccess } from '../../data/examki.js';
 import { elapsedMs } from '../../data/sessions.js';
 import { currentStreak, totals } from '../../engine/analytics.js';
 import { doodle } from '../doodles.js';
+import { greetingFor } from '../greetings.js';
 import { icon } from '../icons.js';
 import { addSubjectButton, addSubjectTile, loadStudent, subjectCard, subjectSummary, wireColourPicker } from '../student.js';
 import { confirmDialog, fmtPercent } from '../ui.js';
@@ -52,12 +53,13 @@ export async function mount(element, context) {
   // "Ms Patel" is greeted as Ms Patel, not "Ms": a title on its own is not a name.
   const words = user.display_name.trim().split(/\s+/);
   const firstName = /^(mr|mrs|ms|miss|mx|dr|prof|sir)\.?$/i.test(words[0]) && words[1] ? `${words[0]} ${words[1]}` : words[0];
+  const greeting = greetingFor(user.is_demo ? 'Demo' : firstName);
 
   setHtml(
     element,
     html`<header class="dash-hello">
-        <h1 tabindex="-1">Hello, ${user.is_demo ? 'Demo' : firstName}</h1>
-        <p class="hand">where would you like to go?</p>
+        <h1 tabindex="-1">${greeting.heading}</h1>
+        <p class="hand">${greeting.note}</p>
       </header>
       <div data-homework-strip></div>
 
