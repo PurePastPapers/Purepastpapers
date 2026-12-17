@@ -497,49 +497,34 @@
           {
             "page": 14,
             "bbox": [
-              0.01782,
-              0.13492,
-              0.98218,
-              0.88186
+              0.02,
+              0.04,
+              0.98,
+              0.965
             ]
           },
           {
             "page": 15,
             "bbox": [
-              0.01782,
-              0.11174,
-              0.98218,
-              0.91281
+              0.02,
+              0.04,
+              0.98,
+              0.965
             ]
           },
           {
             "page": 16,
             "bbox": [
-              0.01782,
-              0.11174,
-              0.98218,
-              0.59155
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.01782,
-              0.10202,
-              0.98218,
-              0.54016
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.01782,
-              0.10202,
-              0.98218,
-              0.24414
+              0.02,
+              0.04,
+              0.98,
+              0.965
             ]
           }
-        ]
+        ],
+        "extraction_version": "ocr-paired-tasks-1",
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed subtask and assessment grid"
       }
     },
     {
@@ -561,7 +546,7 @@
       "series": "June",
       "component": "01",
       "question_number": "5",
-      "part_label": "5#1",
+      "part_label": "SPaG",
       "marks": 5,
       "estimated_minutes": 5,
       "difficulty": "medium",
@@ -577,7 +562,7 @@
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/ocrgcseanchist/OCR_J198_2023_JUNE_01/Q05_P02_scheme.webp"
       },
-      "scheme_scope": "shared",
+      "scheme_scope": "part",
       "provenance": {
         "extractor": "ocr-gcse-written-bank-v1",
         "question_paper_sha256": "22273f0f28a806f3d23b9ae5a6954840688ad1332d9999766d7722c4952cc921",
@@ -595,51 +580,24 @@
         ],
         "scheme_regions": [
           {
-            "page": 14,
-            "bbox": [
-              0.01782,
-              0.13492,
-              0.98218,
-              0.88186
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.01782,
-              0.11174,
-              0.98218,
-              0.91281
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.01782,
-              0.11174,
-              0.98218,
-              0.59155
-            ]
-          },
-          {
             "page": 17,
             "bbox": [
-              0.01782,
-              0.10202,
-              0.98218,
-              0.54016
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.01782,
-              0.10202,
-              0.98218,
-              0.24414
+              0.02,
+              0.092416,
+              0.98,
+              0.965
             ]
           }
-        ]
+        ],
+        "extraction_version": "ocr-paired-tasks-1",
+        "tag_review": "source_reviewed",
+        "tag_basis": "Printed subtask and assessment grid"
+      },
+      "depends_on_question_ids": [
+        "OCR_J198_2023_JUNE_01_Q05_P01"
+      ],
+      "context": {
+        "spag_for_question_id": "OCR_J198_2023_JUNE_01_Q05_P01"
       }
     },
     {

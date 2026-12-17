@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 from tools.boards.common.packs import ROOT, write_json, write_pack
+from tools.boards.ocr import gcse_choices, written_review
 from tools.boards.ocr.crop_regions import render, reviewed_prompt_regions
 
 QUALS = Path(__file__).resolve().parent / 'gcse_quals.json'
@@ -490,6 +491,7 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     overrides = cfg.get('overrides', {}).get(pid, {})
     source_sha = sha(qp.read_bytes())
     scheme_sha = sha(ms.read_bytes())
+    reviewed = written_review.review_for(pid, source_sha, scheme_sha)
     for u in units:
         qn = f"Q{u['q']:02d}"
         counter[qn] = counter.get(qn, 0) + 1
@@ -505,6 +507,13 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             question_regions = reviewed_prompt_regions(answer_space, source_sha, u['marks'], u['regions'])
         except ValueError as e:
             return None, f'{qid}: {e}'
+        if reviewed:
+            question_regions = written_review.REVIEWS[pid].get('retained', {}).get(stem, question_regions)
+        if stem in reviewed:
+            # The verified rectangles already include the correct introduction.
+            u.pop('intro', None)
+            question_regions = reviewed[stem]['qp']
+            sregions = reviewed[stem]['ms']
         if write:
             assets[f'{stem}.webp'] = render(qp, question_regions)
             assets[f'{stem}_scheme.webp'] = render(ms, sregions)
@@ -570,6 +579,12 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     pk = dict(paper)
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions]})
     pk.pop('catalogue_verified', None)
+    if reviewed:
+        written_review.apply(questions, reviewed, points, qurl)
+        gcse_choices.apply({'papers': [pk], 'questions': questions})
+        written_review.complete_paper(pk, questions, assets, qp, slug, render if write else None)
+        if write:
+            written_review.reuse_unchanged_images(ROOT / 'data', slug, pid, questions, assets)
     return {'paper': pk, 'questions': questions, 'assets': assets}, 'ok'
 
 
