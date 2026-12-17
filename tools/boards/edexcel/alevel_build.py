@@ -20,6 +20,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / 'common'))
 import alevel_extract as X  # noqa: E402
 from language_paper_one import apply_written_sections, verify_written_sections  # noqa: E402
+from music_essays import apply_essay  # noqa: E402
 from alevel_assessments import reviewed_assessment, label_assessment, verify_assessment  # noqa: E402
 from alevel_works import reviewed_works, label_work, select_works  # noqa: E402
 from alevel_specs import SPECS, ART, AUDIO, PEARSON  # noqa: E402
@@ -168,6 +169,7 @@ def build_paper(code, rec, src, year_label):
         else:
             regions = X.scheme(local(ms_url), [q['number'] for q in qs], paper_id=pid)
     written = apply_written_sections(paper, qs, regions, local(qp_url), local(ms_url))
+    essay = apply_essay(paper, qs, regions, local(qp_url), local(ms_url))
     reviewed_scheme = X.SCHEME_REGION_REVIEWS.get(pid, {}).get('questions', {})
     qr, sr = X.Renderer(local(qp_url)), X.Renderer(local(ms_url))
     units, assets, section, groups = [], {}, None, {}
@@ -221,6 +223,9 @@ def build_paper(code, rec, src, year_label):
         }
         if written:
             unit['estimated_minutes'] = q['minutes']
+        if essay:
+            unit['practice_work_options'] = essay
+            unit['preview_text'] = 'Choose one essay on ' + ', '.join(x['title'].split(' · ')[0] for x in essay) + '.'
         if assessment:
             label_assessment(unit, assessment)
         if works:
@@ -242,7 +247,7 @@ def build_paper(code, rec, src, year_label):
             if not hold:
                 assets[f'Q{n:02d}_full.webp'] = qr.crop(q['regions'])
         except ValueError:
-            if assessment or works or written:
+            if assessment or works or written or essay:
                 raise
             continue
         assets[f'Q{n:02d}_scheme.webp'] = mark

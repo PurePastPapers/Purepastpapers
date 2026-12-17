@@ -29,8 +29,21 @@ export function requiredSpecPoints(question, specIndex) {
   ]);
 }
 
+// One printed essay can have mutually exclusive set works. Test each route
+// separately so the focus, search and learned criteria all fit the same option.
+// Return the original scored record once and leave its attainment tags intact.
+function workChoices(question, title) {
+  return question.practice_work_options.filter(o => !title || title === o.title)
+    .map(o => ({ ...question, primary_spec_points: [o.point], practice_work_options: undefined,
+      practice_work: o.title, preview_text: 'Essay on ' + o.title }));
+}
+
 /** The required spec points that are NOT yet learned (empty array = question is available). */
 export function missingSpecPoints(question, learned, specIndex, {namespace} = {}) {
+  if (question.practice_work_options?.length) {
+    return workChoices(question).map(q => missingSpecPoints(q, learned, specIndex, {namespace}))
+      .sort((a,b) => a.length - b.length)[0];
+  }
   const missing = [];
   for (const id of requiredSpecPoints(question, specIndex)) {
     if (namespace !== 'textbook' && learned.has(id)) continue;
@@ -203,8 +216,9 @@ export function filterQuestions(questions, criteria = {}, context) {
     criteria.specRange.subjectId, criteria.specRange.fromId, criteria.specRange.toId,
   );
   const bands = criteria.markBands?.length ? criteria.markBands : null;
-  const study = criteria.search || Object.keys(criteria.study || {}).length
-    ? (context.study || createStudyFilters(questions, papersById, specIndex, context.subject)).compile(criteria.study, criteria.search) : null;
+  const studyIndex = criteria.search || Object.keys(criteria.study || {}).length
+    ? context.study || createStudyFilters(questions, papersById, specIndex, context.subject) : null;
+  const study = studyIndex?.compile(criteria.study, criteria.search);
   const search = searchText(study?.search || '');
   const poolOnly = criteria.poolOnly !== false;
   const learnedOnly = criteria.learnedOnly !== false;
@@ -212,6 +226,13 @@ export function filterQuestions(questions, criteria = {}, context) {
   const matches = [];
   const locked = [];
   for (const question of questions) {
+    if (question.practice_work_options?.length) {
+      const choices = workChoices(question, criteria.study?.work);
+      const pass = filterQuestions(choices, criteria, {...context, study: studyIndex});
+      if (pass.matches.length) matches.push(question);
+      else if (pass.locked.length) locked.push({question, missing: pass.locked[0].missing});
+      continue;
+    }
     if (study && !study.matches(question)) continue;
     if (poolOnly && question.include_in_custom_pool === false) continue;
     if (criteria.sampleMode === 'hide' && question.is_sample === true) continue;
@@ -317,7 +338,9 @@ export function countByNode(questions, specIndex) {
   const members = new Map();
   for (const question of questions) {
     const seen = new Set();
-    for (const tag of specIndex.expand(question.primary_spec_points)) {
+    const topics = question.practice_work_options?.length
+      ? question.practice_work_options.map(o => o.point) : question.primary_spec_points;
+    for (const tag of specIndex.expand(topics)) {
       for (const node of specIndex.lineage(tag)) seen.add(node.id);
     }
     for (const id of seen) {

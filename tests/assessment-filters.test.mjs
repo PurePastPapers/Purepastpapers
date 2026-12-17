@@ -238,3 +238,31 @@ test('Eduqas A Level Music offers one set work plus the symphony essay for the p
     assert.match(paper.practice_coverage_note,/70 marks.*recording/i);
   }
 });
+
+test('Pearson Music offers one essay card when a printed work meets the selected area and learning', () => {
+  const {qs,papers,specIndex,study,options,check} = fixture('9MU0');
+  const ctx = {specIndex,papersById:papers,study};
+  assert.equal(qs.length,4);
+  assert.equal(options('work').length,14);
+  const work = 'The Beatles · Revolver (Eleanor Rigby)';
+  check({study:{work}},q => q.year === 2021);
+  check({search:'Petals Saariaho'},q => [2021,2025].includes(q.year));
+  check({focus:['EDX_9MU0_AOS5'],selectionMode:'strict'},q => [2022,2025].includes(q.year));
+  const learned = new Set(['EDX_9MU0_AOS4']);
+  const result = filterQuestions(qs,{study:{work}}, {...ctx,learned});
+  assert.equal(result.matches.length,1);
+  assert.equal(result.matches[0],qs.find(q => q.year === 2021));
+  assert.equal(filterQuestions(qs,{study:{work},focus:['EDX_9MU0_AOS3']}, {...ctx,learned}).matches.length,0);
+  const held = filterQuestions(qs,{study:{work}}, {...ctx,learned:new Set(['EDX_9MU0_AOS3'])});
+  assert.equal(held.matches.length,0);
+  assert.deepEqual(held.locked[0].missing,['EDX_9MU0_AOS4']);
+  assert.equal(filterQuestions(qs,{}, {...ctx,learned}).matches.length,4);
+  assert.equal(filterQuestions(qs,{search:'Elfman Saariaho',learnedOnly:false},ctx).matches.length,0);
+  for (const q of qs) {
+    assert.equal(q.marks,30);
+    assert.equal(q.practice_work_options.length,q.year === 2020 ? 3 : 4);
+    assert.deepEqual(q.provenance.source_regions.map(r => r.page),[14]);
+    assert.equal(q.provenance.scheme_regions[0].page,q.year === 2020 ? 20 : 15);
+    assert.match(papers.get(q.paper_id).practice_coverage_note,/recording/);
+  }
+});

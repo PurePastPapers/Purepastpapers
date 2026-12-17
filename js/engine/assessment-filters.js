@@ -168,7 +168,8 @@ function assessmentRow(q, p, details, index, subject, code, resits) {
     row.science = [q.science || details.title?.match(/\b(Biology|Chemistry|Physics|Combined science)\b/i)?.[1]];
   }
 
-  if (q.practice_work || q.study_option || q.work?.title) row.work = [q.practice_work || q.study_option || q.work.title];
+  if (q.practice_work_options?.length) row.work = q.practice_work_options.map(o => o.title);
+  else if (q.practice_work || q.study_option || q.work?.title) row.work = [q.practice_work || q.study_option || q.work.title];
   else if (setWorks.has(code)) row.work = leaves;
   else if (textRoutes.has(code)) row.work = options.length ? options : [q.route_title];
   else if (code === '1HI0') row.route = distinct(lineage.map(a => a.at(-1)?.title));
@@ -232,7 +233,11 @@ export function createAssessmentFilters(questions, papers, index, subject = ques
   const fits = (row, values, except) => keys.every(k => k === except || !values[k] || row?.[k]?.includes(values[k]));
   const text = q => {
     const row = rows.get(q.question_id);
-    return row ? keys.flatMap(k => (row[k] || []).filter(Boolean).map(value => label(k, value))).join(' ') : '';
+    if (!row) return '';
+    return keys.flatMap(k => {
+      const values = k === 'work' && q.practice_work ? [q.practice_work] : row[k] || [];
+      return values.filter(Boolean).map(value => label(k, value));
+    }).join(' ');
   };
 
   // Compare actual membership, not counts. If two controls split this pool in
@@ -263,6 +268,7 @@ export function createAssessmentFilters(questions, papers, index, subject = ques
       let [title,empty] = labelFor[key];
       if (key === 'work' && code === 'A680QS') [title,empty] = ['Media product', 'All products'];
       if (key === 'work' && code === 'A660QS') [title,empty] = ['Set work or essay', 'All tasks'];
+      if (key === 'work' && code === '9MU0') [title,empty] = ['Essay on a set work', 'All works'];
       if (key === 'route' && religionOptions.has(code)) [title,empty] = ['Religion or text', 'Any religion or text'];
       if (key === 'route' && code === 'C120QS') [title,empty] = ['Route', 'Both routes'];
       if (key === 'section' && code === 'C120QS') [title,empty] = ['Section or theme', 'All sections and themes'];
