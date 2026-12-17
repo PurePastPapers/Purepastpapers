@@ -2,7 +2,8 @@
 
 A review is indexed by paper and stable part key. Both publisher digests and
 the part tariff must match. Areas are page numbers and the original builder's
-normalised coordinates. A new edition always needs a separate review.
+coordinates (normalised unless the paper specifies PDF points).
+A new edition always needs a separate review.
 """
 from base64 import b64encode
 from copy import deepcopy
@@ -50,12 +51,20 @@ def apply(review, pid, questions, assets, qp, ms, render):
                 for other in questions
             ):
                 raise ValueError(f'{uid}: ambiguous asset {url}')
+            normalised = []
             for area in areas:
                 left, top, right, bottom = area['bbox']
-                if not (1 <= area['page'] <= len(source) and 0 <= left < right <= 1 and 0 <= top < bottom <= 1):
+                if not 1 <= area['page'] <= len(source):
+                    raise ValueError(f'{uid}: invalid source page')
+                if paper.get('points'):
+                    rect = source[area['page'] - 1].rect
+                    left, right = left / rect.width, right / rect.width
+                    top, bottom = top / rect.height, bottom / rect.height
+                if not (0 <= left < right <= 1 and 0 <= top < bottom <= 1):
                     raise ValueError(f'{uid}: invalid source region')
+                normalised.append({'page': area['page'], 'bbox': [left, top, right, bottom]})
             pv[region_key] = deepcopy(areas)
-            assets[url[len(prefix):]] = render(source, areas)
+            assets[url[len(prefix):]] = render(source, normalised)
 
 
 def replay(review, sources, render, write=False, *, amend=None, indent=2):

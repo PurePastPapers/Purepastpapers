@@ -428,6 +428,9 @@ def build_pack(code, paper, row, sources):
         pack_paper['insert_pdf_url'] = insert['url']
     if held:
         pack_paper.update(coverage_status='partial', available_marks=available)
+    if code == 'J560':
+        from tools.boards.common import table_rows
+        table_rows.apply('j560', pid, questions, crops, qpath, mpath)
     entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)
     return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(questions), 'marks': available,
                                'held': held}
