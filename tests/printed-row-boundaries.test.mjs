@@ -580,3 +580,15 @@ test('A-level Media includes Figure 1 where available and opens the official lin
     assert.equal(q.include_in_custom_pool, true);
   }
 });
+
+test('Ancient History starts at the question heading instead of a number in a level grid', () => {
+  const rows = (sitting, suffix) => part('ocrgcseanchist', 'OCR_J198_' + sitting + '_' + suffix).scheme_regions;
+  for (const [id, expected] of [['Q01_P03',[9]], ['Q02_P01',[10,11]], ['Q03_P01',[12,13]], ['Q04_P01',[14,15,16]]]) {
+    assert.deepEqual(rows('2022_JUNE_21', id).map(r => r.page), expected, id);
+  }
+  assert.ok(covers(rows('2022_JUNE_12','Q03_P01'),10,.12,.22));
+  assert.ok(covers(rows('2022_JUNE_12','Q04_P01'),10,.28,.75));
+  assert.ok(covers(rows('2025_JUNE_01','Q16_P03'),42,.125,.18));
+  assert.ok(covers(rows('2025_JUNE_01','Q17_P01'),42,.19,.8));
+  assert.ok(covers(rows('2023_JUNE_01','Q06_P01'),18,.221,.31));
+});
