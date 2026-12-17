@@ -44,3 +44,22 @@ test('the plotting grid, data, map and photographs are continuous on the Geograp
       r.bbox[1] < start && r.bbox[3] > end),q.question_id);
   }
 });
+
+test('Pearson schemes follow the printed row, including turns, marks at the edge and diagrams', () => {
+  const rows = (pid,key) => pack('EDX_' + pid).get(key).provenance.scheme_regions;
+  for (const option of [26, 27, 28, 29]) {
+    const q1 = rows('1HI0_2018_JUNE_' + option,'Q01');
+    assert.deepEqual(q1.map(r => r.page), [4], 'Q1 must stop before the narrative account');
+  }
+  // Both lettered tasks live on the same 12-mark legacy card.
+  const combined = rows('1HI0_2019_JUNE_10','Q02A');
+  assert.deepEqual(combined.map(r => r.page), [5,6,7]);
+  assert.ok(combined.at(-1).bbox[3] > .485);
+  assert.deepEqual(rows('1GB0_2024_JUNE_01','Q01A').map(r => r.page),[4]);
+  const marks = rows('1GB0_2023_JUNE_01','Q03B');
+  assert.ok(marks.some(r => r.page===24 && r.bbox[2]>.98 && r.bbox[1]<.08 && r.bbox[3]>.725));
+  assert.ok(rows('1GB0_2023_JUNE_02','Q07').some(r => r.page===13 && r.bbox[1]<.07 && r.bbox[3]>.58));
+  const left = rows('1GA0_2018_JUNE_03','Q03A').at(-1);
+  const right = rows('1GA0_2018_JUNE_03','Q03B')[0];
+  assert.ok(left.page===12 && right.page===12 && left.bbox[3] <= right.bbox[1] && right.bbox[1] < .22);
+});

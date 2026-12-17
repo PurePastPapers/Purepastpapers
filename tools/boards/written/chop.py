@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.boards.common.packs import ROOT, write_json, write_pack
 from tools.boards.common import reviewed_regions
+from tools.boards.written import pearson_rows
 
 FIGURE_REVIEW = json.loads(Path(__file__).with_name('geography-figures.json').read_bytes())
 
@@ -69,7 +70,7 @@ def lines_of(doc):
     out = []
     for pno, page in enumerate(doc):
         h, w = page.rect.height, page.rect.width
-        for block in page.get_text('dict')['blocks']:
+        for block in page.get_text('dict', flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
             for line in block.get('lines', []):
                 if abs(line['dir'][1]) > .5:
                     continue
@@ -450,7 +451,9 @@ def build_paper(paper, board, slug, category, cache, report):
         q_regions = regions(qp, prompt_lines, cache=figures)
         try:
             prompt = render(qp, q_regions)
-            scheme = render(ms, regions(ms, mbody, figures_on=False))
+            # The pinned table rows are rendered once after tariff checks.
+            scheme = (b'' if 'Q' + code in pearson_rows.ROWS.get(pid, {}).get('units', {})
+                      else render(ms, regions(ms, mbody, figures_on=False)))
         except ValueError as e:
             skipped.append((key, str(e))); continue
         qid = f'{pid}_Q{code}'
@@ -495,8 +498,14 @@ def build_paper(paper, board, slug, category, cache, report):
         questions.append(unit)
         assets[f'Q{code}_prompt.webp'] = prompt
         assets[f'Q{code}_scheme.webp'] = scheme
-    reviewed_regions.apply(FIGURE_REVIEW, pid, questions, assets, qp, ms, render)
-    report[pid] = {'units': len(questions), 'marks': sum(q['marks'] for q in questions),
+    pearson_rows.apply(paper, questions, assets, qp, ms, render)
+    if pid in FIGURE_REVIEW:
+        # Rendering the same embedded map at two scales in one MuPDF
+        # document can reuse a lower resolution image from the first pass.
+        with fitz.open(qp.name) as source:
+            reviewed_regions.apply(FIGURE_REVIEW, pid, questions, assets, source, ms, render)
+    active = [q for q in questions if not q.get('historical_only')]
+    report[pid] = {'units': len(active), 'marks': sum(q['marks'] for q in active),
                    'paper_marks': paper['total_marks'], 'skipped': [f'{k}: {why}' for k, why in skipped]}
     return questions, assets
 
@@ -530,9 +539,10 @@ def main():
         if not qs or a.dry:
             continue
         record = {k: v for k, v in paper.items() if k != '_spec_point'}
-        got = sum(q['marks'] for q in qs)
-        record.update(resources_only=False, question_ids=[q['question_id'] for q in qs])
-        groups, choose = choices(fitz.open(pdf_path(paper['full_paper_pdf_url'], a.cache)), qs)
+        active = [q for q in qs if not q.get('historical_only')]
+        got = sum(q['marks'] for q in active)
+        record.update(resources_only=False, question_ids=[q['question_id'] for q in active])
+        groups, choose = choices(fitz.open(pdf_path(paper['full_paper_pdf_url'], a.cache)), active)
         if groups:
             record.update(choice_groups=groups, choice_choose=choose)
             members = {i for g in groups for m in g for i in m}
