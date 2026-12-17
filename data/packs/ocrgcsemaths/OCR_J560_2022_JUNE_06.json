@@ -411,6 +411,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
+        "OCR_J560_G17",
         "OCR_J560_N15"
       ],
       "crossover_spec_points": [],
@@ -437,7 +438,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/678154-question-paper-paper-6.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/678161-mark-scheme-paper-6.pdf#page=10",
@@ -471,8 +472,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       }
     },
     {
@@ -1607,7 +1608,7 @@
       "scheme_scope": "full_question",
       "primary_spec_points": [
         "OCR_J560_G16",
-        "OCR_J560_G20"
+        "OCR_J560_G17"
       ],
       "crossover_spec_points": [],
       "preview_text": "10 The diagram shows a triangular prism and a cube. The ends of the prism are right-angled triangles with base 16 cm and height 12 cm. The prism is 18 cm long. ",
@@ -1633,7 +1634,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/678154-question-paper-paper-6.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/678161-mark-scheme-paper-6.pdf#page=16",
@@ -1667,8 +1668,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       }
     },
     {
@@ -1886,7 +1887,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_R4"
+        "OCR_J560_N5"
       ],
       "crossover_spec_points": [],
       "preview_text": "13 A car registration plate has two letters, a number from 10–99 and three letters. For example: AB56 CDE The letters I and O are not used, leaving 24 possible ",
@@ -1912,7 +1913,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/678154-question-paper-paper-6.pdf#page=11",
         "scheme_source_url": "https://www.ocr.org.uk/Images/678161-mark-scheme-paper-6.pdf#page=18",
@@ -1946,8 +1947,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       }
     },
     {
@@ -3448,7 +3449,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_G3"
+        "OCR_J560_G22"
       ],
       "crossover_spec_points": [],
       "preview_text": "21 The diagram shows triangle ABC. X lies on BC such that angle AXC = 90 ° . A Not to scale 32° 43° B C X 7.5 cm BC = 7 .5 cm, angle ABC = 32 ° and angle ACB = ",
@@ -3474,7 +3475,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/678154-question-paper-paper-6.pdf#page=19",
         "scheme_source_url": "https://www.ocr.org.uk/Images/678161-mark-scheme-paper-6.pdf#page=24",
@@ -3526,8 +3527,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.13
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       }
     }
   ]

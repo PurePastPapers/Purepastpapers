@@ -790,3 +790,36 @@ test('OCR short commands, fractions, translation vectors and answer boxes surviv
   assert.ok(covers(get('2024_JUNE_02_Q20_U01').source_regions, 12, 300, 340));
   assert.ok(covers(part('ocrgcseecon', 'OCR_J205_2024_JUNE_01_Q21_U04').source_regions, 13, 63, 77));
 });
+
+test('J560 Foundation practice never assigns a Higher-only topic', () => {
+  const spec = read('data/specs/OCR_GCSE_MATHS_J560.json');
+  const points = new Map(spec.sections.flatMap(s => s.topics.flatMap(t => t.points.map(p => [p.id, p]))));
+  let checked = 0;
+  for (const file of readdirSync(new URL('../data/packs/ocrgcsemaths/', import.meta.url))) {
+    if (!file.startsWith('OCR_J560_') || !file.endsWith('.json')) continue;
+    const pack = read('data/packs/ocrgcsemaths/' + file);
+    for (const q of pack.questions) {
+      if (q.historical_only || q.tier !== 'Foundation') continue;
+      for (const id of q.primary_spec_points) {
+        assert.ok(points.get(id)?.tiers.includes(q.tier), q.question_id + ' ' + id);
+        checked++;
+      }
+    }
+  }
+  assert.ok(checked > 1000);
+});
+
+test('J560 topics reflect the calculation, graph or data being assessed', () => {
+  const check = (pid, label, ...codes) => {
+    const q = paper('ocrgcsemaths', 'OCR_J560_' + pid).find(q => q.scheme_question_number === label);
+    assert.deepEqual(q.primary_spec_points, codes.map(code => 'OCR_J560_' + code));
+    assert.equal(q.provenance.tag_review, 'source_reviewed');
+  };
+  check('2024_JUNE_02', '4', 'G9');
+  check('2024_NOVEMBER_04', '14(a)', 'S3');
+  check('2022_JUNE_05', '7(b)', 'A5');
+  check('2017_NOVEMBER_03', '7(a)', 'P1');
+  check('2018_JUNE_06', '8(b)', 'A15');
+  check('2023_JUNE_06', '3(b)', 'P3');
+  check('2025_JUNE_04', '22', 'P9', 'P6');
+});

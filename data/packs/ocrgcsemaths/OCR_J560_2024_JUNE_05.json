@@ -1318,7 +1318,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_S4"
+        "OCR_J560_R5",
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "37 A bottle contains 1 litres of cordial. 4 To make orange squash, 1 part of this cordial is mixed with 7 parts of water. 1 Cups that can hold of a litre are co",
@@ -1344,7 +1345,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/727821-question-paper-paper-5.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727828-mark-scheme-paper-5.pdf#page=14",
@@ -1387,8 +1388,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       }
     },
     {

@@ -5,7 +5,7 @@ Trains on Edexcel 1MA1 and AQA 8300 reviewed tags.
 """
 import json, re, sys, random
 sys.path.insert(0, __import__('os').path.dirname(__file__))
-from textclf import questions, with_context, clean, build_model, predict, pack_files
+from textclf import DATA, questions, with_context, clean, build_model, predict, pack_files
 from gcse_maths_rules import RULES
 
 TRAIN = ['EDX_GCSE_MATH_1MA1', 'AQA_GCSE_MATH_8300']
@@ -37,6 +37,9 @@ def main():
         print('cv top1', round(hit / n, 3), n)
         return
     vec, clf = build_model(X, [y[0] for y in Y])
+    spec = json.loads((DATA / 'specs' / f'{sid}.json').read_text())
+    tiers = {pt['id']: pt.get('tiers') for section in spec['sections']
+             for topic in section['topics'] for pt in topic.get('points', [])}
     changed = 0
     for f in pack_files(sid):
         d = json.loads(f.read_text())
@@ -47,7 +50,14 @@ def main():
             old = q.get('primary_spec_points') or []
             if old and not all('_COMPONENT' in o for o in old):
                 continue
-            q['primary_spec_points'] = [f'{stem}_{l}' for l in labs]
+            tier = q.get('tier')
+            points = [f'{stem}_{label}' for label in labs]
+            supported = [pid for pid in points if pid in tiers and
+                         (not tier or not tiers[pid] or tier in tiers[pid])]
+            if not supported:
+                print('Review topic for', q['question_id'], tier, points)
+                continue
+            q['primary_spec_points'] = supported
             q['crossover_spec_points'] = [c for c in (q.get('crossover_spec_points') or []) if '_COMPONENT' not in c]
             prov = q.setdefault('provenance', {})
             prov['tag_review'] = 'model_inferred'

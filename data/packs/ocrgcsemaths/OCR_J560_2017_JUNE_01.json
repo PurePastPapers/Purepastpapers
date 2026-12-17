@@ -3035,8 +3035,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_N15",
-        "OCR_J560_R4"
+        "OCR_J560_R2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) The scale on a map is 1 : 25 000. How many kilometres on the ground is represented by 6 cm on the map? (b) .................................................",
@@ -3063,7 +3062,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/470234-j560-01-paper-1-foundation-tier.pdf#page=10",
         "scheme_source_url": "https://www.ocr.org.uk/Images/470948-j560-01-paper-1-foundation-tier-june.pdf#page=9",
@@ -3099,8 +3098,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2017_JUNE_01_Q13"

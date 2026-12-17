@@ -3687,7 +3687,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_G16"
+        "OCR_J560_G23",
+        "OCR_J560_G21"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Work out the total area of the shape ABCD. J N a k 8 Give your answer in the form + r m2. KK OO b 3 L P (b) ................................................",
@@ -3715,7 +3716,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/717060-question-paper-paper-5.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/717053-mark-scheme-paper-5.pdf#page=16",
@@ -3761,8 +3762,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2023_NOVEMBER_05_Q23",

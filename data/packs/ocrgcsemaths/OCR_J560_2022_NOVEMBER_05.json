@@ -2695,7 +2695,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_G16"
+        "OCR_J560_G23"
       ],
       "crossover_spec_points": [],
       "preview_text": "17 The diagram shows triangle ABC. C 7 m Not to scale 45° A B 8 m Find the area of the triangle. Give your answer in the form a b where a and b are integers. 2 ",
@@ -2721,7 +2721,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/691748-question-paper-paper-5.pdf#page=18",
         "scheme_source_url": "https://www.ocr.org.uk/Images/691714-mark-scheme-paper-5.pdf#page=19",
@@ -2755,8 +2755,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       }
     },
     {
@@ -3564,7 +3564,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_A13"
+        "OCR_J560_A4",
+        "OCR_J560_A18"
       ],
       "crossover_spec_points": [],
       "preview_text": "1 2(ii) Show algebraically that = 3 x - 1 has the same solutions as 3 x - 7 x + 1 = 0 . [4] x - 2",
@@ -3592,7 +3593,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "model_inferred",
+        "tag_review": "source_reviewed",
         "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/691748-question-paper-paper-5.pdf#page=23",
         "scheme_source_url": "https://www.ocr.org.uk/Images/691714-mark-scheme-paper-5.pdf#page=22",
@@ -3638,8 +3639,8 @@
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.09
+        "tag_basis": "Printed task and assessment guidance",
+        "tag_confidence": 1
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_J560_2022_NOVEMBER_05_Q21"
