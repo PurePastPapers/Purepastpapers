@@ -457,6 +457,33 @@ def apply_reviewed_official_links(paper, questions, selected_numbers=None):
         }]
 
 
+def set_music_choices(paper, questions, document):
+    """Check the score-based section separately from the recorded part of Appraising."""
+    if paper["spec_code"] != "A660QS":
+        return
+    works = {"12": "Haydn · Symphony No. 104", "13": "Mendelssohn · Symphony No. 4", "14": "Symphony essay"}
+    parts = {number: [q for q in questions if q["question_number"] == number] for number in works}
+    pages = sorted({r["page"] for q in questions for key in ("source_regions", "context_regions")
+                    for r in q["provenance"].get(key, [])})
+    text = " ".join(" ".join(document[i].get_textpage().get_text_bounded().split())
+                    for i in range(max(0, min(pages) - 2), max(pages)))
+    if (paper["total_marks"] != 100 or {q["question_number"] for q in questions} != works.keys()
+            or any(sum(q["marks"] for q in group) != 15 for group in parts.values())
+            or not re.search(r"You now have 1 hour to answer either question 12 or question 13 and (?:then )?question 14", text, re.I)
+            or not re.search(r"12\. You will need an unannotated score of Symphony No\. ?104 by Haydn", text)
+            or not re.search(r"13\. You will need an unannotated score of Symphony No\. ?4 by Mendelssohn", text)):
+        raise ValueError(f"{paper['paper_id']}: review the Appraising options, timing and marks")
+    paper.update(
+        choice_groups=[[[q["question_id"] for q in parts[number]] for number in ("12", "13")]],
+        choice_choose=[1],
+        choice_note="Choose Question 12 (Haydn) or Question 13 (Mendelssohn), then answer Question 14. Allow 1 hour for these 30 marks.",
+        practice_coverage_note="The other 70 marks belong to the section with the recording. You need the exam audio to sit the full paper.",
+    )
+    for q in questions:
+        q["estimated_minutes"] = 2 * q["marks"]
+        q["practice_work"] = works[q["question_number"]]
+
+
 def build_paper(paper, subject, slug, spec_point, questions=None):
     qp, ms = paper["full_paper_pdf_url"], paper.get("full_mark_scheme_pdf_url")
     if not ms or fetch(qp) is None or fetch(ms) is None:
@@ -573,6 +600,7 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     apply_reviewed_official_links(paper, questions, selected_numbers)
     apply_reviewed_parts(pack_paper, questions, qr, mr, asset, assets)
     apply_reviewed_sections(pack_paper, questions, qr, mr, asset, assets)
+    set_music_choices(pack_paper, questions, qr.doc)
     if slug == "eqpe":
         if str(ROOT) not in sys.path:
             sys.path.insert(0, str(ROOT))

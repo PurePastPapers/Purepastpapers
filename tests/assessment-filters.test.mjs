@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createStudyFilters } from '../js/engine/study-filters.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import { filterQuestions } from '../js/engine/filter-engine.js';
+import { paperQuestionSelection, paperSittingOptions } from '../js/engine/paper-choice.js';
 
 const read = path => JSON.parse(readFileSync('data/' + path + '.json'));
 const index = read('packs/index').packs;
@@ -208,5 +209,32 @@ test('a practical number matches exactly and combines with the tier', () => {
   assert.ok(qs.some(q => ten.matches(q) && !selected.matches(q)));
   for (const search of ['RPA1', 'RP 01', 'required practical 1']) {
     check({search,tiers:['Foundation']}, (q,p) => selected.matches(q) && p.tier === 'Foundation');
+  }
+});
+
+test('Eduqas A Level Music offers one set work plus the symphony essay for the printed hour', () => {
+  const {qs, papers, check, options} = fixture('A660QS');
+  const tasks = ['Haydn · Symphony No. 104','Mendelssohn · Symphony No. 4','Symphony essay'];
+  assert.deepEqual(options('work').map(o => o.label).sort(), tasks);
+  tasks.forEach((work,i) => {
+    check({study:{work}}, q => q.question_number === String(12 + i));
+    if (i < 2) assert.ok(qs.filter(q => q.practice_work === work).every(q =>
+      q.context.official_resources.some(r => r.label.startsWith(work + ' '))));
+  });
+  const byId = new Map(qs.map(q => [q.question_id,q]));
+  for (const paper of papers.values()) {
+    const {groups, interactive} = paperSittingOptions(paper,byId);
+    assert.equal(interactive,false);
+    assert.equal(groups.length,1);
+    assert.equal(paperQuestionSelection(paper,groups,[[0,1]],byId),null);
+    for (const i of [0,1]) {
+      const ids = paperQuestionSelection(paper,groups,[[i]],byId);
+      const route = qs.filter(q => q.paper_id === paper.paper_id && q.question_number !== String(13 - i));
+      assert.deepEqual(ids,route.map(q => q.question_id));
+      assert.equal(route.reduce((n,q) => n + q.marks,0),30);
+      assert.equal(route.reduce((n,q) => n + q.estimated_minutes,0),60);
+    }
+    assert.equal(paper.total_marks,100);
+    assert.match(paper.practice_coverage_note,/70 marks.*recording/i);
   }
 });
