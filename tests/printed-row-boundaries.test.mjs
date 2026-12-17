@@ -606,3 +606,18 @@ test('Classical Civilisation keeps marks above a reference and starts the new se
   assert.equal(rows('2024_JUNE_11','8').at(-1).page, 14);
   assert.ok(covers(rows('2024_JUNE_11','9(a)'),15,.13,.37));
 });
+
+test('Classical Civilisation practice retains the correct paper insert and shared introductions', () => {
+  const folder = 'data/packs/ocrgcseclassciv/';
+  for (const file of readdirSync(new URL('../' + folder, import.meta.url)).filter(f => f.endsWith('.json'))) {
+    const {papers: [p], questions} = read(folder + file);
+    for (const q of questions) {
+      const sources = q.context?.official_resources?.filter(link => link.kind === 'source_booklet') || [];
+      assert.equal(sources.length, 1, q.question_id);
+      assert.equal(sources[0].url.split('#')[0], p.insert_pdf_url, q.question_id);
+      if (/^(OCR_J199_2022_JUNE_22_Q03|OCR_J199_2024_JUNE_21_Q07)_P02$/.test(q.question_id)) {
+        assert.ok(q.context.stem_image_url.endsWith(q.question_id.slice(-7, -4) + '_intro.webp'));
+      }
+    }
+  }
+});
