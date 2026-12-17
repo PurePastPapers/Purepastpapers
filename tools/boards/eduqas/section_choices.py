@@ -1,0 +1,124 @@
+"""Reviewed options and task boundaries for published Eduqas source editions."""
+from copy import deepcopy
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+
+REVIEWS = Path(__file__).with_name("reviewed-sections.json")
+
+
+@lru_cache(maxsize=1)
+def reviews():
+    return json.loads(REVIEWS.read_text())
+
+
+def correct_units(review, paper, questions, qr, mr, asset, assets):
+    pid = paper["paper_id"]
+    # The source order is significant. In some editions a digit in a box was
+    # read after its tariff, so IDs alone cannot tell us the printed number.
+    sequence = [[q["question_id"].removeprefix(pid + "_"), q["part_label"], q["marks"]] for q in questions]
+    if sequence != review["units"]:
+        raise ValueError(f"{pid}: reviewed parts or tariffs changed")
+    for q in questions:
+        v = q["provenance"]
+        if (v["question_source_sha256"], v["scheme_source_sha256"]) != (review["qp"], review["ms"]):
+            raise ValueError(f"{pid}: section choices belong to a different edition")
+
+    by_id = {q["question_id"]: q for q in questions}
+    unused = set()
+    for key, rule in review.get("parts", {}).items():
+        uid = f"{pid}_{key}"
+        label = rule["label"]
+        number = re.match(r"^\d+", label).group()
+        if "insert" in rule:
+            # Supply only the previously absent unit. Its ID must not displace
+            # the IDs of later questions, even when the first part was missing.
+            if uid in by_id or not all(field in rule for field in ("source", "scheme", "points", "preview")):
+                raise ValueError(f"{uid}: incomplete or duplicate restored unit")
+            q = deepcopy(next(item for item in questions if item["marks"] == rule["marks"]))
+            q.update(question_id=uid, context={}, crossover_spec_points=[], scheme_scope="part",
+                     content={"question_html": "", "mark_scheme_html": ""})
+            for field in ("scheme_source_note", "depends_on_question_ids", "scheme_pdf_pages"):
+                q.pop(field, None)
+            q["provenance"].pop("scheme_source_url", None)
+            questions.insert(rule["insert"], q)
+            by_id[uid] = q
+        else:
+            q = by_id[uid]
+            if [q["part_label"], q["marks"]] != rule["original"] or rule["marks"] != q["marks"]:
+                raise ValueError(f"{uid}: cannot reassign an existing tariff")
+        q.update(part_label=label, question_number=number, parent_question_id=f"{pid}_Q{int(number):02d}")
+        if q["scheme_scope"] == "part":
+            q["scheme_question_number"] = label
+        context = q["context"]
+        if rule.get("drop_stem"):
+            unused.add(context.pop("stem_image_url"))
+        if "stem_from" in rule:
+            context["stem_image_url"] = by_id[f"{pid}_{rule['stem_from']}"]["context"]["stem_image_url"]
+        if "preview" in rule:
+            q["preview_text"] = rule["preview"]
+        if "points" in rule:
+            q["primary_spec_points"] = rule["points"]
+            v = q["provenance"]
+            v.pop("tag_confidence", None)
+            v.update(tag_review="source_reviewed", tag_basis="Reviewed printed task and section")
+        for field, image, suffix, renderer in (
+            ("source", "question_image_url", ".webp", qr),
+            ("scheme", "mark_scheme_image_url", "_scheme.webp", mr),
+        ):
+            if field in rule:
+                if old := q["content"].get(image):
+                    unused.add(old)
+                q["provenance"][field + "_regions"] = rule[field]
+                q["content"][image] = asset(key + suffix, renderer.crop(rule[field]))
+                if field == "scheme":
+                    q.update(scheme_scope="part", scheme_question_number=label)
+    # Never remove shared crops still needed by a different task.
+    for path in unused:
+        if not any(path in q["content"].values() or path in q["context"].values() for q in questions):
+            assets.pop(path.rsplit("/", 1)[-1], None)
+
+
+def religious_studies(review, paper, questions, assets):
+    labels = [f"{n}({letter})" for n in range(1, 6) for letter in "ab"]
+    if [q["part_label"] for q in questions] != labels or [q["marks"] for q in questions] != [20, 30] * 5:
+        raise ValueError(f"{paper['paper_id']}: expected five 20/30-mark pairs")
+    source = paper["full_mark_scheme_pdf_url"].split("#", 1)[0]
+    pairs = []
+    for i, q in enumerate(questions):
+        grid = review["grid"][i % 2]
+        start, end = review["indicative"][i]
+        regions = q["provenance"]["scheme_regions"]
+        if (regions[0]["page"], regions[-1]["page"]) != (start, end):
+            raise ValueError(f"{q['question_id']}: incorrect marking pages")
+        label = q["part_label"]
+        if note := review.get("notes", {}).get(label):
+            q["scheme_source_note"] = note
+        if conflict := review.get("conflict", {}).get(label):
+            # The publisher's example answer addresses a different topic.
+            # Retain the general AO grid, never present that answer as a key.
+            previous = q["content"].pop("mark_scheme_image_url")
+            if not any(t["content"].get("mark_scheme_image_url") == previous for t in questions):
+                assets.pop(previous.rsplit("/", 1)[-1], None)
+            q["provenance"].pop("scheme_regions")
+            q["context"]["official_scheme_required"] = True
+            q["scheme_source_note"] = conflict
+            start = end = grid
+        q["scheme_pdf_pages"] = dict(grid=grid, indicative=start, end=end)
+        q["provenance"]["scheme_source_url"] = f"{source}#page={grid}"
+        if i % 2 == 0:
+            pairs.append([])
+        pairs[-1].append(q["question_id"])
+    paper.update(choice_groups=[pairs[:2], pairs[2:]], choice_choose=[1, 1],
+                 choice_group_labels=["Section A · Choose one question", "Section B · Choose one question"],
+                 choice_note="Answer both parts of each chosen question.")
+
+
+def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
+    review = reviews().get(paper["paper_id"])
+    if not review:
+        return
+    correct_units(review, paper, questions, qr, mr, asset, assets)
+    if questions[0]["spec_code"] == "A120QS":
+        religious_studies(review, paper, questions, assets)

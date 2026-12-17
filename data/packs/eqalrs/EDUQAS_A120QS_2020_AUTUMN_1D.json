@@ -22,6 +22,7 @@
       "is_official_sample": false,
       "is_sample": false,
       "question_ids": [
+        "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P00",
         "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P01",
         "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P02",
         "EDUQAS_A120QS_2020_AUTUMN_1D_Q02_P03",
@@ -35,10 +36,123 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/religious-studies-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-8121-06.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P00",
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P01"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P02",
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q02_P03"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q02_P04",
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q03_P05"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q04_P06",
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q04_P07"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q04_P08",
+            "EDUQAS_A120QS_2020_AUTUMN_1D_Q05_P09"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one question",
+        "Section B · Choose one question"
+      ],
+      "choice_note": "Answer both parts of each chosen question."
     }
   ],
   "questions": [
+    {
+      "question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P00",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1D",
+      "subject_id": "EDUQAS_ALEVEL_RS_A120QS",
+      "board": "WJEC Eduqas",
+      "level": "A-Level",
+      "subject": "Religious Studies",
+      "spec_code": "A120QS",
+      "qualification_code": "A120QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2020,
+      "series": "Autumn",
+      "component": "1D",
+      "question_number": "1",
+      "part_label": "1(a)",
+      "marks": 20,
+      "estimated_minutes": 24,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDUQAS_A120QS_1D_LIFE"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Examine the notion of karma.",
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q01_P00.webp",
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q01_P00_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "1(a)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "270bbc4a33ffe2f7ba8cc19318f1e723a0759c6577ac32460d786f4e24313278",
+        "scheme_source_sha256": "61df6899c11e4679922f83ab07a465d01b11d2c727ae6960f5224cf84a20822f",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060001,
+              0.322471,
+              0.928,
+              0.355284
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.060001,
+              0.245937,
+              0.928,
+              0.868872
+            ]
+          }
+        ],
+        "difficulty_basis": "20 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 7,
+        "end": 7
+      }
+    },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P01",
       "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q01",
@@ -66,7 +180,7 @@
         "EDUQAS_A120QS_1D_GOD"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘The existence of God and other metaphysical questions are not important in Buddhism.’ Evaluate this view.",
+      "preview_text": "‘The existence of God and other metaphysical questions are not important in Buddhism.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -77,9 +191,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q01_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -89,10 +201,10 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.354364,
-              0.920581,
-              0.407815
+              0.060001,
+              0.350978,
+              0.928,
+              0.406876
             ]
           }
         ],
@@ -111,12 +223,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 8,
+        "end": 8
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q01_P02",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q01",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q02",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1D",
@@ -132,29 +250,27 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1D",
-      "question_number": "1",
-      "part_label": "1(a)",
+      "question_number": "2",
+      "part_label": "2(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1D_GOD"
+        "EDUQAS_A120QS_1D_LIFE"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Examine the Four Noble Truths.",
+      "preview_text": "Examine the Four Noble Truths.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q01_P02.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q01_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q01_P02_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "1",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q01_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "2(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -164,29 +280,34 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.412045,
-              0.920581,
-              0.465496
+              0.060001,
+              0.4365,
+              0.928,
+              0.469313
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 9,
             "bbox": [
-              0.060504,
-              0.42867,
-              0.921008,
-              0.874442
+              0.060001,
+              0.080901,
+              0.928,
+              0.746877
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 9,
+        "end": 9
       }
     },
     {
@@ -216,7 +337,7 @@
         "EDUQAS_A120QS_1D_GOD"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘For Buddhists, the Eightfold Path is the most important part of the Four Noble Truths.’ Evaluate this view.",
+      "preview_text": "‘For Buddhists, the Eightfold Path is the most important part of the Four Noble Truths.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -227,9 +348,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q02_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -239,10 +358,10 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.468393,
-              0.920581,
-              0.521844
+              0.060001,
+              0.465007,
+              0.928,
+              0.520905
             ]
           }
         ],
@@ -250,19 +369,10 @@
           {
             "page": 10,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.913136
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.121378
+              0.060001,
+              0.080901,
+              0.928,
+              0.912198
             ]
           }
         ],
@@ -270,12 +380,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q02_P04",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q02",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q03",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1D",
@@ -291,29 +407,27 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1D",
-      "question_number": "2",
-      "part_label": "2(a)",
+      "question_number": "3",
+      "part_label": "3(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1D_GOD"
+        "EDUQAS_A120QS_1D_FIG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Either, a) Examine the Parable of the Burning House in the Lotus Sutra.",
+      "preview_text": "Examine the Parable of the Burning House in the Lotus Sutra.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q02_P04.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q02_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q02_P04_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "2",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q02_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "3(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -323,29 +437,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.169733,
-              0.920581,
-              0.223184
+              0.060001,
+              0.194188,
+              0.928,
+              0.227001
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 11,
             "bbox": [
-              0.060504,
-              0.458599,
-              0.921008,
-              0.874442
+              0.060001,
+              0.125937,
+              0.928,
+              0.760274
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 11,
+        "end": 11
       }
     },
     {
@@ -375,7 +494,7 @@
         "EDUQAS_A120QS_1D_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘The concept of skilful means is key to understanding Buddhism’s diversity.’ Evaluate this view.",
+      "preview_text": "‘The concept of skilful means is key to understanding Buddhism’s diversity.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -386,9 +505,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q03_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -398,10 +515,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.226081,
-              0.920581,
-              0.265279
+              0.060001,
+              0.222695,
+              0.928,
+              0.26434
             ]
           }
         ],
@@ -420,7 +537,13 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 12,
+        "end": 12
       }
     },
     {
@@ -442,7 +565,7 @@
       "series": "Autumn",
       "component": "1D",
       "question_number": "4",
-      "part_label": "4",
+      "part_label": "4(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
@@ -450,7 +573,7 @@
         "EDUQAS_A120QS_1D_FIG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "0 4 to experience.",
+      "preview_text": "Examine the emphasis in Buddhism on testing Buddhist teaching and staying true to experience.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -460,7 +583,7 @@
         "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q04_P06_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "4",
+      "scheme_question_number": "4(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -471,10 +594,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.302772,
-              0.920581,
-              0.336547
+              0.060001,
+              0.293964,
+              0.928,
+              0.335608
             ]
           }
         ],
@@ -491,9 +614,14 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.16
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 13,
+        "end": 13
       }
     },
     {
@@ -566,12 +694,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 14,
+        "end": 14
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q04_P08",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q04",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1D_Q05",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1D",
@@ -587,26 +721,26 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1D",
-      "question_number": "4",
-      "part_label": "4(a)",
+      "question_number": "5",
+      "part_label": "5(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1D_FIG"
+        "EDUQAS_A120QS_1D_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Explain the reasons for the development of Socially Engaged Buddhism.",
+      "preview_text": "Explain the reasons for the development of Socially Engaged Buddhism.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q04_P08.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q04_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q04_P08_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "4",
+      "scheme_scope": "part",
+      "scheme_question_number": "5(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -617,29 +751,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.397791,
-              0.920581,
-              0.451242
+              0.060001,
+              0.422246,
+              0.928,
+              0.455059
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 14,
+            "page": 15,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.898884
+              0.060001,
+              0.080901,
+              0.928,
+              0.729205
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.12
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 15,
+        "end": 15
       }
     },
     {
@@ -669,7 +808,7 @@
         "EDUQAS_A120QS_1D_GOD"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘Social engagement is a harmful distraction for Buddhists on the path to Awakening.’ Evaluate this view.",
+      "preview_text": "‘Social engagement is a harmful distraction for Buddhists on the path to Awakening.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -680,9 +819,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1D/Q05_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -692,10 +829,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.454139,
-              0.920581,
-              0.493337
+              0.060001,
+              0.450754,
+              0.928,
+              0.492398
             ]
           }
         ],
@@ -714,9 +851,15 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.22
+        "tag_confidence": 0.22,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UD0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 16,
+        "end": 16
       }
     }
   ],
-  "build_signature": "e1baa6caa53fc8f70a72a4054677feb6f82eb048cd467069b3ecacfe9575f46a"
+  "build_signature": "edff059ddbc6105d5293b716fdf37fe66b17450536b5f3d0649ae7119c06020a"
 }

@@ -22,6 +22,7 @@
       "is_official_sample": false,
       "is_sample": false,
       "question_ids": [
+        "EDUQAS_A120QS_2020_AUTUMN_1A_Q01_P00",
         "EDUQAS_A120QS_2020_AUTUMN_1A_Q01_P01",
         "EDUQAS_A120QS_2020_AUTUMN_1A_Q02_P02",
         "EDUQAS_A120QS_2020_AUTUMN_1A_Q02_P03",
@@ -35,10 +36,123 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/religious-studies-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-8121-01.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q01_P00",
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q01_P01"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q02_P02",
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q02_P03"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q03_P04",
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q03_P05"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q04_P06",
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q04_P07"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q04_P08",
+            "EDUQAS_A120QS_2020_AUTUMN_1A_Q05_P09"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one question",
+        "Section B · Choose one question"
+      ],
+      "choice_note": "Answer both parts of each chosen question."
     }
   ],
   "questions": [
+    {
+      "question_id": "EDUQAS_A120QS_2020_AUTUMN_1A_Q01_P00",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1A_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1A",
+      "subject_id": "EDUQAS_ALEVEL_RS_A120QS",
+      "board": "WJEC Eduqas",
+      "level": "A-Level",
+      "subject": "Religious Studies",
+      "spec_code": "A120QS",
+      "qualification_code": "A120QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2020,
+      "series": "Autumn",
+      "component": "1A",
+      "question_number": "1",
+      "part_label": "1(a)",
+      "marks": 20,
+      "estimated_minutes": 24,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDUQAS_A120QS_1A_PRAC"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Examine the importance of the Eucharist for Christians.",
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q01_P00.webp",
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q01_P00_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "1(a)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "923797db3b4bdd82ec2dc32f4a75676e440b30f65eb893498e8eff38373f4ba0",
+        "scheme_source_sha256": "0ca44ce6b7f9fb974fec74ca51a175829ba021f84fd168f68a92d3daae48a617",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060001,
+              0.322471,
+              0.928,
+              0.355284
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.060001,
+              0.245937,
+              0.928,
+              0.908777
+            ]
+          }
+        ],
+        "difficulty_basis": "20 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 7,
+        "end": 7
+      }
+    },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1A_Q01_P01",
       "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1A_Q01",
@@ -67,7 +181,7 @@
         "EDUQAS_A120QS_1A_PRAC"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘There is no common ground between Christians in understanding the Eucharist.’ Evaluate this view.",
+      "preview_text": "‘There is no common ground between Christians in understanding the Eucharist.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -78,9 +192,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q01_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -90,10 +202,10 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.361098,
-              0.920581,
-              0.400296
+              0.060001,
+              0.357712,
+              0.928,
+              0.399357
             ]
           }
         ],
@@ -112,7 +224,13 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 8,
+        "end": 8
       }
     },
     {
@@ -134,15 +252,15 @@
       "series": "Autumn",
       "component": "1A",
       "question_number": "2",
-      "part_label": "2",
+      "part_label": "2(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1A_GOD"
+        "EDUQAS_A120QS_1A_FEST"
       ],
       "crossover_spec_points": [],
-      "preview_text": "0 2",
+      "preview_text": "Explain how the Western churches celebrate the incarnation of Christ at Christmas.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -152,7 +270,7 @@
         "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q02_P02_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "2",
+      "scheme_question_number": "2(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -163,10 +281,10 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.441155,
-              0.920581,
-              0.474931
+              0.060001,
+              0.432348,
+              0.928,
+              0.473992
             ]
           }
         ],
@@ -183,9 +301,14 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.18
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 9,
+        "end": 9
       }
     },
     {
@@ -248,19 +371,10 @@
           {
             "page": 10,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.898884
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060504,
-              0.081255,
-              0.921008,
-              0.118812
+              0.060001,
+              0.080901,
+              0.928,
+              0.897946
             ]
           }
         ],
@@ -268,7 +382,13 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
@@ -290,15 +410,15 @@
       "series": "Autumn",
       "component": "1A",
       "question_number": "3",
-      "part_label": "3",
+      "part_label": "3(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1A_GOD"
+        "EDUQAS_A120QS_1A_FIG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "0 3",
+      "preview_text": "Explain the message and format of the kerygmata as presented by C. H. Dodd.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -308,7 +428,7 @@
         "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q03_P04_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "3",
+      "scheme_question_number": "3(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -319,10 +439,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.188743,
-              0.920581,
-              0.222518
+              0.060001,
+              0.179934,
+              0.928,
+              0.221579
             ]
           }
         ],
@@ -330,18 +450,23 @@
           {
             "page": 11,
             "bbox": [
-              0.060504,
-              0.10886,
-              0.921008,
-              0.652328
+              0.060001,
+              0.108265,
+              0.928,
+              0.906782
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.19
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 11,
+        "end": 11
       }
     },
     {
@@ -371,7 +496,7 @@
         "EDUQAS_A120QS_1A_GOD"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘The speeches in Acts have no historical value.’",
+      "preview_text": "‘The speeches in Acts have no historical value.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -392,10 +517,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.229448,
-              0.920581,
-              0.255058
+              0.060001,
+              0.226063,
+              0.928,
+              0.267707
             ]
           }
         ],
@@ -414,7 +539,13 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.16
+        "tag_confidence": 0.16,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 12,
+        "end": 12
       }
     },
     {
@@ -436,7 +567,7 @@
       "series": "Autumn",
       "component": "1A",
       "question_number": "4",
-      "part_label": "4",
+      "part_label": "4(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
@@ -444,7 +575,7 @@
         "EDUQAS_A120QS_1A_GOD"
       ],
       "crossover_spec_points": [],
-      "preview_text": "0 4 science.",
+      "preview_text": "Examine the views of Alister McGrath on the relationship between religion and science.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -454,7 +585,7 @@
         "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q04_P06_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "4",
+      "scheme_question_number": "4(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -465,10 +596,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.309506,
-              0.920581,
-              0.343281
+              0.060001,
+              0.300698,
+              0.928,
+              0.342342
             ]
           }
         ],
@@ -485,9 +616,14 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.67
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 13,
+        "end": 13
       }
     },
     {
@@ -560,12 +696,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 14,
+        "end": 14
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1A_Q04_P08",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1A_Q04",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1A_Q05",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1A",
@@ -581,8 +723,8 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1A",
-      "question_number": "4",
-      "part_label": "4(a)",
+      "question_number": "5",
+      "part_label": "5(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
@@ -590,17 +732,17 @@
         "EDUQAS_A120QS_1A_GOD"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Examine Jurgen Moltmann’s view of a suffering God.",
+      "preview_text": "Examine Jurgen Moltmann’s view of a suffering God.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q04_P08.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q04_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q04_P08_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "4",
+      "scheme_scope": "part",
+      "scheme_question_number": "5(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -611,29 +753,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.397006,
-              0.920581,
-              0.450457
+              0.060001,
+              0.421461,
+              0.928,
+              0.454274
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 14,
+            "page": 15,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.836176
+              0.060001,
+              0.080901,
+              0.928,
+              0.835238
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 15,
+        "end": 15
       }
     },
     {
@@ -663,7 +810,7 @@
         "EDUQAS_A120QS_1A_GOD"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘It makes no sense to state that God can suffer.’ Evaluate this view.",
+      "preview_text": "‘It makes no sense to state that God can suffer.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -674,9 +821,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1A/Q05_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -686,10 +831,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.456721,
-              0.920581,
-              0.495918
+              0.060001,
+              0.453335,
+              0.928,
+              0.494979
             ]
           }
         ],
@@ -708,9 +853,15 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UA0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 16,
+        "end": 16
       }
     }
   ],
-  "build_signature": "2393bb84bdfd0a55cb3c76f2a6b3ac1f670f0be18a8e751a973b16f93b3ab61e"
+  "build_signature": "930281bbadf83200a61cd38c142dd7124d6cf28e8469bf5106134dfc65a8bfe0"
 }

@@ -36,6 +36,7 @@ import pypdfium2 as pdfium
 sys.path.insert(0, str(Path(__file__).parent))
 from english_tasks import apply_english_tasks  # noqa: E402
 from reviewed_parts import apply_reviewed_parts  # noqa: E402
+from section_choices import apply_reviewed_sections  # noqa: E402
 from boards_cache import fetch, path_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -566,6 +567,7 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     pack_paper = {k: v for k, v in paper.items() if k not in ("resources_only", "catalogue_verified")}
     apply_reviewed_official_links(paper, questions, selected_numbers)
     apply_reviewed_parts(pack_paper, questions, qr, mr, asset, assets)
+    apply_reviewed_sections(pack_paper, questions, qr, mr, asset, assets)
     pack_paper["question_ids"] = [q["question_id"] for q in questions]
     pack = {"pack_id": pid.lower(), "papers": [pack_paper], "questions": questions,
             "build_signature": hashlib.sha256(json.dumps(pack_paper["question_ids"]).encode() + qsha.encode() + msha.encode()).hexdigest()}

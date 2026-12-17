@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+
+import { paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../js/engine/paper-choice.js';
+import { questionSchemePdfLinks } from '../js/engine/question-resources.js';
+
+function packs(bank, pattern) {
+  const dir = new URL('../data/packs/' + bank + '/', import.meta.url);
+  return readdirSync(dir).filter(f => pattern.test(f)).map(f => JSON.parse(readFileSync(new URL(f, dir))));
+}
+
+function combinations(length, count, from = 0) {
+  if (!count) return [[]];
+  return Array.from({ length: length - from }, (_, i) => i + from)
+    .flatMap(i => combinations(length, count - 1, i + 1).map(rest => [i, ...rest]));
+}
+
+function checkChoices({ papers: [paper], questions }, expected, total) {
+  const groups = paperChoiceGroups(paper);
+  assert.deepEqual(groups.map(g => [g.options.length, g.count]), expected, paper.paper_id);
+  assert.equal(paper.total_marks, total);
+  assert.deepEqual(paper.question_ids, questions.map(q => q.question_id));
+  const byId = new Map(questions.map(q => [q.question_id, q]));
+  assert.equal(byId.size, questions.length);
+  assert.equal(paperQuestionSelection(paper, groups, [], byId), null);
+  let selections = [[]];
+  groups.forEach(({ options, count }, i) => {
+    assert.equal(new Set(options.map(ids => ids.join(','))).size, options.length);
+    assert.ok(options.flat().every(id => byId.has(id)));
+    assert.ok(paper.choice_group_labels[i]);
+    if (paper.choice_option_labels) assert.equal(new Set(paper.choice_option_labels[i]).size, options.length);
+    selections = selections.flatMap(list => combinations(options.length, count).map(selection => [...list, selection]));
+  });
+  const reachable = new Set();
+  for (const selection of selections) {
+    const ids = paperQuestionSelection(paper, groups, selection, byId);
+    assert.deepEqual(ids, paper.question_ids.filter(id => ids.includes(id)));
+    assert.equal(ids.reduce((n, id) => n + byId.get(id).marks, 0), total, paper.paper_id);
+    assert.deepEqual(paperSessionQuestionIds(paper, ids, byId), ids);
+    for (const id of ids) reachable.add(id);
+  }
+  assert.deepEqual(reachable, new Set(paper.question_ids));
+}
+
+test('Religious Studies has all five pairs, two sections and both assessment grids', () => {
+  const papers = packs('eqalrs', /^EDUQAS_A120QS.*\.json$/);
+  assert.ok(papers.length >= 59);
+  for (const pack of papers) {
+    checkChoices(pack, [[2, 1], [3, 1]], 100);
+    pack.questions.forEach((q, i) => {
+      assert.equal(q.question_number, String(1 + Math.floor(i / 2)));
+      assert.equal(q.part_label, q.question_number + (i % 2 ? '(b)' : '(a)'));
+      assert.equal(q.marks, i % 2 ? 30 : 20);
+      assert.equal(q.estimated_minutes, i % 2 ? 36 : 24);
+      assert.equal(q.scheme_question_number, q.part_label);
+      assert.ok(!q.context.stem_image_url, q.question_id);
+      const [grid, content] = questionSchemePdfLinks(q);
+      assert.ok(grid.url.endsWith('#page=' + q.scheme_pdf_pages.grid));
+      if (q.question_id.includes('2018_SUMMER_1F') && q.part_label === '4(b)') {
+        assert.match(q.scheme_source_note, /festivals.*gurdwara/i);
+        assert.ok(!q.content.mark_scheme_image_url);
+      } else {
+        assert.equal(q.provenance.scheme_regions[0].page, q.scheme_pdf_pages.indicative);
+        assert.equal(q.provenance.scheme_regions.at(-1).page, q.scheme_pdf_pages.end);
+        assert.ok(content.url.endsWith('#page=' + q.scheme_pdf_pages.indicative));
+      }
+    });
+    assert.equal(pack.questions.length, 10);
+  }
+});

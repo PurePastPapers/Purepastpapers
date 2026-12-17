@@ -140,6 +140,8 @@ if WRITE:
         raw = f.read_text()
         for q in d['questions']:
             q.pop('_ocr', None)
+            if q.get("provenance", {}).get("tag_review") == "source_reviewed":
+                continue
             r = result.get(q['question_id'])
             if not r: continue
             one = getattr(cfg, 'ONE_PRIMARY', False)  # some bank tests expect a single primary point

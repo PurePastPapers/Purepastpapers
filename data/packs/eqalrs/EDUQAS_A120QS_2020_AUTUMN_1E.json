@@ -36,7 +36,42 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/religious-studies-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-8121-07.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q01_P01",
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q01_P02"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q01_P03",
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q02_P04"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q02_P05",
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q03_P06"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q03_P07",
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q04_P08"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q04_P09",
+            "EDUQAS_A120QS_2020_AUTUMN_1E_Q05_P10"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one question",
+        "Section B · Choose one question"
+      ],
+      "choice_note": "Answer both parts of each chosen question."
     }
   ],
   "questions": [
@@ -59,15 +94,16 @@
       "series": "Autumn",
       "component": "1E",
       "question_number": "1",
-      "part_label": "1",
+      "part_label": "1(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
+        "EDUQAS_A120QS_1E_FIG",
         "EDUQAS_A120QS_1E_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "0 1 oppressed.",
+      "preview_text": "Examine Vinoba Bhave’s influence on Hindu attitudes towards the poor and oppressed.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -77,7 +113,7 @@
         "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q01_P01_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "1",
+      "scheme_question_number": "1(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -88,29 +124,34 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.331279,
-              0.920581,
-              0.365054
+              0.060001,
+              0.322471,
+              0.928,
+              0.364115
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 7,
             "bbox": [
-              0.060504,
-              0.42867,
-              0.921008,
-              0.874442
+              0.060001,
+              0.231115,
+              0.928,
+              0.911343
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.09
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 7,
+        "end": 7
       }
     },
     {
@@ -183,12 +224,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.11
+        "tag_confidence": 0.11,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 8,
+        "end": 8
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q01_P03",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q01",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q02",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1E",
@@ -204,8 +251,8 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1E",
-      "question_number": "1",
-      "part_label": "1(a)",
+      "question_number": "2",
+      "part_label": "2(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
@@ -213,17 +260,17 @@
         "EDUQAS_A120QS_1E_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Examine the challenges of being a Hindu in Britain today.",
+      "preview_text": "Examine the challenges of being a Hindu in Britain today.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q01_P03.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q01_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q01_P03_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "1",
+      "scheme_scope": "part",
+      "scheme_question_number": "2(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -234,29 +281,34 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.418779,
-              0.920581,
-              0.47223
+              0.060001,
+              0.443234,
+              0.928,
+              0.476047
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 9,
             "bbox": [
-              0.060504,
-              0.42867,
-              0.921008,
-              0.874442
+              0.060001,
+              0.080901,
+              0.928,
+              0.729205
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.17
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 9,
+        "end": 9
       }
     },
     {
@@ -286,7 +338,7 @@
         "EDUQAS_A120QS_1E_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘Assimilation into a secular society is impossible for Hindus in Britain.’ Evaluate this view.",
+      "preview_text": "‘Assimilation into a secular society is impossible for Hindus in Britain.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -297,9 +349,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q02_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -309,10 +359,10 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.475127,
-              0.920581,
-              0.514325
+              0.060001,
+              0.471741,
+              0.928,
+              0.513386
             ]
           }
         ],
@@ -320,19 +370,10 @@
           {
             "page": 10,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.883207
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.136485
+              0.060001,
+              0.080901,
+              0.928,
+              0.882269
             ]
           }
         ],
@@ -340,12 +381,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q02_P05",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q02",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q03",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1E",
@@ -361,30 +408,27 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1E",
-      "question_number": "2",
-      "part_label": "2(a)",
+      "question_number": "3",
+      "part_label": "3(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1E_LIFE",
-        "EDUQAS_A120QS_1E_COMM"
+        "EDUQAS_A120QS_1E_LIFE"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Either, a) Explain two different paths to liberation in Hinduism.",
+      "preview_text": "Explain two different paths to liberation in Hinduism.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q02_P05.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q02_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q02_P05_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "2",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q02_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "3(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -394,29 +438,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.169733,
-              0.920581,
-              0.223184
+              0.060001,
+              0.194188,
+              0.928,
+              0.227001
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 11,
             "bbox": [
-              0.060504,
-              0.458599,
-              0.921008,
-              0.874442
+              0.060001,
+              0.125883,
+              0.928,
+              0.902386
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 11,
+        "end": 11
       }
     },
     {
@@ -446,7 +495,7 @@
         "EDUQAS_A120QS_1E_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘The relationship between Krishna and Arjuna is the most important feature of Hinduism.’ Evaluate this view.",
+      "preview_text": "‘The relationship between Krishna and Arjuna is the most important feature of Hinduism.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -457,9 +506,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q03_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -469,10 +516,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.226081,
-              0.920581,
-              0.279532
+              0.060001,
+              0.222695,
+              0.928,
+              0.278593
             ]
           }
         ],
@@ -491,12 +538,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 12,
+        "end": 12
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q03_P07",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q03",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q04",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1E",
@@ -512,29 +565,27 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1E",
-      "question_number": "3",
-      "part_label": "3(a)",
+      "question_number": "4",
+      "part_label": "4(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1E_COMM"
+        "EDUQAS_A120QS_1E_PRAC"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Examine the concept of ahimsa in Hinduism.",
+      "preview_text": "Examine the concept of ahimsa in Hinduism.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q03_P07.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q03_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q03_P07_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "3",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q03_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "4(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -544,65 +595,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.290496,
-              0.920581,
-              0.343947
+              0.060001,
+              0.314951,
+              0.928,
+              0.347764
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 13,
             "bbox": [
-              0.060504,
-              0.533849,
-              0.921008,
-              0.874442
-            ]
-          },
-          {
-            "page": 4,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.526983
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.894394
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.060504,
-              0.085125,
-              0.921008,
-              0.821425
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.271591
+              0.060001,
+              0.080901,
+              0.928,
+              0.682459
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 13,
+        "end": 13
       }
     },
     {
@@ -632,7 +652,7 @@
         "EDUQAS_A120QS_1E_PRAC"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘Truth has no inherent force.’ Evaluate this view with reference to Hinduism.",
+      "preview_text": "‘Truth has no inherent force.’ Evaluate this view with reference to Hinduism.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -643,9 +663,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q04_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -655,10 +673,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.346844,
-              0.920581,
-              0.386042
+              0.060001,
+              0.343459,
+              0.928,
+              0.385103
             ]
           }
         ],
@@ -677,12 +695,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.37
+        "tag_confidence": 0.37,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 14,
+        "end": 14
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q04_P09",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q04",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1E_Q05",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1E",
@@ -698,30 +722,27 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1E",
-      "question_number": "4",
-      "part_label": "4(a)",
+      "question_number": "5",
+      "part_label": "5(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1E_PRAC",
         "EDUQAS_A120QS_1E_FEST"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Explain how celebrating Durga Puja expresses Hindu identity.",
+      "preview_text": "Explain how celebrating Durga Puja expresses Hindu identity.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q04_P09.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q04_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q04_P09_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "4",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q04_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "5(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -731,29 +752,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.397006,
-              0.920581,
-              0.450457
+              0.060001,
+              0.421461,
+              0.928,
+              0.454274
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 14,
+            "page": 15,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.655179
+              0.060001,
+              0.080901,
+              0.928,
+              0.72835
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 15,
+        "end": 15
       }
     },
     {
@@ -783,7 +809,7 @@
         "EDUQAS_A120QS_1E_FEST"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘Celebrating mythical events is meaningless for Hindus.’ Evaluate this view.",
+      "preview_text": "‘Celebrating mythical events is meaningless for Hindus.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -794,9 +820,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "5(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1E/Q05_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -806,10 +830,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.453354,
-              0.920581,
-              0.492551
+              0.060001,
+              0.449968,
+              0.928,
+              0.491612
             ]
           }
         ],
@@ -828,7 +852,13 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UE0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 16,
+        "end": 16
       }
     }
   ],

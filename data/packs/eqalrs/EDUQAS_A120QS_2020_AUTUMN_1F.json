@@ -22,6 +22,7 @@
       "is_official_sample": false,
       "is_sample": false,
       "question_ids": [
+        "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P00",
         "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P01",
         "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P02",
         "EDUQAS_A120QS_2020_AUTUMN_1F_Q02_P03",
@@ -35,10 +36,123 @@
       "official_source_url": "https://www.eduqas.co.uk/qualifications/religious-studies-asa-level/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/O20/o20-8121-08.pdf",
       "full_mark_scheme_pdf_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf",
-      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf"
+      "examiner_report_url": "https://www.eduqas.co.uk/media/ioglxr5o/a-level-religious-studies-examiners-report-autumn-2020.pdf",
+      "choice_groups": [
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P00",
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P01"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P02",
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q02_P03"
+          ]
+        ],
+        [
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q02_P04",
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q03_P05"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q03_P06",
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q04_P07"
+          ],
+          [
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q05_P08",
+            "EDUQAS_A120QS_2020_AUTUMN_1F_Q05_P09"
+          ]
+        ]
+      ],
+      "choice_choose": [
+        1,
+        1
+      ],
+      "choice_group_labels": [
+        "Section A · Choose one question",
+        "Section B · Choose one question"
+      ],
+      "choice_note": "Answer both parts of each chosen question."
     }
   ],
   "questions": [
+    {
+      "question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P00",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1F",
+      "subject_id": "EDUQAS_ALEVEL_RS_A120QS",
+      "board": "WJEC Eduqas",
+      "level": "A-Level",
+      "subject": "Religious Studies",
+      "spec_code": "A120QS",
+      "qualification_code": "A120QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2020,
+      "series": "Autumn",
+      "component": "1F",
+      "question_number": "1",
+      "part_label": "1(a)",
+      "marks": 20,
+      "estimated_minutes": 24,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDUQAS_A120QS_1F_COMM"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Examine the relationship between Sikhism and science.",
+      "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "mark_scheme_html": "",
+        "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q01_P00.webp",
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q01_P00_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "1(a)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "a9764003db5319f5dff07e511417469ca682fdefdce8bc71ff5b4b8c872b273e",
+        "scheme_source_sha256": "28d23466da550814a6f389c311207903608c63642b33a4ae6eebd4e212821f59",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060001,
+              0.322471,
+              0.928,
+              0.355284
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.060001,
+              0.245937,
+              0.928,
+              0.909632
+            ]
+          }
+        ],
+        "difficulty_basis": "20 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 7,
+        "end": 7
+      }
+    },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P01",
       "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q01",
@@ -66,7 +180,7 @@
         "EDUQAS_A120QS_1F_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘Sikh responses to the challenges of science are very effective.’ Evaluate this view.",
+      "preview_text": "‘Sikh responses to the challenges of science are very effective.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -77,9 +191,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q01_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -89,10 +201,10 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.354364,
-              0.920581,
-              0.393562
+              0.060001,
+              0.350978,
+              0.928,
+              0.392622
             ]
           }
         ],
@@ -111,12 +223,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.41
+        "tag_confidence": 0.41,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 8,
+        "end": 8
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q01_P02",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q01",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q02",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1F",
@@ -132,29 +250,28 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1F",
-      "question_number": "1",
-      "part_label": "1(a)",
+      "question_number": "2",
+      "part_label": "2(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
+        "EDUQAS_A120QS_1F_FIG",
         "EDUQAS_A120QS_1F_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Examine the teaching of the Gurus on the role of women in Sikhism.",
+      "preview_text": "Examine the teaching of the Gurus on the role of women in Sikhism.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q01_P02.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q01_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q01_P02_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "1",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q01_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "2(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -164,29 +281,34 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.412045,
-              0.920581,
-              0.465496
+              0.060001,
+              0.4365,
+              0.928,
+              0.469313
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 9,
             "bbox": [
-              0.060504,
-              0.42867,
-              0.921008,
-              0.874442
+              0.060001,
+              0.080901,
+              0.928,
+              0.758564
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 9,
+        "end": 9
       }
     },
     {
@@ -216,7 +338,7 @@
         "EDUQAS_A120QS_1F_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘Men and women are completely equal in Sikhism.’ Evaluate this view.",
+      "preview_text": "‘Men and women are completely equal in Sikhism.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -227,9 +349,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q02_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -239,10 +359,10 @@
           {
             "page": 2,
             "bbox": [
-              0.060476,
-              0.468393,
-              0.920581,
-              0.507591
+              0.060001,
+              0.465007,
+              0.928,
+              0.506652
             ]
           }
         ],
@@ -250,19 +370,10 @@
           {
             "page": 10,
             "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.777174
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.151591
+              0.060001,
+              0.080901,
+              0.928,
+              0.776236
             ]
           }
         ],
@@ -270,12 +381,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 10,
+        "end": 10
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q02_P04",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q02",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q03",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1F",
@@ -291,8 +408,8 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1F",
-      "question_number": "2",
-      "part_label": "2(a)",
+      "question_number": "3",
+      "part_label": "3(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
@@ -300,20 +417,18 @@
         "EDUQAS_A120QS_1F_FIG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Either, a) Examine how key events in Guru Nanak’s life influenced his teaching.",
+      "preview_text": "Examine how key events in Guru Nanak’s life influenced his teaching.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q02_P04.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q02_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q02_P04_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "2",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q02_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "3(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -323,29 +438,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.169733,
-              0.920581,
-              0.223184
+              0.060001,
+              0.194188,
+              0.928,
+              0.227001
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 11,
             "bbox": [
-              0.060504,
-              0.458599,
-              0.921008,
-              0.874442
+              0.060001,
+              0.11083,
+              0.928,
+              0.838088
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 11,
+        "end": 11
       }
     },
     {
@@ -375,7 +495,7 @@
         "EDUQAS_A120QS_1F_FIG"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘There was nothing new in the teaching of Guru Nanak.’ Evaluate this view.",
+      "preview_text": "‘There was nothing new in the teaching of Guru Nanak.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -386,9 +506,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q03_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -398,10 +516,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.226081,
-              0.920581,
-              0.265279
+              0.060001,
+              0.222695,
+              0.928,
+              0.26434
             ]
           }
         ],
@@ -420,12 +538,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 12,
+        "end": 12
       }
     },
     {
       "question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q03_P06",
-      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q03",
+      "parent_question_id": "EDUQAS_A120QS_2020_AUTUMN_1F_Q04",
       "source_type": "real_past_paper",
       "is_sample": false,
       "paper_id": "EDUQAS_A120QS_2020_AUTUMN_1F",
@@ -441,8 +565,8 @@
       "year": 2020,
       "series": "Autumn",
       "component": "1F",
-      "question_number": "3",
-      "part_label": "3(a)",
+      "question_number": "4",
+      "part_label": "4(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
@@ -451,20 +575,18 @@
         "EDUQAS_A120QS_1F_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Or, a) Examine the material and spiritual value of sewa within the Sikh community.",
+      "preview_text": "Examine the material and spiritual value of sewa within the Sikh community.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q03_P06.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q03_scheme.webp"
+        "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q03_P06_scheme.webp"
       },
-      "scheme_scope": "question",
-      "scheme_question_number": "3",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q03_stem.webp"
-      },
+      "scheme_scope": "part",
+      "scheme_question_number": "4(a)",
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -474,65 +596,34 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.283762,
-              0.920581,
-              0.337213
+              0.060001,
+              0.308217,
+              0.928,
+              0.34103
             ]
           }
         ],
         "scheme_regions": [
           {
-            "page": 3,
+            "page": 13,
             "bbox": [
-              0.060504,
-              0.533849,
-              0.921008,
-              0.874442
-            ]
-          },
-          {
-            "page": 4,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.526983
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.891259
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.060504,
-              0.085246,
-              0.921008,
-              0.885558
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.060504,
-              0.081497,
-              0.921008,
-              0.271591
+              0.060001,
+              0.080901,
+              0.928,
+              0.899941
             ]
           }
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 13,
+        "end": 13
       }
     },
     {
@@ -562,7 +653,7 @@
         "EDUQAS_A120QS_1F_COMM"
       ],
       "crossover_spec_points": [],
-      "preview_text": "b) ‘Sewa is not practical for Sikhs today.’ Evaluate this view.",
+      "preview_text": "‘Sewa is not practical for Sikhs today.’ Evaluate this view.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -573,9 +664,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "4(b)",
-      "context": {
-        "stem_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q04_stem.webp"
-      },
+      "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -585,10 +674,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.34011,
-              0.920581,
-              0.379308
+              0.060001,
+              0.336725,
+              0.928,
+              0.378369
             ]
           }
         ],
@@ -607,7 +696,13 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.1
+        "tag_confidence": 0.1,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 14,
+        "end": 14
       }
     },
     {
@@ -629,15 +724,15 @@
       "series": "Autumn",
       "component": "1F",
       "question_number": "5",
-      "part_label": "5",
+      "part_label": "5(a)",
       "marks": 20,
       "estimated_minutes": 24,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_A120QS_1F_COMM"
+        "EDUQAS_A120QS_1F_FEST"
       ],
       "crossover_spec_points": [],
-      "preview_text": "0 5",
+      "preview_text": "Explain the significance for Sikhs of traditions associated with the festival of Diwali.",
       "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
@@ -647,7 +742,7 @@
         "mark_scheme_image_url": "assets/eqalrs/EDUQAS_A120QS_2020_AUTUMN_1F/Q05_P08_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "5",
+      "scheme_question_number": "5(a)",
       "context": {},
       "provenance": {
         "review_status": "automated_reconciled",
@@ -658,10 +753,10 @@
           {
             "page": 3,
             "bbox": [
-              0.060476,
-              0.4280848,
-              0.920581,
-              0.46483
+              0.060001,
+              0.422246,
+              0.928,
+              0.463891
             ]
           }
         ],
@@ -678,9 +773,14 @@
         ],
         "difficulty_basis": "20 marks",
         "extraction_version": "eduqas-bank-v1",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.03
+        "tag_review": "source_reviewed",
+        "tag_basis": "Reviewed printed task and section",
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=5"
+      },
+      "scheme_pdf_pages": {
+        "grid": 5,
+        "indicative": 15,
+        "end": 15
       }
     },
     {
@@ -753,9 +853,15 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/A20/a20-A120UF0-1-ms.pdf#page=6"
+      },
+      "scheme_pdf_pages": {
+        "grid": 6,
+        "indicative": 16,
+        "end": 16
       }
     }
   ],
-  "build_signature": "d81bb71bdaf40cb179dab38b2f00f1bdc9aa8509047ea6cebf596534ddaa016c"
+  "build_signature": "84cb6b20f00630c9c38cdd829307f8c3b38619829b40071d8213bfecae6523ec"
 }
