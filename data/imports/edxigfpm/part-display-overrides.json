@@ -15309,7 +15309,33 @@
     ],
     "question_region_box": "CropBox",
     "marks": 2,
-    "review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper."
+    "review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper. Both sources put (i) and (ii) before the letters. Match the worked answer to the corresponding award notes, including the page 18 alternatives for (ii).",
+    "part_label": "(i)(a)",
+    "original_parts": [
+      "(i)(a)"
+    ],
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.084,
+          0.966,
+          0.19
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.602,
+          0.966,
+          0.687405
+        ]
+      }
+    ],
+    "scheme_reference": "7(i)(a)",
+    "scheme_source_sha256": "66d1a2b2344fc3cce478b38cb169af9560fcf2bbd50f89f65b8a22bcb8259c3a"
   },
   "EDX_4PM1_2022_JUNE_02_Q07_U03": {
     "source_sha256": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
@@ -15330,7 +15356,60 @@
     "share_context_with": "EDX_4PM1_2022_JUNE_02_Q07_U01",
     "question_region_box": "CropBox",
     "marks": 4,
-    "review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper."
+    "review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper. Both sources put (i) and (ii) before the letters. Match the worked answer to the corresponding award notes, including the page 18 alternatives for (ii).",
+    "part_label": "(ii)(a)",
+    "original_parts": [
+      "(ii)(a)"
+    ],
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.084,
+          0.966,
+          0.117
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.276,
+          0.966,
+          0.508
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.602,
+          0.966,
+          0.62
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.792379,
+          0.966,
+          0.904
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.034,
+          0.083,
+          0.966,
+          0.583785
+        ]
+      }
+    ],
+    "scheme_reference": "7(ii)(a)",
+    "scheme_source_sha256": "66d1a2b2344fc3cce478b38cb169af9560fcf2bbd50f89f65b8a22bcb8259c3a"
   },
   "EDX_4PM1_2023_JUNE_02R_Q11_U01": {
     "source_sha256": "4b547ab63fc89212091d0fa8b2bcaf37b767bd2c7e55f0fdb304bf38b3cb4c38",
@@ -15411,5 +15490,103 @@
     "question_region_box": "CropBox",
     "marks": 3,
     "review": "The method explicitly requires the trigonometric formulae on page 2. Include the original section from this paper."
+  },
+  "EDX_4PM1_2022_JUNE_02_Q07_U02": {
+    "source_sha256": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
+    "part_label": "(i)(b)",
+    "original_parts": [
+      "(i)(b)"
+    ],
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.084,
+          0.966,
+          0.117
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.19,
+          0.966,
+          0.276
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.602,
+          0.966,
+          0.62
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.687405,
+          0.966,
+          0.792379
+        ]
+      }
+    ],
+    "scheme_reference": "7(i)(b)",
+    "scheme_source_sha256": "66d1a2b2344fc3cce478b38cb169af9560fcf2bbd50f89f65b8a22bcb8259c3a",
+    "marks": 3,
+    "review": "Both sources put (i) and (ii) before the letters. Match the worked answer to the corresponding award notes, including the page 18 alternatives for (ii)."
+  },
+  "EDX_4PM1_2022_JUNE_02_Q07_U04": {
+    "source_sha256": "0dae14d9f183b5b1b7465f7fb9e897e4dc8893276286c61f441d5be1b693c741",
+    "part_label": "(ii)(b)",
+    "original_parts": [
+      "(ii)(b)"
+    ],
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.084,
+          0.966,
+          0.117
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.508,
+          0.966,
+          0.56
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.034,
+          0.602,
+          0.966,
+          0.62
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.034,
+          0.583785,
+          0.966,
+          0.839
+        ]
+      }
+    ],
+    "scheme_reference": "7(ii)(b)",
+    "scheme_source_sha256": "66d1a2b2344fc3cce478b38cb169af9560fcf2bbd50f89f65b8a22bcb8259c3a",
+    "marks": 2,
+    "review": "Both sources put (i) and (ii) before the letters. Match the worked answer to the corresponding award notes, including the page 18 alternatives for (ii)."
   }
 }

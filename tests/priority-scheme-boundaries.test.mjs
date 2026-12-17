@@ -506,3 +506,18 @@ test('International Maths references the result the student calculated and keeps
   assert.equal(internationalPart('2022_JANUARY_2H','Q21_U02').depends_on_question_ids?.length ?? 0,0);
   assert.equal(internationalPart('2018_JUNE_1H','Q11_U02').depends_on_question_ids?.length ?? 0,0);
 });
+
+test('Roman groups preceding lettered subparts retain the printed order and distinct awards on both pages', () => {
+  const parts = [1,2,3,4].map(i => internationalFurther('2022_JUNE_02','Q07_U0' + i));
+  const labels = ['(i)(a)','(i)(b)','(ii)(a)','(ii)(b)'];
+  assert.deepEqual(parts.map(q => q.part_label), labels);
+  assert.deepEqual(parts.map(q => q.marks),[2,3,4,2]);
+  assert.deepEqual(parts.map(q => q.scheme_question_number), labels.map(l => '7'+l));
+  assert.equal(new Set(parts.map(q => q.content.mark_scheme_image_url)).size,4);
+  assert.equal(new Set(parts.map(q => q.context.full_scheme_image_url)).size,1);
+  const [a,b,c,d] = parts.map(q => q.provenance.part_scheme_regions);
+  assert.equal(a.at(-1).bbox[3],b.at(-1).bbox[1]);
+  assert.equal(c.at(-1).page,18);
+  assert.equal(c.at(-1).bbox[3],d.at(-1).bbox[1]);
+  assert.ok(d.at(-1).bbox[3] > .83);
+});
