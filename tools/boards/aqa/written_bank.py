@@ -621,6 +621,9 @@ def build_paper(paper, sources, spec_points, subject, write):
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
     from tools.boards.common import printed_context, stimulus_review
+    if code == '8261':
+        from tools.boards.aqa import drama_rows
+        drama_rows.apply(pk, questions, assets, qp, ms, write)
     printed_context.apply(pid, questions)
     stimulus_review.apply(pk, questions)
     return {'paper': pk, 'questions': questions, 'assets': assets, 'slug': slug}, 'ok'
