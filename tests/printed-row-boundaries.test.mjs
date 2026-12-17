@@ -621,3 +621,35 @@ test('Classical Civilisation practice retains the correct paper insert and share
     }
   }
 });
+
+test('Eduqas GCSE Business and Geography keep the answer options with the instruction', () => {
+  for (const [year,season,last] of [[2020,'AUTUMN',.452],[2022,'SUMMER',.273],[2023,'SUMMER',.37]]) {
+    const pid = 'EDUQAS_C510QS_' + year + '_' + season + '_1';
+    assert.ok(covers(paper('eqbus',pid)[0].provenance.source_regions,2,.157,last),pid);
+  }
+  for (const [bank,code] of [['eqgeoga','C111QS'],['eqgeogb','C112QS']]) {
+    const qs = paper(bank,'EDUQAS_' + code + '_2024_SUMMER_3');
+    for (const [pos,pg,top,bottom,re] of [
+      [3,5,.132,.283,/Table 1\.5/], [9,9,.678,.809,/grid reference/], [18,14,.594,.732,/projected/],
+    ]) {
+      assert.ok(covers(qs[pos-1].provenance.source_regions,pg,top,bottom));
+      assert.ok(qs[pos].provenance.source_regions[0].bbox[1] > bottom);
+      assert.match(qs[pos].preview_text,re);
+      assert.doesNotMatch(qs[pos].preview_text,/Tick|Circle/);
+    }
+  }
+});
+
+test('Eduqas reading tasks show the full printed line range above the boxed question number', () => {
+  for (const [date,tops] of [
+    ['2017_SUMMER',[.242,.310,.414,.533,.719]], ['2018_SUMMER',[.230,.292]],
+    ['2019_AUTUMN',[null,null,null,.489]], ['2022_AUTUMN',[null,null,null,.539]],
+  ]) {
+    const qs = paper('eduqasgcseenglang','EDUQAS_C700QS_' + date + '_U10');
+    tops.forEach((top,i) => {
+      if (top) assert.ok(qs[i].provenance.source_regions[0].bbox[1] <= top, qs[i].question_id);
+    });
+  }
+  const first = paper('eduqasgcseenglang','EDUQAS_C700QS_2020_AUTUMN_U20')[0];
+  assert.ok(first.provenance.source_regions[0].bbox[3] < .276);
+});
