@@ -1175,3 +1175,46 @@ test('AQA science keeps diagrams after a gap and shares them with independently 
   const transformer = part('aqasynergy', 'AQA_8465_SAMPLE_3F_Q06_5');
   assert.ok(covers(transformer.context_regions, 22, .20, .36));
 });
+
+test('OCR specimen chemistry and computing retain isolated printed structures, trees and maps', () => {
+  const tree = part('cs', 'OCR_H446_SAMPLE_01_Q01_b');
+  assert.ok(covers(tree.source_regions, 2, .55, .856));
+  const flights = part('cs', 'OCR_H446_SAMPLE_01_Q02_a');
+  assert.ok(covers(flights.context_evidence[0].regions, 5, .16, .672));
+  for (const [id, page, top, bottom] of [
+    ['H032_SAMPLE_01_Q17_W', 8, .11, .228],
+    ['H432_SAMPLE_02_Q12_W', 8, .12, .25],
+    ['H432_SAMPLE_02_Q15_W', 11, .115, .25],
+  ]) assert.ok(covers(part('chem', 'OCR_' + id).source_regions, page, top, bottom), id);
+  const nested = part('chem', 'OCR_H432_SAMPLE_02_Q16_c_iii').context_evidence;
+  assert.deepEqual(nested.map(item => item.image_url.split('/').at(-1)), ['CTX_Q16.webp', 'CTX_Q16_c.webp']);
+  assert.ok(covers(nested[0].regions, 13, .19, .274));
+  assert.ok(nested[1].regions.at(-1).bbox[3] < .43);
+  const unit = part('chem', 'OCR_H032_SAMPLE_02_Q02_a_ii');
+  const repeat = unit.context_evidence.find(item => item.image_url.endsWith('/CTX_Q02_a.webp'));
+  assert.ok(covers(repeat.regions, 5, .20, .312));
+  assert.ok(repeat.regions.at(-1).bbox[3] < .328);
+});
+
+test('a specimen watermark cannot carry the next scored task into a shared introduction', () => {
+  const unit = part('cs', 'OCR_H446_SAMPLE_02_Q01_a');
+  const intro = unit.context_evidence.find(item => item.image_url.endsWith('/CTX_Q01.webp'));
+  assert.ok(intro.regions.at(-1).bbox[3] <= unit.source_regions[0].bbox[1]);
+  const prefix = 'OCR_H432_SAMPLE_01';
+  const [first, second] = paper('chem', prefix).filter(q => q.question_id.startsWith(prefix + '_Q19_c_'));
+  assert.ok(first.provenance.context_evidence[0].regions.at(-1).bbox[3] < .342);
+  assert.ok(covers(first.provenance.source_regions, 19, .38, .785));
+  assert.ok(covers(second.provenance.context_regions, 19, .38, .785));
+  assert.ok(second.context.figures[0].label.includes('Born'));
+  assert.ok(!second.depends_on_question_ids?.length);
+});
+
+test('OCR specimen kinetics uses k from 17(a)(i) and leaves the temperature graph independent', () => {
+  const id = 'OCR_H432_SAMPLE_01_Q17_';
+  const units = paper('chem', 'OCR_H432_SAMPLE_01');
+  const get = key => units.find(q => q.question_id === id + key);
+  assert.deepEqual(get('a_ii').depends_on_question_ids, [id + 'a_i']);
+  assert.ok(!get('b').depends_on_question_ids?.length);
+  assert.deepEqual(get('b').context.intros, get('a_i').context.intros);
+  assert.equal(get('b').context.stem_image_url, undefined);
+});

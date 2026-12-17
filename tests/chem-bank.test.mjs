@@ -87,7 +87,9 @@ test('parts that build on an earlier answer are held back behind it', () => {
   // by tools/parts/drop-false-dependencies.py; tools/chem/build.py now skips them.
   // tools/parts/link-dependencies.py adds links read from the printed wording (2026-11-20);
   // the build's own links also include the reviewed nickel experiment comparison.
-  assert.equal(gated.filter(q => !q.provenance?.dependency_detected).length, 4);
+  // The specimen's 17(a)(ii) uses k calculated in (i), as specified in the marking row.
+  assert.deepEqual(byId.get('OCR_H432_SAMPLE_01_Q17_a_ii').depends_on_question_ids, ['OCR_H432_SAMPLE_01_Q17_a_i']);
+  assert.equal(gated.filter(q => !q.provenance?.dependency_detected).length, 5);
   for (const q of gated) for (const id of q.depends_on_question_ids) {
     const earlier = byId.get(id);
     assert(earlier && earlier.paper_id === q.paper_id && earlier.question_number === q.question_number, q.question_id);

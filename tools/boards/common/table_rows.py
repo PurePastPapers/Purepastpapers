@@ -61,6 +61,9 @@ def combine(paper, questions, assets, qp, ms, render):
 
 
 def renderer_for(code):
+    if code == 'ocr-specimens':
+        from tools.boards.ocr.crop_regions import render as ocr_render
+        return lambda doc, regions: ocr_render(doc.name, regions)
     if code == '8365':
         # This cohort's AI marking review replays the original PDFium renderer.
         from tools.boards.aqa.written_bank import render as written_render

@@ -23,6 +23,11 @@ def source_hashes(q):
             v.get('scheme_source_sha256') or v.get('mark_scheme_sha256'))
 
 
+def introductions(unit):
+    # A nested task can use both a shared question and a part introduction.
+    return [unit['intro']] if 'intro' in unit else unit.get('intros', [])
+
+
 def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None):
     """Keep the existing asset identities so earlier saved tests can resolve them."""
     paper = review.get(pid)
@@ -46,11 +51,10 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             raise ValueError(f'{uid}: source changed')
         if q['marks'] != spec['marks']:
             raise ValueError(f'{uid}: tariff changed')
-        if 'intro' in spec:
+        for intro in introductions(spec):
             # Some OCR introductions contain a drawing between two printed
             # lines. Keep the original shared image and its position in the
             # question, including when it is the second of several intros.
-            intro = spec['intro']
             name, areas = intro['name'], intro['areas']
             url = prefix + name
             if not any(item['image_url'] == url for item in q['context']['intros']):
@@ -59,7 +63,7 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
                 for other in questions:
                     if any(item['image_url'] == url for item in other['context'].get('intros', [])):
                         other_key = other['question_id'][len(pid)+1:]
-                        if paper['units'].get(other_key, {}).get('intro') != intro:
+                        if intro not in introductions(paper['units'].get(other_key, {})):
                             raise ValueError(f'{uid}: unreviewed user of {name}')
                 for region in areas:
                     x, y, right, bottom = region['bbox']

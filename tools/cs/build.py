@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from tools.boards.common import table_rows  # noqa: E402
 sys.path.insert(0, str(HERE.parent / 'physics'))
 sys.path.insert(0, str(HERE))
 from render import SourceRenderer  # noqa: E402
@@ -136,6 +138,11 @@ def build_paper(paper, research, spec):
         records.append(record)
     if sum(r['marks'] for r in records) != paper['max_marks']:
         raise ValueError('Units do not reconcile to the booklet')
+    # Reapply the reviewed diagrams even when resuming from old text extraction.
+    corrected = {}
+    table_rows.apply('ocr-specimens', pid, records, corrected, qp, ms)
+    for filename, raw in corrected.items():
+        (root / filename).write_bytes(raw)
     kind = 'AS' if is_as else 'A-Level'
     title = f"{paper['series']} {paper['year']} · {kind} {qual}/{paper['component']}: {paper['component_title']}"
     if paper['is_sample']:
@@ -160,7 +167,8 @@ def build_job(job):
     if not review.exists() or not cand.exists():
         return {'paper_id': pid, 'status': 'awaiting_review_or_source'}
     target = REPO / 'data/packs/cs' / f'{pid}.json'
-    signature = hashlib.sha256(SIGNATURE + cand.read_bytes() + review.read_bytes() +
+    signature = hashlib.sha256(SIGNATURE + (REPO / 'tools/boards/common/table-ocr-specimens.json').read_bytes() +
+                               cand.read_bytes() + review.read_bytes() +
                                Path(__file__).read_bytes() + (HERE / 'schemes.py').read_bytes() + (HERE / 'display.py').read_bytes() +
                                (REPO / 'data/specs' / f'{SUBJECT}.json').read_bytes()).hexdigest()
     try:
