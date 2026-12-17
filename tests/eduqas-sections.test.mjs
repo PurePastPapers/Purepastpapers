@@ -105,3 +105,32 @@ test('Psychology requires three applications and one controversy with actual mar
     assert.equal(paper.choice_option_labels[0][0], '1 · Addictive behaviours');
   }
 });
+
+test('Research methods supplies each personal investigation and avoids summary-only marking tables', () => {
+  const papers = packs('eqalpsych', /^EDUQAS_A290QS.*_2\.json$/);
+  assert.ok(papers.length >= 9);
+  for (const { questions, papers: [paper] } of papers) {
+    const byTask = new Map();
+    for (const q of questions) {
+      if (paper.year === 2023) assert.ok(q.provenance.scheme_regions.every(x => x.page >= 5));
+      if (!q.context.lead_in_image_url?.includes('investigation_')) continue;
+      assert.ok(q.provenance.lead_in_regions.length >= 2);
+      byTask.set(q.question_number, q.context.lead_in_image_url);
+    }
+    assert.equal(byTask.size, 2);
+    assert.equal(new Set(byTask.values()).size, 2);
+    for (const q of questions.filter(q => byTask.has(q.question_number))) {
+      assert.equal(q.context.lead_in_image_url, byTask.get(q.question_number));
+    }
+    if (paper.year === 2021) {
+      const chart = questions.filter(q => q.part_label.startsWith('10(c)'));
+      assert.deepEqual(chart.map(q => q.marks), [1, 1]);
+      assert.ok(chart.every(q => q.context.lead_in_image_url.endsWith('/chart_lead.webp')));
+    }
+    if (paper.year === 2019) {
+      const pair = questions.filter(q => q.question_number === '3');
+      assert.deepEqual(pair.map(q => q.provenance.scheme_regions[0].page), [6, 7]);
+      assert.ok(pair[0].provenance.source_regions[0].bbox[3] > 0.2);
+    }
+  }
+});

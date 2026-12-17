@@ -58,11 +58,26 @@ def correct_units(review, paper, questions, qr, mr, asset, assets):
         context = q["context"]
         if rule.get("drop_stem"):
             unused.add(context.pop("stem_image_url"))
+        if figure := rule.get("figure"):
+            regions = figure["regions"]
+            source = paper["full_paper_pdf_url"].split("#", 1)[0]
+            context["figures"] = [dict(label=figure["label"], source="question_paper",
+                                       image_url=asset(figure["file"], qr.crop(regions)),
+                                       official_url=f"{source}#page={regions[0]['page']}")]
+            q["provenance"]["context_regions"] = regions
         if "lead" in rule:
             context["lead_in_image_url"] = leads[rule["lead"]]
             q["provenance"]["lead_in_regions"] = review["lead"][rule["lead"]]
         if "stem_from" in rule:
             context["stem_image_url"] = by_id[f"{pid}_{rule['stem_from']}"]["context"]["stem_image_url"]
+        if "note" in rule:
+            q["scheme_source_note"] = rule["note"]
+        if "requires" in rule:
+            earlier = {item["question_id"] for item in questions[:questions.index(q)]}
+            required = [f"{pid}_{key}" for key in rule["requires"]]
+            if not set(required) <= earlier or q.get("depends_on_question_ids", required) != required:
+                raise ValueError(f"{uid}: earlier investigation task changed")
+            q["depends_on_question_ids"] = required
         if "preview" in rule:
             q["preview_text"] = rule["preview"]
         if "points" in rule:
@@ -163,7 +178,7 @@ def apply_reviewed_sections(paper, questions, qr, mr, asset, assets):
         religious_studies(review, paper, questions, assets)
     elif questions[0]["spec_code"] == "A200QS":
         sociology(review, paper, questions)
-    elif questions[0]["spec_code"] == "A290QS":
+    elif questions[0]["spec_code"] == "A290QS" and paper["paper_code"] == "3":
         options = [[q["question_id"] for q in questions if q["question_number"] == str(n)] for n in range(1, 9)]
         labels = [f"{n} · {topic}" for n, topic in enumerate(review["options"], 1)]
         if any(sum(q["marks"] for q in questions if q["question_id"] in option) != 25 for option in options):
