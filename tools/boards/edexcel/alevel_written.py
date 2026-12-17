@@ -20,6 +20,7 @@ import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
 warnings.filterwarnings('ignore')
@@ -32,6 +33,12 @@ sys.path.insert(0, str(ROOT / 'tools/physics'))
 from render import SourceRenderer  # noqa: E402
 sys.path.insert(0, str(ROOT / 'tools/assets'))
 from package_catalogue import package_catalogue  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from tools.boards.common import reviewed_regions  # noqa: E402
+
+# Some printed diagrams have no text layer, and several grids contain
+# mark ranges that look like question numbers in the left column.
+SCHEME_REVIEWS = json.loads(Path(__file__).with_name('alevel-written-schemes.json').read_bytes())
 
 HOST = 'https://qualifications.pearson.com'
 SERVLET = HOST + '/services/pearson/algolia/GET.servlet?fq=category%3A%22Pearson-UK%3ASpecification-Code%2F{}%22'
@@ -263,6 +270,8 @@ def build_paper(args):
     schemes = scheme_regions(ms, scheme_marks(ms), keys)
     pid = paper['paper_id']
     slug = spec['slug']
+    ms_sha = sha(ms_path)
+    reviewed = SCHEME_REVIEWS.get(pid, {}).get('units', {})
     asset_dir = ROOT / 'assets' / slug / pid
     qp_r, ms_r = SourceRenderer(str(qp_path)), SourceRenderer(str(ms_path))
     booklet = booklet_page(doc, ev)
@@ -298,10 +307,14 @@ def build_paper(args):
             if stem:
                 qp_r.render(stem, asset_dir / f"Q{u['q']:02d}_stem.webp")
                 stems[u['q']] = (f"assets/{slug}/{pid}/Q{u['q']:02d}_stem.webp", stem)
-        scheme = schemes.get((u['q'], u['part'], u['sub']))
+        key = (u['q'], u['part'], u['sub'])
+        scheme = schemes.get(key)
+        if name in reviewed:
+            scheme = (reviewed[name]['s'], 'part' if u['part'] else 'full_question', key)
         scheme_url = ''
         if scheme:
-            ms_r.render(scheme[0], asset_dir / f'{name}_scheme.webp')
+            if name not in reviewed:
+                ms_r.render(scheme[0], asset_dir / f'{name}_scheme.webp')
             scheme_url = f'assets/{slug}/{pid}/{name}_scheme.webp'
         page = u['start']['page'] + 1
         qp_url, ms_url = paper['qp']['url'], paper['ms']['url']
@@ -335,7 +348,7 @@ def build_paper(args):
                 'difficulty_basis': 'Printed tariff estimate',
                 'question_source_url': f'{qp_url}#page={page}',
                 'scheme_source_url': f"{ms_url}#page={scheme[0][0]['page']}" if scheme else ms_url,
-                'question_source_sha256': out['qp_sha'], 'scheme_source_sha256': sha(ms_path),
+                'question_source_sha256': out['qp_sha'], 'scheme_source_sha256': ms_sha,
                 'printed_tariffs': [marks], 'original_parts': [p for p in (f"({u['part']})" if u['part'] else None, f"({u['sub']})" if u['sub'] else None) if p],
                 'source_regions': own, 'context_regions': stems[u['q']][1] if stems.get(u['q']) else [],
                 'scheme_regions': scheme[0] if scheme else [],
@@ -348,6 +361,18 @@ def build_paper(args):
         if scheme and scope != 'part':
             rec['scheme_part'] = label({'q': scheme[2][0], 'part': scheme[2][1], 'sub': scheme[2][2]})
         questions.append(rec)
+    if reviewed:
+        # Use the same paper hash, tariff and asset checks as packed replays.
+        images = {}
+        with TemporaryDirectory() as temp:
+            def render(source, regions):
+                output = Path(temp) / 'scheme.webp'
+                ms_r.render(regions, output)
+                return output.read_bytes()
+
+            reviewed_regions.apply(SCHEME_REVIEWS, pid, questions, images, doc, ms, render)
+        for name, raw in images.items():
+            (asset_dir / name).write_bytes(raw)
     ids = {id(u): q['question_id'] for u, q in zip(us, questions)}
     out.update(status='split', questions=questions,
                choice_groups=[[[ids[id(x)] for x in m] if len(m) > 1 else ids[id(m[0])] for m in g['members'] if m] for g in groups],

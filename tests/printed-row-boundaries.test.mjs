@@ -1444,3 +1444,20 @@ test('AQA completed tables, model diagrams and notated answers accompany their m
     ['aqachem', '7405_2023_JUNE_02_Q04_2', 18, .54, .749],
   ]) assert.ok(covers(part(bank, 'AQA_' + key).scheme_regions, page, top, bottom), key);
 });
+
+test('Pearson written schemes retain diagrams, marking bands and page turns with the right task', () => {
+  const s = (bank, key) => part(bank, 'EDX_' + key).scheme_regions;
+  const econ = s('edxalecona', '9EC0_2024_JUNE_03_Q01B');
+  assert.deepEqual(econ.map(r => r.page), [5, 7]); // p6 has a blank ruled table
+  assert.ok(covers(econ, 5, .505, .925) && covers(econ, 7, .067, .565));
+  assert.ok(econ.at(-1).bbox[3] < .588);
+  assert.ok(covers(s('edxalecona', '9EC0_2021_OCTOBER_01_Q07'), 24, .089, .635));
+  assert.ok(covers(s('edxalecona', '9EC0_2025_JUNE_02_Q08'), 27, .942, .979));
+  assert.ok(covers(s('edxalbus', '9BS0_2020_OCTOBER_03_Q01A'), 5, .092, .447));
+  assert.ok(covers(s('edxalbus', '9BS0_2024_JUNE_02_Q02E'), 17, .117, .138));
+  const b = key => s('edxaleconb', '9EB0_2023_JUNE_01_' + key);
+  assert.ok(covers(b('Q01E'), 9, .148, .646));
+  assert.deepEqual(b('Q01F').map(r => r.page), [10, 11]);
+  assert.ok(covers(b('Q01G'), 12, .07, .14));
+  assert.deepEqual(b('Q03').map(r => r.page), [18, 19, 20]);
+});
