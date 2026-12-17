@@ -118,7 +118,7 @@ export default {
   "AQA_8382_2025_JUNE_2H_Q15_P44": {
     "assets": {
       "Q15_P44.webp": "bf878414d254fe0d05b4fe53246b1ce9f89617eeb76b93a8619a3c02e32fee70",
-      "Q15_P44_official_scheme.webp": "eda60eb750e83ee986b0e0bcb8621e7f93276bde8de4f8cde8d8ffc639548aa3"
+      "Q15_P44_official_scheme.webp": "2a01fe9c1a98362902fb94443b96f998fa823c027faef50345668961ad37438e"
     },
     "introPaths": [],
     "marks": 4,

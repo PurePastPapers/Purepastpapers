@@ -301,6 +301,10 @@ def apply(paper, questions, assets, sources, render):
                 context.pop('official_resources', None)
         intro(by_label['14(d)'], 'given_london.webp', '2012 qualifying round · Data booklet page 5',
               booklet, region(5, 69, 772, 104, 463))
+    # Part labels can be centred halfway down multi-row methods. Use the
+    # printed table boundaries, including guidance after the last award.
+    from tools.boards.common import table_rows
+    table_rows.apply('8382', pid, questions, assets, qp, ms)
 
 
 def replay(sources, write=False, available_only=False):

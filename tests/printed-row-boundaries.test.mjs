@@ -1077,3 +1077,47 @@ test('OCR appendices and MEI marking instructions follow their printed question 
     assert.ok(scheme.some(z => z.page === 16 && z.bbox[1] > .34));
   }
 });
+
+test('Statistics specimens show the matching letter and the full method', () => {
+  const f = paper('aqagcsestats', 'AQA_8382_SAMPLE_1F').filter(q => q.part_label?.startsWith('7('));
+  assert.equal(f.length, 6);
+  let end = 0;
+  for (const q of f) {
+    assert.equal(q.scheme_scope, 'part');
+    assert.equal(q.scheme_question_number, q.part_label);
+    const z = q.provenance.scheme_regions;
+    assert.deepEqual(z.map(r => r.page), [8]);
+    assert.ok(z[0].bbox[1] > end);
+    end = z[0].bbox[3];
+  }
+  assert.ok(end < .65);
+  const s = key => part('aqagcsestats', 'AQA_8382_' + key).scheme_regions;
+  assert.ok(covers(s('SAMPLE_1H_Q07_P13'), 7, .164, .34));
+  assert.ok(covers(s('2020_NOVEMBER_2H_Q09_P27'), 21, .11, .89));
+  assert.deepEqual(s('2020_NOVEMBER_2H_Q05_P08').map(z => z.page), [5]);
+  const second = s('2024_JUNE_1H_Q05_P12');
+  assert.deepEqual(second.map(z => z.page), [9]);
+  assert.ok(second[0].bbox[1] > .5);
+});
+
+test('The last mark, continuation guidance and next alternative method are separated', () => {
+  const stats = paper('aqagcsestats', 'AQA_8382_2025_JUNE_1H');
+  const s = label => stats.find(q => q.part_label === label).provenance.scheme_regions;
+  assert.deepEqual(s('8').map(r => r.page), [13]);
+  assert.ok(covers(s('9'), 14, .135, .8));
+  assert.ok(covers(s('9'), 15, .124, .36));
+  assert.ok(covers(s('18(c)'), 32, .14, .53));
+  assert.ok(covers(part('aqagcsestats', 'AQA_8382_2025_JUNE_2H_Q15_P44').scheme_regions, 30, .105, .85));
+  const q10 = part('aqagcsefmath', 'AQA_8365_SAMPLE_01_Q10_P12').scheme_regions;
+  assert.ok(covers(q10, 10, .097, .275));
+});
+
+test('Statistics diagrams and the final Further Maths award survive the page break', () => {
+  const stats = (pid, key) => part('aqagcsestats', 'AQA_8382_' + pid + '_Q' + key).scheme_regions;
+  assert.ok(covers(stats('2020_NOVEMBER_2H','12_P41'), 30, .108, .51));
+  assert.ok(covers(stats('2022_JUNE_1H','10_P20'), 16, .4, .65));
+  assert.ok(covers(stats('2023_JUNE_1H','18_P43'), 34, .7, .925));
+  assert.ok(covers(stats('SAMPLE_2H','13_P35'), 16, .15, .5));
+  assert.ok(covers(part('aqagcsefmath','AQA_8365_2023_JUNE_01_Q16_P20').scheme_regions, 22, .14, .565));
+  assert.ok(covers(part('aqagcsefmath','AQA_8365_2024_JUNE_01_Q09_P09').scheme_regions, 10, .55, .8));
+});
