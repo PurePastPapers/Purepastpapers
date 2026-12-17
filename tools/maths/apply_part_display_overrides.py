@@ -84,6 +84,8 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     continue
                 entry = entries[qid]
                 pv = question['provenance']
+                if 'marks' in entry and question['marks'] != entry['marks']:
+                    raise ValueError(f'Mark tariff changed for {qid}')
                 if pv['question_source_sha256'] != entry['source_sha256']:
                     raise ValueError(f'Source changed for {qid}')
                 short_id = qid.removeprefix(f'{paper}_')
@@ -127,10 +129,14 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     pv['prompt_context_review'] = entry['review']
                 if 'shared_stem_html' in entry:
                     context['shared_stem_html'] = entry['shared_stem_html']
+                if 'scheme_source_note' in entry:
+                    if pv['scheme_source_sha256'] != entry['scheme_source_sha256']:
+                        raise ValueError(f'Scheme source changed for {qid}')
+                    question['scheme_source_note'] = entry['scheme_source_note']
                 if 'full_scheme_regions' in entry:
                     if pv['scheme_source_sha256'] != entry['scheme_source_sha256']:
                         raise ValueError(f'Scheme source changed for {qid}')
-                    full = (question['content']['mark_scheme_image_url'] if question['scheme_scope'] == 'full_question'
+                    full = (question['content']['mark_scheme_image_url'] if question['scheme_scope'] in ('full_question', 'whole_question')
                             else context.get('full_scheme_image_url'))
                     if not full:
                         raise ValueError(f'Missing full scheme for {qid}')
@@ -138,6 +144,8 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     render(full.rsplit('/', 1)[-1], regions, scheme_renderer, scheme_offset)
                     for unit in pack['questions']:
                         if full == unit['content'].get('mark_scheme_image_url') or full == unit.get('context', {}).get('full_scheme_image_url'):
+                            if unit['provenance']['scheme_source_sha256'] != entry['scheme_source_sha256']:
+                                raise ValueError(f'Conflicting shared scheme for {qid}')
                             unit['provenance']['scheme_regions'] = regions
                             unit['provenance']['full_scheme_review'] = entry['review']
                 if 'scheme_regions' in entry:

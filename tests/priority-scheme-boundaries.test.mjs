@@ -28,6 +28,27 @@ function checkPaper(bank, paper, file, expectations) {
   }
 }
 
+test('Further Pure marks include the printed alternatives, worked plots and independent second problem', () => {
+  const paper = stem => load('packs/edxigfpm/EDX_4PM1_' + stem + '.json').questions;
+  const pages = (stem, suffix, full = false) => {
+    const p = paper(stem).find(q => q.question_id.endsWith('_' + suffix)).provenance;
+    return (full ? p.scheme_regions : p.part_scheme_regions || p.scheme_regions).map(r => r.page);
+  };
+  assert.deepEqual(pages('2023_JUNE_02', 'Q03_U01'), [10, 11, 12]);
+  assert.deepEqual(pages('2023_JUNE_02', 'Q04_U01', true), [13, 14]);
+  assert.deepEqual(pages('2025_JUNE_02', 'Q04_U01', true), [11]);
+  assert.ok(pages('2025_JUNE_02', 'Q09_U02').includes(23));
+  assert.ok(pages('2022_JANUARY_01R', 'Q09_U02').includes(21));
+  assert.ok(pages('2022_JUNE_01', 'Q06_U02').includes(19));
+  assert.ok(pages('2023_JANUARY_01', 'Q07_U02').includes(21));
+  const independent = paper('2025_NOVEMBER_02').filter(q => q.question_number === '6');
+  assert.deepEqual(independent.map(q => q.part_label), ['(i)(a)', '(i)(b)', '(ii)']);
+  assert.ok(!independent[2].context.stem_image_url);
+  assert.ok(independent[1].provenance.part_scheme_regions.at(-1).bbox[3] <= .454);
+  const graph = paper('2025_JUNE_02').find(q => q.question_id.endsWith('Q07_U03'));
+  assert.ok(graph.provenance.part_scheme_regions.some(r => r.page === 18 && r.bbox[3] > .55));
+});
+
 test('Physics 4(a)(i–ii) keep their own rows and exclude the following rubric', () => {
   checkPaper('gcsephys', 'EDX_1PH0_2023_JUNE_2F', 'scheme-display-overrides.json', [
     ['Q04_U01', 2, 'scheme_regions', [12]],
