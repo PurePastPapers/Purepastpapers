@@ -2299,10 +2299,12 @@
     display: inline;
   }
 }
-/* On wide timed scroll papers, move the clock into the unused outer gutter. */
+/* On wide timed scroll papers, move the clock into the unused outer gutter, big enough to
+   read at a glance while scrolling (owner report: the 70px, 14px-digit clock was too small).
+   The runner reserves the clock's width plus a gap so it never covers a question. */
 @media (min-width: 1200px) {
   .runner--scroll:has(.runner__bar .timer) {
-    padding-inline-end: 80px;
+    padding-inline-end: 156px;
   }
   .runner--scroll:has(.runner__bar .timer) .runner__top {
     position: static;
@@ -2312,40 +2314,56 @@
   }
   .runner--scroll:has(.runner__bar .timer) .runner__bar .timer {
     position: fixed;
-    top: 10px;
-    right: max(10px, calc((100vw - 1360px) / 2));
+    top: 12px;
+    right: max(12px, calc((100vw - 1360px) / 2));
     z-index: 40;
-    width: 70px;
+    width: 132px;
     flex-direction: column;
     align-items: center;
     margin: 0;
-    padding: 4px 4px;
-    gap: 2px;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+    padding: 10px 8px 8px;
+    gap: 6px;
+    box-shadow: 0 3px 12px rgb(0 0 0 / 18%);
   }
   .runner--scroll:has(.runner__bar .timer) .runner__bar .timer > svg:first-child {
     display: none;
   }
   .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__value {
-    font-size: 14px;
-    letter-spacing: -0.04em;
+    font-size: 26px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
   .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__left {
-    font-size: 10px;
+    font-size: 15px;
     line-height: 1;
   }
   .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__extra {
-    padding: 0 2px;
-    font-size: 9px;
-    line-height: 14px;
+    padding: 1px 6px;
+    font-size: 13px;
+    line-height: 18px;
   }
   .runner--scroll:has(.runner__bar .timer) .runner__bar .timer [data-pause] {
-    width: 32px;
-    min-width: 32px;
-    height: 32px;
-    min-height: 32px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
     padding: 0;
+  }
+}
+/* Very wide screens have a real gutter: use a larger clock there. */
+@media (min-width: 1700px) {
+  .runner--scroll:has(.runner__bar .timer) {
+    padding-inline-end: 196px;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer {
+    width: 168px;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__value {
+    font-size: 34px;
+  }
+  .runner--scroll:has(.runner__bar .timer) .runner__bar .timer__left {
+    font-size: 17px;
   }
 }
 
