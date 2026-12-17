@@ -573,3 +573,16 @@ test('Turning points follow the completed square, while interpreting a gradient 
   assert.equal(gcsePart('2019_JUNE_2H','Q14_U02').depends_on_question_ids?.length ?? 0,0);
   assert.equal(gcsePart('2023_NOVEMBER_3H','Q17_U03').depends_on_question_ids?.length ?? 0,0);
 });
+
+test('Superscripts, a translation vector and fractions survive tight GCSE Maths boundaries', () => {
+  const power = gcsePart('2022_JUNE_3H','Q09_U01');
+  assert.ok(power.provenance.source_regions[0].bbox[1] < .078);
+  const mapping = gcsePart('2020_NOVEMBER_3H','Q11_U01');
+  assert.ok(mapping.provenance.context_regions.some(r => r.page === 12 && r.bbox[3] > .658));
+  const [a,b] = [1,2].map(i => gcsePart('2024_NOVEMBER_1H','Q10_U0' + i));
+  assert.ok(a.provenance.source_regions[0].bbox[1] < .453);
+  assert.ok(a.provenance.source_regions.some(r => r.bbox[0] > .60 && r.bbox[3] > .631));
+  assert.ok(b.provenance.source_regions.some(r => r.bbox[1] < .624 && r.bbox[2] < .82 && r.bbox[3] > .67));
+  const second = gcsePart('2024_NOVEMBER_3F','Q06_U02');
+  assert.ok(second.provenance.source_regions.at(-1).bbox[3] < .333);
+});

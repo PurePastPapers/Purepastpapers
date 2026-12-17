@@ -2048,7 +2048,7 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.656787,
+              0.659496,
               0.958003,
               0.764046235
             ]
@@ -2067,12 +2067,23 @@
           "G8"
         ],
         "prerequisite_statements": [],
-        "context_basis": "independent",
+        "context_basis": "reviewed_unscored_context",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.053,
+              0.958003,
+              0.659496
+            ]
+          }
+        ],
+        "context_reasons": [
+          "reviewed unscored printed context"
+        ],
         "part_scheme_regions": [
           {
             "page": 11,
@@ -2085,7 +2096,6 @@
           }
         ],
         "part_scheme_check": "verified",
-        "context_recut_from_full": "2026-11-19",
         "source_region_page_pixels": [
           [
             953,
@@ -2093,7 +2103,8 @@
           ]
         ],
         "display_review_assets": {
-          "Q11_U01.webp": "4d2a91c686658a965639b3c294060317a483d3de6d1f13a6e77217ecc11782eb"
+          "Q11_U01.webp": "44709770b6e650460fdbe292ed8a948d7b63ca8109d050d8657a4336fd8ed633",
+          "Q11_U01_context.webp": "c7ef785aae4182b2afbc9691b96aeaa6e7f4067a5b3abf984e8403cbe6cae81d"
         }
       },
       "part_label": "(a)"
@@ -2187,24 +2198,31 @@
           "G8"
         ],
         "prerequisite_statements": [],
-        "context_basis": "shared_stem",
+        "context_basis": "reviewed_unscored_context",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_bridge_text": "Under the transformation that maps triangle onto triangle R, the point A is invariant. P",
         "context_regions": [
           {
             "page": 12,
             "bbox": [
               0.041997,
-              0.7691165553080921,
+              0.053,
               0.958003,
-              0.7943578322197475
+              0.659496
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.768,
+              0.958003,
+              0.794
             ]
           }
         ],
-        "context_includes_stem_image": "Q11_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "reviewed unscored printed context"
         ],
         "part_scheme_regions": [
           {
@@ -2218,22 +2236,9 @@
           }
         ],
         "part_scheme_check": "verified",
-        "context_recut_from_full": "2026-11-19",
-        "context_regions_refined": [
-          {
-            "page": 12,
-            "bbox": [
-              0.041997,
-              0.768846,
-              0.958003,
-              0.794089
-            ]
-          }
-        ],
-        "context_siblings_removed": "2026-11-20",
-        "context_stem_from_parts": [
-          "EDX_1MA1_2020_NOVEMBER_3H_Q11_U01"
-        ]
+        "display_review_assets": {
+          "Q11_U02_context.webp": "0779728aa08c4b4fe2bd3c1cfd3bfdb34fb6d68c5b711e2a61f4f99de642edb5"
+        }
       },
       "part_label": "(b)"
     },

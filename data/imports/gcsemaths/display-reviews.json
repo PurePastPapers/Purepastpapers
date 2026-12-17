@@ -1447,13 +1447,13 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.656787,
+              0.659496,
               0.958003,
               0.764046235
             ]
           }
         ],
-        "evidence": "Pearson question paper p12: end after own tariff; the following lead-in is supplied in the next part’s context."
+        "evidence": "Begin the single transformation task immediately below the translation vector."
       },
       "Q16_U02.webp": {
         "scope": "question",
@@ -1499,6 +1499,45 @@
           }
         ],
         "evidence": "Include the printed data or condition introduced after the preceding part on page 24."
+      },
+      "Q11_U01_context.webp": {
+        "scope": "context",
+        "regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.053,
+              0.958003,
+              0.659496
+            ]
+          }
+        ],
+        "evidence": "Include the triangle, rotation and complete translation vector."
+      },
+      "Q11_U02_context.webp": {
+        "scope": "context",
+        "regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.053,
+              0.958003,
+              0.659496
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.768,
+              0.958003,
+              0.794
+            ]
+          }
+        ],
+        "evidence": "Include both transformations and the condition on point A, without the answer space for (a)."
       }
     },
     "question_source_sha256": "e3a0f24b0f23abf4ba7815243a7943243e5cf894d5483a687fb54c714ac46379",
@@ -2872,13 +2911,13 @@
             "page": 10,
             "bbox": [
               0.041997,
-              0.087551,
+              0.069733,
               0.958003,
               0.488131291
             ]
           }
         ],
-        "evidence": "Pearson question paper p10: end after own tariff; the following lead-in is supplied in the next part’s context."
+        "evidence": "Include the entire numerator and power of 10, above the line containing the task."
       },
       "Q17_U01.webp": {
         "scope": "question",
@@ -6010,6 +6049,54 @@
           }
         ],
         "evidence": "Pearson question paper p19: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q10_U01.webp": {
+        "scope": "question",
+        "regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.447329,
+              0.958003,
+              0.586
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.687,
+              0.586,
+              0.958003,
+              0.637982
+            ]
+          }
+        ],
+        "evidence": "Fractional powers in (a) rise above the text line. Isolate the answer line and two marks on the right, level with the exponent of (b)."
+      },
+      "Q10_U02.webp": {
+        "scope": "question",
+        "regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.614243,
+              0.686,
+              0.689911
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.689911,
+              0.958003,
+              0.918222
+            ]
+          }
+        ],
+        "evidence": "Retain the whole fractional exponent without the preceding award printed on the far right."
       }
     }
   },
@@ -6426,6 +6513,36 @@
           }
         ],
         "evidence": "Pearson question paper p12: end after own tariff; the following lead-in is supplied in the next part’s context."
+      },
+      "Q06_U02.webp": {
+        "scope": "question",
+        "regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.041997,
+              0.197559,
+              0.958003,
+              0.324184
+            ]
+          }
+        ],
+        "evidence": "Keep the numerator of the next equation with (c)."
+      },
+      "Q06_U03.webp": {
+        "scope": "question",
+        "regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.041997,
+              0.324184,
+              0.958003,
+              0.503488
+            ]
+          }
+        ],
+        "evidence": "Start above the numerator of the fraction in (c)."
       }
     },
     "question_source_sha256": "8b999b656f7dd1f5e0113e009380f7a678b80a7a20664a9ff7eaf5c94247cb8a"
