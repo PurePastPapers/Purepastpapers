@@ -5,7 +5,7 @@ the part tariff must match. Areas are page numbers and the original builder's
 coordinates (normalised unless the paper specifies PDF points).
 A new edition always needs a separate review.
 """
-from base64 import b64encode
+from base64 import b64decode, b64encode
 from contextlib import nullcontext
 from copy import deepcopy
 from hashlib import sha256
@@ -30,6 +30,7 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
         return
     by_id = {q['question_id']: q for q in questions}
     prefix = 'assets/' + paper['bank'] + '/' + pid + '/'
+    published = None
     if paper.get('missing_audio'):
         for q in questions:
             if source_hashes(q) != (paper['qp'], paper['ms']):
@@ -77,7 +78,7 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             pv['insert_regions' if insert else 'context_regions'] = deepcopy(areas)
         # A fragment attached to the wrong part can also appear in the
         # search snippet, or turn an opening "A" into a choice-only editor.
-        for key_name in ('preview_text', 'multiple_choice', 'part_label', 'scheme_source_note',
+        for key_name in ('preview_text', 'multiple_choice', 'part_label', 'scheme_source_note', 'scheme_scope',
                          'scheme_question_number', 'depends_on_question_ids', 'primary_spec_points'):
             if key_name in spec:
                 q[key_name] = deepcopy(spec[key_name])
@@ -128,7 +129,23 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
             if role == 's' and pid.startswith('EDX_1') and '#page=' in pv.get('scheme_source_url', ''):
                 pdf = pv['scheme_source_url'].split('#')[0]
                 pv['scheme_source_url'] = pdf + '#page=' + str(areas[0]['page'])
-            assets[url[len(prefix):]] = render(source, normalised)
+            name = url[len(prefix):]
+            # A later extraction may lose a previously reviewed boundary. Restore
+            # that region without changing a signed test just because the PDF
+            # renderer changed. Never reuse bytes from another crop or edition.
+            digest = spec.get('published', {}).get(role)
+            if digest:
+                if published is None:
+                    path = ROOT / 'data' / (paper['bank'] + '-assets') / (pid + '.json')
+                    published = json.loads(path.read_bytes())['assets'] if path.is_file() else {}
+                entry = published.get(name)
+                if entry and entry['sha256'] == digest:
+                    raw = b64decode(entry['base64'], validate=True)
+                    if sha256(raw).hexdigest() != digest:
+                        raise ValueError(f'{uid}: damaged published {role} image')
+                    assets[name] = raw
+                    continue
+            assets[name] = render(source, normalised)
 
 
 def replay(review, sources, render, write=False, *, amend=None, indent=2):

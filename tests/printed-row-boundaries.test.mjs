@@ -13,6 +13,72 @@ function part(bank, id) {
   return paper(bank, id.slice(0, id.lastIndexOf('_Q'))).find(q => q.question_id === id).provenance;
 }
 
+test('the AQA written import retains reviewed individual rows, links and signed crop bytes', () => {
+  const register = read('tools/boards/common/table-aqa-writing.json');
+  for (const [pid, {bank, units}] of Object.entries(register)) {
+    const questions = new Map(paper(bank, pid).map(q => [q.question_id, q]));
+    const {assets} = read('data/' + bank + '-assets/' + pid + '.json');
+    for (const [name, row] of Object.entries(units)) {
+      const q = questions.get(pid + '_' + name);
+      assert.equal(q.marks, row.marks, q.question_id);
+      for (const key of ['scheme_scope', 'depends_on_question_ids']) {
+        if (row[key]) assert.deepEqual(q[key], row[key]);
+      }
+      for (const [key, source, field] of [
+        ['q', 'question_regions', 'question_image_url'], ['s', 'scheme_regions', 'mark_scheme_image_url'],
+      ]) {
+        if (!row[key]) continue;
+        assert.deepEqual(q.provenance[source], row[key], q.question_id);
+        if (row.published?.[key]) {
+          const asset = assets[q.content[field].split('/').at(-1)];
+          assert.equal(asset.sha256, row.published[key], q.question_id);
+        }
+      }
+    }
+  }
+});
+
+test('GCSE Dance keeps the four tick boxes with the item they answer', () => {
+  for (const [name, label, last] of [
+    ['2020_NOVEMBER', '7', .34], ['2021_NOVEMBER', '8', .34], ['2022_JUNE', '9.1', .34],
+    ['2023_JUNE', '7', .34], ['2024_JUNE', '6', .35], ['2025_JUNE', '8', .35], ['SAMPLE', '12', .27],
+  ]) {
+    const tasks = paper('aqagcsedance', 'AQA_8236_' + name + '_W');
+    const index = tasks.findIndex(q => q.part_label === label);
+    const question = tasks[index].provenance.question_regions[0];
+    assert.ok(question.bbox[3] >= last, name);
+    assert.ok(tasks[index + 1].provenance.question_regions[0].bbox[1] >= question.bbox[3], name);
+  }
+});
+
+test('Dance uses the section stimulus separately from a student’s own choreographic choices', () => {
+  const tasks = paper('aqagcsedance', 'AQA_8236_2024_JUNE_W');
+  const q = name => tasks.find(a => a.part_label === name);
+  for (const name of ['1', '2.1', '2.2', '3.1', '3.2', '4', '5.1', '5.2']) {
+    assert.match(q(name).context.figures[0].label, /choreography stimulus/);
+  }
+  assert.ok(!q('6').context.figures);
+  assert.ok(!q('2.1').depends_on_question_ids);
+  assert.deepEqual(q('2.2').depends_on_question_ids, [q('2.1').question_id]);
+  assert.deepEqual(q('3.2').depends_on_question_ids, [q('1').question_id, q('3.1').question_id]);
+  assert.deepEqual(q('5.2').depends_on_question_ids, [q('1').question_id]);
+  const withdrawn = paper('aqagcsedance', 'AQA_8236_2023_JUNE_W')[0];
+  assert.ok(withdrawn.context.required_stimulus_unavailable);
+  assert.equal(withdrawn.include_in_custom_pool, false);
+});
+
+test('Economics and Dance answers use separate rows and keep the right continuation', () => {
+  for (const [bank, id, first, second, pages] of [
+    ['aqagcseecon', 'AQA_8136_2023_JUNE_01', '11', '12', [[4], [5]]],
+    ['aqagcsedance', 'AQA_8236_2025_JUNE_W', '12.1', '12.2', [[10], [10, 11]]],
+  ]) {
+    const tasks = paper(bank, id);
+    const parts = [first, second].map(label => tasks.find(q => q.part_label === label));
+    assert.deepEqual(parts.map(q => q.provenance.scheme_regions.map(r => r.page)), pages);
+    assert.ok(parts.every(q => q.scheme_scope === 'part'));
+  }
+});
+
 test('AQA Economics and Drama keep the shared source on independently selectable questions', () => {
   const reviews = read('tools/boards/common/table-aqa-figures.json');
   let economics = 0, drama = 0;

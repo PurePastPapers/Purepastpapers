@@ -92,7 +92,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q01_P01_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -102,7 +111,7 @@
             "page": 2,
             "bbox": [
               0.0252,
-              0.13717,
+              0.264772,
               0.9748,
               0.30942
             ]
@@ -121,7 +130,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
       "section": "Section A"
     },
@@ -161,7 +181,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q02_P02_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -190,9 +219,23 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_confidence": 0.6,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "depends_on_question_ids": [
+        "AQA_8236_SAMPLE_W_Q01_P01"
+      ]
     },
     {
       "question_id": "AQA_8236_SAMPLE_W_Q03_P03",
@@ -230,7 +273,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q03_P03_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -259,7 +311,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
       "section": "Section A"
     },
@@ -299,7 +362,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q04_P04_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -328,9 +400,23 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "depends_on_question_ids": [
+        "AQA_8236_SAMPLE_W_Q03_P03"
+      ]
     },
     {
       "question_id": "AQA_8236_SAMPLE_W_Q05_P05",
@@ -368,7 +454,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q05_P05_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -397,7 +492,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
       "section": "Section A"
     },
@@ -437,7 +543,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q05_P06_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -466,9 +581,24 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "depends_on_question_ids": [
+        "AQA_8236_SAMPLE_W_Q01_P01",
+        "AQA_8236_SAMPLE_W_Q05_P05"
+      ]
     },
     {
       "question_id": "AQA_8236_SAMPLE_W_Q06_P07",
@@ -506,7 +636,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q06_P07_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -535,7 +674,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
       "section": "Section A"
     },
@@ -575,7 +725,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q06_P08_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -604,9 +763,24 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "depends_on_question_ids": [
+        "AQA_8236_SAMPLE_W_Q01_P01",
+        "AQA_8236_SAMPLE_W_Q06_P07"
+      ]
     },
     {
       "question_id": "AQA_8236_SAMPLE_W_Q07_P09",
@@ -644,7 +818,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q07_P09_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -673,7 +856,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_confidence": 0.6,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
       "section": "Section A"
     },
@@ -713,7 +907,16 @@
         "mark_scheme_image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Q07_P10_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "figures": [
+          {
+            "label": "Section A choreography stimulus",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsedance/AQA_8236_SAMPLE_W/Booklet_2.webp",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/1cf320ee2c9541c9bc6060366d3d650db0e41461.pdf#page=2"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "306204fe67f66801a2e546e9b99c8a96778205aa5132706282a6f6b0e7494bd3",
@@ -742,9 +945,24 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "paper section topic",
-        "tag_confidence": 0.6
+        "tag_confidence": 0.6,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.033,
+              0.16191,
+              0.964,
+              0.261772
+            ]
+          }
+        ]
       },
-      "section": "Section A"
+      "section": "Section A",
+      "depends_on_question_ids": [
+        "AQA_8236_SAMPLE_W_Q01_P01",
+        "AQA_8236_SAMPLE_W_Q07_P09"
+      ]
     },
     {
       "question_id": "AQA_8236_SAMPLE_W_Q08_P11",
@@ -1070,7 +1288,7 @@
               0.0252,
               0.07767,
               0.9748,
-              0.1295334
+              0.287
             ]
           }
         ],
@@ -1137,7 +1355,7 @@
             "page": 6,
             "bbox": [
               0.0252,
-              0.15618,
+              0.307,
               0.9748,
               0.3522
             ]
@@ -1539,7 +1757,10 @@
         "tag_basis": "paper section topic",
         "tag_confidence": 0.6
       },
-      "section": "Section C"
+      "section": "Section C",
+      "depends_on_question_ids": [
+        "AQA_8236_SAMPLE_W_Q17_P20"
+      ]
     },
     {
       "question_id": "AQA_8236_SAMPLE_W_Q19_P22",
