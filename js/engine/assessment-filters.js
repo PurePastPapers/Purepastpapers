@@ -4,6 +4,7 @@ import { naturalCompare } from '../core/utils.js';
 import { qualificationCode } from './paper-identity.js';
 import { questionOptions } from './set-texts.js';
 import { questionResourceUrl } from './question-resources.js';
+import { printedChoice } from './printed-choices.js';
 
 const distinct = list => [...new Set(list.filter(Boolean))];
 const languageTasks = new Set(['1EN0', 'C700QS', 'J351', '9EN0', 'H470', 'J282', '9FR0', '9GN0']);
@@ -172,7 +173,7 @@ function assessmentRow(q, p, details, index, subject, code, resits) {
   if (resits) row.eligibility = [q.resit_only ? 'resit' : 'ordinary'];
   if (languageTasks.has(code)) row.task = leaves;
   if (q.assessment_section) row.task = [q.assessment_section];
-  if (q.multiple_choice === true || q.question_type === 'multiple_choice') row.format.push('choice');
+  if (q.multiple_choice === true || q.question_type === 'multiple_choice' || printedChoice(q)) row.format.push('choice');
   if (q.extended_response === true || q.question_type === 'extended_response') row.format.push('extended');
   if (lineage.some(a => a.some(n => practical.test(n.title)))) row.format.push('practical');
   if (q.context?.official_resources?.some(playback)) row.format.push('audio');

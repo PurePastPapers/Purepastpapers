@@ -136,3 +136,30 @@ test('History task types follow the separate exam structures', () => {
   const ig = fixture('4HI1');
   ig.check({study:{task:'Author’s impression'}}, q => /^what impression/i.test(q.preview_text));
 });
+
+test('printed choice sections can be found even when answers can be handwritten', () => {
+  for (const [code,paper,expected] of [
+    ['7408','AQA_7408_2017_JUNE_01',Array.from({length:25},(_,i)=>i+8)],
+    ['J250','OCR_J250_2018_JUNE_01',Array.from({length:10},(_,i)=>i+1)],
+  ]) {
+    const {qs,study,papers,specIndex} = fixture(code);
+    const candidates = qs.filter(q => q.paper_id === paper);
+    const {matches} = filterQuestions(candidates, {learnedOnly:false,study:{format:'choice'}}, {specIndex,papersById:papers,study});
+    assert.deepEqual(matches.map(q => Number(q.question_number)),expected);
+    assert.ok(matches.every(q => q.marks === 1));
+  }
+});
+
+test('printed choices can sit beside one-mark written responses in the same question', () => {
+  for (const [code,paper,suffixes] of [
+    ['8464','AQA_8464_2025_JUNE_B1F',['Q01_2','Q01_3','Q01_4','Q01_6','Q01_7']],
+    ['1SC0','EDX_1SC0_2020_NOVEMBER_1BF',['Q01_U02','Q01_U03','Q01_U01']],
+  ]) {
+    const {qs,study,papers,specIndex} = fixture(code);
+    const list = suffixes.map(k => qs.find(q => q.question_id === paper + '_' + k));
+    assert.ok(list.every(q => q?.marks === 1));
+    const {matches} = filterQuestions(list, {learnedOnly:false,study:{format:'choice'}}, {specIndex,papersById:papers,study});
+    const ids = rows => rows.map(q => q.question_id).sort();
+    assert.deepEqual(ids(matches),ids(list.slice(2)));
+  }
+});
