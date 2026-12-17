@@ -1282,3 +1282,21 @@ test('Product Design standalone tasks keep printed data and drawing fields witho
   const cumulative = get('2021_NOVEMBER_01', '15');
   assert.ok(covers(cumulative.provenance.source_regions, 19, .16, .85));
 });
+
+test('Synergy answer labels, equations and steps belong to the correct part', () => {
+  const v = suffix => part('aqasynergy', 'AQA_8465_' + suffix);
+  const equation = v('2022_JUNE_3H_Q06_5');
+  assert.ok(covers(equation.source_regions, 21, .515, .54));
+  for (const id of ['1', '2', '3']) {
+    const follow = v('2022_JUNE_3H_Q07_' + id);
+    assert.ok(follow.context_regions.some(a => a.page === 22));
+    assert.ok(follow.context_regions.every(a => a.page !== 21));
+  }
+  assert.ok(covers(v('2023_JUNE_2F_Q06_4').source_regions, 34, .215, .418));
+  assert.ok(v('2023_JUNE_2F_Q06_5').context_regions.every(a => a.page !== 34));
+  assert.ok(covers(v('2024_JUNE_4H_Q09_1').source_regions, 33, .7, .82));
+  assert.ok(covers(v('2022_JUNE_2F_Q04_7').source_regions, 22, .882, .895));
+  const lake = v('2021_NOVEMBER_1F_Q09_4').context_regions.find(a => a.page === 40);
+  assert.ok(lake.bbox[1] > .3 && lake.bbox[1] < .37 && lake.bbox[3] > .79);
+  assert.ok(!v('2021_NOVEMBER_1F_Q03_2').context_regions.some(a => a.page === 11 && a.bbox[1] > .5));
+});
