@@ -330,7 +330,7 @@ def build_paper(sid, cfg, row, cache, write):
         sys.path.insert(0, str(REPO))
     from tools.boards.common import printed_context
     printed_context.apply(pid, questions)
-    if code in ('1PS0', '1CS0', '1CP2', '1DT0'):
+    if code in ('1PS0', '1CS0', '1CP2', '1DT0', '1DR0'):
         from tools.boards.common import table_rows
         table_rows.apply(code.lower(), pid, questions, assets, qp, ms, paper=pk)
     if code in ('1RA0', '1RB0'):

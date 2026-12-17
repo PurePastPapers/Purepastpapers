@@ -38,7 +38,9 @@ def apply(review, pid, questions, assets, qp, ms, render):
         if q['marks'] != spec['marks']:
             raise ValueError(f'{uid}: tariff changed')
         if spec.get('booklet'):
-            booklet = paper['booklet']
+            # In Drama each play has a separate extract within the same PDF.
+            tag = spec['booklet']
+            booklet = paper['booklet'] if tag is True else paper['booklets'][tag]
             areas = booklet['areas']
             figures = []
             pdf = pv['question_source_url'].split('#')[0]

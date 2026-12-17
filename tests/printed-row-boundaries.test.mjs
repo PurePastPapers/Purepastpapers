@@ -40,6 +40,44 @@ test('Psychology marking stops before the next answer in each sitting', () => {
 });
 
 const files = readdirSync(new URL('../tools/boards/common/', import.meta.url));
+test('Each Drama question carries the extract for its play and its own complete marking notes', () => {
+  const reviews = read('tools/boards/common/table-1dr0.json');
+  let pages = 0, tasks = 0;
+  for (const [pid, review] of Object.entries(reviews)) {
+    const current = paper(review.bank, pid);
+    const owners = new Map();
+    for (const q of current) {
+      const n = q.question_number;
+      if (n === '7') {
+        assert.ok(!q.context.figures?.length);
+        continue;
+      }
+      const figures = q.context.figures;
+      const areas = review.booklets[n].areas;
+      assert.deepEqual(q.provenance.context_regions, areas, q.question_id);
+      assert.equal(figures.length, areas.length);
+      for (const [j, fig] of figures.entries()) {
+        const page = areas[j].page;
+        assert.ok(fig.official_url.endsWith('#page=' + page));
+        assert.ok(fig.image_url.endsWith('/Booklet_' + page + '.webp'));
+        assert.equal(owners.get(page) || n, n);
+        owners.set(page, n);
+      }
+      assert.ok(!q.provenance.source_regions.some(r => r.bbox[1] > .915));
+      tasks++;
+    }
+    pages += owners.size;
+  }
+  assert.deepEqual([pages, tasks], [157, 240]);
+  const tasks3b = paper('edxgcsedrama', 'EDX_1DR0_2024_JUNE_3B');
+  assert.deepEqual(tasks3b[0].provenance.context_regions.map(r => r.page), [5, 6, 7, 8, 9]);
+  const rows = paper('edxgcsedrama', 'EDX_1DR0_2022_JUNE_3A');
+  assert.ok(rows[0].provenance.scheme_regions.at(-1).bbox[3] < .436);
+  assert.ok(rows[1].provenance.scheme_regions[0].bbox[1] < .436);
+  const continuation = part('edxgcsedrama', 'EDX_1DR0_2025_JUNE_3B_Q07_P31').scheme_regions;
+  assert.ok(covers(continuation, 47, .076, .092));
+});
+
 test('DT material tables retain all four products, their marking rows and historical attempts', () => {
   const reviews = read('tools/boards/common/table-1dt0.json');
   assert.equal(Object.keys(reviews).length, 34);
