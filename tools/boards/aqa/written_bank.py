@@ -607,7 +607,8 @@ def build_paper(paper, sources, spec_points, subject, write):
         statistics_review.apply(pk, questions, assets, sources, render)
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
-    from tools.boards.common import stimulus_review
+    from tools.boards.common import printed_context, stimulus_review
+    printed_context.apply(pid, questions)
     stimulus_review.apply(pk, questions)
     return {'paper': pk, 'questions': questions, 'assets': assets, 'slug': slug}, 'ok'
 

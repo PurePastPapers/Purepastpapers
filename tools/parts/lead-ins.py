@@ -19,6 +19,7 @@ import hashlib
 import io
 import json
 import pathlib
+import sys
 from functools import lru_cache
 
 from PIL import Image
@@ -266,6 +267,11 @@ def main(slugs, paper_ids=()):
                 question['context']['lead_in_image_url'] = f'assets/{parts[1]}/{parts[2]}/{name}'
                 changed = True
                 made += 1
+            if slug == 'fmaths':
+                if str(ROOT) not in sys.path:
+                    sys.path.insert(0, str(ROOT))
+                from tools.boards.common import printed_context
+                changed = printed_context.apply(pack_path.stem, pack['questions']) or changed
             if changed:
                 pack_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + '\n')
                 for cat_path, catalogue in catalogues.items():

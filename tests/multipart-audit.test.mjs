@@ -198,3 +198,40 @@ test('frozen multipart test records keep marking against the same verified schem
     assert.equal(resolveTestSnapshot(original, bundle).has(id), false, id);
   }
 });
+
+for (const [slug, paper, path, marks] of [
+  ['aqamaths','AQA_7357_2019_JUNE_02',['Q08_U01','Q08_U02','Q08_U03','Q08_U04'],[2,4,3,2]],
+  ['edxstats','EDX_1ST0_2020_NOVEMBER_2F',['Q09_P29','Q09_P30'],[2,2]],
+  ['aqagcsedt','AQA_8552_2020_NOVEMBER_W',['Q22_P28','Q22_P29'],[1,3]],
+]) {
+  test(paper + ' requires the earlier values in print order with their own mark limits', () => {
+    const {questionsById} = bank(slug, paper);
+    const ids = path.map(k => paper + '_' + k);
+    const part = questionsById.get(ids.at(-1));
+    assert.deepEqual(part.depends_on_question_ids, [ids.at(-2)]);
+    assert.deepEqual(expandLinkedIds([part.question_id], questionsById), ids);
+    assert.deepEqual(ids.map(id => questionsById.get(id).marks), marks);
+    assert.equal(runnerItems(ids.map(id => questionsById.get(id))).length, 1);
+  });
+}
+
+test('Further Statistics carries the residual plot through the calculation, removal and comparison', () => {
+  const pid = 'EDX_8FM0_2018_JUNE_24';
+  const {questionsById} = bank('fmaths', pid);
+  const [a,b,c,d,e,f] = Array.from({length:6}, (_,i) => questionsById.get(pid + '_Q01_U0' + (i+1)));
+  for (const q of [d,e,f]) {
+    assert.equal(q.context.figures[0].image_url,c.context.lead_in_image_url);
+    assert.equal(q.context.figures[0].label,'Figure 1 · Residual plot');
+  }
+  assert.equal(f.context.figures[1].image_url,e.context.lead_in_image_url);
+  assert.deepEqual(expandLinkedIds([d.question_id],questionsById),[b.question_id,d.question_id]);
+  for (const q of [a,c,e,f]) assert.ok(!q.depends_on_question_ids?.length);
+});
+
+test('A qualitative model comparison can use the printed premise independently', () => {
+  const pid = 'EDX_8FM0_2023_JUNE_25';
+  const {questionsById} = bank('fmaths', pid);
+  const b = questionsById.get(pid + '_Q03_U02');
+  assert.match(b.context.shared_stem_html, /projection speed/);
+  assert.deepEqual(expandLinkedIds([b.question_id],questionsById),[b.question_id]);
+});

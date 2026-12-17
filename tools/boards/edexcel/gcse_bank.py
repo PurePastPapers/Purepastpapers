@@ -326,6 +326,10 @@ def build_paper(sid, cfg, row, cache, write):
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions],
                'question_source_sha256': qhash, 'scheme_source_sha256': mhash})
     pk.pop('catalogue_verified', None)
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    from tools.boards.common import printed_context
+    printed_context.apply(pid, questions)
     paper.update(question_source_sha256=qhash, scheme_source_sha256=mhash)
     return paper, {'paper': pk, 'questions': questions, 'assets': assets}, 'ok' + (f' (whole questions {merged})' if merged else '')
 
