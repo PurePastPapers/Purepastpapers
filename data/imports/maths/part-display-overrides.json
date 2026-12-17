@@ -1311,7 +1311,7 @@
   },
   "EDX_8MA0_2024_JUNE_22_Q04_U03": {
     "source_sha256": "163a0e2731ff1b4c7b4de709ce483457af4e8fc2e9195ea2d877705158a06eba",
-    "review": "Answer from the detached-trailer model and the final prompt without the first three tasks. Include the complete (e) row on p10 from the printed rule.",
+    "review": "Answer from the detached-trailer model and the final prompt without the first three tasks. Include the complete (e) row on p10 from the printed rule. Exclude the separate publisher contact page after the final answer.",
     "context_regions": [
       {
         "page": 8,
@@ -1376,15 +1376,6 @@
           0.023755,
           0.958006,
           0.616902
-        ]
-      },
-      {
-        "page": 13,
-        "bbox": [
-          0.041994,
-          0.023755,
-          0.958006,
-          0.902795
         ]
       }
     ],
@@ -1485,7 +1476,7 @@
   },
   "EDX_9MA0_2020_OCTOBER_31_Q05_U04": {
     "source_sha256": "78466ab9ddfe054295c24ee94c91b34e88593a543cc48f905005d2e863378097",
-    "review": "The new conditional model uses the printed dentist distribution and the final lead-in.",
+    "review": "The new conditional model uses the printed dentist distribution and the final lead-in. Exclude the separate publisher contact page after the final answer.",
     "context_regions": [
       {
         "page": 16,
@@ -1505,7 +1496,29 @@
           0.6314325
         ]
       }
-    ]
+    ],
+    "scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.364044,
+          0.958006,
+          0.507431
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.041994,
+          0.817263,
+          0.958006,
+          0.946793
+        ]
+      }
+    ],
+    "scheme_source_sha256": "04869ada7a68697b0b17ffb30f21e35895ffccfe02100392455a5063423695e8",
+    "marks": 5
   },
   "EDX_9MA0_2022_JUNE_01_Q08_U03": {
     "source_sha256": "69315ff6a76b76d57d3d95948e7de371911b37006246b98d1f1cd9c43ec732b1",
@@ -2109,7 +2122,29 @@
         ]
       }
     ],
-    "review": "The full selected question and all three printed tariffs are on PDF page 14. The appended page 20 says only BLANK PAGE."
+    "review": "The full selected question and all three printed tariffs are on PDF page 14. The appended page 20 says only BLANK PAGE. Exclude the separate publisher contact page after the final answer.",
+    "full_scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.04199422159510851,
+          0.06755036107943743,
+          0.9580057784048915,
+          0.8474106803496769
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.7329223679209427
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2400176244ab15340f616119c3852d442fcc33586cda5061262c7df3ce8a9c0d",
+    "marks": 6
   },
   "EDX_9MA0_2024_JUNE_01_Q02_U02": {
     "source_sha256": "1a6174d2e49bd0d854fb92f88467b557247f2fb03146c04659c2793611c79c1d",
@@ -3960,7 +3995,19 @@
       }
     ],
     "marks": 5,
-    "review": "Keep the end of “Using the model” with its setup. Keep the full printed instruction with the model."
+    "review": "Keep the end of “Using the model” with its setup. Keep the full printed instruction with the model. Exclude the separate publisher contact page after the final answer.",
+    "full_scheme_regions": [
+      {
+        "page": 9,
+        "bbox": [
+          0.04199422159510851,
+          0.05138459711136446,
+          0.9580057784048915,
+          0.8892531356898518
+        ]
+      }
+    ],
+    "scheme_source_sha256": "9e57b5658e2f88cf0447215305159d02d3d2ca0f4a941c77783ff12658589d56"
   },
   "EDX_8MA0_2023_JUNE_22_Q04_U02": {
     "source_sha256": "92aec1ab841456e203c2309fe74c220ef26bb16afd54a5f513cca22253454c21",
@@ -4092,7 +4139,46 @@
       }
     ],
     "marks": 2,
-    "review": "Separate the printed expression from the adjacent part at the clear space above its numerator, limit or superscript."
+    "review": "Separate the printed expression from the adjacent part at the clear space above its numerator, limit or superscript. Exclude the separate publisher contact page after the final answer.",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.04199422159510851,
+          0.0674545800076016,
+          0.9580057784048915,
+          0.9290011402508552
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9144629418472064
+        ]
+      },
+      {
+        "page": 20,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8980474827761895
+        ]
+      },
+      {
+        "page": 21,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.4089636069935385
+        ]
+      }
+    ],
+    "scheme_source_sha256": "daf47dd8cd514fd2f711a4794d02e670e2abc1401236de4769fab1fe5cf9e867"
   },
   "EDX_9MA0_2019_JUNE_01_Q08_U01": {
     "source_sha256": "589ca5535b002c74f234d725d7047383a64d4751e94e423f24ba384cb98641dc",
@@ -4369,7 +4455,19 @@
       }
     ],
     "marks": 4,
-    "review": "Pearson prints the calculator restriction for both parts beneath (b)."
+    "review": "Pearson prints the calculator restriction for both parts beneath (b). Exclude the separate publisher contact page after the final answer.",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.04199422159510851,
+          0.08459440326871913,
+          0.9580057784048915,
+          0.8310195743063473
+        ]
+      }
+    ],
+    "scheme_source_sha256": "ad26b5efdd3d6349cf82ecfe22165c996837063b3993ff6656cb9364bd6c9ded"
   },
   "EDX_8MA0_2019_JUNE_21_Q01_U01": {
     "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
@@ -4780,7 +4878,18 @@
     ],
     "scheme_source_sha256": "c3f759845496e4e624bd3f7cf86299998e5968ee70d86e5a35db6740be63adb4",
     "marks": 5,
-    "review": "End the answer on p10 at the printed rule before (b)."
+    "review": "End the answer on p10 at the printed rule before (b). Exclude the separate publisher contact page after the final answer.",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.041994220889702664,
+          0.043747197907297704,
+          0.9580057791102974,
+          0.8910490886545473
+        ]
+      }
+    ]
   },
   "EDX_9MA0_2019_JUNE_31_Q01_U01": {
     "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
@@ -5018,7 +5127,18 @@
     ],
     "scheme_source_sha256": "02ea0bc9a947367f57d3953c354b370d1af015f519850f504f5dd417d745a3f3",
     "marks": 5,
-    "review": "End the answer on p10 at the printed rule before (b)."
+    "review": "End the answer on p10 at the printed rule before (b). Exclude the separate publisher contact page after the final answer.",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.04199422159510851,
+          0.060423793234511546,
+          0.9580057784048915,
+          0.9352633979475485
+        ]
+      }
+    ]
   },
   "EDX_9MA0_2019_JUNE_31_Q05_U02": {
     "source_sha256": "caf64ee2be9938a17025f984febdafad499b50b9aeaf413515d9eabfb1640f92",
@@ -5246,7 +5366,36 @@
     ],
     "scheme_source_sha256": "0c28beb01c73e3234ebb0b72fc498dc8bf7ba52a73d36aba8f6089da5dfbb1a2",
     "marks": 2,
-    "review": "The solution ends on p35. The following page opens with the next part."
+    "review": "The solution ends on p35. The following page opens with the next part. Exclude the separate publisher contact page after the final answer.",
+    "full_scheme_regions": [
+      {
+        "page": 35,
+        "bbox": [
+          0.04199422159510851,
+          0.047349676928924375,
+          0.9580057784048915,
+          0.9578429298294018
+        ]
+      },
+      {
+        "page": 36,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9400798175598631
+        ]
+      },
+      {
+        "page": 37,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9472275809364695
+        ]
+      }
+    ]
   },
   "EDX_9MA0_2025_JUNE_02_Q12_U02": {
     "source_sha256": "93930e659304a9b24051ec6a699f71b3df63c2fb4520f3899f555b3a80b89387",
@@ -5326,5 +5475,1235 @@
     "scheme_source_sha256": "50a880ece4ada1fd73010f55c94bdc34977161ae6306435bcb7ad5c9f38c5362",
     "marks": 4,
     "review": "Include the complete (c) row on p30 from the printed rule."
+  },
+  "EDX_9MA0_2018_JUNE_01_Q14_U01": {
+    "source_sha256": "ba372695f8ccd8239f9910602036ee8d368cbb66450e50a97834df8e8a1a7da5",
+    "full_scheme_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.04199422159510851,
+          0.053335993918662075,
+          0.9580057784048915,
+          0.9589656503463376
+        ]
+      },
+      {
+        "page": 27,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.950947314968047
+        ]
+      }
+    ],
+    "scheme_source_sha256": "51437fbea531d172d035f10c86ed75ce28251ee726d203393a7f85620bbb9b05",
+    "marks": 2,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2018_JUNE_01_Q14_U02": {
+    "source_sha256": "ba372695f8ccd8239f9910602036ee8d368cbb66450e50a97834df8e8a1a7da5",
+    "scheme_regions": [
+      {
+        "page": 26,
+        "bbox": [
+          0.041994,
+          0.056899,
+          0.958006,
+          0.081961
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.041994,
+          0.215085,
+          0.958006,
+          0.485306
+        ]
+      },
+      {
+        "page": 26,
+        "bbox": [
+          0.041994,
+          0.485306,
+          0.958006,
+          0.910044
+        ]
+      },
+      {
+        "page": 27,
+        "bbox": [
+          0.041994,
+          0.130612,
+          0.958006,
+          0.380647
+        ]
+      },
+      {
+        "page": 27,
+        "bbox": [
+          0.041994,
+          0.380647,
+          0.958006,
+          0.961231
+        ]
+      }
+    ],
+    "scheme_source_sha256": "51437fbea531d172d035f10c86ed75ce28251ee726d203393a7f85620bbb9b05",
+    "marks": 8,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2018_JUNE_02_Q14_U01": {
+    "source_sha256": "b249be75e497330f7a4c4bbc03dac0b2e479f70da981390a2345eb1f2551b071",
+    "full_scheme_regions": [
+      {
+        "page": 38,
+        "bbox": [
+          0.04199422159510851,
+          0.04352584568605088,
+          0.9580057784048915,
+          0.76345971113645
+        ]
+      },
+      {
+        "page": 39,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8097824021284682
+        ]
+      },
+      {
+        "page": 40,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.6619417521854807
+        ]
+      },
+      {
+        "page": 41,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.40702255721550745
+        ]
+      }
+    ],
+    "scheme_source_sha256": "5dfd0ab12ed7cc380566ea9cfc7a3ffaba654d62cca7499313653bd3dc3c151d",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2019_JUNE_02_Q14_U01": {
+    "source_sha256": "6e346964b34f429ea0a214a5fe473f12c6c62540a2e68db4723ac6f92777a3de",
+    "full_scheme_regions": [
+      {
+        "page": 38,
+        "bbox": [
+          0.04199422159510851,
+          0.07359996199163804,
+          0.9580057784048915,
+          0.8430309768148992
+        ]
+      },
+      {
+        "page": 39,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8436011022424933
+        ]
+      },
+      {
+        "page": 40,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.6578471113645002
+        ]
+      }
+    ],
+    "scheme_source_sha256": "53e7850a2d7df74e4861af008ac401448815f3326f3d9db7b934f8bc703b5ff6",
+    "marks": 15,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2020_OCTOBER_01_Q16_U01": {
+    "source_sha256": "c78b9b49c89b653e44307aceb010d1020f45ed304379b67179ebe7d1c2910e2d",
+    "full_scheme_regions": [
+      {
+        "page": 27,
+        "bbox": [
+          0,
+          0.053949448878753296,
+          1,
+          0.8669897377423033
+        ]
+      },
+      {
+        "page": 28,
+        "bbox": [
+          0,
+          0.023755226149752947,
+          1,
+          0.9150860889395667
+        ]
+      }
+    ],
+    "scheme_source_sha256": "7e16c08be251850157e442b31babcc7545bf4dc3d88c360b767869eb2eff2449",
+    "marks": 4,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2020_OCTOBER_31_Q05_U01": {
+    "source_sha256": "78466ab9ddfe054295c24ee94c91b34e88593a543cc48f905005d2e863378097",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.04199422159510851,
+          0.06216267578867352,
+          0.9580057784048915,
+          0.9467930444697833
+        ]
+      }
+    ],
+    "scheme_source_sha256": "04869ada7a68697b0b17ffb30f21e35895ffccfe02100392455a5063423695e8",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2020_OCTOBER_32_Q05_U01": {
+    "source_sha256": "8b7be39072db9329218b4b9dcde677474695740c46bbc38ecbdc56109eb47165",
+    "full_scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.04199422159510851,
+          0.0856091552641581,
+          0.9580057784048915,
+          0.9352480045610034
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.21339794754846067
+        ]
+      }
+    ],
+    "scheme_source_sha256": "661d74c8cd26fceb33df209d2a0ed1b2996e4f2b291211dca2749cd0fd2cced4",
+    "marks": 6,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2020_OCTOBER_32_Q05_U04": {
+    "source_sha256": "8b7be39072db9329218b4b9dcde677474695740c46bbc38ecbdc56109eb47165",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.089172,
+          0.958006,
+          0.117346
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.516491,
+          0.958006,
+          0.642845
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.169973,
+          0.958006,
+          0.213398
+        ]
+      }
+    ],
+    "scheme_source_sha256": "661d74c8cd26fceb33df209d2a0ed1b2996e4f2b291211dca2749cd0fd2cced4",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2022_JUNE_32_Q05_U01": {
+    "source_sha256": "76df109bf787c4dcb53745335d5149dd2403df3cdfd18f135f2e04f66b0c8deb",
+    "full_scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.04199422159510851,
+          0.03555905549220823,
+          0.9580057784048915,
+          0.9179931135974914
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8788198403648803
+        ]
+      }
+    ],
+    "scheme_source_sha256": "ecaf942cf0a02bc132ca54675ac7422fcfe4ae56a32ad078a86f8c33bf0706c1",
+    "marks": 6,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2022_JUNE_32_Q05_U04": {
+    "source_sha256": "76df109bf787c4dcb53745335d5149dd2403df3cdfd18f135f2e04f66b0c8deb",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.041994,
+          0.039122,
+          0.958006,
+          0.067246
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.24953,
+          0.958006,
+          0.427266
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.850014,
+          0.958006,
+          0.87882
+        ]
+      }
+    ],
+    "scheme_source_sha256": "ecaf942cf0a02bc132ca54675ac7422fcfe4ae56a32ad078a86f8c33bf0706c1",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2023_JUNE_02_Q15_U01": {
+    "source_sha256": "abda298d4ff94de6560c1f73cb58b105a1624fda120632805dc8543ba0eedc8c",
+    "full_scheme_regions": [
+      {
+        "page": 39,
+        "bbox": [
+          0.04199422159510851,
+          0.07275389585708847,
+          0.9580057784048915,
+          0.9394408607706195
+        ]
+      }
+    ],
+    "scheme_source_sha256": "a60ee5f4655d55567459659fc2db056fabe8b839045d8a5d9bf0f6d807b835bd",
+    "marks": 3,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2023_JUNE_31_Q06_U01": {
+    "source_sha256": "b46109568eb19657f7a9437c00a0c489a3f468be478230958c98e5b9876d93ce",
+    "full_scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.04199422159510851,
+          0.060566324591410065,
+          0.9580057784048915,
+          0.9298175598631699
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8787913340935005
+        ]
+      }
+    ],
+    "scheme_source_sha256": "e73f42ea1ab3235f3a1810f7a3c3c079d52d9da5c55ecd1a4fd802601223c574",
+    "marks": 2,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2023_JUNE_32_Q06_U01": {
+    "source_sha256": "4d8b97e58e553322ccfa275ac8b29998340f91146de2996d342b19207ffa0693",
+    "full_scheme_regions": [
+      {
+        "page": 16,
+        "bbox": [
+          0.04199422159510851,
+          0.06820329722538951,
+          0.9580057784048915,
+          0.9077590263154457
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8919612314709235
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.5548151843405549
+        ]
+      }
+    ],
+    "scheme_source_sha256": "40e3150f10cb6b26d108d43be5378beff6508d5a54ba564d7b5b6bfe25cf693e",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2024_JUNE_01_Q15_U02": {
+    "source_sha256": "1a6174d2e49bd0d854fb92f88467b557247f2fb03146c04659c2793611c79c1d",
+    "scheme_regions": [
+      {
+        "page": 36,
+        "bbox": [
+          0.041994,
+          0.050913,
+          0.958006,
+          0.714334
+        ]
+      },
+      {
+        "page": 36,
+        "bbox": [
+          0.041994,
+          0.714334,
+          0.958006,
+          0.94008
+        ]
+      },
+      {
+        "page": 37,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.947228
+        ]
+      }
+    ],
+    "scheme_source_sha256": "0c28beb01c73e3234ebb0b72fc498dc8bf7ba52a73d36aba8f6089da5dfbb1a2",
+    "marks": 4,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2024_JUNE_02_Q15_U01": {
+    "source_sha256": "b1f66ececcf649781826239ebd55b9c1052119da877442adc56b4cdf00f9c23f",
+    "full_scheme_regions": [
+      {
+        "page": 45,
+        "bbox": [
+          0.04199422159510851,
+          0.06546940326871913,
+          0.9580057784048915,
+          0.9316704675028507
+        ]
+      },
+      {
+        "page": 46,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.929970747329641
+        ]
+      },
+      {
+        "page": 47,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9338084378563285
+        ]
+      },
+      {
+        "page": 48,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.651822025845686
+        ]
+      },
+      {
+        "page": 49,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.6927641581147852
+        ]
+      },
+      {
+        "page": 50,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8570926524668144
+        ]
+      },
+      {
+        "page": 51,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.8923318129988597
+        ]
+      },
+      {
+        "page": 52,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.45196930824781445
+        ]
+      }
+    ],
+    "scheme_source_sha256": "97c007421ba3abac536b9dd7ff127e5a318bea1380f5b4a1117f454f14708a58",
+    "marks": 12,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2024_JUNE_31_Q06_U01": {
+    "source_sha256": "5d8d891d3b5c0036916757108e5e6e7bd1e23819ca2e337a802a4bba67733cd4",
+    "full_scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.04198575843074029,
+          0.0605835947153312,
+          0.9580142415692597,
+          0.9475905332192758
+        ]
+      }
+    ],
+    "scheme_source_sha256": "d247f43c4fcb61e60ab5ba5cae4b7f3c60f7be49898221593f99c45ff38d2585",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2024_JUNE_32_Q06_U01": {
+    "source_sha256": "1010f9c2b08dd8a873901d6d3d50823863ba2f35522c08cae2b409b0790c5855",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.04199422159510851,
+          0.08461815849486885,
+          0.9580057784048915,
+          0.9403671619497187
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.5949520144431775
+        ]
+      }
+    ],
+    "scheme_source_sha256": "fefc24d78ea4321e1ce5388c4d84a795f637e6bea0b31ad2173c1f8fbccc75ff",
+    "marks": 9,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2025_JUNE_01_Q16_U01": {
+    "source_sha256": "1978a481f19625e3ba1fbffe96fa1503f6a5af5fc3d791185a95a86751c0abaf",
+    "full_scheme_regions": [
+      {
+        "page": 38,
+        "bbox": [
+          0.04199422159510851,
+          0.033421085138730385,
+          0.9580057784048915,
+          0.9634692132269099
+        ]
+      },
+      {
+        "page": 39,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.909119959141011
+        ]
+      }
+    ],
+    "scheme_source_sha256": "a155a61cdb93d074fc98659fb85dce7a438b98ef7a4c3363d64097f64fb6e9f9",
+    "marks": 7,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2025_JUNE_02_Q15_U01": {
+    "source_sha256": "93930e659304a9b24051ec6a699f71b3df63c2fb4520f3899f555b3a80b89387",
+    "full_scheme_regions": [
+      {
+        "page": 38,
+        "bbox": [
+          0.04199422159510851,
+          0.03954993348536674,
+          0.9580057784048915,
+          0.940873512922843
+        ]
+      },
+      {
+        "page": 39,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9205672748004561
+        ]
+      },
+      {
+        "page": 40,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9549173318129989
+        ]
+      },
+      {
+        "page": 41,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.41130273660205247
+        ]
+      },
+      {
+        "page": 42,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.739694982896237
+        ]
+      }
+    ],
+    "scheme_source_sha256": "50a880ece4ada1fd73010f55c94bdc34977161ae6306435bcb7ad5c9f38c5362",
+    "marks": 5,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2025_JUNE_02_Q15_U02": {
+    "source_sha256": "93930e659304a9b24051ec6a699f71b3df63c2fb4520f3899f555b3a80b89387",
+    "scheme_regions": [
+      {
+        "page": 40,
+        "bbox": [
+          0.041994,
+          0.043113,
+          0.958006,
+          0.430179
+        ]
+      },
+      {
+        "page": 40,
+        "bbox": [
+          0.041994,
+          0.430179,
+          0.958006,
+          0.954917
+        ]
+      },
+      {
+        "page": 41,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.411303
+        ]
+      },
+      {
+        "page": 42,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.041619
+        ]
+      },
+      {
+        "page": 42,
+        "bbox": [
+          0.041994,
+          0.043113,
+          0.958006,
+          0.246598
+        ]
+      },
+      {
+        "page": 42,
+        "bbox": [
+          0.041994,
+          0.246598,
+          0.958006,
+          0.739695
+        ]
+      }
+    ],
+    "scheme_source_sha256": "50a880ece4ada1fd73010f55c94bdc34977161ae6306435bcb7ad5c9f38c5362",
+    "marks": 8,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2025_JUNE_02_MODIFIED_Q16_U01": {
+    "source_sha256": "fa829d7e236238371749d0b98f5bbff5adb603312db542189f4adaa1e6c72999",
+    "full_scheme_regions": [
+      {
+        "page": 27,
+        "bbox": [
+          0.04199422159510851,
+          0.05172938046370191,
+          0.9580057784048915,
+          0.9250028906679222
+        ]
+      }
+    ],
+    "scheme_source_sha256": "50212df2913376bd546f2f3ca2f5efaa1352d3d86866bde19cdbcd7f5ba22bc2",
+    "marks": 2,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2025_JUNE_31_Q06_U01": {
+    "source_sha256": "22296da7be30ed64b0bec6d8d9b27863e90d24917b14d5bd714f5622a857b44e",
+    "full_scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.04199422159510851,
+          0.033991210566324474,
+          0.9580057784048915,
+          0.9490877993158494
+        ]
+      }
+    ],
+    "scheme_source_sha256": "fd7fc216ed41ef151726ddd946e3e594920c409a157ebb3f4c3acaaa51544c3b",
+    "marks": 11,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2025_JUNE_32_Q06_U01": {
+    "source_sha256": "82b851f5530a7ce864ff833a4db4d84ebb366fcfd71207e8523627d43cf738e5",
+    "full_scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.04199422159510851,
+          0.06933898707715686,
+          0.9580057784048915,
+          0.9502137970353477
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9417979075209046
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9423745724059294
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.927123717217788
+        ]
+      }
+    ],
+    "scheme_source_sha256": "92d9796a2e5f0dda73f28d56ac6fa02b77b2f377a7adb402f7347fc4a13d2ff5",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_9MA0_2025_JUNE_32_Q06_U04": {
+    "source_sha256": "82b851f5530a7ce864ff833a4db4d84ebb366fcfd71207e8523627d43cf738e5",
+    "scheme_regions": [
+      {
+        "page": 15,
+        "bbox": [
+          0.041994,
+          0.072902,
+          0.958006,
+          0.100884
+        ]
+      },
+      {
+        "page": 16,
+        "bbox": [
+          0.041994,
+          0.326639,
+          0.958006,
+          0.941798
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.606713
+        ]
+      },
+      {
+        "page": 18,
+        "bbox": [
+          0.041994,
+          0.19456,
+          0.958006,
+          0.927124
+        ]
+      }
+    ],
+    "scheme_source_sha256": "92d9796a2e5f0dda73f28d56ac6fa02b77b2f377a7adb402f7347fc4a13d2ff5",
+    "marks": 6,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2018_JUNE_01_Q15_U01": {
+    "source_sha256": "54b996a0d4f4fb269b3bc924650141bd9797c33b24ecbc7e42744544139a698c",
+    "full_scheme_regions": [
+      {
+        "page": 27,
+        "bbox": [
+          0.04199422159510851,
+          0.8577204484986697,
+          0.9580057784048915,
+          0.9483466362599773
+        ]
+      },
+      {
+        "page": 28,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9480615735461803
+        ]
+      },
+      {
+        "page": 29,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.799805207145572
+        ]
+      }
+    ],
+    "scheme_source_sha256": "14a1cdae1c7b124e4a5998daf70be7fd0b4b015a6101883f4ba3c0a958d53832",
+    "marks": 10,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2018_JUNE_02_Q09_U01": {
+    "source_sha256": "8ae9e961429fbacbf79e2875cce78c15973f28579b1e9a3bb1078c0fc64e947e",
+    "full_scheme_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.04199422159510851,
+          0.08581812998859743,
+          0.9580057784048915,
+          0.9071550741163056
+        ]
+      },
+      {
+        "page": 19,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.4660799125807677
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6c60c4381ffd2f59e580a742079db0d82768bafd3f4a8c3afd74de90ada10ed9",
+    "marks": 8,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2019_JUNE_01_Q16_U01": {
+    "source_sha256": "b9913da13247ac2897b75680584921a03c0a732b629f5f92a3ecd8397105c2c3",
+    "full_scheme_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.04199422159510851,
+          0.02664386164956279,
+          0.9580057784048915,
+          0.9307867730900797
+        ]
+      }
+    ],
+    "scheme_source_sha256": "2abfac2bf398a0f3f3ee084454fc9eac1e6d5a8647390dd45e0ec6afeef28233",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2019_JUNE_21_Q05_U01": {
+    "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
+    "full_scheme_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.04199422159510851,
+          0.060423793234511546,
+          0.9580057784048915,
+          0.6354309198023566
+        ]
+      }
+    ],
+    "scheme_source_sha256": "48f5ea55eb3dc3b03a0c11816493aaa38cafad1c062c97803892848f7f46cd2c",
+    "marks": 3,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2019_JUNE_21_Q05_U02": {
+    "source_sha256": "f58a221eea49cd9cf88cecdc495bdb273e4313a37571d1f1bd51ae3a8d9a7081",
+    "scheme_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.063987,
+          0.958006,
+          0.096175
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.249967,
+          0.958006,
+          0.333395
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.333395,
+          0.958006,
+          0.43507
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.547139,
+          0.958006,
+          0.596312
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.041994,
+          0.596312,
+          0.958006,
+          0.635431
+        ]
+      }
+    ],
+    "scheme_source_sha256": "48f5ea55eb3dc3b03a0c11816493aaa38cafad1c062c97803892848f7f46cd2c",
+    "marks": 3,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2019_JUNE_22_Q03_U01": {
+    "source_sha256": "da04692fa576670f1c25168e5e3721f6b1792833ec22d72d9e3b95c50e8d3128",
+    "full_scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.029694032687191185,
+          0.12914351945172348,
+          0.9703059673128088,
+          0.7434354632802527
+        ]
+      }
+    ],
+    "scheme_source_sha256": "343237b885a6b9e6245f98d1fe28754a7e10e579b01f71168497d42e1832f685",
+    "marks": 5,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2019_JUNE_22_Q03_U02": {
+    "source_sha256": "da04692fa576670f1c25168e5e3721f6b1792833ec22d72d9e3b95c50e8d3128",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.029694,
+          0.134183,
+          0.970306,
+          0.172902
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.029694,
+          0.513845,
+          0.970306,
+          0.748354
+        ]
+      }
+    ],
+    "scheme_source_sha256": "343237b885a6b9e6245f98d1fe28754a7e10e579b01f71168497d42e1832f685",
+    "marks": 3,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2023_JUNE_01_Q17_U01": {
+    "source_sha256": "da5bc48cd174e51df47132e18e2147b48129edec9921b737fdd71f5cf778c627",
+    "full_scheme_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.041994220889702664,
+          0.04299854992761549,
+          0.9580057791102974,
+          0.9357041773993763
+        ]
+      },
+      {
+        "page": 33,
+        "bbox": [
+          0.041994220889702664,
+          0.023755225021131463,
+          0.9580057791102974,
+          0.4168900682827908
+        ]
+      }
+    ],
+    "scheme_source_sha256": "4d6b8eac3affcb5e3dbba454c9190f4c5c65e657ac653ccb8628ac526d14d6b1",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2023_JUNE_01_Q17_U02": {
+    "source_sha256": "da5bc48cd174e51df47132e18e2147b48129edec9921b737fdd71f5cf778c627",
+    "scheme_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.041994,
+          0.046562,
+          0.958006,
+          0.074059
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.041994,
+          0.148998,
+          0.958006,
+          0.40687
+        ]
+      },
+      {
+        "page": 32,
+        "bbox": [
+          0.041994,
+          0.56679,
+          0.958006,
+          0.935704
+        ]
+      },
+      {
+        "page": 33,
+        "bbox": [
+          0.041994,
+          0.023755,
+          0.958006,
+          0.437856
+        ]
+      }
+    ],
+    "scheme_source_sha256": "4d6b8eac3affcb5e3dbba454c9190f4c5c65e657ac653ccb8628ac526d14d6b1",
+    "marks": 4,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2024_JUNE_01_Q14_U01": {
+    "source_sha256": "53fbfff199080bc1ab163eeeba78efc982d2cf5c10fa5943636f98e79c51edb1",
+    "full_scheme_regions": [
+      {
+        "page": 32,
+        "bbox": [
+          0.04199422159510851,
+          0.04337704294944886,
+          0.9580057784048915,
+          0.9041619156214368
+        ]
+      },
+      {
+        "page": 33,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9363740022805017
+        ]
+      }
+    ],
+    "scheme_source_sha256": "b12aceb1be754ac36722d574eb5adcb4d1dda7cfa62dfb7a6efb51e2f786afd7",
+    "marks": 4,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2024_JUNE_21_Q05_U01": {
+    "source_sha256": "73ca7663bcf85f9691731439b5b2c6c7c1a70f23ffba7938de76213964772164",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.04199422159510851,
+          0.04374762447738502,
+          0.9580057784048915,
+          0.8241780691752185
+        ]
+      }
+    ],
+    "scheme_source_sha256": "7343558cb71b958bae022082683b1ea8ea28c437ac8162b168dac8427578c9a0",
+    "marks": 1,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2024_JUNE_22_Q04_U01": {
+    "source_sha256": "163a0e2731ff1b4c7b4de709ce483457af4e8fc2e9195ea2d877705158a06eba",
+    "full_scheme_regions": [
+      {
+        "page": 10,
+        "bbox": [
+          0.04199422159510851,
+          0.06769289243633596,
+          0.9580057784048915,
+          0.9435005701254277
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9436431014823261
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.6169018434055492
+        ]
+      }
+    ],
+    "scheme_source_sha256": "9274cf4156ab4bcb495f8bb239bf6d0d780ececa2d4d6aec0a26665e90ad5b0b",
+    "marks": 6,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2025_JUNE_01_Q15_U01": {
+    "source_sha256": "43481824a118bcbc6939f6dc74024e1e82b746d6944861a2f5a830092944e1b6",
+    "full_scheme_regions": [
+      {
+        "page": 39,
+        "bbox": [
+          0.04199422159510851,
+          0.08558756176358794,
+          0.9580057784048915,
+          0.710190992018244
+        ]
+      },
+      {
+        "page": 40,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.9296892816419612
+        ]
+      }
+    ],
+    "scheme_source_sha256": "08672457443fcd5b183c6efb49dbfc5123ed74f1f2664a5e5530632fd6cd77c9",
+    "marks": 2,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2025_JUNE_21_Q05_U01": {
+    "source_sha256": "f14cd82f09f252d06d464fc90c9c94d469f96456dfb4efb6c29832b4a6ff51e1",
+    "full_scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.04199422159510851,
+          0.06477798365640425,
+          0.9580057784048915,
+          0.8199543899657925
+        ]
+      }
+    ],
+    "scheme_source_sha256": "6c05e867a4ccbdf6cdc4a96216afcb1be17f587c94165db5ff3a68f56d40f861",
+    "marks": 7,
+    "review": "Exclude the separate publisher contact page after the final answer."
+  },
+  "EDX_8MA0_2025_JUNE_22_Q04_U01": {
+    "source_sha256": "d399167a257f77db05cb2963758c5a8ac4c309260854cf35285d846fd7a04bef",
+    "full_scheme_regions": [
+      {
+        "page": 11,
+        "bbox": [
+          0.04199422159510851,
+          0.060929637020144395,
+          0.9580057784048915,
+          0.880482520904599
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.04199422159510851,
+          0.023755226149752947,
+          0.9580057784048915,
+          0.6768529076396808
+        ]
+      }
+    ],
+    "scheme_source_sha256": "13adfb8f322143bb0cef8254d2401af2fbd212c3fcba0c75f57c0141c6a73c54",
+    "marks": 10,
+    "review": "Exclude the separate publisher contact page after the final answer."
   }
 }

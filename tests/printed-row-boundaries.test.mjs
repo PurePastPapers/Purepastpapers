@@ -1534,3 +1534,31 @@ test('A geometric-series proof example and a labour-market diagram survive unusu
   assert.ok(covers(rows, 5, .11, .48));
   assert.deepEqual(rows.map(r => r.page), [4,5]);
 });
+
+test('Decision Maths uses the table rules for networks and the printed a/b/c/d references for the notes', () => {
+  const q = (paperId, partNo) => part('fmaths', 'EDX_' + paperId + '_U0' + partNo).part_scheme_regions;
+  const project = n => q('9FM0_2025_JUNE_P3D_Q06', n);
+  assert.ok(covers(project(1), 18, .268, .295));
+  assert.ok(covers(project(2), 17, .312, .528));
+  assert.ok(covers(project(2), 18, .323, .424));
+  assert.ok(covers(project(3), 17, .582, .87));
+  assert.ok(covers(project(3), 18, .466, .56));
+  assert.ok(covers(project(3), 19, .074, .345));
+  assert.ok(covers(project(4), 18, .07, .19));
+  assert.ok(!project(4).some(r => r.page === 19));
+  const net = n => q('9FM0_2022_JUNE_P3D_Q05', n);
+  assert.ok(covers(net(3), 12, .416, .686));
+  assert.ok(net(2).filter(r => r.page === 12).every(r => r.bbox[3] < .375));
+  assert.ok(covers(net(1), 14, .105, .136));
+  assert.ok(covers(net(3), 14, .235, .33));
+  assert.ok(covers(q('8FM0_2020_AUTUMN_27_Q02', 6), 8, .06, .348));
+  assert.ok(covers(q('8FM0_2024_JUNE_27_Q04', 3), 12, .31, .642));
+  assert.ok(covers(q('9FM0_2021_AUTUMN_P4D_Q05', 8), 11, .247, .431));
+});
+test('Mechanics guidance follows its part and publisher contact pages stay out of answers', () => {
+  const f = part('fmaths', 'EDX_9FM0_2020_AUTUMN_P3C_Q02_U01');
+  assert.ok(covers(f.part_scheme_regions, 7, .5, .589));
+  const m = part('maths', 'EDX_9MA0_2018_JUNE_01_Q14_U01');
+  assert.ok(!m.scheme_regions.some(a => a.page === 28));
+  assert.ok(!part('fmaths', 'EDX_9FM0_2019_JUNE_P3A_Q08_U01').scheme_regions.some(a => a.page === 25));
+});

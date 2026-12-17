@@ -3403,15 +3403,6 @@
               0.9580057784048915,
               0.9472275809364695
             ]
-          },
-          {
-            "page": 38,
-            "bbox": [
-              0.04199422159510851,
-              0.023755226149752947,
-              0.9580057784048915,
-              0.9454104903078677
-            ]
           }
         ],
         "source_regions": [
@@ -3457,8 +3448,9 @@
           }
         ],
         "part_scheme_check": "verified",
-        "part_display_review": "The solution ends on p35. The following page opens with the next part.",
-        "part_display_review_source": "1a6174d2e49bd0d854fb92f88467b557247f2fb03146c04659c2793611c79c1d"
+        "part_display_review": "The solution ends on p35. The following page opens with the next part. Exclude the separate publisher contact page after the final answer.",
+        "part_display_review_source": "1a6174d2e49bd0d854fb92f88467b557247f2fb03146c04659c2793611c79c1d",
+        "full_scheme_review": "The solution ends on p35. The following page opens with the next part. Exclude the separate publisher contact page after the final answer."
       },
       "part_label": "(i)"
     },
@@ -3541,15 +3533,6 @@
               0.9580057784048915,
               0.9472275809364695
             ]
-          },
-          {
-            "page": 38,
-            "bbox": [
-              0.04199422159510851,
-              0.023755226149752947,
-              0.9580057784048915,
-              0.9454104903078677
-            ]
           }
         ],
         "source_regions": [
@@ -3615,15 +3598,6 @@
               0.958006,
               0.947228
             ]
-          },
-          {
-            "page": 38,
-            "bbox": [
-              0.041994,
-              0.023755,
-              0.958006,
-              0.941847
-            ]
           }
         ],
         "part_scheme_check": "reference_matched",
@@ -3645,7 +3619,10 @@
         "dependency_detected": {
           "EDX_9MA0_2024_JUNE_01_Q15_U01": "uses the value of an earlier \"Show that\" part"
         },
-        "dependency_detected_on": "2026-11-20"
+        "dependency_detected_on": "2026-11-20",
+        "full_scheme_review": "The solution ends on p35. The following page opens with the next part. Exclude the separate publisher contact page after the final answer.",
+        "part_display_review": "Exclude the separate publisher contact page after the final answer.",
+        "part_display_review_source": "1a6174d2e49bd0d854fb92f88467b557247f2fb03146c04659c2793611c79c1d"
       },
       "part_label": "(ii)",
       "depends_on_question_ids": [
