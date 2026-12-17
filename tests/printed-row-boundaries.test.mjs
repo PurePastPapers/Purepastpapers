@@ -34,6 +34,41 @@ test('PE tables share their stimuli and keep independent exercise and sport answ
   assert.equal(new URL(second.provenance.scheme_source_url).hash, '#page=10');
 });
 
+test('Statistics marks start in the answer tables and stay clear of modified-paper notes', () => {
+  const specs = read('tools/boards/common/table-1st0.json');
+  let count = 0;
+  for (const [pid, spec] of Object.entries(specs)) {
+    const [min, max] = spec.answer_pages;
+    for (const q of paper('edxstats', pid)) {
+      count++;
+      assert.ok(q.provenance.scheme_regions.every(({page}) => page >= min && page <= max), q.question_id);
+      assert.ok(!q.multiple_choice, q.question_id);
+      assert.ok(!q.preview_text.includes(''), q.question_id);
+      assert.ok(q.provenance.source_regions.every(r => r.bbox[1] < .93), q.question_id);
+    }
+  }
+  assert.equal(count, 736);
+});
+
+test('Statistics carries data forward without treating an opening A as an answer option', () => {
+  const rain = paper('edxstats', 'EDX_1ST0_2020_NOVEMBER_2F');
+  assert.equal(rain[3].multiple_choice, false);
+  assert.ok(covers(rain[4].provenance.source_regions, 3, .679, .88));
+  assert.ok(covers(rain[26].provenance.source_regions, 12, .229, .735));
+  const basketball = paper('edxstats', 'EDX_1ST0_2023_JUNE_1F');
+  assert.ok(covers(basketball[34].provenance.source_regions, 18, .255, .69));
+  assert.ok(covers(basketball[34].provenance.source_regions, 19, .1, .44));
+  assert.ok(!basketball[34].depends_on_question_ids?.length);
+  const chart = paper('edxstats', 'EDX_1ST0_2022_JUNE_2H');
+  assert.ok(covers(chart[23].provenance.source_regions, 14, .224, .55));
+  assert.ok(covers(chart[23].provenance.source_regions, 14, .58, .906));
+  assert.deepEqual(chart[25].depends_on_question_ids, [chart[24].question_id]);
+  const usedCars = paper('edxstats', 'EDX_1ST0_2021_NOVEMBER_1H');
+  assert.equal(usedCars[33].part_label, '12(c)(i)–(ii)');
+  assert.equal(usedCars[33].marks, 2);
+  assert.ok(covers(usedCars[33].provenance.source_regions, 22, .074, .356));
+});
+
 test('Psychology students get the axes and brain diagram on the task that asks for them', () => {
   for (const [key, page, top, bottom] of [
     ['2020_NOVEMBER_02_Q04_P14', 8, .15, .631],

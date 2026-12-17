@@ -156,9 +156,18 @@
       "page": 6,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.315078
+       0.308842
+      ]
+     },
+     {
+      "page": 6,
+      "bbox": [
+       0.04,
+       0.482043,
+       0.96,
+       0.675385
       ]
      }
     ],
@@ -166,7 +175,8 @@
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
    },
-   "tier": "Higher"
+   "tier": "Higher",
+   "scheme_source_note": "The final note applies to both parts of Question 1. Penalise rounding only once."
   },
   {
    "question_id": "EDX_1ST0_2022_JUNE_2H_Q01_P02",
@@ -266,9 +276,9 @@
       "page": 6,
       "bbox": [
        0.04,
-       0.30552,
+       0.308842,
        0.96,
-       0.671541
+       0.675385
       ]
      }
     ],
@@ -276,7 +286,8 @@
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
    },
-   "tier": "Higher"
+   "tier": "Higher",
+   "scheme_source_note": "The final note applies to both parts of Question 1. Penalise rounding only once."
   },
   {
    "question_id": "EDX_1ST0_2022_JUNE_2H_Q02_P03",
@@ -358,9 +369,9 @@
       "page": 7,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.324148
+       0.317963
       ]
      }
     ],
@@ -460,9 +471,9 @@
       "page": 7,
       "bbox": [
        0.04,
-       0.31459,
+       0.317963,
        0.96,
-       0.683837
+       0.67861
       ]
      }
     ],
@@ -561,9 +572,9 @@
       "page": 7,
       "bbox": [
        0.04,
-       0.675237,
+       0.67861,
        0.96,
-       0.884647
+       0.878412
       ]
      }
     ],
@@ -656,9 +667,9 @@
       "page": 8,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.277787
+       0.271551
       ]
      }
     ],
@@ -693,7 +704,7 @@
    "difficulty": "easy",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1ST0_ST_1C"
+    "EDX_1ST0_ST_2E"
    ],
    "crossover_spec_points": [],
    "preview_text": "Irina collected the following information about 10 countries. The Urban population (%) refers to the percentage of the population of the country who live in urban areas. Urban population Life expectancy Country (%) (years) Australia 89 82 B",
@@ -757,15 +768,15 @@
       "page": 8,
       "bbox": [
        0.04,
-       0.268178,
+       0.271551,
        0.96,
-       0.371367
+       0.388312
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
    },
    "tier": "Higher"
   },
@@ -794,7 +805,7 @@
    "difficulty": "easy",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1ST0_ST_1A"
+    "EDX_1ST0_ST_2E"
    ],
    "crossover_spec_points": [],
    "preview_text": "(c) For this investigation, which variable is the explanatory variable? Give a reason for your answer. (2)",
@@ -847,6 +858,15 @@
       "page": 6,
       "bbox": [
        0.04,
+       0.226475,
+       0.96,
+       0.6608
+      ]
+     },
+     {
+      "page": 6,
+      "bbox": [
+       0.04,
        0.775034,
        0.96,
        0.932743
@@ -858,15 +878,15 @@
       "page": 8,
       "bbox": [
        0.04,
-       0.384939,
+       0.388312,
        0.96,
-       0.511258
+       0.528203
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
    },
    "tier": "Higher"
   },
@@ -895,7 +915,8 @@
    "difficulty": "easy",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1ST0_ST_1A"
+    "EDX_1ST0_ST_1A",
+    "EDX_1ST0_ST_2E"
    ],
    "crossover_spec_points": [],
    "preview_text": "The scatter diagram from the statistical software is shown below. Life expectancy (years) 20 30 40 50 60 70 80 90 Urban population (%) (d) Explain, giving a statistical reason, whether or not this scatter diagram supports your hypothesis in",
@@ -959,17 +980,20 @@
       "page": 8,
       "bbox": [
        0.04,
-       0.524864,
+       0.528203,
        0.96,
-       0.767137
+       0.807263
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
    },
-   "tier": "Higher"
+   "tier": "Higher",
+   "depends_on_question_ids": [
+    "EDX_1ST0_2022_JUNE_2H_Q03_P06"
+   ]
   },
   {
    "question_id": "EDX_1ST0_2022_JUNE_2H_Q03_P10",
@@ -1049,6 +1073,15 @@
       "page": 7,
       "bbox": [
        0.04,
+       0.069328,
+       0.96,
+       0.358707
+      ]
+     },
+     {
+      "page": 7,
+      "bbox": [
+       0.04,
        0.489564,
        0.96,
        0.558733
@@ -1060,9 +1093,9 @@
       "page": 9,
       "bbox": [
        0.04,
-       0.118007,
+       0.12138,
        0.96,
-       0.277585
+       0.281429
       ]
      }
     ],
@@ -1150,6 +1183,15 @@
       "page": 7,
       "bbox": [
        0.04,
+       0.069328,
+       0.96,
+       0.358707
+      ]
+     },
+     {
+      "page": 7,
+      "bbox": [
+       0.04,
        0.563156,
        0.96,
        0.699253
@@ -1161,9 +1203,9 @@
       "page": 9,
       "bbox": [
        0.04,
-       0.278055,
+       0.281429,
        0.96,
-       0.358063
+       0.385087
       ]
      }
     ],
@@ -1198,8 +1240,7 @@
    "difficulty": "easy",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1ST0_ST_1A",
-    "EDX_1ST0_ST_1C"
+    "EDX_1ST0_ST_2E"
    ],
    "crossover_spec_points": [],
    "preview_text": "Irina now finds that South Africa has Urban population 65% and Life expectancy 63 years. (g) Determine how this information for South Africa fits with the relationship shown in the scatter diagram for the other countries. (2)",
@@ -1252,6 +1293,24 @@
       "page": 7,
       "bbox": [
        0.04,
+       0.069328,
+       0.96,
+       0.358707
+      ]
+     },
+     {
+      "page": 7,
+      "bbox": [
+       0.04,
+       0.563156,
+       0.96,
+       0.58944
+      ]
+     },
+     {
+      "page": 7,
+      "bbox": [
+       0.04,
        0.703676,
        0.96,
        0.889866
@@ -1263,15 +1322,15 @@
       "page": 9,
       "bbox": [
        0.04,
-       0.381714,
+       0.385087,
        0.96,
-       0.584664
+       0.588709
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
    },
    "tier": "Higher"
   },
@@ -1355,9 +1414,9 @@
       "page": 10,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.469734
+       0.463499
       ]
      }
     ],
@@ -1456,9 +1515,9 @@
       "page": 10,
       "bbox": [
        0.04,
-       0.460327,
+       0.463499,
        0.96,
-       0.493923
+       0.499177
       ]
      }
     ],
@@ -1543,6 +1602,15 @@
       ]
      },
      {
+      "page": 8,
+      "bbox": [
+       0.04,
+       0.554589,
+       0.96,
+       0.771384
+      ]
+     },
+     {
       "page": 9,
       "bbox": [
        0.04,
@@ -1557,9 +1625,9 @@
       "page": 10,
       "bbox": [
        0.04,
-       0.495804,
+       0.499177,
        0.96,
-       0.552614
+       0.556457
       ]
      }
     ],
@@ -1658,9 +1726,9 @@
       "page": 10,
       "bbox": [
        0.04,
-       0.553084,
+       0.556457,
        0.96,
-       0.812692
+       0.816536
       ]
      }
     ],
@@ -1750,9 +1818,9 @@
       "page": 11,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.234247
+       0.235268
       ]
      }
     ],
@@ -1851,9 +1919,9 @@
       "page": 11,
       "bbox": [
        0.04,
-       0.231895,
+       0.235268,
        0.96,
-       0.358264
+       0.352029
       ]
      }
     ],
@@ -1952,9 +2020,9 @@
       "page": 11,
       "bbox": [
        0.04,
-       0.348656,
+       0.352029,
        0.96,
-       0.860458
+       0.864302
       ]
      }
     ],
@@ -2044,9 +2112,9 @@
       "page": 12,
       "bbox": [
        0.04,
-       0.172633,
+       0.176006,
        0.96,
-       0.889485
+       0.883249
       ]
      }
     ],
@@ -2145,9 +2213,9 @@
       "page": 13,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.889485
+       0.883451
       ]
      }
     ],
@@ -2188,7 +2256,7 @@
    "preview_text": "8 An engineering production line is set up to produce machine parts with a diameter of 24.50 mm. For quality control, random samples of size 4 are taken and the mean diameter of each sample is calculated. The production line is set so that ",
    "include_in_custom_pool": true,
    "extended_response": false,
-   "multiple_choice": true,
+   "multiple_choice": false,
    "content": {
     "question_html": "",
     "question_image_url": "assets/edxstats/EDX_1ST0_2022_JUNE_2H/Q08_P22.webp",
@@ -2228,7 +2296,7 @@
        0.04,
        0.069328,
        0.96,
-       0.597263
+       0.5755
       ]
      }
     ],
@@ -2237,9 +2305,9 @@
       "page": 14,
       "bbox": [
        0.04,
-       0.172633,
+       0.176006,
        0.96,
-       0.345364
+       0.340741
       ]
      }
     ],
@@ -2277,7 +2345,7 @@
     "EDX_1ST0_ST_1C"
    ],
    "crossover_spec_points": [],
-   "preview_text": "0.020 0.015 Upper action line Sample range 0.010 Upper warning line (mm) 0.005 0 1 2 3 4 5 6 7 8 Sample number (b) Explain why it is not appropriate to have lower warning lines and lower action lines on the control chart for sample ranges. ",
+   "preview_text": "(b) Explain why it is not appropriate to have lower warning lines and lower action lines on the control chart for sample ranges. (1)",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
@@ -2327,7 +2395,7 @@
       "page": 14,
       "bbox": [
        0.04,
-       0.609719,
+       0.5755,
        0.96,
        0.940242
       ]
@@ -2347,9 +2415,9 @@
       "page": 14,
       "bbox": [
        0.04,
-       0.337368,
+       0.340741,
        0.96,
-       0.440506
+       0.434271
       ]
      }
     ],
@@ -2434,6 +2502,24 @@
       ]
      },
      {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.215,
+       0.96,
+       0.56
+      ]
+     },
+     {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.5755,
+       0.96,
+       0.941
+      ]
+     },
+     {
       "page": 15,
       "bbox": [
        0.04,
@@ -2448,9 +2534,9 @@
       "page": 14,
       "bbox": [
        0.04,
-       0.430898,
+       0.434271,
        0.96,
-       0.534035
+       0.5278
       ]
      }
     ],
@@ -2535,6 +2621,24 @@
       ]
      },
      {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.215,
+       0.96,
+       0.56
+      ]
+     },
+     {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.5755,
+       0.96,
+       0.941
+      ]
+     },
+     {
       "page": 15,
       "bbox": [
        0.04,
@@ -2549,9 +2653,9 @@
       "page": 14,
       "bbox": [
        0.04,
-       0.524461,
+       0.5278,
        0.96,
-       0.720322
+       0.714087
       ]
      }
     ],
@@ -2636,6 +2740,33 @@
       ]
      },
      {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.215,
+       0.96,
+       0.56
+      ]
+     },
+     {
+      "page": 14,
+      "bbox": [
+       0.04,
+       0.5755,
+       0.96,
+       0.941
+      ]
+     },
+     {
+      "page": 15,
+      "bbox": [
+       0.04,
+       0.386,
+       0.96,
+       0.449
+      ]
+     },
+     {
       "page": 15,
       "bbox": [
        0.04,
@@ -2650,18 +2781,18 @@
       "page": 14,
       "bbox": [
        0.04,
-       0.710714,
+       0.714087,
        0.96,
-       0.906618
+       0.900383
       ]
      },
      {
       "page": 15,
       "bbox": [
        0.04,
-       0.118007,
+       0.12138,
        0.96,
-       0.151602
+       0.152825
       ]
      }
     ],
@@ -2669,7 +2800,10 @@
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
    },
-   "tier": "Higher"
+   "tier": "Higher",
+   "depends_on_question_ids": [
+    "EDX_1ST0_2022_JUNE_2H_Q08_P25"
+   ]
   },
   {
    "question_id": "EDX_1ST0_2022_JUNE_2H_Q09_P27",
@@ -2751,9 +2885,9 @@
       "page": 15,
       "bbox": [
        0.04,
-       0.205086,
+       0.208258,
        0.96,
-       0.803622
+       0.797386
       ]
      }
     ],
@@ -2843,9 +2977,9 @@
       "page": 16,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.762702
+       0.756467
       ]
      }
     ],
@@ -2935,9 +3069,9 @@
       "page": 17,
       "bbox": [
        0.04,
-       0.151468,
+       0.154841,
        0.96,
-       0.185063
+       0.188907
       ]
      }
     ],
@@ -3037,9 +3171,9 @@
       "page": 17,
       "bbox": [
        0.04,
-       0.185534,
+       0.188907,
        0.96,
-       0.358264
+       0.362108
       ]
      }
     ],
@@ -3138,9 +3272,9 @@
       "page": 17,
       "bbox": [
        0.04,
-       0.358735,
+       0.362108,
        0.96,
-       0.446596
+       0.444954
       ]
      }
     ],
@@ -3239,9 +3373,9 @@
       "page": 17,
       "bbox": [
        0.04,
-       0.441581,
+       0.444954,
        0.96,
-       0.521538
+       0.515303
       ]
      }
     ],
@@ -3276,7 +3410,7 @@
    "difficulty": "easy",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1ST0_ST_2C"
+    "EDX_1ST0_ST_3B"
    ],
    "crossover_spec_points": [],
    "preview_text": "Carol says that the standard deviation of daily temperatures in summer for the years from 1910 to 2018 will also be 0.8 °C. (e) Explain whether or not Carol is correct. (2)",
@@ -3326,6 +3460,15 @@
       ]
      },
      {
+      "page": 18,
+      "bbox": [
+       0.04,
+       0.667453,
+       0.96,
+       0.710371
+      ]
+     },
+     {
       "page": 19,
       "bbox": [
        0.04,
@@ -3340,15 +3483,15 @@
       "page": 17,
       "bbox": [
        0.04,
-       0.511963,
+       0.515303,
        0.96,
-       0.661463
+       0.665306
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
    },
    "tier": "Higher"
   },
@@ -3377,7 +3520,7 @@
    "difficulty": "medium",
    "introduced_year": 10,
    "primary_spec_points": [
-    "EDX_1ST0_ST_3A"
+    "EDX_1ST0_ST_3B"
    ],
    "crossover_spec_points": [],
    "preview_text": "Greta assumes that the means of the daily temperatures each year are independent. She works out the probability that the means of the daily summer temperatures are greater than 15.6 °C for two consecutive years. She concludes that this prob",
@@ -3427,6 +3570,15 @@
       ]
      },
      {
+      "page": 18,
+      "bbox": [
+       0.04,
+       0.667453,
+       0.96,
+       0.710371
+      ]
+     },
+     {
       "page": 19,
       "bbox": [
        0.04,
@@ -3441,15 +3593,15 @@
       "page": 17,
       "bbox": [
        0.04,
-       0.661933,
+       0.665306,
        0.96,
-       0.881019
+       0.884862
       ]
      }
     ],
-    "tag_review": "model_inferred",
-    "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_review": "source_reviewed",
+    "tag_basis": "Printed task and assessment guidance",
+    "tag_confidence": 1
    },
    "tier": "Higher"
   }
