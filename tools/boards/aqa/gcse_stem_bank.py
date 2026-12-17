@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools.boards.aqa import science_layout as layout  # noqa: E402
 from tools.boards.aqa import science_schemes as schemes  # noqa: E402
-from tools.boards.aqa import response_areas
+from tools.boards.aqa import answer_format, response_areas
 from tools.boards.aqa.science_render import render  # noqa: E402
 from tools.boards.common.packs import write_json, write_pack  # noqa: E402
 from tools.aqagcsebiojune25.build import extended_row  # noqa: E402
@@ -464,6 +464,7 @@ def build_paper(paper, files, sid, slug, leaves, subject):
     with fitz.open(qpath) as doc:
         extend_regions(doc, units)
     restore_reviewed_source_regions(pid, sha_q, units)
+    answer_format.apply(pid, sha_q, sha_m, units)
     rows, errors = schemes.extract(mpath, units)
     tier = paper.get("tier")
     records, assets, holds = [], {}, {}

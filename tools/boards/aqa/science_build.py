@@ -16,7 +16,7 @@ import re
 import fitz
 
 from . import science_layout, science_schemes
-from tools.boards.aqa import response_areas
+from tools.boards.aqa import answer_format, response_areas
 from .science_render import render
 from .science_reports import credits_from_report, report_sections
 from .science_spec import spec_tree
@@ -262,6 +262,7 @@ def process(job):
         check_identity(group,documents,config)
         questions = science_layout.extract(documents['question_paper']['local_path'])
         units = questions['units']
+        answer_format.apply(pid, documents["question_paper"]["sha256"], documents["mark_scheme"]["sha256"], units)
         schemes, errors = science_schemes.extract(
             documents['mark_scheme']['local_path'], units,
             aliases=scheme_layout.get('label_aliases'),

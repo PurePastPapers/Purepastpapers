@@ -46,3 +46,51 @@ test('complete the diagram, choose a circuit symbol and explain your choice reta
     assert.ok(last(row(load(bank,pid),id)).bbox[3] >= minimum,pid);
   }
 });
+
+test('precision and unit instructions preserve independent selection and real earlier work', async () => {
+  const { linkGroups, retiredLinkedMembers } = await import('../js/engine/linked-parts.js');
+  for (const [bank,pid,first,second] of [
+    ['aqagcsephysics','AQA_8463_2018_JUNE_2H','Q06_1','Q06_2'],
+    ['aqasynergy','AQA_8465_2018_JUNE_3F','Q04_2','Q04_3'],
+    ['aqagcsebio','AQA_8461_2018_JUNE_1H','Q02_2','Q02_3'],
+    ['aqabiology','AQA_7402_2018_JUNE_01','Q04_1','Q04_2'],
+  ]) {
+    const qs = load(bank,pid);
+    const byId = new Map(qs.map(q => [q.question_id, q]));
+    const ids = [row(qs,first).question_id, row(qs,second).question_id];
+    const groups = linkGroups(byId);
+    assert.deepEqual(byId.get(ids[1]).depends_on_question_ids, [], ids[1]);
+    assert.ok(!byId.get(ids[1]).linked_group);
+    assert.ok(!groups.has('LINKED_' + ids[0]));
+    assert.deepEqual(retiredLinkedMembers('LINKED_' + ids[0], byId), ids);
+  }
+  const graph = load('aqagcsechem','AQA_8462_2018_JUNE_2H');
+  assert.deepEqual(row(graph,'Q08_3').depends_on_question_ids, [row(graph,'Q08_2').question_id]);
+  const chemistry = load('aqatrilogy','AQA_8464_2023_JUNE_C1H');
+  assert.deepEqual(row(chemistry,'Q02_3').depends_on_question_ids, [row(chemistry,'Q02_2').question_id]);
+});
+
+test('every removed format-only link is pinned and reopens through its original draft group', async () => {
+  const { linkGroups, retiredLinkedMembers } = await import('../js/engine/linked-parts.js');
+  const banks = {7402:'aqabiology',7405:'aqachem',8461:'aqagcsebio',8462:'aqagcsechem',
+    8463:'aqagcsephysics',8464:'aqatrilogy',8465:'aqasynergy'};
+  for (const [pid,review] of Object.entries(read('tools/boards/aqa/answer-format'))) {
+    const qs = load(banks[pid.split('_')[1]], pid);
+    const byId = new Map(qs.map(q => [q.question_id, q]));
+    const byLabel = new Map(qs.map(q => [q.part_label, q]));
+    linkGroups(byId);
+    for (const [label, [former,marks,page]] of Object.entries(review.units)) {
+      const q = byLabel.get(label);
+      assert.equal(q.provenance.question_source_sha256,review.qp);
+      assert.equal(q.provenance.scheme_source_sha256,review.ms);
+      assert.equal(q.marks, marks);
+      assert.equal(q.provenance.source_regions[0].page,page);
+      assert.deepEqual(q.depends_on_question_ids, []);
+      let anchor = former;
+      while (review.units[anchor]) anchor = review.units[anchor][0];
+      const group = 'LINKED_' + byLabel.get(anchor).question_id;
+      const parts = retiredLinkedMembers(group,byId);
+      assert.ok(parts.includes(q.question_id) && parts.includes(byLabel.get(former).question_id), group);
+    }
+  }
+});
