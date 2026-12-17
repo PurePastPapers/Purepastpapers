@@ -28,6 +28,18 @@ function checkPaper(bank, paper, file, expectations) {
   }
 }
 
+test('Pearson separates the two integration methods from the preceding iteration and retains the early subrows', () => {
+  checkPaper('maths', 'EDX_9MA0_2020_OCTOBER_02', 'part-display-overrides.json', [
+    ['Q07_U01', 4, 'full_scheme_regions', [14, 15]],
+    ['Q08_U01', 6, 'full_scheme_regions', [15, 16, 17]],
+  ]);
+  const parts = load('packs/maths/EDX_9MA0_2021_NOVEMBER_31.json').questions;
+  const event = parts.find(q => q.question_id.endsWith('_Q04_U02'));
+  assert.equal(event.marks, 10);
+  assert.ok(event.provenance.part_scheme_regions[0].bbox[1] < .13);
+  assert.ok(event.provenance.part_scheme_regions[1].bbox[1] < .49);
+});
+
 test('Further Pure marks include the printed alternatives, worked plots and independent second problem', () => {
   const paper = stem => load('packs/edxigfpm/EDX_4PM1_' + stem + '.json').questions;
   const pages = (stem, suffix, full = false) => {
