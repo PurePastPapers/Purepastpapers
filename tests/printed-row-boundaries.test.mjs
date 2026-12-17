@@ -1461,3 +1461,32 @@ test('Pearson written schemes retain diagrams, marking bands and page turns with
   assert.ok(covers(b('Q01G'), 12, .07, .14));
   assert.deepEqual(b('Q03').map(r => r.page), [18, 19, 20]);
 });
+
+test('International Maths keeps worked appendices in the full answer and the corresponding parts', () => {
+  const a = key => part('edxigmaths', 'EDX_4MA1_' + key);
+  const trees = a('2018_JUNE_1HR_Q15_U01');
+  assert.ok(covers(trees.part_scheme_regions, 17, .12, .565));
+  const probability = a('2018_JUNE_1HR_Q15_U02');
+  assert.ok(!probability.part_scheme_regions.some(r => r.page === 17));
+  assert.deepEqual(probability.scheme_regions, trees.scheme_regions);
+  assert.ok(covers(a('2019_JUNE_1H_Q22_U01').part_scheme_regions, 25, .16, .784));
+  assert.ok(covers(a('2020_JANUARY_2F_Q16_U01').scheme_regions, 20, .159, .498));
+  assert.ok(covers(a('2020_NOVEMBER_2HR_Q11_U01').scheme_regions, 23, .126, .739));
+  assert.ok(covers(a('2021_NOVEMBER_1H_Q20_U01').scheme_regions, 26, .09, .675));
+  assert.ok(covers(a('2022_JUNE_2HR_Q25_U01').scheme_regions, 28, .152, .77));
+  const c = part('edxigfpm', 'EDX_4PM1_2022_JUNE_01R_Q11_U03');
+  for (const regs of [c.scheme_regions, c.part_scheme_regions]) assert.ok(covers(regs, 29, .44, .756));
+  assert.ok(covers(part('edxigfpm', 'EDX_4PM1_2025_NOVEMBER_01_Q10_U05').part_scheme_regions, 24, .102, .45));
+});
+
+test('Students marking one transformation or tally can leave the next task unanswered', () => {
+  const v = suffix => part('edxigmaths', 'EDX_4MA1_2018_JUNE_1FR_' + suffix);
+  const reflection = v('Q17_U01').part_scheme_regions.at(-1);
+  const translation = v('Q17_U02').part_scheme_regions.at(-1);
+  assert.equal(reflection.page, 18);
+  assert.equal(translation.page, 18);
+  assert.ok(reflection.bbox[3] < .61 && translation.bbox[1] > .34);
+  assert.equal(v('Q05_U01').part_scheme_regions.length, 1);
+  assert.ok(v('Q07_U01').part_scheme_regions.at(-1).bbox[3] < .34);
+  assert.ok(v('Q07_U02').part_scheme_regions.at(-1).bbox[1] > .316);
+});
