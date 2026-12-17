@@ -47,6 +47,12 @@ test('an omitted illustration does not suppress unrelated tasks or a supplied va
     ['AQA_8572_2025_JUNE_01',['5.1']],
     ['OCR_J282_2024_JUNE_02',['8']],
     ['OCR_H408_2025_JUNE_22',['8']],
+    ['OCR_H408_2024_JUNE_21',['2','4','7']],
+    ['OCR_H505_2025_JUNE_Y305',['2','3','4']],
+    ['OCR_J198_2025_JUNE_02',['6(c)','9']],
+    ['OCR_H580_2024_JUNE_02',['1','3']],
+    ['OCR_H460_2024_JUNE_02',['1(c)','1(e)']],
+    ['AQA_8382_2023_JUNE_1F',['6(c)(i)','6(c)(ii)']],
     ['AQA_8261_2025_JUNE_W',['5.1']],
   ]) {
     const {qs,pool,offered}=runReview(pid);
