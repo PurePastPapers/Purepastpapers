@@ -17,7 +17,7 @@ import pdfplumber
 import pypdfium2 as pdfium
 from PIL import Image
 
-TOTAL = re.compile(r'\(\s*Total\s+for\s+Question\s+(\d{1,2})\s*(?:[=:]|is)\s*(\d{1,3})\s*marks?\s*\)', re.I)
+TOTAL = re.compile(r'(?:\(|^)\s*Total\s+(?:Marks?\s+)?for\s+Question\s+(\d{1,2})\s*(?:[=:]|is)\s*(\d{1,3})\s*marks?\s*\)', re.I)
 FOOTER = re.compile(r'^\*?[A-Z]\d{5}[A-Z]?\d*\*?$|^Turn$|^over$|^\*?P\d{5}', re.I)
 SCHEME_REF = re.compile(r'^\*?Q?(\d{1,2})(?:\s*\(?[a-h]\)?|\s*\(?[ivx]+\)?)*\*?$')
 MARGIN, SCALE = 34, 1.6

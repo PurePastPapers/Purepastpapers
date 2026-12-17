@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / 'common'))
 import alevel_extract as X  # noqa: E402
+from alevel_assessments import reviewed_assessment, label_assessment, verify_assessment  # noqa: E402
 from alevel_works import reviewed_works, label_work, select_works  # noqa: E402
 from alevel_specs import SPECS, ART, AUDIO, PEARSON  # noqa: E402
 from packs import write_pack, write_json  # noqa: E402
@@ -148,6 +149,7 @@ def build_paper(code, rec, src, year_label):
     if not qp_url or not local(qp_url).exists():
         return paper, None, 'no question paper'
     works = reviewed_works(paper, local(qp_url), local(ms_url)) if ms_url else None
+    assessment = None
     if works:
         qs, regions, edition = works
     else:
@@ -159,17 +161,24 @@ def build_paper(code, rec, src, year_label):
             return paper, None, 'no public mark scheme'
         if not qs:
             return paper, None, 'no question totals found'
-        regions = X.scheme(local(ms_url), [q['number'] for q in qs], paper_id=pid)
+        assessment = reviewed_assessment(paper, qs, local(qp_url), local(ms_url))
+        if assessment:
+            regions = {int(k): row['ms'] for k, row in assessment['questions'].items()}
+        else:
+            regions = X.scheme(local(ms_url), [q['number'] for q in qs], paper_id=pid)
     reviewed_scheme = X.SCHEME_REGION_REVIEWS.get(pid, {}).get('questions', {})
     qr, sr = X.Renderer(local(qp_url)), X.Renderer(local(ms_url))
     units, assets, section, groups = [], {}, None, {}
     prefix = f"assets/{spec['slug']}/{pid}/"
     usable = [q for q in qs if q['regions']]
     for rank, q in enumerate(usable):
-        section = q['section'] if works else section_of(code, comp, q['text'], section)
+        section = q['section'] if 'section' in q else section_of(code, comp, q['text'], section)
         if code == '9MU0' and (q is not usable[-1] or q['marks'] < 30 or re.search(r'unfamiliar', q['text'], re.I)):
             continue  # Section A and the unfamiliar-piece essay need the exam audio
-        if re.search(AUDIO, q['text']) or (code in ('9FR0', '9GN0') and comp == '01' and section in (None, 'A')):
+        # A psychology scenario can say 'listen to staff' and a statistics
+        # question can describe a laughter track. Neither needs a recording.
+        if (code in ('9FR0', '9GN0', '9MU0') and re.search(AUDIO, q['text'])) or (
+                code in ('9FR0', '9GN0') and comp == '01' and section in (None, 'A')):
             continue
         if q['number'] not in regions:
             continue
@@ -206,6 +215,8 @@ def build_paper(code, rec, src, year_label):
                            'difficulty_basis': 'position in paper and tariff (estimate)'},
             'question_type': 'extended_response' if q['marks'] >= 12 else 'structured',
         }
+        if assessment:
+            label_assessment(unit, assessment)
         if works:
             label_work(unit, q, edition)
         elif section in ('B', 'C') and code in ('9FR0', '9GN0') and comp == '02' or section in ('CRIM', 'CHILD', 'HEALTH'):
@@ -225,6 +236,8 @@ def build_paper(code, rec, src, year_label):
             if not hold:
                 assets[f'Q{n:02d}_full.webp'] = qr.crop(q['regions'])
         except ValueError:
+            if assessment or works:
+                raise
             continue
         assets[f'Q{n:02d}_scheme.webp'] = mark
         units.append(unit)
@@ -238,6 +251,8 @@ def build_paper(code, rec, src, year_label):
             paper['choice_groups'] = [[groups[k] for k in ('CRIM', 'CHILD', 'HEALTH') if k in groups]]
         else:
             paper['choice_groups'] = [groups[k] for k in ('B', 'C') if k in groups]
+    if assessment:
+        verify_assessment(paper, units, assessment)
     entry = write_pack(spec['slug'], paper, units, assets)
     marks = sum(u['marks'] for u in units)
     return paper, entry, f'{len(units)}/{len(qs)} questions, {marks} marks'
