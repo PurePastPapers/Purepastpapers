@@ -422,6 +422,16 @@
   margin: 3px 0 0;
   accent-color: var(--ink);
 }
+/* "what this option covers" under an option in the choose-your-questions dialog:
+   indented to line up with the label (checkbox 17px + 12px gap). */
+.choice-option__covers {
+  display: block;
+  margin: 1px 0 0 29px;
+}
+/* checkboxes are drawn wider than radios, so the label starts further right */
+.choice-option:has(input[type='checkbox']) .choice-option__covers {
+  margin-left: 40px;
+}
 .form-error {
   color: var(--crit-ink);
   font-weight: 550;

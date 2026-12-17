@@ -26,6 +26,19 @@ import { startSingle } from '../student.js';
 import { targetGrade } from '../subject-colours.js';
 import { banner, confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, openModal, pageHead, sourceBadge, toast } from '../ui.js';
 
+// A short "what is this option about" line for the choose-your-questions dialog: the set text or
+// route (Macbeth, Natural hazards), else the topics its questions are tagged with, up to three.
+// Nothing is shown when it would only repeat the label.
+function optionCovers(option, label) {
+  const named = [...new Set(option.map(question => question.work?.title || question.route_title).filter(Boolean))];
+  const topics = [...new Set(option.flatMap(question => (question.primary_spec_points || [])
+    .map(id => specIndex.topicOf(id)?.title).filter(Boolean)))];
+  // A named text already says what it covers; the topic would only repeat the section name.
+  const parts = (named.length ? named : topics).filter(part => !label.includes(part));
+  if (!parts.length) return '';
+  return parts.length > 3 ? `${parts.slice(0, 3).join(', ')} and more` : parts.join(', ');
+}
+
 export async function mount(element, context) {
   const [bundle] = await Promise.all([getBundle(context.params.subjectId), loadReportIndex()]);
   const { subject } = bundle;
@@ -298,10 +311,20 @@ export async function mount(element, context) {
               const fallbackLabel = workChoices && work ? `${questionRef(option[0])} · ${work.title} (${work.type})`
                 : ambiguous ? option.map(question => questionRef(question)).join(', ') : number ? `Question ${number}` : `Option ${optionIndex + 1}`;
               const label = paper.choice_option_labels?.[index]?.[optionIndex] || fallbackLabel;
-              return html`<label class="check">
-                <input type="${count === 1 ? 'radio' : 'checkbox'}" name="paper-option-${index}" value="${optionIndex}" />
-                <span>${label}</span>
-              </label>`;
+              // What the option covers, so "Hazards" can be told from "Ecosystems" before choosing.
+              const covers = optionCovers(option, label);
+              const marks = option.reduce((total, question) => total + (question.marks || 0), 0);
+              const note = [covers, marks ? plural(marks, 'mark') : ''].filter(Boolean).join(' · ');
+              const noteId = `paper-option-${index}-${optionIndex}-covers`;
+              // The note sits outside the label so the option's accessible name stays "Question 2";
+              // aria-describedby still reads it out.
+              return html`<div class="choice-option">
+                <label class="check">
+                  <input type="${count === 1 ? 'radio' : 'checkbox'}" name="paper-option-${index}" value="${optionIndex}" aria-describedby="${noteId}" />
+                  <span>${label}</span>
+                </label>
+                ${note ? html`<small class="choice-option__covers muted" id="${noteId}">${note}</small>` : ''}
+              </div>`;
             })}
           </fieldset>`;
         })}
