@@ -938,3 +938,24 @@ test('OCR graph, design, formula and statistics questions start with their requi
     ['ocrmatha', 'H240_2021_NOVEMBER_02_Q10_b', 8, .33, .50],
   ]) assert.ok(covers(part(slug, 'OCR_' + key).source_regions, page, top, bottom), key);
 });
+
+test('Question edges keep the final printed line and exclude adjacent tasks and footers', () => {
+  for (const [slug, id, page, low, high] of [
+    ['chem', 'OCR_H032_2024_JUNE_01_Q25_c', 21, 374, 376],
+    ['chem', 'OCR_H432_2017_JUNE_02_Q21_W', 29, 757, 760],
+    ['ocrbiology', 'OCR_H420_2021_NOVEMBER_03_Q05_a', 19, 270, 276],
+    ['spanish', 'AQA_7692_2020_AUTUMN_P1_Q07', 14, 374, 376],
+    ['aqaphysics', 'AQA_7408_2018_JUNE_3A_Q02_3', 13, 746, 750],
+    ['gcseenglit', 'EDUQAS_C720QS_2019_SUMMER_C2_Q31_U01', 20, 804, 807],
+    ['aqagcseenglit', 'AQA_8702_SAMPLE_01_Q13_P19', 16, 721, 722.6],
+  ]) {
+    const evidence = part(slug, id);
+    const last = (evidence.source_regions || evidence.question_regions).at(-1);
+    assert.equal(last.page, page);
+    const bottom = last.bbox[3] * 842;
+    assert.ok(bottom >= low && bottom <= high, id);
+  }
+  const first = part('psychology', 'AQA_7182_SAMPLE2_03_Q17_P00').source_regions[0];
+  assert.equal(first.page, 7);
+  assert.ok(first.bbox[1] * 842 >= 630.6 && first.bbox[1] * 842 <= 631.25);
+});

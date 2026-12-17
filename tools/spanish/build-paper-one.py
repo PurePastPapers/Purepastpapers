@@ -142,6 +142,10 @@ def whole_question_regions(s, q, qp):
                 + SPLIT.normalize(following, [[107, 63, 270, end]]))
     assert tariffs, (s, n)
     end = max(r.y1 for r in tariffs) + 2
+    if (s, n) == ('NOV20', 7):
+        # The notes heading starts just below the five language marks.
+        assert p.number == 13 and 376 < end < 379
+        end = 374.9
     if (s, n) == ('NOV21', 10):
         return SPLIT.normalize(p, [[45, start, 542, 110], [105, 205, 542, end]])
     return SPLIT.normalize(p, [[45, start, 555 if s == 'SPECIMEN' else 541, end]])

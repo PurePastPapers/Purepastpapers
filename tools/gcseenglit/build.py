@@ -86,6 +86,12 @@ def build_paper(paper, research, spec):
         if not primary or any(t not in leaves for t in primary + crossover):
             raise ValueError(f"Q{code}: invalid tags")
         image, scheme_image = root / f'Q{code}_U01.webp', root / f'Q{code}_U01_scheme.webp'
+        if pid == 'EDUQAS_C720QS_2019_SUMMER_C2' and code == '31':
+            # Keep the poet's name in full, just above the printer's reference.
+            last = q['regions'][-1]
+            if last['page'] != 20 or last['bbox'][3] not in (0.96188, 0.956657):
+                raise ValueError(f'{pid}: recheck end of the first unseen poem')
+            last['bbox'][3] = 0.956657
         qr.render(q['regions'] + q['extract_regions'], image)
         scheme = schemes[code]
         sr.render(scheme['indicative'] + scheme['grid'], scheme_image)

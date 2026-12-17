@@ -32,6 +32,22 @@ SUBJECT = 'OCR_ALEVEL_CHEM_H432'
 SIGNATURE = b'chem-build-v1'
 REPO = HERE.parents[1]
 
+# The last tariff is immediately above the next part or the end-of-paper heading.
+PRINTED_ENDS = {
+    ('OCR_H032_2024_JUNE_01', '25(c)'): (21, 2, 0.451772, 0.4453076),
+    ('OCR_H432_2017_JUNE_02', '21'): (29, 6, 0.905865, 0.9004739),
+}
+
+
+def finish_prompt(pid, unit):
+    end = PRINTED_ENDS.get((pid, unit['label']))
+    if end:
+        page, marks, old, new = end
+        last = unit['regions'][-1]
+        if (last['page'], unit['marks']) != (page, marks) or last['bbox'][3] not in (old, new):
+            raise ValueError(f"{pid} {unit['label']}: recheck final tariff")
+        last['bbox'][3] = new
+
 
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -138,6 +154,7 @@ def build_paper(paper, research, spec):
             raise ValueError(f"{u['label']}: invalid tags")
         name = slug(u['label'])
         image, scheme_image = root / f'{name}.webp', root / f'{name}_scheme.webp'
+        finish_prompt(pid, u)
         qr.render(u['regions'], image)
         sr.render(schemes[u['label']]['regions'], scheme_image)
         intros = []
