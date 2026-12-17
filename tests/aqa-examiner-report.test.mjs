@@ -93,3 +93,49 @@ test('archived GCSE Psychology reports keep all reviewed June 2019 question scop
     for (const id of omitted) assert.equal(feedback(id).scope, 'none');
   }
 });
+
+test('Trilogy report headings start after contents and retain the correct paper and tier', () => {
+  const {report, feedback} = paper('aqatrilogy', 'AQA_8464_2024_JUNE_P2H');
+  assert.equal(report.coverage_status, 'page_only');
+  assert.equal(feedback('Q01_1').scope, 'part');
+  assert.deepEqual(feedback('Q01_1').matches.find(m => m.relation === 'own').section.pages, [5]);
+  assert.ok(report.sections.every(s => s.pages.every(page => page > 3)));
+  const other = paper('aqatrilogy','AQA_8464_2024_JUNE_P2F');
+  assert.equal(sectionsFor(other.unit('Q01_1'),report).scope, 'none');
+});
+
+test('AQA distinguishes the discount for all of Physics Q11 from the single Foundation part', () => {
+  const whole = paper('aqagcsephysics', 'AQA_8463_2022_JUNE_1H').feedback('Q11_2');
+  assert.equal(whole.scope, 'full_question');
+  assert.deepEqual(whole.matches[0].section.pages, [3, 8]);
+  const part = paper('aqagcsephysics', 'AQA_8463_2018_JUNE_2F').feedback('Q12_1');
+  assert.equal(part.scope, 'part');
+  assert.deepEqual(part.matches.find(m => m.relation === 'own').section.pages, [9]);
+});
+
+test('all pinned archive links resolve to actual parts or parents and retain their report revision', () => {
+  const pinned = JSON.parse(readFileSync('tools/reports/aqa-science-sources.json'));
+  const index = read('reports/index.json');
+  for (const [pid, sha] of Object.entries(pinned)) {
+    const entry = index.papers[pid];
+    const report = read('reports/' + entry.file);
+    const pack = read('packs/' + entry.file);
+    assert.equal(report.paper_id, pid);
+    assert.equal(report.source_sha256, sha);
+    assert.equal(report.source_url, pack.papers[0].examiner_report_url);
+    assert.equal(report.sections.length, entry.sections);
+    assert.equal(report.coverage_status, 'page_only');
+    const ids = new Set();
+    for (const q of pack.questions.filter(q => !q.historical_only)) {
+      for (const {section, relation} of sectionsFor(q, report).matches) {
+        const target = section.targets[0];
+        assert.equal(target.q, q.question_number, q.question_id);
+        if (target.part) assert.equal(target.part, q.part_label, q.question_id);
+        assert.equal(relation, target.part ? 'own' : 'whole', q.question_id);
+        ids.add(section.id);
+      }
+    }
+    assert.equal(ids.size, entry.sections, pid);
+    assert.ok(report.sections.every(s => s.pages.length && s.pages.every(n => n >= 3 && n <= report.source_pages)));
+  }
+});
