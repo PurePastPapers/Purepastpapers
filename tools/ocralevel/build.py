@@ -22,6 +22,7 @@ warnings.filterwarnings('ignore')
 
 import pypdfium2 as pdfium
 
+from tools.boards.common import table_rows
 from tools.boards.common.packs import write_json, write_pack
 from tools.boards.ocr.science import asset_name, render, scheme_evidence
 from tools.boards.ocr.science_context import dependencies
@@ -335,6 +336,7 @@ def build_one(config, paper, sources, tree):
         for pdf in pdfs.values():
             pdf.close()
     runtime = runtime_paper(config, paper, [r['question_id'] for r in records])
+    table_rows.apply('ocr-alevel', pid, records, assets, qpath, spath)
     entry = write_pack(slug, runtime, records, assets)
     return {'paper_id': pid, 'status': 'built', **entry, 'units': len(records), 'mcq': mcq,
             'marks': sum(r['marks'] for r in records),

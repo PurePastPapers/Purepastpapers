@@ -82,6 +82,8 @@ def apply(review, pid, questions, assets, qp, ms, render, *, resolve_insert=None
                          'scheme_question_number', 'depends_on_question_ids', 'primary_spec_points'):
             if key_name in spec:
                 q[key_name] = deepcopy(spec[key_name])
+        if spec.get('scheme_scope') == 'part':
+            q.pop('scheme_part', None)
         if 'primary_spec_points' in spec:
             pv.update(tag_review='source_reviewed', tag_confidence=1,
                       tag_basis='Printed task and assessment guidance')

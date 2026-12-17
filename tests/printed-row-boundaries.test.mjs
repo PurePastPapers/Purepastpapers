@@ -13,6 +13,22 @@ function part(bank, id) {
   return paper(bank, id.slice(0, id.lastIndexOf('_Q'))).find(q => q.question_id === id).provenance;
 }
 
+test('OCR keeps worked designs, essay guidance and appendices with their own questions', () => {
+  const pages = (bank, id) => part(bank, id).scheme_regions.map(r => r.page);
+  const textiles = 'OCR_H405_2022_JUNE_01_Q04_';
+  assert.deepEqual(pages('ocrdttex', textiles + 'c'), [32]);
+  assert.deepEqual(pages('ocrdttex', textiles + 'd_i'), [33]);
+  assert.deepEqual(pages('ocrdttex', textiles + 'd_ii'), [34, 35, 36, 37, 38, 39, 40, 41]);
+  assert.deepEqual(pages('ocrdtprod', 'OCR_H406_2024_JUNE_02_Q06_W'), [29, 30, 31, 32, 33, 34, 35, 36, 37, 38]);
+  assert.deepEqual(pages('ocrpe', 'OCR_H555_2021_NOVEMBER_02_Q08_W'), [14, 15, 16, 17, 18]);
+  assert.deepEqual(pages('ocrphysb', 'OCR_H557_2024_JUNE_03_Q02_c'), [13, 20]);
+  const comparison = paper('ocrphysb', 'OCR_H557_2021_NOVEMBER_03');
+  for (const q of comparison.filter(q => q.question_id.includes('_Q03_b_'))) {
+    assert.equal(q.scheme_scope, 'part');
+    assert.equal(q.scheme_part, undefined);
+  }
+});
+
 test('D&T keeps printed diagrams with the right task and includes image-only model answers', () => {
   const tasks = key => paper('aqagcsedt', 'AQA_8552_' + key + '_W');
   const parts = (key, name) => tasks(key).find(q => q.part_label === name).provenance;
@@ -497,7 +513,7 @@ for (const file of files.filter(name => /^table-.*\.json$/.test(name))) {
         const id = pid + '_' + key, q = questions.get(id), pv = q.provenance;
         assert.equal(q.marks, unit.marks, id);
         for (const field of ['preview_text', 'multiple_choice', 'part_label', 'scheme_question_number',
-          'depends_on_question_ids', 'primary_spec_points', 'scheme_source_note']) {
+          'depends_on_question_ids', 'primary_spec_points', 'scheme_source_note', 'scheme_scope']) {
           if (field in unit) assert.deepEqual(q[field], unit[field], id);
         }
         if (unit.c) assert.deepEqual(pv.context_regions, unit.c, id);

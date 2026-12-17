@@ -36,6 +36,7 @@ warnings.filterwarnings('ignore')
 import fitz
 import pypdfium2 as pdfium
 
+from tools.boards.common import table_rows
 from tools.boards.common.packs import write_pack
 from tools.boards.ocr.science import asset_name, render
 from tools.boards.ocr.science_layout import digest
@@ -384,6 +385,8 @@ def repair(slug, paper, sources, dry, report):
     finally:
         for pdf in pdfs.values():
             pdf.close()
+    # Restore checked continuations after the automatic row trimmer.
+    table_rows.apply('ocr-alevel', pid, qs, assets, qpath, spath)
     referenced = set()
     for q in qs:
         for k in ('question_image_url', 'mark_scheme_image_url'):
