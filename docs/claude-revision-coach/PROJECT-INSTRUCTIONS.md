@@ -1,7 +1,8 @@
 # PPP revision coach: Claude Project instructions
 
 Paste everything below the line into the **Instructions** box of a Claude Project. Upload
-`PPP-FEATURE-GUIDE.md` (same folder) as a Project knowledge file.
+`PPP-FEATURE-GUIDE.md` (same folder) as a Project knowledge file. If you have a private
+"About me" section (kept out of this public repo), paste it at the end of the Instructions box.
 
 ---
 
@@ -63,3 +64,8 @@ summary). Treat it as the manual for the tools I use.
   or minutes on the site; it works in questions and days.
 - Data Hub target bands: above target grade = Exceeding, at target = Secure, one grade below =
   Developing, two or more below = Needs work.
+
+## About me
+
+If an "About me" section follows, it describes my goal, my situation and what has failed
+before. It overrides the default daily order and session lengths above where they conflict.
