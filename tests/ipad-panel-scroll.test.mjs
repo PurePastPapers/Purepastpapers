@@ -45,6 +45,19 @@ async function frames(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
+// Next scrolls the following question to the top of the page (js/ui/views/practice.js), smoothly
+// on desktop. Chromium does not stop that animation dead when a later instant scroll lands: the
+// page keeps moving for a frame or two (tens of pixels mid-animation), so a position read while
+// Next is still scrolling is stale by the time the editor opens. Wait for the question to arrive.
+async function nextScrollFinished(page, id) {
+  await page.waitForFunction(cardId => {
+    const card = document.querySelector(`[data-card="${cardId}"]`);
+    const top = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
+      + (parseFloat(getComputedStyle(card).scrollMarginTop) || 0);
+    return Math.abs(card.getBoundingClientRect().top - top) < 1;
+  }, id);
+}
+
 async function openWriting(card, selector, activate) {
   const button = card.locator(selector);
   await button.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -94,7 +107,10 @@ for (const { label, engine, touch, userAgent } of profiles) {
       await frames(page);
       assert.equal(await next.evaluate(node => window.followingQuestion === node), true, 'Next retains the loaded question');
       assert.equal(await first.locator('[data-open]').getAttribute('aria-expanded'), 'false');
-      if (!touch) await page.waitForFunction(id => Boolean(document.querySelector(`[data-card="${id}"] .qsplit`)?.dataset.qlayout), nextId);
+      if (!touch) {
+        await page.waitForFunction(id => Boolean(document.querySelector(`[data-card="${id}"] .qsplit`)?.dataset.qlayout), nextId);
+        await nextScrollFinished(page, nextId);
+      }
       const canvas = await openWriting(next, '[data-ink-toggle]', activate);
       const scheme = next.locator('[data-scheme]');
       if (touch) await activate(scheme);
