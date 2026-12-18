@@ -198,6 +198,23 @@ function ownerOf(specPointId, subjects) {
   return owner?.subject_id || null;
 }
 
+/**
+ * Link a question to textbook sections. An AI question has no links of its own: it takes
+ * those of the official question it is modelled on (provenance.shadow_of), which carries the
+ * same spec points. Without them the textbook topic list and textbook "covered" checks would
+ * leave out every AI question.
+ */
+function attachTextbook(textbooks, question, association) {
+  if (association) return textbooks.index.attach(question, association);
+  const inherited = question.source_type !== 'real_past_paper' && textbooks.links[question.provenance?.shadow_of];
+  if (!inherited) return question;
+  try {
+    return textbooks.index.attach(question, inherited);
+  } catch {
+    return question; // spec points differ from the original's, so its links do not fit
+  }
+}
+
 function loadBundleFiles(subjectId) {
   return Promise.all([
     ensureSpec(subjectId),
@@ -231,7 +248,7 @@ async function loadBundle(subjectId) {
     }
   }
   if (textbooks) for (const [id, question] of questionsById) {
-    questionsById.set(id, textbooks.index.attach(question, textbooks.links[id]));
+    questionsById.set(id, attachTextbook(textbooks, question, textbooks.links[id]));
   }
 
   for (const [id, question] of questionsById) {
