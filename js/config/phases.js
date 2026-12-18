@@ -16,10 +16,10 @@ export const PHASES = [
   {
     id: 2,
     // 'partial': AI practice papers are live (Edexcel GCSE and A-level Maths), and AI specification
-    // questions are live for A-level History; other subjects come next.
+    // questions are live for A-level History and A-level Politics; other subjects come next.
     status: 'partial',
     title: 'AI questions and AI past papers',
-    summary: 'AI practice papers modelled on real papers, with full mark schemes: live for Edexcel GCSE and A-level Maths. AI questions by specification point: live for Edexcel A-level History, with more subjects next.',
+    summary: 'AI practice papers modelled on real papers, with full mark schemes: live for Edexcel GCSE and A-level Maths. AI questions by specification point: live for Edexcel A-level History and AQA A-level Politics, with more subjects next.',
   },
   {
     id: 3,
@@ -61,14 +61,15 @@ export const FEATURES = {
     ],
   },
   // Standalone AI-written questions tagged to spec points (source_type ai_spec_question,
-  // data/packs/history-ai). So far: Edexcel A-level History 9HI0 Route H.
+  // data/packs/history-ai, data/packs/politics-ai). So far: Edexcel A-level History 9HI0 Route H
+  // and AQA A-level Politics 7152.
   aiQuestionPool: {
     phase: 2,
     enabled: true,
     title: 'AI specification questions',
     lead: 'Standalone AI-written questions for specification points, including ones that have not come up on real papers yet.',
     points: [
-      'Available for Edexcel A-level History (Route H) so far, with more subjects to follow.',
+      'Available for Edexcel A-level History (Route H) and AQA A-level Politics so far, with more subjects to follow.',
       'Every question has a full mark scheme and is tagged to the specification, so topic filters work on it.',
       'Checked against the specification and past papers, and fact-checked by a separate review, before it is published.',
       'Always labelled AI-written and kept apart from official papers. In Practice they appear only when you choose AI questions.',
