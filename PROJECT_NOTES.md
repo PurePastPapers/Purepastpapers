@@ -60,6 +60,9 @@ AQA; five difficulty levels (Easy, Medium, Hard, Extra hard, Mixed).
   `main` builds and publishes; PR branches get preview builds. It shows on each commit as
   the check run **"Workers Builds: purepastpapers"**. The build log is only in the Cloudflare
   dashboard (Workers → purepastpapers → Builds). Publishing can take 25-45 minutes to show.
+- **Build minutes:** where they go and the proposed dashboard changes (watch paths, previews
+  off, build cache) are in `docs/CLOUDFLARE-BUILDS.md`; the watch-path list is checked by
+  `tests/watch-paths.test.mjs`.
 - **Build step:** `node tools/perf/build-data-cache.mjs` writes git-ignored
   `data/cache/<hash>.json` (one packs file per subject plus hashed copies) and
   `data/cache-manifest.json`. The client falls back to the per-paper files if the cache is
