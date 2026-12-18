@@ -63,6 +63,9 @@ ROTATED = {
 
 # OCR's public 2025 June Unit 1 insert link serves the 2024 June research brief, which
 # does not match the 2025 questions, so it is not attached.
+# Unit 1 Section B is written around each year's pre-release research brief, so old
+# Section B questions are held out of practice and paper sittings (William, 18 Dec 2026).
+PRE_RELEASE_HELD = "Unit 1 Section B is based on OCR's pre-release research brief, which changes every year, so these questions are left out of Practice and Past papers for now. Prepare for Section B with this year's pre-release from your teacher."
 NO_BRIEF = {'OCR_CTECBUS_2025_JUNE_U1': 'OCR\'s public insert for this series is the June 2024 research brief, so it is not attached.'}
 
 # The mark scheme prints Q21's level descriptors as full-width rows with no ruled table.
@@ -437,6 +440,8 @@ def build_paper(paper, research, spec):
             ctx_out['intros'] = intros
         if figures:
             ctx_out['figures'] = figures
+        if is_bus and unit_no == 1 and section == 'B':
+            ctx_out['required_stimulus_unavailable'] = PRE_RELEASE_HELD
         if (pid, label) in CONTEXT_BRIDGES:
             ctx_out['shared_stem_html'] = CONTEXT_BRIDGES[pid, label]
         scope = schemes[label]['scope']

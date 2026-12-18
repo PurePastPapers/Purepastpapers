@@ -150,10 +150,14 @@ function unavailableStimulusBanner(bundle, links) {
   if (!held.length) return '';
   const reasons = [...new Set(held.map((question) => question.context.required_stimulus_unavailable))];
   const board = bundle.subject.board || 'the exam board';
-  const reason = held.some((question) => /recording/i.test(question.context.required_stimulus_unavailable))
+  const recordings = held.some((question) => /recording/i.test(question.context.required_stimulus_unavailable));
+  const reason = recordings
     ? `They need ${board}'s listening recordings, which are not public. Use the official papers with your teacher's copy of the recordings.`
     : reasons.length === 1 ? reasons[0] : 'The original materials they need could not be included.';
-  return banner(html`${plural(held.length, 'question')} from this subject's papers ${held.length === 1 ? 'is' : 'are'} not in practice. ${reason} <a href="${links.papers(bundle.subject.subject_id, 'real_past_paper')}">See them in Past papers</a>.`, { type: 'warn' });
+  // Only recording questions point to Past papers (the official paper plus the recording);
+  // old pre-release sections such as CTEC Business Unit 1 Section B are held out there too.
+  const seeThem = recordings ? html` <a href="${links.papers(bundle.subject.subject_id, 'real_past_paper')}">See them in Past papers</a>.` : '';
+  return banner(html`${plural(held.length, 'question')} from this subject's papers ${held.length === 1 ? 'is' : 'are'} not in practice. ${reason}${seeThem}`, { type: 'warn' });
 }
 
 export async function mount(element, context) {
