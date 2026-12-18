@@ -315,13 +315,15 @@ Recently shipped (on `main`; listed because older notes say otherwise):
   migration `20261211120000_student_homework_records.sql` (applied).
 - Teacher "Progress" page per pupil (`js/ui/views/teacher-pupil.js`,
   `#/teacher/class/:classId/pupil/:studentId`): live since PR #177 (2 Dec).
-- Flashcard deck build & deep audit (12 Dec 2026, PR #480 merged + live Supabase):
+- Flashcard deck build & deep audit (12 Dec 2026, PRs #480 & #576 merged + live Supabase):
   published brand-new `AQA_GCSE_BUS_8132_CONTENT` (185 cards, `2026-12-12`), automated
-  structural audit (`2026-12-12-audit`), deep card-by-card fixes Batches 1–3
-  (`2026-12-12-deep-audit-b1`/`b2`/`b3`, 372 card patches across 15 Reach Free subjects),
-  and 185 depth-expansion cards across 10 catalogues (`2026-12-12-depth-exp`). Batch 4
-  deep audit (5 more Reach Free subjects, 2,126 cards; 204 patches in
-  `supabase/ops/deep_audit_fixes_batch4_2026_12_12.sql`) is validated and ready to publish.
+  structural audit (`2026-12-12-audit`), deep card-by-card fixes Batches 1–4
+  (`2026-12-12-deep-audit-b1`/`b2`/`b3`/`b4`, 576 card patches across 20 Reach Free
+  subjects, including all 144 `EDX_AS_MATH_8MA0_ATOMIC` spec tags), and 185 depth-expansion
+  cards across 10 catalogues (`2026-12-12-depth-exp`). Batch 5 deep audit (5 more Reach Free
+  subjects, 2,656 cards; 85 patches in `supabase/ops/deep_audit_fixes_batch5_2026_12_12.sql`,
+  incl. 100% of missing `PPP::Spec::*` tags in `9ET0_MARK` and `C720QS_MARK`) is validated
+  and ready to publish.
 
 Built but **waiting for William's approval** (mockups exist; do not ship without his OK):
 - AI feedback saved with attempts + teacher-side AI suggestions on homework: branch
