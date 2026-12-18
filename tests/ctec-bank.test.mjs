@@ -7,7 +7,7 @@ import { isCompletePaper } from '../js/engine/analytics.js';
 import { expandLinkedIds, linkGroups, runnerItems } from '../js/engine/linked-parts.js';
 import { filterQuestionCards } from '../js/engine/filter-engine.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
-import { paperSessionQuestionIds } from '../js/engine/paper-choice.js';
+import { paperPracticeEntries, paperSessionQuestionIds } from '../js/engine/paper-choice.js';
 import { testEntries, testPool } from '../js/engine/practice-modes.js';
 
 const bytes = path => readFileSync(new URL(`../${path}`, import.meta.url));
@@ -44,8 +44,11 @@ for (const [subjectId, meta] of Object.entries(SUBJECTS)) {
       assert.equal(paper.available_marks, paper.total_marks - excluded);
       assert.equal(isCompletePaper(paper), !excluded);
       // A paper with parts withheld by OCR is practised by question, not as a timed paper.
-      if (!excluded) assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, questionsById), paper.question_ids);
-      assert.equal(testPool(pack.questions, papersById).length, pack.questions.length);
+      const held = pack.questions.filter(part => part.context.required_stimulus_unavailable);
+      // Business Unit 1 Section B (pre-release) is held out, so that paper is sat from its PDF.
+      if (!excluded && !held.length) assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, questionsById), paper.question_ids);
+      if (held.length) assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, questionsById), []);
+      assert.equal(testPool(pack.questions, papersById).length, pack.questions.length - held.length);
       assert.match(paper.title, /^(January|June) 20\d\d · Unit \d: /);
       assert.match(paper.full_paper_pdf_url, /^https:\/\/www\.ocr\.org\.uk\/Images\//);
       const source = inventory.papers.find(row => row.paper_id === paper.paper_id);
@@ -102,6 +105,30 @@ test('Business context: Unit 1 scenario and research brief, Unit 2 passages; no 
   assert.equal(unit('OCR_CTECBUS_2025_JUNE_U1', '22').context.figures, undefined);
   assert.deepEqual(unit('OCR_CTECBUS_2022_JUNE_U2', '3').context.intros.map(item => item.label), ['Text 3']);
   assert(!index.some(entry => /OCR_CTECBUS_\d{4}_\w+_U3/.test(entry.file)), 'Business Unit 3 is not sat at the school');
+});
+
+test('Business Unit 1 Section B (built on the yearly pre-release) is out of Practice and paper lists', () => {
+  const entries = index.filter(entry => /^ctecbus\//.test(entry.file));
+  let held = 0;
+  for (const entry of entries) {
+    const pack = json(`data/packs/${entry.file}`);
+    const [paper] = pack.papers;
+    for (const part of pack.questions) {
+      const sectionB = paper.paper_code === 'U1' && ['21', '22', '23', '24', '25'].includes(part.question_number);
+      assert.equal(Boolean(part.context.required_stimulus_unavailable), sectionB, part.question_id);
+      if (sectionB) {
+        held += 1;
+        assert.match(part.context.required_stimulus_unavailable, /pre-release/);
+        assert.match(part.context.intros[0].label, /Section B/);
+      }
+    }
+    const papersById = new Map([[paper.paper_id, paper]]);
+    const questionsById = new Map(pack.questions.map(part => [part.question_id, part]));
+    const listed = paperPracticeEntries(pack.questions, questionsById).flatMap(entry => entry.parts || [entry]);
+    assert(listed.every(part => !part.context.required_stimulus_unavailable));
+    assert(testPool(pack.questions, papersById).every(part => !part.context.required_stimulus_unavailable));
+  }
+  assert.equal(held, 45);
 });
 
 test('Sport: a figure printed under a part stays in that part, not in the next question', () => {

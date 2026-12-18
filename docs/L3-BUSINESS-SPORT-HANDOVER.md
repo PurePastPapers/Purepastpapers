@@ -19,6 +19,12 @@ removed (as for IT), so only real OCR papers are shown.
   examiners' report. Login-only routes (Teach Cambridge) were not used.
 - OCR's public June 2025 Unit 1 insert link serves the June 2024 research brief, so no brief
   is attached to June 2025 Section B (noted on the paper as `source_note`).
+- Business Unit 1 Section B (Q21-25, 45 parts across 9 papers) is held out of Practice and
+  the paper question lists (William, 18 December 2026): it is written around each year's
+  pre-release research brief, which changes every year. `build.py` sets
+  `context.required_stimulus_unavailable` (`PRE_RELEASE_HELD`) on those parts, which shows the
+  disclaimer in Practice and on the paper page; full Unit 1 sittings fall back to the PDF.
+  Delete that line in `build.py` and the field in the packs to bring Section B back.
 - Business Unit 3 Business decisions (optional exam) is not imported: William confirmed on
   29 November 2026 that the school sits Units 1 and 2 only. The pipeline still supports it
   (case-study pages as figures, the January 2025 copyright exclusion in `build.py`): add
