@@ -27,7 +27,7 @@ import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
-import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
+import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedSpagSource, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -2129,7 +2129,8 @@ export async function mount(element, context) {
             const uses = linkedUses(part, entry);
             const partId = part.question_id;
             const key = partStateKey(id, partId);
-            return html`<section class="qgroup__part" aria-label="Part ${label(part)}">
+            const spag = linkedSpagSource(part, entry);
+            return html`<section class="qgroup__part" aria-label="Part ${label(part)}" ${spag ? html`data-shared-answer="${partId}"` : ''}>
               <div class="qsplit" data-qlayout="below">
                 <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
                   <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
@@ -2142,12 +2143,12 @@ export async function mount(element, context) {
                   </div>` : ''}
                 </div>
                 ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
-                  ${isChoiceOnly(part) ? choiceOnlyAnswer(part, answerOf(id, partId), `${label(part)} of ${ref}`) : html`
+                  ${spag ? '' : html`${isChoiceOnly(part) ? choiceOnlyAnswer(part, answerOf(id, partId), `${label(part)} of ${ref}`) : html`
                     ${writingControls(id, partId, Boolean(state.inkOpen[key]), part.marks)}
                     ${writtenAnswer({ question: part, value: answerOf(id, partId), label: `Your answer to ${label(part)}`,
                       accessibleLabel: `Your answer to ${label(part)} of ${ref}`, hidden: Boolean(state.inkOpen[key] || hasPaper(id, partId)) })}`}
                   ${draftStatusLine(key)}
-                  ${aiControlsPractice(part, id, partId)}
+                  ${aiControlsPractice(part, id, partId)}`}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>` : ''}
               </div>

@@ -1,5 +1,6 @@
 // Replay saved tests against checked source repairs. Run from the repository root.
 // Pass the former commit and the changed pack paths. Use --write to update the registry.
+// Use --revised-prompts FILE for frozen exports whose prompt omitted answering material.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -7,7 +8,11 @@ import { createTestSnapshot, pinTestCrops, resolveTestSnapshot, scoreTestSnapsho
 import { sourceAuditSnapshotRevisions } from '../../../../js/engine/source-audit-snapshot-revisions.js';
 
 const [former, ...args] = process.argv.slice(2);
-const paths = args.filter(arg => arg !== '--write');
+const revisedAt = args.indexOf('--revised-prompts');
+const revisedFile = revisedAt < 0 ? null : args[revisedAt + 1];
+const revisedPrompts = new Set(revisedFile ? JSON.parse(readFileSync(revisedFile, 'utf8')) : []);
+const paths = args.filter((arg, index) => arg !== '--write'
+  && (revisedAt < 0 || (index !== revisedAt && index !== revisedAt + 1)));
 assert.match(former, /^[a-f0-9]{40}$/);
 assert.ok(paths.length);
 const readOld = path => JSON.parse(execFileSync('git', ['show', former + ':' + path], { maxBuffer: 40 * 1024 * 1024 }));
@@ -49,7 +54,9 @@ for (const file of paths) {
   assert.deepEqual([...old.bundle.questionsById.keys()], [...next.bundle.questionsById.keys()], file);
   for (const [id, question] of next.bundle.questionsById) {
     const before = old.bundle.questionsById.get(id);
-    for (const field of ['marks', 'paper_id', 'question_number', 'part_label', 'include_in_custom_pool', 'depends_on_question_ids']) {
+    const fields = ['marks', 'paper_id', 'question_number', 'part_label', 'include_in_custom_pool'];
+    if (!revisedPrompts.has(id)) fields.push('depends_on_question_ids');
+    for (const field of fields) {
       assert.deepEqual(before[field], question[field], id + ' ' + field);
     }
     const original = await old.snap(id);
@@ -62,6 +69,7 @@ for (const file of paths) {
       continue;
     }
     const entry = { before: prior.fingerprint, after: updated.fingerprint };
+    if (revisedPrompts.has(id)) entry.promptRevised = true;
     const checks = [['promptCrops', 'compatibleCrops'], ['schemeCrops', 'compatibleSchemeCrops']];
     for (const [field, property] of checks) {
       if (prior[field] !== updated[field]) entry[property] = [prior[field], updated[field]];
@@ -73,6 +81,7 @@ for (const file of paths) {
         return record;
       }
       const revised = { ...record, after: updated.fingerprint };
+      if (entry.promptRevised) revised.promptRevised = true;
       for (const [field, property] of checks) {
         if (!entry[property]) continue;
         if (record[property]) assert.equal(record[property][1], prior[field], id);

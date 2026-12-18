@@ -1,0 +1,100 @@
+{
+  "phase2_ocr_a": {
+    "papers": [
+      "OCR_J383_2021_NOVEMBER_03",
+      "OCR_J384_2022_JUNE_03"
+    ],
+    "instance": "/root/phase2_ocr_a",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max"
+  },
+  "phase2_ocr_b": {
+    "papers": [
+      "OCR_J384_2022_JUNE_03",
+      "OCR_J383_2021_NOVEMBER_03"
+    ],
+    "instance": "/root/phase2_ocr_b",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max"
+  },
+  "phase2_eduqas_a": {
+    "papers": [
+      "EDUQAS_C111QS_2019_SUMMER_3",
+      "EDUQAS_C112QS_2018_SUMMER_3"
+    ],
+    "instance": "/root/phase2_eduqas_a",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max"
+  },
+  "phase2_eduqas_b": {
+    "papers": [
+      "EDUQAS_C112QS_2018_SUMMER_3",
+      "EDUQAS_C111QS_2019_SUMMER_3"
+    ],
+    "instance": "/root/phase2_eduqas_b",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max"
+  },
+  "phase2_fm_a": {
+    "papers": [
+      "EDX_8FM0_2018_JUNE_23",
+      "EDX_9FM0_2024_JUNE_P1"
+    ],
+    "instance": "/root/phase2_fm_a",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max"
+  },
+  "phase2_fm_b": {
+    "papers": [
+      "EDX_9FM0_2024_JUNE_P1",
+      "EDX_8FM0_2018_JUNE_23"
+    ],
+    "instance": "/root/phase2_fm_b",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max"
+  },
+  "phase2_geo_a_second_1": {
+    "papers": [
+      "EDUQAS_C111QS_2019_SUMMER_3"
+    ],
+    "instance": "/root/phase2_geo_a_second_1",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max",
+    "question_ids": [
+      "EDUQAS_C111QS_2019_SUMMER_3_Q01_P01",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q01_P02",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q01_P03",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q01_P04",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q01_P05",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q01_P06",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q01_P07",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q02_P08",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q02_P09",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q02_P10",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q02_P11",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q02_P12"
+    ]
+  },
+  "phase2_geo_a_second_2": {
+    "papers": [
+      "EDUQAS_C111QS_2019_SUMMER_3"
+    ],
+    "instance": "/root/phase2_geo_a_second_2",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max",
+    "question_ids": [
+      "EDUQAS_C111QS_2019_SUMMER_3_Q02_P13",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q02_P14",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P15",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P16",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P17",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P18",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P19",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P20",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P21",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P22",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P23",
+      "EDUQAS_C111QS_2019_SUMMER_3_Q03_P24"
+    ]
+  }
+}
