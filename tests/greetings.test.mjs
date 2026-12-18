@@ -18,12 +18,20 @@ test('every date of the year, 29 February included, has a greeting that names th
   assert.equal(Object.keys(DAILY_GREETINGS).length, 366);
 });
 
-test('special days carry their own note; ordinary days keep the usual line', () => {
+test('special days carry their own note, or keep the usual line when they have none', () => {
   assert.deepEqual(greetingFor('Sam', new Date(2026, 11, 25)), { heading: 'Merry Christmas, Sam', note: DEFAULT_NOTE });
   const newton = greetingFor('Sam', new Date(2027, 0, 4));
   assert.equal(newton.heading, 'Gravity says hi, Sam');
   assert.match(newton.note, /Isaac Newton/);
-  assert.equal(greetingFor('Sam', new Date(2027, 0, 6)).note, DEFAULT_NOTE);
+  assert.deepEqual(greetingFor('Sam', new Date(2027, 0, 6)), {
+    heading: 'Happy Epiphany, Sam',
+    note: 'Epiphany, the twelfth day of Christmas, is on 6 January',
+  });
+});
+
+test('no greeting is used on two dates', () => {
+  const lines = Object.values(DAILY_GREETINGS).map((entry) => entry.greeting);
+  assert.equal(new Set(lines).size, lines.length);
 });
 
 test('a date with two greetings can show either', () => {
