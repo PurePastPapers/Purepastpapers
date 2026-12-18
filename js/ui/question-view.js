@@ -13,7 +13,7 @@ const image = sourceImage;
 
 /** AI-written practice questions say so, and name the official question they are modelled on. */
 export function aiQuestionNote(question) {
-  if (question.source_type !== 'ai_past_paper') return '';
+  if (question.source_type !== 'ai_past_paper' && question.source_type !== 'ai_spec_question') return '';
   const origin = question.provenance?.modelled_on;
   return html`<p class="small muted ai-note">${icon('sparkle', { size: 14 })} AI-written practice question${origin ? `, modelled on ${origin}` : ''}. Not an official ${question.board || 'exam board'} question.</p>`;
 }
