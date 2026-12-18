@@ -8,7 +8,7 @@ export const PRIVACY_POLICY_VERSION = '2026-12-03';
 // Shown to people who agreed to an earlier version. Update it with the version.
 export const PRIVACY_WHATS_CHANGED = 'What’s new: if you’re in a class at a school, the school’s senior leaders can see your marks in every subject. Never your answers.';
 export const PRIVACY_POLICY_URL = '/privacy/';
-export const PRIVACY_CONTACT_EMAIL = 'william@burdis.org';
+export const PRIVACY_CONTACT_EMAIL = 'purepastpapershelp@gmail.com';
 
 // Accounts that existed before online agreement started had agreed on paper. If one of those
 // declines a policy, it is signed out and kept. An account made after this moment that has
