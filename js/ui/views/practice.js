@@ -59,7 +59,7 @@ const SOURCE_CHOICES = [
   { id: 'official', label: 'Past-paper practice', types: ['real_past_paper'],
     hint: 'Original past-paper questions and official sample assessments.' },
   { id: 'ai', label: 'AI questions', types: ['ai_past_paper', 'ai_spec_question'], feature: 'aiPastPapers',
-    hint: 'AI-written questions modelled on real past-paper questions, each with a full mark scheme. They are labelled AI-written and are not from the exam board.' },
+    hint: 'AI-written practice questions, each with a full mark scheme. They are labelled AI-written and are not from the exam board.' },
   { id: 'both', label: 'Both', types: ['real_past_paper', 'ai_past_paper', 'ai_spec_question'], feature: 'aiPastPapers',
     hint: 'Official and AI-written questions together. AI-written questions are always labelled.' },
 ];
@@ -1541,7 +1541,7 @@ export async function mount(element, context) {
           </button>`;
         })}
       </div>
-      ${isEnabled('aiPastPapers') && !hasAiQuestions ? html`<p class="field__hint">No AI questions for this subject yet. AI practice papers are available for Edexcel GCSE and A-level Maths.</p>`
+      ${isEnabled('aiPastPapers') && !hasAiQuestions ? html`<p class="field__hint">No AI questions for this subject yet. AI questions are available for Edexcel GCSE and A-level Maths and A-level History.</p>`
         : isEnabled('aiPastPapers') || isEnabled('aiQuestionPool') ? '' : html`<p class="field__hint">${soonBadge('aiQuestionPool')} ${FEATURES.aiQuestionPool.title} join the pool in Phase 2.</p>`}
     </fieldset>`;
   }

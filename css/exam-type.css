@@ -309,3 +309,19 @@
 .xq-w660{width:660px} .xq-w670{width:670px} .xq-w680{width:680px} .xq-w690{width:690px} .xq-w700{width:700px} .xq-w710{width:710px}
 .xq-w720{width:720px} .xq-w730{width:730px} .xq-w740{width:740px} .xq-w750{width:750px} .xq-w760{width:760px} .xq-w770{width:770px}
 .xq-w780{width:780px} .xq-w790{width:790px} .xq-w800{width:800px}
+
+/* AI-written History sources and extracts (data/packs/history-ai, tools/history/build_ai_questions.py) */
+.xq--sources { font-size: 17px; }
+.xq-srctitle { text-align: center; }
+.xq-srcai { margin-top: 0.3em; font: italic 14.5px/1.45 var(--font, sans-serif); color: var(--xq-soft); text-align: center; }
+.xq-src { margin-top: 1em; padding-top: 0.8em; border-top: 1px solid var(--xq-rule); }
+.xq-srchead { font-size: 0.94em; }
+.xq-srchead i { color: var(--xq-soft); }
+.xq-srcnote { margin-top: 0.6em; font-size: 0.88em; font-style: italic; }
+.xms-levels { margin-top: 6px; font-size: 15px; }
+.xms-levels td:nth-child(1), .xms-levels td:nth-child(2) { white-space: nowrap; font-weight: 700; }
+.xms--essay > .xms-h { display: block; margin-top: 12px; }
+.xms--essay > .xms-h:first-child { margin-top: 0; }
+.xms--essay .xms-guide .xms-h { display: block; margin-top: 12px; }
+.xms--essay .xms-guide p { margin-top: 6px; }
+@media (max-width: 560px) { .xq--sources { font-size: 15.5px; } }
