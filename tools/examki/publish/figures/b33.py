@@ -30,7 +30,7 @@ def scatter21(sh, k):
     p.box_axes('x', 'y', x_ticks=range(0, xm + 1, sx), y_ticks=range(0, ym + 1, sy))
     p.points(pts)
     lst = ', '.join(f'({_fmt(a)}, {_fmt(b)})' for a, b in pts)
-    alt = (f'Scatter diagram on graph paper of y against x, x axis from 0 to {xm} in steps of {sx}, y axis from 0 to {ym} '
+    alt = (f'Scatter diagram on graph paper of y against x, x axis numbered 0 to {xm // sx * sx} in steps of {sx}, y axis numbered 0 to {ym // sy * sy} '
            f'in steps of {sy}. The {n} points plotted are: {lst}.')
     return [F(p.save(), alt=alt)]
 
