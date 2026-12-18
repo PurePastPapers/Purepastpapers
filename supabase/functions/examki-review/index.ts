@@ -15,7 +15,7 @@ type ReviewRequest = {
   revision: number;
   marks: number;
   unaided: boolean;
-  // "That felt easy". Only valid with full marks and unaided; absent from older clients.
+  // "That felt easy". Only valid with an unaided pass; absent from older clients.
   easy?: boolean;
 };
 
@@ -144,6 +144,7 @@ export async function handleExamkiReview(
       easy: action.easy === true,
       reviewedAt: prepared.reviewed_at,
       retention: prepared.retention,
+      exams: Array.isArray(prepared.exams) ? prepared.exams : [],
     });
     if (log.rating !== prepared.rating) throw new Error('Scheduler grade differs from the prepared attempt');
     const saved = await rpc('examki_commit_review', {

@@ -6,6 +6,8 @@ import {
   Rating,
   State,
 } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
+import { DAY_MS, shapeDueForExam } from './exam.js';
+import { passesMarks } from './pass.js';
 
 export const SCHEDULER_VERSION = `ts-fsrs@5.2.3/${FSRSVersion}`;
 export const DEFAULT_RETENTION = 75;
@@ -37,31 +39,38 @@ export function validateExamkiRetention(retention) {
 
 /**
  * Four levels, from marks and two ticks. The database derives the same rating (prepare_review)
- * and the Edge Function refuses a mismatch, so change all three together.
- *   Good  full marks, unaided
- *   Easy  full marks, unaided, and the pupil ticked "that felt easy"
- *   Hard  half the marks or more but not a full unaided answer (including full marks with help)
+ * and the Edge Function refuses a mismatch, so change all three together. A "pass" is full marks,
+ * or 75% on a question worth 9 marks or more (js/examki/pass.js).
+ *   Good  a pass, unaided
+ *   Easy  a pass, unaided, and the pupil ticked "that felt easy"
+ *   Hard  half the marks or more but not an unaided pass (including a pass with help)
  *   Again under half the marks
- * `easy` counts only with full unaided marks; anything else with it ticked is refused.
+ * `easy` counts only with an unaided pass; anything else with it ticked is refused.
  */
 export function gradeFromMarks({ marksAwarded, maxMarks, unaided, easy = false }) {
   if (!Number.isSafeInteger(marksAwarded) || !Number.isSafeInteger(maxMarks)
     || maxMarks <= 0 || marksAwarded < 0 || marksAwarded > maxMarks) {
     throw new RangeError('Enter a valid mark before reviewing an Examki question.');
   }
-  const unaidedFull = marksAwarded === maxMarks && unaided === true;
-  if (easy === true && !unaidedFull) throw new RangeError('Easy needs full marks without help.');
-  if (unaidedFull) return easy === true ? Rating.Easy : Rating.Good;
+  const unaidedPass = passesMarks(marksAwarded, maxMarks) && unaided === true;
+  if (easy === true && !unaidedPass) throw new RangeError('Easy needs a pass without help.');
+  if (unaidedPass) return easy === true ? Rating.Easy : Rating.Good;
   return marksAwarded * 2 >= maxMarks ? Rating.Hard : Rating.Again;
 }
 
-/** Full unaided marks: Good or Easy. Hard and Again are both "not there yet". */
+/** A pass without help: Good or Easy. Hard and Again are both "not there yet". */
 export const earnedFullMarks = (rating) => rating === 'Good' || rating === 'Easy';
 export const missedRating = (rating) => rating === 'Again' || rating === 'Hard';
 
-// Newly missed cards retry after one minute. Established cards that lapse retry after five.
-export const LEARNING_STEPS = Object.freeze(['1m']);
-export const RELEARNING_STEPS = Object.freeze(['5m']);
+// No minute-long steps. A retry a minute after reading the mark scheme only tests memory of the
+// scheme, and a run of new misses becomes a pile of "answer it again now" loops. (Examki used
+// one-minute and five-minute steps from 12 December 2026 until next-day retries; before
+// PR 517 it also had none. js/examki/memory.js replays all three eras.)
+export const LEARNING_STEPS = Object.freeze([]);
+export const RELEARNING_STEPS = Object.freeze([]);
+// Without steps FSRS can send a lapsed established card out for a week or more. A review that is
+// not there yet (Again or Hard) always comes back within a day, so it is never left to fade.
+export const MISS_RETRY_DAYS = 1;
 
 function restoreCard(state, reviewedAt) {
   if (state == null) return createEmptyCard(reviewedAt);
@@ -74,7 +83,9 @@ function restoreCard(state, reviewedAt) {
 }
 
 /** Applies a single graded review. Use the trusted persisted preferences and review time. */
-export function rateExamkiCard({ state, marksAwarded, maxMarks, unaided, easy = false, reviewedAt, retention = DEFAULT_RETENTION }) {
+export function rateExamkiCard({
+  state, marksAwarded, maxMarks, unaided, easy = false, reviewedAt, retention = DEFAULT_RETENTION, exams = [],
+}) {
   const grade = gradeFromMarks({ marksAwarded, maxMarks, unaided, easy });
   const review = timestamp(reviewedAt);
   const scheduler = fsrs(generatorParameters({
@@ -85,10 +96,17 @@ export function rateExamkiCard({ state, marksAwarded, maxMarks, unaided, easy = 
     relearning_steps: [...RELEARNING_STEPS],
   }));
   const { card } = scheduler.next(restoreCard(state, review), review, grade);
+  // An Again or Hard comes back within a day, and exam dates pull a due time in (js/examki/exam.js). Both
+  // only ever shorten a due time. Memory state is untouched.
+  const missDue = grade === Rating.Again || grade === Rating.Hard
+    ? new Date(Math.min(card.due.getTime(), review.getTime() + MISS_RETRY_DAYS * DAY_MS)) : card.due;
+  const due = shapeDueForExam({ due: missDue, reviewedAt: review, exams });
+  const shaped = due.getTime() !== card.due.getTime();
   return {
     card: {
       ...card,
-      due: card.due.toISOString(),
+      due: due.toISOString(),
+      ...(shaped ? { scheduled_days: Math.max(0, Math.round((due.getTime() - review.getTime()) / DAY_MS)) } : {}),
       state: State[card.state],
       last_review: card.last_review.toISOString(),
     },

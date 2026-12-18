@@ -13,12 +13,15 @@ import * as examki from '../../data/examki.js';
 import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
+import { EXAM_KINDS, examListProblem, localDateString, MAX_DATES_PER_SUBJECT, MAX_EXAM_HORIZON_DAYS, nextExam } from '../../examki/exam.js?v=exam-2';
 import { buildClaudeExport, plainText } from '../../examki/export.js?v=export-2';
-import { earnedFullMarks } from '../../examki/scheduler.js?v=grades-1';
+import { BIG_QUESTION_MARKS, passesMarks } from '../../examki/pass.js';
+import { whyAgain } from '../../examki/result.js?v=result-2';
+import { earnedFullMarks } from '../../examki/scheduler.js?v=grades-2';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi, createExamkiAiCatalogue } from '../examki-ai.js?v=examki-reviews-2';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-8-pass-1';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -40,6 +43,10 @@ function readLearned() {
   try { return typeof api.learnedSet === 'function' ? api.learnedSet() : new Set(); }
   catch { return new Set(); }
 }
+
+// Reading time before a big question's last answer opens for editing. The bar has no numbers.
+const EDIT_READ_MS = 120_000;
+const answerDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' });
 
 export async function mount(element, context) {
   const owner = api.cloudAccountId();
@@ -73,6 +80,7 @@ export async function mount(element, context) {
   let result;
   let submission;
   let reviewTimer;
+  let readTimer;
   let stage = 'loading';
   let settingBusy = false;
   const session = [];
@@ -173,6 +181,8 @@ export async function mount(element, context) {
 
     const subjects = [...bundles].filter(([, bundle]) => bundle?.subject)
       .sort(([, a], [, b]) => subjectName(a.subject).localeCompare(subjectName(b.subject)));
+    const examSupported = queue?.exam_dates != null && typeof queue.exam_dates === 'object' && !Array.isArray(queue.exam_dates);
+    const examDates = examSupported ? Object.fromEntries(Object.entries(queue.exam_dates).filter(([, list]) => Array.isArray(list))) : {};
     const memory = memoryModel({
       subjects: subjects.map(([subjectId, bundle]) => ({ subjectId, bundle })),
       cards,
@@ -263,6 +273,7 @@ export async function mount(element, context) {
         due: dueEntries.length,
         scheduled: scheduledEntries.length,
         nextDue: nextDueTime,
+        exam: nextExam(examDates[id], now),
         recallPct: recall == null ? null : Math.round(recall * 100),
         choice,
         specPointIds,
@@ -299,7 +310,7 @@ export async function mount(element, context) {
 
     return {
       queue, bundles, subjects, subjectSummaries, memory, items, due, quota,
-      dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked,
+      dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked, examDates, examSupported,
       latestAll, includedCardIds,
     };
   }
@@ -398,6 +409,40 @@ export async function mount(element, context) {
     </details>`;
   }
 
+  // A subject's dates still to come, soonest first. Past dates are dropped, so saving tidies them away.
+  const upcomingDates = (id) => (model.examDates[id] || [])
+    .filter(entry => nextExam([entry], model.now))
+    .map(({ exam_on, kind }) => ({ exam_on, kind: EXAM_KINDS[kind] ? kind : 'exam' }))
+    .sort((a, b) => a.exam_on.localeCompare(b.exam_on));
+
+  function examDatesCard() {
+    if (!model?.examSupported || !model.subjects.length) return '';
+    const min = localDateString(model.now);
+    const max = localDateString(model.now + MAX_EXAM_HORIZON_DAYS * 86_400_000);
+    const total = model.subjects.reduce((sum, [id]) => sum + upcomingDates(id).length, 0);
+    const row = (id, entry, index) => html`<div class="examki__date-row">
+      <input class="input" type="date" value="${entry.exam_on}" min="${min}" max="${max}" data-exam-date="${id}" aria-label="${subjectName(model.bundles.get(id).subject)} date ${index + 1}" />
+      <select class="select" data-exam-kind="${id}" aria-label="What date ${index + 1} is for">
+        ${Object.entries(EXAM_KINDS).map(([kind, { label }]) => html`<option value="${kind}" ${kind === entry.kind ? 'selected' : ''}>${label}</option>`)}
+      </select>
+    </div>`;
+    return html`<details class="examki__settings card" data-exam-settings>
+      <summary><strong>Test and exam dates</strong><span class="muted">${total ? plural(total, 'date') + ' set' : 'none set'}</span></summary>
+      <form data-exam-form class="stack stack--sm">
+        <p class="small muted">Add your topic tests, mocks and exams. Examki brings questions back before the next one that is close, and sees them more often as it gets nearer. A topic test counts from two weeks before, a mock from six, an exam always.</p>
+        ${model.subjects.map(([id, bundle]) => {
+          const dates = upcomingDates(id);
+          const rows = dates.length < MAX_DATES_PER_SUBJECT ? [...dates, { exam_on: '', kind: 'exam' }] : dates;
+          return html`<fieldset class="examki__dates"><legend class="field__label">${subjectName(bundle.subject)}</legend>
+            ${rows.map((entry, index) => row(id, entry, index))}
+          </fieldset>`;
+        })}
+        <p class="small muted">A topic test brings forward every question in the subject, not only that topic. Clear a date and save to remove it. Questions already brought forward stay as they are.</p>
+        <div class="row"><button type="submit" class="btn btn--sm">Save dates</button><span class="small" role="status" data-exam-status></span></div>
+      </form>
+    </details>`;
+  }
+
   function retention() {
     if (!model) return '';
     const percent = model.queue.retention;
@@ -429,8 +474,9 @@ export async function mount(element, context) {
       body: html`<ol class="stack stack--sm">
         <li>Do and mark a question in Practice or Build a Test.</li>
         <li>If you drop marks, Examki adds that question to your reviews.</li>
-        <li>Each review is rated by your marks: under half is Again, half or more is Hard, full marks without help is Good, and full marks without help plus "that felt easy" is Easy. Again and Hard bring a question back sooner. Good and Easy push it further out.</li>
-        <li>Each day, work through your goal of questions. A retried question counts once. Change the goal under Daily goal.</li>
+        <li>Each review is rated by your marks: under half is Again, half or more is Hard, a pass without help is Good, and a pass without help plus "that felt easy" is Easy. A pass is full marks, or 75% on a question worth 9 marks or more. Again and Hard bring a question back tomorrow. Good and Easy push it further out.</li>
+        <li>On a question worth 9 marks or more, you see your last answer first, then improve it instead of starting again.</li>
+        <li>Each day, work through your goal of questions. Change the goal under Daily goal.</li>
       </ol>`,
       actions: [{ label: 'Got it', value: true, variant: 'primary' }],
       onOpen(dialog) {
@@ -529,6 +575,35 @@ export async function mount(element, context) {
     })}</section>`;
   }
 
+  function lastAnswerCard() {
+    const when = question.edit.at ? new Date(question.edit.at) : null;
+    return html`<section class="card ruled tilt-3 answer-card ek-last" data-last-answer>
+      <i class="tape tape--c" aria-hidden="true"></i>
+      <span class="card__title">Your last answer${when && Number.isFinite(+when) ? html` <span class="small muted">· ${answerDate.format(when)}</span>` : ''}</span>
+      <p class="examki__answer">${question.edit.answer}</p>
+    </section>`;
+  }
+
+  // The newest typed answer to a big question, to read and then improve. Handwriting and paper
+  // answers are not text, so they cannot be edited here and the question is answered as normal.
+  function lastTypedAnswer(target) {
+    if (!(target.marks >= BIG_QUESTION_MARKS) || draft.answers[target.question_id]?.trim()) return null;
+    const go = api.attemptsFor(target.question_id).find(entry => typeof entry.answer === 'string' && entry.answer.trim());
+    return go ? { answer: go.answer, at: go.answered_at || go.timestamp } : null;
+  }
+
+  function startRead() {
+    question.readStart = Date.now();
+    question.readDone = false;
+    readTimer = setTimeout(() => {
+      if (!current() || stage !== 'read') return;
+      question.readDone = true;
+      const go = $('[data-action="start-edit"]', element);
+      if (go) go.disabled = false;
+      $('[data-action="skip-read"]', element)?.remove();
+    }, EDIT_READ_MS);
+  }
+
   function partGrid(part, index) {
     const id = part.question_id;
     const answer = draft.answers[id] || '';
@@ -536,8 +611,9 @@ export async function mount(element, context) {
     const heading = question.linked
       ? `Part ${linkedPartLabel(part, question.linked)}`
       : `Question ${part.question_number}${part.part_label ? ` ${part.part_label}` : ''}`;
-    const answerLabel = question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
-    const compare = stage !== 'answer';
+    const answerLabel = question.edit && part === question.target ? 'Your answer (edit it to make it better)'
+      : question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
+    const compare = stage !== 'answer' && stage !== 'read';
 
     return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : html`data-qlayout="below"`} aria-label="${label}">
       <article class="card ruled tilt-1 qview" data-zoom-src="${label}">
@@ -551,7 +627,8 @@ export async function mount(element, context) {
       </article>
 
       <div class="stack runner__side">
-        ${compare ? html`<article class="card ruled tilt-1 qview qview--scheme" data-zoom-src="Mark scheme · ${label}">
+        ${stage === 'read' ? (part === question.target ? lastAnswerCard() : html`<section class="card ruled tilt-3 answer-card"><p class="small muted">You answer this part after you start editing.</p></section>`)
+          : compare ? html`<article class="card ruled tilt-1 qview qview--scheme" data-zoom-src="Mark scheme · ${label}">
           <i class="tape tape--c" aria-hidden="true"></i>
           <header class="qview__head">
             <h3 class="qview__num">Official mark scheme</h3>
@@ -580,12 +657,13 @@ export async function mount(element, context) {
 
   function questionCard() {
     const again = result ? !earnedFullMarks(result.rating) : false;
-    const heading = stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer' : 'Answer the question';
+    const heading = stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer'
+      : stage === 'read' ? 'Read your last answer' : question.edit ? 'Improve your answer' : 'Answer the question';
     const resultNote = {
-      Again: 'Under half the marks. This question will come back sooner so you can lock it in.',
-      Hard: 'Part of the way there, but not full marks unaided. It will come back sooner than a full-marks answer.',
-      Good: 'Full marks earned unaided. Scheduled further ahead.',
-      Easy: 'Full marks earned unaided, and it felt easy. Scheduled much further ahead.',
+      Again: 'Under half the marks. This question comes back tomorrow so you can lock it in.',
+      Hard: 'Part of the way there, but not a pass without help. It comes back tomorrow.',
+      Good: 'A pass without help. Scheduled further ahead.',
+      Easy: 'A pass without help, and it felt easy. Scheduled much further ahead.',
     }[result?.rating] || 'Saved.';
     return html`<form data-review-form class="stack">
       ${stage === 'result'
@@ -593,11 +671,14 @@ export async function mount(element, context) {
             <div>
               <h2 id="examki-step" tabindex="-1">${heading}</h2>
               <p class="small muted">${resultNote}</p>
+              ${again && submission?.why?.length ? html`<ul class="small ek-why" data-why>${submission.why.map(reason => html`<li>${reason}</li>`)}</ul>` : ''}
             </div>
             <div class="examki__next-due"><strong>Next review</strong>${dueMessage(result.due_at)}</div>
           </section>`
         : html`<div class="ek-stage-head">
             <h2 id="examki-step" tabindex="-1">${heading}</h2>
+            ${stage === 'read' ? html`<div class="ek-read" role="img" aria-label="Reading time. The bar fills as you read."><i style="animation-duration:${EDIT_READ_MS}ms;animation-delay:-${Math.min(EDIT_READ_MS, Date.now() - question.readStart)}ms"></i></div>
+              <p class="small muted">Read it through and think about how to make it better. Then you can change it.</p>` : ''}
           </div>`}
 
       ${question.linked ? html`<div class="card ruled stack stack--sm ek-linked-intro">
@@ -618,8 +699,9 @@ export async function mount(element, context) {
         </label>
         <label class="examki__check">
           <input type="checkbox" data-easy ${submission?.easy ? 'checked' : ''} />
-          <span>That felt easy. Only counts if you get full marks without help.</span>
+          <span>That felt easy. Only counts if you pass without help.</span>
         </label>
+        <p class="small muted">To pass, every part needs full marks (75% on a part worth ${BIG_QUESTION_MARKS} marks or more) and the first box ticked. Half the marks or more is Hard. Anything not a pass brings the question back tomorrow.</p>
         <div role="alert" data-mark-error></div>
       </section>` : html`<div role="alert" data-mark-error></div>`}
 
@@ -629,6 +711,8 @@ export async function mount(element, context) {
         <span class="spacer"></span>
         ${stage === 'result'
           ? html`<button type="button" class="btn btn--primary" data-next>Next question ${icon('chevronRight', { size: 16 })}</button>`
+          : stage === 'read'
+            ? html`${question.readDone ? '' : html`<button type="button" class="btn btn--ghost" data-action="skip-read">Skip reading</button>`}<button type="button" class="btn btn--primary" data-action="start-edit" ${question.readDone ? '' : html`disabled`}>Start editing</button>`
           : html`<button type="submit" class="btn btn--primary">${stage === 'answer' ? html`${icon('eye', { size: 16 })} Show mark scheme` : 'Save review'}</button>`}
       </footer>
     </form>`;
@@ -705,6 +789,7 @@ export async function mount(element, context) {
       hasMarked: model.hasMarked,
       unavailableCount: model.unavailableCards.length,
       dailyGoalHtml: dailyGoal(),
+      examDatesHtml: examDatesCard(),
       retentionHtml: retention(),
       noticeHtml,
     }));
@@ -714,6 +799,7 @@ export async function mount(element, context) {
   async function next(focus = true) {
     if (!current() || settingBusy || stage === 'loading' && model !== undefined) return;
     clearTimeout(reviewTimer);
+    clearTimeout(readTimer);
     question = result = submission = null;
     stopAi?.();
     ink?.destroy();
@@ -728,10 +814,12 @@ export async function mount(element, context) {
       question = item ? presentItem(item) : null;
       if (question) {
         restoreDraft();
+        question.edit = lastTypedAnswer(question.target);
         // Check coverage while the pupil is working. No answer is sent here.
         void getAiCatalogue().catch(() => {});
       }
-      stage = study ? (question ? 'answer' : 'empty') : 'home';
+      stage = study ? (question ? (question.edit ? 'read' : 'answer') : 'empty') : 'home';
+      if (stage === 'read') startRead();
       const delay = model.nextDue - model.now;
       if (stage === 'empty' && delay < 2_147_000_000) reviewTimer = setTimeout(() => next(false), delay + 500);
     } catch (error) {
@@ -797,12 +885,18 @@ export async function mount(element, context) {
 
   async function saveReview(form, marks) {
     const targetIndex = question.parts.indexOf(question.target);
-    const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => marks[index] === part.marks);
-    // "Felt easy" is only valid with full unaided marks, so it is dropped otherwise.
+    const ticked = $('[data-unaided]', form)?.checked === true;
+    const unaided = ticked && question.parts.every((part, index) => passesMarks(marks[index], part.marks));
+    // "Felt easy" is only valid with an unaided pass, so it is dropped otherwise.
     const easy = unaided && $('[data-easy]', form)?.checked === true;
     if (!submission || submission.unaided !== unaided || submission.easy !== easy || submission.marks.some((mark, index) => mark !== marks[index])) {
       submission = { marks, unaided, easy, requestId: crypto.randomUUID(), attemptId: uid('att') };
     }
+    submission.why = whyAgain({
+      marksAwarded: marks[targetIndex], maxMarks: question.target.marks, ticked,
+      shortParts: question.parts.filter((part, index) => index !== targetIndex && !passesMarks(marks[index], part.marks))
+        .map(part => part.part_label || 'before this one'),
+    });
     const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, easy, requestId: submission.requestId }, owner);
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
@@ -812,7 +906,10 @@ export async function mount(element, context) {
     // part, as on the server: the card already exists, so this adds no new card. The fixed
     // attempt ID makes a retried save update this attempt rather than add a second one.
     try {
-      await api.saveQuestionMark(question.target, marks[targetIndex], { attemptId: submission.attemptId, origin: 'examki' });
+      const typed = draft.answers[question.target.question_id];
+      await api.saveQuestionMark(question.target, marks[targetIndex], {
+        attemptId: submission.attemptId, origin: 'examki', answer: typed?.trim() ? typed : null,
+      });
     } catch (error) {
       console.warn('Examki review saved; its practice attempt will sync with the next progress save.', error);
     }
@@ -834,6 +931,15 @@ export async function mount(element, context) {
     on(element, 'click', '[data-next]', () => next()),
     on(element, 'click', '[data-examki-help]', showHelp),
     on(element, 'click', '[data-action="focus-mode"]', () => setFocusMode(!focusMode)),
+    on(element, 'click', '[data-action="start-edit"], [data-action="skip-read"]', () => {
+      if (stage !== 'read' || !question?.edit) return;
+      clearTimeout(readTimer);
+      const id = question.target.question_id;
+      if (!draft.answers[id]?.trim()) draft.answers[id] = question.edit.answer;
+      persistDraft(draft);
+      stage = 'answer';
+      draw(true);
+    }),
     on(element, 'click', '[data-action="back-to-answer"]', () => {
       if (stage !== 'mark') return;
       stopAi?.();
@@ -912,6 +1018,43 @@ export async function mount(element, context) {
         settingBusy = false;
       }
     }),
+    on(element, 'submit', '[data-exam-form]', async (event, form) => {
+      event.preventDefault();
+      if (settingBusy || !current() || !model) return;
+      const status = $('[data-exam-status]', form);
+      const changes = [];
+      for (const [id] of model.subjects) {
+        const dates = $$('[data-exam-date]', form).filter(input => input.dataset.examDate === id).map(input => ({
+          exam_on: input.value,
+          kind: $$('[data-exam-kind]', form).find(select => select.closest('.examki__date-row') === input.closest('.examki__date-row'))?.value,
+        })).filter(entry => entry.exam_on).sort((a, b) => a.exam_on.localeCompare(b.exam_on));
+        if (JSON.stringify(dates) === JSON.stringify(upcomingDates(id))) continue;
+        const problem = examListProblem(dates, model.now);
+        if (problem) {
+          status.textContent = `${subjectName(model.bundles.get(id).subject)}: ${problem}`;
+          return;
+        }
+        changes.push([id, dates]);
+      }
+      if (!changes.length) { status.textContent = 'Nothing to save.'; return; }
+      settingBusy = true;
+      try {
+        for (const [id, dates] of changes) await examki.setExamDates(id, dates, owner);
+        if (!current()) return;
+        settingBusy = false;
+        // Saving dates brings forward questions that were due after them, so reload the queue.
+        await next(false);
+        const reopened = $('[data-exam-settings]', element);
+        if (reopened) {
+          reopened.open = true;
+          $('[data-exam-status]', reopened).textContent = 'Saved';
+        }
+      } catch {
+        if (current() && form.isConnected) status.textContent = 'Could not save. Try again.';
+      } finally {
+        settingBusy = false;
+      }
+    }),
     on(element, 'input', '[data-answer]', (_, input) => {
       if (!draft || !current() || stage !== 'answer') return;
       draft.answers[input.dataset.answer] = input.value;
@@ -950,7 +1093,7 @@ export async function mount(element, context) {
     }),
     on(element, 'submit', '[data-review-form]', async (event, form) => {
       event.preventDefault();
-      if (!question || !current() || stage === 'result') return;
+      if (!question || !current() || stage === 'result' || stage === 'read') return;
       const button = $('button[type="submit"]', form);
       if (button.disabled) return;
       if (stage === 'answer') {
@@ -1017,6 +1160,7 @@ export async function mount(element, context) {
     stopAi?.();
     ink?.destroy();
     clearTimeout(reviewTimer);
+    clearTimeout(readTimer);
     tintPage(null);
     document.documentElement.classList.remove('ek-focus');
     document.removeEventListener('keydown', onKeyDown);

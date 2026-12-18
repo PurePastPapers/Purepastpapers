@@ -22,6 +22,64 @@ function request(overrides = {}, headers = {}) {
   });
 }
 
+test('the Edge endpoint shapes the due time with the dates the database reports, not one the browser sends', async () => {
+  const bodies = [];
+  const response = await handleExamkiReview(request({ examOn: '2030-01-01', marks: 4 }), name => env[name], async (url, options) => {
+    const route = new URL(url).pathname.split('/').at(-1);
+    if (route === 'user') return Response.json({ id: account });
+    const body = JSON.parse(options.body);
+    bodies.push(body);
+    if (route === 'examki_prepare_review') {
+      return Response.json({
+        status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 4, rating: 'Good',
+        exams: [{ exam_on: '2027-06-01', kind: 'exam' }, { exam_on: '2026-12-10', kind: 'mock' }],
+        state: {
+          due: reviewedAt, stability: 400, difficulty: 5, elapsed_days: 0, scheduled_days: 0, reps: 5, lapses: 0,
+          learning_steps: 0, state: 'Review', last_review: '2026-11-01T12:00:00.000Z',
+        },
+      });
+    }
+    return Response.json({ status: 'saved' });
+  });
+  assert.equal(response.status, 200);
+  const state = bodies.at(-1).p_state;
+  const days = (Date.parse(state.due) - Date.parse(reviewedAt)) / 86_400_000;
+  assert.ok(days > 0 && days <= 4.5, `due ${days} days after the review, before the 10 Dec mock`);
+  assert.ok(Date.parse(state.due) <= Date.parse('2026-12-10T00:00:00Z') - 12 * 3_600_000);
+});
+
+test('the Edge endpoint grades a 20-mark question at 75%, in step with the database rating', async () => {
+  for (const [marks, rating] of [[15, 'Good'], [14, 'Hard'], [9, 'Again']]) {
+    let state;
+    const response = await handleExamkiReview(request({ marks }), name => env[name], async (url, options) => {
+      const route = new URL(url).pathname.split('/').at(-1);
+      if (route === 'user') return Response.json({ id: account });
+      const body = JSON.parse(options.body);
+      if (route === 'examki_prepare_review') {
+        return Response.json({ status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 20, rating, state: null, exams: [] });
+      }
+      state = body.p_state;
+      return Response.json({ status: 'saved', rating });
+    });
+    assert.equal(response.status, 200, `${marks}/20`);
+    const days = (Date.parse(state.due) - Date.parse(reviewedAt)) / 86_400_000;
+    assert.equal(days > 1, rating === 'Good', `${marks}/20 is ${rating}: due in ${days} days`);
+  }
+  // If the database and the Edge Function ever disagree on the rule, nothing is committed.
+  let committed = false;
+  const mismatch = await handleExamkiReview(request({ marks: 15 }), name => env[name], async (url) => {
+    const route = new URL(url).pathname.split('/').at(-1);
+    if (route === 'user') return Response.json({ id: account });
+    if (route === 'examki_prepare_review') {
+      return Response.json({ status: 'ready', reviewed_at: reviewedAt, retention: 75, max_marks: 20, rating: 'Again', state: null, exams: [] });
+    }
+    committed = true;
+    return Response.json({ status: 'saved' });
+  });
+  assert.equal(mismatch.status, 503);
+  assert.equal(committed, false);
+});
+
 test('the Edge endpoint uses the verified account and scores the stored mark range', async () => {
   const calls = [];
   const saved = { status: 'saved', rating: 'Hard', revision: 1 };
@@ -52,8 +110,8 @@ test('the Edge endpoint uses the verified account and scores the stored mark ran
     assert.equal(route, 'examki_commit_review');
     assert.equal(body.p_retention, 75);
     assert.equal(body.p_state.last_review, reviewedAt);
-    assert.equal(body.p_state.state, 'Learning');
-    assert.equal(body.p_state.due, '2026-12-01T12:02:00.000Z', 'Hard on a new card waits slightly longer than Again');
+    assert.equal(body.p_state.state, 'Review');
+    assert.equal(body.p_state.due, '2026-12-02T12:00:00.000Z', 'Hard comes back tomorrow, like Again');
     return Response.json(saved);
   });
   assert.deepEqual(calls, ['user', 'examki_prepare_review', 'examki_commit_review']);

@@ -3,7 +3,10 @@ import test from 'node:test';
 import { linkGroups } from '../js/engine/linked-parts.js';
 import { createCard, rateCard } from '../js/flashcards/scheduler.js';
 import { orderExamkiQueue, resolveExamkiQuestion } from '../js/examki/queue.js';
-import { DEFAULT_RETENTION, earnedFullMarks, gradeFromMarks, MAX_INTERVAL_DAYS, missedRating, rateExamkiCard, SCHEDULER_VERSION } from '../js/examki/scheduler.js';
+import {
+  DEFAULT_RETENTION, earnedFullMarks, gradeFromMarks, LEARNING_STEPS, MAX_INTERVAL_DAYS, MISS_RETRY_DAYS, missedRating,
+  RELEARNING_STEPS, rateExamkiCard, SCHEDULER_VERSION,
+} from '../js/examki/scheduler.js';
 
 const start = Date.parse('2026-12-10T09:00:00Z');
 const minute = 60_000;
@@ -49,71 +52,84 @@ test('under half the marks is Again, half or more is Hard, full unaided marks ar
   assert.throws(() => gradeFromMarks({ marksAwarded: 0, maxMarks: 0, unaided: true }), RangeError);
 });
 
-test('full-marks ratings are Good and Easy only; Again and Hard both count as a miss', () => {
+test('pass ratings are Good and Easy only; Again and Hard both count as a miss', () => {
   assert.deepEqual(['Again', 'Hard', 'Good', 'Easy'].map(earnedFullMarks), [false, false, true, true]);
   assert.deepEqual(['Again', 'Hard', 'Good', 'Easy'].map(missedRating), [true, true, false, false]);
   assert.equal(earnedFullMarks(null), false);
   assert.equal(missedRating(null), false, 'an unknown rating is not treated as a miss');
 });
 
-test('learning and relearning repeat at their original steps until full unaided marks', () => {
+test('a miss comes back tomorrow, however well the card was known, and full unaided marks push it out', () => {
   const first = review({ marksAwarded: 0 });
   assert.equal(first.log.rating, 'Again');
   assert.equal(first.log.scheduler_version, SCHEDULER_VERSION);
-  assert.equal(first.card.state, 'Learning');
-  assert.ok(dueIn(first, minute));
+  assert.equal(first.card.state, 'Review', 'no minute-long learning step');
+  assert.ok(dueIn(first, day), 'a new miss is due in a day, not a minute');
 
   const partial = review({ state: first.card, marksAwarded: 1, reviewedAt: first.card.due });
   assert.equal(partial.log.rating, 'Again');
-  assert.equal(partial.card.state, 'Learning');
-  assert.ok(dueIn(partial, minute));
+  assert.ok(Date.parse(partial.card.due) - Date.parse(partial.log.review) <= day);
   const good = review({ state: partial.card, reviewedAt: partial.card.due });
   assert.equal(good.log.rating, 'Good');
   assert.equal(good.card.state, 'Review');
   assert.ok(dueIn(good, good.card.scheduled_days * day));
-  assert.equal(good.card.scheduled_days, 1);
+  assert.ok(good.card.scheduled_days >= 1);
   const established = review({ state: good.card, reviewedAt: good.card.due });
-  assert.ok(established.card.scheduled_days > 1);
+  const wellKnown = review({ state: established.card, reviewedAt: established.card.due });
+  assert.ok(wellKnown.card.scheduled_days > 5);
 
-  const lapse = review({ state: established.card, marksAwarded: 0, reviewedAt: established.card.due });
-  assert.equal(lapse.card.state, 'Relearning');
-  assert.equal(lapse.card.lapses, established.card.lapses + 1);
-  assert.ok(dueIn(lapse, 5 * minute));
+  // FSRS alone sends a lapsed, well-known card out for over a week; Examki brings it back in a day.
+  const lapse = review({ state: wellKnown.card, marksAwarded: 0, reviewedAt: wellKnown.card.due });
+  assert.equal(lapse.log.rating, 'Again');
+  assert.equal(lapse.card.lapses, wellKnown.card.lapses + 1);
+  assert.ok(Date.parse(lapse.card.due) - Date.parse(lapse.log.review) <= day);
+  assert.equal(lapse.card.scheduled_days, 1);
   const aided = review({ state: lapse.card, marksAwarded: 1, reviewedAt: lapse.card.due });
   assert.equal(aided.log.rating, 'Again');
-  assert.ok(dueIn(aided, 5 * minute));
+  assert.ok(Date.parse(aided.card.due) - Date.parse(aided.log.review) <= day);
   const recovered = review({ state: aided.card, reviewedAt: aided.card.due });
   assert.equal(recovered.log.rating, 'Good');
   assert.equal(recovered.card.state, 'Review');
+  assert.ok(recovered.card.scheduled_days >= 1);
   assert.ok(dueIn(recovered, recovered.card.scheduled_days * day));
-  assert.equal(recovered.card.reps, 7);
-  assert.equal(recovered.card.lapses, aided.card.lapses);
 });
 
-test('Hard keeps a new or lapsed card in its short steps, but only slightly longer than Again; on a settled card it keeps the card in Review', () => {
+test('a question worth 9 marks or more passes at 75%; a smaller one still needs full marks', () => {
+  const big = (marksAwarded, unaided = true, easy = false) => review({ marksAwarded, maxMarks: 20, unaided, easy });
+  assert.equal(big(15).log.rating, 'Good');
+  assert.equal(big(20).log.rating, 'Good');
+  assert.equal(big(14).log.rating, 'Hard', '70% is half the marks or more but not a pass');
+  assert.equal(big(9).log.rating, 'Again', 'under half');
+  assert.equal(big(15, false).log.rating, 'Hard', 'the pass mark still needs the unaided tick');
+  assert.equal(big(15, true, true).log.rating, 'Easy', '"felt easy" counts on a pass of a big question');
+  assert.throws(() => big(14, true, true), RangeError);
+  assert.equal(review({ marksAwarded: 7, maxMarks: 9, unaided: true }).log.rating, 'Good');
+  assert.equal(review({ marksAwarded: 6, maxMarks: 9, unaided: true }).log.rating, 'Hard');
+  assert.equal(review({ marksAwarded: 7, maxMarks: 8, unaided: true }).log.rating, 'Hard', 'under 9 marks it is full marks');
+  assert.ok(big(15).card.scheduled_days > 1 && big(14).card.scheduled_days === 1, 'a pass schedules out, a miss is tomorrow');
+});
+
+test('Hard comes back tomorrow like Again but is not a lapse, and keeps more memory than Again', () => {
   const miss = review({ marksAwarded: 0 });
   const hardFirst = review({ state: miss.card, marksAwarded: 2, reviewedAt: miss.card.due });
   assert.equal(hardFirst.log.rating, 'Hard');
-  assert.equal(hardFirst.card.state, 'Learning', 'a Hard answer on a card still learning does not graduate it');
-  const hardDelay = Date.parse(hardFirst.card.due) - Date.parse(hardFirst.log.review);
-  assert.ok(hardDelay > minute && hardDelay < 10 * minute, `Hard in learning returns within minutes, not days (${hardDelay / minute} min)`);
+  assert.equal(hardFirst.card.state, 'Review');
+  assert.ok(Date.parse(hardFirst.card.due) - Date.parse(hardFirst.log.review) <= day, 'Hard is due within a day');
 
   const good = review({ state: miss.card, reviewedAt: miss.card.due });
   const settled = review({ state: good.card, reviewedAt: good.card.due });
-  const lapse = review({ state: settled.card, marksAwarded: 0, reviewedAt: settled.card.due });
-  const hardRelearn = review({ state: lapse.card, marksAwarded: 2, reviewedAt: lapse.card.due });
-  assert.equal(hardRelearn.card.state, 'Relearning');
-  assert.ok(Date.parse(hardRelearn.card.due) - Date.parse(hardRelearn.log.review) < 30 * minute);
-
   const goodAgain = review({ state: settled.card, reviewedAt: settled.card.due });
   const hardSettled = review({ state: settled.card, marksAwarded: 2, reviewedAt: settled.card.due });
-  assert.equal(hardSettled.card.state, 'Review', 'a settled card that scores Hard stays in Review, with no relearning step');
+  const againSettled = review({ state: settled.card, marksAwarded: 0, reviewedAt: settled.card.due });
+  assert.equal(hardSettled.card.state, 'Review');
   assert.equal(hardSettled.card.lapses, settled.card.lapses, 'Hard is not a lapse');
-  assert.ok(hardSettled.card.scheduled_days <= goodAgain.card.scheduled_days, 'Hard never waits longer than Good');
+  assert.equal(againSettled.card.lapses, settled.card.lapses + 1);
+  assert.ok(Date.parse(hardSettled.card.due) - Date.parse(hardSettled.log.review) <= day, 'a settled card that scores Hard is also due within a day');
   assert.ok(hardSettled.card.stability < goodAgain.card.stability);
+  assert.ok(hardSettled.card.stability > againSettled.card.stability, 'Hard keeps more of the memory than Again');
 });
 
-test('Easy pushes a new question much further out than Good, stays within a day or two of the interval cap, and is refused without full unaided marks', () => {
+test('Easy pushes a new question much further out than Good, stays within a day or two of the interval cap, and is refused without an unaided pass', () => {
   const good = review();
   const easy = review({ easy: true });
   assert.equal(easy.log.rating, 'Easy');
@@ -129,14 +145,25 @@ test('Easy pushes a new question much further out than Good, stays within a day 
   assert.throws(() => review({ easy: true, marksAwarded: 3 }), RangeError);
 });
 
-test('persisted learning states and day-scheduled review cards remain usable', () => {
-  for (const [state, delay] of [['Learning', minute], ['Relearning', 5 * minute], ['Review', 5 * minute]]) {
+test('the miss rule only shortens: a pass is never touched, and the memory state is the same as plain FSRS', () => {
+  assert.equal(MISS_RETRY_DAYS, 1);
+  assert.deepEqual(LEARNING_STEPS, []);
+  assert.deepEqual(RELEARNING_STEPS, []);
+  const first = review();
+  const next = review({ state: first.card, reviewedAt: first.card.due });
+  assert.ok(next.card.scheduled_days > first.card.scheduled_days, 'a pass keeps growing');
+  const missed = review({ state: next.card, marksAwarded: 0, reviewedAt: next.card.due });
+  assert.equal(missed.card.stability, review({ state: next.card, marksAwarded: 0, reviewedAt: next.card.due, exams: [] }).card.stability);
+});
+
+test('persisted minute-step states and day-scheduled review cards remain usable', () => {
+  for (const state of ['Learning', 'Relearning', 'Review']) {
     const legacy = {
       due: new Date(start + minute).toISOString(), stability: 0.21, difficulty: 6.4, elapsed_days: 0, scheduled_days: 1,
       reps: 1, lapses: state === 'Relearning' ? 1 : 0, learning_steps: 0, state, last_review: new Date(start).toISOString(),
     };
     const missed = review({ state: legacy, marksAwarded: 0, reviewedAt: legacy.due });
-    assert.ok(dueIn(missed, delay));
+    assert.ok(Date.parse(missed.card.due) - Date.parse(missed.log.review) <= day, `${state}: a miss is due within a day`);
     const good = review({ state: legacy, reviewedAt: legacy.due });
     assert.equal(good.card.state, 'Review');
     assert.ok(good.card.scheduled_days >= 1);

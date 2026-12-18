@@ -4,6 +4,7 @@
 import { html, raw } from '../../core/dom.js';
 import { links } from '../../core/links.js';
 import { plural } from '../../core/utils.js';
+import { EXAM_KINDS } from '../../examki/exam.js?v=exam-2';
 import { QUOTA } from '../../examki/quota.js?v=examki-quota-1';
 import { icon } from '../icons.js';
 import { pppMark } from '../logo.js';
@@ -14,6 +15,14 @@ const TILTS = [1, 3, 2, 4];
 const stamp = html`<span class="ek-stamp" aria-hidden="true">${pppMark()}</span>`;
 const pattern = (subject) => patternMark(subject, 'ek-pat');
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+
+/** "Mock in 12 days" for the next date still to come; nothing when there is none. */
+export function examLine(exam) {
+  if (!exam || exam.days < 0) return '';
+  const label = EXAM_KINDS[exam.kind]?.label || EXAM_KINDS.exam.label;
+  if (exam.days === 0) return `${label} today`;
+  return exam.days === 1 ? `${label} tomorrow` : `${label} in ${n(exam.days)} days`;
+}
 
 export function dueMessage(value) {
   const when = value == null ? null : new Date(value);
@@ -65,6 +74,7 @@ function subjectTile(item, index, quotaMet) {
     <header class="ek-tile__band">${pattern(subject)}<h3>${name}</h3>${stamp}</header>
     <div class="ek-tile__body">
       <p class="small muted">${meta ? `${meta} · ` : ''}${filterNote(item)}</p>
+      ${examLine(item.exam) ? html`<p class="small ek-exam"><b>${examLine(item.exam)}</b></p>` : ''}
       ${active > 0 ? progressBar(scheduled, due) : ''}
       ${total > 0 ? html`<div class="ek-counts" aria-label="Question counts">
         <span><b>${n(due)}</b> due now</span>
@@ -90,7 +100,7 @@ function subjectTile(item, index, quotaMet) {
 /** Base Examki screen (#/complete/examki): Design A tiles + Today sidebar (no memory graph). */
 export function examkiHomeScreen({
   completionAllowed, subjects, quota, totalDue, itemsCount, nextDue, hasMarked, unavailableCount,
-  dailyGoalHtml, retentionHtml, noticeHtml,
+  dailyGoalHtml, examDatesHtml = '', retentionHtml, noticeHtml,
 }) {
   const met = quota.met && itemsCount === 0;
   const waiting = Math.max(0, totalDue - itemsCount);
@@ -147,6 +157,7 @@ export function examkiHomeScreen({
                     <a class="btn btn--sm" href="${links.practice()}">Go to Practice</a>`}
         </aside>
         ${dailyGoalHtml}
+        ${examDatesHtml}
         ${retentionHtml}
       </div>
     </section>
@@ -211,7 +222,8 @@ export function examkiSubjectScreen({
       <div class="ek-sethead__body">
         <div>
           <h1 class="ek-sethead__title" tabindex="-1">${name}</h1>
-          <p class="small muted">Past-paper questions where you dropped marks, scheduled with FSRS.</p>
+          <p class="small muted">Past-paper questions where you dropped marks, brought back when you are about to forget them.</p>
+          ${examLine(item.exam) ? html`<p class="small ek-exam"><b>${examLine(item.exam)}</b></p>` : ''}
           <div class="ek-stats">
             <span><b>${n(due)}</b>due now</span>
             <span><b>${n(scheduled)}</b>scheduled</span>

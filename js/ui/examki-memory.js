@@ -4,7 +4,7 @@
 
 import { $, $$, html } from '../core/dom.js';
 import { plural } from '../core/utils.js';
-import { daysUntilBelow, subjectMemory } from '../examki/memory.js?v=memory-5';
+import { daysUntilBelow, subjectMemory } from '../examki/memory.js?v=memory-8-pass-1';
 import { sawtoothChart, stackedColumnChart } from './charts.js?v=memory-3';
 import { scStyle } from './subject-colours.js';
 import { subjectName } from './ui.js';

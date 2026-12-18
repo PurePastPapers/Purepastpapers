@@ -40,6 +40,7 @@ export function examkiAccess() {
 
 export const getQueue = (owner) => rpc('queue', {}, owner);
 export const setRetention = (retention, owner) => rpc('set_retention', { p_retention: retention }, owner);
+export const setExamDates = (subjectId, dates, owner) => rpc('set_exam_dates', { p_subject_id: subjectId, p_dates: dates }, owner);
 export const review = (card, { marksAwarded, unaided, easy = false, requestId }, owner) => request('/functions/v1/examki-review', {
   questionId: card.question_id,
   revision: card.revision,

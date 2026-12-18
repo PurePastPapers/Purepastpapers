@@ -274,6 +274,32 @@ test('cards reviewed before the learning-step change still replay exactly, and s
   assert.equal(saw.ghosts.length, 1, 'no grey line for the five-minute curve, nor after a miss (there is no curve to continue)');
 });
 
+test('a card reviewed across both step changes (none, minute steps, none) still replays exactly', () => {
+  const plain = fsrs(generatorParameters({ enable_fuzz: false, learning_steps: [], relearning_steps: [] }));
+  const minutes = fsrs(generatorParameters({ enable_fuzz: false, learning_steps: ['1m'], relearning_steps: ['5m'] }));
+  const plan = [[40, 0, plain], [38, 3, plain], [20, 0, minutes], [20 - 1 / 1440, 3, minutes], [12, 3, minutes], [3, 3, plain], [1, 0, plain]];
+  let native = null;
+  const reviews = [];
+  for (const [ago, marks, scheduler] of plan) {
+    const at = new Date(NOW - ago * DAY);
+    const grade = marks === 3 ? Rating.Good : Rating.Again;
+    native = scheduler.next(native ?? createEmptyCard(at), at, grade).card;
+    reviews.push({ question_id: 'T', marks, max_marks: 3, unaided: true, rating: Rating[grade], reviewed_at: at.toISOString() });
+  }
+  const state = { ...native, due: native.due.toISOString(), last_review: native.last_review.toISOString(), state: State[native.state] };
+  const replay = replayHistory(queued('T', 'S', state), reviews);
+  assert.equal(replay.complete, true, 'the minute-step stretch in the middle is found');
+  assert.equal(replay.steps.length, plan.length);
+  assert.ok(Math.abs(replay.steps.at(-1).stability - native.stability) < 1e-9);
+});
+
+test('a card with no history that is due within a day of its last review was last missed; a pass is not', () => {
+  const missed = rateExamkiCard({ state: null, marksAwarded: 0, maxMarks: 3, unaided: true, reviewedAt: new Date(NOW - 3 * DAY) }).card;
+  const passed = rateExamkiCard({ state: null, marksAwarded: 3, maxMarks: 3, unaided: true, reviewedAt: new Date(NOW - 3 * DAY) }).card;
+  assert.equal(replayHistory(queued('A', 'S', missed), []).steps[0].rating, 'Again');
+  assert.equal(replayHistory(queued('B', 'S', passed), []).steps[0].rating, null);
+});
+
 test('a miss drops the line to 0% and keeps it there until the next full marks, never back up to 100%', () => {
   // Good, then a miss 6 days ago with no retry yet, on a second card a miss then a passed retry.
   const missed = history('M', 'S', [[20, 3], [6, 0]]);
