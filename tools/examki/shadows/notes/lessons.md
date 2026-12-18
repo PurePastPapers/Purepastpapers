@@ -98,3 +98,5 @@ Found by blind checks and the separate quality-check thread; each was passed to 
 73. **Later parts say "It has been shown that ..."**, not "(a) show that"; whenever f or g changes, recompute every composition from scratch.
 74. **Read every stem aloud once**: template capitals, pronouns, double spaces, leftovers from the original (stone vs pebble) in captions and figure specs.
 75. **Diagrams are part of finishing a paper**: one figure module per paper (or part paper), values read from each shadow's own text or `figures` and asserted; never draw what the pupil must draw or find; tables already printed from the text go in `NO_FIGURE` with a reason. Blind-check files (`*.blind-*.json`) sit beside the shadows and are skipped by the publish scripts.
+76. **Scatter data have no repeated points**: every point must show as its own cross, so a pupil counting crosses finds the stated n.
+77. **Figure marks mean something**: a midpoint is one small tick across its side; ticks on every half-side say all the halves are equal. Units in figures are upright (`$U$ m s$^{-1}$`).

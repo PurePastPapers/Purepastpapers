@@ -64,7 +64,7 @@ def projectile(sh, k):
     g.arc((0, h), 0.1 * d, 0, math.degrees(ang), lw=fl.LW_THIN)
     g.text((0.21 * d, h + 0.035 * d), 'α')
     g.text((0.02 * d, h - 0.06 * d), 'O', ha='left')
-    g.text((ln * math.cos(ang) - 0.005 * d, h + ln * math.sin(ang) + 0.05 * d), 'U m s⁻¹', ha='right')
+    g.text((ln * math.cos(ang) - 0.005 * d, h + ln * math.sin(ang) + 0.05 * d), r'$U$ m s$^{-1}$', ha='right', raw=True)
     g.text((d + 0.03 * d, 0.07 * d), 'S', ha='left')
     g.text((d * 1.31, 0), level, ha='left')
     # dimensions

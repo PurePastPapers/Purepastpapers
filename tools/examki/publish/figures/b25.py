@@ -67,11 +67,13 @@ def midpoint_quad(sh, k):
     for i, v in enumerate(V):
         w = V[(i + 1) % 4]
         M = (np.array(pos[v]) + np.array(pos[w])) / 2
-        g.ticks(pos[v], M, 1)
-        g.ticks(M, pos[w], 1)
+        # one small tick across the side at its midpoint, as the original marks E, F, G, H
+        d = np.array(pos[w]) - np.array(pos[v])
+        nrm = np.array([-d[1], d[0]]) / np.hypot(*d) * g.d(5)
+        g.seg(M - nrm, M + nrm, lw=fl.LW_THIN)
         g.label(M, mids[v + w], away=cen, px=14)
     mid_txt = ', '.join(f'{m} on {s}' for s, m in mids.items())
-    return [F(g.save(), alt=f'Quadrilateral {"".join(V)}. The midpoints are marked with equal-length tick marks on each half: {mid_txt}.')]
+    return [F(g.save(), alt=f'Quadrilateral {"".join(V)}. Each midpoint is marked with a small tick across its side: {mid_txt}.')]
 
 
 @fig(P + 'Q21_U01')

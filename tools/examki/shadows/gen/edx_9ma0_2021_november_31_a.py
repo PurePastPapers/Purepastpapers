@@ -51,7 +51,7 @@ def mkdata(n, xr, yr, c, slope, noise, lo, hi, seed0):
     for seed in range(seed0, seed0 + 400000):
         rng = random.Random(seed); xs = [rng.randint(*xr) for _ in range(n)]
         ys = [min(yr[1], max(yr[0], round(c + slope*x + rng.gauss(0, noise)))) for x in xs]
-        if len(set(xs)) < 6 or len(set(ys)) < 5: continue
+        if len(set(xs)) < 6 or len(set(ys)) < 5 or len(set(zip(xs, ys))) < n: continue  # no repeated points: every point must show on the scatter diagram
         r = pmcc(xs, ys)
         if lo <= r <= hi: return xs, ys, r
     raise ValueError("no data")

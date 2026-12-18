@@ -3091,7 +3091,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Uses tan α = 9/8 to obtain S in terms of W only: S = (9W)/(2 tan α) = (9W)/9/4",
+      "criterion": "Uses tan α = 9/8 to obtain S in terms of W only: S = (9W)/(2 tan α) = (9W)/(9/4)",
       "accept": []
      },
      {
@@ -3148,7 +3148,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Uses tan α = 11/10 to obtain S in terms of W only: S = (11W)/(2 tan α) = (11W)/11/5",
+      "criterion": "Uses tan α = 11/10 to obtain S in terms of W only: S = (11W)/(2 tan α) = (11W)/(11/5)",
       "accept": []
      },
      {
@@ -3205,7 +3205,7 @@
      },
      {
       "mark": "M1",
-      "criterion": "Uses tan α = 13/12 to obtain S in terms of W only: S = (13W)/(2 tan α) = (13W)/13/6",
+      "criterion": "Uses tan α = 13/12 to obtain S in terms of W only: S = (13W)/(2 tan α) = (13W)/(13/6)",
       "accept": []
      },
      {
@@ -3269,7 +3269,7 @@
     "command_word": "Find",
     "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 3/5\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA roofer of weight 4W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a friend applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 9/8\n\nA roofer is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 4W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
     "figures": [],
-    "answer": "1W ≤ P ≤ 7W",
+    "answer": "W ≤ P ≤ 7W",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -3288,12 +3288,12 @@
      },
      {
       "mark": "A1",
-      "criterion": "P_max = 7W or P_min = 1W",
+      "criterion": "P_max = 7W or P_min = W",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "1W ≤ P ≤ 7W",
+      "criterion": "W ≤ P ≤ 7W",
       "accept": []
      }
     ],
@@ -3312,7 +3312,7 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
-     "code_result": "1W ≤ P ≤ 7W",
+     "code_result": "W ≤ P ≤ 7W",
      "number_profile_match": true,
      "blind_solve_answer": "W <= P <= 7W",
      "blind_solve_match": true,
@@ -3326,7 +3326,7 @@
     "command_word": "Find",
     "question_text": "[Figure 1: a ladder AB of length 2a leans with its upper end B against a vertical wall and its lower end A on horizontal ground; the ladder makes an angle α with the ground at A.]\n\nA uniform ladder AB, of length 2a and weight W, has its end A on rough horizontal ground.\n\nThe coefficient of friction between the ladder and the ground is 2/3\n\nThe end B of the ladder is resting against a smooth vertical wall.\n\nA painter of weight 5W stands at the top of the ladder.\n\nTo stop the ladder from slipping, a neighbour applies a horizontal force of magnitude P to the ladder at A, towards the wall.\n\nThe force acts in a direction which is perpendicular to the wall.\n\nThe ladder rests in equilibrium in a vertical plane perpendicular to the wall and makes an angle α with the horizontal ground, where tan α = 11/10\n\nA painter is modelled as a particle and the ladder is modelled as a uniform rod.\n\nThe reaction of the wall on the ladder at B has magnitude 5W\n\nFind, in terms of W, the range of possible values of P for which the ladder remains in equilibrium.\n\n(5)",
     "figures": [],
-    "answer": "1W ≤ P ≤ 9W",
+    "answer": "W ≤ P ≤ 9W",
     "mark_scheme": [
      {
       "mark": "B1",
@@ -3345,12 +3345,12 @@
      },
      {
       "mark": "A1",
-      "criterion": "P_max = 9W or P_min = 1W",
+      "criterion": "P_max = 9W or P_min = W",
       "accept": []
      },
      {
       "mark": "A1",
-      "criterion": "1W ≤ P ≤ 9W",
+      "criterion": "W ≤ P ≤ 9W",
       "accept": []
      }
     ],
@@ -3369,7 +3369,7 @@
     "marks": 5,
     "verification": {
      "code_file": "gen/edx_9ma0_sample_03.py::q09b",
-     "code_result": "1W ≤ P ≤ 9W",
+     "code_result": "W ≤ P ≤ 9W",
      "number_profile_match": true,
      "blind_solve_answer": "W <= P <= 9W",
      "blind_solve_match": true,

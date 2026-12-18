@@ -10,7 +10,7 @@ def vec(a, b):
     return f"({dec(a)}i {bs})"
 def sgn(c, term):  # " + 2t" / " − 3t"
     c = F(c); return (" − " if c < 0 else " + ") + (term if abs(c) == 1 else f"{dec(abs(c))}{term}")
-def W(c): c = F(c); return f"{dec(c)}W" if terminates(c) else f"({fs(c)})W"
+def W(c): c = F(c); return "W" if c == 1 else (f"{dec(c)}W" if terminates(c) else f"({fs(c)})W")
 
 # ---------------- Q06 variable acceleration, speed ----------------
 Q06P = (("P", 2, 3, 14, 4), ("Q", 4, 9, 4, 4), ("R", 2, 6, 8, 4))
@@ -134,7 +134,7 @@ def q09a():
           ms(("M1", "Takes moments about A (or any complete method) to produce an equation in S, W and α only"),
              ("A1", f"Equation correct or with one error or omission"),
              ("A1", f"W × a cos α + {n}W × 2a cos α = S × 2a sin α"),
-             ("M1", f"Uses tan α = {fs(t)} to obtain S in terms of W only: S = ({1 + 2 * n}W)/(2 tan α) = ({1 + 2 * n}W)/{fs(2 * t)}"),
+             ("M1", f"Uses tan α = {fs(t)} to obtain S in terms of W only: S = ({1 + 2 * n}W)/(2 tan α) = ({1 + 2 * n}W)/{fs(2 * t) if F(2 * t).denominator == 1 else "(" + fs(2 * t) + ")"}"),
              ("A1*", f"S = {W(S)} obtained correctly (given answer)")),
           ["Moments about A", "Divide by 2a cos α to get S tan α", "Substitute tan α"],
           ["Using the length a instead of 2a for the top of the ladder", "Putting the weight of the ladder at the top instead of at its midpoint", "Using sin α and cos α the wrong way round in the moments", "Including friction or P in the moments about A (they have zero moment)"], cw="Show that"))

@@ -396,7 +396,7 @@
    {
     "variation": "new data",
     "command_word": "Describe",
-    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 14, y on the vertical axis from 0 to 20. The 15 points (x, y) plotted are: (2, 12), (3, 9), (3, 11), (7, 8), (4, 8), (12, 15), (6, 14), (6, 10), (11, 18), (5, 8), (11, 11), (2, 12), (11, 17), (12, 14), (4, 11)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
+    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 17. The 15 points (x, y) plotted are: (5, 9), (6, 11), (3, 10), (8, 14), (9, 14), (4, 15), (3, 11), (3, 6), (2, 9), (8, 11), (10, 13), (6, 14), (2, 8), (5, 6), (10, 15)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -404,64 +404,64 @@
       "y_label": "quiz score",
       "points": [
        [
-        2,
-        12
-       ],
-       [
-        3,
+        5,
         9
        ],
        [
+        6,
+        11
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        8,
+        14
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        4,
+        15
+       ],
+       [
         3,
         11
        ],
        [
-        7,
-        8
-       ],
-       [
-        4,
-        8
-       ],
-       [
-        12,
-        15
-       ],
-       [
-        6,
-        14
-       ],
-       [
-        6,
-        10
-       ],
-       [
-        11,
-        18
-       ],
-       [
-        5,
-        8
-       ],
-       [
-        11,
-        11
+        3,
+        6
        ],
        [
         2,
-        12
+        9
        ],
        [
-        11,
-        17
+        8,
+        11
        ],
        [
-        12,
+        10,
+        13
+       ],
+       [
+        6,
         14
        ],
        [
-        4,
-        11
+        2,
+        8
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        10,
+        15
        ]
       ]
      }
@@ -490,7 +490,7 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
      "code_result": "Positive correlation",
      "number_profile_match": true,
-     "blind_solve_answer": "Positive (moderate/strong) correlation",
+     "blind_solve_answer": "Positive correlation (moderate/weak-moderate)",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
@@ -500,7 +500,7 @@
    {
     "variation": "new data",
     "command_word": "Describe",
-    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 8, y on the vertical axis from 0 to 8. The 18 points (x, y) plotted are: (1, 0), (2, 2), (0, 2), (5, 3), (3, 3), (3, 6), (1, 3), (0, 0), (0, 2), (0, 1), (3, 1), (4, 5), (2, 2), (6, 0), (6, 3), (0, 1), (1, 0), (4, 1)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
+    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 8, y on the vertical axis from 0 to 7. The 18 points (x, y) plotted are: (0, 3), (5, 2), (6, 2), (5, 3), (2, 1), (1, 4), (0, 2), (4, 3), (1, 0), (5, 5), (3, 2), (3, 4), (4, 2), (4, 1), (5, 4), (1, 2), (3, 1), (1, 1)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -508,15 +508,15 @@
       "y_label": "number of pets",
       "points": [
        [
-        1,
-        0
+        0,
+        3
        ],
        [
-        2,
+        5,
         2
        ],
        [
-        0,
+        6,
         2
        ],
        [
@@ -524,59 +524,59 @@
         3
        ],
        [
-        3,
-        3
-       ],
-       [
-        3,
-        6
+        2,
+        1
        ],
        [
         1,
-        3
-       ],
-       [
-        0,
-        0
+        4
        ],
        [
         0,
         2
        ],
        [
-        0,
-        1
-       ],
-       [
-        3,
-        1
-       ],
-       [
         4,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        5,
         5
        ],
        [
-        2,
+        3,
         2
        ],
        [
-        6,
-        0
+        3,
+        4
        ],
        [
-        6,
-        3
+        4,
+        2
        ],
        [
-        0,
+        4,
+        1
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
         1
        ],
        [
         1,
-        0
-       ],
-       [
-        4,
         1
        ]
       ]
@@ -606,17 +606,17 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
      "code_result": "Weak positive correlation",
      "number_profile_match": true,
-     "blind_solve_answer": "Weak positive correlation (little correlation)",
+     "blind_solve_answer": "Weak positive correlation (very weak / almost none)",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: Borderline: r=0.28, could be described as no correlation"
     }
    },
    {
     "variation": "new data",
     "command_word": "Describe",
-    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 11. The 16 points (x, y) plotted are: (4, 7), (6, 4), (7, 4), (7, 4), (7, 8), (4, 9), (10, 6), (7, 6), (10, 8), (9, 7), (9, 8), (4, 6), (7, 7), (6, 4), (8, 2), (8, 4)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 12. The 16 points (x, y) plotted are: (6, 10), (10, 3), (4, 5), (5, 6), (3, 7), (7, 7), (6, 4), (9, 10), (6, 6), (9, 3), (10, 5), (3, 4), (5, 8), (5, 5), (4, 3), (6, 7)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -624,52 +624,24 @@
       "y_label": "mental arithmetic score",
       "points": [
        [
-        4,
-        7
-       ],
-       [
         6,
-        4
+        10
        ],
        [
-        7,
-        4
-       ],
-       [
-        7,
-        4
-       ],
-       [
-        7,
-        8
+        10,
+        3
        ],
        [
         4,
-        9
+        5
        ],
        [
-        10,
+        5,
         6
        ],
        [
-        7,
-        6
-       ],
-       [
-        10,
-        8
-       ],
-       [
-        9,
+        3,
         7
-       ],
-       [
-        9,
-        8
-       ],
-       [
-        4,
-        6
        ],
        [
         7,
@@ -680,12 +652,40 @@
         4
        ],
        [
-        8,
-        2
+        9,
+        10
        ],
        [
-        8,
+        6,
+        6
+       ],
+       [
+        9,
+        3
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        3,
         4
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        7
        ]
       ]
      }
@@ -714,11 +714,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
      "code_result": "No correlation",
      "number_profile_match": true,
-     "blind_solve_answer": "Weak negative / (very weak or no) correlation",
-     "blind_solve_match": false,
-     "blind_mark_score": "0/1",
+     "blind_solve_answer": "No (or very weak) correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": "blind checker: Description of correlation: r computed is -0.03 so 'no correlation' appropriate; check the plotted data differ from the question 'Dev suggests' implication"
+     "notes": "blind checker: Borderline between none and weak negative"
     }
    }
   ]
@@ -748,7 +748,7 @@
    {
     "variation": "new data; claim not supported (verdict flipped)",
     "command_word": "Comment",
-    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 14, y on the vertical axis from 0 to 20. The 15 points (x, y) plotted are: (2, 12), (3, 9), (3, 11), (7, 8), (4, 8), (12, 15), (6, 14), (6, 10), (11, 18), (5, 8), (11, 11), (2, 12), (11, 17), (12, 14), (4, 11)]\n\nAlex suggests that students who practise for more hours each week tend to score fewer marks in the quiz.\n\n(b) Using the scatter diagram, comment on Alex's suggestion, giving a reason for your answer.\n\n(1)",
+    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 17. The 15 points (x, y) plotted are: (5, 9), (6, 11), (3, 10), (8, 14), (9, 14), (4, 15), (3, 11), (3, 6), (2, 9), (8, 11), (10, 13), (6, 14), (2, 8), (5, 6), (10, 15)]\n\nAlex suggests that students who practise for more hours each week tend to score fewer marks in the quiz.\n\n(b) Using the scatter diagram, comment on Alex's suggestion, giving a reason for your answer.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -756,64 +756,64 @@
       "y_label": "quiz score",
       "points": [
        [
-        2,
-        12
-       ],
-       [
-        3,
+        5,
         9
        ],
        [
+        6,
+        11
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        8,
+        14
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        4,
+        15
+       ],
+       [
         3,
         11
        ],
        [
-        7,
-        8
-       ],
-       [
-        4,
-        8
-       ],
-       [
-        12,
-        15
-       ],
-       [
-        6,
-        14
-       ],
-       [
-        6,
-        10
-       ],
-       [
-        11,
-        18
-       ],
-       [
-        5,
-        8
-       ],
-       [
-        11,
-        11
+        3,
+        6
        ],
        [
         2,
-        12
+        9
        ],
        [
-        11,
-        17
+        8,
+        11
        ],
        [
-        12,
+        10,
+        13
+       ],
+       [
+        6,
         14
        ],
        [
-        4,
-        11
+        2,
+        8
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        10,
+        15
        ]
       ]
      }
@@ -844,7 +844,7 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
      "code_result": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the hours of practice and the quiz score)",
      "number_profile_match": true,
-     "blind_solve_answer": "Suggestion is incorrect: the diagram shows positive correlation, so more hours tends to give higher scores",
+     "blind_solve_answer": "Not supported: positive correlation, so more hours gives higher scores, not fewer",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
@@ -854,7 +854,7 @@
    {
     "variation": "new data; claim not supported (verdict flipped)",
     "command_word": "Comment",
-    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 8, y on the vertical axis from 0 to 8. The 18 points (x, y) plotted are: (1, 0), (2, 2), (0, 2), (5, 3), (3, 3), (3, 6), (1, 3), (0, 0), (0, 2), (0, 1), (3, 1), (4, 5), (2, 2), (6, 0), (6, 3), (0, 1), (1, 0), (4, 1)]\n\nJo suggests that students with more siblings tend to have fewer pets.\n\n(b) Using the scatter diagram, comment on Jo's suggestion, giving a reason for your answer.\n\n(1)",
+    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 8, y on the vertical axis from 0 to 7. The 18 points (x, y) plotted are: (0, 3), (5, 2), (6, 2), (5, 3), (2, 1), (1, 4), (0, 2), (4, 3), (1, 0), (5, 5), (3, 2), (3, 4), (4, 2), (4, 1), (5, 4), (1, 2), (3, 1), (1, 1)]\n\nJo suggests that students with more siblings tend to have fewer pets.\n\n(b) Using the scatter diagram, comment on Jo's suggestion, giving a reason for your answer.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -862,15 +862,15 @@
       "y_label": "number of pets",
       "points": [
        [
-        1,
-        0
+        0,
+        3
        ],
        [
-        2,
+        5,
         2
        ],
        [
-        0,
+        6,
         2
        ],
        [
@@ -878,59 +878,59 @@
         3
        ],
        [
-        3,
-        3
-       ],
-       [
-        3,
-        6
+        2,
+        1
        ],
        [
         1,
-        3
-       ],
-       [
-        0,
-        0
+        4
        ],
        [
         0,
         2
        ],
        [
-        0,
-        1
-       ],
-       [
-        3,
-        1
-       ],
-       [
         4,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        5,
         5
        ],
        [
-        2,
+        3,
         2
        ],
        [
-        6,
-        0
+        3,
+        4
        ],
        [
-        6,
-        3
+        4,
+        2
        ],
        [
-        0,
+        4,
+        1
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
         1
        ],
        [
         1,
-        0
-       ],
-       [
-        4,
         1
        ]
       ]
@@ -962,17 +962,17 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
      "code_result": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the number of siblings and the number of pets)",
      "number_profile_match": true,
-     "blind_solve_answer": "Not supported: points do not show a clear downward trend (if anything weakly positive)",
+     "blind_solve_answer": "Not supported: no negative correlation evident (if anything slight positive)",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: Borderline"
     }
    },
    {
     "variation": "new data; claim not supported (verdict flipped)",
     "command_word": "Comment",
-    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 11. The 16 points (x, y) plotted are: (4, 7), (6, 4), (7, 4), (7, 4), (7, 8), (4, 9), (10, 6), (7, 6), (10, 8), (9, 7), (9, 8), (4, 6), (7, 7), (6, 4), (8, 2), (8, 4)]\n\nDev suggests that students with longer first names tend to score fewer marks in the test.\n\n(b) Using the scatter diagram, comment on Dev's suggestion, giving a reason for your answer.\n\n(1)",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 12. The 16 points (x, y) plotted are: (6, 10), (10, 3), (4, 5), (5, 6), (3, 7), (7, 7), (6, 4), (9, 10), (6, 6), (9, 3), (10, 5), (3, 4), (5, 8), (5, 5), (4, 3), (6, 7)]\n\nDev suggests that students with longer first names tend to score fewer marks in the test.\n\n(b) Using the scatter diagram, comment on Dev's suggestion, giving a reason for your answer.\n\n(1)",
     "figures": [
      {
       "type": "scatter",
@@ -980,52 +980,24 @@
       "y_label": "mental arithmetic score",
       "points": [
        [
-        4,
-        7
-       ],
-       [
         6,
-        4
+        10
        ],
        [
-        7,
-        4
-       ],
-       [
-        7,
-        4
-       ],
-       [
-        7,
-        8
+        10,
+        3
        ],
        [
         4,
-        9
+        5
        ],
        [
-        10,
+        5,
         6
        ],
        [
-        7,
-        6
-       ],
-       [
-        10,
-        8
-       ],
-       [
-        9,
+        3,
         7
-       ],
-       [
-        9,
-        8
-       ],
-       [
-        4,
-        6
        ],
        [
         7,
@@ -1036,12 +1008,40 @@
         4
        ],
        [
-        8,
-        2
+        9,
+        10
        ],
        [
-        8,
+        6,
+        6
+       ],
+       [
+        9,
+        3
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        3,
         4
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        7
        ]
       ]
      }
@@ -1072,11 +1072,11 @@
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
      "code_result": "Not compatible with the suggestion: the points show no correlation, so there is no evidence that y tends to decrease as x increases (between the number of letters in a first name and the mental arithmetic score)",
      "number_profile_match": true,
-     "blind_solve_answer": "Suggestion not supported: the scatter shows no clear negative correlation",
+     "blind_solve_answer": "Not supported: no evidence of negative correlation / no clear trend",
      "blind_solve_match": true,
      "blind_mark_score": "1/1",
      "facts_checked": [],
-     "notes": ""
+     "notes": "blind checker: Borderline"
     }
    }
   ]
@@ -1108,13 +1108,13 @@
    {
     "variation": "new data; positive test, significant",
     "command_word": "Use; Test whether or not",
-    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nThe results from Alex's random sample of 15 observations are given in the table below.\n\nx   2   3   3   7   4   12   6   6   11   5   11   2   11   12   4\ny   12   9   11   8   8   15   14   10   18   8   11   12   17   14   11\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a positive correlation between the hours of practice and the quiz score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
+    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nThe results from Alex's random sample of 15 observations are given in the table below.\n\nx   5   6   3   8   9   4   3   3   2   8   10   6   2   5   10\ny   9   11   10   14   14   15   11   6   9   11   13   14   8   6   15\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a positive correlation between the hours of practice and the quiz score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
     "figures": [],
-    "answer": "(c) r = 0.611; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4409; 0.611 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
+    "answer": "(c) r = 0.632; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4409; 0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "(c) r = awrt 0.611",
+      "criterion": "(c) r = awrt 0.632",
       "accept": [
        "Allow a sign missing from a positive value"
       ]
@@ -1135,16 +1135,16 @@
      },
      {
       "mark": "A1",
-      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: 0.611 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
+      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: 0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
       "accept": [
        "Do not award if there are contradictory statements or if the conclusion is not in context"
       ]
      }
     ],
     "method_steps": [
-     "r = 0.61052",
+     "r = 0.63203",
      "n = 15: one-tailed 5% critical value = 0.4409",
-     "0.611 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score"
+     "0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score"
     ],
     "common_errors": [
      "Writing r rather than ρ in the hypotheses",
@@ -1156,9 +1156,9 @@
     "marks": 4,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
-     "code_result": "(c) r = 0.611; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4409; 0.611 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
+     "code_result": "(c) r = 0.632; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4409; 0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
      "number_profile_match": true,
-     "blind_solve_answer": "r=0.611; significant evidence of positive correlation between hours and score",
+     "blind_solve_answer": "r=0.632; reject H0: evidence of positive correlation between hours and score",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
@@ -1168,13 +1168,13 @@
    {
     "variation": "new data; positive test, not significant (flipped)",
     "command_word": "Use; Test whether or not",
-    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nThe results from Jo's random sample of 18 observations are given in the table below.\n\nx   1   2   0   5   3   3   1   0   0   0   3   4   2   6   6   0   1   4\ny   0   2   2   3   3   6   3   0   2   1   1   5   2   0   3   1   0   1\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a positive correlation between the number of siblings and the number of pets.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
+    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nThe results from Jo's random sample of 18 observations are given in the table below.\n\nx   0   5   6   5   2   1   0   4   1   5   3   3   4   4   5   1   3   1\ny   3   2   2   3   1   4   2   3   0   5   2   4   2   1   4   2   1   1\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a positive correlation between the number of siblings and the number of pets.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
     "figures": [],
-    "answer": "(c) r = 0.305; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4000; 0.305 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
+    "answer": "(c) r = 0.284; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4000; 0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "(c) r = awrt 0.305",
+      "criterion": "(c) r = awrt 0.284",
       "accept": [
        "Allow a sign missing from a positive value"
       ]
@@ -1195,16 +1195,16 @@
      },
      {
       "mark": "A1",
-      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: 0.305 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
+      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: 0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
       "accept": [
        "Do not award if there are contradictory statements or if the conclusion is not in context"
       ]
      }
     ],
     "method_steps": [
-     "r = 0.30451",
+     "r = 0.28382",
      "n = 18: one-tailed 5% critical value = 0.4000",
-     "0.305 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets"
+     "0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets"
     ],
     "common_errors": [
      "Writing r rather than ρ in the hypotheses",
@@ -1216,9 +1216,9 @@
     "marks": 4,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
-     "code_result": "(c) r = 0.305; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4000; 0.305 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
+     "code_result": "(c) r = 0.284; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4000; 0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
      "number_profile_match": true,
-     "blind_solve_answer": "r=0.305; insufficient evidence of positive correlation",
+     "blind_solve_answer": "r=0.284; no evidence of positive correlation",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
@@ -1228,13 +1228,13 @@
    {
     "variation": "new data; negative test, not significant (flipped)",
     "command_word": "Use; Test whether or not",
-    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nThe results from Dev's random sample of 16 observations are given in the table below.\n\nx   4   6   7   7   7   4   10   7   10   9   9   4   7   6   8   8\ny   7   4   4   4   8   9   6   6   8   7   8   6   7   4   2   4\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a negative correlation between the number of letters in a first name and the mental arithmetic score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nThe results from Dev's random sample of 16 observations are given in the table below.\n\nx   6   10   4   5   3   7   6   9   6   9   10   3   5   5   4   6\ny   10   3   5   6   7   7   4   10   6   3   5   4   8   5   3   7\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a negative correlation between the number of letters in a first name and the mental arithmetic score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
     "figures": [],
-    "answer": "(c) r = −0.0321; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+    "answer": "(c) r = −0.0208; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
     "mark_scheme": [
      {
       "mark": "B1",
-      "criterion": "(c) r = awrt −0.0321",
+      "criterion": "(c) r = awrt −0.0208",
       "accept": [
        "Condone a missing minus sign only if the later work shows the correct sign"
       ]
@@ -1255,16 +1255,16 @@
      },
      {
       "mark": "A1",
-      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: −0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: −0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
       "accept": [
        "Do not award if there are contradictory statements or if the conclusion is not in context"
       ]
      }
     ],
     "method_steps": [
-     "r = −0.03215",
+     "r = −0.02081",
      "n = 16: one-tailed 5% critical value = 0.4259",
-     "−0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score"
+     "−0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score"
     ],
     "common_errors": [
      "Losing the minus sign between the calculator and the page",
@@ -1276,9 +1276,9 @@
     "marks": 4,
     "verification": {
      "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
-     "code_result": "(c) r = −0.0321; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.032 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+     "code_result": "(c) r = −0.0208; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
      "number_profile_match": true,
-     "blind_solve_answer": "(c) r=-0.032 (d) CV -0.4259; not significant, no evidence of negative correlation",
+     "blind_solve_answer": "r=-0.0208; no evidence of negative correlation",
      "blind_solve_match": true,
      "blind_mark_score": "4/4",
      "facts_checked": [],
