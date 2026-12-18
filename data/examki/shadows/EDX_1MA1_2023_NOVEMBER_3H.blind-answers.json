@@ -1,0 +1,632 @@
+[
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q01_U01_S1",
+  "working": "72500=7.25x10^4",
+  "final_answer": "7.25 × 10^4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q01_U01_S2",
+  "working": "",
+  "final_answer": "6.13 × 10^6",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q01_U01_S3",
+  "working": "",
+  "final_answer": "2.94 × 10^5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q01_U02_S1",
+  "working": "",
+  "final_answer": "0.003206",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q01_U02_S2",
+  "working": "",
+  "final_answer": "0.00008115",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q01_U02_S3",
+  "working": "",
+  "final_answer": "0.0006274",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q02_U01_S1",
+  "working": "0.35 x 300",
+  "final_answer": "105",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q02_U01_S2",
+  "working": "0.28 x 250",
+  "final_answer": "70",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q02_U01_S3",
+  "working": "0.42 x 150",
+  "final_answer": "63",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q03_U01_S1",
+  "working": "Midpoints 7.5,12.5,17.5,22.5,27.5: 90+37.5+87.5+292.5+192.5=700; 700/40",
+  "final_answer": "17.5 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q03_U01_S2",
+  "working": "Midpoints 1,3,5,7,9: 25+42+15+77+63=222; 222/60",
+  "final_answer": "3.7 kg",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q03_U01_S3",
+  "working": "Midpoints 5,15,25,35,45: 20+225+150+630+315=1340; 1340/50",
+  "final_answer": "26.8 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q03_U02_S1",
+  "working": "Median is between 20th and 21st values; cumulative freq 12,15,20,33 so median lies at boundary of 15-20 and 20-25 groups (about 20), not 17.5",
+  "final_answer": "No: the median is between the 20th and 21st values, around 20 (15-20/20-25 boundary), not 17.5",
+  "ambiguities": "Middle-group wording unclear since median falls on the group boundary"
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q03_U02_S2",
+  "working": "30th and 31st values: cumulative 25 then 39, so both in 2<m<=4",
+  "final_answer": "No: median lies in the 2<m<=4 group, so cannot be 5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q03_U02_S3",
+  "working": "25th and 26th values: cumulative 4,19,25,43 so 25th in 20-30, 26th in 30-40; median near 30",
+  "final_answer": "No: median is around the 20-30/30-40 boundary (about 30), not 25",
+  "ambiguities": "Median on group boundary, wording of 'middle group' unclear"
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q04_U01_S1",
+  "working": "Should be solid at -4 and open at 2",
+  "final_answer": "Circle at -4 should be solid; right-hand end should be at 2, not 3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q04_U01_S2",
+  "working": "Should be open at -2 and solid at 3",
+  "final_answer": "Circle at -2 should be open; right end should be at 3, not 2",
+  "ambiguities": "Right circle solid is correct"
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q04_U01_S3",
+  "working": "Should be solid at -3 and open at 1",
+  "final_answer": "Left end should be at -3 not -2; circle at 1 should be open",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q04_U02_S1",
+  "working": "3y<20, y<6.67",
+  "final_answer": "6",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q04_U02_S2",
+  "working": "4y<47, y<11.75",
+  "final_answer": "11",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q04_U02_S3",
+  "working": "3y<32, y<10.67",
+  "final_answer": "10",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q05_U01_S1",
+  "working": "LCM(18,15)=90; 90/18=5, 90/15=6",
+  "final_answer": "5 packs and 6 boxes (any multiple)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q05_U01_S2",
+  "working": "LCM(28,20)=140; 140/28=5, 140/20=7",
+  "final_answer": "5 packs and 7 boxes (any multiple)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q05_U01_S3",
+  "working": "LCM(27,21)=189; 189/27=7, 189/21=9",
+  "final_answer": "7 bags and 9 tins (any multiple)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q06_U01_S1",
+  "working": "3x48=144 worker-hours; 144/8",
+  "final_answer": "18 workers",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q06_U01_S2",
+  "working": "5x24=120; 120/8",
+  "final_answer": "15 printers",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q06_U01_S3",
+  "working": "4x60=240; 240/15",
+  "final_answer": "16 builders",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q07_U01_S1",
+  "working": "156/48=3.25h=3h15; +4h30",
+  "final_answer": "7 hours 45 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q07_U01_S2",
+  "working": "187/85=2.2h=2h12; +6h25",
+  "final_answer": "8 hours 37 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q07_U01_S3",
+  "working": "261/58=4.5h=4h30; +3h10",
+  "final_answer": "7 hours 40 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q08_U01_S1",
+  "working": "Area of face=450/4.5=100; side 10; SA=6x100=600<620",
+  "final_answer": "600 cm^2 < 620 (shown)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q08_U01_S2",
+  "working": "Face=676/4=169; side 13; SA=6x169=1014>1000",
+  "final_answer": "1014 cm^2 > 1000 (shown)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q08_U01_S3",
+  "working": "Face=486/6=81; side 9; SA=6x81=486<500",
+  "final_answer": "486 cm^2 < 500 (shown)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q09_U01_S1",
+  "working": "gradient (-1-2)/1=-3, c=2",
+  "final_answer": "y = -3x + 2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q09_U01_S2",
+  "working": "gradient (1-5)/1=-4, c=5",
+  "final_answer": "y = -4x + 5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q09_U01_S3",
+  "working": "gradient (1-4)/3=-1, c=4",
+  "final_answer": "y = -x + 4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q10_U01_S1",
+  "working": "k-p=3m/4; 4(k-p)=3m",
+  "final_answer": "m = 4(k-p)/3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q10_U01_S2",
+  "working": "r-q=5m/8; 8(r-q)=5m",
+  "final_answer": "m = 8(r-q)/5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q10_U01_S3",
+  "working": "T-a=4m/9; 9(T-a)=4m",
+  "final_answer": "m = 9(T-a)/4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q11_U01_S1",
+  "working": "Area scale 1600; 125x1600=200000 cm^2; /10000",
+  "final_answer": "20 m^2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q11_U01_S2",
+  "working": "Area scale 625; 96x625=60000 cm^2",
+  "final_answer": "6 m^2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q11_U01_S3",
+  "working": "Area scale 400; 350x400=140000 cm^2",
+  "final_answer": "14 m^2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q12_U01_S1",
+  "working": "x/360 x pi x 7.4^2=120.4; x=120.4x360/(pi x 54.76)=251.96",
+  "final_answer": "252",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q12_U01_S2",
+  "working": "x=69.6x360/(pi x 33.64)=237.09",
+  "final_answer": "237",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q12_U01_S3",
+  "working": "x=193.7x360/(pi x 82.81)=268.04",
+  "final_answer": "268",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U01_S1",
+  "working": "Above 85: 60-55=5; 5/60",
+  "final_answer": "1/12",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U01_S2",
+  "working": "Above 200: 120-109=11; 11/120",
+  "final_answer": "11/120",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U01_S3",
+  "working": "Above 175: 80-70=10; 10/80",
+  "final_answer": "1/8",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U02_S1",
+  "working": "CF=30 -> 45",
+  "final_answer": "45 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U02_S2",
+  "working": "CF=60 -> 90",
+  "final_answer": "90 seconds",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U02_S3",
+  "working": "CF=40 -> 120",
+  "final_answer": "120 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U03_S1",
+  "working": "LQ CF15 ->30; UQ CF45 ->70; IQR 40",
+  "final_answer": "40 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U03_S2",
+  "working": "LQ CF30 ->60; UQ CF90 ->135; IQR 75",
+  "final_answer": "75 seconds",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U03_S3",
+  "working": "LQ CF20 ->90; UQ CF60 ->155; IQR 65",
+  "final_answer": "65 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U04_S1",
+  "working": "Outside: LQ at CF15 = 30, UQ at CF45 = 70, IQR 40. Inside IQR 32 < 40.",
+  "final_answer": "The heights of the seedlings grown inside are less spread out (smaller IQR 32 vs 40) than outside.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U04_S2",
+  "working": "n=120: LQ at CF30 = 60, UQ at CF90 = 135, IQR 75. Self-service IQR 90 > 75.",
+  "final_answer": "Self-service times are more spread out (IQR 90 vs 75), less consistent than checkout.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q13_U04_S3",
+  "working": "n=80: LQ at CF20 = 90, UQ at CF60 = 155, IQR 65. Greenhouse IQR 80 > 65.",
+  "final_answer": "Greenhouse heights are more spread out (IQR 80 vs 65) than garden.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q14_U01_S1",
+  "working": "1st diff 9,15,21,27; 2nd diff 6 -> 3n^2; remainder 2",
+  "final_answer": "3n^2 + 2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q14_U01_S2",
+  "working": "1st diff 12,20,28; 2nd 8 -> 4n^2; remainder -3",
+  "final_answer": "4n^2 - 3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q14_U01_S3",
+  "working": "1st diff 15,25,35; 2nd 10 -> 5n^2; remainder +1",
+  "final_answer": "5n^2 + 1",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q15_U01_S1",
+  "working": "AB=54, AC=60. AB/AE=54/36=1.5, AC/AD=60/40=1.5; ratios equal and included angle A common so similar (SAS).",
+  "final_answer": "Sides in same ratio 1.5 with common angle A: similar",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q15_U01_S2",
+  "working": "PQ=31, PR=48. PQ/PT=31/15.5=2, PR/PS=48/24=2; common angle P, similar.",
+  "final_answer": "Sides in ratio 2 with common angle P: similar",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q15_U01_S3",
+  "working": "XY=38, XZ=40. XY/XV=38/30.4=1.25, XZ/XU=40/32=1.25; common angle X, similar.",
+  "final_answer": "Sides in ratio 1.25 with common angle X: similar",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q16_U01_S1",
+  "working": "Squares 1,4,9 (3); primes 2,3,5,7 (4); <5: 4; even 2,4,6,8 (4). 3*4*4*4=48",
+  "final_answer": "1/48",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q16_U01_S2",
+  "working": "Cubes 1,8 (2); even 4; >4: 5,6,7,8,9 (5); primes 2,3,5,7 (4). 2*4*5*4=160",
+  "final_answer": "1/160",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q16_U01_S3",
+  "working": "Factors of 12: 1,2,3,4,6 (5); multiples of 3: 3,6,9 (3); <4: 3; odd 5. 5*3*3*5=225",
+  "final_answer": "1/225",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U01_S1",
+  "working": "(x-3)^2 -9 +2",
+  "final_answer": "(x-3)^2 - 7",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U01_S2",
+  "working": "(x-5)^2 -25 +4",
+  "final_answer": "(x-5)^2 - 21",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U01_S3",
+  "working": "(x-6)^2 -36 +11",
+  "final_answer": "(x-6)^2 - 25",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U02_S1",
+  "working": "min at x=3,y=-7",
+  "final_answer": "(3, -7)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U02_S2",
+  "working": "min at x=5,y=-21",
+  "final_answer": "(5, -21)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U02_S3",
+  "working": "min at x=6,y=-25",
+  "final_answer": "(6, -25)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U03_S1",
+  "working": "x=(-3±sqrt(9+32))/4=(-3±sqrt41)/4",
+  "final_answer": "x = 0.851 or x = -2.35",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U03_S2",
+  "working": "x=(-3±sqrt(9+60))/6=(-3±sqrt69)/6",
+  "final_answer": "x = 0.884 or x = -1.88",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U03_S3",
+  "working": "x=(-3±sqrt(9+96))/8=(-3±sqrt105)/8",
+  "final_answer": "x = 0.906 or x = -1.66",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U04_S1",
+  "working": "Factorisation is correct. 2k-3=0 gives k=3/2, not 3.",
+  "final_answer": "He did not divide by 2: from 2k-3=0, k=3/2 (not 3).",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U04_S2",
+  "working": "Factorisation correct. 5k-2=0 gives k=2/5, not 2.",
+  "final_answer": "He did not divide by 5: 5k-2=0 gives k=2/5 (not 2).",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q17_U04_S3",
+  "working": "Factorisation correct. 4k-5=0 gives k=5/4, not 5.",
+  "final_answer": "He did not divide by 4: 4k-5=0 gives k=5/4 (not 5).",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q18_U01_S1",
+  "working": "Vectors from centre (-6,2),(-6,6),(-4,2) times -1.5: (9,-3),(9,-9),(6,-3); add centre.",
+  "final_answer": "Q: (8,-3), (8,-9), (5,-3)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q18_U01_S2",
+  "working": "Vectors from centre (2,2),(2,4),(4,2) times -2.5: (-5,-5),(-5,-10),(-10,-5); add centre.",
+  "final_answer": "Q: (-4,-4), (-4,-9), (-9,-4)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q18_U01_S3",
+  "working": "Vectors from centre (-6,-2),(-6,2),(-2,-2) times -1.5: (9,3),(9,-3),(3,3); add centre (0,2).",
+  "final_answer": "Q: (9,5), (9,-1), (3,5)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q18_U02_S1",
+  "working": "Rotation (x,y)->(-y,x). Keep (-7,2): maps to (-2,-7); translation = (-7,2)-(-2,-7)=(-5,9).",
+  "final_answer": "(-5, 9) (others e.g. (-1,13), (-3,7) also valid)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q18_U02_S2",
+  "working": "Keep (3,3): rotates to (-3,3); translation (6,0).",
+  "final_answer": "(6, 0) (others e.g. (8,2), (8,-2))",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q18_U02_S3",
+  "working": "Keep (-6,0): rotates to (0,-6); translation (-6,6).",
+  "final_answer": "(-6, 6) (others e.g. (-2,10), (-2,2))",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q19_U01_S1",
+  "working": "Frustum = big cone - small cone = 228.000π; hemisphere 486.000π; S = 258.000π = 810.53",
+  "final_answer": "811 cm^3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q19_U01_S2",
+  "working": "Frustum = big cone - small cone = 392.000π; hemisphere 666.667π; S = 274.667π = 862.89",
+  "final_answer": "863 cm^3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q19_U01_S3",
+  "working": "Frustum = big cone - small cone = 950.000π; hemisphere 2250.000π; S = 1300.000π = 4084.07",
+  "final_answer": "4080 cm^3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q20_U01_S1",
+  "working": "Shift right 9",
+  "final_answer": "(5, 5)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q20_U01_S2",
+  "working": "Shift right 5",
+  "final_answer": "(3, 8)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q20_U01_S3",
+  "working": "Shift right 8",
+  "final_answer": "(3, 4)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q20_U02_S1",
+  "working": "Reflect in y-axis, up 3",
+  "final_answer": "Max (1,7); endpoints (-2,-3) and (4,-3)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q20_U02_S2",
+  "working": "Reflect in y-axis, up 2",
+  "final_answer": "Max (3,6); endpoints (-1,-4) and (7,-4)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q20_U02_S3",
+  "working": "Reflect in y-axis, up 4",
+  "final_answer": "Max (1,9); endpoints (-2,-1) and (4,-1)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q21_U01_S1",
+  "working": "Angle ABC=90 (angle in semicircle). In triangle ABE: BAE=BAC+32; BAC=180-90-32-25=33. BDC=BAC (angles in same segment).",
+  "final_answer": "33 degrees",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q21_U01_S2",
+  "working": "Angle ABC=90 (angle in semicircle). In triangle ABE: BAE=BAC+28; BAC=180-90-28-31=31. BDC=BAC (angles in same segment).",
+  "final_answer": "31 degrees",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q21_U01_S3",
+  "working": "Angle ABC=90 (angle in semicircle). In triangle ABE: BAE=BAC+24; BAC=180-90-24-38=28. BDC=BAC (angles in same segment).",
+  "final_answer": "28 degrees",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q22_U01_S1",
+  "working": "Min rate=(1237.5-322.5)/85.5=915/85.5=10.70 > 9.80",
+  "final_answer": "Yes, definitely more than £9.80 (lower bound of rate 10.70)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q22_U01_S2",
+  "working": "Min rate=(937.5-252.5)/64.5=685/64.5=10.62 < 10.70; max=695/63.5=10.94",
+  "final_answer": "No, not definitely more: lower bound 10.62 < 10.70",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q22_U01_S3",
+  "working": "Min rate=(1382.5-412.5)/120.5=970/120.5=8.05 < 8.10",
+  "final_answer": "No, not definitely more: lower bound 8.05 < 8.10",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q23_U01_S1",
+  "working": "11(3x²+2y²)=30(5x²-y²) -> 52y²=117x² -> x²/y²=4/9",
+  "final_answer": "2 : 3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q23_U01_S2",
+  "working": "22(x²+3y²)=57(6x²-2y²) -> 180y²=320x² -> x²/y²=9/16",
+  "final_answer": "3 : 4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q23_U01_S3",
+  "working": "3(2x²+3y²)=83(7x²-y²) -> 92y²=575x² -> x²/y²=4/25",
+  "final_answer": "2 : 5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q24_U01_S1",
+  "working": "AP=4.800, AM=2.2, MP=sqrt(AP²+AM²)=5.2802; tanθ=MT/MP",
+  "final_answer": "30.4 degrees",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q24_U01_S2",
+  "working": "AP=8.000, AM=2.6, MP=sqrt(AP²+AM²)=8.4119; tanθ=MT/MP",
+  "final_answer": "17.2 degrees",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_1MA1_2023_NOVEMBER_3H_Q24_U01_S3",
+  "working": "AP=5.400, AM=1.4, MP=sqrt(AP²+AM²)=5.5785; tanθ=MT/MP",
+  "final_answer": "31.4 degrees",
+  "ambiguities": ""
+ }
+]

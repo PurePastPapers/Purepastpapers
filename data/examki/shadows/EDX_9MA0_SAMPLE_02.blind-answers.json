@@ -1,0 +1,452 @@
+[
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q01_U01_S1",
+  "working": "f(1)=3+5+a+a=8+2a=0",
+  "final_answer": "a=-4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q01_U01_S2",
+  "working": "f(2)=16+20+2a+a=36+3a=0",
+  "final_answer": "a=-12",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q01_U01_S3",
+  "working": "f(-3)=-54+36-3a+a=-18-2a=0",
+  "final_answer": "a=-9",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q02_U01_S1",
+  "working": "cosθ=3sinθ gives tanθ=sinθ/cosθ=1/3, not 3",
+  "final_answer": "Should be tanθ=1/3 (divided wrongly; tanθ=3 inverted)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q02_U01_S2",
+  "working": "5sinθ=2cosθ gives tanθ=2/5, not 5/2",
+  "final_answer": "Should be tanθ=2/5 (ratio inverted)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q02_U01_S3",
+  "working": "2cosθ=7sinθ gives tanθ=2/7, not 7/2",
+  "final_answer": "Should be tanθ=2/7 (ratio inverted)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q02_U02_S1",
+  "working": "Check sign: cos(-18.4)>0, 3sin(-18.4)<0. Squaring loses sign.",
+  "final_answer": "(i) For θ=-18.4°, sinθ<0 and cosθ>0 so cosθ=3 sinθ cannot hold (LHS positive, RHS negative). (ii) Squaring produced the equation cos²θ=3 sin²θ which also holds for cosθ=-3 sinθ (i.e. tanθ=-1/3), giving the extra negative root.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q02_U02_S2",
+  "working": "cos(-21.8)>0, sin(-21.8)<0 so 5sin=2cos fails. Squaring loses sign.",
+  "final_answer": "(i) sinθ negative, cosθ positive so 5sinθ≠2cosθ. (ii) Squaring both sides also admits 5sinθ=-2cosθ (tanθ=-2/5), whose solution is -21.8°.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q02_U02_S3",
+  "working": "cos(-15.9)>0, sin(-15.9)<0 so 2cos=7sin fails. Squaring loses sign.",
+  "final_answer": "(i) cosθ positive, sinθ negative so 2cosθ≠7sinθ. (ii) Squaring also admits 2cosθ=-7sinθ (tanθ=-2/7), giving -15.9°.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q03_U01_S1",
+  "working": "dy/dx=(3x+5)^3+x·9(3x+5)^2=(3x+5)^2[(3x+5)+9x]",
+  "final_answer": "n=2, A=12, B=5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q03_U01_S2",
+  "working": "dy/dx=(5x+2)^4+20x(5x+2)^3=(5x+2)^3[(5x+2)+20x]",
+  "final_answer": "n=3, A=25, B=2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q03_U01_S3",
+  "working": "dy/dx=(2x+5)^5+10x(2x+5)^4=(2x+5)^4[(2x+5)+10x]",
+  "final_answer": "n=4, A=12, B=5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q04_U01_S1",
+  "working": "gf=5ln(e^x)=5x. fg=e^(5lnx)=x^5. 5x=x^5, x>0 so x^4=5, x=5^(1/4) (x=0 excluded, negative not in domain)",
+  "final_answer": "(a) gf(x)=5x (b) unique solution x=5^(1/4)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q04_U01_S2",
+  "working": "gf=7x. fg=x^7. 7x=x^7, x>0 so x^6=7, x=7^(1/6)",
+  "final_answer": "(a) gf(x)=7x (b) unique solution x=7^(1/6)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q04_U01_S3",
+  "working": "gf=5ln(e^2x)=10x. fg=e^(2·5lnx)=x^10. x^10=10x, x>0 so x^9=10, x=10^(1/9)",
+  "final_answer": "(a) gf(x)=10x (b) unique solution x=10^(1/9)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q05_U01_S1",
+  "working": "3 months=0.25 yr; m=40e^(-0.02)",
+  "final_answer": "39.2 g (3 s.f.)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q05_U01_S2",
+  "working": "45 min=0.75 h; m=18e^(-0.09)",
+  "final_answer": "16.4 mg (16.45)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q05_U01_S3",
+  "working": "18 months=1.5 yr; m=60e^(-0.045)",
+  "final_answer": "57.4 g",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q05_U02_S1",
+  "working": "dm/dt=40(-0.08)e^(-0.08t)=-0.08m",
+  "final_answer": "k=-0.08",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q05_U02_S2",
+  "working": "dm/dt=18(-0.12)e^(-0.12t)=-0.12m",
+  "final_answer": "k=-0.12",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q05_U02_S3",
+  "working": "dm/dt=60(-0.03)e^(-0.03t)=-0.03m",
+  "final_answer": "k=-0.03",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U01_S1",
+  "working": "x²-8x+13=(x-4)²-3; x=4 gives -3, x=0 gives 13",
+  "final_answer": "Sometimes true",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U01_S2",
+  "working": "x²+4x+9=(x+2)²+5>=5>0",
+  "final_answer": "Never true",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U01_S3",
+  "working": "-x²+6x-14=-(x-3)²-5<=-5<0",
+  "final_answer": "Always true",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U02_S1",
+  "working": "ax>b-5; dividing by a<0 reverses inequality, so true only if a>0",
+  "final_answer": "Sometimes true (true for a>0, false for a<0)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U02_S2",
+  "working": "a<0: dividing by negative reverses: x<b/a",
+  "final_answer": "Never true",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U02_S3",
+  "working": "a²+1>=1>0, so dividing preserves inequality",
+  "final_answer": "Always true",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U03_S1",
+  "working": "n²+(n+1)²=2n²+2n+1=2(n²+n)+1 odd",
+  "final_answer": "Always true",
+  "ambiguities": "'consecutive square numbers' read as squares of consecutive integers"
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U03_S2",
+  "working": "(n+1)²-n²=2n+1; n=1 gives 3 (prime), n=4 gives 9 (not prime)",
+  "final_answer": "Sometimes true",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q06_U03_S3",
+  "working": "(n+1)³-n³=3n²+3n+1=3n(n+1)+1, n(n+1) even so odd",
+  "final_answer": "Never true",
+  "ambiguities": "'consecutive cube numbers' read as cubes of consecutive integers"
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q07_U01_S1",
+  "working": "4(1-x/16)^(1/2)=4[1+(1/2)(-x/16)+((1/2)(-1/2)/2)(x/16)²]=4[1-x/32-x²/2048]",
+  "final_answer": "k=-1/512",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q07_U01_S2",
+  "working": "5(1-x/25)^(1/2)=5[1-x/50-(1/8)x²/625]",
+  "final_answer": "k=-1/1000",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q07_U01_S3",
+  "working": "3(1-2x/9)^(1/2)=3[1-x/9-(1/8)(4x²/81)]=3-x/3-x²/54",
+  "final_answer": "k=-1/54",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q07_U02_S1",
+  "working": "Valid for |x/16|<1 i.e. |x|<16; 3 is inside",
+  "final_answer": "Valid, since |x|=3<16",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q07_U02_S2",
+  "working": "Valid for |x|<25; |-30|>25",
+  "final_answer": "Not valid, since |x|=30>25",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q07_U02_S3",
+  "working": "Valid for |2x/9|<1 i.e. |x|<4.5; |-6|>4.5",
+  "final_answer": "Not valid, since |x|=6>4.5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q08_U01_S1",
+  "working": "A(0,3),B(2,0). m_AB=-3/2 so m_AD=2/3: y=(2/3)x+3 → 3y-2x=9. D(-4.5,0). Area=BD×OA=6.5×3",
+  "final_answer": "19.5 square units",
+  "ambiguities": "No figure; text sufficient. AD perpendicular to AB assumed from rectangle."
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q08_U01_S2",
+  "working": "A(0,5),B(4,0). m_AD=4/5: 5y-4x=25. D(-25/4,0). BD=4+6.25=10.25; area=10.25×5",
+  "final_answer": "205/4 = 51.25",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q08_U01_S3",
+  "working": "A(0,6),B(5,0). m_AD=5/6: 6y-5x=36. D(-36/5,0). BD=5+7.2=12.2; area=12.2×6",
+  "final_answer": "366/5 = 73.2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q09_U01_S1",
+  "working": "Integrate: [4x^{3/2} + Ax]. Substitute limits: 224+12A=5A^2. Rearrange: 5A^2-12A-224=0; disc=4624=68^2>0 so two distinct real roots. Solve: A=8 or -28/5.",
+  "final_answer": "A=8 or -28/5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q09_U01_S2",
+  "working": "Integrate: [6x^{3/2} + Ax]. Substitute limits: 114+5A=4A^2. Rearrange: 4A^2-5A-114=0; disc=1849=43^2>0 so two distinct real roots. Solve: A=6 or -19/4.",
+  "final_answer": "A=6 or -19/4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q09_U01_S3",
+  "working": "Integrate: [6x^{3/2} + Ax]. Substitute limits: 156+8A=3A^2. Rearrange: 3A^2-8A-156=0; disc=1936=44^2>0 so two distinct real roots. Solve: A=26/3 or -6.",
+  "final_answer": "A=26/3 or -6",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q10_U01_S1",
+  "working": "S_inf=a/(1-r), S6=a(1-r^6)/(1-r). Ratio: 1/(1-r^6)=27/26 so 1-r^6=26/27, r^6=1/27, r^2=1/3 (real cube root) , r=±1/√3.",
+  "final_answer": "k=3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q10_U01_S2",
+  "working": "S_inf=a/(1-r), S6=a(1-r^6)/(1-r). Ratio: 1/(1-r^6)=125/124 so 1-r^6=124/125, r^6=1/125, r^2=1/5 (real cube root) , r=±1/√5.",
+  "final_answer": "k=5",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q10_U01_S3",
+  "working": "S_inf=a/(1-r), S6=a(1-r^6)/(1-r). Ratio: 1/(1-r^6)=343/342 so 1-r^6=342/343, r^6=1/343, r^2=1/7 (real cube root) , r=±1/√7.",
+  "final_answer": "k=7",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U01_S1",
+  "working": "Minimum at |..|=0 gives 7.",
+  "final_answer": "Range: f(x)>=7",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U01_S2",
+  "working": "Minimum at |..|=0 gives 1.",
+  "final_answer": "Range: f(x)>=1",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U01_S3",
+  "working": "Minimum at |..|=0 gives 3.",
+  "final_answer": "Range: f(x)>=3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U02_S1",
+  "working": "Two branches: 3x-5=x/4+25 (x>4); x<4 branch 19-3x=x/4+25 gives x<0 rejected.",
+  "final_answer": "x=120/11 (10.9)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U02_S2",
+  "working": "Two branches: 4x-7=3x/4+20 (x>2); x<2 branch gives x<0 rejected.",
+  "final_answer": "x=108/13 (8.31)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U02_S3",
+  "working": "Two branches: 5x-27=3x/2+40 (x>6); x<6 branch gives x<0 rejected.",
+  "final_answer": "x=134/7 (19.1)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U03_S1",
+  "working": "Two roots (x>=0) need k above minimum 7 and at most f(0)=19.",
+  "final_answer": "7 < k <= 19",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U03_S2",
+  "working": "Two roots (x>=0) need k above minimum 1 and at most f(0)=9.",
+  "final_answer": "1 < k <= 9",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q11_U03_S3",
+  "working": "Two roots (x>=0) need k above minimum 3 and at most f(0)=33.",
+  "final_answer": "3 < k <= 33",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q12_U01_S1",
+  "working": "(a) 8s^2+7s+6=12(1-s^2) => 20s^2+7s-6=0 => (5s-2)(4s+3)... s=(-7±23)/40. Then x values: -131.41, -48.59, 23.58, 156.42. (b) 2θ-60 = x+360n; smallest positive 2θ = 60 + (-48.59) = 11.41 so θ=5.70.",
+  "final_answer": "(a) x = -131.41, -48.59, 23.58, 156.42 ; (b) θ = 5.70",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q12_U01_S2",
+  "working": "(a) 6s^2+8s+11=15(1-s^2) => 21s^2+8s-4=0 => s=2/7 or -2/3. Then x values: -138.19, -41.81, 16.60, 163.40. (b) 2θ-50 = x+360n; smallest positive 2θ = 50 + (-41.81) = 8.19 so θ=4.09.",
+  "final_answer": "(a) x = -138.19, -41.81, 16.60, 163.40 ; (b) θ = 4.09",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q12_U01_S3",
+  "working": "(a) 5s^2+2s+2=10(1-s^2) => 15s^2+2s-8=0 => s=2/3 or -4/5. Then x values: -126.87, -53.13, 41.81, 138.19. (b) 2θ-80 = x+360n; smallest positive 2θ = 80 + (-53.13) = 26.87 so θ=13.43.",
+  "final_answer": "(a) x = -126.87, -53.13, 41.81, 138.19 ; (b) θ = 13.43",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q13_U01_S1",
+  "working": "(a) R cos a=7, R sin a=4: R=√65, a=arctan(4/7)=29.74 deg. (b) H=a-√65 cos(60t+a); t=0: a-7=2.. gives a=9; H=9-√65 cos(60t+29.74)deg; max = 9+√65=17.06 m. (c) max when cos=-1: 60t+29.74=540 so t=8.504 min = 510 s.",
+  "final_answer": "R=√65, alpha=29.74; H=9-√65 cos(60t+29.74)deg; max 17.06 m; t=510 s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q13_U01_S2",
+  "working": "(a) R cos a=9, R sin a=2: R=√85, a=arctan(2/9)=12.53 deg. (b) H=a-√85 cos(75t+a); t=0: a-9=4.. gives a=13; H=13-√85 cos(75t+12.53)deg; max = 13+√85=22.22 m. (c) max when cos=-1: 75t+12.53=540 so t=7.033 min = 422 s.",
+  "final_answer": "R=√85, alpha=12.53; H=13-√85 cos(75t+12.53)deg; max 22.22 m; t=422 s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q13_U01_S3",
+  "working": "(a) R cos a=6, R sin a=5: R=√61, a=arctan(5/6)=39.81 deg. (b) H=a-√61 cos(72t+a); t=0: a-6=3.. gives a=9; H=9-√61 cos(72t+39.81)deg; max = 9+√61=16.81 m. (c) max when cos=-1: 72t+39.81=540 so t=6.947 min = 417 s.",
+  "final_answer": "R=√61, alpha=39.81; H=9-√61 cos(72t+39.81)deg; max 16.81 m; t=417 s",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q13_U02_S1",
+  "working": "Period 6 min -> 60t; slower wheel needs longer period, so replace 60 by a smaller number (e.g. 45 gives 8 min).",
+  "final_answer": "Replace 60 in cos(60t), sin(60t) by a smaller constant (period 360/k > 6)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q13_U02_S2",
+  "working": "New period 4 min: k=360/4=90.",
+  "final_answer": "Replace 75 by 90: H=13-9cos(90t)+2sin(90t)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q13_U02_S3",
+  "working": "New period 6 min: k=360/6=60.",
+  "final_answer": "Replace 72 by 60: H=9-6cos(60t)+5sin(60t)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q14_U01_S1",
+  "working": "(a) V=pi r^2 h=350 so h=350/(pi r^2); S=2pi r^2+2pi r h=2pi r^2+700/r... (b) dS/dr=4pi r-700/r^2=0 so r^3=175/pi, r=3.8191; d2S/dr2=4pi+2*700/r^3>0 min; h=350/(pi r^2)=7.6382.",
+  "final_answer": "r=3.82 cm, h=7.64 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q14_U01_S2",
+  "working": "(a) V=pi r^2 h=400 so h=400/(pi r^2); S=2pi r^2+2pi r h=2pi r^2+800/r... (b) dS/dr=4pi r-800/r^2=0 so r^3=200/pi, r=3.9929; d2S/dr2=4pi+2*800/r^3>0 min; h=400/(pi r^2)=7.9859.",
+  "final_answer": "r=3.99 cm, h=7.99 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q14_U01_S3",
+  "working": "(a) V=pi r^2 h=750 so h=750/(pi r^2); S=2pi r^2+2pi r h=2pi r^2+1500/r... (b) dS/dr=4pi r-1500/r^2=0 so r^3=375/pi, r=4.9237; d2S/dr2=4pi+2*1500/r^3>0 min; h=750/(pi r^2)=9.8475.",
+  "final_answer": "r=4.92 cm, h=9.85 cm",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q14_U02_S1",
+  "working": "Min SA can has diameter 7.64 cm > 7 cm limit, so it is too wide.",
+  "final_answer": "Min-SA can is too wide (d=7.64>7); need taller, narrower can",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q14_U02_S2",
+  "working": "Min SA tin has h=7.99 about equal to diameter 7.98; required h>=1.5d=11.97, so it is too short/wide.",
+  "final_answer": "Min-SA tin too short and wide: h:d is about 1 not >=1.5; need a taller, narrower tin",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q14_U02_S3",
+  "working": "Min SA tin has h=9.85 < 12 cm, too short.",
+  "final_answer": "Min-SA tin is too short (9.85<12); need taller, narrower tin",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q15_U01_S1",
+  "working": "y'=15x^{1/2}-14; at x=4 grad 16. Tangent y-37=16(x-4): y=16x-27. Area=∫0^4 (10x^{3/2}-14x+13-(16x-27))dx=∫(10x^{3/2}-30x+40)dx=[4x^{5/2}-15x^2+40x]=128-240+160=48.",
+  "final_answer": "Area=48 (shown)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q15_U01_S2",
+  "working": "y'=(45/2)x^{1/2}-22; at x=4 grad 23. Tangent y=23x-43. Area=∫0^4(15x^{3/2}-45x+60)dx=[6x^{5/2}-45/2 x^2+60x]=192-360+240=72.",
+  "final_answer": "Area=72 (shown)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q15_U01_S3",
+  "working": "y'=30x^{1/2}-30; at x=4 grad 30. Tangent y=30x-55. Area=∫0^4(20x^{3/2}-60x+80)dx=[8x^{5/2}-30x^2+80x]=256-480+320=96.",
+  "final_answer": "Area=96 (shown)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q16_U01_S1",
+  "working": "(a) 1=A(13-2P)+BP: A=1/13, B=2/13. (b) ∫26/(P(13-2P))dP=∫dt: 2lnP-2ln(13-2P)=t+c; P=1,t=0: c=-2ln11. P=2: 2ln(2/9)=t-2ln11 => t=2ln(22/9)=1.79. (c) P/(13-2P)=e^{t/2}/11 => P=13/(2+11e^{-t/2}).",
+  "final_answer": "(a) (1/13)/P + (2/13)/(13-2P); (b) 1.79 years; (c) A=13,B=2,C=11",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q16_U01_S2",
+  "working": "(a) A=1/17, B=4/17. (b) 2lnP-2ln(17-4P)=t+c; c=-2ln13; P=2: t=2ln(26/9)=2.12. (c) P=17/(4+13e^{-t/2}).",
+  "final_answer": "(a) (1/17)/P + (4/17)/(17-4P); (b) 2.12 years; (c) A=17,B=4,C=13",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_SAMPLE_02_Q16_U01_S3",
+  "working": "(a) A=1/15, B=2/15. (b) 3lnP-3ln(15-2P)=t+c; c=-3ln13; P=2: t=3ln(26/11)=2.58. (c) P=15/(2+13e^{-t/3}).",
+  "final_answer": "(a) (1/15)/P + (2/15)/(15-2P); (b) 2.58 years; (c) A=15,B=2,C=13",
+  "ambiguities": ""
+ }
+]

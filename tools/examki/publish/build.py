@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
 
-from figures import load_all  # noqa: E402
+from figures import TEXT_FIXES, load_all  # noqa: E402
 from layout import Row, context_for, mark_scheme_html, question_rows, rows_html  # noqa: E402
 from render import figure_html, place_figures  # noqa: E402
 
@@ -52,6 +52,13 @@ NO_FIGURE: set[str] = {
     'EDX_9MA0_2019_JUNE_01_Q05_U01',      # as above, sketch the quadratic
     'EDX_9MA0_2025_JUNE_32_Q03_U01', 'EDX_9MA0_2025_JUNE_32_Q03_U02', 'EDX_9MA0_2025_JUNE_32_Q03_U03',
     'EDX_9MA0_2025_JUNE_32_Q04_U01', 'EDX_9MA0_2025_JUNE_32_Q04_U02',  # vectors in i and j: nothing to draw
+    # 2022-2024 and specimen batch: tables already printed from the text, or no diagram in the original
+    'EDX_1MA1_2022_NOVEMBER_1H_Q05_U01', 'EDX_1MA1_2022_NOVEMBER_1H_Q09_U01', 'EDX_1MA1_2022_NOVEMBER_1H_Q10_U01',
+    'EDX_1MA1_2022_NOVEMBER_1H_Q10_U02', 'EDX_1MA1_2022_NOVEMBER_1H_Q13_U01',  # tables printed from the text
+    'EDX_1MA1_2022_NOVEMBER_2H_Q13_U01',  # the text gives both coordinates; the original has no diagram
+    'EDX_1MA1_2022_NOVEMBER_3H_Q03_U01',  # a completed totals table would give the working away
+    'EDX_1MA1_2023_JUNE_3H_Q23_U01',      # the original has no diagram; a circle and tangent would give the answer away
+    'EDX_1MA1_2023_NOVEMBER_2H_Q12_U01',  # the three points are given in full; the original has no diagram
 }
 # Corrections to individual shadows, applied to every field (text, figure spec, mark scheme) before
 # rendering. The generated data stays as it was; each fix says why it was needed.
@@ -113,6 +120,14 @@ def fixed(sh):
         return sh
     if UNIT_COEFF.search(sh.get('question_text', '')):
         sh = {**sh, 'question_text': UNIT_COEFF.sub('', sh['question_text'])}
+    text_fixes = TEXT_FIXES.get(re.sub(r'_S\d+$', '', sh.get('shadow_id', '')))
+    if text_fixes:
+        q = sh['question_text']
+        for pattern, repl in text_fixes:
+            q, n = re.subn(pattern, repl, q)
+            assert n, (sh['shadow_id'], 'text fix did not match', pattern)
+        sh = {**sh, 'question_text': re.sub(r'\n{3,}', '\n\n', q).strip('\n'),
+              'question_text_before_fixes': sh['question_text']}  # for drawings that parse the full stem
     fixes = SHADOW_FIXES.get(sh.get('shadow_id'))
     if not fixes:
         return spec_tables(sh)
@@ -513,7 +528,8 @@ def main(argv):
     load_all(strict=strict)  # fail early, in this process, on a broken figure module
     index_path = os.path.join(ROOT, 'data/packs/index.json')
     index = load_json(index_path)
-    paper_ids = [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(SHADOWS, '*.json')))]
+    paper_ids = [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(SHADOWS, '*.json')))
+                 if '.blind-' not in os.path.basename(p)]
     work = [(pid, strict, allow_missing) for pid in paper_ids if not only or pid in only]
     if jobs > 1 and len(work) > 1:
         from concurrent.futures import ProcessPoolExecutor

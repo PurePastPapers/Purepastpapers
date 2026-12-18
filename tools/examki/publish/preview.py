@@ -35,6 +35,8 @@ def unit_id(shadow_id):
 
 def iter_shadows(prefixes):
     for path in sorted(glob.glob(os.path.join(ROOT, 'data/examki/shadows/*.json'))):
+        if '.blind-' in os.path.basename(path):
+            continue
         for unit in json.load(open(path)):
             for k, sh in enumerate(unit.get('shadows') or [], 1):
                 if any(sh['shadow_id'].startswith(p) for p in prefixes):

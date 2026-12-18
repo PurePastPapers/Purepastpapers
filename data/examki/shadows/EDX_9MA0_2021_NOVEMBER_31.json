@@ -1,0 +1,2801 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_SAMP_1.1"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark recall (a disadvantage of quota sampling); changing the sampling method tests a different fact (lessons 26, brief).",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (binomial)",
+  "method_summary": "Choose X ~ B(n, p); P(X = k) and P(X ≥ m) = 1 − P(X ≤ m − 1).",
+  "original_answer": "(i) 0.167; (ii) 0.0222",
+  "number_profile": {
+   "givens": "percentage, integer n",
+   "answer": "3 s.f. decimals"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "6% of the residents of a town are members of the sailing club.\n\nA random sample of 40 residents is taken from the town.\n\nThe random variable X represents the number of these residents who are members of the sailing club.\n\n(b) Using a suitable model for X, find\n\n(i) P(X = 3)\n\n(ii) P(X ≥ 6)\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.216; (ii) 0.0309",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sight or correct use of X ~ B(40, 0.06)",
+      "accept": [
+       "May be implied by one correct answer to 2 s.f. or by sight of P(X ≤ 5) = awrt 0.96",
+       "Allow 40C3 × 0.06^3 × 0.94^37"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.216",
+      "accept": [
+       "An answer of just awrt 0.216 scores M1A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(X ≤ 5) = awrt 0.0309",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(40, 0.06)",
+     "P(X = 3) = 0.21624...",
+     "P(X ≥ 6) = 1 − P(X ≤ 5) = 1 − 0.96909 = 0.03091"
+    ],
+    "common_errors": [
+     "Using P(X ≤ 6) or P(X ≤ 5) directly instead of 1 − P(X ≤ 5)",
+     "Giving 2 decimal places rather than 3 significant figures (examiner report)",
+     "Not stating the model"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q01b",
+     "code_result": "(i) 0.216; (ii) 0.0309",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) P(X=3)=0.2162 (ii) P(X>=6)=1-P(X<=5)=0.0309",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "7% of the employees of a company are members of the staff choir.\n\nA random sample of 45 employees is taken from the company.\n\nThe random variable X represents the number of these employees who are members of the staff choir.\n\n(b) Using a suitable model for X, find\n\n(i) P(X = 4)\n\n(ii) P(X ≥ 7)\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.183; (ii) 0.0357",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sight or correct use of X ~ B(45, 0.07)",
+      "accept": [
+       "May be implied by one correct answer to 2 s.f. or by sight of P(X ≤ 6) = awrt 0.96",
+       "Allow 45C4 × 0.07^4 × 0.93^41"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.183",
+      "accept": [
+       "An answer of just awrt 0.183 scores M1A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(X ≤ 6) = awrt 0.0357",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(45, 0.07)",
+     "P(X = 4) = 0.18254...",
+     "P(X ≥ 7) = 1 − P(X ≤ 6) = 1 − 0.96427 = 0.03573"
+    ],
+    "common_errors": [
+     "Using P(X ≤ 7) or P(X ≤ 6) directly instead of 1 − P(X ≤ 6)",
+     "Giving 2 decimal places rather than 3 significant figures (examiner report)",
+     "Not stating the model"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q01b",
+     "code_result": "(i) 0.183; (ii) 0.0357",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.1825 (ii) 0.0357",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "9% of the pupils at a school are members of the chess club.\n\nA random sample of 32 pupils is taken from the school.\n\nThe random variable X represents the number of these pupils who are members of the chess club.\n\n(b) Using a suitable model for X, find\n\n(i) P(X = 4)\n\n(ii) P(X ≥ 7)\n\n(3)",
+    "figures": [],
+    "answer": "(i) 0.168; (ii) 0.0215",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sight or correct use of X ~ B(32, 0.09)",
+      "accept": [
+       "May be implied by one correct answer to 2 s.f. or by sight of P(X ≤ 6) = awrt 0.97",
+       "Allow 32C4 × 0.09^4 × 0.91^28"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(i) awrt 0.168",
+      "accept": [
+       "An answer of just awrt 0.168 scores M1A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(ii) 1 − P(X ≤ 6) = awrt 0.0215",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "X ~ B(32, 0.09)",
+     "P(X = 4) = 0.16825...",
+     "P(X ≥ 7) = 1 − P(X ≤ 6) = 1 − 0.97847 = 0.02153"
+    ],
+    "common_errors": [
+     "Using P(X ≤ 7) or P(X ≤ 6) directly instead of 1 − P(X ≤ 6)",
+     "Giving 2 decimal places rather than 3 significant figures (examiner report)",
+     "Not stating the model"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q01b",
+     "code_result": "(i) 0.168; (ii) 0.0215",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.1682 (ii) 0.0215",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (binomial, probability product)",
+  "method_summary": "P(both) = 0.4 × 0.08; T ~ B(50, 0.032); P(T < 3) = P(T ≤ 2).",
+  "original_answer": "(c) 0.032; (d) 0.785",
+  "number_profile": {
+   "givens": "percentages, integer n",
+   "answer": "3 d.p. probability; 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "6% of the residents of a town are members of the sailing club.\n\nOnly 35% of the members of the sailing club own a boat.\n\n(c) Find the probability that a resident is a member of the sailing club and owns a boat.\n\n(1)\n\nA random sample of 60 residents is taken.\n\n(d) Find the probability that fewer than 3 of these residents are members of the sailing club and own a boat.\n\n(2)",
+    "figures": [],
+    "answer": "(c) 0.021; (d) 0.868",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 0.35 × 0.06 = 0.021",
+      "accept": [
+       "21/1000 or 2.1%"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Sight or use of T ~ B(60, 0.021)",
+      "accept": [
+       "Follow through their answer to (c) provided it is a probability not equal to 0.06",
+       "May be implied by the correct answer or by sight of P(T ≤ 3) = awrt 0.963"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) P(T < 3) = P(T ≤ 2) = awrt 0.868",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(member and own a boat) = 0.35 × 0.06 = 0.021",
+     "T ~ B(60, 0.021)",
+     "fewer than 3 means P(T ≤ 2) = 0.86801"
+    ],
+    "common_errors": [
+     "Using P(T ≤ 3) = 0.9625 for 'fewer than 3' (examiner report)",
+     "Using 0.06 or 0.35 instead of their product as the probability in (d)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U03_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q01cd",
+     "code_result": "(c) 0.021; (d) 0.868",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 0.021 (d) 0.868",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "7% of the employees of a company are members of the staff choir.\n\nOnly 40% of the members of the staff choir sing bass.\n\n(c) Find the probability that an employee is a member of the staff choir and sings bass.\n\n(1)\n\nA random sample of 90 employees is taken.\n\n(d) Find the probability that fewer than 4 of these employees are members of the staff choir and sing bass.\n\n(2)",
+    "figures": [],
+    "answer": "(c) 0.028; (d) 0.755",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 0.4 × 0.07 = 0.028",
+      "accept": [
+       "7/250 or 2.8%"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Sight or use of T ~ B(90, 0.028)",
+      "accept": [
+       "Follow through their answer to (c) provided it is a probability not equal to 0.07",
+       "May be implied by the correct answer or by sight of P(T ≤ 4) = awrt 0.891"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) P(T < 4) = P(T ≤ 3) = awrt 0.755",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(member and sing bass) = 0.4 × 0.07 = 0.028",
+     "T ~ B(90, 0.028)",
+     "fewer than 4 means P(T ≤ 3) = 0.75478"
+    ],
+    "common_errors": [
+     "Using P(T ≤ 4) = 0.8914 for 'fewer than 4' (examiner report)",
+     "Using 0.07 or 0.4 instead of their product as the probability in (d)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U03_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q01cd",
+     "code_result": "(c) 0.028; (d) 0.755",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 0.028 (d) 0.755",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "9% of the pupils at a school are members of the chess club.\n\nOnly 30% of the members of the chess club have represented the school in a match.\n\n(c) Find the probability that a pupil is a member of the chess club and has represented the school in a match.\n\n(1)\n\nA random sample of 80 pupils is taken.\n\n(d) Find the probability that fewer than 4 of these pupils are members of the chess club and have represented the school in a match.\n\n(2)",
+    "figures": [],
+    "answer": "(c) 0.027; (d) 0.829",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 0.3 × 0.09 = 0.027",
+      "accept": [
+       "27/1000 or 2.7%"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) Sight or use of T ~ B(80, 0.027)",
+      "accept": [
+       "Follow through their answer to (c) provided it is a probability not equal to 0.09",
+       "May be implied by the correct answer or by sight of P(T ≤ 4) = awrt 0.934"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) P(T < 4) = P(T ≤ 3) = awrt 0.829",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "P(member and have represented the school in a match) = 0.3 × 0.09 = 0.027",
+     "T ~ B(80, 0.027)",
+     "fewer than 4 means P(T ≤ 3) = 0.82942"
+    ],
+    "common_errors": [
+     "Using P(T ≤ 4) = 0.9344 for 'fewer than 4' (examiner report)",
+     "Using 0.09 or 0.3 instead of their product as the probability in (d)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U03_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q01cd",
+     "code_result": "(c) 0.027; (d) 0.829",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 0.027 (d) 0.829",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (scatter diagram, correlation)",
+  "method_summary": "Describe the direction of correlation from the diagram.",
+  "original_answer": "Negative",
+  "number_profile": {
+   "answer": "one-word description"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data",
+    "command_word": "Describe",
+    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 17. The 15 points (x, y) plotted are: (5, 9), (6, 11), (3, 10), (8, 14), (9, 14), (4, 15), (3, 11), (3, 6), (2, 9), (8, 11), (10, 13), (6, 14), (2, 8), (5, 6), (10, 15)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "hours of practice",
+      "y_label": "quiz score",
+      "points": [
+       [
+        5,
+        9
+       ],
+       [
+        6,
+        11
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        8,
+        14
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        4,
+        15
+       ],
+       [
+        3,
+        11
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        8,
+        11
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        6,
+        14
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        10,
+        15
+       ]
+      ]
+     }
+    ],
+    "answer": "Positive correlation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Positive correlation",
+      "accept": [
+       "Allow 'weak', 'moderate' or 'strong' with positive/negative as appropriate",
+       "Allow a description in x and y, eg 'as x increases, y increases'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The points slope upwards: positive correlation (as x increases, y tends to increase)"
+    ],
+    "common_errors": [
+     "Describing skew (positive skew is not correlation)",
+     "Describing individual points rather than the overall pattern"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
+     "code_result": "Positive correlation",
+     "number_profile_match": true,
+     "blind_solve_answer": "Positive correlation (moderate/weak-moderate)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Describe",
+    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 8, y on the vertical axis from 0 to 7. The 18 points (x, y) plotted are: (0, 3), (5, 2), (6, 2), (5, 3), (2, 1), (1, 4), (0, 2), (4, 3), (1, 0), (5, 5), (3, 2), (3, 4), (4, 2), (4, 1), (5, 4), (1, 2), (3, 1), (1, 1)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "number of siblings",
+      "y_label": "number of pets",
+      "points": [
+       [
+        0,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    "answer": "Weak positive correlation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Weak positive correlation",
+      "accept": [
+       "Allow 'weak', 'moderate' or 'strong' with positive/negative as appropriate",
+       "Allow a description in x and y, eg 'as x increases, y increases'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The points slope upwards: weak positive correlation (as x increases, y tends to increase slightly)"
+    ],
+    "common_errors": [
+     "Describing skew (positive skew is not correlation)",
+     "Describing individual points rather than the overall pattern"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
+     "code_result": "Weak positive correlation",
+     "number_profile_match": true,
+     "blind_solve_answer": "Weak positive correlation (very weak / almost none)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Borderline: r=0.28, could be described as no correlation"
+    }
+   },
+   {
+    "variation": "new data",
+    "command_word": "Describe",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 12. The 16 points (x, y) plotted are: (6, 10), (10, 3), (4, 5), (5, 6), (3, 7), (7, 7), (6, 4), (9, 10), (6, 6), (9, 3), (10, 5), (3, 4), (5, 8), (5, 5), (4, 3), (6, 7)]\n\n(a) Describe the correlation between x and y.\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "number of letters in a first name",
+      "y_label": "mental arithmetic score",
+      "points": [
+       [
+        6,
+        10
+       ],
+       [
+        10,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        9,
+        10
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        9,
+        3
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     }
+    ],
+    "answer": "No correlation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "No correlation",
+      "accept": [
+       "Allow 'no linear correlation' or 'no relationship'",
+       "Do not allow 'negative' or 'positive'"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The points slope neither up nor down: no correlation (the points show no linear pattern)"
+    ],
+    "common_errors": [
+     "Describing skew (positive skew is not correlation)",
+     "Describing individual points rather than the overall pattern"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02a",
+     "code_result": "No correlation",
+     "number_profile_match": true,
+     "blind_solve_answer": "No (or very weak) correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Borderline between none and weak negative"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (interpret a claim from a scatter diagram)",
+  "method_summary": "State the correlation and whether it is compatible with the claim.",
+  "original_answer": "Compatible: negative correlation",
+  "number_profile": {
+   "answer": "verdict with reason"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data; claim not supported (verdict flipped)",
+    "command_word": "Comment",
+    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 17. The 15 points (x, y) plotted are: (5, 9), (6, 11), (3, 10), (8, 14), (9, 14), (4, 15), (3, 11), (3, 6), (2, 9), (8, 11), (10, 13), (6, 14), (2, 8), (5, 6), (10, 15)]\n\nAlex suggests that students who practise for more hours each week tend to score fewer marks in the quiz.\n\n(b) Using the scatter diagram, comment on Alex's suggestion, giving a reason for your answer.\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "hours of practice",
+      "y_label": "quiz score",
+      "points": [
+       [
+        5,
+        9
+       ],
+       [
+        6,
+        11
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        8,
+        14
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        4,
+        15
+       ],
+       [
+        3,
+        11
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        8,
+        11
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        6,
+        14
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        10,
+        15
+       ]
+      ]
+     }
+    ],
+    "answer": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the hours of practice and the quiz score)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States that the suggestion is not supported (not compatible) by the diagram, with a suitable reason, eg there is positive correlation, so y tends to increase as x increases, not decrease",
+      "accept": [
+       "A reason in terms of x and y or in context is fine",
+       "A reason based on a single point is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The suggestion needs negative correlation between x and y",
+     "The diagram shows positive correlation (as x increases, y tends to increase)"
+    ],
+    "common_errors": [
+     "Stating the type of correlation but not saying whether it is compatible with the suggestion (examiner report)",
+     "Commenting on one point only",
+     "Saying 'no correlation' for data that does slope upwards"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
+     "code_result": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the hours of practice and the quiz score)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not supported: positive correlation, so more hours gives higher scores, not fewer",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data; claim not supported (verdict flipped)",
+    "command_word": "Comment",
+    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 8, y on the vertical axis from 0 to 7. The 18 points (x, y) plotted are: (0, 3), (5, 2), (6, 2), (5, 3), (2, 1), (1, 4), (0, 2), (4, 3), (1, 0), (5, 5), (3, 2), (3, 4), (4, 2), (4, 1), (5, 4), (1, 2), (3, 1), (1, 1)]\n\nJo suggests that students with more siblings tend to have fewer pets.\n\n(b) Using the scatter diagram, comment on Jo's suggestion, giving a reason for your answer.\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "number of siblings",
+      "y_label": "number of pets",
+      "points": [
+       [
+        0,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    "answer": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the number of siblings and the number of pets)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States that the suggestion is not supported (not compatible) by the diagram, with a suitable reason, eg there is positive correlation, so y tends to increase as x increases, not decrease",
+      "accept": [
+       "A reason in terms of x and y or in context is fine",
+       "A reason based on a single point is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The suggestion needs negative correlation between x and y",
+     "The diagram shows weak positive correlation (as x increases, y tends to increase slightly)"
+    ],
+    "common_errors": [
+     "Stating the type of correlation but not saying whether it is compatible with the suggestion (examiner report)",
+     "Commenting on one point only",
+     "Saying 'no correlation' for data that does slope upwards"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
+     "code_result": "Not compatible with the suggestion: there is positive correlation, so y tends to increase as x increases, not decrease (between the number of siblings and the number of pets)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not supported: no negative correlation evident (if anything slight positive)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Borderline"
+    }
+   },
+   {
+    "variation": "new data; claim not supported (verdict flipped)",
+    "command_word": "Comment",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nTheir results are shown in the scatter diagram.\n\n[Scatter diagram: x on the horizontal axis from 0 to 12, y on the vertical axis from 0 to 12. The 16 points (x, y) plotted are: (6, 10), (10, 3), (4, 5), (5, 6), (3, 7), (7, 7), (6, 4), (9, 10), (6, 6), (9, 3), (10, 5), (3, 4), (5, 8), (5, 5), (4, 3), (6, 7)]\n\nDev suggests that students with longer first names tend to score fewer marks in the test.\n\n(b) Using the scatter diagram, comment on Dev's suggestion, giving a reason for your answer.\n\n(1)",
+    "figures": [
+     {
+      "type": "scatter",
+      "x_label": "number of letters in a first name",
+      "y_label": "mental arithmetic score",
+      "points": [
+       [
+        6,
+        10
+       ],
+       [
+        10,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        9,
+        10
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        9,
+        3
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     }
+    ],
+    "answer": "Not compatible with the suggestion: the points show no correlation, so there is no evidence that y tends to decrease as x increases (between the number of letters in a first name and the mental arithmetic score)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "States that the suggestion is not supported (not compatible) by the diagram, with a suitable reason, eg the points show no correlation, so there is no evidence that y tends to decrease as x increases",
+      "accept": [
+       "A reason in terms of x and y or in context is fine",
+       "A reason based on a single point is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "The suggestion needs negative correlation between x and y",
+     "The diagram shows no correlation (the points show no linear pattern)"
+    ],
+    "common_errors": [
+     "Stating the type of correlation but not saying whether it is compatible with the suggestion (examiner report)",
+     "Commenting on one point only",
+     "Seeing a negative trend that is not there"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02b",
+     "code_result": "Not compatible with the suggestion: the points show no correlation, so there is no evidence that y tends to decrease as x increases (between the number of letters in a first name and the mental arithmetic score)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not supported: no evidence of negative correlation / no clear trend",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Borderline"
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2",
+   "EDX_MATH_STATS_HYP_5.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (pmcc hypothesis test)",
+  "method_summary": "Calculator r; H₀: ρ = 0, one-tailed critical value; conclusion in context.",
+  "original_answer": "(c) −0.545; (d) reject H₀ (cv 0.4259)",
+  "number_profile": {
+   "givens": "integer data, n 15 to 18",
+   "answer": "r to 3 s.f., one-tailed test"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data; positive test, significant",
+    "command_word": "Use; Test whether or not",
+    "question_text": "Alex took a random sample of 15 students and for each student recorded\n• the number of hours, x, that the student practises a musical instrument each week\n• the student's score, y, in a music theory quiz marked out of 20\n\nThe results from Alex's random sample of 15 observations are given in the table below.\n\nx   5   6   3   8   9   4   3   3   2   8   10   6   2   5   10\ny   9   11   10   14   14   15   11   6   9   11   13   14   8   6   15\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a positive correlation between the hours of practice and the quiz score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
+    "figures": [],
+    "answer": "(c) r = 0.632; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4409; 0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) r = awrt 0.632",
+      "accept": [
+       "Allow a sign missing from a positive value"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) H₀: ρ = 0, H₁: ρ > 0",
+      "accept": [
+       "Both hypotheses must be in terms of ρ"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "One-tailed 5% critical value compatible with their H₁: awrt +0.4409",
+      "accept": [
+       "If their H₁ is two-tailed use awrt ±0.5140"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: 0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
+      "accept": [
+       "Do not award if there are contradictory statements or if the conclusion is not in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r = 0.63203",
+     "n = 15: one-tailed 5% critical value = 0.4409",
+     "0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score"
+    ],
+    "common_errors": [
+     "Writing r rather than ρ in the hypotheses",
+     "Writing hypotheses in terms of r",
+     "Using the two-tailed critical value 0.5140",
+     "Conclusion not in the context of the question"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
+     "code_result": "(c) r = 0.632; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4409; 0.632 > +0.4409, so reject H₀: there is evidence of positive correlation between the hours of practice and the quiz score",
+     "number_profile_match": true,
+     "blind_solve_answer": "r=0.632; reject H0: evidence of positive correlation between hours and score",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data; positive test, not significant (flipped)",
+    "command_word": "Use; Test whether or not",
+    "question_text": "Jo took a random sample of 18 students and for each student recorded\n• the number of siblings, x, that the student has\n• the number of pets, y, that the student has\n\nThe results from Jo's random sample of 18 observations are given in the table below.\n\nx   0   5   6   5   2   1   0   4   1   5   3   3   4   4   5   1   3   1\ny   3   2   2   3   1   4   2   3   0   5   2   4   2   1   4   2   1   1\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a positive correlation between the number of siblings and the number of pets.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
+    "figures": [],
+    "answer": "(c) r = 0.284; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4000; 0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) r = awrt 0.284",
+      "accept": [
+       "Allow a sign missing from a positive value"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) H₀: ρ = 0, H₁: ρ > 0",
+      "accept": [
+       "Both hypotheses must be in terms of ρ"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "One-tailed 5% critical value compatible with their H₁: awrt +0.4000",
+      "accept": [
+       "If their H₁ is two-tailed use awrt ±0.4683"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: 0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
+      "accept": [
+       "Do not award if there are contradictory statements or if the conclusion is not in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r = 0.28382",
+     "n = 18: one-tailed 5% critical value = 0.4000",
+     "0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets"
+    ],
+    "common_errors": [
+     "Writing r rather than ρ in the hypotheses",
+     "Writing hypotheses in terms of r",
+     "Using the two-tailed critical value 0.4683",
+     "Conclusion not in the context of the question"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
+     "code_result": "(c) r = 0.284; (d) H₀: ρ = 0, H₁: ρ > 0; critical value +0.4000; 0.284 < +0.4000, so do not reject H₀: there is insufficient evidence of positive correlation between the number of siblings and the number of pets",
+     "number_profile_match": true,
+     "blind_solve_answer": "r=0.284; no evidence of positive correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data; negative test, not significant (flipped)",
+    "command_word": "Use; Test whether or not",
+    "question_text": "Dev took a random sample of 16 students and for each student recorded\n• the number of letters, x, in the student's first name\n• the student's score, y, in a mental arithmetic test marked out of 10\n\nThe results from Dev's random sample of 16 observations are given in the table below.\n\nx   6   10   4   5   3   7   6   9   6   9   10   3   5   5   4   6\ny   10   3   5   6   7   7   4   10   6   3   5   4   8   5   3   7\n\n(c) Use your calculator to find the product moment correlation coefficient between x and y for these data.\n\n(1)\n\n(d) Test whether or not there is evidence of a negative correlation between the number of letters in a first name and the mental arithmetic score.\n\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(3)",
+    "figures": [],
+    "answer": "(c) r = −0.0208; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) r = awrt −0.0208",
+      "accept": [
+       "Condone a missing minus sign only if the later work shows the correct sign"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) H₀: ρ = 0, H₁: ρ < 0",
+      "accept": [
+       "Both hypotheses must be in terms of ρ"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "One-tailed 5% critical value compatible with their H₁: awrt −0.4259",
+      "accept": [
+       "If their H₁ is two-tailed use awrt ±0.4973"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Compatible signs between the critical value and r and a correct conclusion in context: −0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+      "accept": [
+       "Do not award if there are contradictory statements or if the conclusion is not in context"
+      ]
+     }
+    ],
+    "method_steps": [
+     "r = −0.02081",
+     "n = 16: one-tailed 5% critical value = 0.4259",
+     "−0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score"
+    ],
+    "common_errors": [
+     "Losing the minus sign between the calculator and the page",
+     "Writing hypotheses in terms of r",
+     "Using the two-tailed critical value 0.4973",
+     "Conclusion not in the context of the question"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q02cd",
+     "code_result": "(c) r = −0.0208; (d) H₀: ρ = 0, H₁: ρ < 0; critical value −0.4259; −0.021 > −0.4259, so do not reject H₀: there is insufficient evidence of negative correlation between the number of letters in a first name and the mental arithmetic score",
+     "number_profile_match": true,
+     "blind_solve_answer": "r=-0.0208; no evidence of negative correlation",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "1-mark large data set recall (units of Daily Mean Pressure); changing the variable tests a different fact (lesson 26).",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (coding: mean and standard deviation)",
+  "method_summary": "Mean = mean of y + offset; σx = σy = √(Σy²/n − mean²).",
+  "original_answer": "(b) 1017 hPa; (c) 12.1 hPa",
+  "number_profile": {
+   "givens": "integers",
+   "answer": "mean 4 s.f., s.d. 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new month, station and coding",
+    "command_word": "Find",
+    "question_text": "Stav is studying some weather data for a weather station\n\nHe codes the variable Daily Mean Pressure, x, using the formula y = x − 1000\n\nThe data for 31 days are summarised by\n\nΣy = 415    Σy² = 7080\n\n(b) Find the mean Daily Mean Pressure for these 31 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 31 days.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 1013 hPa; (c) 7.01 hPa",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) A strategy to find x̄: mean of y + 1000",
+      "accept": [
+       "Allow an attempt to find Σx that gets as far as Σx = Σy + 31 × 1000 = 31415"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 1013.4... , awrt 1013",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) An overall strategy using σx = σy (or a statement that the standard deviation is not affected by this type of coding)",
+      "accept": [
+       "Can be implied by the correct final answer"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) A correct expression, eg √(7080/31 − (415/31)²) = √49.17...",
+      "accept": [
+       "ft their mean of y to 3 s.f.; allow awrt 49.17... for the variance"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 7.01",
+      "accept": [
+       "Dependent on the second M1; if 1000 is then added to the answer, M0M1A1"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean of y = 415/31 = 13.3871...",
+     "Mean of x = 13.3871... + 1000 = 1013.3871...",
+     "σy = √(7080/31 − 13.3871...²) = √49.1727... = 7.0123...",
+     "σx = σy = 7.0123..."
+    ],
+    "common_errors": [
+     "Adding 1000 to Σy before dividing by 31 (gives 45.6) (examiner report)",
+     "Adding 1000 to the standard deviation",
+     "Forgetting to square root (gives the variance)",
+     "Using n − 1 (gives 7.1282...)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
+     "code_result": "(b) 1013 hPa; (c) 7.01 hPa",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 1013.4 (c) 7.01",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new month, station and coding",
+    "command_word": "Find",
+    "question_text": "Maya is studying some weather data for a weather station\n\nShe codes the variable Daily Mean Pressure, x, using the formula y = x − 1005\n\nThe data for 30 days are summarised by\n\nΣy = 196    Σy² = 2950\n\n(b) Find the mean Daily Mean Pressure for these 30 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 30 days.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 1012 hPa; (c) 7.46 hPa",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) A strategy to find x̄: mean of y + 1005",
+      "accept": [
+       "Allow an attempt to find Σx that gets as far as Σx = Σy + 30 × 1005 = 30346"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 1011.5... , awrt 1012",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) An overall strategy using σx = σy (or a statement that the standard deviation is not affected by this type of coding)",
+      "accept": [
+       "Can be implied by the correct final answer"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) A correct expression, eg √(2950/30 − (196/30)²) = √55.65...",
+      "accept": [
+       "ft their mean of y to 3 s.f.; allow awrt 55.65... for the variance"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 7.46",
+      "accept": [
+       "Dependent on the second M1; if 1005 is then added to the answer, M0M1A1"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean of y = 196/30 = 6.5333...",
+     "Mean of x = 6.5333... + 1005 = 1011.5333...",
+     "σy = √(2950/30 − 6.5333...²) = √55.6489... = 7.4598...",
+     "σx = σy = 7.4598..."
+    ],
+    "common_errors": [
+     "Adding 1005 to Σy before dividing by 30 (gives 40.0) (examiner report)",
+     "Adding 1005 to the standard deviation",
+     "Forgetting to square root (gives the variance)",
+     "Using n − 1 (gives 7.5873...)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
+     "code_result": "(b) 1012 hPa; (c) 7.46 hPa",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 1011.5 (c) 7.46",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new month, station and coding",
+    "command_word": "Find",
+    "question_text": "Omar is studying some weather data for a weather station\n\nHe codes the variable Daily Mean Pressure, x, using the formula y = x − 990\n\nThe data for 31 days are summarised by\n\nΣy = 600    Σy² = 13600\n\n(b) Find the mean Daily Mean Pressure for these 31 days.\n\n(2)\n\n(c) Find the standard deviation of Daily Mean Pressure for these 31 days.\n\n(3)",
+    "figures": [],
+    "answer": "(b) 1009 hPa; (c) 8.01 hPa",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(b) A strategy to find x̄: mean of y + 990",
+      "accept": [
+       "Allow an attempt to find Σx that gets as far as Σx = Σy + 31 × 990 = 31290"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(b) 1009.4... , awrt 1009",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) An overall strategy using σx = σy (or a statement that the standard deviation is not affected by this type of coding)",
+      "accept": [
+       "Can be implied by the correct final answer"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) A correct expression, eg √(13600/31 − (600/31)²) = √64.1...",
+      "accept": [
+       "ft their mean of y to 3 s.f.; allow awrt 64.1... for the variance"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(c) awrt 8.01",
+      "accept": [
+       "Dependent on the second M1; if 990 is then added to the answer, M0M1A1"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean of y = 600/31 = 19.3548...",
+     "Mean of x = 19.3548... + 990 = 1009.3548...",
+     "σy = √(13600/31 − 19.3548...²) = √64.0999... = 8.0062...",
+     "σx = σy = 8.0062..."
+    ],
+    "common_errors": [
+     "Adding 990 to Σy before dividing by 31 (gives 51.3) (examiner report)",
+     "Adding 990 to the standard deviation",
+     "Forgetting to square root (gives the variance)",
+     "Using n − 1 (gives 8.1386...)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q03bc",
+     "code_result": "(b) 1009 hPa; (c) 8.01 hPa",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 1009.4 (c) 8.01",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "relies on large data set knowledge of wind direction around pressure systems; cannot be shadowed without the real data set",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (Venn diagram, exactly one)",
+  "method_summary": "Add the three single-event regions.",
+  "original_answer": "0.53",
+  "number_profile": {
+   "answer": "2 d.p. decimal"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A large college produces three magazines. One magazine is about music, one is about film and one is about travel. A student at the college is selected at random and the events M, F and T are defined as follows\n\nM is the event that the student reads the music magazine\nF is the event that the student reads the film magazine\nT is the event that the student reads the travel magazine\n\nThe Venn diagram, where p, q, r and t are probabilities, gives the probability for each subset. The diagram has three overlapping circles M, F and T inside a rectangle. The probabilities of the regions are as follows.\nIn M only: 0.07\nIn M and F only: 0.06\nIn F only: 0.1\nIn T only: 0.3\nIn all three circles: p\nIn M and T only: q\nIn F and T only: r\nOutside all three circles: t\n\n(a) Find the proportion of the group who are in exactly one of the events M, F and T\n\n(1)",
+    "figures": [],
+    "answer": "0.47",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.07 + 0.1 + 0.3 = 0.47",
+      "accept": [
+       "Allow as a percentage or exact fraction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Exactly one event means M only, F only and T only",
+     "0.07 + 0.1 + 0.3 = 0.47"
+    ],
+    "common_errors": [
+     "Including the overlap regions such as M and F only",
+     "Adding all the given values"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q04a",
+     "code_result": "0.47",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.47",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A large company runs three staff clubs. One is a chess club, one is a running club and one is a drama club. An employee of the company is selected at random and the events C, R and D are defined as follows\n\nC is the event that the employee belongs to the chess club\nR is the event that the employee belongs to the running club\nD is the event that the employee belongs to the drama club\n\nThe Venn diagram, where p, q, r and t are probabilities, gives the probability for each subset. The diagram has three overlapping circles C, R and D inside a rectangle. The probabilities of the regions are as follows.\nIn C only: 0.09\nIn C and R only: 0.04\nIn R only: 0.08\nIn D only: 0.28\nIn all three circles: p\nIn C and D only: q\nIn R and D only: r\nOutside all three circles: t\n\n(a) Find the proportion of the group who are in exactly one of the events C, R and D\n\n(1)",
+    "figures": [],
+    "answer": "0.45",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.09 + 0.08 + 0.28 = 0.45",
+      "accept": [
+       "Allow as a percentage or exact fraction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Exactly one event means C only, R only and D only",
+     "0.09 + 0.08 + 0.28 = 0.45"
+    ],
+    "common_errors": [
+     "Including the overlap regions such as C and R only",
+     "Adding all the given values"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q04a",
+     "code_result": "0.45",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.45",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A large school has three ensembles. One is an orchestra, one is a band and one is a choir. A student at the school is selected at random and the events O, B and H are defined as follows\n\nO is the event that the student plays in the orchestra\nB is the event that the student plays in the band\nH is the event that the student sings in the choir\n\nThe Venn diagram, where p, q, r and t are probabilities, gives the probability for each subset. The diagram has three overlapping circles O, B and H inside a rectangle. The probabilities of the regions are as follows.\nIn O only: 0.06\nIn O and B only: 0.07\nIn B only: 0.11\nIn H only: 0.34\nIn all three circles: p\nIn O and H only: q\nIn B and H only: r\nOutside all three circles: t\n\n(a) Find the proportion of the group who are in exactly one of the events O, B and H\n\n(1)",
+    "figures": [],
+    "answer": "0.51",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "0.06 + 0.11 + 0.34 = 0.51",
+      "accept": [
+       "Allow as a percentage or exact fraction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Exactly one event means O only, B only and H only",
+     "0.06 + 0.11 + 0.34 = 0.51"
+    ],
+    "common_errors": [
+     "Including the overlap regions such as O and B only",
+     "Adding all the given values"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q04a",
+     "code_result": "0.51",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.51",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 10,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (Venn diagram, conditional and independence)",
+  "method_summary": "p = 0; q from P(G); r from conditional ratio; t from total 1; independence test.",
+  "original_answer": "p = 0, q = 0.12, r = 0.10, t = 0.20, independent",
+  "number_profile": {
+   "answer": "decimals and verdict"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values; verdict flipped (not independent)",
+    "command_word": "Find; Determine",
+    "question_text": "A large college produces three magazines. One magazine is about music, one is about film and one is about travel. A student at the college is selected at random and the events M, F and T are defined as follows\n\nM is the event that the student reads the music magazine\nF is the event that the student reads the film magazine\nT is the event that the student reads the travel magazine\n\nThe Venn diagram, where p, q, r and t are probabilities, gives the probability for each subset. The diagram has three overlapping circles M, F and T inside a rectangle. The probabilities of the regions are as follows.\nIn M only: 0.07\nIn M and F only: 0.06\nIn F only: 0.1\nIn T only: 0.3\nIn all three circles: p\nIn M and T only: q\nIn F and T only: r\nOutside all three circles: t\n\nNo one is in all three circles and P(M) = 0.26\n\n(b) Find\n(i) the value of p\n(ii) the value of q\n\n(3)\n\nGiven that P(T | F) = 3/7\n\n(c) find\n(i) the value of r\n(ii) the value of t\n\n(4)\n\n(d) Determine whether or not the events (T ∩ F′) and M are independent.\nShow your working clearly.\n\n(3)",
+    "figures": [],
+    "answer": "(b)(i) p = 0; (ii) q = 0.13; (c)(i) r = 0.12; (ii) t = 0.22; (d) P(T ∩ F′) = 0.43; P(T ∩ F′) × P(M) = 0.1118 but P((T ∩ F′) ∩ M) = 0.13, which are not equal, so the events are not independent",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) p = 0",
+      "accept": [
+       "May be placed in the Venn diagram"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) Linear equation for q: 0.07 + 0.06 + q + p = 0.26",
+      "accept": [
+       "ft letter p or their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "q = 0.13",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c)(i) Ratio of probabilities with r on numerator and denominator: P(T | F) = (r + p)/(r + p + 0.06 + 0.1)",
+      "accept": [
+       "Numerator < denominator"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct ratio: (r + p)/(r + p + 0.06 + 0.1) = 3/7",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 0.12",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c)(ii) t = 0.22 (from the total of all regions = 1)",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(d) P(T ∩ F′) = 0.3 + 0.13 = 0.43",
+      "accept": [
+       "Label needed; ft their q"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Attempts P((T ∩ F′) ∩ M) = q = 0.13 and P(M) = 0.26, and compares with the product P(T ∩ F′) × P(M) = 0.43 × 0.26 = 0.1118",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.1118 ≠ 0.13 so not independent",
+      "accept": [
+       "No ft deduction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "No one in all three circles, so p = 0",
+     "0.07 + 0.06 + q = 0.26, so q = 0.13",
+     "r/(r + 0.16) = 3/7, so 7r = 3r + 3 × 0.16, so r = 0.12",
+     "All regions sum to 1: t = 0.22",
+     "P(T ∩ F′) = 0.43; 0.43 × 0.26 = 0.1118 ≠ 0.13"
+    ],
+    "common_errors": [
+     "Wasting time looking for two equations in p and q instead of using p = 0",
+     "Using P(T | F) = r/P(T) or r/(r + 0.06 + 0.1) without the p term mistakes",
+     "Taking (T ∩ F′) as T only (forgetting the M and T region q)",
+     "Testing independence by P(A ∩ B) = P(A) + P(B)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U02_S1",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q04b",
+     "code_result": "(b)(i) p = 0; (ii) q = 0.13; (c)(i) r = 0.12; (ii) t = 0.22; (d) P(T ∩ F′) = 0.43; P(T ∩ F′) × P(M) = 0.1118 but P((T ∩ F′) ∩ M) = 0.13, which are not equal, so the events are not independent",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0, q=0.13, r=0.12, t=0.22; not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values; verdict flipped (not independent)",
+    "command_word": "Find; Determine",
+    "question_text": "A large company runs three staff clubs. One is a chess club, one is a running club and one is a drama club. An employee of the company is selected at random and the events C, R and D are defined as follows\n\nC is the event that the employee belongs to the chess club\nR is the event that the employee belongs to the running club\nD is the event that the employee belongs to the drama club\n\nThe Venn diagram, where p, q, r and t are probabilities, gives the probability for each subset. The diagram has three overlapping circles C, R and D inside a rectangle. The probabilities of the regions are as follows.\nIn C only: 0.09\nIn C and R only: 0.04\nIn R only: 0.08\nIn D only: 0.28\nIn all three circles: p\nIn C and D only: q\nIn R and D only: r\nOutside all three circles: t\n\nNo one is in all three circles and P(C) = 0.27\n\n(b) Find\n(i) the value of p\n(ii) the value of q\n\n(3)\n\nGiven that P(D | R) = 3/5\n\n(c) find\n(i) the value of r\n(ii) the value of t\n\n(4)\n\n(d) Determine whether or not the events (D ∩ R′) and C are independent.\nShow your working clearly.\n\n(3)",
+    "figures": [],
+    "answer": "(b)(i) p = 0; (ii) q = 0.14; (c)(i) r = 0.18; (ii) t = 0.19; (d) P(D ∩ R′) = 0.42; P(D ∩ R′) × P(C) = 0.1134 but P((D ∩ R′) ∩ C) = 0.14, which are not equal, so the events are not independent",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) p = 0",
+      "accept": [
+       "May be placed in the Venn diagram"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) Linear equation for q: 0.09 + 0.04 + q + p = 0.27",
+      "accept": [
+       "ft letter p or their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "q = 0.14",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c)(i) Ratio of probabilities with r on numerator and denominator: P(D | R) = (r + p)/(r + p + 0.04 + 0.08)",
+      "accept": [
+       "Numerator < denominator"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct ratio: (r + p)/(r + p + 0.04 + 0.08) = 3/5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 0.18",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c)(ii) t = 0.19 (from the total of all regions = 1)",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(d) P(D ∩ R′) = 0.28 + 0.14 = 0.42",
+      "accept": [
+       "Label needed; ft their q"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Attempts P((D ∩ R′) ∩ C) = q = 0.14 and P(C) = 0.27, and compares with the product P(D ∩ R′) × P(C) = 0.42 × 0.27 = 0.1134",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.1134 ≠ 0.14 so not independent",
+      "accept": [
+       "No ft deduction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "No one in all three circles, so p = 0",
+     "0.09 + 0.04 + q = 0.27, so q = 0.14",
+     "r/(r + 0.12) = 3/5, so 5r = 3r + 3 × 0.12, so r = 0.18",
+     "All regions sum to 1: t = 0.19",
+     "P(D ∩ R′) = 0.42; 0.42 × 0.27 = 0.1134 ≠ 0.14"
+    ],
+    "common_errors": [
+     "Wasting time looking for two equations in p and q instead of using p = 0",
+     "Using P(D | R) = r/P(D) or r/(r + 0.04 + 0.08) without the p term mistakes",
+     "Taking (D ∩ R′) as D only (forgetting the C and D region q)",
+     "Testing independence by P(A ∩ B) = P(A) + P(B)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U02_S2",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q04b",
+     "code_result": "(b)(i) p = 0; (ii) q = 0.14; (c)(i) r = 0.18; (ii) t = 0.19; (d) P(D ∩ R′) = 0.42; P(D ∩ R′) × P(C) = 0.1134 but P((D ∩ R′) ∩ C) = 0.14, which are not equal, so the events are not independent",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0, q=0.14, r=0.18, t=0.19; not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values; verdict flipped (not independent)",
+    "command_word": "Find; Determine",
+    "question_text": "A large school has three ensembles. One is an orchestra, one is a band and one is a choir. A student at the school is selected at random and the events O, B and H are defined as follows\n\nO is the event that the student plays in the orchestra\nB is the event that the student plays in the band\nH is the event that the student sings in the choir\n\nThe Venn diagram, where p, q, r and t are probabilities, gives the probability for each subset. The diagram has three overlapping circles O, B and H inside a rectangle. The probabilities of the regions are as follows.\nIn O only: 0.06\nIn O and B only: 0.07\nIn B only: 0.11\nIn H only: 0.34\nIn all three circles: p\nIn O and H only: q\nIn B and H only: r\nOutside all three circles: t\n\nNo one is in all three circles and P(O) = 0.3\n\n(b) Find\n(i) the value of p\n(ii) the value of q\n\n(3)\n\nGiven that P(H | B) = 2/5\n\n(c) find\n(i) the value of r\n(ii) the value of t\n\n(4)\n\n(d) Determine whether or not the events (H ∩ B′) and O are independent.\nShow your working clearly.\n\n(3)",
+    "figures": [],
+    "answer": "(b)(i) p = 0; (ii) q = 0.17; (c)(i) r = 0.12; (ii) t = 0.13; (d) P(H ∩ B′) = 0.51; P(H ∩ B′) × P(O) = 0.153 but P((H ∩ B′) ∩ O) = 0.17, which are not equal, so the events are not independent",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b)(i) p = 0",
+      "accept": [
+       "May be placed in the Venn diagram"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b)(ii) Linear equation for q: 0.06 + 0.07 + q + p = 0.3",
+      "accept": [
+       "ft letter p or their p"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "q = 0.17",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c)(i) Ratio of probabilities with r on numerator and denominator: P(H | B) = (r + p)/(r + p + 0.07 + 0.11)",
+      "accept": [
+       "Numerator < denominator"
+      ]
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct ratio: (r + p)/(r + p + 0.07 + 0.11) = 2/5",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 0.12",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(c)(ii) t = 0.13 (from the total of all regions = 1)",
+      "accept": []
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(d) P(H ∩ B′) = 0.34 + 0.17 = 0.51",
+      "accept": [
+       "Label needed; ft their q"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Attempts P((H ∩ B′) ∩ O) = q = 0.17 and P(O) = 0.3, and compares with the product P(H ∩ B′) × P(O) = 0.51 × 0.3 = 0.153",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "0.153 ≠ 0.17 so not independent",
+      "accept": [
+       "No ft deduction"
+      ]
+     }
+    ],
+    "method_steps": [
+     "No one in all three circles, so p = 0",
+     "0.06 + 0.07 + q = 0.3, so q = 0.17",
+     "r/(r + 0.18) = 2/5, so 5r = 2r + 2 × 0.18, so r = 0.12",
+     "All regions sum to 1: t = 0.13",
+     "P(H ∩ B′) = 0.51; 0.51 × 0.3 = 0.153 ≠ 0.17"
+    ],
+    "common_errors": [
+     "Wasting time looking for two equations in p and q instead of using p = 0",
+     "Using P(H | B) = r/P(H) or r/(r + 0.07 + 0.11) without the p term mistakes",
+     "Taking (H ∩ B′) as H only (forgetting the O and H region q)",
+     "Testing independence by P(A ∩ B) = P(A) + P(B)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U02_S3",
+    "marks": 10,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q04b",
+     "code_result": "(b)(i) p = 0; (ii) q = 0.17; (c)(i) r = 0.12; (ii) t = 0.13; (d) P(H ∩ B′) = 0.51; P(H ∩ B′) × P(O) = 0.153 but P((H ∩ B′) ∩ O) = 0.17, which are not equal, so the events are not independent",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0, q=0.17, r=0.12, t=0.13; not independent",
+     "blind_solve_match": true,
+     "blind_mark_score": "10/10",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal, inverse)",
+  "method_summary": "Lower percentile: z from inverse normal, k = μ + zσ.",
+  "original_answer": "152.3",
+  "number_profile": {
+   "answer": "1 d.p. decimal"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The heights of males from a country are normally distributed with\n• a mean of 177.4 cm\n• a standard deviation of 6.8 cm\n\nGiven that 2% of males from this country are shorter than k cm,\n\n(a) find the value of k\n\n(2)",
+    "figures": [],
+    "answer": "k = 163.4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Standardises with k, 177.4 and 6.8 and sets equal to a z value with 2.0 < |z| < 2.1: (k − 177.4)/6.8 = −2.0537",
+      "accept": [
+       "Allow + for the standardisation"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = 163.4 (awrt 163.4)",
+      "accept": [
+       "Answer only 2/2; accept 163.43 or the 3 s.f. value 163"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(H < k) = 0.02, so z = −2.0537 (inverse normal)",
+     "(k − 177.4)/6.8 = −2.0537",
+     "k = 177.4 − 2.0537 × 6.8 = 163.435, so 163.4"
+    ],
+    "common_errors": [
+     "Using 0.2% or 0.2 instead of 0.02 (wrong power of ten)",
+     "Using +z instead of −z (giving a value above the mean)",
+     "Using the variance instead of the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05a",
+     "code_result": "k = 163.4",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=163.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The heights of adult females from a country are normally distributed with\n• a mean of 158.7 cm\n• a standard deviation of 5.9 cm\n\nGiven that 3% of females from this country are shorter than k cm,\n\n(a) find the value of k\n\n(2)",
+    "figures": [],
+    "answer": "k = 147.6",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Standardises with k, 158.7 and 5.9 and sets equal to a z value with 1.8 < |z| < 1.9: (k − 158.7)/5.9 = −1.8808",
+      "accept": [
+       "Allow + for the standardisation"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = 147.6 (awrt 147.6)",
+      "accept": [
+       "Answer only 2/2; accept 147.60 or the 3 s.f. value 148"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(H < k) = 0.03, so z = −1.8808 (inverse normal)",
+     "(k − 158.7)/5.9 = −1.8808",
+     "k = 158.7 − 1.8808 × 5.9 = 147.603, so 147.6"
+    ],
+    "common_errors": [
+     "Using 0.3% or 0.3 instead of 0.03 (wrong power of ten)",
+     "Using +z instead of −z (giving a value above the mean)",
+     "Using the variance instead of the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05a",
+     "code_result": "k = 147.6",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=147.6",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The heights of males from a different country are normally distributed with\n• a mean of 172.3 cm\n• a standard deviation of 6.4 cm\n\nGiven that 1% of males from this country are shorter than k cm,\n\n(a) find the value of k\n\n(2)",
+    "figures": [],
+    "answer": "k = 157.4",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Standardises with k, 172.3 and 6.4 and sets equal to a z value with 2.3 < |z| < 2.4: (k − 172.3)/6.4 = −2.3263",
+      "accept": [
+       "Allow + for the standardisation"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "k = 157.4 (awrt 157.4)",
+      "accept": [
+       "Answer only 2/2; accept 157.41 or the 3 s.f. value 157"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(H < k) = 0.01, so z = −2.3263 (inverse normal)",
+     "(k − 172.3)/6.4 = −2.3263",
+     "k = 172.3 − 2.3263 × 6.4 = 157.411, so 157.4"
+    ],
+    "common_errors": [
+     "Using 0.1% or 0.1 instead of 0.01 (wrong power of ten)",
+     "Using +z instead of −z (giving a value above the mean)",
+     "Using the variance instead of the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05a",
+     "code_result": "k = 157.4",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=157.4",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal, conditional)",
+  "method_summary": "Interval probability; conditional ratio.",
+  "original_answer": "0.915; 0.847",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The heights of males from a country are normally distributed with\n• a mean of 177.4 cm\n• a standard deviation of 6.8 cm\n\n(b) Find the proportion of males with heights between 160 cm and 187 cm\n\n(1)\n\nA person is chosen at random from those males with heights between 160 cm and 187 cm\n\n(c) Find the probability that the height is more than 170 cm\n\n(4)",
+    "figures": [],
+    "answer": "(b) 0.916; (c) 0.855",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) awrt 0.916",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Interprets as the conditional probability P(H > 170 | 160 < H < 187)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct ratio of expressions: P(170 < H < 187)/P(160 < H < 187) (can ft their (b) on the denominator)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct ratio of probabilities: 0.7827/0.9157 (can ft their (b) to 3 s.f.)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.855",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(b) P(160 < H < 187) = 0.91574",
+     "(c) P(H > 170 | 160 < H < 187) = P(170 < H < 187)/P(160 < H < 187)",
+     "= 0.78274/0.91574 = 0.85477"
+    ],
+    "common_errors": [
+     "Giving P(H > 170) = 0.862 without conditioning",
+     "Dividing by P(H > 170) or by 1 rather than by the answer to (b)",
+     "Using P(170 < H < 187) alone (the numerator)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
+     "code_result": "(b) 0.916; (c) 0.855",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.916 (c) 0.855",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The heights of adult females from a country are normally distributed with\n• a mean of 158.7 cm\n• a standard deviation of 5.9 cm\n\n(b) Find the proportion of females with heights between 145 cm and 166 cm\n\n(1)\n\nA person is chosen at random from those females with heights between 145 cm and 166 cm\n\n(c) Find the probability that the height is more than 154 cm\n\n(4)",
+    "figures": [],
+    "answer": "(b) 0.882; (c) 0.770",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) awrt 0.882",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Interprets as the conditional probability P(H > 154 | 145 < H < 166)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct ratio of expressions: P(154 < H < 166)/P(145 < H < 166) (can ft their (b) on the denominator)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct ratio of probabilities: 0.6792/0.8819 (can ft their (b) to 3 s.f.)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.770",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(b) P(145 < H < 166) = 0.88189",
+     "(c) P(H > 154 | 145 < H < 166) = P(154 < H < 166)/P(145 < H < 166)",
+     "= 0.67917/0.88189 = 0.77013"
+    ],
+    "common_errors": [
+     "Giving P(H > 154) = 0.787 without conditioning",
+     "Dividing by P(H > 154) or by 1 rather than by the answer to (b)",
+     "Using P(154 < H < 166) alone (the numerator)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
+     "code_result": "(b) 0.882; (c) 0.770",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.882 (c) 0.770",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The heights of males from a different country are normally distributed with\n• a mean of 172.3 cm\n• a standard deviation of 6.4 cm\n\n(b) Find the proportion of males with heights between 156 cm and 181 cm\n\n(1)\n\nA person is chosen at random from those males with heights between 156 cm and 181 cm\n\n(c) Find the probability that the height is more than 166 cm\n\n(4)",
+    "figures": [],
+    "answer": "(b) 0.908; (c) 0.827",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(b) awrt 0.908",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(c) Interprets as the conditional probability P(H > 166 | 156 < H < 181)",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct ratio of expressions: P(166 < H < 181)/P(156 < H < 181) (can ft their (b) on the denominator)",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "Correct ratio of probabilities: 0.7505/0.9076 (can ft their (b) to 3 s.f.)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.827",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "(b) P(156 < H < 181) = 0.90755",
+     "(c) P(H > 166 | 156 < H < 181) = P(166 < H < 181)/P(156 < H < 181)",
+     "= 0.75052/0.90755 = 0.82697"
+    ],
+    "common_errors": [
+     "Giving P(H > 166) = 0.838 without conditioning",
+     "Dividing by P(H > 166) or by 1 rather than by the answer to (b)",
+     "Using P(166 < H < 181) alone (the numerator)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05b",
+     "code_result": "(b) 0.908; (c) 0.827",
+     "number_profile_match": true,
+     "blind_solve_answer": "(b) 0.908 (c) 0.827",
+     "blind_solve_match": false,
+     "blind_mark_score": "4/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (normal mean, one-tailed lower)",
+  "method_summary": "X̄ ~ N(μ, σ²/n); P(X̄ < x̄) compared with 0.05.",
+  "original_answer": "0.0347, evidence supports Mia's belief",
+  "number_profile": {
+   "answer": "probability and conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context; not significant (verdict flipped)",
+    "command_word": "Carry out",
+    "question_text": "The heights of males from a different country are normally distributed with a standard deviation of 7.8 cm\n\nPriya believes that the mean height of males from this country is less than 178 cm\n\nPriya takes a random sample of 40 males from this country and finds the mean of the sample is 176.4 cm\n\n(d) Carry out a suitable test to assess Priya's belief.\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)",
+    "figures": [],
+    "answer": "H₀: μ = 178, H₁: μ < 178; X̄ ~ N(178, 7.8²/40); P(X̄ < 176.4) = 0.0973; 0.0973 > 0.05 so not significant, there is insufficient evidence to support Priya's belief that the mean height of males from this country is less than 178 cm",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 178  H₁: μ < 178",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Selects the correct model: X̄ ~ N(178, 7.8²/40)",
+      "accept": [
+       "Need not use X̄ if implied by standardisation or the A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ < 176.4) = awrt 0.097",
+      "accept": [
+       "Or z = awrt −1.30 with critical value −1.6449 (allow −1.64), or critical region X̄ < 176.0 (awrt)"
+      ]
+     },
+     {
+      "mark": "dA1",
+      "criterion": "Correct inference in context: 0.0973 > 0.05 so not significant, there is insufficient evidence to support Priya's belief that the mean height of males from this country is less than 178 cm",
+      "accept": [
+       "Must mention the belief or the mean height"
+      ]
+     }
+    ],
+    "method_steps": [
+     "H₀: μ = 178, H₁: μ < 178 (one-tailed)",
+     "X̄ ~ N(178, 7.8²/40); standard error = 1.2333",
+     "z = −1.2973; P(X̄ < 176.4) = 0.0973",
+     "0.0973 > 0.05, so do not reject H₀"
+    ],
+    "common_errors": [
+     "Using N(μ, σ²) without dividing the variance by n",
+     "Two-tailed hypotheses (comparing with 0.025)",
+     "Using X ~ N(sample mean, …)",
+     "Conclusion not in context, or saying 'accept H₀' only"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05c",
+     "code_result": "H₀: μ = 178, H₁: μ < 178; X̄ ~ N(178, 7.8²/40); P(X̄ < 176.4) = 0.0973; 0.0973 > 0.05 so not significant, there is insufficient evidence to support Priya's belief that the mean height of males from this country is less than 178 cm",
+     "number_profile_match": true,
+     "blind_solve_answer": "Not significant: insufficient evidence that mean < 178",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; not significant (verdict flipped)",
+    "command_word": "Carry out",
+    "question_text": "The masses of eggs from a farm are normally distributed with a standard deviation of 4.2 g\n\nBen believes that the mean mass of the eggs from this farm is less than 62 g\n\nBen takes a random sample of 45 eggs from this farm and finds the mean of the sample is 61.2 g\n\n(d) Carry out a suitable test to assess Ben's belief.\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)",
+    "figures": [],
+    "answer": "H₀: μ = 62, H₁: μ < 62; X̄ ~ N(62, 4.2²/45); P(X̄ < 61.2) = 0.1007; 0.1007 > 0.05 so not significant, there is insufficient evidence to support Ben's belief that the mean mass of the eggs from this farm is less than 62 g",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 62  H₁: μ < 62",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Selects the correct model: X̄ ~ N(62, 4.2²/45)",
+      "accept": [
+       "Need not use X̄ if implied by standardisation or the A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ < 61.2) = awrt 0.101",
+      "accept": [
+       "Or z = awrt −1.28 with critical value −1.6449 (allow −1.64), or critical region X̄ < 61.0 (awrt)"
+      ]
+     },
+     {
+      "mark": "dA1",
+      "criterion": "Correct inference in context: 0.1007 > 0.05 so not significant, there is insufficient evidence to support Ben's belief that the mean mass of the eggs from this farm is less than 62 g",
+      "accept": [
+       "Must mention the belief or the mean mass"
+      ]
+     }
+    ],
+    "method_steps": [
+     "H₀: μ = 62, H₁: μ < 62 (one-tailed)",
+     "X̄ ~ N(62, 4.2²/45); standard error = 0.6261",
+     "z = −1.2778; P(X̄ < 61.2) = 0.1007",
+     "0.1007 > 0.05, so do not reject H₀"
+    ],
+    "common_errors": [
+     "Using N(μ, σ²) without dividing the variance by n",
+     "Two-tailed hypotheses (comparing with 0.025)",
+     "Using X ~ N(sample mean, …)",
+     "Conclusion not in context, or saying 'accept H₀' only"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05c",
+     "code_result": "H₀: μ = 62, H₁: μ < 62; X̄ ~ N(62, 4.2²/45); P(X̄ < 61.2) = 0.1007; 0.1007 > 0.05 so not significant, there is insufficient evidence to support Ben's belief that the mean mass of the eggs from this farm is less than 62 g",
+     "number_profile_match": true,
+     "blind_solve_answer": "Insufficient evidence mean < 62 g",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; not significant (verdict flipped)",
+    "command_word": "Carry out",
+    "question_text": "The volumes of paint in tins from a factory are normally distributed with a standard deviation of 6.5 ml\n\nAisha believes that the mean volume of paint in the tins from this factory is less than 750 ml\n\nAisha takes a random sample of 60 tins from this factory and finds the mean of the sample is 749 ml\n\n(d) Carry out a suitable test to assess Aisha's belief.\nYou should\n• state your hypotheses clearly\n• use a 5% level of significance\n\n(4)",
+    "figures": [],
+    "answer": "H₀: μ = 750, H₁: μ < 750; X̄ ~ N(750, 6.5²/60); P(X̄ < 749) = 0.1167; 0.1167 > 0.05 so not significant, there is insufficient evidence to support Aisha's belief that the mean volume of paint in the tins from this factory is less than 750 ml",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 750  H₁: μ < 750",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Selects the correct model: X̄ ~ N(750, 6.5²/60)",
+      "accept": [
+       "Need not use X̄ if implied by standardisation or the A1"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ < 749) = awrt 0.117",
+      "accept": [
+       "Or z = awrt −1.19 with critical value −1.6449 (allow −1.64), or critical region X̄ < 748.6 (awrt)"
+      ]
+     },
+     {
+      "mark": "dA1",
+      "criterion": "Correct inference in context: 0.1167 > 0.05 so not significant, there is insufficient evidence to support Aisha's belief that the mean volume of paint in the tins from this factory is less than 750 ml",
+      "accept": [
+       "Must mention the belief or the mean volume"
+      ]
+     }
+    ],
+    "method_steps": [
+     "H₀: μ = 750, H₁: μ < 750 (one-tailed)",
+     "X̄ ~ N(750, 6.5²/60); standard error = 0.8391",
+     "z = −1.1917; P(X̄ < 749) = 0.1167",
+     "0.1167 > 0.05, so do not reject H₀"
+    ],
+    "common_errors": [
+     "Using N(μ, σ²) without dividing the variance by n",
+     "Two-tailed hypotheses (comparing with 0.025)",
+     "Using X ~ N(sample mean, …)",
+     "Conclusion not in context, or saying 'accept H₀' only"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q05c",
+     "code_result": "H₀: μ = 750, H₁: μ < 750; X̄ ~ N(750, 6.5²/60); P(X̄ < 749) = 0.1167; 0.1167 > 0.05 so not significant, there is insufficient evidence to support Aisha's belief that the mean volume of paint in the tins from this factory is less than 750 ml",
+     "number_profile_match": true,
+     "blind_solve_answer": "Insufficient evidence mean < 750 ml",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2021_NOVEMBER_31_Q06_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1",
+   "EDX_MATH_PURE_EXP_6.4",
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (discrete distribution with logarithms)",
+  "method_summary": "Sum of log probabilities = 1 gives abc = base; factorise; sum of squares for P(X1 = X2).",
+  "original_answer": "a = 2, b = 3, c = 6; 0.381",
+  "number_profile": {
+   "answer": "integers and 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new base (30)",
+    "command_word": "Find",
+    "question_text": "The discrete random variable X has the following probability distribution\n\nx      a      b      c\nP(X = x)   log₃₀ a   log₃₀ b   log₃₀ c\n\nwhere\n• a, b and c are distinct integers (a < b < c)\n• all the probabilities are greater than zero\n\n(a) Find\n(i) the value of a\n(ii) the value of b\n(iii) the value of c\nShow your working clearly.\n\n(5)\n\nThe independent random variables X₁ and X₂ each have the same distribution as X\n\n(b) Find P(X₁ = X₂)\n\n(2)",
+    "figures": [],
+    "answer": "a = 2, b = 3, c = 5; P(X₁ = X₂) = 0.370",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Sum of probabilities = 1: log₃₀ a + log₃₀ b + log₃₀ c = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₃₀(abc) = 1 so abc = 30",
+      "accept": [
+       "Must follow from their equation"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "Each probability > 0, so a, b and c are each greater than 1",
+      "accept": [
+       "May be implied by three integers all > 1 in the next line"
+      ]
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Writes 30 as a product of prime factors (2 × 3 × 5), or three values with product 30 and none equal to 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 2, b = 3, c = 5",
+      "accept": [
+       "Distinct, so this is the only possibility"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct expression: (log₃₀ 2)² + (log₃₀ 3)² + (log₃₀ 5)²",
+      "accept": [
+       "ft their integers; condone invisible brackets"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.370",
+      "accept": [
+       "Terms 0.0415 + 0.1043 + 0.2239 = 0.3698"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Sum of probabilities is 1: log₃₀ a + log₃₀ b + log₃₀ c = log₃₀(abc) = 1, so abc = 30",
+     "Probabilities positive, so a, b, c > 1",
+     "30 = 2 × 3 × 5, so the distinct integers are 2, 3, 5",
+     "P(X₁ = X₂) = (log₃₀ 2)² + (log₃₀ 3)² + (log₃₀ 5)² = 0.3698"
+    ],
+    "common_errors": [
+     "Not seeing that the sum of logarithms becomes the log of the product",
+     "Not stating that each integer must be greater than 1 (so that 1 × ... is ruled out)",
+     "Giving a, b, c that are not distinct, or not in order",
+     "Squaring the sum, or adding the three probabilities for (b)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q06_U01_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q06",
+     "code_result": "a = 2, b = 3, c = 5; P(X₁ = X₂) = 0.370",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=2,b=3,c=5; 0.370",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base (42)",
+    "command_word": "Find",
+    "question_text": "The discrete random variable X has the following probability distribution\n\nx      a      b      c\nP(X = x)   log₄₂ a   log₄₂ b   log₄₂ c\n\nwhere\n• a, b and c are distinct integers (a < b < c)\n• all the probabilities are greater than zero\n\n(a) Find\n(i) the value of a\n(ii) the value of b\n(iii) the value of c\nShow your working clearly.\n\n(5)\n\nThe independent random variables X₁ and X₂ each have the same distribution as X\n\n(b) Find P(X₁ = X₂)\n\n(2)",
+    "figures": [],
+    "answer": "a = 2, b = 3, c = 7; P(X₁ = X₂) = 0.392",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Sum of probabilities = 1: log₄₂ a + log₄₂ b + log₄₂ c = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₄₂(abc) = 1 so abc = 42",
+      "accept": [
+       "Must follow from their equation"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "Each probability > 0, so a, b and c are each greater than 1",
+      "accept": [
+       "May be implied by three integers all > 1 in the next line"
+      ]
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Writes 42 as a product of prime factors (2 × 3 × 7), or three values with product 42 and none equal to 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 2, b = 3, c = 7",
+      "accept": [
+       "Distinct, so this is the only possibility"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct expression: (log₄₂ 2)² + (log₄₂ 3)² + (log₄₂ 7)²",
+      "accept": [
+       "ft their integers; condone invisible brackets"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.392",
+      "accept": [
+       "Terms 0.0344 + 0.0864 + 0.2710 = 0.3918"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Sum of probabilities is 1: log₄₂ a + log₄₂ b + log₄₂ c = log₄₂(abc) = 1, so abc = 42",
+     "Probabilities positive, so a, b, c > 1",
+     "42 = 2 × 3 × 7, so the distinct integers are 2, 3, 7",
+     "P(X₁ = X₂) = (log₄₂ 2)² + (log₄₂ 3)² + (log₄₂ 7)² = 0.3918"
+    ],
+    "common_errors": [
+     "Not seeing that the sum of logarithms becomes the log of the product",
+     "Not stating that each integer must be greater than 1 (so that 1 × ... is ruled out)",
+     "Giving a, b, c that are not distinct, or not in order",
+     "Squaring the sum, or adding the three probabilities for (b)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q06_U01_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q06",
+     "code_result": "a = 2, b = 3, c = 7; P(X₁ = X₂) = 0.392",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=2,b=3,c=7; 0.392",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new base (105)",
+    "command_word": "Find",
+    "question_text": "The discrete random variable X has the following probability distribution\n\nx      a      b      c\nP(X = x)   log₁₀₅ a   log₁₀₅ b   log₁₀₅ c\n\nwhere\n• a, b and c are distinct integers (a < b < c)\n• all the probabilities are greater than zero\n\n(a) Find\n(i) the value of a\n(ii) the value of b\n(iii) the value of c\nShow your working clearly.\n\n(5)\n\nThe independent random variables X₁ and X₂ each have the same distribution as X\n\n(b) Find P(X₁ = X₂)\n\n(2)",
+    "figures": [],
+    "answer": "a = 3, b = 5, c = 7; P(X₁ = X₂) = 0.350",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "(a) Sum of probabilities = 1: log₁₀₅ a + log₁₀₅ b + log₁₀₅ c = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "log₁₀₅(abc) = 1 so abc = 105",
+      "accept": [
+       "Must follow from their equation"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "Each probability > 0, so a, b and c are each greater than 1",
+      "accept": [
+       "May be implied by three integers all > 1 in the next line"
+      ]
+     },
+     {
+      "mark": "dM1",
+      "criterion": "Writes 105 as a product of prime factors (3 × 5 × 7), or three values with product 105 and none equal to 1",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "a = 3, b = 5, c = 7",
+      "accept": [
+       "Distinct, so this is the only possibility"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(b) Correct expression: (log₁₀₅ 3)² + (log₁₀₅ 5)² + (log₁₀₅ 7)²",
+      "accept": [
+       "ft their integers; condone invisible brackets"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.350",
+      "accept": [
+       "Terms 0.0557 + 0.1196 + 0.1748 = 0.3501"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Sum of probabilities is 1: log₁₀₅ a + log₁₀₅ b + log₁₀₅ c = log₁₀₅(abc) = 1, so abc = 105",
+     "Probabilities positive, so a, b, c > 1",
+     "105 = 3 × 5 × 7, so the distinct integers are 3, 5, 7",
+     "P(X₁ = X₂) = (log₁₀₅ 3)² + (log₁₀₅ 5)² + (log₁₀₅ 7)² = 0.3501"
+    ],
+    "common_errors": [
+     "Not seeing that the sum of logarithms becomes the log of the product",
+     "Not stating that each integer must be greater than 1 (so that 1 × ... is ruled out)",
+     "Giving a, b, c that are not distinct, or not in order",
+     "Squaring the sum, or adding the three probabilities for (b)"
+    ],
+    "shadow_id": "EDX_9MA0_2021_NOVEMBER_31_Q06_U01_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2021_november_31.py::q06",
+     "code_result": "a = 3, b = 5, c = 7; P(X₁ = X₂) = 0.350",
+     "number_profile_match": true,
+     "blind_solve_answer": "a=3,b=5,c=7; 0.350",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

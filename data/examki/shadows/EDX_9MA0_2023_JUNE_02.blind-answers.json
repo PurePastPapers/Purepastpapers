@@ -1,0 +1,434 @@
+[
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q01_U01_S1",
+  "working": "f'' = 6x+8. f''=0 -> x=-4/3. Concave when f''<0 -> x<-4/3",
+  "final_answer": "(a) 6x+8; (b)(i) x=-4/3; (ii) x<-4/3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q01_U01_S2",
+  "working": "f'' = 6x+10. f''=0 -> x=-5/3. Concave when f''<0 -> x<-5/3",
+  "final_answer": "(a) 6x+10; (b)(i) x=-5/3; (ii) x<-5/3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q01_U01_S3",
+  "working": "f'' = 6x+14. f''=0 -> x=-7/3. Concave when f''<0 -> x<-7/3",
+  "final_answer": "(a) 6x+14; (b)(i) x=-7/3; (ii) x<-7/3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q02_U01_S1",
+  "working": "u2=42+6cos(pi/2)-4(-1)=46; u3=46+6cos(pi)-4=36; u4=36+0+4=40; u5=40+6-4=42; cycle sum 164; 6 cycles + u25=u1=42: 984+42",
+  "final_answer": "(a) u3=36, u4=40; (b)(i) 42; (ii) 1026",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q02_U01_S2",
+  "working": "u2=30+0-3=27; u3=27-8+3=22; u4=22+0-3=19; u5=19+8+3=30; cycle sum 98; 5 cycles+u21=u1=30: 490+30",
+  "final_answer": "(a) u3=22, u4=19; (b)(i) 30; (ii) 520",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q02_U01_S3",
+  "working": "u2=50+0+6=56; u3=56-9-6=41; u4=41+0+6=47; u5=47+9-6=50; cycle 194; 7 cycles+u29=50: 1358+50",
+  "final_answer": "(a) u3=41, u4=47; (b)(i) 50; (ii) 1408",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q03_U01_S1",
+  "working": "Combine logs: log((x+1)(x+6)); RHS constant as log of power and 2log x = log x^2, so (x+1)(x+6)=4x^2; expand and rearrange",
+  "final_answer": "3x^2-7x-6=0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q03_U01_S2",
+  "working": "Combine logs: log((x+2)(x+7)); RHS constant as log of power and 2log x = log x^2, so (x+2)(x+7)=9x^2; expand and rearrange",
+  "final_answer": "8x^2-9x-14=0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q03_U01_S3",
+  "working": "Combine logs: log((x+4)(x+12)); RHS constant as log of power and 2log x = log x^2, so (x+4)(x+12)=8x^2; expand and rearrange",
+  "final_answer": "7x^2-16x-48=0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q03_U02_S1",
+  "working": "(3x+2)(x-3)=0",
+  "final_answer": "x=3 or x=-2/3; x=-2/3 not a solution since log2(x) undefined for x<0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q03_U02_S2",
+  "working": "(8x+7)(x-2)=0",
+  "final_answer": "x=2 or x=-7/8; x=-7/8 rejected since log3(x) undefined for negative x",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q03_U02_S3",
+  "working": "(x-4)(7x+12)=0",
+  "final_answer": "x=4 or x=-12/7; x=-12/7 rejected since log2(x) undefined for negative x",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q04_U01_S1",
+  "working": "t=0: A+22=90, A=68. dH/dt=-ABe^{-Bt}; at 0 -68B=-6.5, B=0.09559",
+  "final_answer": "(a) 68; (b) H=68e^(-0.096t)+22",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q04_U01_S2",
+  "working": "A=85-24=61. 61B=8.5, B=0.13934",
+  "final_answer": "(a) 61; (b) H=61e^(-0.139t)+24",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q04_U01_S3",
+  "working": "A=95-18=77. 77B=11, B=1/7=0.142857",
+  "final_answer": "(a) 77; (b) H=77e^(-0.143t)+18",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q05_U01_S1",
+  "working": "dy/dx=0 at x=2: 16-24+2+k=0 -> k=6",
+  "final_answer": "k=6 shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q05_U01_S2",
+  "working": "x=4: 128-144+12+k=0 -> k=4",
+  "final_answer": "k=4 shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q05_U01_S3",
+  "working": "x=1: 6-12+1+k=0 -> k=5",
+  "final_answer": "k=5 shown",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q05_U02_S1",
+  "working": "y=x^4/2-2x^3+x^2/2+6x+c; (2,-4): 8-16+2+12+c=-4, c=-10",
+  "final_answer": "(0,-10)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q05_U02_S2",
+  "working": "y=x^4/2-3x^3+3x^2/2+4x+c; (4,-35): 128-192+24+16+c=-35, c=-11",
+  "final_answer": "(0,-11)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q05_U02_S3",
+  "working": "y=3x^4/2-4x^3+x^2/2+5x+c; (1,-5): 1.5-4+0.5+5+c=-5, c=-8",
+  "final_answer": "(0,-8)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q06_U01_S1",
+  "working": "AD=(16,30); BC=(64,120)=4AD",
+  "final_answer": "parallel",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q06_U01_S2",
+  "working": "AD=(20,21); BC=(120,126)=6AD",
+  "final_answer": "parallel",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q06_U01_S3",
+  "working": "AD=(14,48); BC=(56,192)=4AD",
+  "final_answer": "parallel",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q06_U02_S1",
+  "working": "AB=25, BC=136, CD=sqrt(33^2+110^2)=sqrt13189=114.84, DA=34; perimeter 309.84; 3 laps 929.53 m in 7/60 h",
+  "final_answer": "7.97 km/h",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q06_U02_S2",
+  "working": "AB=15, BC=174, CD=13sqrt130=148.22, DA=29; perimeter 366.22; 2 laps 732.45 m in 7/60 h",
+  "final_answer": "6.28 km/h",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q06_U02_S3",
+  "working": "AB=29, BC=200, CD=187, DA=50; perimeter 466; 4 laps 1864 m in 1/6 h",
+  "final_answer": "11.184 km/h (11.2)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q07_U01_S1",
+  "working": "3x^2+3y+3x y'+6y y'=0; y'=-(x^2+y)/(x+2y); at P -7/11; normal 11/7; y-6=11/7(x+1)",
+  "final_answer": "(a) -(x^2+y)/(x+2y); (b) 11x-7y+53=0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q07_U01_S2",
+  "working": "3x^2+4y+4x y'+6y y'=0; y'=-(3x^2+4y)/(4x+6y); at P -40/34=-20/17; normal 17/20; y-7=17/20(x+2)",
+  "final_answer": "(a) -(3x^2+4y)/(4x+6y); (b) 17x-20y+174=0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q07_U01_S3",
+  "working": "3x^2+3y+3x y'+8y y'=0; y'=-(3x^2+3y)/(3x+8y); at P -30/42=-5/7; normal 7/5; y-6=7/5(x+2)",
+  "final_answer": "(a) -(3x^2+3y)/(3x+8y); (b) 7x-5y+44=0",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q08_U01_S1",
+  "working": "R=sqrt(4+36)=2sqrt10, tan a=3, a=1.249. S7=7/2(2cosx+6sinx)=7*sqrt10 cos(x-1.249)",
+  "final_answer": "(a) 2sqrt10 cos(θ-1.249); (b)(i) 7sqrt10; (ii) x=1.249",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q08_U01_S2",
+  "working": "R=sqrt104=2sqrt26, a=atan5=1.373. S11=11/2(2cosx+10sinx)=11sqrt26 cos(x-1.373)",
+  "final_answer": "(a) 2sqrt26 cos(θ-1.373); (b)(i) 11sqrt26; (ii) x=1.373",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q08_U01_S3",
+  "working": "R=sqrt148=2sqrt37, a=atan6=1.406. d=3sinx: S5=5/2(2cosx+12sinx)=5sqrt37 cos(x-1.406)",
+  "final_answer": "(a) 2sqrt37 cos(θ-1.406); (b)(i) 5sqrt37; (ii) x=1.406",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q09_U01_S1",
+  "working": "x+49=(t+4)^2; y=10ln(t+4)=5ln(x+49)",
+  "final_answer": "A=5, B=49",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q09_U01_S2",
+  "working": "x+9=(t+1)^2; y=8ln(t+1)=4ln(x+9)",
+  "final_answer": "A=4, B=9",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q09_U01_S3",
+  "working": "x+121=(t+6)^2; y=4ln(t+6)=2ln(x+121)",
+  "final_answer": "A=2, B=121",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q09_U02_S1",
+  "working": "x=0: (t+11)(t-3)=0, t=3, P=(0,10ln7). dx/dt=2t+8=14, dy/dt=10/(t+4)=10/7, dy/dx=5/49. y-10ln7=(5/49)x",
+  "final_answer": "5x - 49y = -490 ln7 (a=5,b=-49,c=-490)",
+  "ambiguities": "Signs of a,b,c arbitrary up to scaling"
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q09_U02_S2",
+  "working": "t^2+2t-8=0, t=2 (t>-1), P=(0,8ln3). dx/dt=6, dy/dt=8/3, dy/dx=4/9. y-8ln3=(4/9)x",
+  "final_answer": "4x - 9y = -72 ln3",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q09_U02_S3",
+  "working": "(t+17)(t-5)=0, t=5, P=(0,4ln11). dx/dt=22, dy/dt=4/11, dy/dx=2/121. 121(y-4ln11)=2x",
+  "final_answer": "2x - 121y = -484 ln11",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q10_U01_S1",
+  "working": "A=(-15k-10)/(-5)=3k+2, B=(10k-10)/5=2k-2. Integral=[(3k+2)ln|x+3|+(2k-2)ln|x-2|] -2..1 = (3k+2)ln4-(2k-2)ln4=(k+4)ln4=14",
+  "final_answer": "(a) (3k+2)/(x+3)+(2k-2)/(x-2); (b) k=14/ln4-4 = 7/ln2 - 4 (~6.10)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q10_U01_S2",
+  "working": "A=3k+3, B=k-3. Integral=(3k+3)ln7-(k-3)ln7=(2k+6)ln7=17",
+  "final_answer": "(a) (3k+3)/(x+6)+(k-3)/(x-2); (b) k=17/(2ln7)-3 (~1.37)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q10_U01_S3",
+  "working": "A=2k+4, B=k-4. Integral=(2k+4)ln8-(k-4)ln8=(k+8)ln8=23",
+  "final_answer": "(a) (2k+4)/(x+6)+(k-4)/(x-3); (b) k=23/ln8-8 = 23/(3ln2)-8 (~3.06)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q11_U01_S1",
+  "working": "V=120h; dV/dt=c/h; dV/dt=120dh/dt so dh/dt=(c/120)/h",
+  "final_answer": "dh/dt=lambda/h with lambda=c/120",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q11_U01_S2",
+  "working": "V=108h; dV/dt=c sqrt h; dh/dt=(c/108) sqrt h",
+  "final_answer": "dh/dt=lambda sqrt h, lambda=c/108",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q11_U01_S3",
+  "working": "V=60h; dV/dt=c/h^2; dh/dt=(c/60)/h^2",
+  "final_answer": "dh/dt=lambda/h^2, lambda=c/60",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q11_U02_S1",
+  "working": "h dh=lambda dt, h^2/2=lambda t+c, h^2=At+B. t=0: B=1.44; t=9: 4.41=9A+1.44, A=0.33. Full h=4: 16=0.33t+1.44",
+  "final_answer": "(b) h^2=0.33t+1.44; (c) t=1456/33 = 44.1 min",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q11_U02_S2",
+  "working": "dh/sqrt h=lambda dt, 2 sqrt h=lambda t+c, sqrt h=At+B. t=0: B=1.5; t=4: 2.5=4A+1.5, A=0.25. Full h=8: 2sqrt2=0.25t+1.5",
+  "final_answer": "(b) sqrt h=0.25t+1.5; (c) t=8sqrt2-6 = 5.31 min",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q11_U02_S3",
+  "working": "h^2dh=lambda dt, h^3=At+B. t=0: B=3.375; t=6: 9.261=6A+3.375, A=0.981. Full h=3: 27=0.981t+3.375",
+  "final_answer": "(b) h^3=0.981t+3.375; (c) t=24.1 min (24.08)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U01_S1",
+  "working": "t=0: N_A=2+3=5, N_B=8-4=4",
+  "final_answer": "1 thousand (1000 subscribers)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U01_S2",
+  "working": "t=0: N_A=4+2=6, N_B=10-8=2",
+  "final_answer": "4 thousand (4000)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U01_S3",
+  "working": "t=0: N_A=9, N_B=22-20=2",
+  "final_answer": "7 thousand (7000)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U02_S1",
+  "working": "N_A decreases until t=2 then increases; N_A is already increasing after t=2 in model. Choose T=2 (minimum, increase starts)",
+  "final_answer": "T=2, since the model shows subscribers start to increase from t=2",
+  "ambiguities": "Wording ambiguous: model already increases after t=2, so many T values plausible; answer unclear"
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U02_S2",
+  "working": "Minimum of N_A at t=4",
+  "final_answer": "T=4, N_A starts increasing from t=4",
+  "ambiguities": "Same ambiguity"
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U02_S3",
+  "working": "Minimum of N_A at t=5",
+  "final_answer": "T=5, N_A starts increasing from t=5",
+  "ambiguities": "Same ambiguity"
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U03_S1",
+  "working": "|t-2|+3>8-2|t-2| => 3|t-2|>5 => |t-2|>5/3 => t<1/3 or t>11/3",
+  "final_answer": "{t: 0<=t<1/3} U {t: t>11/3}",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U03_S2",
+  "working": "3|t-4|>8, |t-4|>8/3, t<4/3 or t>20/3",
+  "final_answer": "{t: 0<=t<4/3} U {t: t>20/3}",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U03_S3",
+  "working": "5|t-5|>18, |t-5|>18/5, t<7/5 or t>43/5",
+  "final_answer": "{t: 0<=t<7/5} U {t: t>43/5}",
+  "ambiguities": "Domain t>=0 vs 9-year period: upper bound ambiguity"
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U04_S1",
+  "working": "N_B=8-|2t-4| becomes negative for t>6",
+  "final_answer": "N_B goes negative for large t (t>6), impossible number of subscribers; also unrealistic linear rise/fall",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U04_S2",
+  "working": "N_B=10-|2t-8| negative for t>9",
+  "final_answer": "N_B becomes negative for t>9, impossible",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q12_U04_S3",
+  "working": "N_B=22-|4t-20| negative for t>10.5",
+  "final_answer": "N_B becomes negative for t>10.5, impossible",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q13_U01_S1",
+  "working": "(2+x)^-2=(1/4)(1+x/2)^-2=(1/4)(1-x+3x^2/4). times 4x: x-x^2+3x^3/4. Integrate: x^2/2-x^3/3+3x^4/16 from 0.2 to 0.4 = 0.0634667-0.0176333",
+  "final_answer": "(a) 1/4 - x/4 + 3x^2/16; (b) 0.04583",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q13_U01_S2",
+  "working": "(4+x)^-2=(1/16)(1+x/4)^-2=1/16-x/32+3x^2/256. times 12x: 3x/4-3x^2/8+9x^3/64; integrate 3x^2/8-x^3/8+9x^4/256 from 0.1 to 0.3",
+  "final_answer": "(a) 1/16 - x/32 + 3x^2/256; (b) 0.02703",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q13_U01_S3",
+  "working": "(5+x)^-2=1/25-2x/125+3x^2/625. times 10x: 2x/5-4x^2/25+6x^3/125; integrate x^2/5-4x^3/75+3x^4/250 from 0.2 to 0.6",
+  "final_answer": "(a) 1/25 - 2x/125 + 3x^2/625; (b) 0.05444",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q13_U02_S1",
+  "working": "4x/(2+x)^2=4/(2+x)-8/(2+x)^2; integral 4ln(2+x)+8/(2+x). 4ln(2.4/2.2)+8/2.4-8/2.2",
+  "final_answer": "4 ln(12/11) - 10/33",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q13_U02_S2",
+  "working": "12x/(4+x)^2=12/(4+x)-48/(4+x)^2; integral 12ln(4+x)+48/(4+x); 12ln(43/41)+48/4.3-48/4.1",
+  "final_answer": "12 ln(43/41) - 960/1763",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q13_U02_S3",
+  "working": "10x/(5+x)^2=10/(5+x)-50/(5+x)^2; integral 10ln(5+x)+50/(5+x); 10ln(5.6/5.2)+50/5.6-50/5.2",
+  "final_answer": "10 ln(14/13) - 125/182",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q14_U01_S1",
+  "working": "RHS=6sin2θ sec^2θ; 2tanθ=sin2θ/cos^2θ; multiply by cos^2θ: sin2θ(6cosθ+19-19cos^2θ-6). So sin2θ(-19c^2+6c+13)=0. Solve: sin2x=0 or (19c+13)(c-1)=0 -> cos x=1 or -13/19",
+  "final_answer": "(a) A=-19,B=6,C=13; (b) x=360, 493.2, 540 (450 excluded)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q14_U01_S2",
+  "working": "sin2θ(-17c^2+5c+12)=0; (17c+12)(c-1)=0; sin2x=0 gives 180,270(excl),360; cos=-12/17 gives 225.1",
+  "final_answer": "(a) A=-17,B=5,C=12; (b) x=180, 225.1, 360",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q14_U01_S3",
+  "working": "sin2θ(-29c^2+9c+20)=0; (29c+20)(c-1)=0; sin2x=0 gives 540,630(excl),720; cos=-20/29 gives 586.4",
+  "final_answer": "(a) A=-29,B=9,C=20; (b) x=540, 586.4, 720",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q15_U01_S1",
+  "working": "(s+c)^2<1 => 1+2sc<1 => sc<0. But in 3rd quadrant sin<0 and cos<0 so sc>0: contradiction, so s+c<=-1",
+  "final_answer": "Contradiction; hence sin x+cos x <= -1",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q15_U01_S2",
+  "working": "1+2sc<1 => sc<0, but acute: sin,cos>0 so sc>0: contradiction",
+  "final_answer": "Contradiction; hence sin x+cos x >= 1",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2023_JUNE_02_Q15_U01_S3",
+  "working": "1-2sc<1 => sc>0, but 4th quadrant cos>0, sin<0 so sc<0: contradiction",
+  "final_answer": "Contradiction; hence cos x - sin x >= 1",
+  "ambiguities": ""
+ }
+]

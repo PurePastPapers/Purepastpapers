@@ -1,0 +1,254 @@
+[
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q01_U01_S1",
+  "working": "A inside C so A and C-circle disjoint from B; A and B share no region.",
+  "final_answer": "A and B (also valid: A and D; C and B)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q01_U01_S2",
+  "working": "C inside D, D and A don't overlap.",
+  "final_answer": "D and A (also C and B; C and A)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q01_U01_S3",
+  "working": "D inside B; B and C do not overlap.",
+  "final_answer": "B and C (also D and A; D and C)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q01_U02_S1",
+  "working": "(b) 0.15+0.15+p=0.5, p=0.2. (c) P(C)=0.25+q; P(C∩D)=0.15=(0.25+q)(0.5) so q=0.05. (d) P(D|B)=0.4=0.2/(0.2+r) so r=0.3; sum to 1: 0.95+s=1, s=0.05",
+  "final_answer": "p=0.2; q=0.05; r=0.3; s=0.05",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q01_U02_S2",
+  "working": "(b) 0.18+0.27+p=0.6, p=0.15. (c) 0.18=(0.26+q)(0.6), q=0.04. (d) P(B|A)=0.6=0.15/(0.15+r), r=0.1; total 0.82 so s=0.18",
+  "final_answer": "p=0.15; q=0.04; r=0.1; s=0.18",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q01_U02_S3",
+  "working": "(b) 0.2+0.08+p=0.4, p=0.12. (c) 0.2=(0.4+q)(0.4), q=0.1. (d) P(A|C)=0.4=0.12/(0.12+r), r=0.18; total 0.88 so s=0.12",
+  "final_answer": "p=0.12; q=0.1; r=0.18; s=0.12",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q02_U01_S1",
+  "working": "Points rise left to right.",
+  "final_answer": "Positive correlation (fairly strong)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q02_U01_S2",
+  "working": "Computed r about 0.09; no clear pattern.",
+  "final_answer": "No (very weak) correlation; r≈0.09",
+  "ambiguities": "Unclear if intended answer is 'weak positive' vs 'no correlation'."
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q02_U01_S3",
+  "working": "Points fall left to right.",
+  "final_answer": "Negative correlation (fairly strong)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q02_U03_S1",
+  "working": "H0: rho=0, H1: rho!=0. n=25, two-tailed 5% CV = ±0.3961. |-0.431|>0.3961 so reject H0: significant evidence of correlation. (d) Negative correlation: 7 oktas is high cloud so expect little sunshine (below average).",
+  "final_answer": "CV ±0.3961, reject H0, evidence of correlation; expect few hours of sunshine since correlation is negative",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q02_U03_S2",
+  "working": "H0: rho=0, H1: rho!=0. n=20, CV ±0.4438; 0.468>0.4438 reject H0, evidence of correlation. (d) 24°C is outside the range of data (max 22), extrapolation so unreliable.",
+  "final_answer": "CV ±0.4438, reject H0; cannot reliably comment as 24 is outside data range (extrapolation)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q02_U03_S3",
+  "working": "H0: rho=0, H1: rho!=0. n=40, CV ±0.3120; 0.352>0.312 reject H0, evidence of correlation. (d) positive correlation so at 8 oktas expect high humidity.",
+  "final_answer": "CV ±0.312, reject H0; expect high (above average) humidity since correlation is positive",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U01_S1",
+  "working": "Range includes outliers: 71-9",
+  "final_answer": "62 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U01_S2",
+  "working": "66-12",
+  "final_answer": "54 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U01_S3",
+  "working": "34-7",
+  "final_answer": "27 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U02_S1",
+  "working": "31-17",
+  "final_answer": "14 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U02_S2",
+  "working": "36-21",
+  "final_answer": "15 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U02_S3",
+  "working": "18-12",
+  "final_answer": "6 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U03_S1",
+  "working": "(c) 680/25=27.2. (d) var=23497.5/25-27.2^2=200.06, sd=14.1. (e) mean+2sd=55.5; 56 and 71 exceed it, 47 does not: 2 outliers. (f) mean unchanged so a+b=54.4; median increases needs both a and b above old median 24 (one below leaves median unchanged): a=30, b=24.4. (g) new values are both close to mean (within 1 sd, deviations small) so little added spread while n increases.",
+  "final_answer": "(c) 27.2; (d) 14.1; (e) 2; (f) a=30, b=24.4 (a+b=54.4, both >24); (g) values added are close to the mean",
+  "ambiguities": "(f) strictly median increase also depends on the unseen 13th/14th values."
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U03_S2",
+  "working": "(c) 913.5/29=31.5. (d) var=34911.25/29-31.5^2=211.59, sd=14.5. (e) mean+3sd=75.1; max 66 so 0 outliers. (f) a+b=63, both >27: a=35, b=28. (g) both added values lie close to mean 31.5 so sd decreases.",
+  "final_answer": "(c) 31.5; (d) 14.5; (e) 0; (f) a=35, b=28; (g) new values close to the mean",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q03_U03_S3",
+  "working": "(c) 379.5/23=16.5. (d) var=7411.25/23-16.5^2=49.98, sd=7.07. (e) mean+2sd=30.6; only 34 exceeds: 1 outlier. (f) a+b=33, both >15: a=17.5, b=15.5. (g) added values close to mean 16.5.",
+  "final_answer": "(c) 16.5; (d) 7.07; (e) 1; (f) a=17.5, b=15.5; (g) new values close to the mean",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U01_S1",
+  "working": "k(1/8+1/12+1/20+1/30+1/40)=1; sum=38/120=19/60 so k=60/19",
+  "final_answer": "k=60/19",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U01_S2",
+  "working": "k(1/12+1/20+1/24+1/30+1/40)=k*28/120=k*7/30=1",
+  "final_answer": "k=30/7",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U01_S3",
+  "working": "k(1/12+1/16+1/24+1/32+1/40)=k*117/480=k*39/160=1",
+  "final_answer": "k=160/39",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U02_S1",
+  "working": "Pairs (20,40),(40,20),(30,30): 2(3/19)(3/38)+(2/19)^2=13/361",
+  "final_answer": "0.0360",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U02_S2",
+  "working": "Pairs (20,40),(40,20),(30,30): 2(3/14)(3/28)+(1/7)^2=13/196",
+  "final_answer": "0.0663",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U02_S3",
+  "working": "Pairs (24,24),(16,32),(32,16): (20/117)^2+2(10/39)(5/39)=1300/13689",
+  "final_answer": "0.0950",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U03_S1",
+  "working": "Angles sum: 4a+6d=360, a=90-1.5d>65 so d<16.7; d=8 or 12. P=k/8+k/12=(60/19)(5/24)",
+  "final_answer": "25/38",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U03_S2",
+  "working": "4a+6d=360, a=90-1.5d>55 so d<23.3; d=12 or 20. P=(30/7)(1/12+1/20)",
+  "final_answer": "4/7",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q04_U03_S3",
+  "working": "a=90-1.5d>60 so d<20; d=12 or 16. P=(160/39)(1/12+1/16)",
+  "final_answer": "70/117",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U01_S1",
+  "working": "P(X>20), z=1.6",
+  "final_answer": "0.0548",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U01_S2",
+  "working": "z=4/3",
+  "final_answer": "0.0912",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U01_S3",
+  "working": "z=10/6",
+  "final_answer": "0.0478",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U02_S1",
+  "working": "H0: mu=12, H1: mu>12. Xbar~N(12,5^2/25=1). z=1.9; p=0.0287<0.05 (or CV 13.645, 13.9>13.645). Reject H0: evidence supports complaint.",
+  "final_answer": "Reject H0; evidence mean time is more than 12 min",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U02_S2",
+  "working": "H0: mu=8, H1: mu>8. Xbar~N(8,0.75^2). z=1.2; p=0.115>0.05 (CV 9.23 > 8.9). Do not reject H0: no evidence.",
+  "final_answer": "Do not reject H0; insufficient evidence mean >8 min",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U02_S3",
+  "working": "H0: mu=15, H1: mu>15. se=6/sqrt30=1.095; z=2.01; p=0.0223<0.05. Reject H0.",
+  "final_answer": "Reject H0; evidence mean time is more than 15 min",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U03_S1",
+  "working": "(i) P(T<2)=0.187. (ii) (0.18703-0.09121)/(1-0.09121)=0.105. (iii) P(T<0)=0.091 is non-negligible: model gives negative times, impossible.",
+  "final_answer": "(i) 0.187; (ii) 0.105; (iii) about 9% of the model lies below 0 (negative times)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U03_S2",
+  "working": "(i) P(T<1.5)=0.186. (ii) (0.18597-0.07656)/(1-0.07656)=0.118. (iii) P(T<0)=0.077 non-negligible, negative times.",
+  "final_answer": "(i) 0.186; (ii) 0.118; (iii) model allows negative times with probability ~7.7%",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U03_S3",
+  "working": "(i) P(T<3)=0.159. (ii) (0.15866-0.06681)/(1-0.06681)=0.0984. (iii) P(T<0)=0.067 non-negligible, negative times.",
+  "final_answer": "(i) 0.159; (ii) 0.0984; (iii) model allows negative times with probability ~6.7%",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U04_S1",
+  "working": "P(T<m|T>2)=0.5: P(2<T<m)=0.5(1-0.18703) so P(T<m)=0.593516; m=6+4.5*z(0.5935)",
+  "final_answer": "7.1 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U04_S2",
+  "working": "P(T<m)=(1+0.18597)/2=0.59298; m=4+2.8z",
+  "final_answer": "4.7 minutes",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2020_OCTOBER_31_Q05_U04_S3",
+  "working": "P(T<m)=(1+0.15866)/2=0.57933; m=9+6z",
+  "final_answer": "10.2 minutes",
+  "ambiguities": ""
+ }
+]

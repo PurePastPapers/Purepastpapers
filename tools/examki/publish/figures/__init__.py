@@ -25,6 +25,9 @@ import pkgutil
 from dataclasses import dataclass
 
 REGISTRY: dict = {}
+# Text that only described a diagram for text-only checking, taken out once the diagram is drawn:
+# unit id -> [(regex, replacement)], applied to every shadow's question_text by build.fixed().
+TEXT_FIXES: dict = {}
 
 
 @dataclass
@@ -50,6 +53,17 @@ def fig(*unit_ids):
             REGISTRY[unit_id] = fn
         return fn
     return deco
+
+
+def text_fix(unit_ids, *pairs):
+    """Register question-text edits for drawn units: each pair is (regex, replacement), applied with
+    re.sub to the question_text of every shadow of each unit. Each regex must match in every shadow
+    (the build stops otherwise), so a wording change is never silently skipped. Use it to remove
+    lines that only describe what the figure now shows, or to point a sentence at the figure."""
+    if isinstance(unit_ids, str):
+        unit_ids = [unit_ids]
+    for unit_id in unit_ids:
+        TEXT_FIXES.setdefault(unit_id, []).extend(pairs)
 
 
 def load_all(strict=True, only=None):

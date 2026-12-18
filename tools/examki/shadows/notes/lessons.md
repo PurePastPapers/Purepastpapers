@@ -80,3 +80,23 @@ Verdict: approved after fixes. All 7 generators re-run cleanly and reproduce the
 60. **Answers that equal the original by symmetry** (eg a quadratic model's height at t = 2T₀ equals the start height) must still differ: change the start value.
 61. **Keep a shadow's context consistent across its parts** (eg one histogram for (a) and (b)) and realistic (no "1/6 of eggs cracked").
 62. **pdftotext loses symbols** (√, fractions, ½ in derivatives): rebuild each question from the mark scheme before writing its generator (2023 P1 Q04 was f′(x) = 2x + ½cos x).
+
+## Lessons from the 2020-2024 and specimen batch (22 papers, Dec 2026)
+
+Found by blind checks and the separate quality-check thread; each was passed to every generator as it was found.
+
+63. **Every number in a scheme comes from code**, never typed by hand; assert every intermediate value quoted, not just the answer.
+64. **Pupils see text and the drawn figure only.** No scheme mark may need a drawing a text answer cannot show; give curves as data and accept tangent/chord estimates. Don't hand over a step the original makes the pupil do (a tangent's two points).
+65. **Accuracy ranges** run from the unrounded value truncated to one more d.p. up to the rounded answer (as Pearson does). Assert lo < hi and that the unrounded value is inside; never "x to x"; cover every root of a multi-root answer.
+66. **Flipped verdicts keep the trap** (the person still quotes a number without the right method); bounds keep a 1 s.f. agreement trap if the original has one; a median class must not sit on a class boundary.
+67. **Keep the method and the hard step**: same sign pattern, same consecutive terms, same fractional power; scheme alternatives must still work for the new numbers.
+68. **No near copies**: no shadow is the original (or another shadow) with signs flipped or roots negated, no shared root or answer with the original, every name, object and sentence changed.
+69. **Typesetting**: a/an checked by code; no long decimals (4-5 s.f. then "..."); decimals not fractions for measurements; explicit × in substitutions; no trailing "217."; bracket (3x)², (−8)², (3√2)², (9/2)x²; no coefficient 1; no "t + −2"; no ASCII hyphen in powers.
+70. **Real facts and real scale**: real densities, sports records, tides in hours; contexts that make sense; define every variable; one story, one noun and one setting per shadow index across all its parts; the story matches the model's start value.
+71. **Never present invented numbers as the large data set**: no real station names or dates on made-up data ("Some weather data for a weather station..."); LDS-recall units stay skipped.
+72. **Check statistics against the printed data**, after any reordering; never shuffle after computing a check value.
+73. **Later parts say "It has been shown that ..."**, not "(a) show that"; whenever f or g changes, recompute every composition from scratch.
+74. **Read every stem aloud once**: template capitals, pronouns, double spaces, leftovers from the original (stone vs pebble) in captions and figure specs.
+75. **Diagrams are part of finishing a paper**: one figure module per paper (or part paper), values read from each shadow's own text or `figures` and asserted; never draw what the pupil must draw or find; tables already printed from the text go in `NO_FIGURE` with a reason. Blind-check files (`*.blind-*.json`) sit beside the shadows and are skipped by the publish scripts.
+76. **Scatter data have no repeated points**: every point must show as its own cross, so a pupil counting crosses finds the stated n.
+77. **Figure marks mean something**: a midpoint is one small tick across its side; ticks on every half-side say all the halves are equal. Units in figures are upright (`$U$ m s$^{-1}$`).

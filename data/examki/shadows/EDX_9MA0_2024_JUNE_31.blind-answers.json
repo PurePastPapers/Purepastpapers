@@ -1,0 +1,290 @@
+[
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U01_S1",
+  "working": "X~B(12,0.1667). (i) P(X=4)=0.0888. (ii) P(X<3)=P(X<=2)=0.6774. (b) Y~B(45,0.0888); P(Y>=6)=1-P(Y<=5)=0.2069",
+  "final_answer": "(i) 0.0888 (ii) 0.6774 (b) 0.2069",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U02_S1",
+  "working": "E(total)=45x12x0.1667=90",
+  "final_answer": "90",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U01_S2",
+  "working": "X~B(10,0.2000). (i) P(X=2)=0.3020. (ii) P(X<3)=P(X<=2)=0.6778. (b) Y~B(60,0.3020); P(Y>=20)=1-P(Y<=19)=0.3433",
+  "final_answer": "(i) 0.3020 (ii) 0.6778 (b) 0.3433",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U02_S2",
+  "working": "E(total)=60x10x0.2000=120",
+  "final_answer": "120",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U01_S3",
+  "working": "X~B(16,0.1250). (i) P(X=4)=0.0895. (ii) P(X<4)=P(X<=3)=0.8698. (b) Y~B(55,0.0895); P(Y>=7)=1-P(Y<=6)=0.2190",
+  "final_answer": "(i) 0.0895 (ii) 0.8698 (b) 0.2190",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U02_S3",
+  "working": "E(total)=55x16x0.1250=110",
+  "final_answer": "110",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U03_S1",
+  "working": "T~B(540,0.1667) approx N(90,75). P(T>85)=P(T>85.5) with continuity corr; z=(85.5-90)/8.6603=-0.5196; 1-Phi=0.6983",
+  "final_answer": "0.6983",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U03_S2",
+  "working": "T~B(600,0.2000) approx N(120,96). P(T>113)=P(T>113.5) with continuity corr; z=(113.5-120)/9.7980=-0.6634; 1-Phi=0.7465",
+  "final_answer": "0.7465",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q01_U03_S3",
+  "working": "T~B(880,0.1250) approx N(110,96.25). P(T>104)=P(T>104.5) with continuity corr; z=(104.5-110)/9.8107=-0.5606; 1-Phi=0.7125",
+  "final_answer": "0.7125",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U01_S1",
+  "working": "Gradient -1.15",
+  "final_answer": "Height decreases by 1.15 m for each extra second (rate of decrease of height is 1.15 m/s).",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U01_S2",
+  "working": "Gradient -2.20",
+  "final_answer": "Weekly sales fall by 2.20 thousand units (2200) each week.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U01_S3",
+  "working": "Gradient -0.775",
+  "final_answer": "Concentration decreases by 0.775 mg/L per hour.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U02_S1",
+  "working": "H0: rho=0, H1: rho<0 (one-tail). n=11, 5% critical value = -0.5214. r=-0.442 > -0.5214, so do not reject H0.",
+  "final_answer": "Not significant: insufficient evidence of negative correlation between height and time (critical value -0.5214)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U02_S2",
+  "working": "H0: rho=0, H1: rho<0 (one-tail). n=12, 5% critical value = -0.4973. r=-0.694 < -0.4973, so reject H0.",
+  "final_answer": "Significant: evidence of negative correlation between sales and week (critical value -0.4973)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U02_S3",
+  "working": "H0: rho=0, H1: rho<0 (one-tail). n=8, 5% critical value = -0.6215. r=-0.799 < -0.6215, so reject H0.",
+  "final_answer": "Significant: evidence of negative correlation between concentration and time (critical value -0.6215)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U03_S1",
+  "working": "Points rise then fall: curved (quadratic/arch) pattern, not linear.",
+  "final_answer": "Not appropriate: scatter shows a curved (rise then fall) pattern, not a straight line.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U03_S2",
+  "working": "Rise to a peak around week 6 then fall: curved.",
+  "final_answer": "Not appropriate: data rise then fall, curved not linear.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U03_S3",
+  "working": "Rise to peak at t=3 then fall: curved.",
+  "final_answer": "Not appropriate: data rise then fall, curved not linear.",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U04_S1",
+  "working": "Peak of data at t about 5-6; model max at u=0 so t=k at peak. Check k=5.5 symmetric fit (t=1: 25.4, t=11: 17.0 vs 26.6, 15.2).",
+  "final_answer": "k=5.5 (k=5 or 6 also reasonable); h=42.4-0.84(t-5.5)^2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U04_S2",
+  "working": "Peak at w=6 (61.5) matching constant 61.5.",
+  "final_answer": "k=6; s=61.5-0.74(w-6)^2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q02_U04_S3",
+  "working": "Peak around t=3 (8.2) matching constant 8.2.",
+  "final_answer": "k=3; c=8.2-0.29(t-3)^2",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q03_U02_S1",
+  "working": "mean=2735.4/184=14.8663; sd=sqrt(42632.8/184-mean^2)=3.2700",
+  "final_answer": "mean 14.866 (3sf 14.9), sd 3.270 (3sf 3.27)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q03_U02_S2",
+  "working": "mean=2846.0/184=15.4674; sd=sqrt(46184.9/184-mean^2)=3.4300",
+  "final_answer": "mean 15.467 (3sf 15.5), sd 3.430 (3sf 3.43)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q03_U02_S3",
+  "working": "mean=2780.0/184=15.1087; sd=sqrt(43862.9/184-mean^2)=3.1800",
+  "final_answer": "mean 15.109 (3sf 15.1), sd 3.180 (3sf 3.18)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q03_U03_S1",
+  "working": "Southern hemisphere: May-Oct goes through winter (coldest Jun-Aug) to spring. Month mean 12.7 below overall 14.9 so a cooler month, e.g. July (mid-winter).",
+  "final_answer": "July (or June/August): mean below overall mean, winter in southern hemisphere",
+  "ambiguities": "Unclear which single month is intended; sd not obviously decisive."
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q03_U03_S2",
+  "working": "Mean 13.4 below overall mean 15.5 so a cool winter month; larger sd 3.28 suggests variability.",
+  "final_answer": "July (or June/August): mean lower than overall mean, winter",
+  "ambiguities": "Unclear which single month is intended; could be May/Oct arguments with larger sd."
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q03_U03_S3",
+  "working": "Mean 12.9 below overall 15.1: winter month.",
+  "final_answer": "July (or June/August): mean below overall mean, winter",
+  "ambiguities": "Unclear which single month is intended."
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q04_U01_S1",
+  "working": "H0:p=0.08, H1:p!=0.08. X~B(46,0.08). Lower tail: P(X<=0)=0.0216 (<0.025). Upper: P(X>=9)=0.0098 (<0.025). CR: X<=0 or X>=9. Actual sig=0.0313. Observed 6 not in CR.",
+  "final_answer": "(a) X<=0 or X>=9 (b) 0.0313 (c) 6 is not in the critical region: insufficient evidence to support belief",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q04_U01_S2",
+  "working": "H0:p=0.12, H1:p!=0.12. X~B(30,0.12). Lower tail: P(X<=0)=0.0216 (<0.025). Upper: P(X>=8)=0.0221 (<0.025). CR: X<=0 or X>=8. Actual sig=0.0437. Observed 7 not in CR.",
+  "final_answer": "(a) X<=0 or X>=8 (b) 0.0437 (c) 7 is not in the critical region: insufficient evidence to support belief",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q04_U01_S3",
+  "working": "H0:p=0.06, H1:p!=0.06. X~B(62,0.06). Lower tail: P(X<=0)=0.0216 (<0.025). Upper: P(X>=9)=0.0114 (<0.025). CR: X<=0 or X>=9. Actual sig=0.0329. Observed 8 not in CR.",
+  "final_answer": "(a) X<=0 or X>=9 (b) 0.0329 (c) 8 is not in the critical region: insufficient evidence to support belief",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U01_S1",
+  "working": "P(>30) with N(24.5,3.9^2)",
+  "final_answer": "0.0792",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U02_S1",
+  "working": "Assume independence. P(T<150 s)=0.0766. Product=0.0792x0.0766=0.0061",
+  "final_answer": "Independence; 0.0061",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U01_S2",
+  "working": "P(>6) with N(5.2,0.55^2)",
+  "final_answer": "0.0729",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U02_S2",
+  "working": "Assume independence. P(T<720 s)=0.1377. Product=0.0729x0.1377=0.0100",
+  "final_answer": "Independence; 0.0100",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U01_S3",
+  "working": "P(>12) with N(10.1,1.3^2)",
+  "final_answer": "0.0719",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U02_S3",
+  "working": "Assume independence. P(T<210 s)=0.1333. Product=0.0719x0.1333=0.0096",
+  "final_answer": "Independence; 0.0096",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U03_S1",
+  "working": "(36.8-mu)/sigma=-0.5244; (51.3-mu)/sigma=1.2816. Subtract: sigma=(51.3-36.8)/(1.2816-(-0.5244))=8.0290; mu=41.0104",
+  "final_answer": "mu=41.010, sigma=8.029",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U03_S2",
+  "working": "(7.6-mu)/sigma=-0.8416; (11.5-mu)/sigma=1.6449. Subtract: sigma=(11.5-7.6)/(1.6449-(-0.8416))=1.5685; mu=8.9201",
+  "final_answer": "mu=8.920, sigma=1.568",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q05_U03_S3",
+  "working": "(31.4-mu)/sigma=-0.3853; (39.2-mu)/sigma=1.0364. Subtract: sigma=(39.2-31.4)/(1.0364-(-0.3853))=5.4862; mu=33.5139",
+  "final_answer": "mu=33.514, sigma=5.486",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U01_S1",
+  "working": "B contains D, C disjoint from B.",
+  "final_answer": "C and B (also C and D, A and D)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U01_S2",
+  "working": "A disjoint from D; B in D.",
+  "final_answer": "A and D (also A and B, C and B)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U01_S3",
+  "working": "D disjoint from C; B inside C.",
+  "final_answer": "D and C (also D and B, A and B)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U02_S1",
+  "working": "P(A)=p+0.24, P(B)=0.5, P(AnB)=0.21=0.5(p+0.24) -> p=0.18. (c) q+r=1-0.71=0.29; P(C|A')=q/0.58 max when r=0,q=0.29 -> 0.5. (d) P(A|C')=0.39/(0.97-q)=0.5 -> q=0.19, r=0.10. (e) 0.17+0.12=0.29",
+  "final_answer": "(b) 0.18 (c) 0.5 (d) q=0.19, r=0.1 (e) 0.29",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U02_S2",
+  "working": "P(C)=p+0.21, P(D)=0.40, P(CnD)=0.16=0.4(p+0.21) -> p=0.19. (c) q+r=0.36; P(A|C')=q/0.6 max 0.36/0.6=0.6. (d) P(C|A')=0.35/(0.95-q)=0.5 -> q=0.25, r=0.11. (e) 0.13+0.11=0.24",
+  "final_answer": "(b) 0.19 (c) 0.6 (d) q=0.25, r=0.11 (e) 0.24",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U02_S3",
+  "working": "P(A)=p+0.18, P(C)=0.5, 0.16=0.5(p+0.18) -> p=0.14. (c) q+r=0.34; P(D|A')=q/0.68 max 0.5. (d) P(A|D')=0.30/(0.98-q)=0.4 -> q=0.23, r=0.11. (e) 0.25+0.09=0.34",
+  "final_answer": "(b) 0.14 (c) 0.5 (d) q=0.23, r=0.11 (e) 0.34",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U03_S1",
+  "working": "t is region C only, not A (B and D disjoint from C anyway)",
+  "final_answer": "C ∩ A'",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U03_S2",
+  "working": "t is outside all circles",
+  "final_answer": "(A ∪ C ∪ D)' (equivalently (A∪B∪C∪D)')",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2024_JUNE_31_Q06_U03_S3",
+  "working": "t is C but not A and not B",
+  "final_answer": "C ∩ A' ∩ B'",
+  "ambiguities": ""
+ }
+]

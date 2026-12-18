@@ -1,0 +1,2555 @@
+[
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (Venn diagram)",
+  "method_summary": "Mutually exclusive events do not overlap.",
+  "original_answer": "A and C, or B and D, or C and D",
+  "number_profile": {
+   "answer": "pair of events"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new diagram; different mutually exclusive pairs",
+    "command_word": "Write down",
+    "question_text": "The Venn diagram shows the probabilities associated with four events, A, B, C and D\n\n[Venn diagram: a rectangle containing circle C on the left, ellipse D in the middle and circle B on the right. C and D overlap, and D and B overlap, but C and B do not overlap. A small circle A is drawn completely inside C; it does not touch D. Probabilities: in C but not in A or D: 0.1; in both C and D: 0.15; in D only: 0.15; in both D and B: p; in B only: r; in A: q; outside all the circles: s.]\n\n(a) Write down any pair of mutually exclusive events from A, B, C and D\n\n(1)",
+    "figures": [],
+    "answer": "Any of: A and B, A and D, B and C",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "One correct pair, eg A and B",
+      "accept": [
+       "If more than one pair is given they must all be correct",
+       "Condone P(A ∩ B) = 0 or A ∩ B = ∅",
+       "'P(A) and P(C) are mutually exclusive' alone is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mutually exclusive events have no overlap in the Venn diagram",
+     "Name the pairs of events that are in separate regions with no shared area"
+    ],
+    "common_errors": [
+     "Giving the probabilities rather than the events",
+     "Naming an overlapping pair"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q01a",
+     "code_result": "Any of: A and B, A and D, B and C",
+     "number_profile_match": true,
+     "blind_solve_answer": "A and B (also valid: A and D; C and B)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram; different mutually exclusive pairs",
+    "command_word": "Write down",
+    "question_text": "The Venn diagram shows the probabilities associated with four events, A, B, C and D\n\n[Venn diagram: a rectangle containing circle D on the left, ellipse B in the middle and circle A on the right. D and B overlap, and B and A overlap, but D and A do not overlap. A small circle C is drawn completely inside D; it does not touch B. Probabilities: in D but not in C or B: 0.08; in both D and B: 0.18; in B only: 0.27; in both B and A: p; in A only: r; in C: q; outside all the circles: s.]\n\n(a) Write down any pair of mutually exclusive events from A, B, C and D\n\n(1)",
+    "figures": [],
+    "answer": "Any of: A and C, A and D, B and C",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "One correct pair, eg A and C",
+      "accept": [
+       "If more than one pair is given they must all be correct",
+       "Condone P(A ∩ C) = 0 or A ∩ C = ∅",
+       "'P(A) and P(C) are mutually exclusive' alone is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mutually exclusive events have no overlap in the Venn diagram",
+     "Name the pairs of events that are in separate regions with no shared area"
+    ],
+    "common_errors": [
+     "Giving the probabilities rather than the events",
+     "Naming an overlapping pair"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q01a",
+     "code_result": "Any of: A and C, A and D, B and C",
+     "number_profile_match": true,
+     "blind_solve_answer": "D and A",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram; different mutually exclusive pairs",
+    "command_word": "Write down",
+    "question_text": "The Venn diagram shows the probabilities associated with four events, A, B, C and D\n\n[Venn diagram: a rectangle containing circle B on the left, ellipse A in the middle and circle C on the right. B and A overlap, and A and C overlap, but B and C do not overlap. A small circle D is drawn completely inside B; it does not touch A. Probabilities: in B but not in D or A: 0.2; in both B and A: 0.2; in A only: 0.08; in both A and C: p; in C only: r; in D: q; outside all the circles: s.]\n\n(a) Write down any pair of mutually exclusive events from A, B, C and D\n\n(1)",
+    "figures": [],
+    "answer": "Any of: A and D, B and C, C and D",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "One correct pair, eg A and D",
+      "accept": [
+       "If more than one pair is given they must all be correct",
+       "Condone P(A ∩ D) = 0 or A ∩ D = ∅",
+       "'P(A) and P(C) are mutually exclusive' alone is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mutually exclusive events have no overlap in the Venn diagram",
+     "Name the pairs of events that are in separate regions with no shared area"
+    ],
+    "common_errors": [
+     "Giving the probabilities rather than the events",
+     "Naming an overlapping pair"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q01a",
+     "code_result": "Any of: A and D, B and C, C and D",
+     "number_profile_match": true,
+     "blind_solve_answer": "B and C (also D and A; D and C)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 7,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_PROB_3.1",
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (independence, conditional)",
+  "method_summary": "p from P(B); P(A) from independence; r from conditional probability; s from total 1.",
+  "original_answer": "p = 0.09, q = 0.2, r = 0.16, s = 0.08",
+  "number_profile": {
+   "answer": "2 d.p. probabilities"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new diagram and values",
+    "command_word": "find",
+    "question_text": "The Venn diagram shows the probabilities associated with four events, A, B, C and D\n\n[Venn diagram: a rectangle containing circle C on the left, ellipse D in the middle and circle B on the right. C and D overlap, and D and B overlap, but C and B do not overlap. A small circle A is drawn completely inside C; it does not touch D. Probabilities: in C but not in A or D: 0.1; in both C and D: 0.15; in D only: 0.15; in both D and B: p; in B only: r; in A: q; outside all the circles: s.]\n\nGiven that P(D) = 0.5\n\n(b) find the value of p\n\n(1)\n\nGiven also that C and D are independent\n\n(c) find the value of q\n\n(2)\n\nGiven further that P(D′ | B) = 0.6\n\n(d) find\n\n(i) the value of r\n\n(ii) the value of s\n\n(4)",
+    "figures": [],
+    "answer": "p = 0.2, q = 0.05, r = 0.3, s = 0.05",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "p = 0.5 − 0.15 − 0.15 = 0.2",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Independence: P(C ∩ D) = P(C) × P(D), so 0.15 = P(C) × 0.5",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "P(C) = 0.3 so q = 0.3 − 0.1 − 0.15 = 0.05",
+      "accept": [
+       "Using P(C) = 1 − P(D) scores M0A0"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "r/(r + p) = 0.6 with p = 0.2, giving a correct equation in r",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 0.3",
+      "accept": [
+       "Follow through their p if 0 < p < 1"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Total probability = 1: 0.3 + 0.15 + 0.2 + 0.3 + s = 1",
+      "accept": [
+       "Follow through their values"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "s = 0.05",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "p = P(D) − (the two other parts of D)",
+     "Independence gives P(C) = 0.15/0.5 = 0.3",
+     "q = P(C) − the rest of C",
+     "P(D′ | B) = r/(r + p), so r = 0.6(r + p), r = 0.3",
+     "The probabilities sum to 1, so s = 0.05"
+    ],
+    "common_errors": [
+     "Using P(C) = 1 − P(D) for independence",
+     "Using P(D′ ∩ B) = 0.6 rather than a conditional probability",
+     "Forgetting that the denominator of the conditional probability is r + p"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U02_S1",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q01b",
+     "code_result": "p = 0.2, q = 0.05, r = 0.3, s = 0.05",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0.2; q=0.05; r=0.3; s=0.05",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram and values",
+    "command_word": "find",
+    "question_text": "The Venn diagram shows the probabilities associated with four events, A, B, C and D\n\n[Venn diagram: a rectangle containing circle D on the left, ellipse B in the middle and circle A on the right. D and B overlap, and B and A overlap, but D and A do not overlap. A small circle C is drawn completely inside D; it does not touch B. Probabilities: in D but not in C or B: 0.08; in both D and B: 0.18; in B only: 0.27; in both B and A: p; in A only: r; in C: q; outside all the circles: s.]\n\nGiven that P(B) = 0.6\n\n(b) find the value of p\n\n(1)\n\nGiven also that D and B are independent\n\n(c) find the value of q\n\n(2)\n\nGiven further that P(B′ | A) = 0.4\n\n(d) find\n\n(i) the value of r\n\n(ii) the value of s\n\n(4)",
+    "figures": [],
+    "answer": "p = 0.15, q = 0.04, r = 0.1, s = 0.18",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "p = 0.6 − 0.18 − 0.27 = 0.15",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Independence: P(D ∩ B) = P(D) × P(B), so 0.18 = P(D) × 0.6",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "P(D) = 0.3 so q = 0.3 − 0.08 − 0.18 = 0.04",
+      "accept": [
+       "Using P(D) = 1 − P(B) scores M0A0"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "r/(r + p) = 0.4 with p = 0.15, giving a correct equation in r",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 0.1",
+      "accept": [
+       "Follow through their p if 0 < p < 1"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Total probability = 1: 0.3 + 0.27 + 0.15 + 0.1 + s = 1",
+      "accept": [
+       "Follow through their values"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "s = 0.18",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "p = P(B) − (the two other parts of B)",
+     "Independence gives P(D) = 0.18/0.6 = 0.3",
+     "q = P(D) − the rest of D",
+     "P(B′ | A) = r/(r + p), so r = 0.4(r + p), r = 0.1",
+     "The probabilities sum to 1, so s = 0.18"
+    ],
+    "common_errors": [
+     "Using P(D) = 1 − P(B) for independence",
+     "Using P(B′ ∩ A) = 0.4 rather than a conditional probability",
+     "Forgetting that the denominator of the conditional probability is r + p"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U02_S2",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q01b",
+     "code_result": "p = 0.15, q = 0.04, r = 0.1, s = 0.18",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0.15, q=0.04, r=0.1, s=0.18",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new diagram and values",
+    "command_word": "find",
+    "question_text": "The Venn diagram shows the probabilities associated with four events, A, B, C and D\n\n[Venn diagram: a rectangle containing circle B on the left, ellipse A in the middle and circle C on the right. B and A overlap, and A and C overlap, but B and C do not overlap. A small circle D is drawn completely inside B; it does not touch A. Probabilities: in B but not in D or A: 0.2; in both B and A: 0.2; in A only: 0.08; in both A and C: p; in C only: r; in D: q; outside all the circles: s.]\n\nGiven that P(A) = 0.4\n\n(b) find the value of p\n\n(1)\n\nGiven also that B and A are independent\n\n(c) find the value of q\n\n(2)\n\nGiven further that P(A′ | C) = 0.6\n\n(d) find\n\n(i) the value of r\n\n(ii) the value of s\n\n(4)",
+    "figures": [],
+    "answer": "p = 0.12, q = 0.1, r = 0.18, s = 0.12",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "p = 0.4 − 0.2 − 0.08 = 0.12",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Independence: P(B ∩ A) = P(B) × P(A), so 0.2 = P(B) × 0.4",
+      "accept": []
+     },
+     {
+      "mark": "A1cso",
+      "criterion": "P(B) = 0.5 so q = 0.5 − 0.2 − 0.2 = 0.1",
+      "accept": [
+       "Using P(B) = 1 − P(A) scores M0A0"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "r/(r + p) = 0.6 with p = 0.12, giving a correct equation in r",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "r = 0.18",
+      "accept": [
+       "Follow through their p if 0 < p < 1"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Total probability = 1: 0.5 + 0.08 + 0.12 + 0.18 + s = 1",
+      "accept": [
+       "Follow through their values"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "s = 0.12",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "p = P(A) − (the two other parts of A)",
+     "Independence gives P(B) = 0.2/0.4 = 0.5",
+     "q = P(B) − the rest of B",
+     "P(A′ | C) = r/(r + p), so r = 0.6(r + p), r = 0.18",
+     "The probabilities sum to 1, so s = 0.12"
+    ],
+    "common_errors": [
+     "Using P(B) = 1 − P(A) for independence",
+     "Using P(A′ ∩ C) = 0.6 rather than a conditional probability",
+     "Forgetting that the denominator of the conditional probability is r + p"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q01_U02_S3",
+    "marks": 7,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q01b",
+     "code_result": "p = 0.12, q = 0.1, r = 0.18, s = 0.12",
+     "number_profile_match": true,
+     "blind_solve_answer": "p=0.12; q=0.1; r=0.18; s=0.12",
+     "blind_solve_match": true,
+     "blind_mark_score": "7/7",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (scatter diagram)",
+  "method_summary": "Describe the correlation from the scatter diagram.",
+  "original_answer": "Negative",
+  "number_profile": {
+   "answer": "word"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new scatter data; positive correlation",
+    "command_word": "Describe",
+    "question_text": "A random sample of 15 days is taken from some weather data for a weather station.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Temperature (°C) on the horizontal axis and y = Daily Total Sunshine (hours) on the vertical axis. The 15 points (x, y) are: (11.8, 1.6); (13.5, 5.4); (14.1, 3.6); (14.2, 7.9); (14.5, 4.3); (15.4, 6.9); (16, 6.2); (16.5, 8.1); (18, 6.6); (18.3, 9.4); (18.8, 8); (19.4, 10.6); (20.2, 10.1); (22, 10.6); (22, 9.2).]\n\n(a) Describe the correlation.\n\n(1)",
+    "figures": [],
+    "answer": "Positive",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Positive",
+      "accept": [
+       "Allow 'strong positive' / 'positive correlation'",
+       "'Positive skew' and 'negative skew' are B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at how y changes as x increases for the 15 points",
+     "Points are rising from lower left to upper right"
+    ],
+    "common_errors": [
+     "Describing the shape of a distribution (skew) instead of correlation",
+     "Reading the axes the wrong way round"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
+     "code_result": "Positive",
+     "number_profile_match": true,
+     "blind_solve_answer": "Positive correlation (strong)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new scatter data; no correlation",
+    "command_word": "Describe",
+    "question_text": "A random sample of 15 days is taken from some weather data for a weather station.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Temperature (°C) on the horizontal axis and y = Daily Mean Wind Speed (knots) on the vertical axis. The 15 points (x, y) are: (8.3, 7.7); (8.6, 7.2); (9.5, 2.8); (9.8, 10.9); (9.9, 7.6); (11.4, 6.8); (12.2, 9.5); (12.4, 6.9); (12.6, 5.2); (12.7, 9.1); (13.2, 9); (14.6, 6.4); (14.8, 9.8); (15.7, 8.9); (17, 5.8).]\n\n(a) Describe the correlation.\n\n(1)",
+    "figures": [],
+    "answer": "No correlation",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "No correlation (or zero correlation, or no linear relationship)",
+      "accept": [
+       "Do not accept 'negative' or 'positive'",
+       "'Positive skew' and 'negative skew' are B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at how y changes as x increases for the 15 points",
+     "Points are scattered with no pattern"
+    ],
+    "common_errors": [
+     "Describing the shape of a distribution (skew) instead of correlation",
+     "Reading the axes the wrong way round"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
+     "code_result": "No correlation",
+     "number_profile_match": true,
+     "blind_solve_answer": "No (very weak) correlation; r≈0.09",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": "blind checker: Unclear if intended answer is 'weak positive' vs 'no correlation'."
+    }
+   },
+   {
+    "variation": "new scatter data; negative correlation",
+    "command_word": "Describe",
+    "question_text": "A random sample of 15 days is taken from some weather data for a weather station.\n\nThe scatter diagram in Figure 1 displays the values of two of the variables for these 15 days.\n\n[Figure 1: scatter diagram with x = Daily Mean Cloud Cover (oktas) on the horizontal axis and y = Daily Total Sunshine (hours) on the vertical axis. The 15 points (x, y) are: (1, 9.3); (1, 10.8); (2, 6.5); (2, 7.9); (3, 7.8); (4, 7.7); (4, 7.3); (4, 8.3); (5, 4.6); (5, 5.7); (6, 4.1); (6, 4.5); (7, 1.8); (8, 5.1); (8, 1.1).]\n\n(a) Describe the correlation.\n\n(1)",
+    "figures": [],
+    "answer": "Negative (strong)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "Negative",
+      "accept": [
+       "Allow 'strong negative' / 'negative correlation'",
+       "'Positive skew' and 'negative skew' are B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Look at how y changes as x increases for the 15 points",
+     "Points are falling from upper left to lower right"
+    ],
+    "common_errors": [
+     "Describing the shape of a distribution (skew) instead of correlation",
+     "Reading the axes the wrong way round"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q02a",
+     "code_result": "Negative (strong)",
+     "number_profile_match": true,
+     "blind_solve_answer": "Negative correlation (strong)",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.4"
+  ],
+  "crossover_spec_points": [],
+  "status": "skipped",
+  "skip_reason": "Large data set recall (which variable and its units for Perth). Changing it tests a different fact, so it is a new question, not a shadow (lesson 26).",
+  "shadows": []
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.1",
+   "EDX_MATH_STATS_DATA_2.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (pmcc)",
+  "method_summary": "Two-tailed pmcc test; then interpret sign of r for a given value.",
+  "original_answer": "H0: rho = 0, H1: rho ≠ 0; cv ±0.361; significant; sunshine low",
+  "number_profile": {
+   "answer": "hypotheses, critical value 4 d.p., conclusion, comment"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new variables; two-tailed; negative r",
+    "command_word": "Carry out; Comment",
+    "question_text": "Kiran believes that there is a correlation between Daily Mean Cloud Cover and Daily Total Sunshine at Heathrow.\n\nHe calculates the product moment correlation coefficient between these two variables for a random sample of 25 days and obtains r = −0.431\n\n(c) Carry out a suitable test to investigate Kiran's belief at a 5% level of significance.\nState clearly\n• your hypotheses\n• your critical value\n\n(3)\n\nOn a random day at Heathrow the Daily Mean Cloud Cover was 7 oktas\n\n(d) Comment on the number of hours of sunshine you would expect on that day, giving a reason for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.3961; r = −0.431 < −0.3961, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Total Sunshine. (d) Expect lower than average: high cloud cover and r < 0 (more cloud, less sunshine)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ ≠ 0",
+      "accept": [
+       "Hypotheses in words 'no correlation' / 'there is correlation' are acceptable as two-tailed"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value ±0.3961",
+      "accept": [
+       "Allow +0.3961 or −0.3961; if their hypotheses are one-tailed allow the one-tailed value 0.3365"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion in context: r = −0.431 < −0.3961, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Total Sunshine",
+      "accept": [
+       "Condone an incorrect inequality if H₀ is rejected; do not accept contradictory statements"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Lower number of hours of sunshine than average",
+      "accept": [
+       "Reason: high cloud cover and r < 0 (more cloud, less sunshine)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Two-tailed: 'believes there is a correlation'",
+     "Critical value for n = 25 at 5% (two-tailed) is 0.3961",
+     "|r| = 0.431 > 0.3961, so significant",
+     "Use the sign of r to comment: high cloud cover and r < 0 (more cloud, less sunshine)"
+    ],
+    "common_errors": [
+     "Using a one-tailed test because of the sign of r (examiner report)",
+     "Not giving the conclusion in context",
+     "Commenting without referring to the sign of r or the given value"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U03_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q02cd",
+     "code_result": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.3961; r = −0.431 < −0.3961, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Total Sunshine. (d) Expect lower than average: high cloud cover and r < 0 (more cloud, less sunshine)",
+     "number_profile_match": true,
+     "blind_solve_answer": "CV ±0.3961, reject H0, evidence of correlation; expect few hours of sunshine since correlation is negative",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new variables; two-tailed; positive r",
+    "command_word": "Carry out; Comment",
+    "question_text": "Maya believes that there is a correlation between Daily Mean Temperature and Daily Total Sunshine at Heathrow.\n\nShe calculates the product moment correlation coefficient between these two variables for a random sample of 20 days and obtains r = 0.468\n\n(c) Carry out a suitable test to investigate Maya's belief at a 5% level of significance.\nState clearly\n• your hypotheses\n• your critical value\n\n(3)\n\nOn a random day at Heathrow the Daily Mean Temperature was 21 °C\n\n(d) Comment on the number of hours of sunshine you would expect on that day, giving a reason for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.4438; r = 0.468 > 0.4438, so reject H₀: there is evidence of a correlation between Daily Mean Temperature and Daily Total Sunshine. (d) Expect higher than average: high temperature and r > 0 (warmer days tend to be sunnier)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ ≠ 0",
+      "accept": [
+       "Hypotheses in words 'no correlation' / 'there is correlation' are acceptable as two-tailed"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value ±0.4438",
+      "accept": [
+       "Allow +0.4438 or −0.4438; if their hypotheses are one-tailed allow the one-tailed value 0.3783"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion in context: r = 0.468 > 0.4438, so reject H₀: there is evidence of a correlation between Daily Mean Temperature and Daily Total Sunshine",
+      "accept": [
+       "Condone an incorrect inequality if H₀ is rejected; do not accept contradictory statements"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Higher number of hours of sunshine than average",
+      "accept": [
+       "Reason: high temperature and r > 0 (warmer days tend to be sunnier)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Two-tailed: 'believes there is a correlation'",
+     "Critical value for n = 20 at 5% (two-tailed) is 0.4438",
+     "|r| = 0.468 > 0.4438, so significant",
+     "Use the sign of r to comment: high temperature and r > 0 (warmer days tend to be sunnier)"
+    ],
+    "common_errors": [
+     "Using a one-tailed test because of the sign of r (examiner report)",
+     "Not giving the conclusion in context",
+     "Commenting without referring to the sign of r or the given value"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U03_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q02cd",
+     "code_result": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.4438; r = 0.468 > 0.4438, so reject H₀: there is evidence of a correlation between Daily Mean Temperature and Daily Total Sunshine. (d) Expect higher than average: high temperature and r > 0 (warmer days tend to be sunnier)",
+     "number_profile_match": true,
+     "blind_solve_answer": "CV 0.4438; reject H0 (significant evidence of correlation). Expect a high number of hours (about 9-10), since 21 is within the range and correlation is positive.",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new variables; two-tailed; positive r",
+    "command_word": "Carry out; Comment",
+    "question_text": "Joe believes that there is a correlation between Daily Mean Cloud Cover and Daily Maximum Relative Humidity at Heathrow.\n\nHe calculates the product moment correlation coefficient between these two variables for a random sample of 40 days and obtains r = 0.352\n\n(c) Carry out a suitable test to investigate Joe's belief at a 5% level of significance.\nState clearly\n• your hypotheses\n• your critical value\n\n(3)\n\nOn a random day at Heathrow the Daily Mean Cloud Cover was 8 oktas\n\n(d) Comment on the Daily Maximum Relative Humidity you would expect on that day, giving a reason for your answer.\n\n(1)",
+    "figures": [],
+    "answer": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.3120; r = 0.352 > 0.3120, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Maximum Relative Humidity. (d) Expect higher than average: high cloud cover and r > 0 (more cloud, higher humidity)",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: ρ = 0, H₁: ρ ≠ 0",
+      "accept": [
+       "Hypotheses in words 'no correlation' / 'there is correlation' are acceptable as two-tailed"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Critical value ±0.3120",
+      "accept": [
+       "Allow +0.3120 or −0.3120; if their hypotheses are one-tailed allow the one-tailed value 0.2638"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Correct conclusion in context: r = 0.352 > 0.3120, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Maximum Relative Humidity",
+      "accept": [
+       "Condone an incorrect inequality if H₀ is rejected; do not accept contradictory statements"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(d) Higher Daily Maximum Relative Humidity than average",
+      "accept": [
+       "Reason: high cloud cover and r > 0 (more cloud, higher humidity)"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Two-tailed: 'believes there is a correlation'",
+     "Critical value for n = 40 at 5% (two-tailed) is 0.3120",
+     "|r| = 0.352 > 0.3120, so significant",
+     "Use the sign of r to comment: high cloud cover and r > 0 (more cloud, higher humidity)"
+    ],
+    "common_errors": [
+     "Using a one-tailed test because of the sign of r (examiner report)",
+     "Not giving the conclusion in context",
+     "Commenting without referring to the sign of r or the given value"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q02_U03_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q02cd",
+     "code_result": "(c) H₀: ρ = 0, H₁: ρ ≠ 0; critical value ±0.3120; r = 0.352 > 0.3120, so reject H₀: there is evidence of a correlation between Daily Mean Cloud Cover and Daily Maximum Relative Humidity. (d) Expect higher than average: high cloud cover and r > 0 (more cloud, higher humidity)",
+     "number_profile_match": true,
+     "blind_solve_answer": "CV ±0.312, reject H0; expect high (above average) humidity since correlation is positive",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1",
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (box plot)",
+  "method_summary": "Range = highest outlier − lowest value.",
+  "original_answer": "61",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new box plot",
+    "command_word": "Find",
+    "question_text": "Each member of a group of 25 people was timed when assembling a flat-pack shelf.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 9; the lower quartile is 17; the median is 24; the upper quartile is 31; the right whisker ends at 47; the 2 outliers are marked with a cross at 56 and 71.]\n\n(a) Find the range of the times.\n\n(1)",
+    "figures": [],
+    "answer": "62 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "71 − 9 = 62",
+      "accept": [
+       "62 only; 38 (ignoring the outliers) is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Highest value = 71 (the highest outlier)",
+     "Lowest value = 9"
+    ],
+    "common_errors": [
+     "Using the end of the whisker (47) and ignoring the outliers (examiner report: a common error)"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03a",
+     "code_result": "62 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "62 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new box plot",
+    "command_word": "Find",
+    "question_text": "Each member of a group of 29 people was timed when solving a jigsaw puzzle.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 12; the lower quartile is 21; the median is 27; the upper quartile is 36; the right whisker ends at 55; the 2 outliers are marked with a cross at 60 and 66.]\n\n(a) Find the range of the times.\n\n(1)",
+    "figures": [],
+    "answer": "54 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "66 − 12 = 54",
+      "accept": [
+       "54 only; 43 (ignoring the outliers) is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Highest value = 66 (the highest outlier)",
+     "Lowest value = 12"
+    ],
+    "common_errors": [
+     "Using the end of the whisker (55) and ignoring the outliers (examiner report: a common error)"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03a",
+     "code_result": "54 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "54 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new box plot",
+    "command_word": "Find",
+    "question_text": "Each member of a group of 23 people was timed when completing an online quiz.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 7; the lower quartile is 12; the median is 15; the upper quartile is 18; the right whisker ends at 24; the 3 outliers are marked with a cross at 28, 30 and 34.]\n\n(a) Find the range of the times.\n\n(1)",
+    "figures": [],
+    "answer": "27 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "34 − 7 = 27",
+      "accept": [
+       "27 only; 17 (ignoring the outliers) is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Highest value = 34 (the highest outlier)",
+     "Lowest value = 7"
+    ],
+    "common_errors": [
+     "Using the end of the whisker (24) and ignoring the outliers (examiner report: a common error)"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03a",
+     "code_result": "27 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "27 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.1",
+   "EDX_MATH_STATS_DATA_2.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (box plot)",
+  "method_summary": "IQR = Q3 − Q1.",
+  "original_answer": "11",
+  "number_profile": {
+   "answer": "integer"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new box plot",
+    "command_word": "Find",
+    "question_text": "Each member of a group of 25 people was timed when assembling a flat-pack shelf.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 9; the lower quartile is 17; the median is 24; the upper quartile is 31; the right whisker ends at 47; the 2 outliers are marked with a cross at 56 and 71.]\n\n(b) Find the interquartile range of the times.\n\n(1)",
+    "figures": [],
+    "answer": "14 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "31 − 17 = 14",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = upper quartile − lower quartile"
+    ],
+    "common_errors": [
+     "Using the range or the median",
+     "Subtracting the whisker ends"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U02_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03b",
+     "code_result": "14 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "14 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new box plot",
+    "command_word": "Find",
+    "question_text": "Each member of a group of 29 people was timed when solving a jigsaw puzzle.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 12; the lower quartile is 21; the median is 27; the upper quartile is 36; the right whisker ends at 55; the 2 outliers are marked with a cross at 60 and 66.]\n\n(b) Find the interquartile range of the times.\n\n(1)",
+    "figures": [],
+    "answer": "15 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "36 − 21 = 15",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = upper quartile − lower quartile"
+    ],
+    "common_errors": [
+     "Using the range or the median",
+     "Subtracting the whisker ends"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U02_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03b",
+     "code_result": "15 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "15 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new box plot",
+    "command_word": "Find",
+    "question_text": "Each member of a group of 23 people was timed when completing an online quiz.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 7; the lower quartile is 12; the median is 15; the upper quartile is 18; the right whisker ends at 24; the 3 outliers are marked with a cross at 28, 30 and 34.]\n\n(b) Find the interquartile range of the times.\n\n(1)",
+    "figures": [],
+    "answer": "6 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "18 − 12 = 6",
+      "accept": []
+     }
+    ],
+    "method_steps": [
+     "IQR = upper quartile − lower quartile"
+    ],
+    "common_errors": [
+     "Using the range or the median",
+     "Subtracting the whisker ends"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U02_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03b",
+     "code_result": "6 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "6 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 8,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DATA_2.3",
+   "EDX_MATH_STATS_DATA_2.4",
+   "EDX_MATH_STATS_DATA_2.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "statistics (summary statistics, outliers, adding data)",
+  "method_summary": "Mean, sd from sums; outlier rule; add two values keeping the mean and raising the median.",
+  "original_answer": "22.5; 12.1; 1 outlier; a = 24, b = 21",
+  "number_profile": {
+   "givens": "decimals to 0.5",
+   "answer": "mean 1 d.p., sd 3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new data; outlier rule 2σ gives 2",
+    "command_word": "calculate; State; Suggest",
+    "question_text": "Each member of a group of 25 people was timed when assembling a flat-pack shelf.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 9; the lower quartile is 17; the median is 24; the upper quartile is 31; the right whisker ends at 47; the 2 outliers are marked with a cross at 56 and 71.]\n\nFor these 25 people Σx = 680 and Σx² = 23497.5\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nPriya defines an outlier as a value more than 2 standard deviations above the mean.\n\n(e) State how many outliers Priya would say there are in these data, giving a reason for your answer.\n\n(1)\n\nSam and Dev also completed the task in a minutes and b minutes respectively, where a > b.\nThe median of the other 25 times is 24 minutes and the next largest time after the median is 26.5 minutes.\nWhen their times are included with the data of the other 25 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 27 times will be lower than your answer to part (d).\n\n(1)",
+    "figures": [],
+    "answer": "(c) 27.2; (d) 14.1; (e) 2 outliers: 56 and 71 are more than 55.5, and no other value is; (f) e.g. a = 28.9, b = 25.5; (g) both new values are within 1 standard deviation of the mean",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 27.2",
+      "accept": [
+       "Allow exact equivalent"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) √(23497.5/25 − 27.2²) = √200.0600",
+      "accept": [
+       "A correct expression including the square root; allow awrt 200.1 or better; ft their mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) awrt 14.1",
+      "accept": [
+       "Allow use of s = 14.4"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) 27.2 + 2 × 14.1 = 55.5 gives 2 outliers; 2 outliers: 56 and 71 are more than 55.5, and no other value is",
+      "accept": [
+       "ft their mean and standard deviation, compatible conclusion"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) The new median is the smaller of 26.5 and b, so the median increases only if b > 24; both values must be greater than 24",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) Mean unchanged, so a + b = 2 × 27.2 = 54.4",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(f) A valid pair, eg a = 28.9, b = 25.5, with some attempt to explain",
+      "accept": [
+       "Both greater than 24 and sum 54.4; values need not be integers"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(g) Both values are less than 1 standard deviation (14.1) from the mean (27.2), so the standard deviation decreases",
+      "accept": [
+       "'Close to the mean' alone is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 680/25 = 27.2",
+     "Standard deviation = √(23497.5/25 − 27.2²) = 14.1443",
+     "Outlier boundary: 27.2 + 2 × 14.1443 = 55.489",
+     "New median is the smaller of 26.5 and b: it increases only if both new values are above 24",
+     "Mean unchanged: a + b = 54.4",
+     "Choose a = 28.9, b = 25.5: both within 14.1 of the mean 27.2"
+    ],
+    "common_errors": [
+     "Using the median (24) instead of the mean in the outlier boundary",
+     "Forgetting to square the mean or take the square root",
+     "Choosing values with the right sum but one of them below the median",
+     "Saying the new values are 'close to the mean' without comparing with the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U03_S1",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03c",
+     "code_result": "(c) 27.2; (d) 14.1; (e) 2 outliers: 56 and 71 are more than 55.5, and no other value is; (f) e.g. a = 28.9, b = 25.5; (g) both new values are within 1 standard deviation of the mean",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 27.2 (d) 14.1 (e) 2 (f) e.g. a=29.4, b=25 (a+b=54.4, both >24) (g) new values near the mean so spread reduces",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data; outlier rule 3σ gives 0",
+    "command_word": "calculate; State; Suggest",
+    "question_text": "Each member of a group of 29 people was timed when solving a jigsaw puzzle.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 12; the lower quartile is 21; the median is 27; the upper quartile is 36; the right whisker ends at 55; the 2 outliers are marked with a cross at 60 and 66.]\n\nFor these 29 people Σx = 913.5 and Σx² = 34911.25\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nOmar defines an outlier as a value more than 3 standard deviations above the mean.\n\n(e) State how many outliers Omar would say there are in these data, giving a reason for your answer.\n\n(1)\n\nLucy and Raj also completed the task in a minutes and b minutes respectively, where a > b.\nThe median of the other 29 times is 27 minutes and the next largest time after the median is 28.5 minutes.\nWhen their times are included with the data of the other 29 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 31 times will be lower than your answer to part (d).\n\n(1)",
+    "figures": [],
+    "answer": "(c) 31.5; (d) 14.5; (e) No outliers: the largest value is 66, which is not more than 75.1; (f) e.g. a = 33.5, b = 29.5; (g) both new values are within 1 standard deviation of the mean",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 31.5",
+      "accept": [
+       "Allow exact equivalent"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) √(34911.25/29 − 31.5²) = √211.5862",
+      "accept": [
+       "A correct expression including the square root; allow awrt 211.6 or better; ft their mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) awrt 14.5",
+      "accept": [
+       "Allow use of s = 14.8"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) 31.5 + 3 × 14.5 = 75.1 gives 0 outliers; No outliers: the largest value is 66, which is not more than 75.1",
+      "accept": [
+       "ft their mean and standard deviation, compatible conclusion"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) The new median is the smaller of 28.5 and b, so the median increases only if b > 27; both values must be greater than 27",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) Mean unchanged, so a + b = 2 × 31.5 = 63",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(f) A valid pair, eg a = 33.5, b = 29.5, with some attempt to explain",
+      "accept": [
+       "Both greater than 27 and sum 63; values need not be integers"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(g) Both values are less than 1 standard deviation (14.5) from the mean (31.5), so the standard deviation decreases",
+      "accept": [
+       "'Close to the mean' alone is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 913.5/29 = 31.5",
+     "Standard deviation = √(34911.25/29 − 31.5²) = 14.5460",
+     "Outlier boundary: 31.5 + 3 × 14.5460 = 75.138",
+     "New median is the smaller of 28.5 and b: it increases only if both new values are above 27",
+     "Mean unchanged: a + b = 63",
+     "Choose a = 33.5, b = 29.5: both within 14.5 of the mean 31.5"
+    ],
+    "common_errors": [
+     "Using the median (27) instead of the mean in the outlier boundary",
+     "Forgetting to square the mean or take the square root",
+     "Choosing values with the right sum but one of them below the median",
+     "Saying the new values are 'close to the mean' without comparing with the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U03_S2",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03c",
+     "code_result": "(c) 31.5; (d) 14.5; (e) No outliers: the largest value is 66, which is not more than 75.1; (f) e.g. a = 33.5, b = 29.5; (g) both new values are within 1 standard deviation of the mean",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 31.5 (d) 14.5 (e) 0 (f) a=35, b=28 (g) values close to the mean",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new data; outlier rule 2σ gives 1",
+    "command_word": "calculate; State; Suggest",
+    "question_text": "Each member of a group of 23 people was timed when completing an online quiz.\n\nThe time taken, x minutes, for each member of the group was recorded.\n\nThese times are summarised in the following box and whisker plot.\n\n[Box and whisker plot of Time (x minutes) on an axis from 0 to 80: the left whisker starts at 7; the lower quartile is 12; the median is 15; the upper quartile is 18; the right whisker ends at 24; the 3 outliers are marked with a cross at 28, 30 and 34.]\n\nFor these 23 people Σx = 379.5 and Σx² = 7411.25\n\n(c) calculate the mean time taken to complete the task,\n\n(1)\n\n(d) calculate the standard deviation of the times taken to complete the task.\n\n(2)\n\nInes defines an outlier as a value more than 2 standard deviations above the mean.\n\n(e) State how many outliers Ines would say there are in these data, giving a reason for your answer.\n\n(1)\n\nTom and Zoe also completed the task in a minutes and b minutes respectively, where a > b.\nThe median of the other 23 times is 15 minutes and the next largest time after the median is 16.5 minutes.\nWhen their times are included with the data of the other 23 people\n• the median time increases\n• the mean time does not change\n\n(f) Suggest a possible value for a and a possible value for b, explaining how your values satisfy the above conditions.\n\n(3)\n\n(g) Without carrying out any further calculations, explain why the standard deviation of all 25 times will be lower than your answer to part (d).\n\n(1)",
+    "figures": [],
+    "answer": "(c) 16.5; (d) 7.07; (e) 1 outlier: 34 is more than 30.6, and no other value is; (f) e.g. a = 17, b = 16; (g) both new values are within 1 standard deviation of the mean",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(c) 16.5",
+      "accept": [
+       "Allow exact equivalent"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(d) √(7411.25/23 − 16.5²) = √49.9783",
+      "accept": [
+       "A correct expression including the square root; allow awrt 50.0 or better; ft their mean"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "(d) awrt 7.07",
+      "accept": [
+       "Allow use of s = 7.23"
+      ]
+     },
+     {
+      "mark": "B1ft",
+      "criterion": "(e) 16.5 + 2 × 7.07 = 30.6 gives 1 outlier; 1 outlier: 34 is more than 30.6, and no other value is",
+      "accept": [
+       "ft their mean and standard deviation, compatible conclusion"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) The new median is the smaller of 16.5 and b, so the median increases only if b > 15; both values must be greater than 15",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(f) Mean unchanged, so a + b = 2 × 16.5 = 33",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "(f) A valid pair, eg a = 17, b = 16, with some attempt to explain",
+      "accept": [
+       "Both greater than 15 and sum 33; values need not be integers"
+      ]
+     },
+     {
+      "mark": "B1",
+      "criterion": "(g) Both values are less than 1 standard deviation (7.07) from the mean (16.5), so the standard deviation decreases",
+      "accept": [
+       "'Close to the mean' alone is B0"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Mean = 379.5/23 = 16.5",
+     "Standard deviation = √(7411.25/23 − 16.5²) = 7.0695",
+     "Outlier boundary: 16.5 + 2 × 7.0695 = 30.639",
+     "New median is the smaller of 16.5 and b: it increases only if both new values are above 15",
+     "Mean unchanged: a + b = 33",
+     "Choose a = 17, b = 16: both within 7.1 of the mean 16.5"
+    ],
+    "common_errors": [
+     "Using the median (15) instead of the mean in the outlier boundary",
+     "Forgetting to square the mean or take the square root",
+     "Choosing values with the right sum but one of them below the median",
+     "Saying the new values are 'close to the mean' without comparing with the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q03_U03_S3",
+    "marks": 8,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q03c",
+     "code_result": "(c) 16.5; (d) 7.07; (e) 1 outlier: 34 is more than 30.6, and no other value is; (f) e.g. a = 17, b = 16; (g) both new values are within 1 standard deviation of the mean",
+     "number_profile_match": true,
+     "blind_solve_answer": "(c) 16.5 (d) 7.07 (e) 1 (f) a=17, b=16 (g) new values near mean",
+     "blind_solve_match": false,
+     "blind_mark_score": "7/8",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 2,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (discrete distribution, normalising)",
+  "method_summary": "Sum of probabilities = 1.",
+  "original_answer": "k = 600/137",
+  "number_profile": {
+   "answer": "fraction (given)"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": "Show that",
+    "question_text": "The discrete random variable V has the following probability distribution\n\nV      8   12   20   30   40\nP(V = v)   k/8   k/12   k/20   k/30   k/40\n\nwhere k is a constant.\n\n(a) Show that the value of k is 60/19\n\n(2)",
+    "figures": [],
+    "answer": "k = 60/19",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sum of probabilities = 1 with all terms: k/8 + k/12 + k/20 + k/30 + k/40 = 1, so k × 19/60 = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "k = 60/19",
+      "accept": [
+       "Must show k × 19/60 = 1 or an equivalent step before the given answer"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Sum of probabilities = 1",
+     "k(1/8 + 1/12 + 1/20 + 1/30 + 1/40) = 1",
+     "k × 19/60 = 1, so k = 60/19"
+    ],
+    "common_errors": [
+     "Not showing every term in the sum",
+     "Starting from the answer without verifying it"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U01_S1",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04a",
+     "code_result": "k = 60/19",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=60/19",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Show that",
+    "question_text": "The discrete random variable W has the following probability distribution\n\nW      12   20   24   30   40\nP(W = w)   k/12   k/20   k/24   k/30   k/40\n\nwhere k is a constant.\n\n(a) Show that the value of k is 30/7\n\n(2)",
+    "figures": [],
+    "answer": "k = 30/7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sum of probabilities = 1 with all terms: k/12 + k/20 + k/24 + k/30 + k/40 = 1, so k × 7/30 = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "k = 30/7",
+      "accept": [
+       "Must show k × 7/30 = 1 or an equivalent step before the given answer"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Sum of probabilities = 1",
+     "k(1/12 + 1/20 + 1/24 + 1/30 + 1/40) = 1",
+     "k × 7/30 = 1, so k = 30/7"
+    ],
+    "common_errors": [
+     "Not showing every term in the sum",
+     "Starting from the answer without verifying it"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U01_S2",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04a",
+     "code_result": "k = 30/7",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=30/7",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Show that",
+    "question_text": "The discrete random variable N has the following probability distribution\n\nN      12   16   24   32   40\nP(N = n)   k/12   k/16   k/24   k/32   k/40\n\nwhere k is a constant.\n\n(a) Show that the value of k is 160/39\n\n(2)",
+    "figures": [],
+    "answer": "k = 160/39",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Sum of probabilities = 1 with all terms: k/12 + k/16 + k/24 + k/32 + k/40 = 1, so k × 39/160 = 1",
+      "accept": []
+     },
+     {
+      "mark": "A1cso*",
+      "criterion": "k = 160/39",
+      "accept": [
+       "Must show k × 39/160 = 1 or an equivalent step before the given answer"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Sum of probabilities = 1",
+     "k(1/12 + 1/16 + 1/24 + 1/32 + 1/40) = 1",
+     "k × 39/160 = 1, so k = 160/39"
+    ],
+    "common_errors": [
+     "Not showing every term in the sum",
+     "Starting from the answer without verifying it"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U01_S3",
+    "marks": 2,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04a",
+     "code_result": "k = 160/39",
+     "number_profile_match": true,
+     "blind_solve_answer": "k=160/39",
+     "blind_solve_match": true,
+     "blind_mark_score": "2/2",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 3,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1",
+   "EDX_MATH_STATS_PROB_3.1"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (sum of two independent discrete variables)",
+  "method_summary": "List the ordered pairs with the given sum; multiply and add.",
+  "original_answer": "0.0376",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": "Find",
+    "question_text": "The discrete random variable V has the following probability distribution\n\nV      8   12   20   30   40\nP(V = v)   k/8   k/12   k/20   k/30   k/40\n\nwhere k = 60/19\n\nThe random variables V₁ and V₂ are independent and each have the same distribution as V.\n\n(b) Find P(V₁ + V₂ = 60)\nGive your answer to 3 significant figures.\n\n(3)",
+    "figures": [],
+    "answer": "0.0360 (exact value 13/361)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects at least 2 of the cases: V₁ = 20, V₂ = 40; V₁ = 40, V₂ = 20; V₁ = 30, V₂ = 30",
+      "accept": [
+       "Labels not required"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct expressions for two different probabilities: (k/20)(k/40) × 2 + (k/30)²",
+      "accept": [
+       "May use k or its value"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.0360",
+      "accept": [
+       "Exact value 13/361"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Cases: (20, 40), (40, 20), (30, 30)",
+     "P = 2 × (3/19) × (3/38) + (2/19)²",
+     "= 0.03601"
+    ],
+    "common_errors": [
+     "Forgetting that (20, 40) and (40, 20) are different cases (factor 2)",
+     "Omitting the case where both equal 30",
+     "Adding probabilities of the single values"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U02_S1",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04b",
+     "code_result": "0.0360 (exact value 13/361)",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0360",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Find",
+    "question_text": "The discrete random variable W has the following probability distribution\n\nW      12   20   24   30   40\nP(W = w)   k/12   k/20   k/24   k/30   k/40\n\nwhere k = 30/7\n\nThe random variables W₁ and W₂ are independent and each have the same distribution as W.\n\n(b) Find P(W₁ + W₂ = 60)\nGive your answer to 3 significant figures.\n\n(3)",
+    "figures": [],
+    "answer": "0.0663 (exact value 13/196)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects at least 2 of the cases: W₁ = 20, W₂ = 40; W₁ = 40, W₂ = 20; W₁ = 30, W₂ = 30",
+      "accept": [
+       "Labels not required"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct expressions for two different probabilities: (k/20)(k/40) × 2 + (k/30)²",
+      "accept": [
+       "May use k or its value"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.0663",
+      "accept": [
+       "Exact value 13/196"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Cases: (20, 40), (40, 20), (30, 30)",
+     "P = 2 × (3/14) × (3/28) + (1/7)²",
+     "= 0.06633"
+    ],
+    "common_errors": [
+     "Forgetting that (20, 40) and (40, 20) are different cases (factor 2)",
+     "Omitting the case where both equal 30",
+     "Adding probabilities of the single values"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U02_S2",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04b",
+     "code_result": "0.0663 (exact value 13/196)",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0663",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Find",
+    "question_text": "The discrete random variable N has the following probability distribution\n\nN      12   16   24   32   40\nP(N = n)   k/12   k/16   k/24   k/32   k/40\n\nwhere k = 160/39\n\nThe random variables N₁ and N₂ are independent and each have the same distribution as N.\n\n(b) Find P(N₁ + N₂ = 48)\nGive your answer to 3 significant figures.\n\n(3)",
+    "figures": [],
+    "answer": "0.0950 (exact value 100/1053)",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Selects at least 2 of the cases: N₁ = 16, N₂ = 32; N₁ = 32, N₂ = 16; N₁ = 24, N₂ = 24",
+      "accept": [
+       "Labels not required"
+      ]
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct expressions for two different probabilities: (k/16)(k/32) × 2 + (k/24)²",
+      "accept": [
+       "May use k or its value"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.0950",
+      "accept": [
+       "Exact value 100/1053"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Cases: (16, 32), (32, 16), (24, 24)",
+     "P = 2 × (10/39) × (5/39) + (20/117)²",
+     "= 0.09497"
+    ],
+    "common_errors": [
+     "Forgetting that (16, 32) and (32, 16) are different cases (factor 2)",
+     "Omitting the case where both equal 24",
+     "Adding probabilities of the single values"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U02_S3",
+    "marks": 3,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04b",
+     "code_result": "0.0950 (exact value 100/1053)",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0950",
+     "blind_solve_match": true,
+     "blind_mark_score": "3/3",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.1",
+   "EDX_MATH_PURE_SEQ_4.4"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (arithmetic sequence with discrete model)",
+  "method_summary": "2a + 3d = 180; a > threshold cases; add probabilities.",
+  "original_answer": "90/137",
+  "number_profile": {
+   "answer": "exact fraction"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new values",
+    "command_word": "Find",
+    "question_text": "The discrete random variable V has the following probability distribution\n\nV      8   12   20   30   40\nP(V = v)   k/8   k/12   k/20   k/30   k/40\n\nwhere k = 60/19\n\nA single observation of V is made.\n\nThe value obtained, v, is the common difference of an arithmetic sequence.\n\nThe first 4 terms of this arithmetic sequence are the angles, measured in degrees, of quadrilateral R\n\n(c) Find the exact probability that the smallest angle of R is more than 65°\n\n(5)",
+    "figures": [],
+    "answer": "25/38",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Angles are a, a + v, a + 2v, a + 3v",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Angles of a quadrilateral sum to 360°",
+      "accept": [
+       "Allow for a trial value of the common difference"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "2a + 3v = 180 (o.e.), so a = 90 − 1.5v",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Examines the cases for smallest angle a > 65: v = 8 gives a = 78, v = 12 gives a = 72, v = 20 gives a = 60, v = 30 gives a = 45, v = 40 gives a = 30",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(V = 8 or 12) = 15/38 + 5/19 = 25/38",
+      "accept": [
+       "Exact fraction or equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "4a + 6v = 360, so a = 90 − 1.5v",
+     "Smallest angle is a (the common difference is positive)",
+     "a > 65 for v = 8, 12 only (a = 78, 72; v = 20 gives 60)",
+     "Probability = 25/38"
+    ],
+    "common_errors": [
+     "Using the largest angle or the middle angles",
+     "Including a case where a is not above 65",
+     "Giving a decimal instead of the exact probability"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04c",
+     "code_result": "25/38",
+     "number_profile_match": true,
+     "blind_solve_answer": "25/38",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Find",
+    "question_text": "The discrete random variable W has the following probability distribution\n\nW      12   20   24   30   40\nP(W = w)   k/12   k/20   k/24   k/30   k/40\n\nwhere k = 30/7\n\nA single observation of W is made.\n\nThe value obtained, w, is the common difference of an arithmetic sequence.\n\nThe first 4 terms of this arithmetic sequence are the angles, measured in degrees, of quadrilateral S\n\n(c) Find the exact probability that the smallest angle of S is more than 55°\n\n(5)",
+    "figures": [],
+    "answer": "4/7",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Angles are a, a + w, a + 2w, a + 3w",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Angles of a quadrilateral sum to 360°",
+      "accept": [
+       "Allow for a trial value of the common difference"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "2a + 3w = 180 (o.e.), so a = 90 − 1.5w",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Examines the cases for smallest angle a > 55: w = 12 gives a = 72, w = 20 gives a = 60, w = 24 gives a = 54, w = 30 gives a = 45, w = 40 gives a = 30",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(W = 12 or 20) = 5/14 + 3/14 = 4/7",
+      "accept": [
+       "Exact fraction or equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "4a + 6w = 360, so a = 90 − 1.5w",
+     "Smallest angle is a (the common difference is positive)",
+     "a > 55 for w = 12, 20 only (a = 72, 60; w = 24 gives 54)",
+     "Probability = 4/7"
+    ],
+    "common_errors": [
+     "Using the largest angle or the middle angles",
+     "Including a case where a is not above 55",
+     "Giving a decimal instead of the exact probability"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04c",
+     "code_result": "4/7",
+     "number_profile_match": true,
+     "blind_solve_answer": "4/7",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new values",
+    "command_word": "Find",
+    "question_text": "The discrete random variable N has the following probability distribution\n\nN      12   16   24   32   40\nP(N = n)   k/12   k/16   k/24   k/32   k/40\n\nwhere k = 160/39\n\nA single observation of N is made.\n\nThe value obtained, n, is the common difference of an arithmetic sequence.\n\nThe first 4 terms of this arithmetic sequence are the angles, measured in degrees, of quadrilateral T\n\n(c) Find the exact probability that the smallest angle of T is more than 60°\n\n(5)",
+    "figures": [],
+    "answer": "70/117",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Angles are a, a + n, a + 2n, a + 3n",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Angles of a quadrilateral sum to 360°",
+      "accept": [
+       "Allow for a trial value of the common difference"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "2a + 3n = 180 (o.e.), so a = 90 − 1.5n",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Examines the cases for smallest angle a > 60: n = 12 gives a = 72, n = 16 gives a = 66, n = 24 gives a = 54, n = 32 gives a = 42, n = 40 gives a = 30",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(N = 12 or 16) = 40/117 + 10/39 = 70/117",
+      "accept": [
+       "Exact fraction or equivalent"
+      ]
+     }
+    ],
+    "method_steps": [
+     "4a + 6n = 360, so a = 90 − 1.5n",
+     "Smallest angle is a (the common difference is positive)",
+     "a > 60 for n = 12, 16 only (a = 72, 66; n = 24 gives 54)",
+     "Probability = 70/117"
+    ],
+    "common_errors": [
+     "Using the largest angle or the middle angles",
+     "Including a case where a is not above 60",
+     "Giving a decimal instead of the exact probability"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q04_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q04c",
+     "code_result": "70/117",
+     "number_profile_match": true,
+     "blind_solve_answer": "70/117",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U01",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 1,
+  "difficulty": "easy",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (normal)",
+  "method_summary": "Upper-tail normal probability.",
+  "original_answer": "0.106",
+  "number_profile": {
+   "answer": "3 s.f."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A physiotherapy clinic claims that the time a physiotherapist spends with a patient can be modelled by a normal distribution with a mean of 12 minutes and a standard deviation of 5 minutes.\n\n(a) Using this model, find the probability that the time spent with a randomly selected patient is more than 20 minutes.\n\n(1)",
+    "figures": [],
+    "answer": "0.0548",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0548",
+      "accept": [
+       "Allow as a percentage"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ N(12, 5²)",
+     "P(X > 20) = 0.05480"
+    ],
+    "common_errors": [
+     "Using the lower tail",
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U01_S1",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05a",
+     "code_result": "0.0548",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0548",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A pharmacy claims that the time a pharmacist spends with a customer can be modelled by a normal distribution with a mean of 8 minutes and a standard deviation of 3 minutes.\n\n(a) Using this model, find the probability that the time spent with a randomly selected customer is more than 12 minutes.\n\n(1)",
+    "figures": [],
+    "answer": "0.0912",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0912",
+      "accept": [
+       "Allow as a percentage"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ N(8, 3²)",
+     "P(X > 12) = 0.09121"
+    ],
+    "common_errors": [
+     "Using the lower tail",
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U01_S2",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05a",
+     "code_result": "0.0912",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0912",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "A veterinary practice claims that the time a vet spends with a pet owner can be modelled by a normal distribution with a mean of 15 minutes and a standard deviation of 6 minutes.\n\n(a) Using this model, find the probability that the time spent with a randomly selected pet owner is more than 25 minutes.\n\n(1)",
+    "figures": [],
+    "answer": "0.0478",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "awrt 0.0478",
+      "accept": [
+       "Allow as a percentage"
+      ]
+     }
+    ],
+    "method_steps": [
+     "X ~ N(15, 6²)",
+     "P(X > 25) = 0.04779"
+    ],
+    "common_errors": [
+     "Using the lower tail",
+     "Using the variance as the standard deviation"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U01_S3",
+    "marks": 1,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05a",
+     "code_result": "0.0478",
+     "number_profile_match": true,
+     "blind_solve_answer": "0.0478",
+     "blind_solve_match": true,
+     "blind_mark_score": "1/1",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U02",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 4,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_HYP_5.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "hypothesis testing (normal mean, one-tailed)",
+  "method_summary": "X̄ ~ N(μ, σ²/n); compare tail with 0.05.",
+  "original_answer": "0.0468, evidence of complaint",
+  "number_profile": {
+   "answer": "probability and conclusion"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context; significant",
+    "command_word": "Test",
+    "question_text": "A physiotherapy clinic claims that the time a physiotherapist spends with a patient can be modelled by a normal distribution with a mean of 12 minutes and a standard deviation of 5 minutes.\n\nSome patients complain that the mean time a physiotherapist spends with a patient is more than 12 minutes.\n\nA random sample of 25 patients is taken and the mean time a physiotherapist spends with a patient is found to be 13.9 minutes.\n\n(b) Stating your hypotheses clearly and using a 5% significance level, test whether or not there is evidence to support the patients' complaint.\n\n(4)",
+    "figures": [],
+    "answer": "H₀: μ = 12, H₁: μ > 12; X̄ ~ N(12, 5²/25); P(X̄ > 13.9) = 0.0287; 0.0287 < 0.05, so there is evidence to support the complaint that the mean time a physiotherapist spends with a patient is more than 12 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 12  H₁: μ > 12",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(12, 5²/25)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ > 13.9) = awrt 0.029",
+      "accept": [
+       "Or z = awrt 1.90 compared with 1.645 (critical value) or critical region X̄ > 13.64"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0287 < 0.05, so there is evidence to support the complaint that the mean time a physiotherapist spends with a patient is more than 12 minutes",
+      "accept": [
+       "Must mention the complaint or the time being more than 12 minutes"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Standard error = 5/√25 = 1.0000",
+     "z = 1.9000",
+     "P(X̄ > 13.9) = 0.02872; compare with 0.05",
+     "0.0287 < 0.05, so there is evidence to support the complaint that the mean time a physiotherapist spends with a patient is more than 12 minutes"
+    ],
+    "common_errors": [
+     "Two-tailed hypotheses",
+     "Using X̄ ~ N(μ, σ²) without dividing the variance by n",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U02_S1",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05b",
+     "code_result": "H₀: μ = 12, H₁: μ > 12; X̄ ~ N(12, 5²/25); P(X̄ > 13.9) = 0.0287; 0.0287 < 0.05, so there is evidence to support the complaint that the mean time a physiotherapist spends with a patient is more than 12 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "Reject H0; evidence mean time is more than 12 min",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; not significant (flipped)",
+    "command_word": "Test",
+    "question_text": "A pharmacy claims that the time a pharmacist spends with a customer can be modelled by a normal distribution with a mean of 8 minutes and a standard deviation of 3 minutes.\n\nSome customers complain that the mean time a pharmacist spends with a customer is more than 8 minutes.\n\nA random sample of 16 customers is taken and the mean time a pharmacist spends with a customer is found to be 8.9 minutes.\n\n(b) Stating your hypotheses clearly and using a 5% significance level, test whether or not there is evidence to support the customers' complaint.\n\n(4)",
+    "figures": [],
+    "answer": "H₀: μ = 8, H₁: μ > 8; X̄ ~ N(8, 3²/16); P(X̄ > 8.9) = 0.1151; 0.1151 > 0.05, so there is insufficient evidence to support the complaint that the mean time is more than 8 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 8  H₁: μ > 8",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(8, 3²/16)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ > 8.9) = awrt 0.115",
+      "accept": [
+       "Or z = awrt 1.20 compared with 1.645 (critical value) or critical region X̄ > 9.23"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.1151 > 0.05, so there is insufficient evidence to support the complaint that the mean time is more than 8 minutes",
+      "accept": [
+       "Must mention the complaint or the time being more than 8 minutes"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Standard error = 3/√16 = 0.7500",
+     "z = 1.2000",
+     "P(X̄ > 8.9) = 0.11507; compare with 0.05",
+     "0.1151 > 0.05, so there is insufficient evidence to support the complaint that the mean time is more than 8 minutes"
+    ],
+    "common_errors": [
+     "Two-tailed hypotheses",
+     "Using X̄ ~ N(μ, σ²) without dividing the variance by n",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U02_S2",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05b",
+     "code_result": "H₀: μ = 8, H₁: μ > 8; X̄ ~ N(8, 3²/16); P(X̄ > 8.9) = 0.1151; 0.1151 > 0.05, so there is insufficient evidence to support the complaint that the mean time is more than 8 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "Do not reject H0; insufficient evidence mean >8 min",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context; significant",
+    "command_word": "Test",
+    "question_text": "A veterinary practice claims that the time a vet spends with a pet owner can be modelled by a normal distribution with a mean of 15 minutes and a standard deviation of 6 minutes.\n\nSome pet owners complain that the mean time a vet spends with a pet owner is more than 15 minutes.\n\nA random sample of 30 pet owners is taken and the mean time a vet spends with a pet owner is found to be 17.2 minutes.\n\n(b) Stating your hypotheses clearly and using a 5% significance level, test whether or not there is evidence to support the pet owners' complaint.\n\n(4)",
+    "figures": [],
+    "answer": "H₀: μ = 15, H₁: μ > 15; X̄ ~ N(15, 6²/30); P(X̄ > 17.2) = 0.0223; 0.0223 < 0.05, so there is evidence to support the complaint that the mean time a vet spends with a pet owner is more than 15 minutes",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "H₀: μ = 15  H₁: μ > 15",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "X̄ ~ N(15, 6²/30)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "P(X̄ > 17.2) = awrt 0.022",
+      "accept": [
+       "Or z = awrt 2.01 compared with 1.645 (critical value) or critical region X̄ > 16.80"
+      ]
+     },
+     {
+      "mark": "A1",
+      "criterion": "Conclusion in context: 0.0223 < 0.05, so there is evidence to support the complaint that the mean time a vet spends with a pet owner is more than 15 minutes",
+      "accept": [
+       "Must mention the complaint or the time being more than 15 minutes"
+      ]
+     }
+    ],
+    "method_steps": [
+     "Standard error = 6/√30 = 1.0954",
+     "z = 2.0083",
+     "P(X̄ > 17.2) = 0.02230; compare with 0.05",
+     "0.0223 < 0.05, so there is evidence to support the complaint that the mean time a vet spends with a pet owner is more than 15 minutes"
+    ],
+    "common_errors": [
+     "Two-tailed hypotheses",
+     "Using X̄ ~ N(μ, σ²) without dividing the variance by n",
+     "Conclusion not in context"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U02_S3",
+    "marks": 4,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05b",
+     "code_result": "H₀: μ = 15, H₁: μ > 15; X̄ ~ N(15, 6²/30); P(X̄ > 17.2) = 0.0223; 0.0223 < 0.05, so there is evidence to support the complaint that the mean time a vet spends with a pet owner is more than 15 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "Reject H0; evidence mean time is more than 15 min",
+     "blind_solve_match": true,
+     "blind_mark_score": "4/4",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U03",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "medium",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_PROB_3.2",
+   "EDX_MATH_STATS_PROB_3.3"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (conditional normal, model critique)",
+  "method_summary": "P(0 < T < c)/P(T > 0); negative times.",
+  "original_answer": "0.196; 0.129; negative times",
+  "number_profile": {
+   "answer": "3 s.f. and comment"
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find; explain",
+    "question_text": "The physiotherapy clinic also claims that the time a sports therapist spends with a patient during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(6, 4.5²)\n\n(c) Using this model,\n\n(i) find the probability that a routine appointment with the sports therapist takes less than 2 minutes\n\n(1)\n\n(ii) find P(T < 2 | T > 0)\n\n(3)\n\n(iii) hence explain why this normal distribution may not be a good model for T.\n\n(1)",
+    "figures": [],
+    "answer": "(i) 0.187; (ii) 0.105; (iii) The model gives a non-negligible probability (0.0912) that T < 0, which is impossible",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 0.187",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(ii) Correct probability ratio, P(0 < T < 2)/P(T > 0)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both probabilities correct: 0.0958/0.9088 (or truncated to 2 d.p.)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.105",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(iii) The model gives a significant probability (P(T < 0) = awrt 0.0912) of negative times, which is impossible",
+      "accept": [
+       "Or the difference between P(T < 2 | T > 0) and P(T < 2) is too big"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(T < 2) = 0.18703",
+     "P(0 < T < 2) = 0.09582; P(T > 0) = 0.90879",
+     "Ratio = 0.10544",
+     "P(T < 0) = 0.0912, which is not negligible"
+    ],
+    "common_errors": [
+     "Forgetting to divide by P(T > 0)",
+     "Giving P(T < 2) for part (ii)",
+     "Not mentioning that times cannot be negative"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U03_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
+     "code_result": "(i) 0.187; (ii) 0.105; (iii) The model gives a non-negligible probability (0.0912) that T < 0, which is impossible",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.187 (ii) 0.105 (iii) model gives about 9% probability of negative times, impossible",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find; explain",
+    "question_text": "The pharmacy also claims that the time a pharmacy technician spends with a customer during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(4, 2.8²)\n\n(c) Using this model,\n\n(i) find the probability that a routine appointment with the pharmacy technician takes less than 1.5 minutes\n\n(1)\n\n(ii) find P(T < 1.5 | T > 0)\n\n(3)\n\n(iii) hence explain why this normal distribution may not be a good model for T.\n\n(1)",
+    "figures": [],
+    "answer": "(i) 0.186; (ii) 0.118; (iii) The model gives a non-negligible probability (0.0766) that T < 0, which is impossible",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 0.186",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(ii) Correct probability ratio, P(0 < T < 1.5)/P(T > 0)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both probabilities correct: 0.1094/0.9234 (or truncated to 2 d.p.)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.118",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(iii) The model gives a significant probability (P(T < 0) = awrt 0.0766) of negative times, which is impossible",
+      "accept": [
+       "Or the difference between P(T < 1.5 | T > 0) and P(T < 1.5) is too big"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(T < 1.5) = 0.18597",
+     "P(0 < T < 1.5) = 0.10940; P(T > 0) = 0.92344",
+     "Ratio = 0.11847",
+     "P(T < 0) = 0.0766, which is not negligible"
+    ],
+    "common_errors": [
+     "Forgetting to divide by P(T > 0)",
+     "Giving P(T < 1.5) for part (ii)",
+     "Not mentioning that times cannot be negative"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U03_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
+     "code_result": "(i) 0.186; (ii) 0.118; (iii) The model gives a non-negligible probability (0.0766) that T < 0, which is impossible",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.186 (ii) 0.118 (iii) model allows negative times with non-negligible probability",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find; explain",
+    "question_text": "The veterinary practice also claims that the time a vet nurse spends with a pet owner during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(9, 6²)\n\n(c) Using this model,\n\n(i) find the probability that a routine appointment with the vet nurse takes less than 3 minutes\n\n(1)\n\n(ii) find P(T < 3 | T > 0)\n\n(3)\n\n(iii) hence explain why this normal distribution may not be a good model for T.\n\n(1)",
+    "figures": [],
+    "answer": "(i) 0.159; (ii) 0.0984; (iii) The model gives a non-negligible probability (0.0668) that T < 0, which is impossible",
+    "mark_scheme": [
+     {
+      "mark": "B1",
+      "criterion": "(i) awrt 0.159",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "(ii) Correct probability ratio, P(0 < T < 3)/P(T > 0)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "Both probabilities correct: 0.0918/0.9332 (or truncated to 2 d.p.)",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 0.0984",
+      "accept": []
+     },
+     {
+      "mark": "B1",
+      "criterion": "(iii) The model gives a significant probability (P(T < 0) = awrt 0.0668) of negative times, which is impossible",
+      "accept": [
+       "Or the difference between P(T < 3 | T > 0) and P(T < 3) is too big"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(T < 3) = 0.15866",
+     "P(0 < T < 3) = 0.09185; P(T > 0) = 0.93319",
+     "Ratio = 0.09842",
+     "P(T < 0) = 0.0668, which is not negligible"
+    ],
+    "common_errors": [
+     "Forgetting to divide by P(T > 0)",
+     "Giving P(T < 3) for part (ii)",
+     "Not mentioning that times cannot be negative"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U03_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05c",
+     "code_result": "(i) 0.159; (ii) 0.0984; (iii) The model gives a non-negligible probability (0.0668) that T < 0, which is impossible",
+     "number_profile_match": true,
+     "blind_solve_answer": "(i) 0.159 (ii) 0.0984 (iii) model allows negative times",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ },
+ {
+  "original_question_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U04",
+  "subject_id": "EDX_ALEVEL_MATH_9MA0",
+  "board": "Edexcel",
+  "level": "A-Level",
+  "tier": null,
+  "calculator": null,
+  "paper_code": null,
+  "marks": 5,
+  "difficulty": "hard",
+  "primary_spec_points": [
+   "EDX_MATH_STATS_DIST_4.2",
+   "EDX_MATH_STATS_PROB_3.2"
+  ],
+  "crossover_spec_points": [],
+  "question_type": "probability (median of truncated normal)",
+  "method_summary": "P(T > t) = 0.5 P(T > c); inverse normal.",
+  "original_answer": "5.9",
+  "number_profile": {
+   "answer": "1 d.p."
+  },
+  "status": "ok",
+  "shadows": [
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The physiotherapy clinic also claims that the time a sports therapist spends with a patient during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(6, 4.5²)\n\nThe sports therapist believes that she cannot complete a routine appointment in less than 2 minutes.\n\nShe suggests that a refined model only including values of T > 2 should be used.\n\n(d) Find the median time for a routine appointment using this new model, giving your answer correct to one decimal place.\n\n(5)",
+    "figures": [],
+    "answer": "7.1 minutes",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Conditional probability statement P(T > t | T > 2) = 0.5 (or P(T < t | T > 2) = 0.5, or 0.5 × P(T > 2))",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct ratio, eg P(T > t)/P(T > 2) = 0.5",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "P(T > t) = 0.5 × 0.8130 = 0.4065 (ft their P(T < 2) from the model), or P(T < t) = 0.5935",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises with the model and finds z = awrt 0.2366: (t − 6)/4.5 = 0.2366",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 7.1",
+      "accept": [
+       "7.065 or 7.065 depending on rounding of z"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(T > 2) = 1 − 0.1870 = 0.8130",
+     "Median t: P(T > t) = 0.5 × 0.8130 = 0.4065",
+     "z = 0.2366",
+     "t = 6 + 4.5 × 0.2366 = 7.065, so 7.1"
+    ],
+    "common_errors": [
+     "Using the median of the original distribution",
+     "Solving P(T > t) = 0.5 without conditioning on T > 2",
+     "Using 0.5 × P(T < 2) instead of 0.5 × P(T > 2)"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U04_S1",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
+     "code_result": "7.1 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "m = 7.1 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The pharmacy also claims that the time a pharmacy technician spends with a customer during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(4, 2.8²)\n\nThe pharmacy technician believes that she cannot complete a routine appointment in less than 1.5 minutes.\n\nShe suggests that a refined model only including values of T > 1.5 should be used.\n\n(d) Find the median time for a routine appointment using this new model, giving your answer correct to one decimal place.\n\n(5)",
+    "figures": [],
+    "answer": "4.7 minutes",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Conditional probability statement P(T > t | T > 1.5) = 0.5 (or P(T < t | T > 1.5) = 0.5, or 0.5 × P(T > 1.5))",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct ratio, eg P(T > t)/P(T > 1.5) = 0.5",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "P(T > t) = 0.5 × 0.8140 = 0.4070 (ft their P(T < 1.5) from the model), or P(T < t) = 0.5930",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises with the model and finds z = awrt 0.2352: (t − 4)/2.8 = 0.2352",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 4.7",
+      "accept": [
+       "4.659 or 4.659 depending on rounding of z"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(T > 1.5) = 1 − 0.1860 = 0.8140",
+     "Median t: P(T > t) = 0.5 × 0.8140 = 0.4070",
+     "z = 0.2352",
+     "t = 4 + 2.8 × 0.2352 = 4.659, so 4.7"
+    ],
+    "common_errors": [
+     "Using the median of the original distribution",
+     "Solving P(T > t) = 0.5 without conditioning on T > 1.5",
+     "Using 0.5 × P(T < 1.5) instead of 0.5 × P(T > 1.5)"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U04_S2",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
+     "code_result": "4.7 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "m = 4.7 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   },
+   {
+    "variation": "new context and values",
+    "command_word": "Find",
+    "question_text": "The veterinary practice also claims that the time a vet nurse spends with a pet owner during a routine appointment, T minutes, can be modelled by the normal distribution where T ~ N(9, 6²)\n\nThe vet nurse believes that she cannot complete a routine appointment in less than 3 minutes.\n\nShe suggests that a refined model only including values of T > 3 should be used.\n\n(d) Find the median time for a routine appointment using this new model, giving your answer correct to one decimal place.\n\n(5)",
+    "figures": [],
+    "answer": "10.2 minutes",
+    "mark_scheme": [
+     {
+      "mark": "M1",
+      "criterion": "Conditional probability statement P(T > t | T > 3) = 0.5 (or P(T < t | T > 3) = 0.5, or 0.5 × P(T > 3))",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Correct ratio, eg P(T > t)/P(T > 3) = 0.5",
+      "accept": []
+     },
+     {
+      "mark": "A1ft",
+      "criterion": "P(T > t) = 0.5 × 0.8413 = 0.4207 (ft their P(T < 3) from the model), or P(T < t) = 0.5793",
+      "accept": []
+     },
+     {
+      "mark": "M1",
+      "criterion": "Standardises with the model and finds z = awrt 0.2002: (t − 9)/6 = 0.2002",
+      "accept": []
+     },
+     {
+      "mark": "A1",
+      "criterion": "awrt 10.2",
+      "accept": [
+       "10.201 or 10.201 depending on rounding of z"
+      ]
+     }
+    ],
+    "method_steps": [
+     "P(T > 3) = 1 − 0.1587 = 0.8413",
+     "Median t: P(T > t) = 0.5 × 0.8413 = 0.4207",
+     "z = 0.2002",
+     "t = 9 + 6 × 0.2002 = 10.201, so 10.2"
+    ],
+    "common_errors": [
+     "Using the median of the original distribution",
+     "Solving P(T > t) = 0.5 without conditioning on T > 3",
+     "Using 0.5 × P(T < 3) instead of 0.5 × P(T > 3)"
+    ],
+    "shadow_id": "EDX_9MA0_2020_OCTOBER_31_Q05_U04_S3",
+    "marks": 5,
+    "verification": {
+     "code_file": "gen/edx_9ma0_2020_october_31.py::q05d",
+     "code_result": "10.2 minutes",
+     "number_profile_match": true,
+     "blind_solve_answer": "m = 10.2 minutes",
+     "blind_solve_match": true,
+     "blind_mark_score": "5/5",
+     "facts_checked": [],
+     "notes": ""
+    }
+   }
+  ]
+ }
+]

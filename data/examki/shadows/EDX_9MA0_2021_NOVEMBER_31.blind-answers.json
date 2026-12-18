@@ -1,0 +1,236 @@
+[
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U02_S1",
+  "working": "X~B(40,0.06). Calculator.",
+  "final_answer": "(i) P(X=3)=0.2162 (ii) P(X>=6)=1-P(X<=5)=0.0309",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U02_S2",
+  "working": "X~B(45,0.07).",
+  "final_answer": "(i) 0.1825 (ii) 0.0357",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U02_S3",
+  "working": "X~B(32,0.09).",
+  "final_answer": "(i) 0.1682 (ii) 0.0215",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U03_S1",
+  "working": "(c) 0.06x0.35=0.021. (d) Y~B(60,0.021), P(Y<=2)",
+  "final_answer": "(c) 0.021 (d) 0.868",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U03_S2",
+  "working": "(c) 0.07x0.4=0.028. (d) Y~B(90,0.028), P(Y<=3)",
+  "final_answer": "(c) 0.028 (d) 0.755",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q01_U03_S3",
+  "working": "(c) 0.09x0.3=0.027. (d) Y~B(80,0.027), P(Y<=3)",
+  "final_answer": "(c) 0.027 (d) 0.829",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U01_S1",
+  "working": "Points trend upward.",
+  "final_answer": "Positive (moderate/strong) correlation",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U01_S2",
+  "working": "Weak upward trend, r about 0.30.",
+  "final_answer": "Weak positive correlation (little correlation)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U01_S3",
+  "working": "Weak slight downward trend, r about -0.14.",
+  "final_answer": "Weak negative correlation / almost none",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U02_S1",
+  "working": "Scatter shows positive correlation, not negative.",
+  "final_answer": "Suggestion is incorrect: the diagram shows positive correlation, so more hours tends to give higher scores",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U02_S2",
+  "working": "Diagram shows weak positive/no clear negative trend.",
+  "final_answer": "Not supported: points do not show a clear downward trend (if anything weakly positive)",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U02_S3",
+  "working": "Diagram shows only very weak negative trend, points widely scattered.",
+  "final_answer": "Weakly supported at best: very little correlation visible, so cannot say longer names score fewer marks",
+  "ambiguities": "Judgement-based; r=-0.14 is so weak that either 'slight support' or 'not supported' is arguable."
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U03_S1",
+  "working": "r=0.6105. H0: rho=0, H1: rho>0. n=15, 5% one-tail CV=0.4409. 0.6105>0.4409 reject H0.",
+  "final_answer": "r=0.611; significant evidence of positive correlation between hours and score",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U03_S2",
+  "working": "r=0.3045. H0: rho=0, H1: rho>0. n=18, CV=0.4000. 0.3045<0.4 do not reject H0.",
+  "final_answer": "r=0.305; insufficient evidence of positive correlation",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q02_U03_S3",
+  "working": "r=-0.1409. H0: rho=0, H1: rho<0. n=16, CV=-0.4259. -0.141>-0.4259 do not reject.",
+  "final_answer": "r=-0.141; insufficient evidence of negative correlation",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U02_S1",
+  "working": "mean y=415/31=13.387; x mean=1013.387. var=7080/31-13.387^2=49.17; sd=sqrt.",
+  "final_answer": "(b) 1013.39 (c) 7.01",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U02_S2",
+  "working": "mean y=196/30=6.533; x mean 1011.53. var=2950/30-6.533^2=55.65.",
+  "final_answer": "(b) 1011.53 (c) 7.46",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U02_S3",
+  "working": "mean y=600/31=19.355; x mean 1009.35. var=13600/31-19.355^2=64.1.",
+  "final_answer": "(b) 1009.35 (c) 8.01",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S1",
+  "working": "1002 etc well below mean 1013 so low pressure, winds anticlockwise. Taking wind direction as direction it blows towards: south station C: E, north station A: W, middle B: SW (anticlockwise: south of centre blows east, north of centre blows west).",
+  "final_answer": "C: E, A: W, B: SW; pressure below mean so low, anticlockwise",
+  "ambiguities": "Geometry not fully consistent with the pressures (A lowest, B and C equal); also 'wind direction' convention (from vs towards) not stated. Answer is a best guess."
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S2",
+  "working": "1021-1022 above mean 1012 so high pressure, clockwise. South station R: W, north station P: E, middle Q: NE.",
+  "final_answer": "R: W, Q: NE, P: E; high pressure, clockwise",
+  "ambiguities": "Geometry/direction convention unclear; best guess by analogy."
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q03_U03_S3",
+  "working": "994,995 below mean 1009 so low, anticlockwise. South Z: E, north X: W, middle Y: SW.",
+  "final_answer": "Z: E, Y: SW, X: W; low pressure, anticlockwise",
+  "ambiguities": "Same ambiguity; Y has highest pressure yet is middle, so geometry doesn't decide it uniquely."
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01_S1",
+  "working": "0.07+0.1+0.3",
+  "final_answer": "0.47",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01_S2",
+  "working": "0.09+0.08+0.28",
+  "final_answer": "0.45",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U01_S3",
+  "working": "0.06+0.11+0.34",
+  "final_answer": "0.51",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U02_S1",
+  "working": "p=0. P(M)=0.07+0.06+q=0.26 so q=0.13. F: 0.16+r; r/(0.16+r)=3/7, r=0.12. Total of others 0.78, t=0.22. (T n F')=0.3+0.13=0.43; P(M)=0.26; product 0.1118; P(Tn F' n M)=0.13 not equal.",
+  "final_answer": "p=0, q=0.13, r=0.12, t=0.22; not independent",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U02_S2",
+  "working": "p=0. 0.09+0.04+q=0.27, q=0.14. R: 0.12+r; r/(0.12+r)=3/5 r=0.18. Sum 0.81 t=0.19. (D n R')=0.42, P(C)=0.27, product 0.1134 vs 0.14.",
+  "final_answer": "p=0, q=0.14, r=0.18, t=0.19; not independent",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q04_U02_S3",
+  "working": "p=0. 0.06+0.07+q=0.3, q=0.17. B: 0.18+r; r/(0.18+r)=2/5, r=0.12. Sum 0.87, t=0.13. (H n B')=0.51, P(O)=0.3, product 0.153 vs 0.17.",
+  "final_answer": "p=0, q=0.17, r=0.12, t=0.13; not independent",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U01_S1",
+  "working": "z=-2.054; k=177.4-2.054x6.8",
+  "final_answer": "k=163.4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U01_S2",
+  "working": "z=-1.881; k=158.7-1.881x5.9",
+  "final_answer": "k=147.6",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U01_S3",
+  "working": "z=-2.326; k=172.3-2.326x6.4",
+  "final_answer": "k=157.4",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S1",
+  "working": "(b) P(160<H<187)=0.9157. (c) P(170<H<187)/0.9157=(0.9157-0.1452...)/0.9157; P(H>170|..)",
+  "final_answer": "(b) 0.916 (c) 0.855",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S2",
+  "working": "(b) 0.8819 (c) P(154<H<166)/0.8819",
+  "final_answer": "(b) 0.882 (c) 0.770",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U02_S3",
+  "working": "(b) 0.9076 (c) P(166<H<181)/0.9076",
+  "final_answer": "(b) 0.908 (c) 0.827",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U03_S1",
+  "working": "H0: mu=178, H1: mu<178. Xbar~N(178,7.8^2/40). z=-1.297, p=0.0973>0.05 (CV -1.645). Do not reject H0.",
+  "final_answer": "Not significant: insufficient evidence that mean < 178",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U03_S2",
+  "working": "H0: mu=62, H1: mu<62. z=-1.278, p=0.1007>0.05. Do not reject.",
+  "final_answer": "Insufficient evidence mean < 62 g",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q05_U03_S3",
+  "working": "H0: mu=750, H1: mu<750. z=-1.192, p=0.1167>0.05. Do not reject.",
+  "final_answer": "Insufficient evidence mean < 750 ml",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q06_U01_S1",
+  "working": "Probabilities sum to 1: log30(abc)=1, abc=30; distinct positive integers, all >1 (prob>0): 2,3,5. P(X1=X2)=sum p^2.",
+  "final_answer": "a=2,b=3,c=5; 0.370",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q06_U01_S2",
+  "working": "abc=42: 2,3,7.",
+  "final_answer": "a=2,b=3,c=7; 0.392",
+  "ambiguities": ""
+ },
+ {
+  "id": "EDX_9MA0_2021_NOVEMBER_31_Q06_U01_S3",
+  "working": "abc=105: 3,5,7.",
+  "final_answer": "a=3,b=5,c=7; 0.350",
+  "ambiguities": ""
+ }
+]
