@@ -8,7 +8,7 @@ Generic own-words level grids live in `grids.md`. Every scheme below is AI-writt
 
 ## Q01 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for negative reinforcement (definition + valid example) and up to **2 marks** for punishment (definition + valid example), with clear contrast in effect on behaviour frequency.
+Award up to **2 marks** for negative reinforcement (definition + valid example) and up to **2 marks** for punishment (definition + valid example), with clear contrast in effect on behaviour frequency. **Descriptions with no explicit difference: maximum 1 mark.**
 - **Negative reinforcement:** Increases the likelihood of a behaviour being repeated by removing or avoiding an unpleasant stimulus (e.g. a rat pressing a lever in a Skinner box to stop an electric shock; a student revising to avoid a detention).
 - **Punishment:** Decreases the likelihood of a behaviour being repeated by applying an unpleasant consequence (positive punishment) or removing something pleasant (negative punishment) (e.g. receiving a fine for speeding; losing phone privileges for coming home late).
 - **0 marks** for no relevant content.
@@ -91,7 +91,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 **Possible content (AO2):**
 - **Denial:** Luke refuses to accept the painful reality of receiving a harsh written warning from his manager, instead insisting to his partner that his manager is "actually delighted with my performance and the letter was just an administrative mix-up." This unconscious defence mechanism protects his ego from anxiety and threat to self-esteem.
 - **Displacement:** Luke cannot safely express his anger towards his higher-status manager at work without risking his job, so he unconsciously redirects that hostility onto a safer, less threatening substitute target — shouting furiously at his younger brother for ten minutes and slamming the door after he accidentally spills a little tea.
-- Credit only the first two defence mechanisms if more than two are presented. Maximum **3 marks** (Level 2) if only one defence mechanism is explained.
+- Credit only the first two defence mechanisms if more than two are presented. No explicit application to the scenario: **maximum 1 mark**. Only one defence mechanism applied: **maximum 3 marks**.
 
 Credit other relevant content.
 
@@ -133,7 +133,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 
 ## Q11 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for the sympathetic branch (role + physiological effect) and up to **2 marks** for the parasympathetic branch (role + physiological effect), with clear contrast:
+Award up to **2 marks** for the sympathetic branch (role + physiological effect) and up to **2 marks** for the parasympathetic branch (role + physiological effect), with clear contrast. **Descriptions with no explicit difference: maximum 1 mark.**
 - **Sympathetic nervous system:** Activates the body for action during stress/threat ("fight or flight") — e.g. increases heart rate, dilates pupils, increases breathing rate, inhibits digestion/salivation.
 - **Parasympathetic nervous system:** Restores the body to a normal, calm state after threat passes ("rest and digest") — e.g. decreases heart rate, constricts pupils, slows breathing, stimulates digestion/salivation.
 - Credit only the first physiological effect given for each branch.
@@ -203,7 +203,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 ## Q18 [4 marks] | grid: points_4 | AO1 = 2, AO3 = 2
 
 - **Outline (up to 2 marks, AO1):** Analysis of a person's brain **after death**, usually of an individual who displayed a rare psychological/neurological deficit during life (e.g. Broca's patient Tan / Leborgne, or HM), comparing physical damage or structural abnormalities with neurotypical brains to infer localised brain functions.
-- **Limitation (up to 2 marks, AO3):** One clearly explained limitation (credit only the first given), e.g. *causation / confounding variables* (observed brain damage may be due to ageing, medication, or post-death decay rather than the original behavioural deficit); OR *lack of live functional activity* (cannot observe active brain processes during tasks); OR *small, atypical samples and ethical issues* (rare case studies limit generalisability, and obtaining informed consent from patients with severe neurological deficits before death can be problematic).
+- **Limitation (up to 2 marks, AO3):** One clearly explained limitation (credit only the first given), e.g. *causation / extraneous variables* (observed brain damage may be due to ageing, medication, or post-death decay rather than the original behavioural deficit); OR *lack of live functional activity* (cannot observe active brain processes during tasks); OR *small, atypical samples and ethical issues* (rare case studies limit generalisability, and obtaining informed consent from patients with severe neurological deficits before death can be problematic).
 - **0 marks** for no relevant content.
 
 ## Q19 [16 marks] | grid: 16m_pure | AO1 = 6, AO3 = 10

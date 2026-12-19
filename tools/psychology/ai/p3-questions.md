@@ -71,12 +71,12 @@ Discuss **idiographic** and **nomothetic** approaches to psychological investiga
 
 Dr Patel plans to publish a study investigating whether specific genetic markers and low-income family backgrounds predict youth offending in a local town. Before submitting the paper, a colleague warns Dr Patel that local newspapers could use the findings to stereotype teenagers from poorer estates as "born criminals" and that youth services might lose funding if offending is viewed as purely inherited. Dr Patel argues that suppressing valid data would prevent scientists from understanding offending, and asks the university ethics committee how to frame the report responsibly without harming the community.
 
-Discuss **ethical implications of socially sensitive research**. Refer to Dr Patel's study in your answer. **[16 marks]**
+Discuss **social sensitivity in psychological research**. Refer to Dr Patel's study in your answer. **[16 marks]**
 
 ## Q08 [4 marks]
 *Spec: AQA_PSYCH_4.3.1_b3*
 
-Outline what is meant by the **diathesis–stress model** and **epigenetics** as interactionist explanations of behaviour. **[4 marks]**
+Outline what is meant by the **interactionist approach** to the nature–nurture debate, including the **diathesis–stress model**. **[4 marks]**
 
 ## Section B: Cognition and development
 
@@ -128,7 +128,7 @@ Identify and explain **one** positive symptom and **one** negative symptom of sc
 ## Q16 [16 marks]
 *Spec: AQA_PSYCH_4.3.5_b1*
 
-Discuss issues of **reliability and validity** in the diagnosis and classification of schizophrenia, including co-morbidity, culture and gender bias, and symptom overlap. **[16 marks]**
+Discuss **issues in the diagnosis of schizophrenia**, including co-morbidity, culture and gender bias, and symptom overlap. **[16 marks]**
 
 ## Q17 [8 marks]
 *Spec: AQA_PSYCH_4.3.5_b2*
@@ -171,14 +171,14 @@ Outline and evaluate the **interactionist approach** to explaining and treating 
 ## Q23 [8 marks]
 *Spec: AQA_PSYCH_4.3.9_b1*
 
-Outline and evaluate the **top-down** approach to offender profiling. **[8 marks]**
+Outline and evaluate the **typology approach** to offender profiling. **[8 marks]**
 
 ## Q24 [8 marks]
 *Spec: AQA_PSYCH_4.3.9_b1*
 
 Police investigating a series of six late-night burglaries across a small coastal town map each break-in on a local grid and notice all six occurred within two miles of a central housing estate. Crime-scene analysts also note the offender always disables alarm boxes in the same skilled way and wears gloves to avoid leaving fingerprints.
 
-Outline and evaluate the **bottom-up** approach to offender profiling. Refer to this investigation in your answer. **[8 marks]**
+Outline and evaluate the **data-driven approach** to offender profiling. Refer to this investigation in your answer. **[8 marks]**
 
 ## Q25 [8 marks]
 *Spec: AQA_PSYCH_4.3.9_b2*

@@ -29,7 +29,7 @@ const allLeaves = [];
 const OUT_OF_ROUTE = ['4.3.2', '4.3.3', '4.3.6', '4.3.7', '4.3.8', '4.3.10', '4.3.11'];
 const inRouteLeaves = allLeaves.filter((id) => !OUT_OF_ROUTE.some((p) => id.startsWith(`AQA_PSYCH_${p}`)));
 const V14_FORBIDDEN =
-  /Zimbardo|Stanford Prison|episodic memory|semantic memory|procedural memory|Schaffer'?s stages|interactional synchrony|Psychopathology|biological rhythms|circadian|infradian|ultradian|token econom|Lombroso|atavistic|inadequate superego/i;
+  /Zimbardo|Stanford Prison|episodic memory|semantic memory|procedural memory|Schaffer'?s stages|interactional synchrony|Psychopathology|biological rhythms|circadian|infradian|ultradian|token econom|Lombroso|atavistic|inadequate superego|thematic analysis|confounding variable|reliability and validity in the diagnosis|top-down|bottom-up|epigenetics/i;
 
 test('the Psychology AI pack is listed under 7182 and the AI question pool is on', () => {
   const entry = read('data/packs/index.json').packs.find((item) => item.file === 'psychology-ai/AQA_7182_AI_SPEC.json');
@@ -69,12 +69,18 @@ test('every spec tag exists, all 84 Reach Free leaves are covered, and no out-of
   }
 });
 
-test('zero Version 1.4 removed content, zero raw dollar signs, zero markdown or URLs', () => {
+test('zero Version 1.4 removed content, zero raw dollar signs, zero markdown or URLs, and AQA caps present', () => {
   for (const q of questions) {
     const all = q.content.question_html + q.content.mark_scheme_html + (q.context.shared_stem_html || '');
     assert.ok(!V14_FORBIDDEN.test(all), `${q.question_id}: matched v1.4 forbidden content`);
     assert.ok(!/Review note|\*\*|`|Spec:|\$|https?:\/\//i.test(all), q.question_id);
     assert.match(q.content.mark_scheme_html, /class="xms-note"/, q.question_id);
+    if (q.marks === 4 && /Distinguish between/i.test(q.content.question_html)) {
+      assert.match(q.content.mark_scheme_html, /Descriptions with no explicit difference:.*maximum 1 mark/i, q.question_id);
+    }
+    if (q.marks === 6 && q.content.mark_scheme_html.includes('AO2 = 6')) {
+      assert.match(q.content.mark_scheme_html, /No explicit application to the scenario:.*maximum 1 mark/i, q.question_id);
+    }
   }
 });
 

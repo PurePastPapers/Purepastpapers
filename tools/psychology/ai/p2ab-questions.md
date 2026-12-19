@@ -114,7 +114,7 @@ Explain the biological processes responsible for Hannah's initial physical react
 ## Q16 [8 marks]
 *Spec: AQA_PSYCH_4.2.2_b4*
 
-Outline and evaluate the fight-or-flight response as an explanation of the human response to stress. **[8 marks]**
+Outline and evaluate the fight-or-flight response, including the role of adrenaline. **[8 marks]**
 
 ## Q17 [8 marks]
 *Spec: AQA_PSYCH_4.2.2_b5*

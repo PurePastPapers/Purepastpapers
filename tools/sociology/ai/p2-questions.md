@@ -39,6 +39,8 @@ Outline and explain **two** ways in which state policies may reinforce the tradi
 ## Q05 [10 marks]
 *Spec: AQA_SOC_4.2.2_b3*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
 > Although most women in the UK are now in paid employment, surveys show that women still spend more hours than men on housework, childcare, and managing family emotions.
@@ -52,11 +54,13 @@ Applying material from **Item C**, analyse **two** reasons why women often conti
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.2.2_b5 (crossover AQA_SOC_4.2.2_b2)*
 
+Read **Item D** below and answer the question that follows.
+
 > **Item D**
 >
-> High levels of international migration since the mid-twentieth century have increased ethnic and cultural diversity across the UK, contributing to transnational families, extended kinship networks, and younger age profiles in many urban areas.
+> Some sociologists argue that high levels of international migration since the mid-twentieth century have transformed UK family life, increasing ethnic and cultural diversity and contributing to transnational families, extended kinship networks, and younger age profiles in many urban areas.
 >
-> However, other sociologists argue that most migrant households converge towards mainstream UK family patterns over time.
+> However, other sociologists argue that most migrant households converge towards mainstream UK family patterns over time, and that wider domestic trends such as women's employment and secularisation have reshaped families far more than migration alone.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -69,6 +73,8 @@ Outline and explain **two** reasons why some sociologists argue that science is 
 
 ## Q14 [10 marks]
 *Spec: AQA_SOC_4.2.5_b4 (crossover AQA_SOC_4.2.5_b5)*
+
+Read **Item I** below and answer the question that follows.
 
 > **Item I**
 >
@@ -83,11 +89,13 @@ Applying material from **Item I**, analyse **two** reasons why older people are 
 ## Q15 [20 marks]
 *Spec: AQA_SOC_4.2.5_b3 (crossover AQA_SOC_4.2.5_b5)*
 
+Read **Item J** below and answer the question that follows.
+
 > **Item J**
 >
-> While attendance at traditional churches has fallen in the UK, New Religious Movements and New Age spiritual practices have attracted followers seeking community, personal wellbeing, or certainty in a rapidly changing world.
+> While attendance at traditional churches has fallen in the UK, New Religious Movements and New Age spiritual practices have attracted followers seeking community, personal wellbeing, or certainty in a rapidly changing world. Some sociologists link this growth to rapid social change, cultural deprivation, and the modern subjective turn towards self-spirituality.
 >
-> However, critics argue that their appeal is narrow, consumer-driven, and too fragmented to replace traditional religion.
+> However, critics argue that their appeal is narrow, consumer-driven, and too fragmented to replace traditional religion or reverse wider secularisation.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -105,6 +113,8 @@ Outline and explain **two** reasons for the rise in single-person households in 
 ## Q05 [10 marks]
 *Spec: AQA_SOC_4.2.2_b4*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
 > Sociologists note that there is no single universal experience of childhood in the UK today. Children from lower-income homes face greater health and housing risks, while parents often supervise boys and girls differently.
@@ -118,11 +128,13 @@ Applying material from **Item C**, analyse **two** ways in which children's expe
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.2.2_b1*
 
+Read **Item D** below and answer the question that follows.
+
 > **Item D**
 >
-> Functionalist and New Right sociologists view the nuclear family as the cornerstone of a stable society, arguing that it socialises children effectively and provides emotional and economic support for adults.
+> Functionalist and New Right sociologists view the nuclear family as the cornerstone of a stable society, arguing that it socialises children effectively, stabilises adult personalities, and provides essential emotional and economic support for adults without relying heavily on state welfare.
 >
-> Critics argue that these perspectives ignore family diversity, gender inequality, and the darker side of family life.
+> Critics, including feminists, Marxists, and postmodernists, argue that these perspectives are outdated, ignore family diversity, overlook gender inequality and domestic labour divisions, and conceal the darker side of family life.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -135,6 +147,8 @@ Outline and explain **two** ways in which religious beliefs may act as a conserv
 
 ## Q14 [10 marks]
 *Spec: AQA_SOC_4.2.5_b5*
+
+Read **Item I** below and answer the question that follows.
 
 > **Item I**
 >
@@ -149,11 +163,13 @@ Applying material from **Item I**, analyse **two** reasons why religious partici
 ## Q15 [20 marks]
 *Spec: AQA_SOC_4.2.5_b4*
 
+Read **Item J** below and answer the question that follows.
+
 > **Item J**
 >
-> Women have historically shown higher levels of religious belief, prayer, and attendance than men in many Christian and New Age settings, despite often being excluded from senior religious leadership.
+> Women have historically shown higher levels of religious belief, prayer, and attendance than men in many Christian churches and New Age holistic settings, despite often being excluded from senior religious leadership or facing patriarchal teachings.
 >
-> Sociologists disagree over whether gender socialisation, social deprivation, or changing female lifestyles and employment patterns best explain these differences.
+> Sociologists disagree over whether gender socialisation into caring roles, social and economic deprivation, risk aversion, or changing female lifestyles and paid employment patterns best explain these differences — and whether this gender gap is now narrowing.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -171,6 +187,8 @@ Outline and explain **two** sociological explanations for the persistence of dom
 ## Q05 [10 marks]
 *Spec: AQA_SOC_4.2.2_b5*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
 > Birth rates and total fertility rates in the UK have fallen significantly since 1900, resulting in smaller families and fewer children per household.
@@ -184,11 +202,13 @@ Applying material from **Item C**, analyse **two** consequences of declining bir
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.2.2_b2*
 
+Read **Item D** below and answer the question that follows.
+
 > **Item D**
 >
-> Since the 1970s, marriage rates in the UK have fallen sharply while cohabitation, later marriage, and births outside marriage have become widespread. Many sociologists link these changes to secularisation, women's economic independence, and greater individual choice.
+> Since the 1970s, marriage rates in the UK have fallen sharply while cohabitation, later marriage, and births outside marriage have become widespread. Many sociologists, including postmodernists and individualisation theorists, link these changes to secularisation, women's economic independence, changing social attitudes, and greater individual choice.
 >
-> However, others note that marriage remains a valued aspiration for many couples.
+> However, other sociologists note that marriage remains a valued aspiration for many couples, and that cohabitation often serves as a temporary trial before marrying.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -201,6 +221,8 @@ Outline and explain **two** ways in which the characteristics of sects differ fr
 
 ## Q14 [10 marks]
 *Spec: AQA_SOC_4.2.5_b2*
+
+Read **Item I** below and answer the question that follows.
 
 > **Item I**
 >
@@ -215,11 +237,13 @@ Applying material from **Item I**, analyse **two** ways in which religious group
 ## Q15 [20 marks]
 *Spec: AQA_SOC_4.2.5_b1*
 
+Read **Item J** below and answer the question that follows.
+
 > **Item J**
 >
-> Some sociologists argue that science has replaced religion as the dominant way of explaining the world because scientific claims are tested against evidence.
+> Some sociologists, particularly positivists and secularisation theorists, argue that science has replaced religion as the dominant way of explaining the world because scientific claims are open, public, and systematically tested against empirical evidence.
 >
-> Other sociologists argue that science itself can operate like an ideology serving powerful interests, while religion continues to answer questions of meaning that science cannot.
+> Other sociologists, including Marxists, feminists, and postmodernists, argue that science itself can operate like an ideology serving powerful interests and creating new global risks, while religion continues to answer questions of meaning that science cannot.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -237,6 +261,8 @@ Outline and explain **two** arguments supporting the view that childhood is a so
 ## Q05 [10 marks]
 *Spec: AQA_SOC_4.2.2_b1 (crossover AQA_SOC_4.2.2_b3)*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
 > Feminist sociologists argue that the traditional nuclear family is not a harmonious unit serving all members equally. Instead, it reinforces patriarchal gender roles and relies heavily on women's unpaid labour.
@@ -250,11 +276,13 @@ Applying material from **Item C**, analyse **two** ways in which feminist sociol
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.2.2_b4*
 
+Read **Item D** below and answer the question that follows.
+
 > **Item D**
 >
-> Some sociologists argue that digital media, commercial marketing, and easy online access to adult information are blurring the boundary between childhood and adulthood, leading to the disappearance of childhood.
+> Some sociologists argue that digital media, commercial marketing, and easy online access to adult information are blurring the boundary between childhood and adulthood, leading to the disappearance of childhood and growing pressure on children to behave like adults.
 >
-> Other sociologists disagree, arguing that childhood remains a distinct, protected, and heavily regulated stage of life in modern society.
+> Other sociologists disagree, arguing that childhood remains a distinct, protected, and heavily regulated stage of life in modern society, with separate youth cultures, child-protection laws, and extended compulsory education.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -267,6 +295,8 @@ Outline and explain **two** reasons why social class may influence religious bel
 
 ## Q14 [10 marks]
 *Spec: AQA_SOC_4.2.5_b1 (crossover AQA_SOC_4.2.5_b4)*
+
+Read **Item I** below and answer the question that follows.
 
 > **Item I**
 >
@@ -281,11 +311,13 @@ Applying material from **Item I**, analyse **two** ways in which feminist sociol
 ## Q15 [20 marks]
 *Spec: AQA_SOC_4.2.5_b3*
 
+Read **Item J** below and answer the question that follows.
+
 > **Item J**
 >
-> Sociologists classify religious organisations into distinct types such as churches, denominations, sects, and cults. While some sects are small and short-lived, others grow, compromise with wider society, and institutionalise into denominations over generations.
+> Sociologists have traditionally classified religious organisations into distinct types such as churches, denominations, sects, and cults, based on their size, membership, and relationship with wider society. While some sects are small and short-lived, others grow, compromise with wider society, and institutionalise into denominations over generations.
 >
-> However, sociologists disagree about whether these traditional typologies still fit religious organisations in contemporary society.
+> However, other sociologists disagree about whether these traditional typologies still fit religious organisations in contemporary society, given the rise of New Religious Movements and online spirituality.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -303,6 +335,8 @@ Outline and explain **two** reasons for the rise in life expectancy in the UK si
 ## Q05 [10 marks]
 *Spec: AQA_SOC_4.2.2_b2*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
 > Traditional sociology often focused on fixed family structures such as the nuclear family. By contrast, the sociology of personal life emphasises the wide range of relationships that individuals themselves define as meaningful.
@@ -316,11 +350,13 @@ Applying material from **Item C**, analyse **two** ways in which the sociology o
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.2.2_b2 (crossover AQA_SOC_4.2.2_b1)*
 
+Read **Item D** below and answer the question that follows.
+
 > **Item D**
 >
-> Divorce rates in England and Wales rose sharply following legal reforms in the late twentieth century, though annual rates have fluctuated and declined from their 1990s peak.
+> Divorce rates in England and Wales rose sharply following legal reforms in the late twentieth century, though annual rates have fluctuated and declined from their 1990s peak as fewer couples marry in the first place.
 >
-> Sociologists debate whether legal changes, declining stigma, or higher expectations of marriage best explain changing patterns of divorce and separation.
+> Sociologists debate whether legal changes, declining stigma, secularisation, women's financial independence, or higher expectations of marriage — such as the search for emotional fulfilment and equal partnerships — best explain changing patterns of divorce and separation.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -333,6 +369,8 @@ Outline and explain **two** reasons why religious fundamentalism may grow in a g
 
 ## Q14 [10 marks]
 *Spec: AQA_SOC_4.2.5_b4*
+
+Read **Item I** below and answer the question that follows.
 
 > **Item I**
 >
@@ -347,11 +385,13 @@ Applying material from **Item I**, analyse **two** reasons why some minority eth
 ## Q15 [20 marks]
 *Spec: AQA_SOC_4.2.5_b5*
 
+Read **Item J** below and answer the question that follows.
+
 > **Item J**
 >
-> Classic secularisation theorists predicted that modernisation, scientific rationalism, and social differentiation would steadily erode the social significance of religion across modern societies.
+> Classic secularisation theorists predicted that modernisation, scientific rationalism, and social differentiation would steadily erode the social significance of religion across modern societies, pointing to falling church attendance and declining religious authority in Western Europe.
 >
-> Critics argue that secularisation is largely a Western European pattern and overlooks global religious vitality, spiritual pluralism, and the continuing appeal of competitive religious markets.
+> Critics, including postmodernists and rational choice theorists, argue that secularisation is largely a Western European pattern and overlooks global religious vitality, spiritual pluralism, private believing without belonging, and the continuing appeal of competitive religious markets.
 >
 > *(AI-written practice item, not an official AQA item.)*
 

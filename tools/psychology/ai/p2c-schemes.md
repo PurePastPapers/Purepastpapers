@@ -20,8 +20,8 @@ Credit other relevant design details and justifications.
 
 ## Q02 [4 marks] | grid: points_4 | AO1 = 2, AO3 = 2
 
-- **Distinction (up to 2 marks, AO1):** In a **field experiment**, the researcher actively manipulates the independent variable in a natural everyday setting (e.g. a street or school); in a **natural experiment**, the IV is **not** manipulated by the researcher — it varies naturally (e.g. an earthquake, institutionalisation, or a policy change) and the researcher measures its effect on the DV.
-- **Limitation of a natural experiment (up to 2 marks, AO3):** Credit one clearly explained limitation (credit only the first limitation given) — e.g. *lack of random allocation* means confounding participant variables cannot be ruled out, preventing firm causal conclusions; OR *rare/unpredictable natural events* make replication very difficult and limit generalisability.
+- **Distinction (up to 2 marks, AO1):** In a **field experiment**, the researcher actively manipulates the independent variable in a natural everyday setting (e.g. a street or school); in a **natural experiment**, the IV is **not** manipulated by the researcher — it varies naturally (e.g. an earthquake, institutionalisation, or a policy change) and the researcher measures its effect on the DV. **Descriptions with no explicit difference: maximum 1 mark for the distinction.**
+- **Limitation of a natural experiment (up to 2 marks, AO3):** Credit one clearly explained limitation (credit only the first limitation given) — e.g. *lack of random allocation* means extraneous participant variables cannot be ruled out, preventing firm causal conclusions; OR *rare/unpredictable natural events* make replication very difficult and limit generalisability.
 - **0 marks** for no relevant content.
 
 ## Q03 [6 marks] | grid: points_6 | AO2 = 2, AO3 = 4
@@ -48,8 +48,8 @@ Award **2 marks** for each of **two** clearly explained differences (1 mark each
 
 ## Q06 [4 marks] | grid: points_4 | AO1 = 2, AO3 = 2
 
-- **Thematic analysis outline (up to 2 marks, AO1):** A qualitative technique within content analysis where the researcher reads through data (e.g. transcripts, diaries, media) repeatedly to identify recurring, broader **themes** or patterns of meaning across the material, going beyond simple frequency counts of words/codes.
-- **Strength of content analysis (up to 2 marks, AO3):** Credit one clearly explained strength (credit only the first strength given) — e.g. *high ecological validity* because it analyses existing real-world communications (books, social media, interviews) without artificial lab tasks; OR *few ethical issues* when analysing publicly available material; OR *replicable* when explicit coding categories are used.
+- **Content analysis outline (up to 2 marks, AO1):** An observational research technique used to analyse communication (such as transcripts, diaries, newspapers, or broadcasts) indirectly by developing pre-determined coding categories and systematically tallying/counting occurrences to turn qualitative material into quantitative data.
+- **Strength of content analysis (up to 2 marks, AO3):** Credit one clearly explained strength (credit only the first strength given) — e.g. *high ecological validity* because it analyses existing real-world communications without artificial lab tasks; OR *few ethical issues* when analysing publicly available material; OR *replicable* when explicit coding categories are used.
 - **0 marks** for no relevant content.
 
 ## Q07 [8 marks] | grid: 8m_pure | AO1 = 3, AO3 = 5
@@ -69,14 +69,14 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 
 ## Q08 [4 marks] | grid: points_4 | AO1 = 2, AO2 = 2
 
-- **Distinction (up to 2 marks, AO1):** A **research aim** is a general statement of what the researcher intends to investigate (the purpose of the study), whereas a **hypothesis** is a precise, testable, operationalised prediction of the expected outcome/relationship between variables.
+- **Distinction (up to 2 marks, AO1):** A **research aim** is a general statement of what the researcher intends to investigate (the purpose of the study), whereas a **hypothesis** is a precise, testable, operationalised prediction of the expected outcome/relationship between variables. **Descriptions with no explicit difference: maximum 1 mark for the distinction.**
 - **Appropriate aim (up to 2 marks, AO2):** A clear, non-directional statement of purpose — e.g. *"To investigate whether daily morning daylight exposure affects office workers' mood."* (1 mark if vague or worded as a directional prediction rather than an aim).
 - **0 marks** for no relevant content.
 
 ## Q09 [4 marks] | grid: points_4 | AO2 = 4
 
 Award up to **2 marks** for each fully operationalised hypothesis (1 mark each if variables are not clearly operationalised or if worded as an aim/question):
-- **Directional (one-tailed) experimental hypothesis (up to 2 marks):** *"Participants will recall significantly more concrete nouns (out of 10) than abstract nouns (out of 10) on the 20-word free recall test."* (Must predict direction and operationalise IV and DV.)
+- **Directional experimental hypothesis (up to 2 marks):** *"Participants will recall significantly more concrete nouns (out of 10) than abstract nouns (out of 10) on the 20-word free recall test."* (Must predict direction and operationalise IV and DV.)
 - **Null hypothesis (up to 2 marks):** *"There will be no significant difference in the number of concrete nouns and abstract nouns recalled on the 20-word free recall test (any difference will be due to chance)."*
 - **0 marks** for no relevant content.
 
@@ -99,7 +99,7 @@ Award **2 marks** for each of **two** clearly explained reasons linked to the ad
 
 ## Q12 [4 marks] | grid: points_4 | AO1 = 4
 
-- **How AB/BA counterbalancing controls order effects (up to 2 marks):** Half of the participants complete Condition A first followed by Condition B (**AB**), while the other half complete Condition B first followed by Condition A (**BA**), using two equivalent sets of stimulus materials. This does not remove order effects (practice or fatigue) for individuals, but **balances** them equally across both conditions so they do not systematically confound the results.
+- **How AB/BA counterbalancing controls order effects (up to 2 marks):** Half of the participants complete Condition A first followed by Condition B (**AB**), while the other half complete Condition B first followed by Condition A (**BA**), using two equivalent sets of stimulus materials. This does not remove order effects (practice or fatigue) for individuals, but **balances** them equally across both conditions so they do not systematically distort the results.
 - **Limitation not resolved (up to 2 marks):** Credit one clearly explained limitation (credit only the first limitation given) — e.g. *demand characteristics* (completing both conditions makes it easier for participants to guess the aim and alter their behaviour); OR *asymmetric carry-over effects* (if Condition A permanently affects performance in Condition B more than B affects A); OR *need for two equivalent sets of stimulus materials* to avoid memory of the first test.
 - **0 marks** for no relevant content.
 
@@ -124,26 +124,26 @@ Award up to **2 marks** for one advantage of open questions and up to **2 marks*
 
 ## Q15 [4 marks] | grid: points_4 | AO1 = 2, AO2 = 2
 
-- **Distinction (up to 2 marks, AO1):** An **extraneous variable** is any variable other than the IV that *might* affect the DV if left uncontrolled (a nuisance variable), whereas a **confounding variable** is an extraneous variable that *varies systematically with the IV*, so the researcher cannot tell whether changes in the DV were caused by the IV or the confounding variable.
-- **Memory experiment example (up to 2 marks, AO2):** E.g. in an experiment testing quiet vs noisy rooms on word recall, *age* or *room lighting* is an extraneous variable; if all participants in the noisy room happen to be older (or tested late in the afternoon when tired) while the quiet group are younger (or tested in the morning), that variable varies systematically with the IV and becomes a **confounding variable**.
+- **Extraneous variable outline (up to 2 marks, AO1):** Any variable other than the independent variable (IV) that could affect the dependent variable (DV) if left uncontrolled, making it harder to establish a clear cause-and-effect relationship between the IV and DV.
+- **One situational extraneous variable in a memory experiment (up to 2 marks, AO2):** Credit only the first situational variable given — e.g. *background noise* (if one testing room is noisier than another, distraction lowers word recall regardless of the IV); OR *lighting / room temperature / time of day* (poor lighting or testing late in the day causes fatigue and reduces recall scores independently of the IV).
 - **0 marks** for no relevant content.
 
 ## Q16 [4 marks] | grid: points_4 | AO1 = 4
 
 Award up to **2 marks** for random allocation and up to **2 marks** for standardisation:
-- **Random allocation (up to 2 marks):** Assigning participants to conditions purely by chance (e.g. lottery or random number generator) distributes **participant variables** (e.g. intelligence, motivation, age) evenly across groups, reducing researcher bias and preventing participant differences from confounding the IV.
+- **Random allocation (up to 2 marks):** Assigning participants to conditions purely by chance (e.g. lottery or random number generator) distributes **participant variables** (e.g. intelligence, motivation, age) evenly across groups, reducing researcher bias and preventing participant differences from systematically distorting the IV's effect.
 - **Standardisation (up to 2 marks):** Keeping instructions, procedures, materials, timings, and environmental conditions identical for every participant across conditions (except for the IV itself) ensures **situational variables** and investigator behaviour do not systematically bias the DV.
 - **0 marks** for no relevant content.
 
 ## Q17 [4 marks] | grid: points_4 | AO1 = 2, AO2 = 2
 
-- **Distinction (up to 2 marks, AO1):** In a **single-blind** procedure, participants do not know which condition (experimental or control) they are in, whereas the researcher does; in a **double-blind** procedure, **neither** the participants **nor** the researcher administering/scoring the test knows which condition each participant is assigned to.
+- **Distinction (up to 2 marks, AO1):** In a **single-blind** procedure, participants do not know which condition (experimental or control) they are in, whereas the researcher does; in a **double-blind** procedure, **neither** the participants **nor** the researcher administering/scoring the test knows which condition each participant is assigned to. **Descriptions with no explicit difference: maximum 1 mark for the distinction.**
 - **Reducing demand characteristics & investigator effects in the memory-training study (up to 2 marks, AO2):** Because participants do not know whether they received the real memory-training programme or a control activity, their expectations cannot bias recall (**demand characteristics**, 1 mark); because the researcher testing recall also does not know which group each participant is in, they cannot unconsciously give subtle hints or score answers more leniently to confirm their hypothesis (**investigator effects**, 1 mark).
 - **0 marks** for no relevant content.
 
 ## Q18 [6 marks] | grid: points_6 | AO2 = 6
 
-Award up to **3 marks** for each of **two** ethical issues clearly identified, linked to the scenario, and paired with an effective BPS-aligned solution (1 mark identify + link; up to 2 marks practical way to deal with it). Credit only the first two ethical issues given.
+Award up to **3 marks** for each of **two** ethical issues clearly identified, linked to the scenario, and paired with an effective BPS-aligned solution (1 mark identify + link; up to 2 marks practical way to deal with it). Credit only the first two ethical issues given. No explicit application to the scenario: **maximum 1 mark**. Only one ethical issue applied: **maximum 3 marks**.
 - **Lack of informed consent / privacy (hidden microphones):** Students are secretly recorded discussing sensitive body-image topics in a semi-private common room without knowing. *Solution:* Seek **informed consent** in advance (while students aged 16+ may give their own consent in low-risk research subject to college safeguarding policies for under-18s, sensitive body-image research may not be low-risk so parental/guardian consent and opt-in voluntary focus groups should be used instead of covert microphones) and clearly state the **right to withdraw**.
 - **Breach of confidentiality / anonymity:** Publishing transcripts with each student's **first name and tutor group** makes individuals identifiable to peers and staff, risking embarrassment or psychological harm. *Solution:* Remove all names, tutor groups, and identifying details before publication, replacing them with **participant numbers or pseudonyms** and storing raw recordings securely in password-protected files.
 - **Protection from psychological harm / lack of debrief:** Sensitive body-image disclosures could cause distress if overheard or published. *Solution:* Conduct a full **debrief**, offer the right to withdraw data retrospectively, and signpost school/college wellbeing support.
@@ -220,7 +220,7 @@ Award up to **2 marks** for one strength and up to **2 marks** for one limitatio
 
 ## Q27 [4 marks] | grid: points_4 | AO1 = 2, AO3 = 2
 
-- **Distinction (up to 2 marks, AO1):** **Primary data** are original data collected first-hand by the researcher specifically for the current investigation (e.g. running a new experiment or questionnaire), whereas **secondary data** are pre-existing data collected by someone else for another purpose (e.g. NHS hospital records, government statistics, or published studies).
+- **Distinction (up to 2 marks, AO1):** **Primary data** are original data collected first-hand by the researcher specifically for the current investigation (e.g. running a new experiment or questionnaire), whereas **secondary data** are pre-existing data collected by someone else for another purpose (e.g. NHS hospital records, government statistics, or published studies). **Descriptions with no explicit difference: maximum 1 mark for the distinction.**
 - **Limitation of secondary data (up to 2 marks, AO3):** Credit one clearly explained limitation (credit only the first limitation given) — e.g. *variable quality or poor fit* (the data may be outdated, incomplete, or measured using definitions that do not exactly match the researcher's operationalised variables); OR *lack of control over original methodology*, making hidden biases harder to detect.
 - **0 marks** for no relevant content.
 
@@ -252,7 +252,7 @@ Award up to **2 marks** for one strength and up to **2 marks** for one limitatio
 
 ## Q32 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for ordinal data (definition + valid example) and up to **2 marks** for interval data (definition + valid example), with clear contrast in equal intervals:
+Award up to **2 marks** for ordinal data (definition + valid example) and up to **2 marks** for interval data (definition + valid example), with clear contrast in equal intervals. **Descriptions with no explicit difference: maximum 1 mark.**
 - **Ordinal data:** Numerical data that can be **ranked in order**, but where the intervals between adjacent points are **not** guaranteed to be equal (subjective scales) — e.g. rating stress from 1 (calm) to 10 (extremely stressed) or ranking favourite adverts 1st to 5th.
 - **Interval data:** Numerical data measured on a standardised objective scale with **equal, fixed units** between adjacent points — e.g. temperature in degrees Celsius, or (grouping ratio with interval as AQA's three-level taxonomy does) reaction time in milliseconds or number of words recalled.
 - **0 marks** for no relevant content.
@@ -295,7 +295,7 @@ Award **1 mark** for each of the following four steps (up to **4 marks** total):
 
 ## Q36 [6 marks] | grid: points_6 | AO2 = 6
 
-Award up to **2 marks** for each of **three** justified criteria applied to the scenario (1 mark per criterion if stated accurately without linking to the scenario; 2 marks when clearly linked to the scenario; credit only the first three criteria given):
+Award up to **2 marks** for each of **three** justified criteria applied to the scenario (1 mark per criterion if stated accurately without linking to the scenario; 2 marks when clearly linked to the scenario; credit only the first three criteria given; no explicit application to the scenario: **maximum 1 mark**):
 1. **Test of difference (up to 2 marks):** The researcher is testing for a **difference** in mood scores between two conditions (20-minute outdoor walk vs sitting quietly indoors), not a correlation/relationship.
 2. **Unrelated / independent groups design (up to 2 marks):** Different participants take part in each condition (40 volunteers randomly allocated into two separate groups of 20 — Group A and Group B).
 3. **Ordinal level of measurement (up to 2 marks):** Mood is measured on a subjective 1–10 rating scale, which produces **ordinal** data (scores can be ranked, but intervals between ratings are not guaranteed to be equal).

@@ -8,7 +8,7 @@ Generic own-words level grids live in `grids.md`. Every scheme below is AI-writt
 
 ## Q01 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for a clear outline of compliance and up to **2 marks** for a clear outline of internalisation, with explicit contrast/distinction for full marks (maximum 3 marks if both are outlined accurately without a clear distinction).
+Award up to **2 marks** for a clear outline of compliance and up to **2 marks** for a clear outline of internalisation, with explicit contrast/distinction for full marks. **Descriptions with no explicit difference: maximum 1 mark.**
 
 - **Compliance:** Superficial/shallow, temporary conformity in which a person publicly agrees with the majority to gain approval or avoid rejection, while privately disagreeing (public and private views do not match).
 - **Internalisation:** Deep, permanent conformity in which a person genuinely accepts the majority's views as correct, so both public behaviour and private beliefs change and persist even when the group is absent.
@@ -66,7 +66,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 - **Social support (presence of an ally):** When Leo quietly tells the group to stop, he breaks the unanimity of the majority laughing at the new pupil; this gives Freya an ally and reduces the fear of social rejection/ridicule, making it easier for her to speak up and resist conforming to the group.
 - **Internal locus of control:** Freya states, "I always decide for myself what is right rather than just going along with the crowd," showing she believes she controls her own behaviour and takes personal responsibility for her actions (internal LOC), which makes her more self-confident, less reliant on social approval, and better able to resist group pressure than someone with an external LOC.
 
-Credit other relevant content.
+No explicit application to the scenario: **maximum 1 mark**. Only one explanation (social support or locus of control) applied: **maximum 3 marks**. Credit other relevant content.
 
 ## Q06 [8 marks] | grid: 8m_pure | AO1 = 3, AO3 = 5
 
@@ -101,7 +101,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 - **Research support for flexibility:** Nemeth and Brilmayer (1987) showed in a mock-jury compensation task that a minority confederate who compromised slightly shifted majority opinions, whereas a rigid confederate who refused to move had no effect.
 - **Research support for deeper processing:** Martin et al. (2003) found participants who heard a minority message were less swayed by a later counter-argument than those who heard a majority message, supporting deeper cognitive processing and internalisation.
 - **Artificial laboratory tasks:** Moscovici's colour-naming slides are trivial compared with real-world minority campaigns, where majorities and minorities differ markedly in power, status, and emotional investment (low mundane realism).
-- **Methodological and sampling limits:** Moscovici et al. (1969) tested only female participants in France (172 women across the study; 32 experimental groups of 4 naive participants + 2 confederates), raising questions of gender and cultural generalisability; minority influence in lab studies is still relatively rare (~8% overall).
+- **Methodological and sampling limits:** Moscovici et al. (1969) tested only female participants in France (32 experimental groups of 4 naive participants + 2 confederates = 128 naive participants in the experimental groups, plus 44 in control groups = 172 total), raising questions of gender and cultural generalisability; minority influence in lab studies is still relatively rare (~8% overall).
 
 Only credit evaluation of the methodology used in studies when made relevant to discussion of minority influence. Credit other relevant information.
 
@@ -137,7 +137,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 - **Interference within the same slave system:** When her flatmate reads out a six-digit delivery code, this verbal/acoustic information enters the **phonological loop** (phonological store), competing for the same limited capacity as the oven temperature she is rehearsing — causing overload/interference so she loses track of the temperature.
 - Credit appropriate reference to the **central executive** allocating attention across the tasks.
 
-Credit other relevant content.
+No explicit application to the scenario: **maximum 1 mark**. Only one slave system (visuo-spatial sketchpad or phonological loop) applied: **maximum 3 marks**. Credit other relevant content.
 
 ## Q11 [8 marks] | grid: 8m_pure | AO1 = 3, AO3 = 5
 
@@ -156,7 +156,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 
 ## Q12 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for proactive interference and up to **2 marks** for retroactive interference, with clear contrast for full marks (maximum 3 marks if accurate outlines lack explicit contrast):
+Award up to **2 marks** for proactive interference and up to **2 marks** for retroactive interference, with clear contrast for full marks. **Descriptions with no explicit difference: maximum 1 mark.**
 - **Proactive interference:** Older, previously stored memories disrupt the recall of newer information (forward interference — e.g. calling a new partner by an ex-partner's name).
 - **Retroactive interference:** Newer, more recently learnt information disrupts the recall of older stored memories (backward interference — e.g. learning a new phone number makes it harder to recall the old one).
 - **0 marks** for no relevant content.
@@ -242,11 +242,12 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 
 ## Q17 [4 marks] | grid: points_4 | AO1 = 4
 
-Award **2 marks** for each of **two** clearly explained differences between insecure-avoidant (Type A) and insecure-resistant (Type C) infants in Ainsworth's Strange Situation (1 mark each if partial/one-sided). Credit only the first two differences if more than two are given.
+Award **2 marks** for each of **two** clearly outlined behavioural categories from Ainsworth's Strange Situation paired with the typical response of a securely attached (Type B) infant (1 mark each if brief/partial). Credit only the first two behavioural categories given.
 
-- **Separation anxiety:** Insecure-avoidant infants show little or no distress when the caregiver leaves; insecure-resistant infants show intense, severe distress on separation.
-- **Reunion behaviour:** Insecure-avoidant infants ignore or avoid the caregiver upon return; insecure-resistant infants both seek closeness and resist/reject comfort (e.g. pushing the caregiver away) on reunion.
-- **Stranger anxiety / exploration:** Insecure-avoidant infants explore freely and treat the stranger similarly to the caregiver (low stranger anxiety); insecure-resistant infants explore less, stay close to the caregiver, and show high stranger anxiety.
+- **Proximity seeking / secure-base behaviour:** A securely attached infant explores the room happily while regularly checking back with the caregiver as a safe base, and seeks closeness when unsure.
+- **Stranger anxiety:** Shows moderate wariness/avoidance of the stranger when the caregiver is absent, but warms up when the caregiver is present.
+- **Separation anxiety:** Shows moderate distress when the caregiver leaves the room.
+- **Response to reunion:** Greets the returning caregiver enthusiastically, seeks comfort, and settles quickly back to play.
 - **0 marks** for no relevant content.
 
 ## Q18 [16 marks] | grid: 16m_pure | AO1 = 6, AO3 = 10
@@ -264,7 +265,7 @@ Award **2 marks** for each of **two** clearly explained differences between inse
 - **Large, diverse sample (strength of meta-analysis):** Combining nearly 2,000 infants across 8 countries increases statistical power and reduces the impact of anomalous single studies.
 - **Unrepresentative country samples:** Out of 32 studies, 18 were from the USA while China had only 1 study (36 infants) and Great Britain had 1 (72 infants); moreover, studies compared *countries* rather than *cultures* (e.g. rural vs urban subcultures — Sagi et al. found Israeli kibbutzim differed sharply from urban Israeli samples).
 - **Imposed etic / cultural bias of the Strange Situation:** Ainsworth designed the Strange Situation in the USA using Western norms of independence; Takahashi (1990) noted Japanese infants are rarely separated from mothers, so high distress reflects unfamiliarity rather than "insecure-resistant" attachment, while German parenting values early independence, which may be misclassified as "insecure-avoidant".
-- **Confounding variables across studies:** Meta-analysed studies differed in socioeconomic status, sample size, and room layout, meaning differences attributed to culture may partly reflect class or methodological variation.
+- **Extraneous variables across studies:** Meta-analysed studies differed in socioeconomic status, sample size, and room layout, meaning differences attributed to culture may partly reflect class or methodological variation.
 
 Only credit evaluation of the methodology used in studies when made relevant to discussion of cultural variations. Credit other relevant information.
 
@@ -287,12 +288,12 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 
 ## Q20 [4 marks] | grid: points_4 | AO1 = 4
 
-Award **2 marks** for each of **two** clearly outlined effects of institutionalisation from Romanian orphan studies (Rutter et al., ERA study; Zeanah et al., BEIP) (1 mark each if brief/partial). Credit only the first two effects if more than two are given.
+Award **2 marks** for each of **two** clearly outlined effects of institutionalisation from the English and Romanian Adoptees (ERA) project (Rutter et al., 2011; Beckett et al., 2006; also credit relevant findings from Zeanah et al., BEIP) (1 mark each if brief/partial). Credit only the first two effects if more than two are given.
 
 - **Disinhibited attachment:** Overly friendly, attention-seeking behaviour towards unfamiliar adults and lack of normal stranger wariness (seen in children adopted after 6 months in Rutter et al.'s English and Romanian Adoptees study).
 - **Intellectual disability / delayed cognitive development:** Significantly lower IQ scores on arrival and persistent cognitive deficits among children institutionalised past 6 months (mean IQ at age 11 was 102 if adopted before 6 months, 86 if adopted between 6 months and 2 years, and 77 if adopted after 2 years — **Beckett et al., 2006**, part of Rutter et al.'s ERA study).
 - **Physical underdevelopment:** Smaller stature/weight and delayed physical growth due to deprivation of emotional care and nutrition.
-- **Higher rates of disorganised attachment:** Zeanah et al. (2005, Bucharest Early Intervention Project) found 65% of institutionalised children showed disorganised attachment compared with 19% of controls (and only 19% securely attached vs 74% of controls).
+- **Higher rates of disorganised attachment:** Zeanah et al. (2005, Bucharest Early Intervention Project) found 65% of institutionalised children showed disorganised attachment compared with **22%** of community controls (and only 19% securely attached vs 74% of controls).
 - **0 marks** for no relevant content.
 
 ## Q21 [8 marks] | grid: 8m_app | AO1 = 3, AO2 = 2, AO3 = 3
@@ -352,7 +353,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 - **Preventing avoidance (response prevention):** Callum is prevented from escaping or leaving the situation (unlike his usual avoidance of the town centre), stopping the negative reinforcement that maintains the phobia.
 - **Extinction via exhaustion of the fear response:** Because the body cannot sustain peak panic/adrenaline indefinitely, Callum's anxiety naturally peaks and then subsides while the pigeons remain harmless. Through classical conditioning, he learns the new association that pigeons are safe (extinction of the conditioned fear response).
 
-Credit other relevant content.
+No explicit application to the scenario: **maximum 1 mark**. Credit other relevant content.
 
 ## Q26 [16 marks] | grid: 16m_app | AO1 = 6, AO2 = 4, AO3 = 6
 

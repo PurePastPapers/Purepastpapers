@@ -45,6 +45,8 @@ Outline **three** reasons why pupils from some minority ethnic groups may experi
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.1.1_b4 (crossover AQA_SOC_4.1.1_b2)*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > Governments have introduced targeted funding and compensatory programmes to improve the attainment of disadvantaged pupils. However, wider material inequalities outside school continue to shape children's daily lives.
@@ -58,11 +60,13 @@ Applying material from **Item A**, analyse **two** ways in which policies aimed 
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.1.1_b2 (crossover AQA_SOC_4.1.1_b3)*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Some sociologists argue that material factors outside school, such as low household income, poor housing, and limited access to study resources, are the main cause of social class differences in educational achievement.
+> Some sociologists argue that material factors outside school, such as low household income, poor housing, and limited access to study resources, are the main cause of social class differences in educational achievement. From this viewpoint, poverty creates everyday barriers to learning that schools alone cannot remove.
 >
-> Other sociologists argue that cultural factors or processes inside schools play a greater role in shaping working-class attainment.
+> Other sociologists argue that cultural factors — including language codes, parental attitudes, and cultural capital — or processes inside schools such as teacher labelling and streaming play a greater role in shaping working-class attainment.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -70,6 +74,8 @@ Applying material from **Item B** and your knowledge, evaluate the view that soc
 
 ## Q05 [20 marks]
 *Spec: AQA_SOC_4.1.2_b1 (crossover AQA_SOC_4.1.3_b2, AQA_SOC_4.1.3_b3)*
+
+Read **Item C** below and answer the question that follows.
 
 > **Item C**
 >
@@ -105,6 +111,8 @@ Outline **three** ways in which the privatisation of education may affect school
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.1.1_b1*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > Modern economies require workers with specialist technical skills and recognised qualifications. Schools also teach pupils to accept hierarchy, punctuality, and routine assessment.
@@ -118,11 +126,13 @@ Applying material from **Item A**, analyse **two** ways in which the education s
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.1.1_b3 (crossover AQA_SOC_4.1.1_b2)*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Some sociologists argue that interactions inside schools, including teacher labelling, institutional racism, and an ethnocentric curriculum, are the main reasons for ethnic differences in educational achievement.
+> Some sociologists, including interactionists and critical race theorists, argue that interactions inside schools — including teacher labelling, institutional racism, pupil subcultures, and an ethnocentric curriculum — are the main reasons for ethnic differences in educational achievement.
 >
-> Other sociologists disagree, suggesting that factors outside school such as family structure, parental attitudes, and material resources are more important in explaining ethnic attainment patterns.
+> Other sociologists disagree, suggesting that factors outside school such as family structure, parental attitudes, language, and material resources are more important in explaining ethnic attainment patterns, especially when social class and gender interact with ethnicity.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -130,6 +140,8 @@ Applying material from **Item B** and your knowledge, evaluate the view that rel
 
 ## Q05 [20 marks]
 *Spec: AQA_SOC_4.1.2_b1 (crossover AQA_SOC_4.1.3_b2, AQA_SOC_4.1.3_b3)*
+
+Read **Item C** below and answer the question that follows.
 
 > **Item C**
 >
@@ -165,6 +177,8 @@ Outline **three** ways in which teacher labelling may affect a pupil's self-conc
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.1.1_b2*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > Middle-class families often possess language skills, cultural tastes, and familiarity with educational institutions that closely match what schools reward. Working-class pupils may find school culture less familiar.
@@ -178,11 +192,13 @@ Applying material from **Item A**, analyse **two** ways in which cultural capita
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.1.1_b4 (crossover AQA_SOC_4.1.1_b2)*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Since the Education Reform Act 1988, governments have expanded parental choice, league tables, academies, and free schools. Critics argue that these reforms mainly benefit middle-class families who have the resources to navigate the school market.
+> Since the Education Reform Act 1988, governments have expanded parental choice, league tables, academies, and free schools. Critics, including Marxists and many sociologists of education, argue that these reforms mainly benefit middle-class families who have the resources to navigate the school market and deepen social class divisions.
 >
-> Supporters argue that competition and targeted funding have raised overall standards and expanded opportunities for disadvantaged pupils too.
+> Supporters, including New Right thinkers, argue that competition, greater school autonomy, and targeted funding have raised overall standards and expanded opportunities for disadvantaged pupils too.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -190,6 +206,8 @@ Applying material from **Item B** and your knowledge, evaluate the view that edu
 
 ## Q05 [20 marks]
 *Spec: AQA_SOC_4.1.2_b1 (crossover AQA_SOC_4.1.3_b2, AQA_SOC_4.1.3_b5)*
+
+Read **Item C** below and answer the question that follows.
 
 > **Item C**
 >
@@ -225,6 +243,8 @@ Outline **three** criticisms of the functionalist view of the role of education 
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.1.1_b3 (crossover AQA_SOC_4.1.1_b2)*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > Pupils develop social identities in school shaped by peer groups, style, and how staff respond to them. Some pupils gain status among peers by rejecting school norms, while others align with academic expectations.
@@ -238,11 +258,13 @@ Applying material from **Item A**, analyse **two** ways in which pupil identitie
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.1.1_b1 (crossover AQA_SOC_4.1.1_b4)*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> New Right and neoliberal sociologists argue that state-run education is inefficient and fails to respond to parents or employers. They believe competition, choice, and greater private involvement drive up standards and prepare young people for the economy.
+> New Right and neoliberal sociologists argue that state-run education is inefficient, overly bureaucratic, and fails to respond to parents or employers. They believe competition, parental choice, and greater private involvement drive up standards, encourage innovation, and prepare young people for the economy.
 >
-> Critics argue that market principles deepen class inequality and treat education as a commodity rather than a public good.
+> Critics, particularly Marxists and social democrats, argue that market principles deepen class inequality, reward selective intakes, and treat education as a commodity rather than a public good.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -250,6 +272,8 @@ Applying material from **Item B** and your knowledge, evaluate the usefulness of
 
 ## Q05 [20 marks]
 *Spec: AQA_SOC_4.1.2_b1 (crossover AQA_SOC_4.1.3_b2, AQA_SOC_4.1.3_b5)*
+
+Read **Item C** below and answer the question that follows.
 
 > **Item C**
 >
@@ -285,6 +309,8 @@ Outline **three** ways in which cultural deprivation may affect working-class pu
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.1.1_b4*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > International league tables such as PISA encourage governments to compare national test results and borrow reforms from other countries. Global technology firms and multinational exam providers also supply curricula and digital resources to schools.
@@ -298,30 +324,34 @@ Applying material from **Item A**, analyse **two** ways in which globalisation m
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.1.1_b2 (crossover AQA_SOC_4.1.1_b3)*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Despite girls achieving higher average grades than boys overall, marked gender differences remain in subject choices at GCSE, A-level, and university. Some sociologists explain this through early gender socialisation and gendered career expectations in wider society.
+> Despite girls achieving higher average grades than boys overall, marked gender differences remain in subject choices at GCSE, A-level, and university. Some sociologists, including feminists, explain this through early gender socialisation, family expectations, and gendered career expectations in wider society.
 >
-> Other sociologists emphasise processes inside schools, including peer pressure, subject gender domains, and teacher attitudes.
+> Other sociologists emphasise processes inside schools, including peer pressure, subject gender domains, gendered learning materials, and teacher attitudes, though some note that class and ethnicity also shape students' choices.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
 Applying material from **Item B** and your knowledge, evaluate sociological explanations of gender differences in subject choice in schools and colleges. **[30 marks]**
 
 ## Q05 [20 marks]
-*Spec: AQA_SOC_4.1.2_b1 (crossover AQA_SOC_4.1.3_b1, AQA_SOC_4.1.3_b5)*
+*Spec: AQA_SOC_4.1.2_b1 (crossover AQA_SOC_4.1.3_b1, AQA_SOC_4.1.3_b2)*
+
+Read **Item C** below and answer the question that follows.
 
 > **Item C**
 >
-> **Investigating the educational progress of pupils eligible for Free School Meals from Year 7 to Year 11**
+> **Investigating the educational experiences of pupils eligible for Free School Meals in state secondary schools**
 >
-> Pupils eligible for Free School Meals (FSM) are statistically less likely to achieve top GCSE grades than their peers, yet individual pathways vary considerably across secondary school. Family finances, housing stability, teacher support, and peer friendships can all shift between Year 7 and Year 11, making it difficult to understand progress from a single snapshot in time.
+> Pupils eligible for Free School Meals (FSM) are statistically less likely to achieve top GCSE grades than their peers, yet their day-to-day experiences of secondary school vary considerably. Access to quiet study space, homework support, extra-curricular clubs, and relationships with teachers can all shape motivation and attainment, and pupils or parents may feel embarrassed discussing financial hardship.
 >
-> Sociologists can investigate these changing pathways using a longitudinal study, following the same sample of FSM-eligible pupils across five years through repeated interviews, questionnaires, or attainment checks. Longitudinal studies reveal how and why attainment changes over time rather than just static correlations. However, they are expensive and slow to run, and pupils moving schools or dropping out can cause sample attrition that reduces representativeness.
+> Sociologists can investigate these experiences using structured interviews, asking every pupil the same standardised set of closed and pre-coded questions face to face. Structured interviews are relatively quick to conduct across large samples and produce reliable quantitative data that are easy to compare across schools. However, the rigid question schedule leaves little room to explore pupils' personal meanings, and status differences between adult interviewers and pupils may encourage socially desirable answers.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
-Applying material from **Item C** and your knowledge of research methods, evaluate the strengths and limitations of using longitudinal studies to investigate the educational progress of pupils eligible for Free School Meals from Year 7 to Year 11. **[20 marks]**
+Applying material from **Item C** and your knowledge of research methods, evaluate the strengths and limitations of using structured interviews to investigate the educational experiences of pupils eligible for Free School Meals in state secondary schools. **[20 marks]**
 
 ## Q06 [10 marks]
 *Spec: AQA_SOC_4.1.3_b5*

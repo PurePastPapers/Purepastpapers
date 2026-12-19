@@ -24,6 +24,8 @@ Title: Levels (6 marks): AO2 = 6
 | 1 | 1–2 | Very brief, vague, or muddled attempt to apply knowledge to the scenario. Specialist terminology is largely missing or misused. |
 | | 0 | No creditworthy content. |
 
+*Cap note for 6-mark applied (`AO2 = 6`):* No explicit application to the scenario: **maximum 1 mark**. Where two concepts/explanations must be applied and only one is applied: **maximum 3 marks**.
+
 ## Grid: 8m_pure
 Title: Levels (8 marks): AO1 = 3, AO3 = 5
 

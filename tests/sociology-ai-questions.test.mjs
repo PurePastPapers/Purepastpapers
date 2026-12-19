@@ -75,6 +75,7 @@ test('all 50 Item questions have labelled AI-written Items and zero external lin
   for (const q of withItems) {
     const stem = q.context.shared_stem_html;
     assert.match(stem, /class="xq-src"/, q.question_id);
+    assert.match(stem, /Read Item [A-Z] below and answer the question that follows\./, q.question_id);
     assert.match(stem, /AI-written practice item, not an official AQA item\./, q.question_id);
   }
   for (const q of questions) {
@@ -108,7 +109,7 @@ test('every mark scheme has its appropriate grid or points marking and indicativ
 test('HTML carries no editor notes, raw markdown, or raw dollar signs, and builder --check passes', () => {
   for (const q of questions) {
     const all = q.content.question_html + q.content.mark_scheme_html + (q.context.shared_stem_html || '');
-    assert.ok(!/Review note|\*\*|`|Spec:|\$/.test(all), q.question_id);
+    assert.ok(!/Review note|\*\*|`|Spec:|\$|\(active\)|;\s*active/i.test(all), q.question_id);
   }
   const out = execFileSync(process.execPath, ['tools/sociology/build_ai_questions.mjs', '--check'], {
     cwd: root,

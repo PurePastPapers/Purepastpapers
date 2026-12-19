@@ -37,7 +37,7 @@ const FILES = [
 
 const OUT_OF_ROUTE_P3 = ['4.3.2', '4.3.3', '4.3.6', '4.3.7', '4.3.8', '4.3.10', '4.3.11'];
 const V14_FORBIDDEN =
-  /Zimbardo|Stanford Prison|episodic memory|semantic memory|procedural memory|Schaffer'?s stages|interactional synchrony|Psychopathology|biological rhythms|circadian|infradian|ultradian|token econom|Lombroso|atavistic|inadequate superego/i;
+  /Zimbardo|Stanford Prison|episodic memory|semantic memory|procedural memory|Schaffer'?s stages|interactional synchrony|Psychopathology|biological rhythms|circadian|infradian|ultradian|token econom|Lombroso|atavistic|inadequate superego|thematic analysis|confounding variable|reliability and validity in the diagnosis|top-down|bottom-up|epigenetics/i;
 
 function fail(msg) {
   console.error(`build_ai_questions (psychology): ${msg}`);
@@ -413,6 +413,12 @@ function build() {
       const badV14 = allHtml.match(V14_FORBIDDEN);
       if (badV14) fail(`${qid}: Version 1.4 forbidden content matched: ${badV14[0]}`);
       if (!msHtml.includes('class="xms-note"')) fail(`${qid}: missing .xms-note AI disclaimer`);
+      if (sch.grid === '6m_ao2' && !/No explicit application to the scenario:.*maximum 1 mark/i.test(msHtml)) {
+        fail(`${qid}: 6m_ao2 scheme missing "No explicit application to the scenario: maximum 1 mark" cap`);
+      }
+      if (q.marks === 4 && /Distinguish between/i.test(qHtml) && !/Descriptions with no explicit difference:.*maximum 1 mark/i.test(msHtml)) {
+        fail(`${qid}: 4m Distinguish scheme missing "Descriptions with no explicit difference: maximum 1 mark" cap`);
+      }
 
       const officialCode = q.primary.replace(/^AQA_PSYCH_/, '');
       records.push({

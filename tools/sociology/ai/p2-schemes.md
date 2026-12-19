@@ -145,12 +145,12 @@ Aldridge; Brown; Brusco; Daly; Davie; Glock and Stark; Heelas and Woodhead; Holm
 
 **Indicative content:**
 - **Radical feminist explanation (patriarchy):** Dobash and Dobash (1979) argue marriage and the nuclear family legitimise male authority and control over women; domestic violence is used to enforce patriarchal power when men feel their authority is challenged, and police/CJS historically treated it as a "private" matter (in England and Wales, coercive or controlling behaviour was criminalised by section 76 of the Serious Crime Act 2015, later amended by section 68 of the Domestic Abuse Act 2021 — in force 5 April 2023 — to cover ex-partners and non-cohabiting family members alongside a statutory definition of domestic abuse; Scotland and Northern Ireland have separate legislation).
-- **Materialist / structural stress explanation:** Wilkinson and Pickett (2009) argue domestic violence is strongly linked to inequality, poverty, overcrowded housing, financial stress, and lack of resources, which trap victims economically so they cannot leave abusive partners.
+- **Materialist / structural stress explanation:** Wilkinson (1996) argues domestic violence is strongly linked to inequality, poverty, overcrowded housing, financial stress, and lack of resources, which trap victims economically so they cannot leave abusive partners.
 - **Cultural / gender socialisation:** Traditional masculine norms associating manhood with aggression and dominance, alongside victim stigma and fear of retaliation, sustain under-reporting and persistence.
 - **Under-reporting and institutional barriers (analysis):** Low reporting rates, fear of not being believed, high attrition in criminal justice prosecutions, and shortages of refuge spaces make it harder for survivors to escape abusive relationships and allow abuse to continue.
 
 **Sources may include the following or other relevant ones:**
-Ansley; Dobash and Dobash; Elliott; Mirrlees-Black; Walby; Wilkinson and Pickett.
+Ansley; Dobash and Dobash; Elliott; Mirrlees-Black; Walby; Wilkinson.
 
 ## Q05 [10 marks] | grid: 10m_item
 

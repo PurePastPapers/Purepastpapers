@@ -35,6 +35,8 @@ Outline **three** reasons why state crimes may be difficult to police or punish.
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.3.1_b1*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > When police officers or courts label an individual as a criminal, that label can overshadow all other aspects of their identity and restrict legitimate employment.
@@ -48,11 +50,13 @@ Applying material from **Item A**, analyse **two** ways in which labelling by ag
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.3.1_b4*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Some sociologists argue that punishment and crime control are necessary to uphold shared moral boundaries, deter potential offenders, and protect the public. In this view, agencies of social control serve the interests of society as a whole.
+> Some sociologists, including functionalists and Right Realists, argue that punishment and crime control are necessary to uphold shared moral boundaries, express collective outrage, deter potential offenders, and protect the public. In this view, courts, prisons, and agencies of social control serve the interests of society as a whole.
 >
-> Other sociologists argue that surveillance and punishment reflect power inequalities and fail to address the deeper social causes of crime.
+> Other sociologists, including Marxists and postmodernists, argue that surveillance and punishment reflect power inequalities, manage disadvantaged populations, and fail to address the deeper social causes of crime.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -66,11 +70,13 @@ Outline and explain **two** ways in which Durkheim's concept of "social facts" i
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.1.3_b6*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
-> Functionalist sociologists argue that social institutions such as the family, education, and the legal system work together to maintain value consensus, social order, and stability.
+> Functionalist sociologists argue that social institutions such as the family, education, and the legal system work together like interdependent organs to maintain value consensus, social solidarity, social order, and long-term stability across society.
 >
-> However, critics argue that functionalism exaggerates harmony, ignores conflict and inequality, and struggles to explain rapid social change in contemporary society.
+> However, critics — including Marxists, feminists, action theorists, and postmodernists — argue that functionalism exaggerates social harmony, ignores structural conflict and inequality, treats individuals as passive puppets, and struggles to explain rapid social change in contemporary society.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -93,6 +99,8 @@ Outline **three** ways in which subcultural theories explain working-class offen
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.3.1_b3*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > Industrial pollution, illegal deforestation, and toxic waste dumping rarely respect national borders. Powerful transnational corporations often relocate hazardous activities to countries with weaker environmental laws.
@@ -106,11 +114,13 @@ Applying material from **Item A**, analyse **two** ways in which green crime may
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.3.1_b2 (crossover AQA_SOC_4.3.1_b4)*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Official statistics consistently show that men are convicted of far more offences than women, while women and men also experience different patterns of criminal victimisation.
+> Official crime statistics consistently show that men are convicted of far more offences than women — especially violent and property crimes — while women and men also experience very different patterns of criminal victimisation in public and private spaces.
 >
-> Sociologists debate whether gender socialisation, patriarchal control, or leniency within the criminal justice system best explain these gender differences in offending and victimisation.
+> Sociologists, including feminists and functionalists, debate whether gender socialisation, patriarchal control at home and work, masculinities, or leniency within the criminal justice system best explain these gender differences in offending and victimisation.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -124,11 +134,13 @@ Outline and explain **two** differences between consensus theories and conflict 
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.1.3_b4 (crossover AQA_SOC_4.1.3_b1)*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
-> Positivist sociologists argue that society consists of objective social facts that can be measured reliably using quantitative methods such as official statistics, structured questionnaires, and experiments to uncover cause-and-effect laws.
+> Positivist sociologists argue that society consists of objective social facts that exist independently of individuals and can be measured reliably using quantitative methods such as official statistics, structured questionnaires, and experiments to uncover universal cause-and-effect laws.
 >
-> Interpretivist sociologists disagree, arguing that quantitative data misses subjective meanings and cannot explain why people act as they do.
+> Interpretivist sociologists disagree, arguing that human beings attach subjective meanings to their actions, so quantitative data misses *verstehen*, distorts social reality, and cannot explain why people act as they do.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -151,11 +163,13 @@ Outline **three** aims of restorative justice programmes in dealing with offendi
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.3.1_b2 (crossover AQA_SOC_4.3.1_b4)*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
-> Corporate fraud, tax evasion, and workplace health-and-safety breaches often cause greater financial and physical harm than street crime, yet are frequently handled by regulatory agencies through fines rather than criminal prosecution.
+> Corporate fraud, tax evasion, and workplace health-and-safety breaches often cause greater financial and physical harm than street crime, yet are frequently investigated by specialist regulatory agencies and settled through fines rather than criminal prosecution.
 >
-> Sociologists highlight how class power shapes criminal justice responses.
+> Relatively few company directors receive prison sentences compared with street offenders.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -164,11 +178,13 @@ Applying material from **Item A**, analyse **two** ways in which corporate and w
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.3.1_b1*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Interactionist and labelling theorists argue that no act is inherently criminal; instead, powerful groups create rules and selectively apply deviant labels to less powerful individuals.
+> Interactionist and labelling theorists argue that no act is inherently criminal; instead, moral entrepreneurs and powerful groups create rules and selectively apply deviant labels to less powerful individuals, shaping criminal statistics and pushing labelled people into deviant careers.
 >
-> However, critics argue that labelling theory ignores the real harm suffered by victims and fails to explain why people commit primary deviance in the first place.
+> However, critics — including Marxists and realists — argue that labelling theory ignores the real harm suffered by victims, overlooks the wider power structures behind law-making, and fails to explain why people commit primary deviance in the first place.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -182,15 +198,17 @@ Outline and explain **two** reasons why positivists argue that sociology can be 
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.1.3_b10*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
-> Positivist sociologists argue that by using objective, standardised quantitative methods, sociology can keep personal values out of research and uncover unbiased facts about society.
+> Sociological research rarely takes place in a vacuum. Many sociologists argue that funding bodies, government departments, institutional gatekeepers, and academic career pressures inevitably shape which topics are investigated, how findings are framed, and whether inconvenient results are published, making value-free sociology impossible in practice.
 >
-> Other sociologists disagree, arguing that values inevitably shape topic choice, funding, and interpretation, and that sociologists should openly commit to challenging social injustice.
+> Other sociologists, including positivists and Weberians, argue that standardised methods, peer review, and disciplined objectivity still allow researchers to separate factual evidence from personal or sponsors' values.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
-Applying material from **Item C** and your knowledge, evaluate the view that sociology can and should be value free. **[20 marks]**
+Applying material from **Item C** and your knowledge, evaluate the view that funding sources, gatekeepers, and career pressures make value-free sociology impossible in practice. **[20 marks]**
 
 ---
 
@@ -209,6 +227,8 @@ Outline **three** reasons why some social groups are more likely than others to 
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.3.1_b3 (crossover AQA_SOC_4.3.1_b1)*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
 > Sensationalist news coverage can exaggerate minor youth disturbances, stereotyping particular groups as "folk devils" and prompting widespread public alarm.
@@ -222,15 +242,17 @@ Applying material from **Item A**, analyse **two** ways in which moral panics cr
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.3.1_b3*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Traditional criminology focused mainly on street offences defined by domestic law. Today, many sociologists argue that criminology must also examine green crime, human rights abuses, and state crimes committed by governments and powerful corporations.
+> Traditional criminology focused mainly on street offences defined by domestic law. Today, green criminologists argue that globalised capitalism, industrial pollution, deforestation, and illegal toxic waste dumping cause immense ecological and human harm that crosses national borders — even when many damaging corporate practices remain technically legal.
 >
-> However, sociologists disagree over how broadly crime should be defined and how effectively these harms can be explained or controlled.
+> However, other sociologists disagree over whether criminology should adopt a broad harm-based definition of green crime, arguing it risks becoming overly subjective and difficult to enforce internationally.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
-Applying material from **Item B** and your knowledge, evaluate sociological explanations of green crime, human rights abuses, and state crime in contemporary society. **[30 marks]**
+Applying material from **Item B** and your knowledge, evaluate sociological explanations of green crime in a globalised world. **[30 marks]**
 
 ## Q05 [10 marks]
 *Spec: AQA_SOC_4.1.3_b9 (crossover AQA_SOC_4.1.3_b5)*
@@ -240,11 +262,13 @@ Outline and explain **two** ways in which a sociologist's theoretical perspectiv
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.1.3_b6*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
-> Structural sociologists argue that individuals' behaviour is shaped by large-scale social institutions, norms, and inequalities that exist outside the individual.
+> Structural sociologists, including functionalists, Marxists, and many feminists, argue that individuals' behaviour is shaped by large-scale social institutions, shared norms, and deep-rooted economic or patriarchal inequalities that exist outside the individual and constrain personal choices.
 >
-> By contrast, social action theorists argue that society is created from the bottom up through meaningful everyday interactions, choices, and interpretations made by active individuals.
+> By contrast, social action theorists argue that society is created from the bottom up through meaningful everyday interactions, symbols, choices, and interpretations made by active individuals — though some sociologists try to combine both approaches.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -267,11 +291,13 @@ Outline **three** ways in which globalisation has created new opportunities for 
 ## Q03 [10 marks]
 *Spec: AQA_SOC_4.3.1_b1*
 
+Read **Item A** below and answer the question that follows.
+
 > **Item A**
 >
-> Right Realists focus on individual rational choices, inadequate nuclear-family socialisation, and lack of effective deterrence as the main causes of crime.
+> Debates over rising street crime in urban neighbourhoods often divide sharply. Some commentators call for tougher policing, stronger family discipline, and harsher penalties to deter offenders.
 >
-> Left Realists instead emphasise relative deprivation, political and economic marginalisation, and subcultural responses to structural inequality in society.
+> Others call for better jobs, youth services, and tackling local poverty and exclusion in disadvantaged communities.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -280,11 +306,13 @@ Applying material from **Item A**, analyse **two** ways in which Right Realist e
 ## Q04 [30 marks]
 *Spec: AQA_SOC_4.3.1_b3 (crossover AQA_SOC_4.3.1_b1)*
 
+Read **Item B** below and answer the question that follows.
+
 > **Item B**
 >
-> Many sociologists argue that traditional news and digital media distort public perceptions of crime, amplify youth deviance through moral panics, and even encourage offending through glamourised portrayals and online networks.
+> Many sociologists argue that traditional news and digital media distort public perceptions of crime through selective news values, amplify youth deviance through moral panics, and even encourage offending through glamourised portrayals, consumer aspirations, and online networks.
 >
-> Other sociologists argue that media influence is exaggerated, noting that audiences interpret media actively and that media can also assist crime prevention.
+> Other sociologists argue that media influence is exaggerated, noting that audiences interpret media actively and critically rather than passively imitating violence, and that traditional and digital media can also assist policing and crime prevention.
 >
 > *(AI-written practice item, not an official AQA item.)*
 
@@ -298,11 +326,13 @@ Outline and explain **two** features of postmodern society identified by postmod
 ## Q06 [20 marks]
 *Spec: AQA_SOC_4.1.3_b11*
 
+Read **Item C** below and answer the question that follows.
+
 > **Item C**
 >
-> Some sociologists argue that sociological research directly informs government social policy by providing objective empirical evidence on poverty, education, health, and crime.
+> Some sociologists, including functionalists and social democrats, argue that sociological research directly informs government social policy by providing objective empirical evidence on poverty, education, health, and crime to help solve social problems and improve public welfare.
 >
-> Other sociologists argue that politicians ignore or suppress research that clashes with their ideology, electoral priorities, or budgets, limiting sociology's real influence on policy.
+> Other sociologists, including Marxists, feminists, and postmodernists, argue that politicians ignore or suppress research that clashes with their ideology, electoral priorities, or budgets, severely limiting sociology's real influence on government policy.
 >
 > *(AI-written practice item, not an official AQA item.)*
 

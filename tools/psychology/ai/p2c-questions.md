@@ -85,7 +85,7 @@ Explain **two** differences between a correlation and an experiment in psycholog
 ## Q06 [4 marks]
 *Spec: AQA_PSYCH_4.2.3_b5*
 
-Outline what is meant by thematic analysis in content analysis and explain **one** strength of content analysis as a research technique. **[4 marks]**
+Outline what is meant by content analysis and explain **one** strength of content analysis as a research technique. **[4 marks]**
 
 ## Q07 [8 marks]
 *Spec: AQA_PSYCH_4.2.3_b6*
@@ -102,7 +102,7 @@ Distinguish between a research aim and a hypothesis, and write an appropriate ai
 
 A psychologist investigates whether concrete nouns (such as *table* and *apple*) are recalled better than abstract nouns (such as *justice* and *freedom*) on a 20-word free recall test (10 concrete nouns and 10 abstract nouns).
 
-Write an appropriate **directional (one-tailed)** experimental hypothesis and an appropriate **null** hypothesis for this study. **[4 marks]**
+Write an appropriate **directional** experimental hypothesis and an appropriate **null** hypothesis for this study. **[4 marks]**
 
 ## Q10 [6 marks]
 *Spec: AQA_PSYCH_4.2.3.1_b3*
@@ -141,7 +141,7 @@ Explain **one** advantage of using open questions and **one** advantage of using
 ## Q15 [4 marks]
 *Spec: AQA_PSYCH_4.2.3.1_b8*
 
-Distinguish between an extraneous variable and a confounding variable, using an example from a memory experiment to illustrate your answer. **[4 marks]**
+Explain what is meant by an **extraneous variable** and explain how **one** situational extraneous variable could affect the dependent variable in a memory experiment. **[4 marks]**
 
 ## Q16 [4 marks]
 *Spec: AQA_PSYCH_4.2.3.1_b9 (crossover AQA_PSYCH_4.2.3.1_b5)*

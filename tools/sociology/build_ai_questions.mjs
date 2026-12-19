@@ -225,6 +225,7 @@ function parseQuestions(paper, set, lines) {
     for (; j < block.length; j += 1) {
       const s = block[j].trim();
       if (!s) continue;
+      if (/^Read \*\*Item [A-Z]\*\* below and answer the question that follows\.$/.test(s)) continue;
       if (s.startsWith('>')) quoteLines.push(s);
       else stemLines.push(s);
     }
@@ -278,7 +279,7 @@ function itemHtml(item) {
   const parts = [
     '<div class="xq xq--sources">',
     `<div class="xq-row xq-srctitle"><b>${esc(item.label)}</b></div>`,
-    '<div class="xq-row xq-srcai">Read the item below and answer the question that follows.</div>',
+    `<div class="xq-row xq-srcai">Read ${esc(item.label)} below and answer the question that follows.</div>`,
     '<div class="xq-src">',
   ];
   if (item.heading) {
@@ -401,6 +402,11 @@ function build() {
         if (/\*\*|`/.test(allHtml)) fail(`${qid}: leaked markdown in HTML`);
         if (/https?:\/\//i.test(allHtml)) fail(`${qid}: leaked URL in HTML`);
         if (/\$/.test(allHtml)) fail(`${qid}: raw $ character in HTML`);
+        if (/\(active\)|;\s*active/i.test(allHtml)) fail(`${qid}: template leftover "(active)" in HTML`);
+        if ((sch.grid === '20m_essay' || sch.grid === '30m_essay') && q.item) {
+          const itemWords = q.item.paras.join(' ').split(/\s+/).filter((t) => t && !/^[\u2013\u2014-]+$/.test(t)).length;
+          if (itemWords < 65 || itemWords > 85) fail(`${qid}: essay Item word count ${itemWords}w outside 65-85w`);
+        }
         if ((sch.grid === '20m_essay' || sch.grid === '30m_essay') && !/expected to reach a judgement/i.test(msHtml)) {
           fail(`${qid}: essay scheme missing judgement line`);
         }

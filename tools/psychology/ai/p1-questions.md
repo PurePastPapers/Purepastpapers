@@ -137,7 +137,7 @@ Discuss **two** explanations of attachment. Refer to Priya and Devon in your ans
 ## Q17 [4 marks]
 *Spec: AQA_PSYCH_4.1.3_b3*
 
-Outline **two** differences between insecure-avoidant attachment and insecure-resistant attachment as observed in Ainsworth's Strange Situation. **[4 marks]**
+Outline **two** behavioural categories used to assess attachment type in Ainsworth's Strange Situation, explaining how a securely attached infant typically responds in each. **[4 marks]**
 
 ## Q18 [16 marks]
 *Spec: AQA_PSYCH_4.1.3_b3*
@@ -154,7 +154,7 @@ Discuss Bowlby's theory of maternal deprivation. Refer to Ethan in your answer. 
 ## Q20 [4 marks]
 *Spec: AQA_PSYCH_4.1.3_b4*
 
-Outline **two** effects of institutionalisation identified in Romanian orphan studies. **[4 marks]**
+Outline **two** effects of institutionalisation identified in the English and Romanian Adoptees (ERA) project. **[4 marks]**
 
 ## Q21 [8 marks]
 *Spec: AQA_PSYCH_4.1.3_b5*

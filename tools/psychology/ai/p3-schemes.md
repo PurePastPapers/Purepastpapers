@@ -8,7 +8,7 @@ Generic own-words level grids live in `grids.md`. Every scheme below is AI-writt
 
 ## Q01 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **3 marks** for an accurate, clear distinction between alpha bias and beta bias, plus **1 mark** for one accurate psychological example of either (credit only the first example given):
+Award up to **3 marks** for an accurate, clear distinction between alpha bias and beta bias, plus **1 mark** for one accurate psychological example of either (credit only the first example given). **Descriptions with no explicit difference: maximum 1 mark.**
 - **Alpha bias:** Theories or research that **exaggerate** or overestimate real differences between men and women (usually devaluing one sex, typically women) — e.g. Freud's psychodynamic theory claiming women develop a weaker superego than men, or evolutionary accounts exaggerating sex differences in promiscuity.
 - **Beta bias:** Theories or research that **minimise** or ignore genuine differences between men and women (often by studying all-male samples and assuming findings apply equally to women) — e.g. early fight-or-flight stress research conducted on male animals, ignoring female "tend and befriend" responses (Taylor et al., 2000), or Kohlberg's all-male moral development sample.
 - **0 marks** for no relevant content.
@@ -49,11 +49,11 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 **Possible content (AO1):**
 - **Nature (nativism):** Behaviour is shaped by innate biological factors — genes, heredity, evolution, and neurochemistry (e.g. Bowlby's innate attachment drive; Gottesman's twin studies of schizophrenia). **Heritability coefficient** (0 to 1) estimates the proportion of variance in a trait attributable to genetic factors in a population.
 - **Nurture (empiricism):** Behaviour is acquired through post-natal experience and environmental learning (Locke's *tabula rasa*; behaviourist classical/operant conditioning; Lerner's levels of environment including pre-natal environment).
-- **Interactionist approach:** Nature and nurture are inseparable and constantly interact — e.g. the **diathesis–stress model** (genetic vulnerability triggered by environmental stressors, such as Tienari et al., 2004 on Finnish adoptees and schizophrenia), **niche-picking / active gene–environment correlation** (Scarr and McCartney, 1983; Plomin, 1994), and **epigenetics** (life experiences switch genes on/off without altering DNA sequence).
+- **Interactionist approach:** Nature and nurture are inseparable and constantly interact — e.g. the **diathesis–stress model** (genetic vulnerability triggered by environmental stressors, such as Tienari et al., 2004 on Finnish adoptees and schizophrenia) and **niche-picking / active gene–environment correlation** (Scarr and McCartney, 1983; Plomin, 1994).
 
 **Possible evaluation (AO3):**
 - **Research support for interactionism:** Tienari et al. (2004) showed Finnish adoptees with high genetic risk for schizophrenia only developed the disorder at markedly elevated rates when raised in adoptive families with high conflict/dysfunction — confirming neither nature nor nurture acts alone.
-- **Epigenetic evidence:** Dias and Ressler (2014) conditioned male mice to fear acetophenone (cherry-blossom scent) via foot shocks and found subsequent generations showed heightened sensitivity to the scent without ever experiencing shocks, illustrating environmental effects on gene expression across generations (though animal findings require cautious generalisation to humans).
+- **Gene–environment interaction in offending:** Caspi et al. (2002) found the low-activity MAOA variant only predicted severe antisocial behaviour when combined with childhood maltreatment, demonstrating how biological vulnerability and environmental experience interact.
 - **Constructivism / active gene–environment interaction:** Scarr and McCartney (1983) and Plomin (1994) argued people actively select and shape environments suited to their inherited tendencies ("niche-picking"), making it practically impossible to separate nature from nurture cleanly in twin/adoption designs.
 - **Real-world and ethical implications:** Extreme nativism (e.g. genetic determinism of intelligence or criminality) has historically been misused to justify eugenics and discrimination, whereas extreme empiricism can unfairly blame parents (e.g. schizophrenogenic mother) or suggest limitless social engineering.
 - **Shared vs unshared environment:** Dunn and Plomin (1990) showed that even siblings raised in the same family experience different "unshared" environments (peers, birth order, school teachers), explaining why MZ twins reared together rarely show 100% concordance.
@@ -62,7 +62,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 
 ## Q05 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for biological reductionism (definition + valid example) and up to **2 marks** for environmental reductionism (definition + valid example), with clear contrast in level of explanation. Credit only the first example given for each:
+Award up to **2 marks** for biological reductionism (definition + valid example) and up to **2 marks** for environmental reductionism (definition + valid example), with clear contrast in level of explanation. Credit only the first example given for each. **Descriptions with no explicit difference: maximum 1 mark.**
 - **Biological reductionism:** Explains complex human behaviour solely at the lowest biological level of genes, neurons, brain structures, or neurochemistry — e.g. explaining OCD purely through low serotonin / COMT and SERT genes, or schizophrenia purely through excess dopamine.
 - **Environmental reductionism:** Explains complex human behaviour solely in terms of simple stimulus–response learning links acquired from the environment — e.g. behaviourist two-process model explaining phobias purely through classical and operant conditioning, or learning theory explaining infant attachment solely through food-reward associations.
 - **0 marks** for no relevant content.
@@ -104,14 +104,14 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 
 ## Q08 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for the diathesis–stress model and up to **2 marks** for epigenetics:
-- **Diathesis–stress model (up to 2 marks):** Explains behaviour/disorders as the interaction between an innate or early vulnerability (**diathesis**, such as genetic predisposition) and an environmental trigger (**stressor**, such as trauma or chronic stress) — neither factor alone is usually sufficient to trigger the disorder.
-- **Epigenetics (up to 2 marks):** Changes in **gene expression** (switching genes on or off via chemical "epigenetic marks" such as methylation) caused by environmental/life experiences (e.g. diet, stress, trauma) **without** altering the underlying DNA sequence itself, which may even be passed to future generations.
+Award up to **2 marks** for the interactionist approach and up to **2 marks** for the diathesis–stress model:
+- **Interactionist approach (up to 2 marks):** Argues that nature (heredity/biology) and nurture (environment/experience) are inseparable and work together constantly to shape behaviour, rather than acting independently (e.g. active gene–environment interaction / niche-picking, where inherited traits influence the environments people seek out).
+- **Diathesis–stress model (up to 2 marks):** Explains behaviour/disorders as the interaction between an innate or early vulnerability (**diathesis**, such as genetic predisposition) and an environmental trigger (**stressor**, such as trauma or chronic stress) — neither factor alone is usually sufficient to trigger the disorder (e.g. Tienari et al., 2004).
 - **0 marks** for no relevant content.
 
 ## Q09 [4 marks] | grid: points_4 | AO1 = 4
 
-Award up to **2 marks** for assimilation (definition + example) and up to **2 marks** for accommodation (definition + example), with clear contrast in whether schemas change. Credit only the first example given for each:
+Award up to **2 marks** for assimilation (definition + example) and up to **2 marks** for accommodation (definition + example), with clear contrast in whether schemas change. Credit only the first example given for each. **Descriptions with no explicit difference: maximum 1 mark.**
 - **Assimilation:** Incorporating new information or experiences into an **existing schema** without changing the schema's structure — e.g. a young child who has a "dog" schema (four legs, furry) sees a new breed of dog (or calls a cat "doggy") and fits it into the existing schema.
 - **Accommodation:** **Modifying** an existing schema or creating a **brand-new schema** when new information does not fit existing knowledge (restoring equilibrium after disequilibrium) — e.g. after being told a cat meows and climbs trees unlike a dog, the child creates a separate "cat" schema.
 - **0 marks** for no relevant content.
@@ -141,7 +141,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 - **Zone of proximal development (ZPD):** The gap between a child's current independent level of competence and their potential level of competence achievable with guidance from a **more knowledgeable other (MKO)**. Amara can already "add two-digit numbers on her own" (current level) but "gets stuck when trying to solve subtraction with regrouping" — subtraction with regrouping lies inside her ZPD, with her older brother acting as the MKO.
 - **Scaffolding (Wood, Bruner and Ross, 1976):** Temporary, structured support provided by the MKO that is calibrated to the learner's needs and progressively withdrawn as competence grows. Amara's brother starts with high support ("models the first example step by step"), reduces help to "gentle verbal prompts on the next two problems," and "gradually steps back until Amara can solve new subtraction sums independently."
 
-Credit other relevant content.
+No explicit application to the scenario: **maximum 1 mark**. Only one concept (ZPD or scaffolding) applied: **maximum 3 marks**. Credit other relevant content.
 
 ## Q12 [4 marks] | grid: points_4 | AO1 = 4
 
@@ -187,22 +187,18 @@ Award up to **2 marks** for identifying and explaining one positive symptom link
 ## Q16 [16 marks] | grid: 16m_pure | AO1 = 6, AO3 = 10
 
 **Possible content (AO1):**
-- **Classification systems:** **DSM-5** (requires at least two symptoms for 1 month, at least one being delusions, hallucinations, or disorganised speech, with 6 months total disturbance) and **ICD-11** (requires at least two symptoms for **1 month** without DSM-5's 6-month continuous threshold, and likewise dropped older subtypes).
-- **Reliability:** Consistency of diagnosis — **inter-rater reliability** (whether two clinicians reach the same diagnosis for the same patient) and **test–retest reliability** (consistency over time).
-- **Validity:** Whether the diagnosis measures a genuine, distinct disorder — challenged by:
-  - **Co-morbidity:** Two or more conditions occurring together (e.g. Buckley et al., 2009 found ~50% of schizophrenia patients also had depression, ~47% substance misuse, ~23% OCD).
-  - **Symptom overlap:** Schizophrenia shares core symptoms with other disorders (e.g. delusions and avolition overlap with bipolar disorder and major depression).
-  - **Culture bias:** Higher diagnosis rates among African-Caribbean men in the UK compared with white British men (and compared with rates in the Caribbean), reflecting cultural misunderstanding of idioms of distress or institutional bias (Pinto et al., 2008).
-  - **Gender bias:** Men are disproportionately represented in clinical schizophrenia samples; **Cotton et al. (2009)** found male patients showed poorer general functioning, higher unemployment, and higher substance use, whereas female patients showed higher prior depression and different clinical presentations, raising risks of gender-biased diagnostic thresholds.
+- **Co-morbidity:** Two or more conditions occurring together in the same patient, making it difficult to diagnose schizophrenia separately from other disorders (e.g. Buckley et al., 2009 found ~50% of schizophrenia patients also had depression, ~47% substance misuse, ~23% OCD).
+- **Symptom overlap:** Considerable overlap between the symptoms of schizophrenia and other disorders (e.g. delusions and avolition occur in both schizophrenia and bipolar disorder or major depression), blurring diagnostic boundaries.
+- **Culture bias:** Higher diagnosis rates among African-Caribbean men in the UK compared with white British men (and compared with rates in the Caribbean), reflecting cultural misunderstanding of idioms of distress or institutional bias (Pinto et al., 2008).
+- **Gender bias:** Men are disproportionately represented in clinical schizophrenia samples; **Cotton et al. (2009)** found male patients showed poorer general functioning, higher unemployment, and higher substance use, whereas female patients showed higher prior depression and different clinical presentations, raising risks of gender-biased diagnostic thresholds.
 
 **Possible evaluation (AO3):**
-- **Low inter-rater reliability in practice:** **Cheniaux et al. (2009)** had two psychiatrists independently diagnose 100 patients using DSM-IV and ICD-10: one diagnosed 26 under DSM and 44 under ICD, while the other diagnosed 13 under DSM and 24 under ICD — showing poor agreement both across clinicians and across manuals (though DSM-5/ICD-11 updates aimed to narrow this gap).
-- **Validity threat of co-morbidity and symptom overlap:** If schizophrenia frequently co-occurs with depression/bipolar and shares identical symptoms, clinicians risk misdiagnosis (prescribing inappropriate treatments) and the boundary of schizophrenia as a single distinct condition is questioned.
+- **Clinical consequences of co-morbidity and symptom overlap:** If schizophrenia frequently co-occurs with depression/bipolar and shares identical symptoms, clinicians risk misdiagnosis and prescribing inappropriate treatments — and critics such as Ellason and Ross (1995) have questioned whether schizophrenia and dissociative identity disorder/bipolar are genuinely distinct diagnostic categories.
 - **Evidence on culture bias (over-diagnosis vs real stressors):** **Luhrmann et al. (2015)** interviewed people with schizophrenia in the US, India, and Ghana and found US patients reported harsh, violent voices whereas Indian and Ghanaian patients more often reported playful or guiding voices — showing culture shapes symptom experience; however, higher UK minority ethnic rates may also partly reflect genuine social stressors (racism, urban deprivation).
-- **Clinical consequences of gender bias:** **Longenecker et al. (2010)** contrasted epidemiological incidence (~1.4:1 male-to-female) against non-epidemiological clinical research samples (~1.94:1, skewing higher after DSM-III in 1980), showing women are under-represented in schizophrenia research samples and warning that male-centred criteria may cause women to miss timely diagnosis or tailored treatment.
-- **Constructive improvements:** Standardised clinical interviews (e.g. SCID) and aligning DSM-5 with ICD-11 improve diagnostic consistency, though biological biomarkers for schizophrenia remain unavailable.
+- **Evidence on gender bias in research and diagnosis:** **Longenecker et al. (2010)** contrasted epidemiological incidence (~1.4:1 male-to-female) against non-epidemiological clinical research samples (~1.94:1, skewing higher after DSM-III in 1980), showing women are under-represented in schizophrenia research samples and warning that male-centred criteria may cause women to miss timely diagnosis or tailored treatment.
+- **Constructive improvements:** Using culturally sensitive clinical interviews, revising diagnostic manuals (DSM-5 and ICD-11 aligning criteria and removing older subtypes), and considering dimensional symptom profiles rather than rigid categories help reduce diagnostic bias, though objective biological biomarkers remain unavailable.
 
-Only credit evaluation of the methodology used in studies when made relevant to discussion of reliability and validity in diagnosis. Credit other relevant information.
+Only credit evaluation of the methodology used in studies when made relevant to discussion of issues in the diagnosis of schizophrenia. Credit other relevant information.
 
 ## Q17 [8 marks] | grid: 8m_pure | AO1 = 3, AO3 = 5
 
@@ -261,7 +257,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 - **Behavioural experiments / empirical evidence gathering:** Rather than arguing confrontationally, the therapist helps Priya "test her belief by taking a short supported bus journey to gather real evidence," allowing her to disconfirm the delusion safely and reduce avoidance ("stops her leaving the house").
 - **Normalisation and distress reduction:** Reducing fear and helping Priya cope with anxiety improves daily functioning even if residual thoughts occasionally return.
 
-Credit other relevant content.
+No explicit application to the scenario: **maximum 1 mark**. Credit other relevant content.
 
 ## Q21 [4 marks] | grid: points_4 | AO1 = 4
 
@@ -292,24 +288,24 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 ## Q23 [8 marks] | grid: 8m_pure | AO1 = 3, AO3 = 5
 
 **Possible content (AO1):**
-- **Top-down approach (FBI / Ressler et al., 1988):** Developed in the US by interviewing 36 sexually motivated serial murderers to create a pre-existing **typology** (profile templates) applied down to new crime scenes.
+- **Typology approach (FBI / Ressler et al., 1988):** Developed in the US by interviewing 36 sexually motivated serial murderers to create a pre-existing **typology** (profile templates) applied to new crime scenes.
 - **Organised vs disorganised typology:**
   - *Organised offenders:* Show planning, control, bring a weapon, leave few clues, target specific victims; typically above-average intelligence, socially skilled, employed, often married.
   - *Disorganised offenders:* Little planning, spontaneous/chaotic scene, weapon left behind, body left in view; typically lower IQ, socially isolated, unemployed, living near the crime scene.
 - Four-stage profiling process: data assimilation → crime scene classification → crime reconstruction → profile generation.
 
 **Possible evaluation (AO3):**
-- **Flawed original sample (low generalisability):** Built from interviews with only 36 extreme serial killers — not representative of everyday offenders (burglary, fraud, arson), limiting top-down profiling to rare violent/sexual crimes.
+- **Flawed original sample (low generalisability):** Built from interviews with only 36 extreme serial killers — not representative of everyday offenders (burglary, fraud, arson), limiting the typology approach to rare violent/sexual crimes.
 - **Oversimplified binary typology:** **Canter et al. (2004)** analysed 100 US serial murders across 39 variables using smallest space analysis and found **no distinct organised/disorganised dichotomy** — "organised" features formed a ubiquitous baseline across most serial murders, while "disorganised" features were rarer and did not co-occur as a coherent separate type.
-- **Lack of scientific rigour:** Relies heavily on investigator intuition and unverified assumptions rather than statistical databases (unlike the bottom-up approach).
+- **Lack of scientific rigour:** Relies heavily on investigator intuition and unverified assumptions rather than statistical databases (unlike the data-driven approach).
 - **Historical contribution:** Helped establish offender profiling as a recognised investigative aid and prompted more rigorous statistical profiling methods.
 
-Only credit evaluation of the methodology used in studies when made relevant to evaluation of the top-down approach. Credit other relevant information.
+Only credit evaluation of the methodology used in studies when made relevant to evaluation of the typology approach. Credit other relevant information.
 
 ## Q24 [8 marks] | grid: 8m_app | AO1 = 3, AO2 = 2, AO3 = 3
 
 **Possible content (AO1):**
-- **Bottom-up approach (Canter, UK):** Data-driven, scientific approach that starts with crime-scene evidence and builds a profile upwards using statistical databases of past offences rather than fixed FBI typologies.
+- **Data-driven approach (Canter, UK):** Scientific approach that starts with crime-scene evidence and builds a profile upwards using statistical databases of past offences rather than fixed FBI typologies.
 - **Investigative psychology (Canter):** Applies statistical analysis (e.g. smallest space analysis) to identify patterns of **interpersonal coherence** (how an offender treats victims mirrors everyday relationships), **forensic awareness** (hiding evidence suggesting prior police contact), and time/place patterns.
 - **Geographical profiling (Rossmo; Canter and Larkin, 1993 — Circle Theory):** Uses crime locations to infer the offender's home base ("anchor point"), distinguishing **marauders** (operate close to home) from **commuters** (travel away from home to offend).
 
@@ -322,7 +318,7 @@ Only credit evaluation of the methodology used in studies when made relevant to 
 - **Research support for Circle Theory:** **Canter and Larkin (1993)** analysed 45 serial rapists in the South of England / Greater London area and found 87% were **marauders** whose home base fell within the circle defined by their two furthest offences (and **Lundrigan and Canter, 2001** found spatial consistency in US serial killers).
 - **Limitations of geographical profiling & database quality:** Less useful if an offender is a **commuter** who travels far from home, crime locations can be distorted by transport routes or target availability, and profiles rely on recorded police data (missing unreported offences) and narrow suspect lists rather than directly identifying an offender.
 
-Only credit evaluation of the methodology used in studies when made relevant to evaluation of the bottom-up approach. Credit other relevant information.
+Only credit evaluation of the methodology used in studies when made relevant to evaluation of the data-driven approach. Credit other relevant information.
 
 ## Q25 [8 marks] | grid: 8m_app | AO1 = 3, AO2 = 2, AO3 = 3
 
