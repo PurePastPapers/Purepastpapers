@@ -322,6 +322,15 @@ Recently shipped (on `main`; listed because older notes say otherwise):
   and 185 depth-expansion cards across 10 catalogues (`2026-12-12-depth-exp`). Batch 4
   deep audit (5 more Reach Free subjects, 2,126 cards; 204 patches in
   `supabase/ops/deep_audit_fixes_batch4_2026_12_12.sql`) is validated and ready to publish.
+- AI specification questions for **AQA A-level Sociology (7192)** (90 questions, 30/30 Reach
+  Free leaves, `data/packs/sociology-ai/AQA_7192_AI_SPEC.json`, builder
+  `tools/sociology/build_ai_questions.mjs`) and **AQA A-level Psychology (7182, Version 1.4 /
+  June 2027)** (112 questions, 84/84 Reach Free leaves,
+  `data/packs/psychology-ai/AQA_7182_AI_SPEC.json`, builder
+  `tools/psychology/build_ai_questions.mjs`, maths verifier
+  `tools/psychology/ai/verify_math.mjs`): built on branch `agy/ai-questions-psych-soc`
+  (19 Dec 2026), independently swept batch-by-batch to 0 MUST FIX, and wired into Practice >
+  AI questions (`data/packs/index.json`, `js/config/phases.js`, `js/ui/views/practice.js`).
 
 Built but **waiting for William's approval** (mockups exist; do not ship without his OK):
 - AI feedback saved with attempts + teacher-side AI suggestions on homework: branch
