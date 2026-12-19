@@ -1545,7 +1545,7 @@ export async function mount(element, context) {
           </button>`;
         })}
       </div>
-      ${isEnabled('aiPastPapers') && !hasAiQuestions ? html`<p class="field__hint">No AI questions for this subject yet. AI questions are available for Edexcel GCSE and A-level Maths, Edexcel A-level History and AQA A-level Politics.</p>`
+      ${isEnabled('aiPastPapers') && !hasAiQuestions ? html`<p class="field__hint">No AI questions for this subject yet. AI questions are available for Edexcel GCSE and A-level Maths, Edexcel A-level History, AQA A-level Politics, AQA A-level Psychology and AQA A-level Sociology.</p>`
         : isEnabled('aiPastPapers') || isEnabled('aiQuestionPool') ? '' : html`<p class="field__hint">${soonBadge('aiQuestionPool')} ${FEATURES.aiQuestionPool.title} join the pool in Phase 2.</p>`}
     </fieldset>`;
   }
